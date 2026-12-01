@@ -4,7 +4,7 @@
   "updatedAt": "2026-12-01",
   "tools": {
     "claude": {
-      "points": 15673,
+      "points": 15693,
       "stories": 136,
       "top": {
         "id": "50385272",
@@ -13,7 +13,7 @@
       }
     },
     "gemini": {
-      "points": 7636,
+      "points": 7638,
       "stories": 39,
       "top": {
         "id": "50552424",
