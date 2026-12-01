@@ -1,10 +1,9 @@
 name: Publish approved content
 
 # Publishes an automated Trending or weekly pull request when the repository owner approves it:
-#   - by replying "approve" to GitHub's email (GitHub posts the reply as a comment), or
-#   - by commenting "approve" on the pull request, or
-#   - by approving it in a review.
-# Replying or commenting "reject" closes it without publishing.
+#   - by approving it in a review (one tap in the GitHub mobile app), or
+#   - by commenting "approve" on it (a reply to GitHub's own notification email counts as a comment).
+# Commenting "reject" closes it without publishing.
 #
 # It only ever acts on pull requests from the auto/trending and auto/weekly branches of this
 # repository that change nothing but src/data/trends.json and src/data/weekly/*.json.

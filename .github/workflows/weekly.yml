@@ -1,8 +1,8 @@
 name: Weekly issue
 
 # Every Sunday: draft "This week in AI" and open a pull request for review. The repository owner is
-# asked to review it, which sends them an email; replying "approve" to that email publishes it
-# (see auto-merge.yml). A draft that was never approved is replaced by the next Sunday's.
+# requested as reviewer and emailed a summary (scripts/notify-review.sh); approving the pull request
+# publishes it (see auto-merge.yml). A draft that was never approved is replaced by the next Sunday's.
 #
 # The tool ranking is computed fresh for the draft but not committed here: the Trending page has its
 # own pull request (trends.yml), so the two never conflict.
@@ -49,6 +49,7 @@ jobs:
       - name: Describe the draft for the reviewer
         run: node scripts/pr-body.mjs weekly "${{ steps.draft.outputs.file }}" "$RUNNER_TEMP/body.md"
       - name: Open pull request for review
+        id: pr
         uses: peter-evans/create-pull-request@v8
         with:
           branch: auto/weekly
@@ -61,3 +62,12 @@ jobs:
             weekly
           reviewers: ${{ github.repository_owner }}
           add-paths: src/data/weekly/*.json
+      - name: Email the reviewer
+        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+        continue-on-error: true
+        env:
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+        run: |
+          scripts/notify-review.sh "AIToolVerse: This week in AI draft ready for review (#${{ steps.pr.outputs.pull-request-number }})" "$RUNNER_TEMP/body.md" "${{ steps.pr.outputs.pull-request-url }}"

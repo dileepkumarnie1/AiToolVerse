@@ -1,8 +1,8 @@
 name: Trending refresh
 
 # Every two days: recompute the Trending ranking and open (or update) a pull request for review.
-# The repository owner is asked to review it, which sends them an email; replying "approve" to that
-# email publishes it (see auto-merge.yml). Nothing goes live without that approval.
+# The repository owner is requested as reviewer and emailed a summary (scripts/notify-review.sh);
+# approving the pull request publishes it (see auto-merge.yml). Nothing goes live without that approval.
 on:
   schedule:
     - cron: '0 3 */2 * *' # 03:00 UTC = 08:30 IST
@@ -36,6 +36,7 @@ jobs:
       - name: Describe the change for the reviewer
         run: node scripts/pr-body.mjs trends "$RUNNER_TEMP/body.md"
       - name: Open pull request for review
+        id: pr
         uses: peter-evans/create-pull-request@v8
         with:
           branch: auto/trending
@@ -48,3 +49,12 @@ jobs:
             trending
           reviewers: ${{ github.repository_owner }}
           add-paths: src/data/trends.json
+      - name: Email the reviewer
+        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+        continue-on-error: true
+        env:
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+        run: |
+          scripts/notify-review.sh "AIToolVerse: Trending refresh ready for review (#${{ steps.pr.outputs.pull-request-number }})" "$RUNNER_TEMP/body.md" "${{ steps.pr.outputs.pull-request-url }}"
