@@ -1,0 +1,50 @@
+---
+// Pick an older "This week in AI" issue to open. With JavaScript the form goes straight to the chosen
+// issue; without it, it opens the archive page, which lists every issue.
+import { longDate } from '../lib/labels';
+import type { WeeklyIssue } from '../lib/types';
+
+interface Props {
+  issues: WeeklyIssue[];
+}
+
+const { issues } = Astro.props;
+const monthOf = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const months = new Map<string, WeeklyIssue[]>();
+for (const issue of issues) {
+  const month = monthOf(issue.date);
+  months.set(month, [...(months.get(month) ?? []), issue]);
+}
+---
+
+<form action="/weekly/archive/" method="get" class="flex flex-col gap-3 sm:flex-row sm:items-center" data-weekly-picker>
+  <label for="weekly-picker" class="sr-only">Choose an older issue</label>
+  <select id="weekly-picker" name="issue" class="input min-w-0 flex-1 rounded-full">
+    {
+      [...months].map(([month, list]) => (
+        <optgroup label={month}>
+          {list.map((issue) => (
+            <option value={issue.slug}>
+              Issue {issue.number} · {longDate(issue.date)}
+            </option>
+          ))}
+        </optgroup>
+      ))
+    }
+  </select>
+  <button type="submit" class="btn-secondary">Open issue</button>
+</form>
+<p class="mt-3 text-sm">
+  <a href="/weekly/archive/" class="font-semibold text-brand-700 hover:underline dark:text-brand-300">See all past issues</a>
+</p>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('[data-weekly-picker]')) {
+    form.addEventListener('submit', (event) => {
+      const slug = form.querySelector('select')?.value;
+      if (!slug || !/^\d{4}-\d{2}-\d{2}$/.test(slug)) return;
+      event.preventDefault();
+      window.location.assign(`/weekly/${slug}/`);
+    });
+  }
+</script>

@@ -1,33 +1,82 @@
 ---
 import Base from '../../layouts/Base.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
+import WeeklyIssueBody from '../../components/WeeklyIssueBody.astro';
+import WeeklyArchivePicker from '../../components/WeeklyArchivePicker.astro';
 import { weeklyIssues } from '../../lib/catalog';
 import { longDate } from '../../lib/labels';
+
+/** How many earlier issues stay on this page below the current one; older ones are in the archive. */
+const PREVIOUS_WEEKS = 2;
+
+const [current, ...earlier] = weeklyIssues;
+const previous = earlier.slice(0, PREVIOUS_WEEKS);
+const archived = earlier.slice(PREVIOUS_WEEKS);
 ---
 
-<Base title="This week in AI" description="A weekly round-up of the AI news people discussed most and the tools at the centre of it.">
+<Base title="This week in AI" description="A weekly round-up of the AI news people discussed most and the tools at the centre of it. A new issue every Sunday.">
   <section class="container-page max-w-4xl pt-14">
     <h1 class="heading-lg">This week in AI</h1>
-    <p class="mt-2 max-w-2xl muted">The AI news people discussed most, and the tools at the centre of it. One issue a week.</p>
-    <div class="glass mt-8 p-6">
+    <p class="mt-2 max-w-2xl muted">The AI news people discussed most, and the tools at the centre of it. A new issue every Sunday.</p>
+
+    {
+      current ? (
+        <article class="mt-10" aria-labelledby="current-title">
+          <p class="eyebrow">
+            This week · Issue {current.number} · <time datetime={current.date}>{longDate(current.date)}</time>
+          </p>
+          <h2 id="current-title" class="mt-2 text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl dark:text-white">
+            <a href={`/weekly/${current.slug}/`} class="hover:text-brand-700 dark:hover:text-brand-300">{current.title}</a>
+          </h2>
+          <p class="mt-3 max-w-2xl text-lg muted">{current.intro}</p>
+          <WeeklyIssueBody issue={current} />
+        </article>
+      ) : (
+        <p class="mt-10 muted">The first issue is on its way.</p>
+      )
+    }
+
+    <div class="glass mt-14 p-6">
       <div class="max-w-xl"><NewsletterForm id="weekly-index-email" /></div>
     </div>
 
-    <ol class="mt-10 space-y-3">
-      {
-        weeklyIssues.map((issue) => (
-          <li>
-            <a href={`/weekly/${issue.slug}/`} data-tilt class="glass card-hover block p-6">
-              <p class="eyebrow">Issue {issue.number} · <time datetime={issue.date}>{longDate(issue.date)}</time></p>
-              <h2 class="mt-2 text-xl font-semibold tracking-tight text-ink-950 dark:text-white">{issue.title}</h2>
-              <ul class="mt-3 space-y-1 text-sm text-ink-600 dark:text-ink-300">
-                {issue.news.slice(0, 3).map((item) => <li class="truncate">• {item.title}</li>)}
-              </ul>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
-    {weeklyIssues.length === 0 && <p class="mt-10 muted">The first issue is on its way.</p>}
+    {
+      previous.length > 0 && (
+        <section class="mt-16" aria-labelledby="previous-heading">
+          <h2 id="previous-heading" class="text-xl font-semibold tracking-tight text-ink-950 dark:text-white">Previous weeks</h2>
+          <ol class="mt-5 space-y-3">
+            {previous.map((issue) => (
+              <li>
+                <a href={`/weekly/${issue.slug}/`} data-tilt class="glass card-hover block p-6">
+                  <p class="eyebrow">
+                    Issue {issue.number} · <time datetime={issue.date}>{longDate(issue.date)}</time>
+                  </p>
+                  <h3 class="mt-2 text-lg font-semibold tracking-tight text-ink-950 dark:text-white">{issue.title}</h3>
+                  <ul class="mt-3 space-y-1 text-sm text-ink-600 dark:text-ink-300">
+                    {issue.news.slice(0, 3).map((item) => (
+                      <li class="truncate">• {item.title}</li>
+                    ))}
+                  </ul>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+
+    {
+      archived.length > 0 && (
+        <section class="mt-16" aria-labelledby="archive-heading">
+          <h2 id="archive-heading" class="text-xl font-semibold tracking-tight text-ink-950 dark:text-white">Older issues</h2>
+          <p class="mt-2 text-sm muted">
+            {archived.length} more {archived.length === 1 ? 'issue' : 'issues'} in the archive.
+          </p>
+          <div class="mt-4">
+            <WeeklyArchivePicker issues={archived} />
+          </div>
+        </section>
+      )
+    }
   </section>
 </Base>

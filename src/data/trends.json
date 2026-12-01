@@ -1,330 +1,285 @@
 {
   "source": "Hacker News",
   "windowDays": 30,
-  "updatedAt": "2026-11-13",
+  "updatedAt": "2026-12-01",
   "tools": {
     "claude": {
-      "points": 16581,
-      "stories": 118,
+      "points": 15627,
+      "stories": 135,
       "top": {
         "id": "50385272",
         "title": "Claude Code sends your email address to websites",
-        "points": 1615
-      }
-    },
-    "claude-code": {
-      "points": 7408,
-      "stories": 41,
-      "top": {
-        "id": "50385272",
-        "title": "Claude Code sends your email address to websites",
-        "points": 1615
-      }
-    },
-    "deepseek-chat": {
-      "points": 6015,
-      "stories": 25,
-      "top": {
-        "id": "50163277",
-        "title": "DeepInfer: High-performance inference framework for DeepSeek models",
-        "points": 2355
+        "points": 1616
       }
     },
     "gemini": {
-      "points": 5511,
-      "stories": 24,
+      "points": 7633,
+      "stories": 39,
       "top": {
-        "id": "50276792",
-        "title": "Gemini 4 Carbon",
-        "points": 1019
+        "id": "50552424",
+        "title": "Gemini 4 Neon",
+        "points": 1072
       }
     },
-    "mistral-ai": {
-      "points": 3492,
-      "stories": 12,
+    "claude-code": {
+      "points": 5912,
+      "stories": 33,
       "top": {
-        "id": "50289418",
-        "title": "We're releasing the weights of Mistral Large 4",
-        "points": 1732
-      }
-    },
-    "mistral-le-chat": {
-      "points": 3055,
-      "stories": 5,
-      "top": {
-        "id": "50289418",
-        "title": "We're releasing the weights of Mistral Large 4",
-        "points": 1732
-      }
-    },
-    "kimi": {
-      "points": 1978,
-      "stories": 9,
-      "top": {
-        "id": "50212065",
-        "title": "Kimi K3.1 Pro and K3.1 Pro Highspeed",
-        "points": 1096
-      }
-    },
-    "chatgpt": {
-      "points": 1904,
-      "stories": 17,
-      "top": {
-        "id": "50314699",
-        "title": "Do the math: How we took over ChatGPT accounts",
-        "points": 365
-      }
-    },
-    "cursor": {
-      "points": 1493,
-      "stories": 5,
-      "top": {
-        "id": "50300683",
-        "title": "Backdoor in Claude Code for VS Code extension on the Cursor Marketplace",
-        "points": 1014
-      }
-    },
-    "meta-ai": {
-      "points": 1362,
-      "stories": 8,
-      "top": {
-        "id": "50107379",
-        "title": "Muse Spark Open",
-        "points": 922
+        "id": "50385272",
+        "title": "Claude Code sends your email address to websites",
+        "points": 1616
       }
     },
     "wiz": {
-      "points": 1077,
-      "stories": 8,
+      "points": 1898,
+      "stories": 4,
       "top": {
-        "id": "50180836",
-        "title": "PHP2Shell: AI uncovers critical RCE in PHP",
-        "points": 455
-      }
-    },
-    "openai-codex": {
-      "points": 1056,
-      "stories": 13,
-      "top": {
-        "id": "50352757",
-        "title": "OpenAI seems to be silently re-enabling model training on Codex chats",
-        "points": 535
+        "id": "50547374",
+        "title": "Unauthenticated remote code execution in Nginx",
+        "points": 1521
       }
     },
     "kagi": {
-      "points": 886,
-      "stories": 2,
+      "points": 1511,
+      "stories": 5,
       "top": {
         "id": "50383740",
         "title": "Search for everyone",
-        "points": 757
-      }
-    },
-    "deepseek-coder": {
-      "points": 617,
-      "stories": 3,
-      "top": {
-        "id": "50138531",
-        "title": "DeepSeek search and fetch – $0.75 per 1000 successful requests",
-        "points": 607
-      }
-    },
-    "openrouter": {
-      "points": 590,
-      "stories": 10,
-      "top": {
-        "id": "50129121",
-        "title": "DeepSeek: DeepSeek v4.1 Flash 1017",
-        "points": 520
+        "points": 759
       }
     },
     "google-antigravity": {
-      "points": 503,
-      "stories": 4,
+      "points": 1446,
+      "stories": 10,
       "top": {
-        "id": "50472260",
-        "title": "Gemini 4 Hydrogen and Orchestrator",
-        "points": 491
-      }
-    },
-    "cerebras": {
-      "points": 379,
-      "stories": 5,
-      "top": {
-        "id": "50227356",
-        "title": "Cerebras Deploys Trillion-Parameter AI Models",
-        "points": 368
-      }
-    },
-    "krea-ai": {
-      "points": 365,
-      "stories": 3,
-      "top": {
-        "id": "50105648",
-        "title": "Krea 3 – An image model built for editing at scale",
-        "points": 353
-      }
-    },
-    "krea": {
-      "points": 365,
-      "stories": 3,
-      "top": {
-        "id": "50105648",
-        "title": "Krea 3 – An image model built for editing at scale",
-        "points": 353
-      }
-    },
-    "cohere-command": {
-      "points": 338,
-      "stories": 2,
-      "top": {
-        "id": "50246658",
-        "title": "Concerning behavior from a popular open-weight AI model",
-        "points": 337
-      }
-    },
-    "cohere": {
-      "points": 338,
-      "stories": 2,
-      "top": {
-        "id": "50246658",
-        "title": "Concerning behavior from a popular open-weight AI model",
-        "points": 337
-      }
-    },
-    "arc-browser": {
-      "points": 317,
-      "stories": 3,
-      "top": {
-        "id": "50197601",
-        "title": "A farewell to Arc browser",
-        "points": 287
-      }
-    },
-    "arc-search": {
-      "points": 317,
-      "stories": 3,
-      "top": {
-        "id": "50197601",
-        "title": "A farewell to Arc browser",
-        "points": 287
+        "id": "50686688",
+        "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+        "points": 664
       }
     },
     "perplexity-ai": {
-      "points": 149,
-      "stories": 19,
+      "points": 1183,
+      "stories": 22,
       "top": {
-        "id": "50395866",
-        "title": "Perplexity launches AI agents for work",
-        "points": 64
+        "id": "50601525",
+        "title": "Perplexity and Intelligence",
+        "points": 724
       }
     },
-    "perplexity": {
-      "points": 134,
-      "stories": 17,
+    "lovable": {
+      "points": 1090,
+      "stories": 6,
       "top": {
-        "id": "50395866",
-        "title": "Perplexity launches AI agents for work",
-        "points": 64
+        "id": "50499017",
+        "title": "Lovable apps expose passport details and more than 200K private messages",
+        "points": 1011
       }
     },
-    "hugging-face": {
-      "points": 124,
-      "stories": 5,
+    "openai-codex": {
+      "points": 1083,
+      "stories": 8,
       "top": {
-        "id": "50326727",
-        "title": "Anthropic's Mythos-class model allegedly leaked on Hugging Face",
-        "points": 46
+        "id": "50352757",
+        "title": "OpenAI seems to be silently re-enabling model training on Codex chats",
+        "points": 536
+      }
+    },
+    "deepseek-chat": {
+      "points": 911,
+      "stories": 11,
+      "top": {
+        "id": "50411961",
+        "title": "Llama-modchip: 284B DeepSeek on 64GB RAM, no GPU",
+        "points": 487
+      }
+    },
+    "kimi": {
+      "points": 831,
+      "stories": 2,
+      "top": {
+        "id": "50366999",
+        "title": "Kimi K3.1 Pro model weights are out",
+        "points": 641
+      }
+    },
+    "openrouter": {
+      "points": 794,
+      "stories": 13,
+      "top": {
+        "id": "50652184",
+        "title": "Moat: OpenRouter replacement",
+        "points": 327
       }
     },
     "grok": {
-      "points": 110,
-      "stories": 10,
+      "points": 635,
+      "stories": 14,
       "top": {
-        "id": "50169169",
-        "title": "Whoops: Grok Bot Spills Tech CEO's Bank Data in Public Slack",
-        "points": 36
+        "id": "50670855",
+        "title": "States sue SpaceX to stop Grok from generating child sex images, revenge porn",
+        "points": 466
+      }
+    },
+    "chatgpt": {
+      "points": 604,
+      "stories": 14,
+      "top": {
+        "id": "50422628",
+        "title": "ChatGPT Desktop forwards your SSH agent to remote machines",
+        "points": 222
+      }
+    },
+    "hugging-face": {
+      "points": 403,
+      "stories": 5,
+      "top": {
+        "id": "50676752",
+        "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
+        "points": 323
+      }
+    },
+    "meta-ai": {
+      "points": 369,
+      "stories": 6,
+      "top": {
+        "id": "50429024",
+        "title": "Muse Ember: Our smallest, most efficient model",
+        "points": 334
+      }
+    },
+    "perplexity": {
+      "points": 245,
+      "stories": 19,
+      "top": {
+        "id": "50488464",
+        "title": "Perplexity Decider v1.3: Training, eval, and use cases",
+        "points": 147
+      }
+    },
+    "devin-cognition": {
+      "points": 131,
+      "stories": 1,
+      "top": {
+        "id": "50581403",
+        "title": "Show HN: OpenComputer – an open source alternative to Devin",
+        "points": 131
+      }
+    },
+    "cerebras": {
+      "points": 126,
+      "stories": 6,
+      "top": {
+        "id": "50540472",
+        "title": "Cerebras Disaggregated Inference",
+        "points": 109
       }
     },
     "replit-agent": {
-      "points": 103,
-      "stories": 4,
+      "points": 109,
+      "stories": 6,
       "top": {
         "id": "50396834",
         "title": "Replit rebuilt its sandbox engine with microVMs",
         "points": 99
       }
     },
-    "cartesia": {
-      "points": 92,
-      "stories": 1,
+    "cursor": {
+      "points": 104,
+      "stories": 6,
       "top": {
-        "id": "50278253",
-        "title": "Scaling Hierarchical Networks",
-        "points": 92
+        "id": "50703930",
+        "title": "Grok Build Instead of Cursor",
+        "points": 40
       }
     },
-    "hex-magic": {
-      "points": 85,
+    "mem": {
+      "points": 79,
       "stories": 1,
       "top": {
-        "id": "50265413",
-        "title": "Hex Raises $100M",
-        "points": 85
+        "id": "50526537",
+        "title": "Mem Is Shutting Down",
+        "points": 79
       }
     },
     "google-ai-studio": {
-      "points": 47,
-      "stories": 6,
+      "points": 72,
+      "stories": 8,
       "top": {
-        "id": "50471455",
-        "title": "Gemini 4 Hydrogen",
-        "points": 21
-      }
-    },
-    "lovable": {
-      "points": 46,
-      "stories": 6,
-      "top": {
-        "id": "50394221",
-        "title": "The Formula for Lovable Cities",
-        "points": 19
-      }
-    },
-    "litellm": {
-      "points": 39,
-      "stories": 6,
-      "top": {
-        "id": "50215317",
-        "title": "The attack chain behind the v1.107.0 LiteLLM release",
-        "points": 19
-      }
-    },
-    "browser": {
-      "points": 23,
-      "stories": 1,
-      "top": {
-        "id": "50112799",
-        "title": "Lightpanda headless browser written in Zig",
+        "id": "50552067",
+        "title": "Gemini 4 Neon",
         "points": 23
       }
     },
-    "skyvern": {
-      "points": 22,
-      "stories": 1,
+    "together-ai": {
+      "points": 58,
+      "stories": 6,
       "top": {
-        "id": "50222826",
-        "title": "Progressive disclosure in agents to make them 2.3x faster",
-        "points": 22
+        "id": "50595816",
+        "title": "Together.ai: Prompt Leakage for Requests",
+        "points": 49
       }
     },
-    "modal": {
-      "points": 20,
-      "stories": 7,
+    "zapier": {
+      "points": 38,
+      "stories": 3,
       "top": {
-        "id": "50122039",
-        "title": "Building Fast Filesystems for VMs",
+        "id": "50643836",
+        "title": "Zapier offers free MCP tool calls until Jan. 5",
+        "points": 32
+      }
+    },
+    "mistral-le-chat": {
+      "points": 37,
+      "stories": 3,
+      "top": {
+        "id": "50533571",
+        "title": "Mistral offers three months of Vibe Pro free in Europe",
+        "points": 20
+      }
+    },
+    "v0": {
+      "points": 37,
+      "stories": 2,
+      "top": {
+        "id": "50548136",
+        "title": "Context-Generic Programming v0.8.0 – Pluggable trait implementations for Rust",
+        "points": 27
+      }
+    },
+    "ollama": {
+      "points": 33,
+      "stories": 2,
+      "top": {
+        "id": "50684551",
+        "title": "Show HN: WebBrain – Open-source browser agent for local LLMs (Ollama, llama.cpp)",
+        "points": 32
+      }
+    },
+    "mistral-ai": {
+      "points": 22,
+      "stories": 4,
+      "top": {
+        "id": "50699993",
+        "title": "Mistral Multimodal Embed (Clipstral)",
+        "points": 10
+      }
+    },
+    "todoist": {
+      "points": 22,
+      "stories": 3,
+      "top": {
+        "id": "50633882",
+        "title": "Todoist Security incident in November 2026",
         "points": 11
+      }
+    },
+    "nous-hermes": {
+      "points": 20,
+      "stories": 3,
+      "top": {
+        "id": "50402369",
+        "title": "Arete-27B: Qwen3.8-27B, post-trained to reinforce Western values",
+        "points": 14
       }
     },
     "notion-ai": {
@@ -336,76 +291,40 @@
         "points": 19
       }
     },
-    "ollama": {
-      "points": 19,
-      "stories": 2,
-      "top": {
-        "id": "50176129",
-        "title": "Nexus-CLI – Pure Go Bridge to DeepSeek R1/V3 with Claude Code and Ollama Support",
-        "points": 15
-      }
-    },
-    "llamaindex-agents": {
-      "points": 18,
+    "crowdstrike-falcon": {
+      "points": 17,
       "stories": 3,
       "top": {
-        "id": "50198352",
-        "title": "OCRia-1: A new SOTA 4B document parser",
-        "points": 14
-      }
-    },
-    "llamaindex": {
-      "points": 18,
-      "stories": 3,
-      "top": {
-        "id": "50198352",
-        "title": "OCRia-1: A new SOTA 4B document parser",
-        "points": 14
-      }
-    },
-    "nous-hermes": {
-      "points": 18,
-      "stories": 2,
-      "top": {
-        "id": "50402369",
-        "title": "Arete-27B: Qwen3.8-27B, post-trained to reinforce Western values",
-        "points": 13
-      }
-    },
-    "v0": {
-      "points": 15,
-      "stories": 1,
-      "top": {
-        "id": "50174317",
-        "title": "LabRobotBench v0.1: Benchmarking wet lab robotics",
-        "points": 15
+        "id": "50610097",
+        "title": "CrowdStrike to Acquire Zscaler for $43.9B",
+        "points": 12
       }
     },
     "baseten": {
       "points": 14,
-      "stories": 3,
-      "top": {
-        "id": "50184557",
-        "title": "Base Labs releases top-ranked decision models mammoth-1 and and elephant-1",
-        "points": 12
-      }
-    },
-    "kapwing": {
-      "points": 14,
-      "stories": 3,
-      "top": {
-        "id": "50122324",
-        "title": "Show HN: Camera Controls and Motion for AI Video Prompts",
-        "points": 11
-      }
-    },
-    "chroma": {
-      "points": 12,
       "stories": 2,
       "top": {
-        "id": "50212256",
-        "title": "Chroma Is Joining Replit",
-        "points": 9
+        "id": "50512233",
+        "title": "The efficient frontier of LLM inference",
+        "points": 13
+      }
+    },
+    "jetbrains-ai-assistant": {
+      "points": 13,
+      "stories": 4,
+      "top": {
+        "id": "50547370",
+        "title": "AI models hate Python and love PHP: we asked 12 of them 1,200 times",
+        "points": 5
+      }
+    },
+    "midjourney": {
+      "points": 13,
+      "stories": 1,
+      "top": {
+        "id": "50633280",
+        "title": "Ask HN: What Happened to Midjourney?",
+        "points": 13
       }
     },
     "coderabbit": {
@@ -417,6 +336,24 @@
         "points": 5
       }
     },
+    "krea-ai": {
+      "points": 12,
+      "stories": 2,
+      "top": {
+        "id": "50359051",
+        "title": "Krea 3 Technical Report",
+        "points": 9
+      }
+    },
+    "krea": {
+      "points": 12,
+      "stories": 2,
+      "top": {
+        "id": "50359051",
+        "title": "Krea 3 Technical Report",
+        "points": 9
+      }
+    },
     "fireworks-ai": {
       "points": 11,
       "stories": 4,
@@ -426,58 +363,40 @@
         "points": 7
       }
     },
-    "openclaw": {
+    "supabase": {
       "points": 10,
-      "stories": 2,
+      "stories": 1,
       "top": {
-        "id": "50201606",
-        "title": "OpenClaw creator says he spent $10M in tokens last month",
+        "id": "50526110",
+        "title": "Show HN: Free weekly backups for Supabase Free projects (pg_dump to R2)",
+        "points": 10
+      }
+    },
+    "airbyte": {
+      "points": 9,
+      "stories": 3,
+      "top": {
+        "id": "50537552",
+        "title": "Airbyte has identified a security incident",
+        "points": 6
+      }
+    },
+    "langgraph": {
+      "points": 9,
+      "stories": 1,
+      "top": {
+        "id": "50622623",
+        "title": "Show HN: Agent-first-browse – Web automation with delta snapshots and LangGraph",
         "points": 9
       }
     },
-    "together-ai": {
-      "points": 9,
-      "stories": 5,
-      "top": {
-        "id": "50423701",
-        "title": "Together Compiler: Continual Compilation for AI Inference",
-        "points": 3
-      }
-    },
-    "amp": {
+    "deepseek-coder": {
       "points": 8,
-      "stories": 5,
-      "top": {
-        "id": "50395786",
-        "title": "Culture Stops Slop",
-        "points": 3
-      }
-    },
-    "character-ai": {
-      "points": 7,
-      "stories": 1,
-      "top": {
-        "id": "50156383",
-        "title": "Disney found a way to buy Character.AI without buying its lawsuits",
-        "points": 7
-      }
-    },
-    "check-point-infinity": {
-      "points": 7,
       "stories": 2,
       "top": {
-        "id": "50289433",
-        "title": "Cohere's Qwen Story: Looks more like model jaggedness",
+        "id": "50500577",
+        "title": "DeepSeek releases chat, web tools API",
         "points": 5
-      }
-    },
-    "ifttt": {
-      "points": 7,
-      "stories": 2,
-      "top": {
-        "id": "50308597",
-        "title": "Put AI to Work for You",
-        "points": 4
       }
     },
     "launch-hn-extend-turn-your-messiest-documents-into-data": {
@@ -489,66 +408,84 @@
         "points": 4
       }
     },
-    "elliptic": {
-      "points": 6,
-      "stories": 2,
-      "top": {
-        "id": "50304607",
-        "title": "The largest theft in history: DPRK behind the $6.4B Binance hack",
-        "points": 4
-      }
-    },
-    "github-copilot": {
-      "points": 6,
+    "magi-1": {
+      "points": 7,
       "stories": 1,
       "top": {
-        "id": "50299030",
-        "title": "GitHub Copilot Fusion orchestrates between models at half the cost",
-        "points": 6
+        "id": "50683698",
+        "title": "Magi-2: A 480B Frontier Video Generation Model",
+        "points": 7
       }
     },
-    "ramp": {
+    "sierra": {
       "points": 6,
       "stories": 3,
       "top": {
-        "id": "50150949",
-        "title": "Elixir at Ramp",
+        "id": "50528123",
+        "title": "Releasing Personal Agent Protocol 1.0",
         "points": 3
       }
     },
-    "raycast": {
-      "points": 6,
-      "stories": 2,
-      "top": {
-        "id": "50313818",
-        "title": "Power of Raycast, Now on iOS",
-        "points": 3
-      }
-    },
-    "zapier": {
-      "points": 6,
-      "stories": 2,
-      "top": {
-        "id": "50392829",
-        "title": "What we learned by watching Claude read Zapier.com",
-        "points": 4
-      }
-    },
-    "jetbrains-ai-assistant": {
+    "amp": {
       "points": 5,
       "stories": 3,
       "top": {
-        "id": "50453129",
-        "title": "JetBrains Air: Run and review coding agents inside the IDE",
+        "id": "50395786",
+        "title": "Culture Stops Slop",
+        "points": 3
+      }
+    },
+    "elevenlabs": {
+      "points": 5,
+      "stories": 3,
+      "top": {
+        "id": "50457165",
+        "title": "Scribe v3 and v3 Live",
         "points": 2
       }
     },
-    "crowdstrike-falcon": {
+    "langfuse": {
+      "points": 5,
+      "stories": 3,
+      "top": {
+        "id": "50572152",
+        "title": "Being a designer in an AI-forward team",
+        "points": 3
+      }
+    },
+    "pinecone": {
+      "points": 5,
+      "stories": 2,
+      "top": {
+        "id": "50706840",
+        "title": "Migrating 77 managed Postgres databases to FoundationDB without stopping writes",
+        "points": 4
+      }
+    },
+    "synthesia-ai-avatars": {
+      "points": 5,
+      "stories": 2,
+      "top": {
+        "id": "50712981",
+        "title": "Optimizing Video Diffusion Models by Utilizing End-to-End NVFP4 Inference",
+        "points": 4
+      }
+    },
+    "synthesia": {
+      "points": 5,
+      "stories": 2,
+      "top": {
+        "id": "50712981",
+        "title": "Optimizing Video Diffusion Models by Utilizing End-to-End NVFP4 Inference",
+        "points": 4
+      }
+    },
+    "google-pair": {
       "points": 4,
       "stories": 2,
       "top": {
-        "id": "50305744",
-        "title": "CrowdStrike: Vapor Panda ran intrusions with DeepSeek-based agents",
+        "id": "50598516",
+        "title": "Can a Model Be Differentially Private and Fair? – Pair Explorables with Google",
         "points": 3
       }
     },
@@ -561,13 +498,40 @@
         "points": 3
       }
     },
-    "n8n": {
+    "llamaindex-agents": {
       "points": 4,
       "stories": 2,
       "top": {
-        "id": "50453875",
-        "title": "Nod – open-source personal agent with its own computer",
+        "id": "50355821",
+        "title": "The Inference Stack Behind OCRia",
         "points": 2
+      }
+    },
+    "llamaindex": {
+      "points": 4,
+      "stories": 2,
+      "top": {
+        "id": "50355821",
+        "title": "The Inference Stack Behind OCRia",
+        "points": 2
+      }
+    },
+    "lm-studio": {
+      "points": 4,
+      "stories": 1,
+      "top": {
+        "id": "50524142",
+        "title": "Agent remote control in LM Studio Bionic",
+        "points": 4
+      }
+    },
+    "openclaw": {
+      "points": 4,
+      "stories": 2,
+      "top": {
+        "id": "50639601",
+        "title": "OpenClaw Introduces ShellBench, the benchmark for real-world tasks",
+        "points": 3
       }
     },
     "photoroom": {
@@ -579,22 +543,13 @@
         "points": 4
       }
     },
-    "sierra": {
-      "points": 4,
-      "stories": 1,
+    "check-point-infinity": {
+      "points": 3,
+      "stories": 2,
       "top": {
-        "id": "50190034",
-        "title": "Personal Agent Protocol",
-        "points": 4
-      }
-    },
-    "supabase": {
-      "points": 4,
-      "stories": 1,
-      "top": {
-        "id": "50312393",
-        "title": "Supabase Compute",
-        "points": 4
+        "id": "50409687",
+        "title": "AI agents stole 190k gaming credentials for under $400 in model costs",
+        "points": 2
       }
     },
     "cloudflare-workers-ai": {
@@ -615,21 +570,48 @@
         "points": 2
       }
     },
-    "elevenlabs": {
+    "daytona": {
       "points": 3,
       "stories": 2,
       "top": {
-        "id": "50457165",
-        "title": "Scribe v3 and v3 Live",
+        "id": "50549673",
+        "title": "One Reward, Three OSes: Building Cross-OS RL",
         "points": 2
       }
     },
-    "taskade": {
+    "firecrawl": {
       "points": 3,
       "stories": 1,
       "top": {
-        "id": "50130795",
-        "title": "History of Spreadsheets (2026): VisiCalc to Taskade Genesis",
+        "id": "50713881",
+        "title": "Firecrawl Local",
+        "points": 3
+      }
+    },
+    "kapwing": {
+      "points": 3,
+      "stories": 2,
+      "top": {
+        "id": "50387212",
+        "title": "Problems to Avoid When Building an Agentic Landing Page Translation System",
+        "points": 2
+      }
+    },
+    "litellm": {
+      "points": 3,
+      "stories": 1,
+      "top": {
+        "id": "50459250",
+        "title": "LiteLLM rewrote its Router in Rust",
+        "points": 3
+      }
+    },
+    "ragflow": {
+      "points": 3,
+      "stories": 1,
+      "top": {
+        "id": "50516016",
+        "title": "Rewriting a Million Lines of Code in Go: The RAGFlow 1.0 Rebuild",
         "points": 3
       }
     },
@@ -642,48 +624,21 @@
         "points": 2
       }
     },
-    "clay": {
+    "elliptic": {
       "points": 2,
       "stories": 1,
       "top": {
-        "id": "50143643",
-        "title": "Why Clay Has an AI Writing Policy",
+        "id": "50362351",
+        "title": "How North Korea is laundering the $6.4B stolen from Binance",
         "points": 2
       }
     },
-    "deepgram": {
+    "harvey": {
       "points": 2,
       "stories": 1,
       "top": {
-        "id": "50290188",
-        "title": "Deepgram is acquiring Daily, makers of Pipecat",
-        "points": 2
-      }
-    },
-    "dia": {
-      "points": 2,
-      "stories": 1,
-      "top": {
-        "id": "50199891",
-        "title": "Dia Browser, by the Creators of Arc",
-        "points": 2
-      }
-    },
-    "exa": {
-      "points": 2,
-      "stories": 2,
-      "top": {
-        "id": "50160981",
-        "title": "Exa 3.0",
-        "points": 1
-      }
-    },
-    "firecrawl": {
-      "points": 2,
-      "stories": 1,
-      "top": {
-        "id": "50209245",
-        "title": "Firecrawl Government and Legal Index",
+        "id": "50649630",
+        "title": "Pushing the US Open-Weight Frontier",
         "points": 2
       }
     },
@@ -696,48 +651,57 @@
         "points": 2
       }
     },
-    "pika-labs": {
-      "points": 2,
-      "stories": 2,
-      "top": {
-        "id": "50315984",
-        "title": "Pika H3 Flex Technical Deep Dive",
-        "points": 1
-      }
-    },
-    "pika": {
-      "points": 2,
-      "stories": 2,
-      "top": {
-        "id": "50315984",
-        "title": "Pika H3 Flex Technical Deep Dive",
-        "points": 1
-      }
-    },
-    "prezi-ai": {
+    "n8n": {
       "points": 2,
       "stories": 1,
       "top": {
-        "id": "50269898",
-        "title": "Soda Honey Boost ReviEwS (2026): We Tried It My Honest Review",
+        "id": "50453875",
+        "title": "Nod – open-source personal agent with its own computer",
         "points": 2
       }
     },
-    "assembly-ai": {
-      "points": 1,
+    "obsidian-ai": {
+      "points": 2,
       "stories": 1,
       "top": {
-        "id": "50277116",
-        "title": "TTS-1 from AssemblyAI – Frontier voice at $15/M chars",
+        "id": "50522983",
+        "title": "Show HN: Annotations for Your Obsidian Notes",
+        "points": 2
+      }
+    },
+    "obsidian-with-ai-plugins": {
+      "points": 2,
+      "stories": 1,
+      "top": {
+        "id": "50522983",
+        "title": "Show HN: Annotations for Your Obsidian Notes",
+        "points": 2
+      }
+    },
+    "obsidian": {
+      "points": 2,
+      "stories": 1,
+      "top": {
+        "id": "50522983",
+        "title": "Show HN: Annotations for Your Obsidian Notes",
+        "points": 2
+      }
+    },
+    "suno": {
+      "points": 2,
+      "stories": 2,
+      "top": {
+        "id": "50556990",
+        "title": "Suno MCP",
         "points": 1
       }
     },
-    "assemblyai": {
+    "algolia": {
       "points": 1,
       "stories": 1,
       "top": {
-        "id": "50277116",
-        "title": "TTS-1 from AssemblyAI – Frontier voice at $15/M chars",
+        "id": "50653375",
+        "title": "Algolia live Black Friday search traffic",
         "points": 1
       }
     },
@@ -750,6 +714,15 @@
         "points": 1
       }
     },
+    "browserbase": {
+      "points": 1,
+      "stories": 1,
+      "top": {
+        "id": "50552268",
+        "title": "How we use agents to patch and deploy 40M lines of Chromium code in < 1 day",
+        "points": 1
+      }
+    },
     "cube": {
       "points": 1,
       "stories": 1,
@@ -759,57 +732,21 @@
         "points": 1
       }
     },
-    "duolingo-max": {
+    "inworld-ai": {
       "points": 1,
       "stories": 1,
       "top": {
-        "id": "50212595",
-        "title": "How we created Chess Game Review: What's a key moment?",
+        "id": "50557609",
+        "title": "Inworld TTS looks not bad at all",
         "points": 1
       }
     },
-    "luma-ai": {
+    "open-webui": {
       "points": 1,
       "stories": 1,
       "top": {
-        "id": "50162371",
-        "title": "Marble: Exact sequence parallelism for packed multimodal masks",
-        "points": 1
-      }
-    },
-    "obsidian-ai": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50247820",
-        "title": "A cinematic 3D graph view for Obsidian",
-        "points": 1
-      }
-    },
-    "obsidian-with-ai-plugins": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50247820",
-        "title": "A cinematic 3D graph view for Obsidian",
-        "points": 1
-      }
-    },
-    "obsidian": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50247820",
-        "title": "A cinematic 3D graph view for Obsidian",
-        "points": 1
-      }
-    },
-    "openspec": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50325125",
-        "title": "An Early Beta of OpenSpec Desktop",
+        "id": "50543563",
+        "title": "Open WebUI – Open Terminal: A Computer for Your AI Agents",
         "points": 1
       }
     },
@@ -822,58 +759,600 @@
         "points": 1
       }
     },
-    "superwhisper": {
+    "veed-io": {
       "points": 1,
       "stories": 1,
       "top": {
-        "id": "50155998",
-        "title": "A meeting tool where your data isn't the product",
+        "id": "50561791",
+        "title": "World's first agentic video editor that understands taste",
         "points": 1
       }
-    },
-    "synthesia-ai-avatars": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50379794",
-        "title": "Agentic Security Engineering",
-        "points": 1
-      }
-    },
-    "synthesia": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50379794",
-        "title": "Agentic Security Engineering",
-        "points": 1
-      }
-    },
-    "tally": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50247806",
-        "title": "Survey: What do you use to manage your cap table?",
-        "points": 1
-      }
-    },
-    "tella": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50312892",
-        "title": "Squarespace Forma- The Loveable and Vercel killer is here",
-        "points": 1
-      }
-    },
-    "unstructured": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50211236",
-        "title": "Unstructured's New Models Outparse GPT-6, Claude and Gemini",
-        "points": 1
+    }
+  },
+  "previous": {
+    "updatedAt": "2026-11-13",
+    "tools": {
+      "claude": {
+        "points": 16581,
+        "top": {
+          "id": "50385272"
+        }
+      },
+      "claude-code": {
+        "points": 7408,
+        "top": {
+          "id": "50385272"
+        }
+      },
+      "deepseek-chat": {
+        "points": 6015,
+        "top": {
+          "id": "50163277"
+        }
+      },
+      "gemini": {
+        "points": 5511,
+        "top": {
+          "id": "50276792"
+        }
+      },
+      "mistral-ai": {
+        "points": 3492,
+        "top": {
+          "id": "50289418"
+        }
+      },
+      "mistral-le-chat": {
+        "points": 3055,
+        "top": {
+          "id": "50289418"
+        }
+      },
+      "kimi": {
+        "points": 1978,
+        "top": {
+          "id": "50212065"
+        }
+      },
+      "chatgpt": {
+        "points": 1904,
+        "top": {
+          "id": "50314699"
+        }
+      },
+      "cursor": {
+        "points": 1493,
+        "top": {
+          "id": "50300683"
+        }
+      },
+      "meta-ai": {
+        "points": 1362,
+        "top": {
+          "id": "50107379"
+        }
+      },
+      "wiz": {
+        "points": 1077,
+        "top": {
+          "id": "50180836"
+        }
+      },
+      "openai-codex": {
+        "points": 1056,
+        "top": {
+          "id": "50352757"
+        }
+      },
+      "kagi": {
+        "points": 886,
+        "top": {
+          "id": "50383740"
+        }
+      },
+      "deepseek-coder": {
+        "points": 617,
+        "top": {
+          "id": "50138531"
+        }
+      },
+      "openrouter": {
+        "points": 590,
+        "top": {
+          "id": "50129121"
+        }
+      },
+      "google-antigravity": {
+        "points": 503,
+        "top": {
+          "id": "50472260"
+        }
+      },
+      "cerebras": {
+        "points": 379,
+        "top": {
+          "id": "50227356"
+        }
+      },
+      "krea-ai": {
+        "points": 365,
+        "top": {
+          "id": "50105648"
+        }
+      },
+      "krea": {
+        "points": 365,
+        "top": {
+          "id": "50105648"
+        }
+      },
+      "cohere-command": {
+        "points": 338,
+        "top": {
+          "id": "50246658"
+        }
+      },
+      "cohere": {
+        "points": 338,
+        "top": {
+          "id": "50246658"
+        }
+      },
+      "arc-browser": {
+        "points": 317,
+        "top": {
+          "id": "50197601"
+        }
+      },
+      "arc-search": {
+        "points": 317,
+        "top": {
+          "id": "50197601"
+        }
+      },
+      "perplexity-ai": {
+        "points": 149,
+        "top": {
+          "id": "50395866"
+        }
+      },
+      "perplexity": {
+        "points": 134,
+        "top": {
+          "id": "50395866"
+        }
+      },
+      "hugging-face": {
+        "points": 124,
+        "top": {
+          "id": "50326727"
+        }
+      },
+      "grok": {
+        "points": 110,
+        "top": {
+          "id": "50169169"
+        }
+      },
+      "replit-agent": {
+        "points": 103,
+        "top": {
+          "id": "50396834"
+        }
+      },
+      "cartesia": {
+        "points": 92,
+        "top": {
+          "id": "50278253"
+        }
+      },
+      "hex-magic": {
+        "points": 85,
+        "top": {
+          "id": "50265413"
+        }
+      },
+      "google-ai-studio": {
+        "points": 47,
+        "top": {
+          "id": "50471455"
+        }
+      },
+      "lovable": {
+        "points": 46,
+        "top": {
+          "id": "50394221"
+        }
+      },
+      "litellm": {
+        "points": 39,
+        "top": {
+          "id": "50215317"
+        }
+      },
+      "browser": {
+        "points": 23,
+        "top": {
+          "id": "50112799"
+        }
+      },
+      "skyvern": {
+        "points": 22,
+        "top": {
+          "id": "50222826"
+        }
+      },
+      "modal": {
+        "points": 20,
+        "top": {
+          "id": "50122039"
+        }
+      },
+      "notion-ai": {
+        "points": 19,
+        "top": {
+          "id": "50436636"
+        }
+      },
+      "ollama": {
+        "points": 19,
+        "top": {
+          "id": "50176129"
+        }
+      },
+      "llamaindex-agents": {
+        "points": 18,
+        "top": {
+          "id": "50198352"
+        }
+      },
+      "llamaindex": {
+        "points": 18,
+        "top": {
+          "id": "50198352"
+        }
+      },
+      "nous-hermes": {
+        "points": 18,
+        "top": {
+          "id": "50402369"
+        }
+      },
+      "v0": {
+        "points": 15,
+        "top": {
+          "id": "50174317"
+        }
+      },
+      "baseten": {
+        "points": 14,
+        "top": {
+          "id": "50184557"
+        }
+      },
+      "kapwing": {
+        "points": 14,
+        "top": {
+          "id": "50122324"
+        }
+      },
+      "chroma": {
+        "points": 12,
+        "top": {
+          "id": "50212256"
+        }
+      },
+      "coderabbit": {
+        "points": 12,
+        "top": {
+          "id": "50373157"
+        }
+      },
+      "fireworks-ai": {
+        "points": 11,
+        "top": {
+          "id": "50430799"
+        }
+      },
+      "openclaw": {
+        "points": 10,
+        "top": {
+          "id": "50201606"
+        }
+      },
+      "together-ai": {
+        "points": 9,
+        "top": {
+          "id": "50423701"
+        }
+      },
+      "amp": {
+        "points": 8,
+        "top": {
+          "id": "50395786"
+        }
+      },
+      "character-ai": {
+        "points": 7,
+        "top": {
+          "id": "50156383"
+        }
+      },
+      "check-point-infinity": {
+        "points": 7,
+        "top": {
+          "id": "50289433"
+        }
+      },
+      "ifttt": {
+        "points": 7,
+        "top": {
+          "id": "50308597"
+        }
+      },
+      "launch-hn-extend-turn-your-messiest-documents-into-data": {
+        "points": 7,
+        "top": {
+          "id": "50428829"
+        }
+      },
+      "elliptic": {
+        "points": 6,
+        "top": {
+          "id": "50304607"
+        }
+      },
+      "github-copilot": {
+        "points": 6,
+        "top": {
+          "id": "50299030"
+        }
+      },
+      "ramp": {
+        "points": 6,
+        "top": {
+          "id": "50150949"
+        }
+      },
+      "raycast": {
+        "points": 6,
+        "top": {
+          "id": "50313818"
+        }
+      },
+      "zapier": {
+        "points": 6,
+        "top": {
+          "id": "50392829"
+        }
+      },
+      "jetbrains-ai-assistant": {
+        "points": 5,
+        "top": {
+          "id": "50453129"
+        }
+      },
+      "crowdstrike-falcon": {
+        "points": 4,
+        "top": {
+          "id": "50305744"
+        }
+      },
+      "kiro": {
+        "points": 4,
+        "top": {
+          "id": "50365702"
+        }
+      },
+      "n8n": {
+        "points": 4,
+        "top": {
+          "id": "50453875"
+        }
+      },
+      "photoroom": {
+        "points": 4,
+        "top": {
+          "id": "50424525"
+        }
+      },
+      "sierra": {
+        "points": 4,
+        "top": {
+          "id": "50190034"
+        }
+      },
+      "supabase": {
+        "points": 4,
+        "top": {
+          "id": "50312393"
+        }
+      },
+      "cloudflare-workers-ai": {
+        "points": 3,
+        "top": {
+          "id": "50471737"
+        }
+      },
+      "comfyui": {
+        "points": 3,
+        "top": {
+          "id": "50360704"
+        }
+      },
+      "elevenlabs": {
+        "points": 3,
+        "top": {
+          "id": "50457165"
+        }
+      },
+      "taskade": {
+        "points": 3,
+        "top": {
+          "id": "50130795"
+        }
+      },
+      "calendly": {
+        "points": 2,
+        "top": {
+          "id": "50410816"
+        }
+      },
+      "clay": {
+        "points": 2,
+        "top": {
+          "id": "50143643"
+        }
+      },
+      "deepgram": {
+        "points": 2,
+        "top": {
+          "id": "50290188"
+        }
+      },
+      "dia": {
+        "points": 2,
+        "top": {
+          "id": "50199891"
+        }
+      },
+      "exa": {
+        "points": 2,
+        "top": {
+          "id": "50160981"
+        }
+      },
+      "firecrawl": {
+        "points": 2,
+        "top": {
+          "id": "50209245"
+        }
+      },
+      "hume-ai": {
+        "points": 2,
+        "top": {
+          "id": "50339949"
+        }
+      },
+      "pika-labs": {
+        "points": 2,
+        "top": {
+          "id": "50315984"
+        }
+      },
+      "pika": {
+        "points": 2,
+        "top": {
+          "id": "50315984"
+        }
+      },
+      "prezi-ai": {
+        "points": 2,
+        "top": {
+          "id": "50269898"
+        }
+      },
+      "assembly-ai": {
+        "points": 1,
+        "top": {
+          "id": "50277116"
+        }
+      },
+      "assemblyai": {
+        "points": 1,
+        "top": {
+          "id": "50277116"
+        }
+      },
+      "bolt-new": {
+        "points": 1,
+        "top": {
+          "id": "50438262"
+        }
+      },
+      "cube": {
+        "points": 1,
+        "top": {
+          "id": "50338125"
+        }
+      },
+      "duolingo-max": {
+        "points": 1,
+        "top": {
+          "id": "50212595"
+        }
+      },
+      "luma-ai": {
+        "points": 1,
+        "top": {
+          "id": "50162371"
+        }
+      },
+      "obsidian-ai": {
+        "points": 1,
+        "top": {
+          "id": "50247820"
+        }
+      },
+      "obsidian-with-ai-plugins": {
+        "points": 1,
+        "top": {
+          "id": "50247820"
+        }
+      },
+      "obsidian": {
+        "points": 1,
+        "top": {
+          "id": "50247820"
+        }
+      },
+      "openspec": {
+        "points": 1,
+        "top": {
+          "id": "50325125"
+        }
+      },
+      "semantic-scholar": {
+        "points": 1,
+        "top": {
+          "id": "50354547"
+        }
+      },
+      "superwhisper": {
+        "points": 1,
+        "top": {
+          "id": "50155998"
+        }
+      },
+      "synthesia-ai-avatars": {
+        "points": 1,
+        "top": {
+          "id": "50379794"
+        }
+      },
+      "synthesia": {
+        "points": 1,
+        "top": {
+          "id": "50379794"
+        }
+      },
+      "tally": {
+        "points": 1,
+        "top": {
+          "id": "50247806"
+        }
+      },
+      "tella": {
+        "points": 1,
+        "top": {
+          "id": "50312892"
+        }
+      },
+      "unstructured": {
+        "points": 1,
+        "top": {
+          "id": "50211236"
+        }
       }
     }
   }

@@ -297,7 +297,10 @@ const arrowRight = 'm9 18 6-6-6-6';
             <ul class="mt-5 space-y-2 text-sm text-ink-700 dark:text-ink-200">
               {issue.news.slice(0, 3).map((item) => <li class="flex gap-2"><span class="pulse-dot" aria-hidden="true"></span><span class="min-w-0 truncate">{item.title}</span></li>)}
             </ul>
-            <a href={`/weekly/${issue.slug}/`} class="btn-secondary mt-6">Read the issue</a>
+            <p class="mt-6 flex flex-wrap items-center gap-4">
+              <a href={`/weekly/${issue.slug}/`} class="btn-secondary">Read the issue</a>
+              {weeklyIssues.length > 1 && <a href="/weekly/" class="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">Previous weeks</a>}
+            </p>
           </div>
           <div><NewsletterForm id="home-email" /></div>
         </div>

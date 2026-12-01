@@ -5,13 +5,15 @@
 //
 // News: the AI stories with the most points on Hacker News in the last 7 days, each linked to its source.
 // Tools: the catalog tools discussed most (from src/data/trends.json; run scripts/trends.mjs first).
+// TRENDS_FILE=<path> reads the tool ranking from another file, so the weekly workflow can use fresh
+// numbers without changing the published Trending page.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { ROOT, readTools, hostOf } from './lib/catalog.mjs';
+import { search as hnSearch } from './lib/hn.mjs';
 
 const DIR = join(ROOT, 'src/data/weekly');
-const TRENDS = join(ROOT, 'src/data/trends.json');
-const API = 'https://hn.algolia.com/api/v1/search';
+const TRENDS = process.env.TRENDS_FILE ? resolve(process.env.TRENDS_FILE) : join(ROOT, 'src/data/trends.json');
 const NEWS_COUNT = 8;
 const TOOL_COUNT = 6;
 const MIN_POINTS = 100;
@@ -29,12 +31,7 @@ const AI_TOPIC =
 const QUERIES = ['AI', 'LLM', 'GPT', 'OpenAI', 'Anthropic', 'Claude', 'Gemini', 'model', 'agents'];
 const clean = (s) => String(s ?? '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
 
-const search = async (query) => {
-  const url = `${API}?${new URLSearchParams({ tags: 'story', hitsPerPage: '50', query, numericFilters: `created_at_i>${since},points>=${MIN_POINTS}` })}`;
-  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
-  if (!res.ok) throw new Error(`HN API ${res.status}`);
-  return (await res.json()).hits ?? [];
-};
+const search = (query) => hnSearch({ hitsPerPage: '50', query, numericFilters: `created_at_i>${since},points>=${MIN_POINTS}` });
 
 const hits = new Map();
 for (const query of QUERIES) for (const hit of await search(query)) hits.set(hit.objectID, hit);

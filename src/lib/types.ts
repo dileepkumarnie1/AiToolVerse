@@ -111,6 +111,8 @@ export interface TrendData {
   windowDays: number;
   updatedAt: string;
   tools: Record<string, Trend>;
+  /** The ranking this one replaced, kept to show movement. Absent on the first refresh. */
+  previous?: { updatedAt: string; tools: Record<string, { points: number; top: { id: string } }> };
 }
 
 export interface Comparison {

@@ -2,13 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
 import ToolTile from '../../components/ToolTile';
-import { capabilityById, recentlyAdded, trendOf, trendingTools, trends } from '../../lib/catalog';
+import { capabilityById, recentlyAdded, trendMovement, trendOf, trendingTools, trends } from '../../lib/catalog';
 import { heatLevel, longDate, shortName } from '../../lib/labels';
 
 const ranked = trendingTools(20);
 const top = ranked[0] ? trendOf(ranked[0]).points : 1;
 const added = recentlyAdded(30, 12);
 const updated = longDate(trends.updatedAt);
+
+/** Short label and screen-reader text for a tool's movement since the last refresh. */
+const movement = (move: number | 'new' | undefined) => {
+  if (move === undefined) return undefined;
+  if (move === 'new') return { text: 'New', label: 'New to the list', tone: 'text-brand-700 dark:text-brand-300' };
+  if (move === 0) return { text: '–', label: 'Same place as last time', tone: 'text-ink-400 dark:text-ink-500' };
+  if (move > 0) return { text: `▲${move}`, label: `Up ${move} since last time`, tone: 'text-emerald-600 dark:text-emerald-400' };
+  return { text: `▼${-move}`, label: `Down ${-move} since last time`, tone: 'text-rose-600 dark:text-rose-400' };
+};
 ---
 
 <Base
@@ -18,7 +27,7 @@ const updated = longDate(trends.updatedAt);
   <section class="container-page pt-14">
     <h1 class="heading-lg">Trending now</h1>
     <p class="mt-2 max-w-2xl muted">
-      Ranked by discussion on {trends.source} over the last {trends.windowDays} days. Updated {updated}.{' '}
+      Ranked by discussion on {trends.source} over the last {trends.windowDays} days. Updated {updated}, refreshed every two days.{' '}
       <a href="/about/#trending" class="underline">How this works</a>
     </p>
 
@@ -26,10 +35,19 @@ const updated = longDate(trends.updatedAt);
       {
         ranked.map((t, i) => {
           const trend = trendOf(t);
+          const move = movement(trendMovement(t, i + 1));
           return (
             <li class="glass flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5" data-reveal>
               <div class="flex min-w-0 flex-1 items-center gap-4">
-                <span class="w-8 shrink-0 text-center text-2xl font-semibold tabular-nums text-ink-400 dark:text-ink-500">{i + 1}</span>
+                <span class="flex w-10 shrink-0 flex-col items-center">
+                  <span class="text-2xl font-semibold tabular-nums text-ink-400 dark:text-ink-500">{i + 1}</span>
+                  {move && (
+                    <span class={`text-xs font-semibold tabular-nums ${move.tone}`} title={move.label}>
+                      <span aria-hidden="true">{move.text}</span>
+                      <span class="sr-only">{move.label}</span>
+                    </span>
+                  )}
+                </span>
                 <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} />
                 <div class="min-w-0">
                   <a href={`/tools/${t.slug}/`} class="font-semibold text-ink-950 hover:text-brand-700 dark:text-white dark:hover:text-brand-300">{shortName(t.name)}</a>
