@@ -4,8 +4,8 @@
   "updatedAt": "2026-12-01",
   "tools": {
     "claude": {
-      "points": 15627,
-      "stories": 135,
+      "points": 15673,
+      "stories": 136,
       "top": {
         "id": "50385272",
         "title": "Claude Code sends your email address to websites",
@@ -13,7 +13,7 @@
       }
     },
     "gemini": {
-      "points": 7633,
+      "points": 7636,
       "stories": 39,
       "top": {
         "id": "50552424",
