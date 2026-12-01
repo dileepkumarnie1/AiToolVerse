@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { weeklyIssues } from '../../lib/catalog';
+import { longDate } from '../../lib/labels';
+import type { WeeklyIssue } from '../../lib/types';
+
+const monthOf = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const months = new Map<string, WeeklyIssue[]>();
+for (const issue of weeklyIssues) {
+  const month = monthOf(issue.date);
+  months.set(month, [...(months.get(month) ?? []), issue]);
+}
+---
+
+<Base title="This week in AI: all issues" description="Every issue of This week in AI, the weekly round-up of the AI news people discussed most.">
+  <section class="container-page max-w-4xl pt-14">
+    <nav aria-label="Breadcrumb" class="text-sm muted">
+      <a href="/weekly/" class="hover:text-ink-900 dark:hover:text-white">This week in AI</a>
+    </nav>
+    <h1 class="heading-lg mt-6">All issues</h1>
+    <p class="mt-2 max-w-2xl muted">Every issue so far, newest first.</p>
+
+    {
+      [...months].map(([month, issues]) => (
+        <section class="mt-12" aria-label={month}>
+          <h2 class="eyebrow">{month}</h2>
+          <ol class="mt-4 space-y-2">
+            {issues.map((issue) => (
+              <li>
+                <a href={`/weekly/${issue.slug}/`} class="glass card-hover flex flex-col gap-1 p-4 sm:flex-row sm:items-baseline sm:gap-4">
+                  <span class="shrink-0 text-sm tabular-nums muted">
+                    Issue {issue.number} · <time datetime={issue.date}>{longDate(issue.date)}</time>
+                  </span>
+                  <span class="min-w-0 truncate font-semibold text-ink-950 dark:text-white">{issue.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+    {weeklyIssues.length === 0 && <p class="mt-10 muted">The first issue is on its way.</p>}
+  </section>
+</Base>

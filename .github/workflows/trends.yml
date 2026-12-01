@@ -1,0 +1,50 @@
+name: Trending refresh
+
+# Every two days: recompute the Trending ranking and open (or update) a pull request for review.
+# The repository owner is asked to review it, which sends them an email; replying "approve" to that
+# email publishes it (see auto-merge.yml). Nothing goes live without that approval.
+on:
+  schedule:
+    - cron: '0 3 */2 * *' # 03:00 UTC = 08:30 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: trending-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Rank tools by Hacker News discussion
+        run: npm run trends
+      - name: Check the site still builds
+        run: |
+          npm run validate
+          npx astro build
+      - name: Describe the change for the reviewer
+        run: node scripts/pr-body.mjs trends "$RUNNER_TEMP/body.md"
+      - name: Open pull request for review
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: auto/trending
+          delete-branch: true
+          commit-message: 'Trending: refresh ranking'
+          title: 'Trending now: refreshed ranking for review'
+          body-path: ${{ runner.temp }}/body.md
+          labels: |
+            auto-content
+            trending
+          reviewers: ${{ github.repository_owner }}
+          add-paths: src/data/trends.json

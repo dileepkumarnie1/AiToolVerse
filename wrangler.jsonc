@@ -4,6 +4,13 @@
   "name": "aitoolverse",
   "compatibility_date": "2026-11-01",
   "routes": [{ "pattern": "aitoolverse.ai", "custom_domain": true }],
+  // The site is served only from aitoolverse.ai. Branch builds get preview URLs on workers.dev
+  // (<branch>-aitoolverse.<account>.workers.dev) so pull requests can be checked before merging.
+  "workers_dev": false,
+  "preview_urls": true,
+  // Required by `wrangler preview`, which Workers Builds runs for branch builds. Previews inherit
+  // the settings above; nothing needs overriding.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",

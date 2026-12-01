@@ -1,0 +1,108 @@
+name: Publish approved content
+
+# Publishes an automated Trending or weekly pull request when the repository owner approves it:
+#   - by replying "approve" to GitHub's email (GitHub posts the reply as a comment), or
+#   - by commenting "approve" on the pull request, or
+#   - by approving it in a review.
+# Replying or commenting "reject" closes it without publishing.
+#
+# It only ever acts on pull requests from the auto/trending and auto/weekly branches of this
+# repository that change nothing but src/data/trends.json and src/data/weekly/*.json.
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: publish-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event.sender.login == github.repository_owner &&
+      ((github.event_name == 'issue_comment' && github.event.issue.pull_request) ||
+       (github.event_name == 'pull_request_review' && github.event.review.state == 'approved'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ github.event.issue.number || github.event.pull_request.number }}
+    steps:
+      - name: Read the decision
+        id: decision
+        env:
+          EVENT: ${{ github.event_name }}
+          COMMENT: ${{ github.event.comment.body }}
+        run: |
+          if [ "$EVENT" = "pull_request_review" ]; then
+            action=approve
+          else
+            # The first non-empty line of the comment or email reply, e.g. "Approve." or "/approve".
+            word=$(printf '%s\n' "$COMMENT" | sed -e 's/\r//' | awk 'NF { print; exit }' | tr '[:upper:]' '[:lower:]' | sed -E 's/^[[:space:]]*\/?//; s/[[:space:][:punct:]]*$//')
+            case "$word" in
+              approve|approved|lgtm|publish) action=approve ;;
+              reject|rejected|close) action=reject ;;
+              *) action=none ;;
+            esac
+          fi
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+          echo "Decision: $action"
+
+      - name: Check this is an automated content pull request
+        if: steps.decision.outputs.action != 'none'
+        id: pr
+        run: |
+          info=$(gh pr view "$PR" --json state,isCrossRepository,headRefName,labels,files)
+          state=$(jq -r .state <<<"$info")
+          cross=$(jq -r .isCrossRepository <<<"$info")
+          branch=$(jq -r .headRefName <<<"$info")
+          labelled=$(jq -r '[.labels[].name] | index("auto-content") != null' <<<"$info")
+          others=$(jq -r '[.files[].path | select(. != "src/data/trends.json" and (test("^src/data/weekly/[0-9]{4}-[0-9]{2}-[0-9]{2}\\.json$") | not))] | length' <<<"$info")
+          if [ "$state" != "OPEN" ] || [ "$cross" != "false" ] || [ "$labelled" != "true" ] || [ "$others" != "0" ] \
+             || { [ "$branch" != "auto/trending" ] && [ "$branch" != "auto/weekly" ]; }; then
+            echo "::notice::#$PR is not an open automated content pull request (state=$state branch=$branch labelled=$labelled other-files=$others); nothing to do."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          jq -r '.files[].path' <<<"$info" > "$RUNNER_TEMP/files.txt"
+          echo "ok=true" >> "$GITHUB_OUTPUT"
+
+      - name: Close without publishing
+        if: steps.decision.outputs.action == 'reject' && steps.pr.outputs.ok == 'true'
+        run: gh pr close "$PR" --delete-branch --comment "Closed without publishing, as requested."
+
+      # Validate the pull request's data with the scripts from main, so an edit made before approving
+      # cannot break the live site.
+      - uses: actions/checkout@v7
+        if: steps.decision.outputs.action == 'approve' && steps.pr.outputs.ok == 'true'
+      - uses: actions/setup-node@v7
+        if: steps.decision.outputs.action == 'approve' && steps.pr.outputs.ok == 'true'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check the data builds
+        if: steps.decision.outputs.action == 'approve' && steps.pr.outputs.ok == 'true'
+        run: |
+          git fetch --no-tags origin "pull/$PR/head"
+          xargs git checkout FETCH_HEAD -- < "$RUNNER_TEMP/files.txt"
+          npm ci
+          npm run validate
+          npx astro build
+
+      - name: Publish
+        if: steps.decision.outputs.action == 'approve' && steps.pr.outputs.ok == 'true'
+        run: |
+          gh pr merge "$PR" --squash --delete-branch
+          gh pr comment "$PR" --body "Published. Cloudflare deploys the site from \`main\` in a few minutes."
+
+      - name: Report a failed check
+        if: failure() && steps.decision.outputs.action == 'approve'
+        run: |
+          gh pr comment "$PR" --body "Not published: the data failed validation or the site did not build. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

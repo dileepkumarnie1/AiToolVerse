@@ -1,10 +1,14 @@
-name: Weekly issue and trending refresh
+name: Weekly issue
 
-# Every Monday: refresh the trending data and draft "This week in AI" as a pull request.
-# Nothing is published until a maintainer reviews and merges it.
+# Every Sunday: draft "This week in AI" and open a pull request for review. The repository owner is
+# asked to review it, which sends them an email; replying "approve" to that email publishes it
+# (see auto-merge.yml). A draft that was never approved is replaced by the next Sunday's.
+#
+# The tool ranking is computed fresh for the draft but not committed here: the Trending page has its
+# own pull request (trends.yml), so the two never conflict.
 on:
   schedule:
-    - cron: '30 5 * * 1'
+    - cron: '0 3 * * 0' # Sundays, 03:00 UTC = 08:30 IST
   workflow_dispatch:
 
 permissions:
@@ -18,6 +22,7 @@ concurrency:
 jobs:
   draft:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -25,22 +30,34 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: Refresh trending data
+      - name: Rank tools for the draft
+        # If this fails, the draft uses the published ranking instead.
+        continue-on-error: true
+        env:
+          TRENDS_OUT: ${{ runner.temp }}/trends.json
         run: npm run trends
       - name: Draft this week's issue
-        run: npm run weekly
-      - run: npm run validate
+        id: draft
+        run: |
+          if [ -f "$RUNNER_TEMP/trends.json" ]; then export TRENDS_FILE="$RUNNER_TEMP/trends.json"; fi
+          npm run weekly -- --force
+          echo "file=src/data/weekly/$(date -u +%F).json" >> "$GITHUB_OUTPUT"
+      - name: Check the site still builds
+        run: |
+          npm run validate
+          npx astro build
+      - name: Describe the draft for the reviewer
+        run: node scripts/pr-body.mjs weekly "${{ steps.draft.outputs.file }}" "$RUNNER_TEMP/body.md"
       - name: Open pull request for review
         uses: peter-evans/create-pull-request@v8
         with:
-          branch: weekly/draft
+          branch: auto/weekly
           delete-branch: true
-          commit-message: 'Weekly: draft issue and refresh trending'
+          commit-message: 'Weekly: draft issue'
           title: 'This week in AI: draft for review'
-          body: |
-            Drafted automatically from Hacker News.
-
-            **Before merging:** read `src/data/weekly/<date>.json`, rewrite the title and intro in your own words, and delete any story you do not want to publish. Merging publishes the issue and the refreshed Trending page.
-          add-paths: |
-            src/data/weekly/*.json
-            src/data/trends.json
+          body-path: ${{ runner.temp }}/body.md
+          labels: |
+            auto-content
+            weekly
+          reviewers: ${{ github.repository_owner }}
+          add-paths: src/data/weekly/*.json

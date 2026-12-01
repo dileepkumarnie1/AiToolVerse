@@ -34,21 +34,35 @@ const namedWithin = (short: string, long: string) => short.length >= 4 && new Re
  * The catalog lists some products more than once ("Claude" and "Anthropic Claude"), so an entry is
  * skipped when a higher-ranked one has the same website, the same top story, or its name inside this one's.
  */
-export const trendingTools = (limit = 20) => {
+const rankDistinct = (data: Record<string, { points: number; top: { id: string } }>, limit: number) => {
   const kept: Tool[] = [];
-  const ranked = tools.filter((t) => trends.tools[t.slug]).sort((a, b) => trends.tools[b.slug].points - trends.tools[a.slug].points);
+  const ranked = tools.filter((t) => data[t.slug]).sort((a, b) => data[b.slug].points - data[a.slug].points);
   for (const tool of ranked) {
     if (kept.length >= limit) break;
     const repeat = kept.some(
       (k) =>
         siteKey(k) === siteKey(tool) ||
-        trends.tools[k.slug].top.id === trends.tools[tool.slug].top.id ||
+        data[k.slug].top.id === data[tool.slug].top.id ||
         namedWithin(plainName(k), plainName(tool)) ||
         namedWithin(plainName(tool), plainName(k)),
     );
     if (!repeat) kept.push(tool);
   }
   return kept;
+};
+
+export const trendingTools = (limit = 20) => rankDistinct(trends.tools, limit);
+
+const previousRanks = new Map(rankDistinct(trends.previous?.tools ?? {}, Infinity).map((t, i) => [t.slug, i + 1]));
+
+/**
+ * How a tool's place in the Trending list changed since the ranking this refresh replaced:
+ * places gained (negative when it fell), 'new' when it was not on the list, undefined when there is no earlier ranking.
+ */
+export const trendMovement = (tool: Pick<Tool, 'slug'>, rank: number): number | 'new' | undefined => {
+  if (!trends.previous) return undefined;
+  const before = previousRanks.get(tool.slug);
+  return before === undefined ? 'new' : before - rank;
 };
 
 /** Tools added in the last `days` days. Empty until tools are added after the first catalog import. */
