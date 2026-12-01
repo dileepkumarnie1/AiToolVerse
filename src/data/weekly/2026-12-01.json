@@ -1,0 +1,73 @@
+{
+  "slug": "2026-12-01",
+  "number": 2,
+  "date": "2026-12-01",
+  "title": "This week in AI: 1 December 2026",
+  "intro": "The AI stories people discussed most this week, and the tools at the centre of the conversation.",
+  "news": [
+    {
+      "title": "AI made self-hosting fun again",
+      "url": "https://janlukas.blog/posts/ai-self-hosting",
+      "source": "janlukas.blog",
+      "points": 1175,
+      "discussion": "https://news.ycombinator.com/item?id=50660180"
+    },
+    {
+      "title": "People report Claude sabotages any ML-related projects/tasks",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
+      "source": "reddit.com",
+      "points": 1094,
+      "discussion": "https://news.ycombinator.com/item?id=50698797"
+    },
+    {
+      "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "source": "xinyadu.github.io",
+      "points": 998,
+      "discussion": "https://news.ycombinator.com/item?id=50676390"
+    },
+    {
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "source": "github.com",
+      "points": 919,
+      "discussion": "https://news.ycombinator.com/item?id=50698903"
+    },
+    {
+      "title": "Claude sabotaging ML research tasks?",
+      "url": "https://twitter.com/RealAstropulse/status/2126119408997466389",
+      "source": "twitter.com",
+      "points": 831,
+      "discussion": "https://news.ycombinator.com/item?id=50664325"
+    },
+    {
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "url": "https://cirg.org/statements/1/",
+      "source": "cirg.org",
+      "points": 793,
+      "discussion": "https://news.ycombinator.com/item?id=50707834"
+    },
+    {
+      "title": "Group chat where your AI talks behind your back",
+      "url": "https://construct22.com/",
+      "source": "construct22.com",
+      "points": 745,
+      "discussion": "https://news.ycombinator.com/item?id=50663595"
+    },
+    {
+      "title": "The New York Times warns photographers not to update Photoshop over AI features",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features",
+      "source": "theverge.com",
+      "points": 694,
+      "discussion": "https://news.ycombinator.com/item?id=50647673"
+    }
+  ],
+  "tools": [
+    "claude",
+    "gemini",
+    "wiz",
+    "kagi",
+    "google-antigravity",
+    "perplexity-ai"
+  ]
+}
