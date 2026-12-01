@@ -16,8 +16,9 @@ const longDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', {
 const HOW_TO = [
   '---',
   '### To publish',
-  '- **Approve this pull request** (Review changes → Approve, or one tap in the GitHub mobile app), or comment `approve`.',
-  '- Comment `reject` to close it without publishing.',
+  '- **Reply `approve` to GitHub\'s notification email** for this pull request, or',
+  '- **approve the pull request** on GitHub (Review changes → Approve, one tap in the mobile app), or comment `approve`.',
+  '- Reply or comment `reject` to close it without publishing.',
   '',
   'Approving merges it into `main`, and Cloudflare deploys the site a few minutes later.',
   'The Cloudflare preview of this branch is linked in the checks on this pull request.',
