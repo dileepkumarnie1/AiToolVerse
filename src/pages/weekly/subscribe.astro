@@ -1,0 +1,81 @@
+---
+// How to follow "This week in AI" by RSS. The feed itself (/weekly/rss.xml) is for feed readers;
+// opened in a browser it shows raw XML, so the "Follow by RSS" button links here instead.
+import Base from '../../layouts/Base.astro';
+import { weeklyIssues } from '../../lib/catalog';
+import { longDate } from '../../lib/labels';
+
+const FEED = 'https://aitoolverse.ai/weekly/rss.xml';
+const feedly = `https://feedly.com/i/subscription/feed/${encodeURIComponent(FEED)}`;
+const inoreader = `https://www.inoreader.com/?add_feed=${encodeURIComponent(FEED)}`;
+const latest = weeklyIssues[0];
+---
+
+<Base title="Follow This week in AI" description="Get every issue of This week in AI in your feed reader. One issue a week, every Sunday.">
+  <section class="container-page max-w-3xl pt-14">
+    <nav aria-label="Breadcrumb" class="text-sm muted">
+      <a href="/weekly/" class="hover:text-ink-900 dark:hover:text-white">This week in AI</a>
+    </nav>
+    <h1 class="heading-lg mt-6">Follow This week in AI</h1>
+    <p class="mt-3 max-w-2xl text-lg muted">
+      A new issue every Sunday: the AI news people discussed most, and the tools at the centre of it. Follow it in a feed reader and each issue arrives on its own, with no sign-up and no email address.
+    </p>
+
+    <div class="glass mt-10 p-6 sm:p-8">
+      <h2 class="text-lg font-semibold text-ink-950 dark:text-white">Add it to your reader in one click</h2>
+      <p class="mt-4 flex flex-wrap gap-3">
+        <a href={feedly} rel="noopener" class="btn-primary">Follow on Feedly</a>
+        <a href={inoreader} rel="noopener" class="btn-secondary">Follow on Inoreader</a>
+      </p>
+
+      <h2 class="mt-8 text-lg font-semibold text-ink-950 dark:text-white">Or use any other reader</h2>
+      <p class="mt-2 text-sm muted">Copy this address and paste it into your reader's "Add feed" or "Subscribe" box.</p>
+      <div class="mt-3 flex flex-col gap-2 sm:flex-row" data-copy-feed>
+        <label for="feed-address" class="sr-only">Feed address</label>
+        <input id="feed-address" type="text" readonly value={FEED} class="input min-w-0 flex-1 rounded-full font-mono text-sm" />
+        <button type="button" class="btn-secondary shrink-0" hidden>Copy address</button>
+      </div>
+      <p class="mt-2 min-h-5 text-sm text-emerald-700 dark:text-emerald-400" role="status" aria-live="polite" data-copy-status></p>
+    </div>
+
+    <section class="mt-12" aria-labelledby="what-is-rss">
+      <h2 id="what-is-rss" class="text-xl font-semibold tracking-tight text-ink-950 dark:text-white">What is RSS?</h2>
+      <p class="mt-3 muted">
+        RSS lets you follow websites in one app, called a feed reader, instead of checking each site. Free readers include Feedly and Inoreader on the web and phone, and NetNewsWire on Apple devices. Opening the feed address directly in a browser shows code: that is normal, it is meant for reader apps.
+      </p>
+    </section>
+
+    {
+      latest && (
+        <p class="mt-10 text-sm muted">
+          Latest issue:{' '}
+          <a href={`/weekly/${latest.slug}/`} class="font-semibold text-brand-700 hover:underline dark:text-brand-300">
+            {latest.title}
+          </a>{' '}
+          · {longDate(latest.date)}
+        </p>
+      )
+    }
+  </section>
+</Base>
+
+<script>
+  // The address is selectable without JavaScript; the button only appears when copying can work.
+  for (const box of document.querySelectorAll<HTMLElement>('[data-copy-feed]')) {
+    const input = box.querySelector('input');
+    const button = box.querySelector('button');
+    const status = document.querySelector<HTMLElement>('[data-copy-status]');
+    if (!input || !button || !navigator.clipboard) continue;
+    button.hidden = false;
+    input.addEventListener('focus', () => input.select());
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(input.value);
+        if (status) status.textContent = 'Copied. Paste it into your feed reader.';
+      } catch {
+        input.select();
+        if (status) status.textContent = 'Press Ctrl+C (or ⌘C) to copy the selected address.';
+      }
+    });
+  }
+</script>

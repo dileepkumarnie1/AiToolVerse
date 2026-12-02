@@ -1,6 +1,6 @@
 ---
 // Email sign-up for "This week in AI". It appears only when a newsletter provider is configured
-// (PUBLIC_NEWSLETTER_ACTION); otherwise visitors are offered the RSS feed.
+// (PUBLIC_NEWSLETTER_ACTION); otherwise visitors are offered the RSS feed, via /weekly/subscribe/.
 // The form posts straight to the provider, which handles confirmation and unsubscribing.
 interface Props {
   id: string;
@@ -23,6 +23,6 @@ const field = (import.meta.env.PUBLIC_NEWSLETTER_FIELD as string | undefined) ||
       </p>
     </div>
   ) : (
-    <a href="/weekly/rss.xml" class="btn-secondary">Follow by RSS</a>
+    <a href="/weekly/subscribe/" class="btn-secondary">Follow by RSS</a>
   )
 }
