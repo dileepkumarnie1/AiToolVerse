@@ -25,8 +25,8 @@ const sections = capabilities
       sections.map(({ capability, tools }) => (
         <section class="mt-14">
           <div class="flex items-end justify-between gap-4">
-            <h2 class="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">{capability.label}</h2>
-            <a href={`/best/${capability.id}/`} class="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">All {tools.length} →</a>
+            <h2 class="section-title">{capability.label}</h2>
+            <a href={`/best/${capability.id}/`} class="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">All {tools.length}</a>
           </div>
           <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{tools.slice(0, 3).map((t) => <ToolTile tool={t} />)}</div>
         </section>

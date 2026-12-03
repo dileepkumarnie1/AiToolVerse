@@ -1,0 +1,15 @@
+---
+// One pipeline in a sidebar list: title, then step count and time.
+import type { Pipeline } from '../lib/types';
+interface Props {
+  p: Pipeline;
+}
+const { p } = Astro.props;
+---
+
+<li>
+  <a href={`/pipelines/${p.slug}/`} class="group block">
+    <span class="font-medium text-(--text-strong) group-hover:underline">{p.title}</span>
+    <span class="block text-xs muted">{p.steps.length} steps, {p.timeToResult}</span>
+  </a>
+</li>

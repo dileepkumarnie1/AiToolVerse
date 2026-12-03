@@ -30,7 +30,7 @@ const { issue, newer, older } = Astro.props as { issue: WeeklyIssue; newer?: Wee
 
     <WeeklyIssueBody issue={issue} />
 
-    <section class="glass mt-14 p-6 sm:p-8" aria-labelledby="subscribe">
+    <section class="rule-top mt-14 pt-8" aria-labelledby="subscribe">
       <h2 id="subscribe" class="text-lg font-semibold text-ink-950 dark:text-white">Get it every week</h2>
       <div class="mt-4 max-w-xl"><NewsletterForm id="weekly-email" /></div>
     </section>

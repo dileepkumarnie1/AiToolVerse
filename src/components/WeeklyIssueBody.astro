@@ -13,14 +13,14 @@ const tools = issue.tools.map((slug) => toolBySlug.get(slug)).filter((t) => t !=
 ---
 
 <section class="mt-10" aria-labelledby="news">
-  <h2 id="news" class="text-xl font-semibold tracking-tight text-ink-950 dark:text-white">In the news</h2>
-  <ol class="mt-5 space-y-3">
+  <h2 id="news" class="section-title">In the news</h2>
+  <ol class="mt-5 border-b border-(--rule)">
     {
       issue.news.map((item, i) => (
-        <li class="glass flex items-start gap-4 p-5" data-reveal>
-          <span class="w-6 shrink-0 text-xl font-semibold tabular-nums text-ink-400 dark:text-ink-500">{i + 1}</span>
+        <li class="flex items-start gap-4 border-t border-(--rule) py-5">
+          <span class="w-6 shrink-0 font-display text-2xl leading-none tabular-nums text-(--accent-ink)">{i + 1}</span>
           <div class="min-w-0">
-            <a href={item.url} rel="noopener" class="font-semibold text-ink-950 hover:text-brand-700 dark:text-white dark:hover:text-brand-300">{item.title} ↗</a>
+            <a href={item.url} rel="noopener" class="font-semibold text-(--text-strong) hover:underline">{item.title} ↗</a>
             <p class="mt-1 text-sm muted">
               {item.source}
               {item.discussion && <> · <a href={item.discussion} rel="noopener" class="hover:underline">{item.points ? `${item.points.toLocaleString('en')} points on Hacker News` : 'Discussion'}</a></>}

@@ -30,51 +30,51 @@ const steps = pipeline.steps.map((s) => ({
   }}
 >
   <article class="container-page max-w-4xl pt-14">
-    <nav aria-label="Breadcrumb" class="text-sm muted"><a href="/pipelines/" class="hover:text-ink-900 dark:hover:text-white">Pipelines</a></nav>
-    <h1 class="heading-lg mt-4">{pipeline.title}</h1>
-    <p class="mt-3 text-lg text-ink-700 dark:text-ink-200">{pipeline.outcome}</p>
-    <p class="mt-2 muted">{pipeline.summary}</p>
-    <div class="mt-5 flex flex-wrap gap-2">
-      <span class="chip">{pipeline.steps.length} steps</span>
-      <span class="chip">{pipeline.timeToResult}</span>
-      <span class="chip">{SKILL_LABEL[pipeline.difficulty]}</span>
-    </div>
+    <nav aria-label="Breadcrumb" class="text-sm muted"><a href="/pipelines/" class="hover:text-(--text-strong)">Pipelines</a></nav>
+    <h1 class="heading-xl mt-4">{pipeline.title}</h1>
+    <p class="mt-4 text-xl text-(--text-strong)">{pipeline.outcome}</p>
+    <p class="mt-2 max-w-[65ch] muted">{pipeline.summary}</p>
+    <dl class="fact-row mt-8">
+      <div><dt>Steps</dt><dd>{pipeline.steps.length}</dd></div>
+      <div><dt>Time to result</dt><dd>{pipeline.timeToResult}</dd></div>
+      <div><dt>Level</dt><dd>{SKILL_LABEL[pipeline.difficulty]}</dd></div>
+    </dl>
 
-    <ol class="relative mt-12 space-y-6 border-l-2 border-dashed border-brand-200 pl-8 dark:border-brand-500/30">
+    <ol class="mt-12">
       {
         steps.map((s, i) => (
-          <li class="relative">
-            <span class="absolute -left-[2.85rem] top-5 flex h-9 w-9 items-center justify-center rounded-full bg-ink-950 text-sm font-semibold text-brand-300 ring-4 ring-(--paper) dark:bg-brand-300 dark:text-ink-950">
-              {i + 1}
-            </span>
-            <section class="card p-6">
-              <p class="text-xs font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300">{capabilityById.get(s.capability)?.label}</p>
-              <h2 class="mt-1 text-lg font-semibold text-ink-900 dark:text-white">{s.title}</h2>
-              <p class="mt-2 text-ink-700 dark:text-ink-200">{s.description}</p>
+          <li class="pipe-step">
+            <span class="pipe-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <section class="min-w-0">
+              <p class="text-sm muted"><span class="sr-only">Step {i + 1}: </span>{capabilityById.get(s.capability)?.label}</p>
+              <h2 class="mt-1 text-xl font-semibold text-(--text-strong)">{s.title}</h2>
+              <p class="mt-2 max-w-[65ch] text-(--text)">{s.description}</p>
 
-              <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <ul class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {s.picks.map((t, idx) => (
-                  <a href={`/tools/${t.slug}/`} class="flex items-center gap-3 rounded-xl border border-ink-200 p-3 transition hover:border-brand-300 dark:border-white/10">
-                    <ToolAvatar slug={t.slug} name={t.name} size="sm" logo={t.logo} />
-                    <span class="min-w-0">
-                      <span class="block truncate text-sm font-semibold text-ink-900 dark:text-white">{t.name}</span>
-                      <span class="block text-xs muted">
-                        {PRICING_LABEL[t.pricing]}
-                        {idx === 0 && <span class="ml-1.5 text-[10px] font-semibold uppercase text-brand-600 dark:text-brand-300">Top pick</span>}
+                  <li>
+                    <a href={`/tools/${t.slug}/`} class="card card-hover flex items-center gap-3 p-3">
+                      <ToolAvatar slug={t.slug} name={t.name} size="sm" logo={t.logo} />
+                      <span class="min-w-0">
+                        <span class="block truncate text-sm font-semibold text-(--text-strong)">{t.name}</span>
+                        <span class="block text-xs muted">
+                          {PRICING_LABEL[t.pricing]}
+                          {idx === 0 && s.picks.length > 1 && <span class="text-(--accent-ink)">, our first pick</span>}
+                        </span>
                       </span>
-                    </span>
-                  </a>
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
 
-              {s.tip && <p class="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"><strong>Tip:</strong> {s.tip}</p>}
+              {s.tip && <p class="note mt-4 text-sm"><strong class="font-semibold text-(--text-strong)">Tip:</strong> {s.tip}</p>}
 
               {s.alternatives.length > 0 && (
                 <p class="mt-4 text-sm muted">
                   Alternatives:{' '}
                   {s.alternatives.map((t, idx) => (
                     <>
-                      <a href={`/tools/${t.slug}/`} class="text-ink-700 underline decoration-ink-300 underline-offset-2 hover:text-brand-700 dark:text-ink-200">{t.name}</a>
+                      <a href={`/tools/${t.slug}/`} class="try-link">{t.name}</a>
                       {idx < s.alternatives.length - 1 ? ', ' : ''}
                     </>
                   ))}
@@ -86,10 +86,10 @@ const steps = pipeline.steps.map((s) => ({
       }
     </ol>
 
-    <div class="card mt-14 flex flex-col items-start justify-between gap-4 p-7 sm:flex-row sm:items-center">
+    <div class="rule-top mt-14 flex flex-col items-start justify-between gap-4 pt-8 sm:flex-row sm:items-center">
       <div>
-        <p class="font-semibold text-ink-900 dark:text-white">Want pipelines matched to you?</p>
-        <p class="text-sm muted">Take the 60-second assessment and get a personal toolkit.</p>
+        <p class="font-semibold text-(--text-strong)">Want pipelines matched to you?</p>
+        <p class="text-sm muted">Answer a few questions and get a personal toolkit.</p>
       </div>
       <a href="/start/" class="btn-primary">Get my plan</a>
     </div>

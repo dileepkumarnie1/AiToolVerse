@@ -15,7 +15,7 @@ const field = (import.meta.env.PUBLIC_NEWSLETTER_FIELD as string | undefined) ||
     <div>
       <form action={action} method="post" target="_blank" class="flex flex-col gap-2 sm:flex-row">
         <label for={id} class="sr-only">Email address</label>
-        <input id={id} type="email" name={field} required autocomplete="email" placeholder="you@example.com" class="input min-w-0 flex-1 rounded-full" />
+        <input id={id} type="email" name={field} required autocomplete="email" placeholder="you@example.com" class="input min-w-0 flex-1" />
         <button type="submit" class="btn-primary shrink-0 px-6">Subscribe</button>
       </form>
       <p class="mt-2 text-xs muted">

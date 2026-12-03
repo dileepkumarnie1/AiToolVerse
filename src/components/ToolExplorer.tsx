@@ -64,7 +64,7 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
 
   return (
     <div>
-      <div className="card sticky top-[4.5rem] z-30 flex flex-col gap-3 p-3 shadow-lg sm:flex-row sm:items-center">
+      <div className="card sticky top-[4.5rem] z-30 flex flex-col gap-3 p-3 sm:flex-row sm:items-center">
         <label className="sr-only" htmlFor="tool-search">Search tools</label>
         <input
           id="tool-search"
