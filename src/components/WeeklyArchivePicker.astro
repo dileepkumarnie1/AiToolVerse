@@ -19,7 +19,7 @@ for (const issue of issues) {
 
 <form action="/weekly/archive/" method="get" class="flex flex-col gap-3 sm:flex-row sm:items-center" data-weekly-picker>
   <label for="weekly-picker" class="sr-only">Choose an older issue</label>
-  <select id="weekly-picker" name="issue" class="input min-w-0 flex-1 rounded-full">
+  <select id="weekly-picker" name="issue" class="input min-w-0 flex-1">
     {
       [...months].map(([month, list]) => (
         <optgroup label={month}>

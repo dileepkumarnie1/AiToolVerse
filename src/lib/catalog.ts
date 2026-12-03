@@ -137,6 +137,10 @@ export const toPipelineIndexEntry = (p: Pipeline): PipelineIndexEntry => ({
   timeToResult: p.timeToResult,
   capabilities: [...new Set(p.steps.map((s) => s.capability))],
   stepCount: p.steps.length,
+  flow: p.steps
+    .map((s) => toolBySlug.get(s.tools[0]))
+    .filter((t): t is Tool => t !== undefined)
+    .map((t) => ({ slug: t.slug, name: t.name, ...(t.logo ? { logo: true } : {}) })),
 });
 
 /* ---------- Comparisons and alternatives ---------- */

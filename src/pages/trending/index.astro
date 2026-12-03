@@ -31,16 +31,16 @@ const movement = (move: number | 'new' | undefined) => {
       <a href="/about/#trending" class="underline">How this works</a>
     </p>
 
-    <ol class="mt-10 space-y-3">
+    <ol class="mt-10 border-b border-(--rule)">
       {
         ranked.map((t, i) => {
           const trend = trendOf(t);
           const move = movement(trendMovement(t, i + 1));
           return (
-            <li class="glass flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5" data-reveal>
+            <li class="flex flex-col gap-4 border-t border-(--rule) py-5 sm:flex-row sm:items-center">
               <div class="flex min-w-0 flex-1 items-center gap-4">
                 <span class="flex w-10 shrink-0 flex-col items-center">
-                  <span class="text-2xl font-semibold tabular-nums text-ink-400 dark:text-ink-500">{i + 1}</span>
+                  <span class="font-display text-3xl tabular-nums text-(--muted)">{i + 1}</span>
                   {move && (
                     <span class={`text-xs font-semibold tabular-nums ${move.tone}`} title={move.label}>
                       <span aria-hidden="true">{move.text}</span>
@@ -50,7 +50,7 @@ const movement = (move: number | 'new' | undefined) => {
                 </span>
                 <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} />
                 <div class="min-w-0">
-                  <a href={`/tools/${t.slug}/`} class="font-semibold text-ink-950 hover:text-brand-700 dark:text-white dark:hover:text-brand-300">{shortName(t.name)}</a>
+                  <a href={`/tools/${t.slug}/`} class="font-semibold text-(--text-strong) hover:underline">{shortName(t.name)}</a>
                   <p class="truncate text-sm muted">{capabilityById.get(t.capabilities[0])?.label}</p>
                   <a href={`https://news.ycombinator.com/item?id=${trend.top.id}`} rel="noopener" class="mt-1 block truncate text-xs text-ink-500 hover:underline dark:text-ink-400">
                     Most discussed: {trend.top.title} ↗
@@ -70,7 +70,7 @@ const movement = (move: number | 'new' | undefined) => {
     {
       added.length > 0 && (
         <>
-          <h2 class="heading-lg mt-20">Just added</h2>
+          <h2 class="section-title mt-20">Just added</h2>
           <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {added.map((t) => <ToolTile tool={t} capabilityLabel={capabilityById.get(t.capabilities[0])?.label} />)}
           </div>

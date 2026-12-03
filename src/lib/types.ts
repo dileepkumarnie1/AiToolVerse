@@ -89,6 +89,8 @@ export interface PipelineIndexEntry {
   timeToResult: string;
   capabilities: string[];
   stepCount: number;
+  /** The first tool of each step, in order, for the logo chain on pipeline cards. */
+  flow: { slug: string; name: string; logo?: boolean }[];
 }
 
 export interface Profile {

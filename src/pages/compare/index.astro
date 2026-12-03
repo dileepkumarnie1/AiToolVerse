@@ -13,16 +13,16 @@ const rest = comparisons.filter((c) => !headline.has(c.slug));
     <h1 class="heading-lg">Compare tools</h1>
     <p class="mt-2 max-w-2xl muted">{comparisons.length} head-to-head comparisons: price, level, tasks, pros and cons.</p>
 
-    <h2 class="mt-10 text-sm font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-300">Popular matchups</h2>
+    <h2 class="section-title mt-12">Popular matchups</h2>
     <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         headlineComparisons.map((c) => (
-          <a href={`/compare/${c.slug}/`} class="glass card-hover flex items-center justify-between gap-3 p-5">
+          <a href={`/compare/${c.slug}/`} class="matchup">
             <span class="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
               <ToolAvatar slug={c.a.slug} name={c.a.name} logo={c.a.logo} />
               <span class="w-full truncate text-sm font-semibold text-ink-950 dark:text-white">{shortName(c.a.name)}</span>
             </span>
-            <span class="vs vs-sm" aria-hidden="true">VS</span>
+            <span class="vs vs-sm" aria-hidden="true">vs</span>
             <span class="sr-only">versus</span>
             <span class="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
               <ToolAvatar slug={c.b.slug} name={c.b.name} logo={c.b.logo} />
@@ -33,7 +33,7 @@ const rest = comparisons.filter((c) => !headline.has(c.slug));
       }
     </div>
 
-    <h2 class="mt-14 text-sm font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-300">All comparisons</h2>
+    <h2 class="section-title mt-16">All comparisons</h2>
     <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
       {
         rest.map((c) => (

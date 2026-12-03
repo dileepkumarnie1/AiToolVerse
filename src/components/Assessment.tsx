@@ -76,13 +76,13 @@ export default function Assessment() {
             type="button"
             aria-pressed={active}
             onClick={() => toggle(key, o.id)}
-            className={`rounded-2xl border p-4 text-left transition ${
+            className={`rounded-xl border p-4 text-left transition-colors duration-150 ${
               active
-                ? 'border-brand-500 bg-brand-50 ring-2 ring-brand-200 dark:bg-brand-500/10 dark:ring-brand-500/30'
-                : 'border-ink-200 bg-white hover:border-ink-300 dark:border-white/10 dark:bg-ink-900'
+                ? 'border-ink-950 bg-(--paper-2) ring-1 ring-ink-950 dark:border-brand-300 dark:bg-(--paper-3) dark:ring-brand-300'
+                : 'border-(--rule) bg-(--paper-2) hover:border-(--rule-strong)'
             }`}
           >
-            <span className="block font-medium text-ink-900 dark:text-white">{o.label}</span>
+            <span className="block font-medium text-(--text-strong)">{o.label}</span>
             {o.description && <span className="mt-0.5 block text-sm muted">{o.description}</span>}
           </button>
         );
@@ -99,13 +99,13 @@ export default function Assessment() {
           role="radio"
           aria-checked={value === o.id}
           onClick={() => set(o.id)}
-          className={`rounded-2xl border p-4 text-left transition ${
+          className={`rounded-xl border p-4 text-left transition-colors duration-150 ${
             value === o.id
-              ? 'border-brand-500 bg-brand-50 ring-2 ring-brand-200 dark:bg-brand-500/10 dark:ring-brand-500/30'
-              : 'border-ink-200 bg-white hover:border-ink-300 dark:border-white/10 dark:bg-ink-900'
+              ? 'border-ink-950 bg-(--paper-2) ring-1 ring-ink-950 dark:border-brand-300 dark:bg-(--paper-3) dark:ring-brand-300'
+              : 'border-(--rule) bg-(--paper-2) hover:border-(--rule-strong)'
           }`}
         >
-          <span className="block font-medium text-ink-900 dark:text-white">{o.label}</span>
+          <span className="block font-medium text-(--text-strong)">{o.label}</span>
           <span className="mt-0.5 block text-sm muted">{o.description}</span>
         </button>
       ))}
@@ -118,7 +118,7 @@ export default function Assessment() {
     <div className="mx-auto max-w-2xl">
       <div className="flex items-center gap-2" aria-hidden="true">
         {STEPS.map((s, i) => (
-          <span key={s.id} className={`h-1.5 flex-1 rounded-full transition ${i <= step ? 'bg-brand-500' : 'bg-ink-200 dark:bg-white/10'}`} />
+          <span key={s.id} className={`h-1 flex-1 rounded-full transition-colors ${i <= step ? 'bg-ink-950 dark:bg-brand-300' : 'bg-(--rule)'}`} />
         ))}
       </div>
       <p className="mt-6 text-sm muted">

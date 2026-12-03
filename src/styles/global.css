@@ -164,7 +164,7 @@
 }
 
 @utility heading-lg {
-  @apply font-display text-3xl leading-[1.1] font-normal text-(--text-strong) sm:text-4xl;
+  @apply font-display text-4xl leading-[1.05] font-normal text-(--text-strong) sm:text-[3.5rem];
 }
 
 @utility muted {

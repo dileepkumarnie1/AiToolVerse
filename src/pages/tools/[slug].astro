@@ -7,6 +7,7 @@ import { alternativesFor, capabilityById, categoryById, categoryOf, comparisonsW
 import { PRICING_LABEL, SKILL_LABEL, shortName } from '../../lib/labels';
 import type { Tool } from '../../lib/types';
 import { pickDescription, pickTitle } from '../../lib/seo';
+import PipelineLink from '../../components/PipelineLink.astro';
 
 export function getStaticPaths() {
   return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -19,6 +20,8 @@ const usedIn = pipelinesUsingTool(tool.slug);
 const related = usedIn.length ? usedIn : pipelinesForCapability(primary.id).slice(0, 3);
 const alternatives = alternativesFor(tool, 6);
 const matchups = comparisonsWith(tool).slice(0, 6);
+// The sidebar lists the first few pipelines; the rest open under "Show all" (a <details>, so no script needed).
+const TOP_PIPELINES = 5;
 const host = new URL(tool.url).hostname.replace(/^www\./, '');
 const description = pickDescription(
   `${tool.name}: ${tool.tagline} How to get started, pros and cons, pricing and the best alternatives.`,
@@ -26,7 +29,7 @@ const description = pickDescription(
   `${tool.name}: ${tool.tagline}`,
 );
 const title = pickTitle(
-  `${tool.name} — what it's for and how to use it`,
+  `${tool.name}: what it's for and how to use it`,
   `${tool.name}: what it does and how to use it`,
   `${tool.name}: guide, pricing and alternatives`,
   `${tool.name} guide`,
@@ -49,22 +52,16 @@ const title = pickTitle(
 >
   <article class="container-page pt-12">
     <nav aria-label="Breadcrumb" class="text-sm muted">
-      <a href="/tools/" class="hover:text-ink-900 dark:hover:text-white">Tools</a>
-      {category && <> / <a href={`/categories/${category.id}/`} class="hover:text-ink-900 dark:hover:text-white">{category.label}</a></>}
+      <a href="/tools/" class="hover:text-(--text-strong)">Tools</a>
+      {category && <> / <a href={`/categories/${category.id}/`} class="hover:text-(--text-strong)">{category.label}</a></>}
     </nav>
 
     <header class="mt-6 flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-      <div class="flex items-start gap-5">
+      <div class="flex min-w-0 items-start gap-5">
         <ToolAvatar slug={tool.slug} name={tool.name} size="lg" logo={tool.logo} />
-        <div>
+        <div class="min-w-0">
           <h1 class="heading-lg">{tool.name}</h1>
           <p class="mt-2 max-w-2xl text-lg muted">{tool.tagline}</p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            {tool.capabilities.map((c) => <a href={`/best/${c}/`} class="chip hover:border-brand-300">{capabilityById.get(c)?.label}</a>)}
-            <span class="chip">{PRICING_LABEL[tool.pricing]}</span>
-            <span class="chip">{SKILL_LABEL[tool.skillLevel]}</span>
-            {tool.openSource && <span class="chip">Open source</span>}
-          </div>
         </div>
       </div>
       <div class="flex shrink-0 gap-2">
@@ -73,72 +70,88 @@ const title = pickTitle(
       </div>
     </header>
 
-    <div class="mt-12 grid gap-8 lg:grid-cols-3">
-      <div class="space-y-8 lg:col-span-2">
+    <dl class="fact-row mt-8">
+      <div>
+        <dt>Good for</dt>
+        <dd>
+          {tool.capabilities.map((c, i) => (
+            <>
+              <a href={`/best/${c}/`} class="try-link">{capabilityById.get(c)?.label}</a>
+              {i < tool.capabilities.length - 1 ? ', ' : ''}
+            </>
+          ))}
+        </dd>
+      </div>
+      <div><dt>Pricing</dt><dd>{PRICING_LABEL[tool.pricing]}</dd></div>
+      <div><dt>Level</dt><dd>{SKILL_LABEL[tool.skillLevel]}</dd></div>
+      <div><dt>Open source</dt><dd>{tool.openSource ? 'Yes' : 'No'}</dd></div>
+    </dl>
+
+    <div class="mt-12 grid gap-12 lg:grid-cols-3 lg:gap-16">
+      <div class="min-w-0 space-y-12 lg:col-span-2">
         {
           tool.about && (
-            <section class="card p-7">
-              <h2 class="text-lg font-semibold text-ink-900 dark:text-white">Overview</h2>
-              <p class="mt-3 leading-relaxed text-ink-700 dark:text-ink-200">{tool.about}</p>
+            <section>
+              <h2 class="section-title">Overview</h2>
+              <p class="mt-4 max-w-[65ch] leading-relaxed text-(--text)">{tool.about}</p>
             </section>
           )
         }
 
-        <section class="card p-7" aria-labelledby="howto">
-          <h2 id="howto" class="text-lg font-semibold text-ink-900 dark:text-white">How to get started</h2>
-          <p class="mt-1 text-sm muted">For {primary.label.toLowerCase()} with {tool.name}.</p>
-          <ol class="mt-5 space-y-4">
+        <section aria-labelledby="howto">
+          <h2 id="howto" class="section-title">How to get started</h2>
+          <ol class="steps mt-5 border-b border-(--rule)">
             {
-              primary.howTo.map((step, i) => (
-                <li class="flex gap-4">
-                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-semibold text-brand-700 dark:bg-brand-500/15 dark:text-brand-200">{i + 1}</span>
-                  <p class="pt-0.5 text-ink-700 dark:text-ink-200">{step}</p>
+              primary.howTo.map((step) => (
+                <li class="step">
+                  <span class="leading-relaxed text-(--text)">{step}</span>
                 </li>
               ))
             }
           </ol>
-          <div class="mt-6 rounded-xl border border-dashed border-brand-200 bg-brand-50/60 p-4 dark:border-brand-500/30 dark:bg-brand-500/5">
-            <p class="text-xs font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-300">Starter prompt</p>
-            <p class="mt-2 font-mono text-sm text-ink-800 dark:text-ink-100">{primary.samplePrompt}</p>
+          <div class="note mt-6">
+            <p class="text-sm font-semibold text-(--text-strong)">Starter prompt</p>
+            <p class="mt-2 font-mono text-sm text-(--text)">{primary.samplePrompt}</p>
           </div>
         </section>
 
         {
           (tool.pros.length > 0 || tool.cons.length > 0) && (
-            <section class="grid gap-4 sm:grid-cols-2">
-              <div class="card p-6">
-                <h2 class="font-semibold text-emerald-700 dark:text-emerald-300">Strengths</h2>
-                <ul class="mt-3 space-y-2 text-sm text-ink-700 dark:text-ink-200">{tool.pros.map((p) => <li>+ {p}</li>)}</ul>
+            <section class="grid gap-10 sm:grid-cols-2">
+              <div class="rule-top pt-5">
+                <h2 class="text-base font-semibold text-(--text-strong)">Strengths</h2>
+                <ul class="plus-list mt-3 space-y-2 text-sm text-(--text)">{tool.pros.map((p) => <li>{p}</li>)}</ul>
               </div>
-              <div class="card p-6">
-                <h2 class="font-semibold text-rose-700 dark:text-rose-300">Watch out for</h2>
-                <ul class="mt-3 space-y-2 text-sm text-ink-700 dark:text-ink-200">{tool.cons.map((c) => <li>– {c}</li>)}</ul>
+              <div class="rule-top pt-5">
+                <h2 class="text-base font-semibold text-(--text-strong)">Watch out for</h2>
+                <ul class="minus-list mt-3 space-y-2 text-sm text-(--text)">{tool.cons.map((c) => <li>{c}</li>)}</ul>
               </div>
             </section>
           )
         }
       </div>
 
-      <aside class="space-y-6">
+      <aside class="min-w-0 space-y-10">
         {
           related.length > 0 && (
-            <section class="card p-6">
-              <h2 class="font-semibold text-ink-900 dark:text-white">{usedIn.length ? 'Pipelines that use it' : 'Related pipelines'}</h2>
+            <section class="rule-top pt-5">
+              <h2 class="text-base font-semibold text-(--text-strong)">{usedIn.length ? 'Pipelines that use it' : 'Related pipelines'}</h2>
               <ul class="mt-3 space-y-3">
-                {related.map((p) => (
-                  <li>
-                    <a href={`/pipelines/${p.slug}/`} class="group block">
-                      <span class="font-medium text-ink-800 group-hover:text-brand-700 dark:text-ink-100 dark:group-hover:text-brand-300">{p.title}</span>
-                      <span class="block text-xs muted">{p.steps.length} steps · {p.timeToResult}</span>
-                    </a>
-                  </li>
-                ))}
+                {related.slice(0, TOP_PIPELINES).map((p) => <PipelineLink p={p} />)}
               </ul>
+              {related.length > TOP_PIPELINES && (
+                <details class="more mt-3">
+                  <summary class="text-sm font-semibold text-(--accent-ink)">Show all {related.length}</summary>
+                  <ul class="mt-3 space-y-3">
+                    {related.slice(TOP_PIPELINES).map((p) => <PipelineLink p={p} />)}
+                  </ul>
+                </details>
+              )}
             </section>
           )
         }
-        <section class="card p-6 text-sm">
-          <h2 class="font-semibold text-ink-900 dark:text-white">Before you sign up</h2>
+        <section class="rule-top pt-5 text-sm">
+          <h2 class="text-base font-semibold text-(--text-strong)">Before you sign up</h2>
           <ul class="mt-3 space-y-2 muted">
             <li>Check current pricing and limits on the official site.</li>
             <li>Read how your data is used and whether it trains models.</li>
@@ -151,15 +164,15 @@ const title = pickTitle(
 
     {
       alternatives.length > 0 && (
-        <section class="mt-16" aria-labelledby="alts">
+        <section class="mt-20" aria-labelledby="alts">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="alts" class="heading-lg">Alternatives to {tool.name}</h2>
-            {hasAlternativesPage(tool) && <a href={`/alternatives/${tool.slug}/`} class="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">All alternatives →</a>}
+            <h2 id="alts" class="section-title">Alternatives to {tool.name}</h2>
+            {hasAlternativesPage(tool) && <a href={`/alternatives/${tool.slug}/`} class="text-sm font-semibold text-(--accent-ink) hover:underline">All alternatives</a>}
           </div>
           {matchups.length > 0 && (
-            <p class="mt-4 flex flex-wrap items-center gap-2">
-              <span class="text-sm muted">Compare:</span>
-              {matchups.map((c) => <a href={`/compare/${c.slug}/`} class="chip px-3 py-1 hover:border-brand-300">{shortName(c.a.name)} vs {shortName(c.b.name)}</a>)}
+            <p class="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
+              <span class="muted">Compare</span>
+              {matchups.map((c) => <a href={`/compare/${c.slug}/`} class="try-link">{shortName(c.a.name)} vs {shortName(c.b.name)}</a>)}
             </p>
           )}
           <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

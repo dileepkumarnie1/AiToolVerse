@@ -604,3 +604,169 @@ kbd {
     animation: none;
   }
 }
+
+/* ---------- Inner pages ---------- */
+/* Key facts as a ruled row: label above value. Wraps to two columns on phones. */
+.fact-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  border-block: 1px solid var(--rule);
+  padding: 1rem 0;
+}
+@media (min-width: 768px) {
+  .fact-row {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+}
+.fact-row dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.fact-row dd {
+  margin-top: 0.15rem;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+/* A quiet aside: raised surface, accent edge. Used for starter prompts and tips. */
+.note {
+  border-left: 2px solid var(--accent-ink);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--paper-2);
+  padding: 0.9rem 1rem;
+  color: var(--text);
+}
+[data-theme='dark'] .note {
+  background: var(--paper-3);
+}
+.plus-list li,
+.minus-list li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+.plus-list li::before,
+.minus-list li::before {
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+.plus-list li::before {
+  content: '+';
+}
+.minus-list li::before {
+  content: '\2212';
+}
+/* "Show all" under a short list; a <details>, so it works without script. */
+.more > summary {
+  cursor: pointer;
+  list-style: none;
+}
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+.more[open] > summary {
+  display: none;
+}
+/* Pipeline page: big serif step numbers in a left column, steps divided by hairlines. */
+.pipe-step {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0 1rem;
+  border-top: 1px solid var(--rule);
+  padding: 2rem 0;
+}
+@media (min-width: 640px) {
+  .pipe-step {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0 1.5rem;
+  }
+}
+.pipe-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+}
+@media (min-width: 640px) {
+  .pipe-num {
+    font-size: 3.25rem;
+  }
+}
+/* Compare page: a vertical hairline between the two tools with "vs" sitting on it. */
+.vs-divider {
+  position: relative;
+  display: grid;
+  width: 2.5rem;
+  place-items: center;
+}
+.vs-divider::before {
+  content: '';
+  position: absolute;
+  inset: 0 50%;
+  width: 1px;
+  background: var(--rule);
+}
+.vs-divider > span {
+  position: relative;
+  background: var(--paper);
+  padding: 0.35rem 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1;
+  color: var(--text);
+}
+/* Carousel cues. Without the script the right edge fades, hinting there is more; with it, each edge fades
+   only when there is more that way. The mask uses only opacity, so the paper colour is just a stand-in. */
+.snap-row {
+  --fade: 3rem;
+  mask-image: linear-gradient(to right, var(--paper) calc(100% - var(--fade)), transparent);
+}
+.snap-row.is-synced {
+  mask-image: none;
+}
+.snap-row.is-synced.can-right {
+  mask-image: linear-gradient(to right, var(--paper) calc(100% - var(--fade)), transparent);
+}
+.snap-row.is-synced.can-left {
+  mask-image: linear-gradient(to right, transparent, var(--paper) var(--fade));
+}
+.snap-row.is-synced.can-left.can-right {
+  mask-image: linear-gradient(to right, transparent, var(--paper) var(--fade), var(--paper) calc(100% - var(--fade)), transparent);
+}
+.snap-row:focus-visible {
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .snap-row {
+    cursor: grab;
+  }
+}
+.snap-row.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+.snap-row.is-dragging a {
+  pointer-events: none;
+}
+/* Where you are in the row: the bar's length is the share in view, its position the scroll position. */
+.row-progress {
+  position: relative;
+  height: 2px;
+  margin: 0.25rem 0.25rem 0;
+  overflow: hidden;
+  background: var(--rule);
+}
+.row-progress > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--shown, 0.3) * 100%);
+  translate: calc(var(--at, 0) * (100% / var(--shown, 0.3) - 100%)) 0;
+  background: var(--color-ink-950);
+  transition: translate 0.15s linear;
+}
+[data-theme='dark'] .row-progress > span {
+  background: var(--color-brand-300);
+}

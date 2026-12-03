@@ -32,7 +32,7 @@ const latest = weeklyIssues[0];
       <p class="mt-2 text-sm muted">Copy this address and paste it into your reader's "Add feed" or "Subscribe" box.</p>
       <div class="mt-3 flex flex-col gap-2 sm:flex-row" data-copy-feed>
         <label for="feed-address" class="sr-only">Feed address</label>
-        <input id="feed-address" type="text" readonly value={FEED} class="input min-w-0 flex-1 rounded-full font-mono text-sm" />
+        <input id="feed-address" type="text" readonly value={FEED} class="input min-w-0 flex-1 font-mono text-sm" />
         <button type="button" class="btn-secondary shrink-0" hidden>Copy address</button>
       </div>
       <p class="mt-2 min-h-5 text-sm text-emerald-700 dark:text-emerald-400" role="status" aria-live="polite" data-copy-status></p>

@@ -67,22 +67,99 @@ document.addEventListener('keydown', (event) => {
   openSearch();
 });
 
-/* ---------- Row carousels: previous / next buttons ---------- */
+/* ---------- Row carousels: buttons, arrow keys, mouse drag, edge fades and a progress bar ---------- */
+// Without this script the row still scrolls by swipe or trackpad and shows a fade on the right edge.
 document.querySelectorAll<HTMLElement>('[data-row]').forEach((wrap) => {
   const row = wrap.querySelector<HTMLElement>('.snap-row');
   const prev = wrap.querySelector<HTMLButtonElement>('[data-row-prev]');
   const next = wrap.querySelector<HTMLButtonElement>('[data-row-next]');
-  if (!row || !prev || !next) return;
+  const bar = wrap.querySelector<HTMLElement>('[data-row-bar]');
+  if (!row) return;
 
-  const page = (direction: number) =>
-    row.scrollBy({ left: direction * Math.max(280, row.clientWidth * 0.8), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  const behavior = (): ScrollBehavior => (reduceMotion.matches ? 'auto' : 'smooth');
+  const page = (direction: number) => row.scrollBy({ left: direction * Math.max(280, row.clientWidth * 0.8), behavior: behavior() });
+
+  let frame = 0;
   const sync = () => {
-    prev.disabled = row.scrollLeft < 8;
-    next.disabled = row.scrollLeft + row.clientWidth > row.scrollWidth - 8;
+    frame = 0;
+    const max = row.scrollWidth - row.clientWidth;
+    const atStart = row.scrollLeft < 8;
+    const atEnd = row.scrollLeft > max - 8;
+    if (prev) prev.disabled = atStart;
+    if (next) next.disabled = atEnd;
+    row.classList.toggle('can-left', !atStart);
+    row.classList.toggle('can-right', !atEnd);
+    row.classList.add('is-synced');
+    // The bar shows how much of the row is in view and where; CSSOM changes are allowed by the CSP.
+    if (bar) {
+      const shown = max > 0 ? row.clientWidth / row.scrollWidth : 1;
+      bar.style.setProperty('--shown', String(shown));
+      bar.style.setProperty('--at', String(max > 0 ? row.scrollLeft / max : 0));
+    }
   };
-  prev.addEventListener('click', () => page(-1));
-  next.addEventListener('click', () => page(1));
-  row.addEventListener('scroll', sync, { passive: true });
-  addEventListener('resize', sync);
+  const schedule = () => (frame ||= requestAnimationFrame(sync));
+
+  prev?.addEventListener('click', () => page(-1));
+  next?.addEventListener('click', () => page(1));
+  row.addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+
+  // Arrow keys page the row when it (not a card inside it) has focus; cards are reached with Tab as usual.
+  row.addEventListener('keydown', (event) => {
+    if (event.target !== row || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      page(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
+
+  // Click and drag with a mouse. Touch and pens keep the browser's own swipe.
+  let dragFrom = 0;
+  let startLeft = 0;
+  let dragged = false;
+  let dragging = false;
+  row.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    dragging = true;
+    dragged = false;
+    dragFrom = event.clientX;
+    startLeft = row.scrollLeft;
+  });
+  row.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    const dx = event.clientX - dragFrom;
+    if (!dragged && Math.abs(dx) < 6) return;
+    if (!dragged) {
+      dragged = true;
+      row.classList.add('is-dragging');
+      row.setPointerCapture(event.pointerId);
+    }
+    row.scrollLeft = startLeft - dx;
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    if (!dragged) return;
+    // Let the row settle on the nearest card again.
+    const left = row.scrollLeft;
+    row.classList.remove('is-dragging');
+    row.scrollLeft = left;
+  };
+  row.addEventListener('pointerup', endDrag);
+  row.addEventListener('pointercancel', endDrag);
+  // A drag must not also count as a click on the card it started on.
+  row.addEventListener(
+    'click',
+    (event) => {
+      if (dragged) {
+        event.preventDefault();
+        event.stopPropagation();
+        dragged = false;
+      }
+    },
+    true,
+  );
+  row.addEventListener('dragstart', (event) => event.preventDefault());
+
   sync();
 });
