@@ -7,6 +7,14 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
 
+# Firebase's sign-in helper pages (scripts/auth-helper.mjs). The site loads /__/auth/iframe in a
+# hidden frame, so these pages must not carry the site-wide "never frame" headers. Firebase serves
+# them the same way from firebaseapp.com.
+/__/auth/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  Cache-Control: public, max-age=1800
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
