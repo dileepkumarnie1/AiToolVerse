@@ -3,7 +3,8 @@ name: Publish approved content
 # Publishes an automated Trending or weekly pull request when the repository owner approves it:
 #   - by replying "approve" to GitHub's notification email (GitHub posts the reply as a comment), or
 #   - by commenting "approve" on the pull request, or
-#   - by approving it in a review (one tap in the GitHub mobile app).
+#   - by approving it in a review (one tap in the GitHub mobile app), or
+#   - by writing "approve" in a review submitted as a plain comment.
 # Replying or commenting "reject" closes it without publishing.
 #
 # It only ever acts on pull requests from the auto/trending and auto/weekly branches of this
@@ -27,7 +28,7 @@ jobs:
     if: >-
       github.event.sender.login == github.repository_owner &&
       ((github.event_name == 'issue_comment' && github.event.issue.pull_request) ||
-       (github.event_name == 'pull_request_review' && github.event.review.state == 'approved'))
+       (github.event_name == 'pull_request_review' && (github.event.review.state == 'approved' || github.event.review.state == 'commented')))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -39,12 +40,13 @@ jobs:
         id: decision
         env:
           EVENT: ${{ github.event_name }}
-          COMMENT: ${{ github.event.comment.body }}
+          STATE: ${{ github.event.review.state }}
+          COMMENT: ${{ github.event.comment.body || github.event.review.body }}
         run: |
-          if [ "$EVENT" = "pull_request_review" ]; then
+          if [ "$EVENT" = "pull_request_review" ] && [ "$STATE" = "approved" ]; then
             action=approve
           else
-            # The first non-empty line of the comment or email reply, e.g. "Approve." or "/approve".
+            # The first non-empty line of the comment, review or email reply, e.g. "Approve." or "/approve".
             word=$(printf '%s\n' "$COMMENT" | sed -e 's/\r//' | awk 'NF { print; exit }' | tr '[:upper:]' '[:lower:]' | sed -E 's/^[[:space:]]*\/?//; s/[[:space:][:punct:]]*$//')
             case "$word" in
               approve|approved|lgtm|publish) action=approve ;;
