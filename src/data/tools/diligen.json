@@ -2,22 +2,20 @@
   "slug": "diligen",
   "name": "Diligen",
   "url": "https://www.diligen.com/",
-  "tagline": "AI-powered contract review for due diligence with customizable extraction.",
+  "tagline": "Contract review software that finds and extracts clauses for due diligence.",
   "about": "Diligen helps legal teams review contracts faster with AI extraction that can be customized for specific needs.",
   "pros": [
-    "Customizable extraction",
-    "Good accuracy",
-    "Training options"
+    "Finds common clauses across large sets of contracts.",
+    "Train it to find your own clause types."
   ],
   "cons": [
-    "Technical setup",
-    "Enterprise pricing",
-    "Implementation time"
+    "Built for law firms and legal teams.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "legal"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

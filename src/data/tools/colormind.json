@@ -2,17 +2,16 @@
   "slug": "colormind",
   "name": "Colormind",
   "url": "https://colormind.io/",
-  "tagline": "AI color scheme generator that creates palettes from images or themes.",
+  "tagline": "Generates five-colour palettes in one click, from scratch or from an uploaded image.",
   "about": "Colormind uses deep learning to generate color schemes, extracting palettes from images or creating from scratch.",
   "pros": [
-    "Free to use",
-    "Image extraction",
-    "Template integration"
+    "Free, with no account.",
+    "Lock colours you like and regenerate the rest.",
+    "Previews palettes on sample layouts."
   ],
   "cons": [
-    "Basic interface",
-    "Limited features",
-    "No account system"
+    "No saved palettes or projects.",
+    "Few options beyond the palette itself."
   ],
   "capabilities": [
     "graphic-design"

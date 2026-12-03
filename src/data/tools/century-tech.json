@@ -2,18 +2,16 @@
   "slug": "century-tech",
   "name": "Century Tech",
   "url": "https://www.century.tech/",
-  "tagline": "AI-powered adaptive learning and assessment platform",
+  "tagline": "Adaptive learning platform for English, maths and science in schools and colleges.",
   "about": "Century Tech focuses on rapid and automated formative assessments, mastery analytics, and adaptive learning paths with ongoing feedback for students and actionable insights for teachers.",
   "pros": [
-    "Personalized learning paths",
-    "Real-time analytics",
-    "Reduces teacher workload",
-    "Evidence-based pedagogy"
+    "Personalised learning paths for each student.",
+    "Shows teachers where each student needs help.",
+    "Saves marking time on assessments."
   ],
   "cons": [
-    "School/district pricing",
-    "Requires consistent student engagement",
-    "Limited content in some subjects"
+    "Sold to schools and colleges.",
+    "Content covers core subjects only."
   ],
   "capabilities": [
     "education-tutor"

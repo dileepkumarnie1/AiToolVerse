@@ -1,18 +1,17 @@
 {
   "slug": "jasper-ai",
-  "name": "Jasper AI",
+  "name": "Jasper",
   "url": "https://www.jasper.ai/",
-  "tagline": "AI content generation for marketing, blogs, and more.",
-  "about": "Jasper is a leading AI writing assistant for marketers, bloggers, and businesses, offering templates and tone control.",
+  "tagline": "Marketing content platform: brand-voice copy, campaigns and AI agents for marketing teams.",
+  "about": "Jasper writes marketing copy in your brand voice and runs repeatable marketing workflows with agents, from blog posts and ads to campaign briefs. It is built for marketing teams rather than individuals.",
   "pros": [
-    "Great for marketing copy.",
-    "Many templates.",
-    "Brand voice support."
+    "Learns and keeps to your brand voice and style guide.",
+    "Templates and workflows for common marketing jobs.",
+    "Team features for sharing and approving content."
   ],
   "cons": [
-    "Subscription required.",
-    "Not for technical writing.",
-    "Fact-checking needed."
+    "No free plan, only a trial.",
+    "Aimed at marketing teams; overkill for occasional writing."
   ],
   "capabilities": [
     "writing",

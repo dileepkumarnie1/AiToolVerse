@@ -453,6 +453,26 @@
 /compare/play-ht-vs-wellsaid-labs       /alternatives/wellsaid-labs/                  301
 /compare/play-ht-vs-wellsaid-labs/      /alternatives/wellsaid-labs/                  301
 
+# Removed in copy clean-up batch 2 (Dec 2026): listed twice, site gone or changed, or renamed
+/tools/crew-ai                          /tools/crewai/                                301
+/tools/crew-ai/                         /tools/crewai/                                301
+/tools/cody-public-snapshot             /tools/sourcegraph-cody/                      301
+/tools/cody-public-snapshot/            /tools/sourcegraph-cody/                      301
+/tools/continue                         /best/code-assistant/                         301
+/tools/continue/                        /best/code-assistant/                         301
+/tools/codiga                           /best/code-assistant/                         301
+/tools/codiga/                          /best/code-assistant/                         301
+/tools/cosdata                          /best/developer-api/                          301
+/tools/cosdata/                         /best/developer-api/                          301
+/tools/comfyui-deepfuze                 /tools/comfyui/                               301
+/tools/comfyui-deepfuze/                /tools/comfyui/                               301
+/tools/comfyui-if-ai-tools              /tools/comfyui/                               301
+/tools/comfyui-if-ai-tools/             /tools/comfyui/                               301
+/tools/decepticon                       /best/responsible-ai/                         301
+/tools/decepticon/                      /best/responsible-ai/                         301
+/tools/browser                          /tools/lightpanda/                            301
+/tools/browser/                         /tools/lightpanda/                            301
+
 # Anything else under the old sections
 /category/*                             /categories/                                  301
 /use-case/*                             /pipelines/                                   301

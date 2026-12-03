@@ -2,17 +2,13 @@
   "slug": "designs-ai-presentation",
   "name": "Designs AI Presentation",
   "url": "https://designs.ai/presentation",
-  "tagline": "AI-powered presentation maker as part of the Designs.ai suite.",
+  "tagline": "Slide maker within Designs.ai that drafts a deck from a brief.",
   "about": "Part of the Designs.ai suite, this tool creates presentations from AI-generated content and templates.",
   "pros": [
-    "Part of suite",
-    "Quick generation",
-    "Templates"
+    "Shares a brief and brand settings with the other Designs.ai tools."
   ],
   "cons": [
-    "Template-dependent",
-    "Basic customization",
-    "Subscription needed"
+    "Fewer editing options than dedicated slide tools."
   ],
   "capabilities": [
     "presentations",

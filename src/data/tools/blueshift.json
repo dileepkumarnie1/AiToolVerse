@@ -2,18 +2,16 @@
   "slug": "blueshift",
   "name": "Blueshift",
   "url": "https://blueshift.com/",
-  "tagline": "AI-powered customer data platform and marketing automation",
-  "about": "Blueshift uses predictive analytics for customer segmentation, journey orchestration, and real-time product recommendations. It integrates across multiple channels for a cohesive customer experience with AI-driven personalization.",
+  "tagline": "Customer data and cross-channel marketing platform with predictive audiences, for B2C teams.",
+  "about": "Blueshift combines customer data, cross-channel messaging (email, push, SMS, in-app) and predictive models for segments and recommendations. It positions itself as an alternative to Braze and Iterable for mid-market B2C brands.",
   "pros": [
-    "Powerful predictive analytics",
-    "Omnichannel marketing automation",
-    "Real-time personalization",
-    "Strong segmentation capabilities"
+    "Customer data, journeys and messaging in one platform.",
+    "Predictive scores and product recommendations.",
+    "Email, push, SMS and in-app from one journey."
   ],
   "cons": [
-    "Enterprise-level complexity",
-    "Premium pricing",
-    "Requires technical expertise to maximize"
+    "Needs clean customer data to get value.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "ecommerce",

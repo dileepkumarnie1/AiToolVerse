@@ -1,18 +1,17 @@
 {
   "slug": "coderabbit",
-  "name": "Coderabbit",
+  "name": "CodeRabbit",
   "url": "https://coderabbit.ai/",
-  "tagline": "AI-powered code review tool that provides automated PR reviews and suggestions.",
-  "about": "CodeRabbit provides AI-powered code reviews for pull requests, catching bugs and suggesting improvements automatically.",
+  "tagline": "Reviews pull requests automatically, with line-by-line comments, summaries and fix suggestions.",
+  "about": "CodeRabbit connects to GitHub, GitLab, Azure DevOps or Bitbucket and reviews every pull request: it summarises the change, comments on likely bugs and answers questions in the thread.",
   "pros": [
-    "Automated reviews",
-    "Catches issues early",
-    "Easy integration"
+    "Reviews every pull request in minutes.",
+    "Summaries make large PRs easier to read.",
+    "Free for open-source repositories."
   ],
   "cons": [
-    "Subscription pricing",
-    "May have false positives",
-    "Review quality varies"
+    "Some comments are noise and need tuning.",
+    "Paid per developer for private repos."
   ],
   "capabilities": [
     "code-assistant",

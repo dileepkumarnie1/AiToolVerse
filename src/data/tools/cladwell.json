@@ -2,17 +2,15 @@
   "slug": "cladwell",
   "name": "Cladwell",
   "url": "https://www.cladwell.com/",
-  "tagline": "AI-powered capsule wardrobe app that suggests daily outfits from your existing clothes.",
+  "tagline": "Wardrobe app that suggests daily outfits from the clothes you already own.",
   "about": "Cladwell digitizes your wardrobe and uses AI to suggest daily outfits, helping you maximize your existing clothes.",
   "pros": [
-    "Maximizes existing wardrobe",
-    "Daily outfit suggestions",
-    "Weather-based recommendations"
+    "Outfit ideas from your own wardrobe.",
+    "Takes the weather into account."
   ],
   "cons": [
-    "Manual wardrobe input",
-    "Subscription required",
-    "Limited to your clothes"
+    "You have to add your clothes first.",
+    "Subscription after the trial."
   ],
   "capabilities": [
     "fashion"

@@ -2,21 +2,24 @@
   "slug": "code2prompt",
   "name": "code2prompt",
   "url": "https://code2prompt.dev/",
-  "tagline": "Transform your codebase into AI-optimized prompts effortlessly.",
-  "about": "Transform your codebase into AI-optimized prompts effortlessly.",
+  "tagline": "Command-line tool that turns a codebase into one prompt for an LLM, with a file tree and token count.",
+  "about": "code2prompt walks a folder, filters files with glob patterns and packs the source into a single formatted prompt you can paste into any chat model. It is open source.",
   "pros": [
-    "Boosts developer productivity."
+    "Packs a whole repo into one prompt.",
+    "Include and exclude patterns plus token counts.",
+    "Free and open source."
   ],
   "cons": [
-    "Suggestions may need review."
+    "Large repos exceed model context limits.",
+    "Command line only."
   ],
   "capabilities": [
     "code-assistant",
-    "developer-api",
-    "chat-assistant"
+    "prompt-tools",
+    "developer-api"
   ],
-  "pricing": "freemium",
-  "openSource": false,
+  "pricing": "free",
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",

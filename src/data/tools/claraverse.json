@@ -2,27 +2,24 @@
   "slug": "claraverse",
   "name": "ClaraVerse",
   "url": "https://claraverse.space/",
-  "tagline": "Complete AI development suite with LumaUI web dev, ComfyUI image generation, N8N automation, and local LLMs. 100% private and offline.",
-  "about": "Complete AI development suite with LumaUI web dev, ComfyUI image generation, N8N automation, and local LLMs. 100% private and offline.",
+  "tagline": "Privacy-first AI workspace: chat, image generation, automations and app building, locally or in the cloud.",
+  "about": "ClaraVerse bundles a chat interface, local language models, ComfyUI image generation, n8n-style automations and a web-app builder in one workspace. It can run fully on your machine or use protected cloud inference.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "Runs locally, so data can stay on your machine.",
+    "Chat, images and automation in one app."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "Local models need a capable computer.",
+    "Many parts to learn."
   ],
   "capabilities": [
-    "customer-support",
     "chat-assistant",
-    "graphic-design",
-    "developer-api"
+    "automation",
+    "image-generation"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

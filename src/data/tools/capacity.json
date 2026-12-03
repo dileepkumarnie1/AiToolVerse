@@ -2,24 +2,22 @@
   "slug": "capacity",
   "name": "Capacity",
   "url": "https://capacity.com/",
-  "tagline": "AI-powered helpdesk that answers questions and automates support across channels.",
-  "about": "Capacity combines AI knowledge management with helpdesk automation to answer employee and customer questions.",
+  "tagline": "Customer service automation: AI agents for chat and voice, live agent assist and after-call work.",
+  "about": "Capacity automates customer conversations with AI agents across chat and phone, helps human agents in real time and handles post-call summaries and follow-up.",
   "pros": [
-    "Knowledge management",
-    "Multi-channel",
-    "Employee + customer"
+    "Covers chat, voice and agent assist in one platform.",
+    "Automates after-call notes and tasks."
   ],
   "cons": [
-    "Enterprise focus",
-    "Setup complexity",
-    "Pricing"
+    "Built for contact centres; heavy for small teams.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "customer-support",
     "chat-assistant",
     "automation"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

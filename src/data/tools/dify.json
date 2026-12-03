@@ -2,23 +2,22 @@
   "slug": "dify",
   "name": "Dify",
   "url": "https://dify.ai/",
-  "tagline": "Open-source platform for building and deploying LLM applications.",
-  "about": "Dify is an open-source platform for building AI applications with RAG, agents, and workflow orchestration.",
+  "tagline": "Open-source platform for building AI apps and agents with visual workflows, RAG and many models.",
+  "about": "Dify lets teams build chatbots, agents and workflows on a visual canvas, connect knowledge bases and choose models from many providers. Use the cloud version or self-host it.",
   "pros": [
-    "Open source",
-    "Feature-rich",
-    "Active development"
+    "Visual workflow builder with RAG built in.",
+    "Works with most model providers.",
+    "Self-host for free or use the cloud."
   ],
   "cons": [
-    "Self-hosting complexity",
-    "Learning curve",
-    "Resource needs"
+    "Self-hosting needs Docker and upkeep.",
+    "Many concepts to learn for complex apps."
   ],
   "capabilities": [
     "agents",
     "chat-assistant"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,

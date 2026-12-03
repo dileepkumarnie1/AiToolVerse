@@ -2,22 +2,20 @@
   "slug": "compliance-ai",
   "name": "Compliance.ai",
   "url": "https://www.compliance.ai/",
-  "tagline": "AI-powered regulatory change management and compliance tracking.",
+  "tagline": "Tracks regulatory changes that affect financial institutions and maps them to your obligations.",
   "about": "Compliance.ai tracks regulatory changes and uses AI to help organizations manage compliance obligations.",
   "pros": [
-    "Regulatory tracking",
-    "AI analysis",
-    "Multiple jurisdictions"
+    "Monitors many regulators in one feed.",
+    "Maps new rules to your existing policies."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Complex setup",
-    "Industry-specific"
+    "Built for regulated financial firms.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "legal"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

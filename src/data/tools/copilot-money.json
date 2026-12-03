@@ -2,24 +2,21 @@
   "slug": "copilot-money",
   "name": "Copilot Money",
   "url": "https://copilot.money/",
-  "tagline": "AI-powered personal finance app with smart insights and beautiful design for Apple users.",
-  "about": "Copilot provides AI-driven spending insights, budgeting tools, and investment tracking with a focus on beautiful design.",
+  "tagline": "Personal finance app for tracking spending, budgets, investments and net worth.",
+  "about": "Copilot Money connects your bank, card and investment accounts, categorises transactions automatically and tracks budgets and net worth. It is built for iPhone and Mac first.",
   "pros": [
-    "Beautiful design",
-    "Smart insights",
-    "Investment tracking"
+    "Learns your categories as you correct them.",
+    "Clean, fast app.",
+    "Investments and net worth alongside budgets."
   ],
   "cons": [
-    "iOS only",
-    "Subscription pricing",
-    "US-focused"
+    "Subscription only, after a trial.",
+    "Made for Apple devices first."
   ],
   "capabilities": [
-    "finance",
-    "graphic-design",
-    "code-assistant"
+    "finance"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,

@@ -1,22 +1,21 @@
 {
   "slug": "drift",
   "name": "Drift",
-  "url": "https://www.drift.com/",
-  "tagline": "Conversational AI platform for B2B marketing and sales.",
-  "about": "Drift uses conversational AI for B2B lead qualification, meeting scheduling, and customer engagement.",
+  "url": "https://www.salesloft.com/platform/drift",
+  "tagline": "Website chat and AI chatbots for B2B lead qualification and booking meetings, now part of Salesloft.",
+  "about": "Drift qualifies website visitors with chatbots, routes them to the right sales rep and books meetings. It is now sold as part of the Salesloft revenue platform.",
   "pros": [
-    "Strong B2B focus",
-    "Integrates with CRM",
-    "Meeting scheduling built-in"
+    "Qualifies leads and books meetings automatically.",
+    "Connects to CRM and sales tools."
   ],
   "cons": [
-    "Expensive",
-    "Overkill for small businesses",
-    "Complex setup"
+    "Sold within Salesloft at enterprise prices.",
+    "Heavy for small businesses."
   ],
   "capabilities": [
-    "customer-support",
-    "chat-assistant"
+    "sales-crm",
+    "chat-assistant",
+    "marketing-seo"
   ],
   "pricing": "paid",
   "openSource": false,

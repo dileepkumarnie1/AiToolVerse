@@ -2,18 +2,15 @@
   "slug": "check-point-infinity",
   "name": "Check Point Infinity",
   "url": "https://www.checkpoint.com/",
-  "tagline": "Unified AI-driven security management and zero trust protection",
-  "about": "Check Point Infinity provides AI-driven protection for networks, endpoints, cloud, and users with unified security management. It uses behavioral analysis with real-time and automated incident response for enterprise-scale threat prevention and zero trust architecture.",
+  "tagline": "Unified security management for networks, endpoints, cloud and email, with automated threat prevention.",
+  "about": "Check Point Infinity brings Check Point’s firewalls, endpoint, cloud and email security under one management console, with threat intelligence and automated response across them.",
   "pros": [
-    "Comprehensive security coverage",
-    "AI-driven threat prevention",
-    "Zero trust architecture support",
-    "Strong enterprise integrations"
+    "One console across network, endpoint, cloud and email.",
+    "Long-established threat intelligence."
   ],
   "cons": [
-    "Complex deployment for large environments",
-    "Resource-intensive for smaller organizations",
-    "Premium enterprise pricing"
+    "Complex to deploy and tune.",
+    "Priced for enterprises."
   ],
   "capabilities": [
     "cybersecurity"

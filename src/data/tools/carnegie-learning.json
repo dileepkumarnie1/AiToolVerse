@@ -2,22 +2,20 @@
   "slug": "carnegie-learning",
   "name": "Carnegie Learning",
   "url": "https://www.carnegielearning.com/",
-  "tagline": "AI-powered math and literacy learning platform used by schools worldwide.",
-  "about": "Carnegie Learning uses AI to provide personalized math and literacy instruction for K-12 students in schools.",
+  "tagline": "K-12 curriculum and adaptive practice software for maths, literacy and world languages.",
+  "about": "Carnegie Learning sells curriculum to schools, with adaptive software such as MATHia that coaches each student through maths problems and reports progress to teachers.",
   "pros": [
-    "Research-backed",
-    "Comprehensive curriculum",
-    "Teacher tools"
+    "Adaptive maths software (MATHia) backed by research.",
+    "Full curriculum plus teacher materials."
   ],
   "cons": [
-    "School-only",
-    "US-focused",
-    "Implementation required"
+    "Sold to schools and districts, not families.",
+    "Mainly for US curricula."
   ],
   "capabilities": [
     "education-tutor"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

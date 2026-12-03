@@ -2,23 +2,21 @@
   "slug": "dust",
   "name": "Dust",
   "url": "https://dust.tt/",
-  "tagline": "Platform for building custom AI assistants with tool use and knowledge.",
-  "about": "Dust helps teams build custom AI assistants that can use tools, access knowledge bases, and automate workflows.",
+  "tagline": "Workplace AI agents connected to your company’s documents, tools and chat.",
+  "about": "Dust connects to sources such as Slack, Notion, Google Drive and GitHub, and lets teams build and share agents that answer questions and run tasks with that knowledge, using the model that suits each job.",
   "pros": [
-    "Tool integration",
-    "Knowledge bases",
-    "Team-focused"
+    "Agents use your company knowledge.",
+    "Choose models per agent.",
+    "Admin controls over data access."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Setup complexity",
-    "Newer platform"
+    "Priced per user, which adds up for large teams."
   ],
   "capabilities": [
     "agents",
     "chat-assistant"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

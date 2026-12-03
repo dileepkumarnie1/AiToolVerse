@@ -1,14 +1,21 @@
 {
   "slug": "dspy",
-  "name": "dspy",
+  "name": "DSPy",
   "url": "https://dspy.ai/",
-  "tagline": "DSPy: The framework for programming—not prompting—language models",
-  "about": "DSPy: The framework for programming—not prompting—language models",
-  "pros": [],
-  "cons": [],
+  "tagline": "Python framework for building LLM programs from modules and optimising their prompts automatically.",
+  "about": "DSPy, from Stanford, replaces hand-written prompts with declarative modules. Its optimisers tune prompts and examples against a metric you define.",
+  "pros": [
+    "Optimises prompts against your own metric.",
+    "Modular programs are easier to change than prompt strings.",
+    "Free and open source."
+  ],
+  "cons": [
+    "Takes time to learn its concepts.",
+    "Python only."
+  ],
   "capabilities": [
-    "chat-assistant",
-    "code-assistant"
+    "developer-api",
+    "prompt-tools"
   ],
   "pricing": "free",
   "openSource": true,

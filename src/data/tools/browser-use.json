@@ -1,17 +1,24 @@
 {
   "slug": "browser-use",
-  "name": "browser-use",
+  "name": "Browser Use",
   "url": "https://browser-use.com/",
-  "tagline": "🌐 Make websites accessible for AI agents. Automate tasks online with ease.",
-  "about": "🌐 Make websites accessible for AI agents. Automate tasks online with ease.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source library that lets AI agents use websites, plus hosted cloud browsers to run them.",
+  "about": "Browser Use connects a language model to a real browser so an agent can click, type and read pages to finish tasks. The library is open source; the company also sells hosted browsers for running agents at scale.",
+  "pros": [
+    "Popular open-source browser agent library.",
+    "Hosted cloud browsers when you need scale.",
+    "Works with many model providers."
+  ],
+  "cons": [
+    "Needs Python and an LLM API key.",
+    "Agents can still fail on complex or changing sites."
+  ],
   "capabilities": [
-    "chat-assistant",
     "browser",
+    "agents",
     "automation"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,

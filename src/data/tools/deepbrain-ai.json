@@ -1,25 +1,24 @@
 {
   "slug": "deepbrain-ai",
-  "name": "DeepBrain AI",
+  "name": "DeepBrain AI Studios",
   "url": "https://www.aistudios.com/",
-  "tagline": "AI avatars for video presentations and explainers.",
+  "tagline": "AI video generator with 2,000+ avatars, text-to-speech and dubbing in 70+ languages.",
   "about": "DeepBrain AI generates realistic AI avatars for video content, news, and training.",
   "pros": [
-    "Lifelike avatars.",
-    "Multiple languages.",
-    "Fast video creation."
+    "Large library of realistic avatars.",
+    "Dubbing and voices in 70+ languages.",
+    "Free credits to try."
   ],
   "cons": [
-    "Subscription required.",
-    "Limited creative control.",
-    "Not for long-form video."
+    "Avatar delivery can look stiff.",
+    "Credits limit video length on lower plans."
   ],
   "capabilities": [
     "video-generation",
     "avatar-video",
     "presentations"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

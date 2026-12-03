@@ -2,17 +2,15 @@
   "slug": "customgpt",
   "name": "CustomGPT",
   "url": "https://customgpt.ai/",
-  "tagline": "Platform for creating custom ChatGPT bots with your business content.",
+  "tagline": "Builds AI agents from your business content that answer with citations, for support and staff.",
   "about": "CustomGPT enables businesses to create ChatGPT-powered bots trained on their specific content and knowledge.",
   "pros": [
-    "Business-focused",
-    "Multiple data sources",
-    "No coding"
+    "Answers cite your own sources.",
+    "Ingests websites, documents and many file types.",
+    "No coding needed."
   ],
   "cons": [
-    "Subscription pricing",
-    "Setup time",
-    "GPT limitations apply"
+    "No free plan beyond a trial."
   ],
   "capabilities": [
     "customer-support",

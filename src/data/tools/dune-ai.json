@@ -1,18 +1,17 @@
 {
   "slug": "dune-ai",
-  "name": "Dune AI",
+  "name": "Dune",
   "url": "https://dune.com/",
-  "tagline": "AI features in Dune for querying and analyzing blockchain data.",
+  "tagline": "Blockchain data platform: query crypto data with SQL or AI and build dashboards.",
   "about": "Dune's AI features help users query and analyze blockchain data without writing complex SQL.",
   "pros": [
-    "No SQL needed",
-    "Comprehensive data",
-    "Community queries"
+    "Huge collection of public queries and dashboards.",
+    "AI helps write SQL from plain questions.",
+    "Data via API, warehouse and MCP."
   ],
   "cons": [
-    "Learning curve",
-    "Premium for full access",
-    "Data interpretation needed"
+    "Serious use still needs SQL.",
+    "Faster queries and exports need a paid plan."
   ],
   "capabilities": [
     "finance",

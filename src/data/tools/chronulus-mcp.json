@@ -1,24 +1,24 @@
 {
   "slug": "chronulus-mcp",
-  "name": "chronulus-mcp",
+  "name": "Chronulus",
   "url": "https://www.chronulus.com/",
-  "tagline": "Chronulus is the first agentic platform purpose-built for forecasting and prediction. What would you like to predict today?",
-  "about": "Chronulus is the first agentic platform purpose-built for forecasting and prediction. What would you like to predict today?",
+  "tagline": "Forecasting and prediction agents you can ask questions in plain language, also available over MCP.",
+  "about": "Chronulus builds agents that produce forecasts and probability estimates from your data and context. It can be used from AI assistants through its MCP server.",
   "pros": [
-    "Generates visuals quickly."
+    "Forecasts from a plain-language question.",
+    "Works inside AI assistants through MCP."
   ],
   "cons": [
-    "Quality varies by prompt."
+    "A young product with a narrow focus."
   ],
   "capabilities": [
-    "finance",
-    "graphic-design",
-    "developer-api",
-    "agents"
+    "data-analysis",
+    "agents",
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

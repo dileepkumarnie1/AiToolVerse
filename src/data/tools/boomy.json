@@ -2,17 +2,15 @@
   "slug": "boomy",
   "name": "Boomy",
   "url": "https://boomy.com/",
-  "tagline": "Create and monetize AI-generated music instantly.",
+  "tagline": "Makes original songs in seconds from a style choice, and can release them to streaming services.",
   "about": "Boomy allows anyone to create original songs in seconds and submit them to streaming platforms for monetization.",
   "pros": [
-    "Very easy to use",
-    "Monetization built-in",
-    "No musical knowledge required"
+    "No musical knowledge needed.",
+    "Can distribute your songs to streaming platforms."
   ],
   "cons": [
-    "Limited creative control",
-    "Revenue share model",
-    "Quality varies"
+    "Little control over the details of a track.",
+    "Streaming earnings are shared with Boomy."
   ],
   "capabilities": [
     "music-generation"

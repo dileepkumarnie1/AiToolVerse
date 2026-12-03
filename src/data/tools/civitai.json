@@ -2,17 +2,16 @@
   "slug": "civitai",
   "name": "Civitai",
   "url": "https://civitai.com/",
-  "tagline": "Community platform for sharing and discovering AI image generation models and prompts.",
+  "tagline": "Community site for sharing and downloading Stable Diffusion and Flux models, and generating images.",
   "about": "Civitai is a community platform where users share custom AI models, prompts, and generated images for Stable Diffusion and other tools.",
   "pros": [
-    "Huge model library",
-    "Community driven",
-    "Free resources"
+    "Huge library of community models and LoRAs.",
+    "Example images show each model’s prompts and settings.",
+    "Generate on the site without a GPU."
   ],
   "cons": [
-    "NSFW content present",
-    "Quality varies",
-    "Technical knowledge needed"
+    "Lots of adult content unless you filter it.",
+    "Model quality and licences vary."
   ],
   "capabilities": [
     "image-generation",

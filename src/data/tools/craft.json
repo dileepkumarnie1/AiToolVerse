@@ -2,21 +2,20 @@
   "slug": "craft",
   "name": "Craft",
   "url": "https://www.craft.do/",
-  "tagline": "Beautiful document and note-taking app with AI features for Apple devices.",
-  "about": "Craft offers a beautiful writing experience on Apple devices with AI assistance for writing and document creation.",
+  "tagline": "Notes and documents app with a clean editor, AI writing help and sync across devices.",
+  "about": "Craft is a notes and docs app for Mac, iPhone, iPad, Windows and the web. Pages nest inside each other, can be shared as websites, and include an AI assistant for writing and summarising.",
   "pros": [
-    "Beautiful design",
-    "Apple integration",
-    "AI assistance"
+    "Polished editor with nested pages.",
+    "Share any page as a web page.",
+    "Free plan for personal use."
   ],
   "cons": [
-    "Apple-focused",
-    "Subscription pricing",
-    "Limited on Windows"
+    "Best experience on Apple devices.",
+    "Fewer database features than Notion."
   ],
   "capabilities": [
-    "automation",
-    "notes-knowledge"
+    "notes-knowledge",
+    "writing"
   ],
   "pricing": "freemium",
   "openSource": false,

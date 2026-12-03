@@ -2,17 +2,16 @@
   "slug": "d-id",
   "name": "D-ID",
   "url": "https://www.d-id.com/",
-  "tagline": "Create talking head videos from photos using AI.",
+  "tagline": "Turns a photo and a script into a talking-head video, with an API for interactive avatars.",
   "about": "D-ID animates photos into talking head videos for presentations, learning, and more.",
   "pros": [
-    "Easy to use.",
-    "Supports multiple languages.",
-    "Web-based."
+    "Animates any portrait photo.",
+    "Many languages and voices.",
+    "API for real-time conversational avatars."
   ],
   "cons": [
-    "Credits for heavy use.",
-    "Some features paid.",
-    "Limited to talking heads."
+    "Limited to head-and-shoulders video.",
+    "Credits run out quickly."
   ],
   "capabilities": [
     "video-generation",

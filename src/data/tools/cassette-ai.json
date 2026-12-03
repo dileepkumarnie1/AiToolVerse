@@ -2,25 +2,23 @@
   "slug": "cassette-ai",
   "name": "Cassette AI",
   "url": "https://cassetteai.com/",
-  "tagline": "AI music creation tool designed for bedroom producers and beat makers.",
-  "about": "Cassette AI helps producers create beats and samples using AI, with a focus on hip-hop and electronic music production.",
+  "tagline": "Small generative audio models for music, sound effects and speech that run on device.",
+  "about": "Cassette AI makes compact music, sound-effect and text-to-speech models that run on edge hardware with low latency, offered to developers through one SDK.",
   "pros": [
-    "Producer-focused",
-    "Beat generation",
-    "Style variety"
+    "Runs on device, with no server round trip.",
+    "One SDK for music, sound effects and speech."
   ],
   "cons": [
-    "Niche focus",
-    "Subscription model",
-    "Learning curve"
+    "A developer SDK, not an app for making songs."
   ],
   "capabilities": [
     "music-generation",
-    "graphic-design"
+    "voice-tts",
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

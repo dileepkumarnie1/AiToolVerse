@@ -3,11 +3,11 @@
   "name": "Amazon Q Developer",
   "url": "https://aws.amazon.com/q/developer/",
   "tagline": "AWS's AI coding assistant for writing code and working with AWS services.",
-  "about": "Amazon Q Developer is AWS's AI-powered assistant for developers, helping with code, architecture, and AWS services.",
+  "about": "Amazon Q Developer is AWS’s coding assistant. It writes, explains and refactors code in your IDE or terminal and answers questions about your AWS resources and services.",
   "pros": [
     "Deep knowledge of AWS services.",
     "Plugins for popular IDEs and the command line.",
-    "Free tier available."
+    "Free plan with a monthly allowance."
   ],
   "cons": [
     "Most useful if you build on AWS.",

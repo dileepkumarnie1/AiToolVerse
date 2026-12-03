@@ -1,22 +1,24 @@
 {
   "slug": "crawlee",
-  "name": "crawlee",
+  "name": "Crawlee",
   "url": "https://crawlee.dev/",
-  "tagline": "Crawlee · Build reliable crawlers. Fast.",
-  "about": "Crawlee · Build reliable crawlers. Fast.",
+  "tagline": "Open-source library for building web crawlers and scrapers in JavaScript and Python, from Apify.",
+  "about": "Crawlee handles the hard parts of web scraping, such as queues, retries, proxies and headless browsers, so you can collect data for AI and analysis. It is maintained by Apify.",
   "pros": [
-    "Generates visuals quickly."
+    "Works with plain HTTP or headless browsers.",
+    "Built-in retries, queues and proxy rotation.",
+    "Free and open source."
   ],
   "cons": [
-    "Quality varies by prompt."
+    "A code library; you need to program."
   ],
   "capabilities": [
-    "research-search",
-    "graphic-design"
+    "developer-api",
+    "automation"
   ],
-  "pricing": "freemium",
-  "openSource": false,
-  "skillLevel": "beginner",
+  "pricing": "free",
+  "openSource": true,
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

@@ -2,7 +2,7 @@
   "slug": "darktrace",
   "name": "Darktrace",
   "url": "https://darktrace.com/",
-  "tagline": "Self‑learning AI for threat detection and autonomous response.",
+  "tagline": "Security platform that learns normal activity in your network and stops unusual behaviour.",
   "about": "Darktrace models normal behavior in your environment to detect anomalies and can take autonomous actions to contain threats.",
   "pros": [
     "Strong anomaly detection.",
@@ -10,9 +10,9 @@
     "Covers email, network, cloud."
   ],
   "cons": [
-    "Tuning to reduce noise.",
-    "Opaque model behavior.",
-    "Premium pricing."
+    "Needs tuning to cut false alerts.",
+    "Hard to see why the model flagged something.",
+    "Priced for organisations, by quote."
   ],
   "capabilities": [
     "cybersecurity"

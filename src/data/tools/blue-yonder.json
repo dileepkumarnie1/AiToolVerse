@@ -2,23 +2,22 @@
   "slug": "blue-yonder",
   "name": "Blue Yonder",
   "url": "https://blueyonder.com/",
-  "tagline": "AI-powered supply chain solutions for retail, manufacturing, and logistics.",
-  "about": "Blue Yonder uses AI to optimize supply chain operations including demand forecasting, inventory, and fulfillment.",
+  "tagline": "Supply chain software for planning, warehouse and transport execution, commerce and returns.",
+  "about": "Blue Yonder forecasts demand and plans inventory, then runs warehouse, transport and order operations for retailers, manufacturers and logistics companies.",
   "pros": [
-    "Industry-leading",
-    "Comprehensive solutions",
-    "Global scale"
+    "Covers planning through to fulfilment and returns.",
+    "Demand forecasting for large product ranges.",
+    "Used by big retailers and manufacturers."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Long implementation",
-    "Complex"
+    "Long, consultant-led implementations.",
+    "Priced for large enterprises."
   ],
   "capabilities": [
     "industry-ops",
     "ecommerce"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
