@@ -1,6 +1,8 @@
 // Downloads each tool's own icon from its website and stores a small copy in public/logos/.
 // Icons are fetched once at authoring time, so visitors never request them from third parties.
 // Tools without a usable icon keep the monogram avatar.
+// Sources, best first: icons the page declares, its web app manifest, common icon paths, and as a last resort
+// Google's public favicon service (asked at authoring time only, with nothing but the tool's domain).
 //
 //   node scripts/fetch-logos.mjs            fetch icons for tools that do not have one yet
 //   node scripts/fetch-logos.mjs --all      refetch every icon
@@ -70,20 +72,61 @@ const declaredIcons = (html, base) => {
   return found.sort((a, b) => b.rank - a.rank).map((f) => f.url);
 };
 
-/** .ico files are containers; modern ones hold a PNG that sharp can read. */
-const largestPngInIco = (buf) => {
+/**
+ * .ico files are containers. Modern entries are PNGs that sharp reads directly; older ones are 32-bit
+ * bitmaps (stored bottom-up, BGRA), which are converted here. Returns the largest usable entry.
+ */
+const largestImageInIco = async (buf) => {
   if (buf.length < 22 || buf.readUInt16LE(0) !== 0 || buf.readUInt16LE(2) !== 1) return null;
-  let best = null;
+  const entries = [];
   for (let i = 0; i < buf.readUInt16LE(4); i += 1) {
     const at = 6 + i * 16;
     if (at + 16 > buf.length) break;
     const width = buf[at] || 256;
     const size = buf.readUInt32LE(at + 8);
     const offset = buf.readUInt32LE(at + 12);
-    const data = buf.subarray(offset, offset + size);
-    if (data.length >= 8 && data.readUInt32BE(0) === 0x89504e47 && (!best || width > best.width)) best = { width, data };
+    if (offset + size > buf.length) continue;
+    entries.push({ width, data: buf.subarray(offset, offset + size) });
   }
-  return best?.data ?? null;
+  entries.sort((a, b) => b.width - a.width);
+  for (const { data } of entries) {
+    if (data.length >= 8 && data.readUInt32BE(0) === 0x89504e47) return data;
+    if (data.length < 40 || data.readUInt32LE(0) !== 40 || data.readUInt16LE(14) !== 32) continue;
+    const w = data.readInt32LE(4);
+    const h = data.readInt32LE(8) / 2;
+    if (w <= 0 || h <= 0 || w > 512 || 40 + w * h * 4 > data.length) continue;
+    const rgba = Buffer.alloc(w * h * 4);
+    for (let y = 0; y < h; y += 1) {
+      for (let x = 0; x < w; x += 1) {
+        const from = 40 + ((h - 1 - y) * w + x) * 4;
+        const to = (y * w + x) * 4;
+        rgba[to] = data[from + 2];
+        rgba[to + 1] = data[from + 1];
+        rgba[to + 2] = data[from];
+        rgba[to + 3] = data[from + 3];
+      }
+    }
+    return sharp(rgba, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
+  }
+  return null;
+};
+
+/** The largest icon listed in the page's web app manifest, if it has one. */
+const manifestIcon = async (html, base) => {
+  const tag = (html.match(/<link\b[^>]*>/gi) ?? []).find((t) => /\bmanifest\b/i.test(attr(t, 'rel')));
+  if (!tag) return null;
+  try {
+    const url = new URL(attr(tag, 'href'), base);
+    const res = url.protocol === 'https:' ? await get(url.toString()) : null;
+    const manifest = res ? await res.json() : null;
+    const icons = (manifest?.icons ?? [])
+      .map((i) => ({ src: i?.src, size: Math.max(0, ...String(i?.sizes ?? '').match(/\d+/g)?.map(Number) ?? [0]) }))
+      .filter((i) => typeof i.src === 'string')
+      .sort((a, b) => b.size - a.size);
+    return icons[0] ? new URL(icons[0].src, url).toString() : null;
+  } catch {
+    return null;
+  }
 };
 
 /**
@@ -102,7 +145,7 @@ const onTile = async (png) => {
   const clearRatio = 1 - opaque / (info.width * info.height);
   const lightGlyph = clearRatio > 0.15 && opaque > 0 && brightness / opaque > 225;
   return sharp(png)
-    .flatten({ background: lightGlyph ? '#13131f' : '#ffffff' })
+    .flatten({ background: lightGlyph ? '#11120e' : '#ffffff' })
     .webp({ quality: 84 })
     .toBuffer();
 };
@@ -112,7 +155,7 @@ const toLogo = async (url) => {
   if (!res) return null;
   const raw = Buffer.from(await res.arrayBuffer());
   if (raw.length < 100 || raw.length > MAX_BYTES) return null;
-  const input = largestPngInIco(raw) ?? raw;
+  const input = (await largestImageInIco(raw)) ?? raw;
   try {
     const image = sharp(input, { density: 192 });
     const meta = await image.metadata();
@@ -125,15 +168,26 @@ const toLogo = async (url) => {
   }
 };
 
+// Tools hosted on a shared platform would get the platform's icon (GitHub's, Medium's...), which is not
+// theirs; they keep the monogram.
+const SHARED_HOSTS = /(^|\.)(github\.com|gitlab\.com|medium\.com|huggingface\.co|substack\.com|notion\.site|youtube\.com|x\.com|twitter\.com|linkedin\.com|apps\.apple\.com|play\.google\.com|chromewebstore\.google\.com|chrome\.google\.com|vercel\.app|netlify\.app|pages\.dev|replit\.app)$/i;
+
 const logoFor = async (tool) => {
+  if (SHARED_HOSTS.test(new URL(tool.url).hostname)) return null;
   const origin = new URL(tool.url).origin;
   const page = await get(tool.url);
   const candidates = [];
   if (page && (page.headers.get('content-type') ?? '').includes('text/html')) {
-    candidates.push(...declaredIcons(await readHead(page), page.url));
+    const html = await readHead(page);
+    candidates.push(...declaredIcons(html, page.url).slice(0, 4));
+    const fromManifest = await manifestIcon(html, page.url);
+    if (fromManifest) candidates.push(fromManifest);
   }
-  candidates.push(`${origin}/apple-touch-icon.png`, `${origin}/favicon.ico`);
-  for (const url of [...new Set(candidates)].slice(0, 5)) {
+  for (const path of ['/apple-touch-icon.png', '/apple-touch-icon-precomposed.png', '/icon.png', '/apple-icon.png', '/favicon.svg', '/favicon.png', '/favicon.ico']) {
+    candidates.push(`${origin}${path}`);
+  }
+  candidates.push(`https://www.google.com/s2/favicons?domain=${new URL(tool.url).hostname}&sz=256`);
+  for (const url of [...new Set(candidates)].slice(0, 13)) {
     const logo = await toLogo(url);
     if (logo) return logo;
   }
