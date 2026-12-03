@@ -190,7 +190,7 @@ export const signInErrorMessage = (e: unknown) => {
     case 'atv/link-email-mismatch':
       return 'You are signed in, but to a different email address, so the new sign-in option was not connected.';
     case 'auth/credential-already-in-use':
-      return 'That account is already connected to a different AIToolVerse account.';
+      return 'That account already has its own AIToolVerse account. To combine them, sign in with it, delete that account from your dashboard, then connect it here.';
     case 'auth/invalid-email':
       return 'Please enter a valid email address.';
     case 'auth/weak-password':
