@@ -2,6 +2,7 @@ import { requestSignIn } from '../lib/auth';
 import { useEffect, useMemo, useState } from 'react';
 import taxonomy from '../data/taxonomy.json';
 import ToolTile from './ToolTile';
+import SignInOptions from './SignInOptions';
 import PipelineTile from './PipelineTile';
 import { capabilityWeights, recommendPipelines, recommendTools, scoreTool, toolkitByCapability } from '../lib/match';
 import { deleteMyData, loadUserData, onUserDataChange, useAuthUser } from '../lib/userData';
@@ -87,6 +88,7 @@ export default function Dashboard() {
     <section className="mt-16 border-t border-ink-200 pt-8 dark:border-white/10">
       <h2 className="text-sm font-semibold text-ink-900 dark:text-white">Your data</h2>
       <p className="mt-1 text-sm muted">We store only your answers and saved tools{user ? ' in your account' : ' in this browser'}.</p>
+      {user && <SignInOptions user={user} />}
       <button
         type="button"
         className="mt-4 text-sm font-semibold text-rose-600 hover:underline"
