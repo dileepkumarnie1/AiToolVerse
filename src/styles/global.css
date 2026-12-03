@@ -1,38 +1,81 @@
+/* Hallmark · shape: catalog + guide · genre: editorial · theme: custom · redesign: full · job: help someone pick an AI tool for a goal and see the steps · idea: "A field guide: a plain promise, real paths, no hype" · vibe: "quiet, exact, field notebook, one bright signal"
+ * paper: oklch(17.9% 0.008 119) dark / oklch(96.8% 0.008 107) light · accent: oklch(93.8% 0.211 122) · display: Instrument Serif · body: Inter · hero: left-aligned promise + search, real pipeline beside it · nav: solid bar, hairline · footer: four-column index · imagery: tool logos only · signature: numbered pipeline steps with real tool logos
+ * axes: tinted-neutral/serif-display/single-lime · posture: calm reference · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S (signature), the pipeline preview carries it; inner pages follow in phase 2 */
 @import '@fontsource-variable/inter';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
 @import 'tailwindcss';
 @import './motion.css';
 
 /* The look is chosen by data-theme on <html> (set before first paint in Base.astro), not only by the device setting. */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
-/* Smooth fade between pages in browsers that support it. */
+/* Short cross-fade between pages in browsers that support it. */
 @view-transition {
   navigation: auto;
 }
 
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --color-ink-50: #f7f7fb;
-  --color-ink-100: #eeeef6;
-  --color-ink-200: #dcdcea;
-  --color-ink-300: #b9b9cf;
-  --color-ink-400: #8a8aa6;
-  --color-ink-500: #636381;
-  --color-ink-600: #4a4a66;
-  --color-ink-700: #33334d;
-  --color-ink-800: #1f1f33;
-  --color-ink-900: #13131f;
-  --color-ink-950: #0b0b14;
-  --color-brand-50: #f3f1ff;
-  --color-brand-100: #e9e5ff;
-  --color-brand-200: #d4ccff;
-  --color-brand-300: #b4a5ff;
-  --color-brand-400: #9177ff;
-  --color-brand-500: #7352ff;
-  --color-brand-600: #6236f5;
-  --color-brand-700: #5228d6;
-  --color-brand-800: #4322ad;
-  --color-brand-900: #381f8a;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  /* Neutral paper with a faint olive tint; no blue or purple. */
+  --color-ink-50: #f6f6f0;
+  --color-ink-100: #ecede4;
+  --color-ink-200: #dcddd2;
+  --color-ink-300: #c4c6ba;
+  --color-ink-400: #8f9284;
+  --color-ink-500: #6b6e60;
+  --color-ink-600: #4f5246;
+  --color-ink-700: #383a30;
+  --color-ink-800: #24261e;
+  --color-ink-900: #181a14;
+  --color-ink-950: #11120e;
+
+  /* One accent: signal lime. 300 is the lime itself (dark look); 600 to 900 are readable on light paper. */
+  --color-brand-50: #f7ffe0;
+  --color-brand-100: #edffb8;
+  --color-brand-200: #e2ff85;
+  --color-brand-300: #d4ff3a;
+  --color-brand-400: #b9e62e;
+  --color-brand-500: #95bd1f;
+  --color-brand-600: #55700f;
+  --color-brand-700: #4a6310;
+  --color-brand-800: #3b4f10;
+  --color-brand-900: #2f3f0e;
+
+  /* No pure white or black anywhere, including Tailwind's text-white / bg-white. */
+  --color-white: #fcfcf8;
+  --color-black: #0b0c09;
+}
+
+/* Surfaces and text by role. Elevation in the dark look is a lighter surface, not a shadow. */
+:root {
+  --paper: #f5f5ef;
+  --paper-2: #fcfcf8;
+  --paper-3: #ecede4;
+  --rule: #dcddd2;
+  --rule-strong: #c4c6ba;
+  --text: #24261e;
+  --text-strong: #11120e;
+  --muted: #6b6e60;
+  --accent: #d4ff3a;
+  --accent-ink: #4a6310;
+  --focus: #4a6310;
+  --scrim: rgb(11 12 9 / 0.6);
+}
+[data-theme='dark'] {
+  --paper: #11120e;
+  --paper-2: #181a14;
+  --paper-3: #1f2119;
+  --rule: #2c2f26;
+  --rule-strong: #3d4035;
+  --text: #ecede4;
+  --text-strong: #f6f6f0;
+  --muted: #8f9284;
+  --accent-ink: #d4ff3a;
+  --focus: #d4ff3a;
 }
 
 @layer base {
@@ -43,73 +86,104 @@
   html[data-theme='dark'] {
     color-scheme: dark;
   }
+  html,
   body {
-    @apply bg-[#fbfbfd] text-ink-800 dark:bg-[#05050d] dark:text-ink-100;
+    overflow-x: clip;
+  }
+  body {
+    background: var(--paper);
+    color: var(--text);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.005em;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  /* Headings set bold are small labels (card titles, sidebar heads): they stay in the body face. */
+  :is(h1, h2):is(.font-semibold, .font-bold) {
+    font-family: var(--font-sans);
+    letter-spacing: normal;
+  }
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   ::selection {
-    @apply bg-brand-200 text-ink-900;
+    background: color-mix(in oklab, var(--color-brand-300) 55%, transparent);
+    color: var(--color-ink-950);
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-brand-500;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
   }
 }
 
 @utility container-page {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
 }
 
 @utility card {
-    @apply rounded-2xl border border-ink-200/70 bg-white shadow-[0_1px_2px_rgba(19,19,31,0.04)] dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05)];
+  @apply rounded-xl border border-(--rule) bg-(--paper-2);
 }
 
 @utility card-hover {
-    @apply transition duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-[0_12px_32px_-12px_rgba(98,54,245,0.25)] dark:hover:border-brand-400/60 dark:hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_0_40px_-12px_rgba(115,82,255,0.6)];
+  @apply transition-colors duration-200 hover:border-ink-500 dark:hover:border-brand-300/50;
 }
 
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
 }
 
+/* Lime on light paper is unreadable (1.06:1), so the light look inverts: dark button, lime label. */
 @utility btn-primary {
-    @apply btn bg-ink-900 text-white hover:bg-brand-600 dark:bg-white dark:text-ink-900 dark:hover:bg-brand-200;
+  @apply btn bg-ink-950 text-brand-300 hover:bg-ink-700 dark:bg-brand-300 dark:text-ink-950 dark:hover:bg-brand-200;
 }
 
 @utility btn-secondary {
-    @apply btn border border-ink-200 bg-white text-ink-800 hover:border-ink-300 hover:bg-ink-50 dark:border-white/10 dark:bg-white/5 dark:text-ink-100 dark:hover:bg-white/10;
+  @apply btn border border-(--rule-strong) bg-transparent text-(--text) hover:border-ink-500 hover:bg-(--paper-2) dark:hover:border-ink-400;
 }
 
 @utility chip {
-    @apply inline-flex items-center rounded-full border border-ink-200 bg-white px-2.5 py-0.5 text-xs font-medium text-ink-600 dark:border-white/10 dark:bg-white/5 dark:text-ink-300;
+  @apply inline-flex items-center rounded-md border border-(--rule) px-2 py-0.5 text-xs font-medium text-(--muted);
 }
 
+/* A small label above a heading. Kept plain: no capitals, no tracking. */
 @utility eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.16em] text-brand-600 dark:text-brand-300;
+  @apply text-sm font-medium text-(--accent-ink);
 }
 
 @utility heading-xl {
-    @apply text-4xl font-semibold tracking-tight text-ink-950 sm:text-5xl md:text-6xl dark:text-white;
+  @apply font-display text-5xl leading-[1.04] font-normal text-(--text-strong) sm:text-6xl md:text-7xl;
 }
 
 @utility heading-lg {
-    @apply text-2xl font-semibold tracking-tight text-ink-950 sm:text-3xl dark:text-white;
+  @apply font-display text-3xl leading-[1.1] font-normal text-(--text-strong) sm:text-4xl;
 }
 
 @utility muted {
-    @apply text-ink-500 dark:text-ink-400;
+  @apply text-(--muted);
 }
 
 @utility input {
-    @apply w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-100 dark:border-white/10 dark:bg-ink-900 dark:text-white dark:focus:ring-brand-500/20;
+  @apply w-full rounded-lg border border-(--rule-strong) bg-(--paper-2) px-4 py-3 text-sm text-(--text-strong) placeholder:text-(--muted) focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20 dark:focus:border-brand-300 dark:focus:ring-brand-300/20;
 }
 
+/* Formerly a gradient; now the solid accent. Prefer not to colour single words in headings at all. */
 @utility gradient-text {
-    @apply bg-linear-to-r from-brand-600 via-fuchsia-500 to-orange-400 bg-clip-text text-transparent dark:from-violet-400 dark:via-fuchsia-400 dark:to-cyan-300;
+  @apply text-(--accent-ink);
 }
 
 @utility heading-display {
-    @apply text-[2.5rem] leading-[1.06] font-semibold tracking-[-0.035em] text-ink-950 sm:text-5xl lg:text-[4rem] dark:text-white;
+  @apply font-display text-[2.75rem] leading-[1.02] font-normal text-(--text-strong) sm:text-6xl lg:text-[5rem];
 }
 
 @utility icon-btn {
-    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink-200 bg-white text-ink-700 transition hover:border-ink-300 hover:text-ink-950 disabled:opacity-40 dark:border-white/10 dark:bg-white/5 dark:text-ink-200 dark:hover:bg-white/10 dark:hover:text-white;
+  @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--rule) bg-transparent text-(--text) transition-colors duration-150 hover:border-ink-500 hover:text-(--text-strong) active:translate-y-px disabled:opacity-40 dark:hover:border-ink-400;
 }

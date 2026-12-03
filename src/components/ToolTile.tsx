@@ -10,7 +10,7 @@ interface Props {
 
 export default function ToolTile({ tool, capabilityLabel, reason }: Props) {
   return (
-    <a href={`/tools/${tool.slug}/`} data-tilt className="card card-hover group flex h-full flex-col gap-3 p-5">
+    <a href={`/tools/${tool.slug}/`} className="card card-hover group flex h-full flex-col gap-3 p-5">
       <div className="flex items-start gap-3">
         <ToolAvatar slug={tool.slug} name={tool.name} logo={tool.logo} />
         <div className="min-w-0 flex-1">

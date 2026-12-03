@@ -47,7 +47,7 @@ const archived = earlier.slice(PREVIOUS_WEEKS);
           <ol class="mt-5 space-y-3">
             {previous.map((issue) => (
               <li>
-                <a href={`/weekly/${issue.slug}/`} data-tilt class="glass card-hover block p-6">
+                <a href={`/weekly/${issue.slug}/`} class="glass card-hover block p-6">
                   <p class="eyebrow">
                     Issue {issue.number} · <time datetime={issue.date}>{longDate(issue.date)}</time>
                   </p>
