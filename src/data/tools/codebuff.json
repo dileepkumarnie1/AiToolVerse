@@ -1,16 +1,24 @@
 {
   "slug": "codebuff",
-  "name": "Codebuff",
+  "name": "Freebuff (formerly Codebuff)",
   "url": "https://freebuff.com/",
-  "tagline": "AI coding assistant focused on fast iteration and developer productivity.",
-  "about": "Codebuff helps developers generate, refactor, and iterate on code with AI assistance.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Free coding agent that builds, edits and deploys apps from your browser, desktop or terminal.",
+  "about": "Freebuff, formerly Codebuff, is a coding agent that reads your project, makes changes across files and runs commands. You can use it in the browser, as a desktop app or in the terminal.",
+  "pros": [
+    "No paid plan needed to use the agent.",
+    "Works in the browser, desktop or terminal.",
+    "Edits across many files at once."
+  ],
+  "cons": [
+    "Changes still need review.",
+    "Smaller community than the big coding agents."
+  ],
   "capabilities": [
     "code-assistant",
-    "developer-api"
+    "app-builder",
+    "agents"
   ],
-  "pricing": "freemium",
+  "pricing": "free",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 70,

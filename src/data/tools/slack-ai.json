@@ -4,8 +4,15 @@
   "url": "https://slack.com/features/ai",
   "tagline": "AI features in Slack for summarization, search, and productivity inside your workspace.",
   "about": "Slack AI adds capabilities like message summaries and improved search to help teams move faster.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Summarises channels and threads.",
+    "Answers questions from workspace history.",
+    "Works inside Slack with no new tool."
+  ],
+  "cons": [
+    "Only on paid Slack plans.",
+    "Quality depends on how much history you have."
+  ],
   "capabilities": [
     "summarization",
     "research-search"

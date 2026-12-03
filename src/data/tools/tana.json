@@ -2,11 +2,19 @@
   "slug": "tana",
   "name": "Tana",
   "url": "https://tana.inc/",
-  "tagline": "AI-first workspace for notes, tasks, and knowledge graphs.",
-  "about": "Tana combines structured notes with AI to help you capture and retrieve information fast.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Meeting platform that gives your own Claude or ChatGPT the live transcript and screen, with no bot on the call.",
+  "about": "Tana started as a structured notes app and now focuses on meetings. During a call, your chosen AI sees the live transcript and shared screen and does the work as you talk, while notes land in your Tana workspace.",
+  "pros": [
+    "No bot joins the call.",
+    "Bring your own Claude or ChatGPT.",
+    "Notes stay in a structured workspace."
+  ],
+  "cons": [
+    "Needs an AI subscription you bring yourself.",
+    "Big change from the earlier notes app."
+  ],
   "capabilities": [
+    "meeting-notes",
     "notes-knowledge"
   ],
   "pricing": "paid",

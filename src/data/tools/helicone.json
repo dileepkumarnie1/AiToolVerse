@@ -4,8 +4,15 @@
   "url": "https://www.helicone.ai/",
   "tagline": "LLM observability for logging, tracing, and monitoring model usage.",
   "about": "Helicone helps teams monitor LLM calls with dashboards, traces, and usage analytics.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Open source and self-hostable.",
+    "One-line setup through a proxy.",
+    "Caching and cost tracking."
+  ],
+  "cons": [
+    "Proxy setup adds a hop to each request.",
+    "Advanced features need a paid plan."
+  ],
   "capabilities": [
     "developer-api"
   ],

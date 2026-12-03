@@ -1,18 +1,16 @@
 {
   "slug": "voyager",
-  "name": "Voyager (Minecraft AI)",
+  "name": "Voyager",
   "url": "https://voyager.minedojo.org/",
   "tagline": "Lifelong learning agent that autonomously explores and improves at tasks.",
-  "about": "An agent from Microsoft that learns skills in Minecraft autonomously, building a library of abilities. It’s a proof of concept for lifelong learning agents in open worlds.",
+  "about": "Voyager is a research agent from NVIDIA, Caltech and other researchers that plays Minecraft with GPT-4, writes its own skills as code and stores them for later. It is a proof of concept for agents that keep learning in open worlds.",
   "pros": [
-    "Innovative lifelong learning.",
-    "Demonstrates continuous skill acquisition.",
-    "Potential for real-world robotics."
+    "Open-source research code.",
+    "Shows how agents can build a skill library."
   ],
   "cons": [
-    "Research demo only.",
-    "Not for productivity tasks.",
-    "High compute cost."
+    "A research project, not a product.",
+    "Needs Minecraft and a paid model API to run."
   ],
   "capabilities": [
     "agents",
@@ -20,8 +18,8 @@
     "education-tutor",
     "gaming-3d"
   ],
-  "pricing": "freemium",
-  "openSource": false,
+  "pricing": "free",
+  "openSource": true,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",

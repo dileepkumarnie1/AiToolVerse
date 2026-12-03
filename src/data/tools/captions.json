@@ -2,11 +2,19 @@
   "slug": "captions",
   "name": "Captions",
   "url": "https://www.captions.ai/",
-  "tagline": "AI video editor for captioning, cuts, and social-ready video formatting.",
+  "tagline": "AI video generator and editor that adds captions, cuts and effects to get videos ready to share.",
   "about": "Captions helps creators generate captions and polish videos quickly for social platforms.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Accurate auto-captions in many styles.",
+    "AI cuts silences and adds zooms.",
+    "Mobile and desktop apps."
+  ],
+  "cons": [
+    "Watermark and limits on the free plan.",
+    "Best features need a subscription."
+  ],
   "capabilities": [
+    "video-editing",
     "transcription",
     "video-generation"
   ],

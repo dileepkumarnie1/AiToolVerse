@@ -4,12 +4,19 @@
   "url": "https://developers.cloudflare.com/workers-ai/",
   "tagline": "Run AI models at the edge and build inference-powered applications on Workers.",
   "about": "Workers AI provides managed inference and edge delivery for AI-powered features.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Runs models on Cloudflare’s global network.",
+    "Daily free allowance.",
+    "Works with Workers, Vectorize and AI Gateway."
+  ],
+  "cons": [
+    "Limited to the models Cloudflare offers.",
+    "Best fit if you already build on Cloudflare."
+  ],
   "capabilities": [
     "developer-api"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 70,

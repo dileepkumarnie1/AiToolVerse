@@ -4,8 +4,15 @@
   "url": "https://www.browserbase.com/",
   "tagline": "Hosted browsers for automation and agent-driven web workflows.",
   "about": "Browserbase provides managed browser infrastructure for scraping, testing, and agent actions.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Runs headless browsers without managing servers.",
+    "Session recordings help debug agent runs.",
+    "Works with Playwright, Puppeteer and Selenium."
+  ],
+  "cons": [
+    "Billed by browser hours.",
+    "Some sites still block automated browsers."
+  ],
   "capabilities": [
     "browser",
     "automation",

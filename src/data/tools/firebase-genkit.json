@@ -4,14 +4,21 @@
   "url": "https://genkit.dev/",
   "tagline": "Google's open-source framework for building, testing and monitoring AI features in apps.",
   "about": "Genkit helps you build AI features with production-minded tooling like tracing, evaluation, and integrations.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Open source, for JavaScript, Go and Python.",
+    "Local developer UI for testing and tracing flows.",
+    "Works with Gemini and many other models."
+  ],
+  "cons": [
+    "Best fit inside Google Cloud and Firebase.",
+    "Smaller ecosystem than LangChain."
+  ],
   "capabilities": [
     "automation",
     "developer-api"
   ],
-  "pricing": "freemium",
-  "openSource": false,
+  "pricing": "free",
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 90,
   "addedAt": "2026-01-01",

@@ -4,9 +4,17 @@
   "url": "https://unstructured.io/",
   "tagline": "Tools for parsing and preparing documents for RAG and LLM applications.",
   "about": "Unstructured converts PDFs, HTML, docs, and more into structured content for retrieval.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Handles many file types, including PDFs and slides.",
+    "Open-source library plus a hosted platform.",
+    "Connectors to common data stores."
+  ],
+  "cons": [
+    "Complex layouts can still parse imperfectly.",
+    "Hosted processing is priced by page."
+  ],
   "capabilities": [
+    "developer-api",
     "notes-knowledge"
   ],
   "pricing": "freemium",

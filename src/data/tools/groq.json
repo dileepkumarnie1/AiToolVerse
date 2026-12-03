@@ -2,10 +2,17 @@
   "slug": "groq",
   "name": "Groq",
   "url": "https://groq.com/",
-  "tagline": "High-performance AI inference platform and hardware powering fast LLM inference (GroqCloud).",
-  "about": "Groq provides ultra-fast inference experiences and developer access via GroqCloud for running popular LLMs.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Very fast LLM inference on Groq’s own LPU chips, available to developers through GroqCloud.",
+  "about": "Groq designs its own inference chips and runs popular open models on them through GroqCloud. Developers use its OpenAI-compatible API when response speed matters, such as for voice agents and live chat.",
+  "pros": [
+    "Among the fastest token speeds available.",
+    "Free tier for testing.",
+    "OpenAI-compatible API."
+  ],
+  "cons": [
+    "Limited to the models Groq hosts.",
+    "Free tier has tight rate limits."
+  ],
   "capabilities": [
     "developer-api"
   ],

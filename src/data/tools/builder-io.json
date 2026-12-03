@@ -4,8 +4,15 @@
   "url": "https://www.builder.io/",
   "tagline": "Visual web builder with AI capabilities for generating and editing pages.",
   "about": "Builder.io combines a visual editor with AI to speed up landing pages and content updates.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Turns Figma designs into code with AI.",
+    "Visual editing for marketers on top of your own components.",
+    "Works with React, Vue, Angular and others."
+  ],
+  "cons": [
+    "Setup needs developer time.",
+    "Advanced features sit in higher tiers."
+  ],
   "capabilities": [
     "graphic-design",
     "developer-api"

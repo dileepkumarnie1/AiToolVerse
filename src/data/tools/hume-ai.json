@@ -2,14 +2,21 @@
   "slug": "hume-ai",
   "name": "Hume AI",
   "url": "https://www.hume.ai/",
-  "tagline": "Voice and emotion AI tools for building expressive, human-centered experiences.",
-  "about": "Hume provides APIs and tools for voice interfaces that incorporate emotional understanding.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Expressive voice AI and evaluation tools for building emotionally intelligent voice apps.",
+  "about": "Hume builds expressive text-to-speech and speech-to-speech voice models, and helps labs and companies measure how well their voice AI performs with real people. Developers use its API for voice agents that respond to tone.",
+  "pros": [
+    "Voices that respond to emotional tone.",
+    "Voice evaluation for real-world quality.",
+    "Developer API with a free tier."
+  ],
+  "cons": [
+    "Focus is shifting toward enterprise evaluation.",
+    "Pricing for evaluation work is not public."
+  ],
   "capabilities": [
     "voice-tts"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 70,

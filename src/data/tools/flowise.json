@@ -2,11 +2,20 @@
   "slug": "flowise",
   "name": "Flowise",
   "url": "https://flowiseai.com/",
-  "tagline": "Build AI Agents, Visually",
-  "about": "Build AI Agents, Visually",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source visual builder for AI agents and LLM workflows, using drag-and-drop nodes.",
+  "about": "Flowise lets you build chatbots, agents and retrieval workflows by connecting nodes on a canvas instead of writing code. You can self-host it or use Flowise Cloud, and expose each flow as an API or chat widget.",
+  "pros": [
+    "Open source and self-hostable.",
+    "Visual building with little code.",
+    "Flows can be served as APIs or embedded chat."
+  ],
+  "cons": [
+    "Complex logic gets hard to follow on a canvas.",
+    "Needs some LLM knowledge to set up well."
+  ],
   "capabilities": [
+    "agents",
+    "automation",
     "chat-assistant"
   ],
   "pricing": "free",

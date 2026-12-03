@@ -3,9 +3,16 @@
   "name": "Devin",
   "url": "https://devin.ai/",
   "tagline": "AI software engineer agent for planning and executing coding tasks.",
-  "about": "Devin is positioned as an AI agent that can help execute multi-step software tasks.",
-  "pros": [],
-  "cons": [],
+  "about": "Devin is an AI software engineer from Cognition that takes a task, plans the work and writes, tests and opens pull requests in its own environment. Teams assign it tickets from Slack, Linear or the web app.",
+  "pros": [
+    "Works on tasks on its own, in parallel.",
+    "Opens pull requests for review.",
+    "Connects to Slack, GitHub and Linear."
+  ],
+  "cons": [
+    "Usage-based pricing adds up.",
+    "Results vary on complex or vague tasks."
+  ],
   "capabilities": [
     "code-assistant",
     "developer-api",

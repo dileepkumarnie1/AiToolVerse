@@ -4,10 +4,19 @@
   "url": "https://workspace.google.com/",
   "tagline": "Google's productivity suite (Docs, Sheets, Gmail, Meet) with AI features integrated across workflows.",
   "about": "Google Workspace brings productivity tools together, with AI assistance available across writing, meetings, and organization.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Gemini built into Gmail, Docs, Sheets and Meet.",
+    "Strong real-time collaboration.",
+    "Admin and security controls for companies."
+  ],
+  "cons": [
+    "Per-user pricing.",
+    "Some AI features need higher plans."
+  ],
   "capabilities": [
-    "automation"
+    "automation",
+    "writing",
+    "email"
   ],
   "pricing": "paid",
   "openSource": false,

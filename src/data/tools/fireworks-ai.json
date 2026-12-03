@@ -4,11 +4,17 @@
   "url": "https://fireworks.ai/",
   "tagline": "Inference platform for serving open models with production reliability and speed.",
   "about": "Fireworks provides hosted inference for popular open models, with tooling designed for shipping LLM features to production.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Fast inference for open models.",
+    "Fine-tuning and dedicated deployments.",
+    "OpenAI-compatible API."
+  ],
+  "cons": [
+    "Only open models, no proprietary ones.",
+    "Dedicated GPUs cost more."
+  ],
   "capabilities": [
-    "developer-api",
-    "code-assistant"
+    "developer-api"
   ],
   "pricing": "paid",
   "openSource": false,

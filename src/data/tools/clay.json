@@ -4,8 +4,15 @@
   "url": "https://www.clay.com/",
   "tagline": "Finds and enriches sales leads from many data sources, then automates outreach research.",
   "about": "Clay helps teams enrich leads and automate outbound research with AI-driven workflows.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Pulls from many data providers in one table.",
+    "AI research agent fills in custom fields.",
+    "Strong templates and community."
+  ],
+  "cons": [
+    "Credit-based pricing gets expensive.",
+    "Steep learning curve for new users."
+  ],
   "capabilities": [
     "sales-crm",
     "automation"

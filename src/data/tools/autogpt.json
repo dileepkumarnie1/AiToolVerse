@@ -2,11 +2,20 @@
   "slug": "autogpt",
   "name": "AutoGPT",
   "url": "https://agpt.co/",
-  "tagline": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
-  "about": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Builds a team of AI agents for content, sales, research and recurring work, coordinated by an assistant called Otto.",
+  "about": "AutoGPT started as one of the first open-source autonomous agent projects. The hosted platform lets you share context, connect your tools and hand recurring work to agents, while the open-source code stays on GitHub for self-hosting.",
+  "pros": [
+    "Open-source code you can self-host.",
+    "Agents connect to your existing tools.",
+    "Large community from the original project."
+  ],
+  "cons": [
+    "Agents still need checking on longer tasks.",
+    "Hosted platform and self-hosted version differ."
+  ],
   "capabilities": [
+    "agents",
+    "automation",
     "chat-assistant"
   ],
   "pricing": "free",

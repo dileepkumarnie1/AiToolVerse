@@ -2,10 +2,17 @@
   "slug": "pinecone",
   "name": "Pinecone",
   "url": "https://www.pinecone.io/",
-  "tagline": "Managed vector database for semantic search, recommendations, and RAG.",
+  "tagline": "Managed vector database and knowledge platform for search, recommendations and RAG.",
   "about": "Pinecone provides a hosted vector database to build and scale retrieval and AI search use cases.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Fully managed and serverless.",
+    "Integrated embedding and reranking models.",
+    "Free starter tier."
+  ],
+  "cons": [
+    "Closed source and hosted only.",
+    "Costs grow with large datasets."
+  ],
   "capabilities": [
     "developer-api"
   ],

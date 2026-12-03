@@ -2,14 +2,20 @@
   "slug": "librechat",
   "name": "LibreChat",
   "url": "https://librechat.ai/",
-  "tagline": "Free, open source AI chat platform - Every AI for Everyone",
-  "about": "Free, open source AI chat platform - Every AI for Everyone",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source chat app that brings many AI models and providers into one self-hosted interface.",
+  "about": "LibreChat looks like a familiar chat app but works with OpenAI, Anthropic, Google, local models and more. Teams self-host it to give staff one interface with agents, file search, code interpreter and their own login rules.",
+  "pros": [
+    "Open source and self-hostable.",
+    "Switch between many model providers.",
+    "Multi-user with login and access controls."
+  ],
+  "cons": [
+    "You run and maintain the server.",
+    "You pay each model provider separately."
+  ],
   "capabilities": [
-    "code-assistant",
     "chat-assistant",
-    "developer-api",
+    "code-assistant",
     "research-search"
   ],
   "pricing": "free",

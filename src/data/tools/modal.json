@@ -4,12 +4,19 @@
   "url": "https://modal.com/",
   "tagline": "Serverless platform for running Python workloads, including AI inference and pipelines.",
   "about": "Modal helps you ship compute-heavy workloads (including ML/LLM tasks) with simple deployment.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Define infrastructure in Python code.",
+    "Fast GPU cold starts.",
+    "Pay only for compute used, with monthly free credits."
+  ],
+  "cons": [
+    "Python-first.",
+    "Ties your code to Modal’s platform."
+  ],
   "capabilities": [
     "developer-api"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 70,

@@ -4,10 +4,18 @@
   "url": "https://phoenix.arize.com/",
   "tagline": "Open-source observability for LLM apps and retrieval-augmented generation.",
   "about": "Phoenix helps you trace, debug, and evaluate LLM and RAG systems with structured telemetry.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Open source and can run locally or self-hosted.",
+    "Built on OpenTelemetry, so traces are portable.",
+    "Tracing and evaluation in one tool."
+  ],
+  "cons": [
+    "Needs instrumentation in your code.",
+    "Team features sit in the paid Arize platform."
+  ],
   "capabilities": [
-    "chat-assistant"
+    "developer-api",
+    "responsible-ai"
   ],
   "pricing": "free",
   "openSource": true,

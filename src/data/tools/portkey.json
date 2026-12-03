@@ -4,8 +4,15 @@
   "url": "https://portkey.ai/",
   "tagline": "AI gateway for routing, governance, and reliability across LLM providers.",
   "about": "Portkey centralizes provider routing, fallbacks, caching, and policy controls for production LLM apps.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Routes across many model providers.",
+    "Guardrails and spend controls.",
+    "Open-source gateway available."
+  ],
+  "cons": [
+    "Another layer in your stack.",
+    "Governance features need paid plans."
+  ],
   "capabilities": [
     "developer-api"
   ],

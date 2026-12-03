@@ -3,9 +3,16 @@
   "name": "Anyscale",
   "url": "https://www.anyscale.com/",
   "tagline": "AI compute platform for building and scaling AI applications (Ray-powered).",
-  "about": "Anyscale provides infrastructure to build and scale AI workloads and applications.",
-  "pros": [],
-  "cons": [],
+  "about": "Anyscale is a managed platform from the creators of Ray, the open-source framework for distributed Python. Teams use it to run training, batch inference and model serving across many GPUs without managing the cluster themselves.",
+  "pros": [
+    "Built by the team behind Ray.",
+    "Scales Python workloads across many machines.",
+    "Can run in your own cloud account."
+  ],
+  "cons": [
+    "Most useful if you already use or plan to use Ray.",
+    "Aimed at engineering teams, not individuals."
+  ],
   "capabilities": [
     "developer-api"
   ],

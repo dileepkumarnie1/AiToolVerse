@@ -4,11 +4,18 @@
   "url": "https://lovable.dev/",
   "tagline": "AI app builder for generating full web apps with components and integrations.",
   "about": "Lovable helps you go from idea to working app quickly with AI-driven generation and iteration.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Builds full apps from chat.",
+    "Supabase and GitHub integrations.",
+    "Good-looking default design."
+  ],
+  "cons": [
+    "Credits run out on bigger projects.",
+    "Complex logic can need many retries."
+  ],
   "capabilities": [
-    "code-assistant",
-    "developer-api"
+    "app-builder",
+    "code-assistant"
   ],
   "pricing": "freemium",
   "openSource": false,

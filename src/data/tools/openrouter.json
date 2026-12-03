@@ -4,8 +4,15 @@
   "url": "https://openrouter.ai/",
   "tagline": "Unified API to access and route across many LLMs with usage controls.",
   "about": "OpenRouter provides a single endpoint to try and route between many model providers.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "One API for hundreds of models.",
+    "Automatic fallback between providers.",
+    "Some models free to use."
+  ],
+  "cons": [
+    "Adds a small fee on top of provider prices.",
+    "Data handling varies by provider."
+  ],
   "capabilities": [
     "developer-api"
   ],

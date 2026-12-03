@@ -2,10 +2,17 @@
   "slug": "magi-1",
   "name": "MAGI-1",
   "url": "https://sand.ai/",
-  "tagline": "MAGI-1: Autoregressive Video Generation at Scale",
-  "about": "MAGI-1: Autoregressive Video Generation at Scale",
-  "pros": [],
-  "cons": [],
+  "tagline": "Sand.ai's open-source video model that generates video chunk by chunk for longer, smoother clips.",
+  "about": "MAGI-1 generates video one short chunk at a time, which helps with longer clips and smooth continuation. Sand.ai released the weights openly and offers a hosted app for people who do not want to run it themselves.",
+  "pros": [
+    "Open weights.",
+    "Built for extending and continuing clips.",
+    "Hosted app available."
+  ],
+  "cons": [
+    "Large model versions need serious GPUs.",
+    "Less known than the big video tools."
+  ],
   "capabilities": [
     "video-generation"
   ],

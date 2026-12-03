@@ -2,15 +2,22 @@
   "slug": "granola",
   "name": "Granola",
   "url": "https://www.granola.ai/",
-  "tagline": "Meeting notes app with AI summaries and searchable transcripts.",
-  "about": "Granola captures meetings and turns them into organized notes you can search and share.",
-  "pros": [],
-  "cons": [],
+  "tagline": "AI notepad for back-to-back meetings that writes notes and actions without a meeting bot.",
+  "about": "Granola listens through your computer audio, so no bot joins the call. You jot rough notes and it fills them out with the transcript, then lets you search and chat across past meetings.",
+  "pros": [
+    "No bot joins the meeting.",
+    "Builds on your own rough notes.",
+    "Search across all past meetings."
+  ],
+  "cons": [
+    "No web app for recording.",
+    "Free plan has usage limits."
+  ],
   "capabilities": [
     "meeting-notes",
     "notes-knowledge"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 70,

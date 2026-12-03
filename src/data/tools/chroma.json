@@ -4,8 +4,15 @@
   "url": "https://www.trychroma.com/",
   "tagline": "Open-source vector database for AI applications and retrieval‑augmented generation.",
   "about": "Chroma is a developer-friendly vector database for embeddings, semantic search, and RAG pipelines.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Open source with a simple Python and JavaScript API.",
+    "Runs in-memory for quick prototypes.",
+    "Hosted Chroma Cloud for production."
+  ],
+  "cons": [
+    "Very large deployments need more tuning.",
+    "Fewer enterprise features than some managed rivals."
+  ],
   "capabilities": [
     "developer-api"
   ],

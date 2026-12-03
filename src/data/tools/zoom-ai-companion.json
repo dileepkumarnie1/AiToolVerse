@@ -1,11 +1,18 @@
 {
   "slug": "zoom-ai-companion",
-  "name": "Zoom AI Companion",
+  "name": "ZoomMate (formerly Zoom AI Companion)",
   "url": "https://www.zoom.com/en/products/ai-assistant/",
-  "tagline": "AI assistant integrated into Zoom for meeting summaries, notes, and productivity.",
-  "about": "Zoom AI Companion helps summarize meetings, draft messages, and support collaboration across Zoom experiences.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Zoom's AI teammate that summarises meetings, learns from your conversations and helps finish follow-up work.",
+  "about": "ZoomMate, formerly Zoom AI Companion, works across Zoom meetings, chat, docs and email. It writes summaries, answers questions about what was said and drafts follow-ups.",
+  "pros": [
+    "Included with paid Zoom plans.",
+    "Works across meetings, chat and docs.",
+    "No extra bot in the meeting."
+  ],
+  "cons": [
+    "Best inside the Zoom ecosystem.",
+    "Some features cost extra."
+  ],
   "capabilities": [
     "meeting-notes"
   ],

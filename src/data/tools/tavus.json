@@ -2,10 +2,17 @@
   "slug": "tavus",
   "name": "Tavus",
   "url": "https://www.tavus.io/",
-  "tagline": "Generates personalised videos at scale from one recording, using an AI replica.",
-  "about": "Tavus enables personalized video generation workflows for outreach, onboarding, and marketing.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Builds real-time AI video agents and digital replicas that talk with people face to face.",
+  "about": "Tavus offers lifelike video replicas that can hold live conversations, through an API for developers. Companies use it for support, sales, training and personalised video at scale.",
+  "pros": [
+    "Real-time conversational video.",
+    "Developer API.",
+    "Personal replicas from a short recording."
+  ],
+  "cons": [
+    "Pricing aimed at businesses.",
+    "Replica use needs care around consent."
+  ],
   "capabilities": [
     "video-generation",
     "avatar-video"
