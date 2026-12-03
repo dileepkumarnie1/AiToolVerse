@@ -1,22 +1,24 @@
 {
   "slug": "figma-context-mcp",
-  "name": "Figma-Context-MCP",
+  "name": "Framelink Figma MCP",
   "url": "https://www.framelink.ai/",
-  "tagline": "Framelink connects your Figma designs to your code editor with MCP.",
-  "about": "Framelink connects your Figma designs to your code editor with MCP.",
+  "tagline": "MCP server that gives coding agents such as Cursor your Figma layouts, so they build matching UI.",
+  "about": "Framelink reads a Figma file and passes simplified layout and style data to AI coding tools through MCP, so an agent can implement a design more accurately. It is open source.",
   "pros": [
-    "Boosts developer productivity."
+    "Agents see the actual design, not a screenshot.",
+    "Works with Cursor and other MCP clients.",
+    "Free and open source."
   ],
   "cons": [
-    "Suggestions may need review."
+    "Needs a Figma access token and MCP setup.",
+    "Complex designs still need manual fixes."
   ],
   "capabilities": [
-    "graphic-design",
     "code-assistant",
     "developer-api"
   ],
-  "pricing": "freemium",
-  "openSource": false,
+  "pricing": "free",
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",

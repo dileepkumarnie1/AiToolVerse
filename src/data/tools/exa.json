@@ -2,21 +2,19 @@
   "slug": "exa",
   "name": "Exa",
   "url": "https://exa.ai/",
-  "tagline": "AI-powered search API for finding specific content and data on the web.",
-  "about": "Exa provides an AI search API that finds semantically similar content and specific information for developers.",
+  "tagline": "Search API for AI agents: web search, page contents and deep research from one endpoint.",
+  "about": "Exa is a search engine built for software rather than people. Agents and apps send a query and get back relevant pages with clean text, plus research and structured-data endpoints.",
   "pros": [
-    "Semantic search",
-    "Developer-friendly",
-    "Good API"
+    "Returns full page text, not just links.",
+    "Meaning-based search finds similar pages well.",
+    "Free credits to start."
   ],
   "cons": [
-    "API-only",
-    "Usage pricing",
-    "Learning curve"
+    "An API for developers; there is no consumer app.",
+    "Costs grow with query volume."
   ],
   "capabilities": [
     "research-search",
-    "writing",
     "developer-api"
   ],
   "pricing": "freemium",

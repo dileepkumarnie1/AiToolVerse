@@ -2,17 +2,15 @@
   "slug": "flick",
   "name": "Flick",
   "url": "https://www.flick.social/",
-  "tagline": "AI assistant for Instagram and social media marketing.",
+  "tagline": "Social media tool for scheduling posts, hashtag research, AI captions and analytics.",
   "about": "Flick provides AI-powered caption writing, hashtag research, and content planning specifically for Instagram marketing.",
   "pros": [
-    "Instagram-focused",
-    "Hashtag analytics",
-    "Content planning"
+    "Strong hashtag research for Instagram.",
+    "AI writes captions in your brand voice.",
+    "Scheduling across major networks."
   ],
   "cons": [
-    "Subscription required",
-    "Mainly for Instagram",
-    "Learning curve"
+    "Paid after a 7-day trial."
   ],
   "capabilities": [
     "social-media"

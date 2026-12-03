@@ -2,17 +2,16 @@
   "slug": "freeletics",
   "name": "Freeletics",
   "url": "https://www.freeletics.com/",
-  "tagline": "AI-powered fitness app with personalized workout plans that adapt to your progress.",
+  "tagline": "Fitness app with bodyweight and gym workouts that adapt to your feedback and progress.",
   "about": "Freeletics uses AI to create individualized training plans that adjust based on your performance, feedback, and goals.",
   "pros": [
-    "Highly personalized",
-    "No equipment needed options",
-    "Adapts to feedback"
+    "Plans adapt after every workout.",
+    "Many workouts need no equipment.",
+    "Running and nutrition guidance too."
   ],
   "cons": [
-    "Subscription required",
-    "Intense workouts",
-    "Limited free content"
+    "The AI coach needs a subscription.",
+    "High-intensity workouts can be tough for beginners."
   ],
   "capabilities": [
     "health-fitness"

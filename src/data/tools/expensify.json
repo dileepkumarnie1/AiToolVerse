@@ -2,18 +2,16 @@
   "slug": "expensify",
   "name": "Expensify",
   "url": "https://www.expensify.com/",
-  "tagline": "AI-powered expense tracking and reimbursement",
+  "tagline": "Expense app that scans receipts, builds expense reports and reimburses employees.",
   "about": "Expensify is known for receipt scanning, automated expense tracking, and reimbursement reminders. It integrates with major accounting platforms, making expense submission and approval much easier for teams of all sizes.",
   "pros": [
-    "Excellent receipt scanning",
-    "Automated expense reports",
-    "Strong integrations",
-    "Mobile-first design"
+    "Accurate receipt scanning.",
+    "Automatic expense reports and approvals.",
+    "Connects to major accounting software."
   ],
   "cons": [
-    "Can be complex for simple needs",
-    "Premium features require subscription",
-    "Learning curve for advanced features"
+    "Team plans are priced per user.",
+    "More than a freelancer needs."
   ],
   "capabilities": [
     "finance"

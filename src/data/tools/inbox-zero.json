@@ -1,16 +1,23 @@
 {
   "slug": "inbox-zero",
-  "name": "inbox-zero",
+  "name": "Inbox Zero",
   "url": "https://getinboxzero.com/",
-  "tagline": "The world's best AI personal assistant for email. Open source app to help you reach inbox zero fast.",
-  "about": "The world's best AI personal assistant for email. Open source app to help you reach inbox zero fast.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source email assistant that sorts, drafts replies, blocks cold email and bulk-unsubscribes.",
+  "about": "Inbox Zero works with Gmail and Outlook. You write rules in plain language and it labels, archives or drafts replies, plus tools for unsubscribing and email analytics. Self-host it or use the hosted version.",
+  "pros": [
+    "Rules written in plain English.",
+    "Bulk unsubscribe and cold-email blocker.",
+    "Open source."
+  ],
+  "cons": [
+    "Needs full access to your mailbox.",
+    "The hosted version is paid for heavier use."
+  ],
   "capabilities": [
     "email",
     "automation"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,

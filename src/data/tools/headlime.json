@@ -2,17 +2,14 @@
   "slug": "headlime",
   "name": "Headlime",
   "url": "https://headlime.com/",
-  "tagline": "AI copywriting tool for creating marketing copy, headlines, and landing pages.",
+  "tagline": "Copywriting tool with templates for headlines, ads and landing pages.",
   "about": "Headlime uses GPT-3 to generate marketing copy, catchy headlines, and complete landing pages from simple inputs.",
   "pros": [
-    "Quick generation",
-    "Multiple templates",
-    "Easy to use"
+    "Templates for common marketing copy."
   ],
   "cons": [
-    "Output needs editing",
-    "Template-dependent",
-    "Subscription required"
+    "Output needs editing.",
+    "Fewer features than larger writing tools."
   ],
   "capabilities": [
     "marketing-seo",

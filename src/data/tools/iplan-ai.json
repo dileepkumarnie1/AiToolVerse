@@ -2,17 +2,15 @@
   "slug": "iplan-ai",
   "name": "iplan.ai",
   "url": "https://iplan.ai/",
-  "tagline": "AI-powered travel itinerary generator with day-by-day planning and local recommendations.",
+  "tagline": "Builds day-by-day travel itineraries with timings, maps and local suggestions.",
   "about": "iplan.ai creates detailed day-by-day travel plans with timing, directions, and tips, adjusting to your pace and interests.",
   "pros": [
-    "Detailed scheduling",
-    "Time estimates included",
-    "Multiple destination support"
+    "Plans each day with times and routes.",
+    "Adjusts to your pace and interests."
   ],
   "cons": [
-    "Limited free uses",
-    "Some recommendations outdated",
-    "Booking not integrated"
+    "No booking inside the app.",
+    "Check opening hours and details before you go."
   ],
   "capabilities": [
     "travel"

@@ -2,17 +2,15 @@
   "slug": "k-health",
   "name": "K Health",
   "url": "https://khealth.com/",
-  "tagline": "AI-powered primary care app that provides personalized health information and doctor access.",
+  "tagline": "Primary care app: an AI intake and symptom check, then text-based visits with doctors.",
   "about": "K Health uses AI to analyze symptoms and health history, providing personalized insights and connecting users with doctors.",
   "pros": [
-    "Consumer accessible",
-    "AI + real doctors",
-    "Affordable"
+    "Fast access to clinicians.",
+    "Lower cost than many in-person visits."
   ],
   "cons": [
-    "US only",
-    "Limited conditions",
-    "Not for emergencies"
+    "US only.",
+    "Not for emergencies."
   ],
   "capabilities": [
     "health-fitness"

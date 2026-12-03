@@ -2,17 +2,16 @@
   "slug": "heap",
   "name": "Heap",
   "url": "https://heap.io/",
-  "tagline": "AI-powered digital insights platform with auto-capture and analysis.",
+  "tagline": "Product analytics that captures every user interaction automatically, from Contentsquare.",
   "about": "Heap automatically captures user interactions and uses AI to surface insights without manual event tracking.",
   "pros": [
-    "Auto-capture",
-    "No event setup",
-    "AI insights"
+    "Captures clicks and page views without manual tracking code.",
+    "Answer questions about past behaviour retroactively.",
+    "Free plan for small sites."
   ],
   "cons": [
-    "Data volume",
-    "Enterprise pricing",
-    "Can be overwhelming"
+    "Large data volumes get expensive.",
+    "Auto-captured data needs organising to be useful."
   ],
   "capabilities": [
     "data-analysis"

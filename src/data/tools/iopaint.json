@@ -2,16 +2,22 @@
   "slug": "iopaint",
   "name": "IOPaint",
   "url": "https://www.iopaint.com/",
-  "tagline": "Image inpainting tool powered by SOTA AI Model. Remove any unwanted object, defect, people from your pictures or erase and replace(powered by stable diffusion) any thing on your pictures.",
-  "about": "Image inpainting tool powered by SOTA AI Model. Remove any unwanted object, defect, people from your pictures or erase and replace(powered by stable diffusion) any thing on your pictures.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Free, open-source tool that removes objects or people from photos and fills the gap.",
+  "about": "IOPaint runs on your computer and uses inpainting models to erase unwanted objects, defects or people from images, or replace them using Stable Diffusion.",
+  "pros": [
+    "Removes objects cleanly.",
+    "Runs locally and free."
+  ],
+  "cons": [
+    "Installed with Python; not a phone app."
+  ],
   "capabilities": [
+    "photo-editing",
     "image-generation"
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

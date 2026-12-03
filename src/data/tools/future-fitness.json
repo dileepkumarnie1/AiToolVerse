@@ -1,23 +1,21 @@
 {
   "slug": "future-fitness",
-  "name": "Future Fitness",
+  "name": "Future",
   "url": "https://www.future.co/",
-  "tagline": "AI-matched personal training with human coaches and customized workout plans.",
-  "about": "Future combines AI matching with real human coaches to deliver personalized training plans through your Apple Watch.",
+  "tagline": "Online coaching for fitness, nutrition and sleep with a real human coach, using your health data.",
+  "about": "Future pairs you with a human health coach who builds a plan for training, nutrition and sleep and adjusts it from your progress. Plans can draw on blood work and body scans.",
   "pros": [
-    "Real human coaching",
-    "Personalized plans",
-    "Accountability"
+    "A real coach who adjusts your plan.",
+    "Covers training, nutrition and sleep."
   ],
   "cons": [
-    "Premium pricing",
-    "Apple Watch required",
-    "iOS only"
+    "Expensive compared with app-only plans.",
+    "Best with an Apple Watch."
   ],
   "capabilities": [
     "health-fitness"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

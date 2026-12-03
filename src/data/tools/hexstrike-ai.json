@@ -1,20 +1,21 @@
 {
   "slug": "hexstrike-ai",
-  "name": "hexstrike-ai",
+  "name": "HexStrike AI",
   "url": "https://github.com/0x4m4/hexstrike-ai",
-  "tagline": "Advanced AI-driven penetration testing and security assessment tools. Automated vulnerability discovery and intelligent threat analysis.",
-  "about": "Advanced AI-driven penetration testing and security assessment tools. Automated vulnerability discovery and intelligent threat analysis.",
+  "tagline": "MCP server that lets AI agents run 150+ security tools for authorised penetration testing.",
+  "about": "HexStrike AI connects assistants such as Claude or Copilot to common security tools so they can run scans and vulnerability checks. It is meant for authorised testing and bug bounty work.",
   "pros": [
-    "Open source and extensible."
+    "Connects many standard security tools in one place.",
+    "Free and open source."
   ],
   "cons": [
-    "Requires setup and maintenance."
+    "Only use on systems you are authorised to test.",
+    "Needs a security tooling environment to run."
   ],
   "capabilities": [
     "cybersecurity",
-    "chat-assistant",
-    "developer-api",
-    "automation"
+    "agents",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

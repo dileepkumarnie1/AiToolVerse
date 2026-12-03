@@ -2,13 +2,20 @@
   "slug": "localai",
   "name": "LocalAI",
   "url": "https://localai.io/",
-  "tagline": ":robot: The free, Open Source alternative to OpenAI, Claude and others. Self-hosted and local-first. Drop-in replacement for OpenAI, running on consumer-grade hardware. No GPU required. Runs gguf, transformers,…",
-  "about": ":robot: The free, Open Source alternative to OpenAI, Claude and others. Self-hosted and local-first. Drop-in replacement for OpenAI, running on consumer-grade hardware. No GPU required. Runs gguf, transformers, diffusers and many more. Features: Generate Text, Audio, Video, Images, Voice Cloning, Distributed, P2P and decentralized inference",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source, self-hosted replacement for the OpenAI API: chat, images, speech and video on your hardware.",
+  "about": "LocalAI runs open models behind an OpenAI-compatible API, so existing apps can switch to local inference. It covers text, images, speech and embeddings, and many models run without a GPU.",
+  "pros": [
+    "Drop-in OpenAI-compatible API.",
+    "Text, image and audio models.",
+    "Runs without a GPU for smaller models."
+  ],
+  "cons": [
+    "You manage models and hardware yourself."
+  ],
   "capabilities": [
-    "video-generation",
-    "voice-tts"
+    "developer-api",
+    "chat-assistant",
+    "image-generation"
   ],
   "pricing": "free",
   "openSource": true,

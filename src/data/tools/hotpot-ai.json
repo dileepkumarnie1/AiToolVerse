@@ -2,20 +2,19 @@
   "slug": "hotpot-ai",
   "name": "Hotpot.ai",
   "url": "https://hotpot.ai/",
-  "tagline": "AI tools for graphics, including image enhancement, art generation, and templates.",
+  "tagline": "Set of AI image tools: image and video generation, headshots, upscaling, colourising and restoring.",
   "about": "Hotpot provides various AI tools for graphic design including image upscaling, background removal, and art creation.",
   "pros": [
-    "Multiple tools",
-    "Free tier",
-    "Easy to use"
+    "Many image tools in one place.",
+    "Photo restoration and colourising.",
+    "Free daily credits."
   ],
   "cons": [
-    "Credits system",
-    "Quality varies",
-    "Limited advanced features"
+    "Credits needed for high-resolution output."
   ],
   "capabilities": [
-    "graphic-design"
+    "image-generation",
+    "photo-editing"
   ],
   "pricing": "freemium",
   "openSource": false,

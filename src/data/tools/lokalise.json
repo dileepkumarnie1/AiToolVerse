@@ -2,17 +2,15 @@
   "slug": "lokalise",
   "name": "Lokalise",
   "url": "https://lokalise.com/",
-  "tagline": "Translation management platform with AI-powered automation.",
+  "tagline": "Translation management platform that plugs into development and design workflows, with AI translation.",
   "about": "Lokalise provides translation management with AI-powered workflows for teams.",
   "pros": [
-    "Good workflow",
-    "Team features",
-    "Integrations"
+    "Integrates with GitHub, Figma and many CMSs.",
+    "AI translation with human review workflows.",
+    "Translation memory and glossaries."
   ],
   "cons": [
-    "Subscription",
-    "Learning curve",
-    "Feature complexity"
+    "Pricing climbs with seats and keys."
   ],
   "capabilities": [
     "translation",

@@ -1,27 +1,24 @@
 {
   "slug": "git-mcp",
-  "name": "git-mcp",
+  "name": "GitMCP",
   "url": "https://gitmcp.io/",
-  "tagline": "Instantly create an MCP server for any GitHub project",
-  "about": "Instantly create an MCP server for any GitHub project",
+  "tagline": "Free MCP server for any GitHub project, so AI coding tools can read its docs and code.",
+  "about": "GitMCP turns any public GitHub repository into a remote MCP server: change github.com to gitmcp.io in the URL and add it to your AI tool. The assistant then reads current docs instead of guessing.",
   "pros": [
-    "Open source and extensible.",
-    "Good for drafting and Q&A.",
-    "Boosts developer productivity."
+    "No install: just a URL.",
+    "Reduces made-up API usage by reading real docs.",
+    "Free and open source."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "May require fact‑checking.",
-    "Suggestions may need review."
+    "Public repositories only."
   ],
   "capabilities": [
     "code-assistant",
-    "chat-assistant",
     "developer-api"
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

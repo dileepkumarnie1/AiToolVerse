@@ -1,27 +1,25 @@
 {
   "slug": "firecrawl",
-  "name": "firecrawl",
+  "name": "Firecrawl",
   "url": "https://firecrawl.dev/",
-  "tagline": "The web crawling, scraping, and search API for AI. Built for scale. Firecrawl delivers the entire internet to AI agents and builders. Clean, structured, and ready to reason with.",
-  "about": "The web crawling, scraping, and search API for AI. Built for scale. Firecrawl delivers the entire internet to AI agents and builders. Clean, structured, and ready to reason with.",
+  "tagline": "API that crawls and scrapes websites into clean Markdown or structured data for AI agents.",
+  "about": "Firecrawl turns web pages and whole sites into LLM-ready content. It handles JavaScript, crawling and extraction, and also offers search. The core is open source; most people use the hosted API.",
   "pros": [
-    "Generates visuals quickly.",
-    "Great for research and discovery.",
-    "Boosts developer productivity."
+    "Clean Markdown from messy pages.",
+    "Crawls whole sites and handles JavaScript.",
+    "Open-source core with a hosted API."
   ],
   "cons": [
-    "Quality varies by prompt.",
-    "Coverage and speed can vary.",
-    "Suggestions may need review."
+    "Credits run out quickly on large crawls.",
+    "Some sites block scraping."
   ],
   "capabilities": [
-    "chat-assistant",
     "developer-api",
-    "graphic-design",
-    "research-search"
+    "research-search",
+    "automation"
   ],
   "pricing": "freemium",
-  "openSource": false,
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",

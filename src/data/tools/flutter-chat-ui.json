@@ -1,21 +1,20 @@
 {
   "slug": "flutter-chat-ui",
-  "name": "flutter_chat_ui",
+  "name": "Flyer Chat",
   "url": "https://flyer.chat/",
-  "tagline": "Open-source chat SDK for Flutter and React Native. Build fast, real-time apps and AI agents with a high-performance, customizable, cross-platform UI.",
+  "tagline": "Open-source chat interface kit for Flutter and React Native, for messaging apps and AI chatbots.",
   "about": "Open-source chat SDK for Flutter and React Native. Build fast, real-time apps and AI agents with a high-performance, customizable, cross-platform UI.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Generates visuals quickly."
+    "Ready-made, customisable chat screens.",
+    "Supports streaming AI responses.",
+    "Free and open source."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Quality varies by prompt."
+    "A UI kit only; you supply the backend and model."
   ],
   "capabilities": [
-    "chat-assistant",
-    "graphic-design",
-    "agents"
+    "developer-api",
+    "chat-assistant"
   ],
   "pricing": "free",
   "openSource": true,

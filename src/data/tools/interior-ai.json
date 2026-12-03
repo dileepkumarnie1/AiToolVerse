@@ -2,22 +2,19 @@
   "slug": "interior-ai",
   "name": "Interior AI",
   "url": "https://interiorai.com/",
-  "tagline": "AI tool that redesigns rooms from photos with different styles and decorations.",
+  "tagline": "Redesigns a room from a photo in a chosen style, and virtually stages empty rooms for listings.",
   "about": "Interior AI transforms photos of your rooms into new designs with different styles, furniture, and decorations using AI.",
   "pros": [
-    "Instant visualization",
-    "Multiple styles",
-    "Easy to use"
+    "Instant restyling of real room photos.",
+    "Virtual staging for property listings."
   ],
   "cons": [
-    "Quality varies",
-    "Limited customization",
-    "Credits-based"
+    "Furniture and details are invented, not real products.",
+    "Paid plan for full use."
   ],
   "capabilities": [
     "interior-design",
-    "graphic-design",
-    "data-analysis"
+    "real-estate"
   ],
   "pricing": "freemium",
   "openSource": false,

@@ -2,17 +2,15 @@
   "slug": "erase-bg",
   "name": "Erase.bg",
   "url": "https://www.erase.bg/",
-  "tagline": "Free AI background remover for images and photos.",
+  "tagline": "Free background remover for photos of people, products and animals, with high-resolution downloads.",
   "about": "Erase.bg provides free AI-powered background removal for images online.",
   "pros": [
-    "Free to use",
-    "Quick results",
-    "No signup"
+    "Free high-resolution downloads.",
+    "No sign-up for basic use.",
+    "Works well on product photos."
   ],
   "cons": [
-    "Quality varies",
-    "Size limits",
-    "Watermark possible"
+    "Fine hair and edges can need touching up."
   ],
   "capabilities": [
     "photo-editing"

@@ -2,20 +2,19 @@
   "slug": "gridlex",
   "name": "Gridlex",
   "url": "https://www.gridlex.com/",
-  "tagline": "AI-powered ERP and accounting platform for small to mid-sized businesses.",
-  "about": "Gridlex provides an AI-powered ERP with accounting, CRM, and HR for small to mid-sized businesses.",
+  "tagline": "Customisable business app builder for CRM, helpdesk, IT service and project apps.",
+  "about": "Gridlex offers a set of business apps, such as CRM, helpdesk ticketing, ITSM and professional services, that you can customise or build with AI.",
   "pros": [
-    "All-in-one platform",
-    "AI features",
-    "SMB pricing"
+    "Many business apps on one platform.",
+    "Highly customisable."
   ],
   "cons": [
-    "Less specialized",
-    "Newer platform",
-    "Feature depth varies"
+    "Smaller ecosystem than the big CRM vendors."
   ],
   "capabilities": [
-    "finance"
+    "app-builder",
+    "sales-crm",
+    "customer-support"
   ],
   "pricing": "freemium",
   "openSource": false,

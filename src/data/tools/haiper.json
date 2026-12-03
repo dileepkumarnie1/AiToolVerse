@@ -2,21 +2,18 @@
   "slug": "haiper",
   "name": "Haiper",
   "url": "https://haiper.ai/",
-  "tagline": "AI video generation focused on creative and artistic video content.",
+  "tagline": "Text- and image-to-video generator for short creative clips.",
   "about": "Haiper creates AI-generated videos with a focus on creative and artistic content.",
   "pros": [
-    "Creative focus",
-    "Free tier",
-    "Good quality"
+    "Free credits to try.",
+    "Image-to-video animation."
   ],
   "cons": [
-    "Limited duration",
-    "Less realistic",
-    "Newer platform"
+    "Short clips only.",
+    "Less realistic than the leading video models."
   ],
   "capabilities": [
-    "video-generation",
-    "writing"
+    "video-generation"
   ],
   "pricing": "freemium",
   "openSource": false,

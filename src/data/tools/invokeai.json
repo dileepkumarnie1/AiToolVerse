@@ -1,11 +1,17 @@
 {
   "slug": "invokeai",
-  "name": "InvokeAI",
+  "name": "Invoke",
   "url": "https://invoke.ai/",
-  "tagline": "Invoke is a leading creative engine for Stable Diffusion models, empowering professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an…",
-  "about": "Invoke is a leading creative engine for Stable Diffusion models, empowering professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an industry leading WebUI, and serves as the foundation for multiple commercial products.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source studio for Stable Diffusion and Flux image generation, with a canvas for editing.",
+  "about": "Invoke is a professional image generation interface with a unified canvas for inpainting and outpainting, node workflows and model management. The community edition runs on your own computer.",
+  "pros": [
+    "Polished canvas for editing and inpainting.",
+    "Node workflows for advanced users.",
+    "Free community edition."
+  ],
+  "cons": [
+    "Needs a capable graphics card locally."
+  ],
   "capabilities": [
     "image-generation"
   ],

@@ -2,25 +2,23 @@
   "slug": "joinly",
   "name": "joinly",
   "url": "https://joinly.ai/",
-  "tagline": "Make your meetings accessible to AI Agents with joinly.ai",
+  "tagline": "Open-source connector that lets AI agents join and talk in Zoom, Teams and Google Meet calls.",
   "about": "Make your meetings accessible to AI Agents with joinly.ai",
   "pros": [
-    "Free tier available.",
-    "Open source and extensible."
+    "Agents can listen and speak in live meetings.",
+    "Open source, with a hosted option."
   ],
   "cons": [
-    "Advanced features require payment.",
-    "Subscription required for full access.",
-    "Requires setup and maintenance."
+    "A developer tool; needs setup."
   ],
   "capabilities": [
-    "automation",
+    "agents",
     "meeting-notes",
-    "agents"
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "intermediate",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

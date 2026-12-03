@@ -1,0 +1,24 @@
+{
+  "slug": "valyu-finance",
+  "name": "Valyu Finance",
+  "url": "https://finance.valyu.ai/",
+  "tagline": "Financial research agent that answers questions with live market data, SEC filings and charts.",
+  "about": "Valyu Finance, from the search API company Valyu, researches stocks, companies and markets from a plain-language question. It pulls real-time data and filings, runs analysis code in a sandbox and draws charts.",
+  "pros": [
+    "Uses live market data and SEC filings.",
+    "Runs real calculations, not only text."
+  ],
+  "cons": [
+    "A research aid, not financial advice."
+  ],
+  "capabilities": [
+    "finance",
+    "research-search"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 50,
+  "addedAt": "2026-01-01",
+  "source": "legacy"
+}

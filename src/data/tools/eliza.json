@@ -1,13 +1,21 @@
 {
   "slug": "eliza",
-  "name": "eliza",
+  "name": "elizaOS",
   "url": "https://docs.elizaos.ai/",
-  "tagline": "Autonomous agents for everyone",
-  "about": "Autonomous agents for everyone",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source TypeScript framework for building autonomous AI agents with plugins and memory.",
+  "about": "elizaOS (formerly Eliza) is a framework for agents that keep memory, use plugins and talk on platforms such as Discord, X and Telegram. It is popular with crypto and community projects.",
+  "pros": [
+    "Large plugin ecosystem.",
+    "Connectors for chat and social platforms.",
+    "Free and open source."
+  ],
+  "cons": [
+    "Needs TypeScript and model API keys.",
+    "Fast-moving project with frequent breaking changes."
+  ],
   "capabilities": [
-    "agents"
+    "agents",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

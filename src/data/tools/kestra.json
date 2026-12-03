@@ -1,14 +1,19 @@
 {
   "slug": "kestra",
-  "name": "kestra",
+  "name": "Kestra",
   "url": "https://kestra.io/",
-  "tagline": "Orchestrate everything — from scripts to data, infra, AI, and business — as code, with UI and AI Copilot. Simple. Fast. Scalable.",
-  "about": "Orchestrate everything — from scripts to data, infra, AI, and business — as code, with UI and AI Copilot. Simple. Fast. Scalable.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source workflow orchestration for data, infrastructure and AI pipelines, defined in YAML.",
+  "about": "Kestra schedules and runs workflows written in declarative YAML, with tasks in any language, a UI for editing and monitoring, and an AI copilot for writing flows.",
+  "pros": [
+    "Workflows as code plus a visual UI.",
+    "Runs tasks in any language.",
+    "Open source with an enterprise edition."
+  ],
+  "cons": [
+    "Self-hosting and scaling need ops work."
+  ],
   "capabilities": [
-    "code-assistant",
-    "chat-assistant",
+    "automation",
     "developer-api"
   ],
   "pricing": "free",

@@ -2,16 +2,25 @@
   "slug": "fastgpt",
   "name": "FastGPT",
   "url": "https://fastgpt.io/",
-  "tagline": "FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing, RAG retrieval, and visual AI workflow orchestration, letting you easily…",
-  "about": "FastGPT is a knowledge-based platform built on the LLMs, offers a comprehensive suite of out-of-the-box capabilities such as data processing, RAG retrieval, and visual AI workflow orchestration, letting you easily develop and deploy complex question-answering systems without the need for extensive setup or configuration.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source platform for building knowledge-base chatbots and AI agents with visual workflows.",
+  "about": "FastGPT handles document import, RAG retrieval and a drag-and-drop workflow editor for AI agents. Self-host it for free or use the hosted cloud version.",
+  "pros": [
+    "Knowledge-base Q&A works out of the box.",
+    "Visual workflow editor.",
+    "Open source with a hosted option."
+  ],
+  "cons": [
+    "Much of the community and docs are Chinese-first.",
+    "Self-hosting needs Docker."
+  ],
   "capabilities": [
+    "agents",
+    "chat-assistant",
     "automation"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

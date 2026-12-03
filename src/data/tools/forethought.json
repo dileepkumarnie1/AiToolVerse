@@ -2,17 +2,16 @@
   "slug": "forethought",
   "name": "Forethought",
   "url": "https://forethought.ai/",
-  "tagline": "AI platform that resolves customer issues automatically using generative AI.",
+  "tagline": "AI agents that resolve customer support tickets in chat and email, and route the rest.",
   "about": "Forethought uses generative AI to resolve customer issues automatically, routing complex cases to the right agents.",
   "pros": [
-    "Generative AI",
-    "Smart routing",
-    "Enterprise focus"
+    "Learns from your past tickets and help docs.",
+    "Triage and routing for tickets it does not solve.",
+    "Works with Zendesk, Salesforce and other helpdesks."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Setup complexity",
-    "Integration work"
+    "Needs plenty of ticket history to train on.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "customer-support",

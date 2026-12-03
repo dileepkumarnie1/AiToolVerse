@@ -2,17 +2,16 @@
   "slug": "kapwing",
   "name": "Kapwing",
   "url": "https://www.kapwing.com/",
-  "tagline": "Online collaborative video editing platform with AI-powered tools.",
+  "tagline": "Browser video editor with AI subtitles, clip making and prompt-to-video, for teams.",
   "about": "Kapwing offers browser-based video editing with AI features for subtitles, background removal, and content creation.",
   "pros": [
-    "Collaborative editing",
-    "No download needed",
-    "AI subtitle generation"
+    "Edit together in the browser.",
+    "Accurate automatic subtitles.",
+    "Turns long videos into short clips."
   ],
   "cons": [
-    "Watermark in free tier",
-    "Processing can be slow",
-    "Limited advanced features"
+    "Watermark on the free plan.",
+    "Exports can be slow for long videos."
   ],
   "capabilities": [
     "video-generation",

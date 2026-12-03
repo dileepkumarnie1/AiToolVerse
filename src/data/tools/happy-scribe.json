@@ -2,17 +2,15 @@
   "slug": "happy-scribe",
   "name": "Happy Scribe",
   "url": "https://www.happyscribe.com/",
-  "tagline": "AI transcription and subtitling platform with human proofreading option.",
+  "tagline": "Transcription and subtitles in many languages, with an editor and optional human proofreading.",
   "about": "Happy Scribe offers AI-powered transcription and subtitles with optional human proofreading for professional quality.",
   "pros": [
-    "Human review option",
-    "Good editor",
-    "Multiple formats"
+    "Human-checked transcripts when accuracy matters.",
+    "Good editor for fixing text and timing.",
+    "Exports many subtitle formats."
   ],
   "cons": [
-    "Premium pricing",
-    "Credits system",
-    "Processing time"
+    "Pay-as-you-go minutes add up."
   ],
   "capabilities": [
     "transcription"

@@ -408,7 +408,7 @@
         "points": 5
       }
     },
-    "launch-hn-extend-turn-your-messiest-documents-into-data": {
+    "extend": {
       "points": 7,
       "stories": 2,
       "top": {
@@ -1015,7 +1015,7 @@
           "id": "50500577"
         }
       },
-      "launch-hn-extend-turn-your-messiest-documents-into-data": {
+      "extend": {
         "points": 7,
         "top": {
           "id": "50428829"

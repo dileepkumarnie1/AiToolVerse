@@ -2,17 +2,16 @@
   "slug": "glean",
   "name": "Glean",
   "url": "https://www.glean.com/",
-  "tagline": "Enterprise AI search and knowledge discovery platform.",
-  "about": "Glean connects to all your company’s apps and surfaces answers, files, and people instantly using AI.",
+  "tagline": "Company-wide AI search and assistant over your work apps, documents and people.",
+  "about": "Glean connects to tools such as Google Drive, Slack, Confluence and Salesforce, respects each user’s permissions, and lets staff search, ask questions and build agents over company knowledge.",
   "pros": [
     "Unified search across apps.",
     "Enterprise-grade security.",
     "Contextual answers."
   ],
   "cons": [
-    "Enterprise focus.",
-    "Setup required.",
-    "Not for individuals."
+    "Sold to companies, priced by quote.",
+    "Needs connecting to each work app."
   ],
   "capabilities": [
     "research-search"

@@ -2,21 +2,19 @@
   "slug": "fingpt",
   "name": "FinGPT",
   "url": "https://ai4finance.org/",
-  "tagline": "A Nonprofit Organization Dedicated to Advancing AI in the Finance Industry by Providing Open Source Code Libraries",
-  "about": "A Nonprofit Organization Dedicated to Advancing AI in the Finance Industry by Providing Open Source Code Libraries",
+  "tagline": "Open-source financial language models and code for tasks such as sentiment analysis and forecasting.",
+  "about": "FinGPT, from the non-profit AI4Finance Foundation, provides open models, datasets and fine-tuning code for finance tasks like news sentiment, forecasting and financial Q&A.",
   "pros": [
-    "Open source and extensible.",
-    "Boosts developer productivity."
+    "Open models and training code for finance.",
+    "Cheap fine-tuning recipes."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Suggestions may need review."
+    "A research project; you need ML skills to use it.",
+    "Not a finished product."
   ],
   "capabilities": [
-    "chat-assistant",
-    "code-assistant",
-    "developer-api",
-    "agents"
+    "finance",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

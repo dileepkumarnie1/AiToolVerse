@@ -2,17 +2,15 @@
   "slug": "humanly",
   "name": "Humanly",
   "url": "https://www.humanly.io/",
-  "tagline": "AI recruiting assistant that automates screening and scheduling via chat.",
+  "tagline": "Recruiting assistant that screens, schedules and interviews candidates for high-volume hiring.",
   "about": "Humanly automates candidate screening, scheduling, and engagement through conversational AI.",
   "pros": [
-    "Saves recruiter time",
-    "24/7 engagement",
-    "Candidate experience"
+    "Screens and schedules around the clock.",
+    "Reduces interview no-shows with reminders."
   ],
   "cons": [
-    "Limited to screening",
-    "Integration needed",
-    "Subscription pricing"
+    "Built for high-volume hiring, not small teams.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "hr-recruiting",
@@ -20,7 +18,7 @@
     "scheduling",
     "automation"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

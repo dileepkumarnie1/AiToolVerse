@@ -2,17 +2,16 @@
   "slug": "khanmigo",
   "name": "Khanmigo",
   "url": "https://www.khanacademy.org/khan-labs",
-  "tagline": "An AI-powered tutor and teaching assistant from Khan Academy.",
+  "tagline": "Khan Academy’s tutor that guides students through problems step by step, plus planning help for teachers.",
   "about": "Khanmigo is an AI tutor integrated into the Khan Academy platform. It's designed to guide students through problems without giving away the answer, acting as a Socratic learning partner. It can also assist teachers with lesson planning.",
   "pros": [
-    "Focuses on pedagogical best practices.",
-    "From a trusted, non-profit educational organization.",
-    "Can act as both a student tutor and a teacher's assistant."
+    "Guides students to answers instead of giving them away.",
+    "Free for teachers in supported countries.",
+    "From non-profit Khan Academy."
   ],
   "cons": [
-    "Requires a monthly donation/subscription to access.",
-    "Limited to the subjects and content available on Khan Academy.",
-    "Still in development and being actively improved."
+    "Learners pay a monthly fee, and it is not available in every country.",
+    "Works within Khan Academy content."
   ],
   "capabilities": [
     "education-tutor"

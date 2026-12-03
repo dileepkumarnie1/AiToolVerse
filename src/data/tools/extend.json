@@ -1,0 +1,25 @@
+{
+  "slug": "extend",
+  "name": "Extend",
+  "url": "https://www.extend.ai/",
+  "tagline": "Document processing API that parses, extracts and splits difficult documents into structured data.",
+  "about": "Extend reads complex documents such as invoices, forms and statements with vision models, extracts the fields you define and runs them through review pipelines.",
+  "pros": [
+    "Handles messy layouts and scans.",
+    "Define the fields you want returned."
+  ],
+  "cons": [
+    "Built for developers and operations teams."
+  ],
+  "capabilities": [
+    "data-analysis",
+    "automation",
+    "developer-api"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 50,
+  "addedAt": "2026-01-01",
+  "source": "legacy"
+}

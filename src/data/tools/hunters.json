@@ -2,23 +2,21 @@
   "slug": "hunters",
   "name": "Hunters",
   "url": "https://www.hunters.security/",
-  "tagline": "AI-powered security operations platform that automates threat hunting.",
+  "tagline": "Security operations platform (SIEM) that automates alert investigation for SOC teams.",
   "about": "Hunters provides an AI-powered platform that automates threat detection and investigation for security teams.",
   "pros": [
-    "Automated hunting",
-    "Reduces SOC workload",
-    "Cross-source correlation"
+    "Automates triage and investigation of alerts.",
+    "Connects data from many security tools."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Implementation effort",
-    "Data integration needed"
+    "Built for security operations teams.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "cybersecurity",
     "automation"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

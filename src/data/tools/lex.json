@@ -2,17 +2,15 @@
   "slug": "lex",
   "name": "Lex",
   "url": "https://lex.page/",
-  "tagline": "AI-powered writing tool that combines a clean editor with smart AI assistance.",
+  "tagline": "Word processor with an AI assistant for feedback, rewriting and continuing your draft.",
   "about": "Lex provides a distraction-free writing environment with AI that can continue your thoughts, provide feedback, and help overcome writer's block.",
   "pros": [
-    "Clean interface",
-    "Smart AI suggestions",
-    "Focus on writing flow"
+    "Clean, distraction-free editor.",
+    "Ask for feedback on any part of a draft."
   ],
   "cons": [
-    "Limited formatting options",
-    "Newer platform",
-    "Subscription required"
+    "Limited formatting compared with Google Docs.",
+    "Free plan has limits."
   ],
   "capabilities": [
     "writing",

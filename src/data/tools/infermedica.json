@@ -2,17 +2,14 @@
   "slug": "infermedica",
   "name": "Infermedica",
   "url": "https://infermedica.com/",
-  "tagline": "AI-powered preliminary diagnosis and patient triage.",
+  "tagline": "Clinical triage and symptom-checking engine for health providers, insurers and nurse lines.",
   "about": "Infermedica provides AI-powered symptom checking and preliminary diagnosis for healthcare providers and patients.",
   "pros": [
-    "Medical-grade AI",
-    "Symptom checker",
-    "API available"
+    "Peer-reviewed triage accuracy.",
+    "API and white-label symptom checker."
   ],
   "cons": [
-    "Enterprise/healthcare only",
-    "Not for self-diagnosis",
-    "Regulatory considerations"
+    "Sold to healthcare organisations, not patients."
   ],
   "capabilities": [
     "health-fitness"

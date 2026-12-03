@@ -473,6 +473,26 @@
 /tools/browser                          /tools/lightpanda/                            301
 /tools/browser/                         /tools/lightpanda/                            301
 
+# Removed or renamed in copy clean-up batch 3 (Dec 2026)
+/tools/launch-hn-extend-turn-your-messiest-documents-into-data/tools/extend/                                301
+/tools/launch-hn-extend-turn-your-messiest-documents-into-data//tools/extend/                                301
+/tools/finance                          /tools/valyu-finance/                         301
+/tools/finance/                         /tools/valyu-finance/                         301
+/tools/fixie                            /tools/ultravox/                              301
+/tools/fixie/                           /tools/ultravox/                              301
+/tools/ibm-watson-health                /best/health-fitness/                         301
+/tools/ibm-watson-health/               /best/health-fitness/                         301
+/tools/gpt4free                         /best/chat-assistant/                         301
+/tools/gpt4free/                        /best/chat-assistant/                         301
+/tools/legal-robot                      /best/legal/                                  301
+/tools/legal-robot/                     /best/legal/                                  301
+/tools/learn-low-code-agentic-ai        /best/education-tutor/                        301
+/tools/learn-low-code-agentic-ai/       /best/education-tutor/                        301
+/tools/learnprompt                      /best/prompt-tools/                           301
+/tools/learnprompt/                     /best/prompt-tools/                           301
+/tools/langchain-agents                 /tools/langchain/                             301
+/tools/langchain-agents/                /tools/langchain/                             301
+
 # Anything else under the old sections
 /category/*                             /categories/                                  301
 /use-case/*                             /pipelines/                                   301

@@ -1,21 +1,23 @@
 {
   "slug": "easydiffusion",
-  "name": "easydiffusion",
+  "name": "Easy Diffusion",
   "url": "https://easydiffusion.github.io/",
-  "tagline": "A simple 1-click way to create beautiful images on your computer, by installing Stable Diffusion. No dependencies or technical knowledge required",
-  "about": "A simple 1-click way to create beautiful images on your computer, by installing Stable Diffusion. No dependencies or technical knowledge required",
+  "tagline": "One-click installer and web interface for running Stable Diffusion on your own computer.",
+  "about": "Easy Diffusion installs Stable Diffusion with everything it needs and opens a simple browser interface for generating images locally. It is free and open source.",
   "pros": [
-    "Generates visuals quickly."
+    "Installs without technical setup.",
+    "Runs locally, so images stay private.",
+    "Free and open source."
   ],
   "cons": [
-    "Quality varies by prompt."
+    "Needs a reasonably powerful graphics card.",
+    "Fewer advanced controls than ComfyUI."
   ],
   "capabilities": [
-    "image-generation",
-    "graphic-design"
+    "image-generation"
   ],
-  "pricing": "freemium",
-  "openSource": false,
+  "pricing": "free",
+  "openSource": true,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",

@@ -2,26 +2,24 @@
   "slug": "emerald-cloud-lab",
   "name": "Emerald Cloud Lab",
   "url": "https://www.emeraldcloudlab.com/",
-  "tagline": "Remote-controlled lab with AI for automating scientific experiments.",
+  "tagline": "Automated life-science laboratory you run remotely by writing experiments in software.",
   "about": "Emerald Cloud Lab provides a fully automated laboratory that scientists can control remotely through software.",
   "pros": [
-    "Remote lab access",
-    "Reproducible experiments",
-    "No lab infrastructure needed"
+    "Run real experiments without your own lab.",
+    "Experiments are code, so they repeat exactly."
   ],
   "cons": [
-    "Learning curve",
-    "Limited experiment types",
-    "Pricing"
+    "Limited to the instruments the lab has.",
+    "You must learn its experiment language."
   ],
   "capabilities": [
     "science",
     "automation",
     "research-search"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
-  "skillLevel": "intermediate",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

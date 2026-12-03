@@ -1,24 +1,20 @@
 {
   "slug": "enthusiast",
-  "name": "enthusiast",
+  "name": "Enthusiast",
   "url": "https://upsidelab.io/tools/enthusiast",
-  "tagline": "Open-source, enterprise-ready agentic AI toolkit for e-commerce. Build and deploy custom AI agents with data, workflows, and native integrations.",
-  "about": "Open-source, enterprise-ready agentic AI toolkit for e-commerce. Build and deploy custom AI agents with data, workflows, and native integrations.",
+  "tagline": "Open-source toolkit for building AI agents for e-commerce, such as product Q&A and catalog enrichment.",
+  "about": "Enthusiast, from Upside Lab, provides building blocks for e-commerce agents connected to your product data, with workflows and integrations for common commerce platforms. You host it yourself.",
   "pros": [
-    "Generates visuals quickly.",
-    "Great for research and discovery.",
-    "Boosts developer productivity."
+    "Made for e-commerce data and tasks.",
+    "Free and open source."
   ],
   "cons": [
-    "Quality varies by prompt.",
-    "Coverage and speed can vary.",
-    "Suggestions may need review."
+    "Developers needed to set up and host it."
   ],
   "capabilities": [
     "ecommerce",
-    "graphic-design",
-    "developer-api",
-    "notes-knowledge"
+    "agents",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,
