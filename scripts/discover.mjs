@@ -18,6 +18,8 @@ const SKIP_HOSTS = [
   'arxiv.org', 'news.ycombinator.com', 'producthunt.com', 'reddit.com', 'linkedin.com', 'apps.apple.com',
   'play.google.com', 'chromewebstore.google.com', 'huggingface.co', 'docs.google.com', 'notion.site',
   'techcrunch.com', 'theverge.com', 'wikipedia.org', 'vercel.app', 'netlify.app', 'pages.dev', 'github.io',
+  // Former tool domains now owned by unrelated sites.
+  'magician.design', 'gimmesummary.ai',
 ];
 const AI_SIGNAL = /\b(ai|a\.i\.|gpt|llm|agent|agents|genai|machine learning|neural|copilot|chatbot|generat\w*|diffusion|claude|gemini|openai)\b/i;
 const STORY_TITLE = /^(i|we|my|our|how|why|what|when|ask|tell|the story|lessons)\b/i;

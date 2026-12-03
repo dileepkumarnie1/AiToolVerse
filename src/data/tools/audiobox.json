@@ -1,7 +1,7 @@
 {
   "slug": "audiobox",
   "name": "Audiobox",
-  "url": "https://ai.meta.com/audiobox/",
+  "url": "https://audiobox.metademolab.com/",
   "tagline": "Meta's AI audio generator for creating custom sound effects and ambient audio.",
   "about": "Audiobox by Meta generates custom sound effects, ambient audio, and voice transformations using AI from text descriptions.",
   "pros": [

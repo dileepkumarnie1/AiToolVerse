@@ -1,7 +1,7 @@
 {
   "slug": "cursor",
   "name": "Cursor",
-  "url": "https://cursor.sh/",
+  "url": "https://cursor.com/",
   "tagline": "An AI-first code editor designed for pair-programming with a powerful AI.",
   "about": "Cursor is a standalone code editor built from the ground up for AI-assisted development. It's a fork of VS Code that deeply integrates features like code generation, debugging with AI, and project-wide understanding of your codebase.",
   "pros": [

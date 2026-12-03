@@ -1,7 +1,7 @@
 {
   "slug": "elicit",
   "name": "Elicit",
-  "url": "https://elicit.org/",
+  "url": "https://elicit.com/",
   "tagline": "An AI research assistant that helps find papers and extract key information.",
   "about": "Elicit uses language models to help automate research workflows. You can ask a research question, and it will find relevant papers, summarize their findings, and extract key information into a structured table.",
   "pros": [
