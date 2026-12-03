@@ -2,22 +2,19 @@
   "slug": "voiceflow",
   "name": "Voiceflow",
   "url": "https://www.voiceflow.com/",
-  "tagline": "Collaborative platform for designing, prototyping, and building AI assistants.",
+  "tagline": "Platform for building, launching and improving chat and voice AI agents for customer support.",
   "about": "Voiceflow enables teams to design and build conversational AI experiences for chat and voice platforms.",
   "pros": [
-    "Great for teams",
-    "Multi-channel",
-    "Visual design"
+    "Visual builder with code when needed.",
+    "Chat and voice agents.",
+    "Team collaboration and testing."
   ],
   "cons": [
-    "Learning curve",
-    "Pricing for teams",
-    "Complex for simple bots"
+    "Pricing aimed at businesses."
   ],
   "capabilities": [
     "customer-support",
     "chat-assistant",
-    "graphic-design",
     "voice-tts"
   ],
   "pricing": "freemium",

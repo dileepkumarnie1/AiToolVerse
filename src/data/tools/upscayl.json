@@ -1,13 +1,19 @@
 {
   "slug": "upscayl",
-  "name": "upscayl",
+  "name": "Upscayl",
   "url": "https://upscayl.org/",
-  "tagline": "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows.",
+  "tagline": "Free, open-source image upscaler for Windows, macOS and Linux that runs on your own computer.",
   "about": "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Free with no limits.",
+    "Runs locally; images stay private.",
+    "Several upscaling models."
+  ],
+  "cons": [
+    "Needs a compatible graphics card (Vulkan)."
+  ],
   "capabilities": [
-    "graphic-design"
+    "photo-editing"
   ],
   "pricing": "free",
   "openSource": true,

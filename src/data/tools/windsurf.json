@@ -1,25 +1,22 @@
 {
   "slug": "windsurf",
-  "name": "Windsurf",
+  "name": "Devin Desktop (formerly Windsurf)",
   "url": "https://devin.ai/desktop",
-  "tagline": "AI-powered code editor with deep codebase understanding and intelligent autocomplete.",
-  "about": "Windsurf by Codeium is an AI-native code editor with intelligent autocomplete and chat features built from the ground up.",
+  "tagline": "Cognition’s AI code editor and command centre for managing coding agents and models.",
+  "about": "Windsurf, the AI code editor, is now Devin Desktop from Cognition. windsurf.com redirects there. It combines the editor with a place to run and review work from several agents and models.",
   "pros": [
-    "Free tier available",
-    "Deep codebase understanding",
-    "Fast autocomplete"
+    "Editor and agent management in one app.",
+    "Works with many models and agents."
   ],
   "cons": [
-    "Newer than VS Code",
-    "Smaller plugin ecosystem",
-    "Learning curve"
+    "Rebranded recently, so features and plans are changing."
   ],
   "capabilities": [
     "code-assistant",
     "chat-assistant",
     "developer-api"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,

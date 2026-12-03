@@ -1,19 +1,25 @@
 {
   "slug": "unstract",
-  "name": "unstract",
+  "name": "Unstract",
   "url": "https://unstract.com/",
-  "tagline": "unstract AI tool",
-  "pros": [],
-  "cons": [],
+  "tagline": "Turns a described process into document automation workflows that extract and check data.",
+  "pros": [
+    "Workflows from a plain description.",
+    "Open-source core."
+  ],
+  "cons": [
+    "For developers and operations teams."
+  ],
   "capabilities": [
-    "code-assistant",
-    "chat-assistant",
+    "automation",
+    "data-analysis",
     "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
-  "source": "legacy"
+  "source": "legacy",
+  "about": "Unstract builds workflows that pull structured data out of documents such as invoices, contracts and forms, using fixed rules where accuracy matters and AI where it helps. The core is open source, with a hosted version."
 }

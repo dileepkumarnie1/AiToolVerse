@@ -2,7 +2,7 @@
   "slug": "zillow",
   "name": "Zillow",
   "url": "https://www.zillow.com/",
-  "tagline": "AI-powered home valuations and real estate marketplace",
+  "tagline": "Real estate marketplace for buying, renting and selling homes, with Zestimate home value estimates.",
   "about": "Zillow is one of the most recognized real estate platforms featuring the Zestimate automated valuation model. It uses machine learning and computer vision to estimate home values by analyzing public records, listing data, and property images.",
   "pros": [
     "Free access to property valuations",

@@ -531,6 +531,10 @@
 /compare/luma-dream-machine-vs-sora /alternatives/luma-dream-machine/ 301
 /compare/luma-dream-machine-vs-sora/ /alternatives/luma-dream-machine/ 301
 
+# Removed in copy clean-up batch 6 (Dec 2026)
+/tools/unscreen /best/video-editing/ 301
+/tools/unscreen/ /best/video-editing/ 301
+
 # Anything else under the old sections
 /category/*                             /categories/                                  301
 /use-case/*                             /pipelines/                                   301

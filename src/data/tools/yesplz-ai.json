@@ -1,24 +1,21 @@
 {
   "slug": "yesplz-ai",
-  "name": "YesPlz AI",
+  "name": "YesPlz",
   "url": "https://yesplz.ai/",
-  "tagline": "AI-powered fashion search and discovery platform using natural language and visual search.",
+  "tagline": "Fashion search, discovery and product tagging for online retailers, built on fashion data.",
   "about": "YesPlz provides AI-powered fashion search using natural language descriptions and visual search for finding similar items.",
   "pros": [
-    "Natural language search",
-    "Visual search capability",
-    "Multi-retailer"
+    "Understands fashion terms and styles.",
+    "Automatic product tagging."
   ],
   "cons": [
-    "B2B focused",
-    "Limited direct consumer access",
-    "Newer technology"
+    "Sold to retailers."
   ],
   "capabilities": [
-    "fashion",
-    "research-search"
+    "ecommerce",
+    "fashion"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

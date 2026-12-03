@@ -1,28 +1,23 @@
 {
   "slug": "wrenai",
-  "name": "WrenAI",
+  "name": "Wren AI",
   "url": "https://getwren.ai/oss",
-  "tagline": "Transform how your team explores data. Wren AI’s open-source GenBI platform lets you chat with your data, generate SQL, build charts, and create insights—all with natural language.",
+  "tagline": "Open-source GenBI: ask questions in plain language and get SQL, charts and answers from your database.",
   "about": "Transform how your team explores data. Wren AI’s open-source GenBI platform lets you chat with your data, generate SQL, build charts, and create insights—all with natural language.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "Semantic layer makes answers more accurate.",
+    "Open-source core; cloud or self-hosted."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "Needs a modelled database to work well."
   ],
   "capabilities": [
     "data-analysis",
-    "chat-assistant",
-    "developer-api",
-    "graphic-design"
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

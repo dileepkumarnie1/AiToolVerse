@@ -2,17 +2,14 @@
   "slug": "vista-social",
   "name": "Vista Social",
   "url": "https://vistasocial.com/",
-  "tagline": "Modern social media management platform with AI-powered features.",
+  "tagline": "Social media management for agencies and brands, with AI agents, scheduling, inbox and reporting.",
   "about": "Vista Social provides modern social media management with AI features for content suggestions and scheduling.",
   "pros": [
-    "Modern interface",
-    "Affordable",
-    "Growing features"
+    "Covers many networks, including review sites.",
+    "Shared inbox and reports for clients."
   ],
   "cons": [
-    "Smaller platform",
-    "Limited AI depth",
-    "Fewer integrations"
+    "Plans are priced by profiles and users."
   ],
   "capabilities": [
     "social-media"

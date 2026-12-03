@@ -2,17 +2,14 @@
   "slug": "visme",
   "name": "Visme",
   "url": "https://www.visme.co/",
-  "tagline": "Visual content creation platform with AI features for design and presentations.",
+  "tagline": "Design platform for presentations, infographics, reports and social graphics, with AI drafting.",
   "about": "Visme is a visual content creation platform with AI features for infographics, presentations, and marketing materials.",
   "pros": [
-    "Versatile output",
-    "AI features",
-    "Good templates"
+    "Strong infographic and data chart tools.",
+    "Brand kits for teams."
   ],
   "cons": [
-    "Subscription pricing",
-    "Learning curve",
-    "Can be overwhelming"
+    "Downloads and brand features need a paid plan."
   ],
   "capabilities": [
     "graphic-design",

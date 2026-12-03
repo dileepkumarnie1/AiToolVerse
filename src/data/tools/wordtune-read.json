@@ -1,18 +1,15 @@
 {
   "slug": "wordtune-read",
-  "name": "Wordtune Read",
-  "url": "https://www.wordtune.com/read",
-  "tagline": "AI reading companion that summarizes long documents with interactive Q&A.",
+  "name": "Wordtune Summarizer",
+  "url": "https://www.wordtune.com/summarizer",
+  "tagline": "Summarises articles, documents and YouTube videos so you can grasp them quickly.",
   "about": "Wordtune Read helps you understand long documents faster with AI summaries and the ability to ask questions.",
   "pros": [
-    "Interactive Q&A",
-    "Document focus",
-    "Good accuracy"
+    "Summarises YouTube videos as well as text.",
+    "Section-by-section summaries."
   ],
   "cons": [
-    "Subscription required",
-    "Limited free uses",
-    "Document types limited"
+    "Free plan has a monthly limit."
   ],
   "capabilities": [
     "summarization",

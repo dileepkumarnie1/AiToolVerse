@@ -2,24 +2,22 @@
   "slug": "weclone",
   "name": "WeClone",
   "url": "https://weclone.love/",
-  "tagline": "One-stop solution for creating your digital avatar from chat history",
+  "tagline": "Open-source project that fine-tunes a model on your chat history to create a digital clone of you.",
   "about": "One-stop solution for creating your digital avatar from chat history",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Generates visuals quickly."
+    "Runs on your own hardware."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Quality varies by prompt."
+    "Needs a GPU and technical setup.",
+    "Think carefully about privacy and consent."
   ],
   "capabilities": [
-    "customer-support",
     "chat-assistant",
-    "avatar-video"
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

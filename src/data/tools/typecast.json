@@ -2,17 +2,16 @@
   "slug": "typecast",
   "name": "Typecast",
   "url": "https://typecast.ai/",
-  "tagline": "AI voice actors for creating content with expressive synthetic voices.",
+  "tagline": "AI voice generator with expressive character voices, voice cloning and an API.",
   "about": "Typecast provides AI voice actors for creating videos and content.",
   "pros": [
-    "Expressive voices",
-    "Character voices",
-    "Content focus"
+    "Expressive voices with emotion controls.",
+    "Voice cloning.",
+    "API for apps and services."
   ],
   "cons": [
-    "Subscription",
-    "Limited customization",
-    "Asian market focus"
+    "Best voice selection is in English and Korean.",
+    "Downloads limited on the free plan."
   ],
   "capabilities": [
     "voice-tts",

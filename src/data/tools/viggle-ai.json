@@ -2,17 +2,14 @@
   "slug": "viggle-ai",
   "name": "Viggle AI",
   "url": "https://viggle.ai/",
-  "tagline": "AI tool for animating characters and making them dance to music.",
+  "tagline": "Animates characters from a photo with motion from a video, for memes, games and creative clips.",
   "about": "Viggle AI makes any character dance and move with AI-powered animation from simple inputs.",
   "pros": [
-    "Fun and easy",
-    "Character animation",
-    "Free to try"
+    "Fun, fast character animation.",
+    "Meme maker and API."
   ],
   "cons": [
-    "Limited to animation",
-    "Quality varies",
-    "Niche use case"
+    "Best for short, playful clips."
   ],
   "capabilities": [
     "video-generation"
