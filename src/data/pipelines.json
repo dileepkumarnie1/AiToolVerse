@@ -27,7 +27,7 @@
     "timeToResult": "3–4 hours",
     "steps": [
       { "title": "Batch-write scripts", "description": "Turn one topic into seven 30-second scripts, each with a hook, one insight and a call to action.", "capability": "writing", "tools": ["chatgpt", "claude"] },
-      { "title": "Generate the visuals", "description": "Create short cinematic clips for each scene, or use stock-style footage generated from text.", "capability": "video-generation", "tools": ["runway", "kling", "luma-dream-machine"] },
+      { "title": "Generate the visuals", "description": "Create short cinematic clips for each scene, or use stock-style footage generated from text.", "capability": "video-generation", "tools": ["runway", "kling-ai", "luma-dream-machine"] },
       { "title": "Add a voice", "description": "Generate a consistent voice for your channel so every video sounds on-brand.", "capability": "voice-tts", "tools": ["elevenlabs"] },
       { "title": "Edit and caption", "description": "Assemble clips, add music and word-by-word captions sized for mobile.", "capability": "video-editing", "tools": ["veed-io", "clipchamp"] },
       { "title": "Schedule the week", "description": "Queue posts at your audience's peak times across platforms.", "capability": "social-media", "tools": ["buffer-ai-assistant", "later-ai"] }
@@ -60,7 +60,7 @@
     "difficulty": "beginner",
     "timeToResult": "2–3 hours",
     "steps": [
-      { "title": "Research the topic", "description": "Gather facts, stats and what competing articles cover, with sources you can cite.", "capability": "research-search", "tools": ["perplexity"] },
+      { "title": "Research the topic", "description": "Gather facts, stats and what competing articles cover, with sources you can cite.", "capability": "research-search", "tools": ["perplexity-ai"] },
       { "title": "Outline and draft", "description": "Build an outline around reader questions, then draft section by section in your own voice.", "capability": "writing", "tools": ["claude", "chatgpt"] },
       { "title": "Polish the writing", "description": "Fix grammar, tighten sentences and adjust tone.", "capability": "writing", "tools": ["grammarly", "quillbot"] },
       { "title": "Optimize for search", "description": "Check keywords, headings and content gaps against top-ranking pages.", "capability": "marketing-seo", "tools": ["surfer-seo"] },
@@ -93,9 +93,9 @@
     "difficulty": "beginner",
     "timeToResult": "3–5 hours",
     "steps": [
-      { "title": "Write the copy", "description": "Generate headline, benefits, objections and call-to-action variations.", "capability": "writing", "tools": ["copy-ai", "jasper"] },
+      { "title": "Write the copy", "description": "Generate headline, benefits, objections and call-to-action variations.", "capability": "writing", "tools": ["copy-ai", "jasper-ai"] },
       { "title": "Wireframe the layout", "description": "Turn the copy into a section-by-section wireframe.", "capability": "graphic-design", "tools": ["relume", "uizard"] },
-      { "title": "Build and publish", "description": "Generate the page from a prompt or your wireframe and publish on your domain.", "capability": "app-builder", "tools": ["framer-ai", "v0-by-vercel"] },
+      { "title": "Build and publish", "description": "Generate the page from a prompt or your wireframe and publish on your domain.", "capability": "app-builder", "tools": ["framer-ai", "v0"] },
       { "title": "Capture sign-ups", "description": "Add a short form and connect responses to your email list or sheet.", "capability": "forms-surveys", "tools": ["tally", "typeform"] }
     ]
   },
@@ -126,7 +126,7 @@
     "timeToResult": "1–2 days",
     "steps": [
       { "title": "Write a product spec", "description": "Describe users, main screens, data and the one thing the app must do well.", "capability": "chat-assistant", "tools": ["claude", "chatgpt"], "tip": "Ask the assistant to list edge cases and empty states." },
-      { "title": "Generate the interface", "description": "Create UI components and screens from your spec.", "capability": "app-builder", "tools": ["v0-by-vercel", "uizard"] },
+      { "title": "Generate the interface", "description": "Create UI components and screens from your spec.", "capability": "app-builder", "tools": ["v0", "uizard"] },
       { "title": "Build the full app", "description": "Generate a working app with a database and login, then iterate by chatting.", "capability": "app-builder", "tools": ["lovable", "bolt-new", "replit-agent"] },
       { "title": "Connect automations", "description": "Send emails, update sheets or post to Slack when things happen in your app.", "capability": "automation", "tools": ["zapier", "make"] }
     ]
@@ -189,7 +189,7 @@
     "difficulty": "beginner",
     "timeToResult": "1 hour",
     "steps": [
-      { "title": "Gather facts", "description": "Collect the key facts and numbers with sources.", "capability": "research-search", "tools": ["perplexity"] },
+      { "title": "Gather facts", "description": "Collect the key facts and numbers with sources.", "capability": "research-search", "tools": ["perplexity-ai"] },
       { "title": "Shape the story", "description": "Write one key message per slide and order them as a story: problem, insight, solution, next step.", "capability": "chat-assistant", "tools": ["claude", "chatgpt"] },
       { "title": "Generate the slides", "description": "Turn the outline into designed slides and adjust layouts.", "capability": "presentations", "tools": ["gamma", "beautiful-ai", "canva-presentations"] },
       { "title": "Add custom visuals", "description": "Create specific images or diagrams for key slides.", "capability": "image-generation", "tools": ["ideogram", "midjourney"] }
@@ -269,7 +269,7 @@
     "difficulty": "beginner",
     "timeToResult": "30–60 minutes",
     "steps": [
-      { "title": "Search with sources", "description": "Ask specific questions and open the cited sources for important claims.", "capability": "research-search", "tools": ["perplexity", "you-com"] },
+      { "title": "Search with sources", "description": "Ask specific questions and open the cited sources for important claims.", "capability": "research-search", "tools": ["perplexity-ai", "you-com"] },
       { "title": "Go deep on documents", "description": "Upload PDFs and articles and ask questions across all of them.", "capability": "notes-knowledge", "tools": ["notebook-llm"] },
       { "title": "Synthesize a brief", "description": "Write a one-page brief: what we know, what is uncertain, what to do next.", "capability": "writing", "tools": ["claude", "chatgpt"] },
       { "title": "Save to your second brain", "description": "Store the brief with links so it compounds over time.", "capability": "notes-knowledge", "tools": ["obsidian", "mem"] }
@@ -286,7 +286,7 @@
     "timeToResult": "1–2 hours",
     "steps": [
       { "title": "Write lyrics", "description": "Describe the story and mood; iterate on verses and chorus until they feel like yours.", "capability": "writing", "tools": ["chatgpt", "claude"] },
-      { "title": "Generate the song", "description": "Choose genre, tempo and vocal style; generate takes and extend the best one.", "capability": "music-generation", "tools": ["suno", "udio"] },
+      { "title": "Generate the song", "description": "Choose genre, tempo and vocal style; generate takes and extend the best one.", "capability": "music-generation", "tools": ["suno-ai", "udio"] },
       { "title": "Create instrumentals", "description": "Make royalty-free background tracks for videos or practice.", "capability": "music-generation", "tools": ["soundraw", "aiva", "stable-audio"] },
       { "title": "Split stems to remix", "description": "Separate vocals, drums and bass to remix or practice along.", "capability": "music-generation", "tools": ["lalal-ai"] },
       { "title": "Design cover art", "description": "Create square artwork that reads well as a small thumbnail.", "capability": "image-generation", "tools": ["midjourney", "ideogram"] }
@@ -334,7 +334,7 @@
     "difficulty": "beginner",
     "timeToResult": "30 minutes",
     "steps": [
-      { "title": "Build the itinerary", "description": "Share dates, budget and interests; get a day-by-day plan and adjust it.", "capability": "travel", "tools": ["wonderplan", "layla-ai", "tripnotes"] },
+      { "title": "Build the itinerary", "description": "Share dates, budget and interests; get a day-by-day plan and adjust it.", "capability": "travel", "tools": ["wonderplan", "layla-ai"] },
       { "title": "Find flights and stays", "description": "Search with natural language and compare options.", "capability": "travel", "tools": ["kayak-ai"] },
       { "title": "Handle the language", "description": "Translate menus, signs and messages accurately.", "capability": "translation", "tools": ["deepl"] },
       { "title": "Budget check", "description": "Ask for a daily cost estimate and money-saving swaps.", "capability": "chat-assistant", "tools": ["chatgpt"] }
@@ -430,7 +430,7 @@
     "timeToResult": "1 week",
     "steps": [
       { "title": "Tailor your resume", "description": "Paste the job description and your resume; ask which achievements to emphasize and what is missing.", "capability": "writing", "tools": ["chatgpt", "claude"] },
-      { "title": "Research the company", "description": "Learn about recent news, products and culture with sources.", "capability": "research-search", "tools": ["perplexity"] },
+      { "title": "Research the company", "description": "Learn about recent news, products and culture with sources.", "capability": "research-search", "tools": ["perplexity-ai"] },
       { "title": "Polish your cover letter", "description": "Make it specific and concise, and fix tone and grammar.", "capability": "writing", "tools": ["grammarly"] },
       { "title": "Practice interviews", "description": "Run mock interviews by voice or text and ask for honest feedback on structure.", "capability": "chat-assistant", "tools": ["chatgpt", "pi"] }
     ]

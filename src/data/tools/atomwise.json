@@ -1,7 +1,7 @@
 {
   "slug": "atomwise",
   "name": "Atomwise",
-  "url": "https://www.atomwise.com/",
+  "url": "https://numerionlabs.ai/",
   "tagline": "AI platform for predicting small molecule binding for drug discovery.",
   "about": "Atomwise uses deep learning to predict which small molecules might bind to protein targets for drug development.",
   "pros": [

@@ -1,7 +1,7 @@
 {
   "slug": "power-bi-copilot",
   "name": "Power BI Copilot",
-  "url": "https://learn.microsoft.com/power-bi/create-reports/copilot",
+  "url": "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction",
   "tagline": "Natural‑language insights and narratives in Power BI.",
   "about": "Ask questions of your data and generate summaries, DAX, and visuals in Power BI.",
   "pros": [

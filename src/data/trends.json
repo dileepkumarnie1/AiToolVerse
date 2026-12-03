@@ -147,15 +147,6 @@
         "points": 334
       }
     },
-    "perplexity": {
-      "points": 245,
-      "stories": 19,
-      "top": {
-        "id": "50488464",
-        "title": "Perplexity Decider v1.3: Training, eval, and use cases",
-        "points": 147
-      }
-    },
     "devin-cognition": {
       "points": 131,
       "stories": 1,
@@ -336,15 +327,6 @@
         "points": 5
       }
     },
-    "krea-ai": {
-      "points": 12,
-      "stories": 2,
-      "top": {
-        "id": "50359051",
-        "title": "Krea 3 Technical Report",
-        "points": 9
-      }
-    },
     "krea": {
       "points": 12,
       "stories": 2,
@@ -462,15 +444,6 @@
         "points": 4
       }
     },
-    "synthesia-ai-avatars": {
-      "points": 5,
-      "stories": 2,
-      "top": {
-        "id": "50712981",
-        "title": "Optimizing Video Diffusion Models by Utilizing End-to-End NVFP4 Inference",
-        "points": 4
-      }
-    },
     "synthesia": {
       "points": 5,
       "stories": 2,
@@ -496,15 +469,6 @@
         "id": "50365702",
         "title": "Amazon Kiro proves properties of its own harness in Lean",
         "points": 3
-      }
-    },
-    "llamaindex-agents": {
-      "points": 4,
-      "stories": 2,
-      "top": {
-        "id": "50355821",
-        "title": "The Inference Stack Behind OCRia",
-        "points": 2
       }
     },
     "llamaindex": {
@@ -660,24 +624,6 @@
         "points": 2
       }
     },
-    "obsidian-ai": {
-      "points": 2,
-      "stories": 1,
-      "top": {
-        "id": "50522983",
-        "title": "Show HN: Annotations for Your Obsidian Notes",
-        "points": 2
-      }
-    },
-    "obsidian-with-ai-plugins": {
-      "points": 2,
-      "stories": 1,
-      "top": {
-        "id": "50522983",
-        "title": "Show HN: Annotations for Your Obsidian Notes",
-        "points": 2
-      }
-    },
     "obsidian": {
       "points": 2,
       "stories": 1,
@@ -687,7 +633,7 @@
         "points": 2
       }
     },
-    "suno": {
+    "suno-ai": {
       "points": 2,
       "stories": 2,
       "top": {
@@ -874,22 +820,10 @@
           "id": "50227356"
         }
       },
-      "krea-ai": {
-        "points": 365,
-        "top": {
-          "id": "50105648"
-        }
-      },
       "krea": {
         "points": 365,
         "top": {
           "id": "50105648"
-        }
-      },
-      "cohere-command": {
-        "points": 338,
-        "top": {
-          "id": "50246658"
         }
       },
       "cohere": {
@@ -912,12 +846,6 @@
       },
       "perplexity-ai": {
         "points": 149,
-        "top": {
-          "id": "50395866"
-        }
-      },
-      "perplexity": {
-        "points": 134,
         "top": {
           "id": "50395866"
         }
@@ -998,12 +926,6 @@
         "points": 19,
         "top": {
           "id": "50176129"
-        }
-      },
-      "llamaindex-agents": {
-        "points": 18,
-        "top": {
-          "id": "50198352"
         }
       },
       "llamaindex": {
@@ -1234,12 +1156,6 @@
           "id": "50339949"
         }
       },
-      "pika-labs": {
-        "points": 2,
-        "top": {
-          "id": "50315984"
-        }
-      },
       "pika": {
         "points": 2,
         "top": {
@@ -1250,12 +1166,6 @@
         "points": 2,
         "top": {
           "id": "50269898"
-        }
-      },
-      "assembly-ai": {
-        "points": 1,
-        "top": {
-          "id": "50277116"
         }
       },
       "assemblyai": {
@@ -1288,18 +1198,6 @@
           "id": "50162371"
         }
       },
-      "obsidian-ai": {
-        "points": 1,
-        "top": {
-          "id": "50247820"
-        }
-      },
-      "obsidian-with-ai-plugins": {
-        "points": 1,
-        "top": {
-          "id": "50247820"
-        }
-      },
       "obsidian": {
         "points": 1,
         "top": {
@@ -1322,12 +1220,6 @@
         "points": 1,
         "top": {
           "id": "50155998"
-        }
-      },
-      "synthesia-ai-avatars": {
-        "points": 1,
-        "top": {
-          "id": "50379794"
         }
       },
       "synthesia": {

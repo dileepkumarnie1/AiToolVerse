@@ -1,7 +1,7 @@
 {
   "slug": "anthropic-api",
   "name": "Anthropic API",
-  "url": "https://www.anthropic.com/api",
+  "url": "https://claude.com/platform/api",
   "tagline": "API access to Claude models with focus on safety and long context windows.",
   "about": "Anthropic's API provides access to Claude models known for large context windows and safety-focused design.",
   "pros": [
