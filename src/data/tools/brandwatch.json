@@ -2,23 +2,22 @@
   "slug": "brandwatch",
   "name": "Brandwatch",
   "url": "https://www.brandwatch.com/",
-  "tagline": "AI-powered social listening and consumer intelligence platform.",
-  "about": "Brandwatch uses AI to monitor social media and web conversations, providing consumer insights and trend analysis.",
+  "tagline": "Social listening and consumer research across social networks, news, forums and reviews.",
+  "about": "Brandwatch collects public conversations from social media and the wider web, and uses AI to group topics, measure sentiment and spot trends for brands and agencies. It also includes social publishing tools.",
   "pros": [
-    "Comprehensive monitoring",
-    "Deep analytics",
-    "Enterprise-ready"
+    "Very broad coverage of social and web sources.",
+    "Detailed queries and historical data.",
+    "AI summaries of topics and sentiment."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Complex for beginners",
-    "Data overload"
+    "Priced for brands and agencies, by quote.",
+    "Writing good queries takes practice."
   ],
   "capabilities": [
     "social-media",
     "data-analysis"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

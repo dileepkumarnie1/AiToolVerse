@@ -2,22 +2,20 @@
   "slug": "hive-moderation",
   "name": "Hive Moderation",
   "url": "https://hivemoderation.com/",
-  "tagline": "AI-powered content moderation for images, video, text, and audio.",
+  "tagline": "Automated moderation of images, video, text and audio for platforms, with a moderator dashboard.",
   "about": "Hive provides AI moderation across all content types with high accuracy for platforms and enterprises.",
   "pros": [
-    "Multi-modal",
-    "High accuracy",
-    "Scalable"
+    "One API for many content types.",
+    "Detects AI-generated images and deepfakes.",
+    "Dashboard for human review."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Integration work",
-    "Latency for some content"
+    "Usage-based pricing for developers and platforms."
   ],
   "capabilities": [
+    "responsible-ai",
     "industry-ops",
-    "writing",
-    "video-generation"
+    "developer-api"
   ],
   "pricing": "paid",
   "openSource": false,

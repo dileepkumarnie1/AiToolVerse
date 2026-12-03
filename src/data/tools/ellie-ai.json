@@ -1,26 +1,22 @@
 {
   "slug": "ellie-ai",
-  "name": "Ellie AI",
+  "name": "Ellie",
   "url": "https://ellieai.com/",
-  "tagline": "Ellie learns from your writing style and crafts replies as if they were written by you",
-  "about": "Ellie learns from your writing style and crafts replies as if they were written by you",
+  "tagline": "Drafts email replies in your own voice in Gmail or Outlook, ready for you to review and send.",
+  "about": "Ellie connects to Gmail or Outlook, learns how you write and prepares draft replies to your incoming email, including overnight. It also has an Outlook desktop add-in.",
   "pros": [
-    "Free tier available.",
-    "Open source and extensible.",
-    "Good for drafting and Q&A."
+    "Drafts sound like you.",
+    "Works in Gmail and Outlook."
   ],
   "cons": [
-    "Advanced features require payment.",
-    "Subscription required for full access.",
-    "Requires setup and maintenance."
+    "Paid after a 7-day trial.",
+    "Needs access to your mailbox."
   ],
   "capabilities": [
-    "chat-assistant",
-    "automation",
-    "writing",
-    "education-tutor"
+    "email",
+    "writing"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

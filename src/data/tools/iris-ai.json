@@ -2,23 +2,20 @@
   "slug": "iris-ai",
   "name": "Iris.ai",
   "url": "https://iris.ai/",
-  "tagline": "AI research workspace for exploring, organizing, and analyzing scientific literature.",
+  "tagline": "Controls and measures how AI models answer in regulated, expert domains such as R&D and science.",
   "about": "Iris.ai provides an AI workspace for researchers to explore connections in literature and analyze large document collections.",
   "pros": [
-    "Research-focused",
-    "Document analysis",
-    "Connection discovery"
+    "Controls which sources a model reads.",
+    "Measures each step of an answer."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Learning curve",
-    "Technical focus"
+    "Sold to large companies in regulated fields."
   ],
   "capabilities": [
     "research-search",
     "science"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

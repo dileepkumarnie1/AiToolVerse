@@ -1,25 +1,24 @@
 {
   "slug": "fibo",
-  "name": "FIBO",
+  "name": "Bria",
   "url": "https://bria.ai/",
-  "tagline": "Build responsibly with Bria",
-  "about": "Build responsibly with Bria",
+  "tagline": "Image and video generation for businesses, trained on licensed data, with FIBO for precise control.",
+  "about": "Bria builds image and video models trained only on licensed content, so companies can use the output commercially. Its FIBO model takes structured, detailed prompts for predictable results. Access is through an API and platform.",
   "pros": [
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "Trained on licensed data, which lowers copyright risk.",
+    "Structured prompts give repeatable results.",
+    "API and on-premise options."
   ],
   "cons": [
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "Built for companies and developers, not casual use."
   ],
   "capabilities": [
-    "legal",
-    "graphic-design",
+    "image-generation",
     "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

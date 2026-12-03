@@ -2,17 +2,16 @@
   "slug": "fontjoy",
   "name": "Fontjoy",
   "url": "https://fontjoy.com/",
-  "tagline": "AI tool that generates font pairings using deep learning.",
+  "tagline": "Generates font pairings with a neural network; lock fonts you like and shuffle the rest.",
   "about": "Fontjoy uses deep learning to generate harmonious font pairings for design projects.",
   "pros": [
-    "Free to use",
-    "Good pairings",
-    "Adjustable similarity"
+    "Free, with no account.",
+    "Slider from similar to contrasting pairs.",
+    "Edit the sample text to preview your own copy."
   ],
   "cons": [
-    "Limited fonts",
-    "No export",
-    "Basic interface"
+    "Google Fonts only.",
+    "No saving or export beyond font names."
   ],
   "capabilities": [
     "graphic-design"

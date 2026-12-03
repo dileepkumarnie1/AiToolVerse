@@ -2,17 +2,15 @@
   "slug": "latenode",
   "name": "Latenode",
   "url": "https://latenode.com/",
-  "tagline": "AI-powered automation platform with code and no-code options.",
+  "tagline": "Automation builder for AI agents and workflows across 800+ apps, with code when you need it.",
   "about": "Latenode combines no-code automation with AI assistance and the option to write code when needed.",
   "pros": [
-    "AI assistance",
-    "Flexible",
-    "Good pricing"
+    "Visual builder plus JavaScript steps.",
+    "AI models included without separate API keys.",
+    "Free plan to start."
   ],
   "cons": [
-    "Newer platform",
-    "Smaller ecosystem",
-    "Learning curve"
+    "Smaller community than Zapier or Make."
   ],
   "capabilities": [
     "automation",

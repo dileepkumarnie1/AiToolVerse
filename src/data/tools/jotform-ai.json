@@ -2,17 +2,15 @@
   "slug": "jotform-ai",
   "name": "Jotform AI",
   "url": "https://www.jotform.com/ai/",
-  "tagline": "AI-powered form builder with smart form creation and analysis.",
+  "tagline": "Describe a form and Jotform AI builds it; also adds AI agents that fill forms through chat.",
   "about": "Jotform's AI features help create forms automatically and analyze responses.",
   "pros": [
-    "Easy form creation",
-    "AI analysis",
-    "Many templates"
+    "Builds a form from a description.",
+    "Huge template library.",
+    "Generous free plan."
   ],
   "cons": [
-    "Submission limits",
-    "Pricing for features",
-    "Can be complex"
+    "Free plan limits monthly submissions."
   ],
   "capabilities": [
     "forms-surveys"

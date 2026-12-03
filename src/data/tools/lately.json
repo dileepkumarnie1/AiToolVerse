@@ -2,17 +2,15 @@
   "slug": "lately",
   "name": "Lately",
   "url": "https://www.lately.ai/",
-  "tagline": "AI social media content generator from long-form content.",
+  "tagline": "Turns blogs, podcasts and videos into many social posts in your brand voice.",
   "about": "Lately uses AI to automatically generate dozens of social media posts from blogs, podcasts, videos, and other long-form content.",
   "pros": [
-    "Repurposes existing content",
-    "Learns brand voice",
-    "Multi-platform"
+    "Repurposes long content into dozens of posts.",
+    "Learns which posts perform for you."
   ],
   "cons": [
-    "Expensive",
-    "Needs good source content",
-    "Requires editing"
+    "Expensive for individuals.",
+    "Needs good source content."
   ],
   "capabilities": [
     "social-media",

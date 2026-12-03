@@ -1,15 +1,22 @@
 {
   "slug": "langwatch",
-  "name": "langwatch",
+  "name": "LangWatch",
   "url": "https://langwatch.ai/",
-  "tagline": "The open LLM Ops platform - Traces, Analytics, Evaluations, Datasets and Prompt Optimization ✨",
+  "tagline": "Open-source LLMOps platform for tracing, evaluating and monitoring AI apps and agents.",
   "about": "The open LLM Ops platform - Traces, Analytics, Evaluations, Datasets and Prompt Optimization ✨",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Traces every LLM call.",
+    "Evaluations and datasets for testing changes.",
+    "Self-host or use the cloud."
+  ],
+  "cons": [
+    "For engineering teams building with LLMs."
+  ],
   "capabilities": [
+    "developer-api",
     "prompt-tools"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,

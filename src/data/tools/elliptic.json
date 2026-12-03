@@ -2,23 +2,21 @@
   "slug": "elliptic",
   "name": "Elliptic",
   "url": "https://www.elliptic.co/",
-  "tagline": "AI-powered blockchain analytics for compliance and risk management.",
+  "tagline": "Blockchain analytics for spotting financial crime risk in crypto transactions and wallets.",
   "about": "Elliptic provides AI-powered blockchain analytics for compliance, AML, and risk management.",
   "pros": [
-    "Compliance focus",
-    "Enterprise-grade",
-    "Regulatory acceptance"
+    "Screens wallets and transactions across many blockchains.",
+    "Used by exchanges, banks and regulators."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Compliance focus only",
-    "Not for trading"
+    "Built for compliance teams, not traders.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "finance",
     "legal"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

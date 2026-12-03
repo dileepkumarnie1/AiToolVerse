@@ -2,22 +2,21 @@
   "slug": "ironclad",
   "name": "Ironclad",
   "url": "https://ironcladapp.com/",
-  "tagline": "AI contract lifecycle management platform for legal teams.",
+  "tagline": "Contract management for legal teams: create, negotiate, sign and analyse contracts.",
   "about": "Ironclad provides AI-powered contract management for creating, negotiating, and analyzing business contracts.",
   "pros": [
-    "Full CLM",
-    "AI review",
-    "Workflow automation"
+    "Full contract lifecycle in one place.",
+    "AI review against your playbook.",
+    "Searchable repository of signed contracts."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Implementation time",
-    "Learning curve"
+    "Long implementation.",
+    "Priced for mid-size and large companies."
   ],
   "capabilities": [
     "legal"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

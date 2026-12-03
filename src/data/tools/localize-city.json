@@ -2,21 +2,17 @@
   "slug": "localize-city",
   "name": "Localize.city",
   "url": "https://www.localize.city/",
-  "tagline": "AI-powered location intelligence for real estate decisions.",
+  "tagline": "Home-buying site that adds insights to listings, such as noise, light, schools and building issues.",
   "about": "Localize.city provides AI-powered neighborhood insights to help home buyers and renters make better decisions.",
   "pros": [
-    "Neighborhood focus",
-    "Consumer-friendly",
-    "Good insights"
+    "Details listings leave out.",
+    "Free to search."
   ],
   "cons": [
-    "Limited coverage",
-    "US cities only",
-    "Data currency varies"
+    "Covers a limited set of US markets."
   ],
   "capabilities": [
-    "real-estate",
-    "translation"
+    "real-estate"
   ],
   "pricing": "freemium",
   "openSource": false,

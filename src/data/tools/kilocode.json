@@ -1,11 +1,18 @@
 {
   "slug": "kilocode",
-  "name": "kilocode",
-  "url": "https://marketplace.visualstudio.com/items?itemName=kilocode.Kilo-Code",
-  "tagline": "Open Source AI coding assistant for planning, building, and fixing code. We frequently merge features from open-source projects like Roo Code and Cline, while building our own vision. Follow us: kilocode.ai/social",
-  "about": "Open Source AI coding assistant for planning, building, and fixing code. We frequently merge features from open-source projects like Roo Code and Cline, while building our own vision. Follow us: kilocode.ai/social",
-  "pros": [],
-  "cons": [],
+  "name": "Kilo Code",
+  "url": "https://kilo.ai/",
+  "tagline": "Open-source AI coding agent for VS Code and JetBrains that plans, writes and fixes code.",
+  "about": "Kilo Code is an agent that edits files, runs terminal commands and works in modes such as architect and debug. It builds on ideas from Cline and Roo Code and works with many model providers.",
+  "pros": [
+    "Works with hundreds of models, or your own keys.",
+    "Modes for planning, coding and debugging.",
+    "Open source."
+  ],
+  "cons": [
+    "Agent mode can use many tokens.",
+    "Changes need careful review."
+  ],
   "capabilities": [
     "code-assistant",
     "chat-assistant",

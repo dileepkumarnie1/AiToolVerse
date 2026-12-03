@@ -2,17 +2,16 @@
   "slug": "freshdesk-freddy",
   "name": "Freshdesk Freddy",
   "url": "https://www.freshworks.com/freshdesk/",
-  "tagline": "AI-powered support automation in Freshdesk for ticket routing and self-service.",
+  "tagline": "Freddy AI in Freshdesk: AI agents for self-service, plus reply and summary help for human agents.",
   "about": "Freddy AI automates support tasks in Freshdesk including ticket categorization, routing, and self-service suggestions.",
   "pros": [
-    "Freshdesk integration",
-    "Ticket automation",
-    "Self-service AI"
+    "Built into Freshdesk’s ticketing.",
+    "Suggests replies and summarises tickets.",
+    "Self-service bots on web and messaging."
   ],
   "cons": [
-    "Freshdesk required",
-    "Limited standalone",
-    "Premium pricing"
+    "Only useful if you use Freshdesk.",
+    "AI features are paid add-ons."
   ],
   "capabilities": [
     "customer-support",

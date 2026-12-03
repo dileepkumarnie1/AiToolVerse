@@ -2,17 +2,15 @@
   "slug": "gradescope",
   "name": "Gradescope",
   "url": "https://www.gradescope.com/",
-  "tagline": "AI-assisted grading platform that streamlines assessment for educators.",
+  "tagline": "Grading tool for paper and online assignments, with rubrics and answer grouping, from Turnitin.",
   "about": "Gradescope uses AI to help educators grade assignments faster with consistent rubrics and group grading features.",
   "pros": [
-    "Faster grading",
-    "Consistent feedback",
-    "Analytics"
+    "Groups similar answers so you grade them once.",
+    "Consistent rubric-based feedback.",
+    "Free basic plan for instructors."
   ],
   "cons": [
-    "Learning curve",
-    "Institution pricing",
-    "Limited free features"
+    "Best features need an institution licence."
   ],
   "capabilities": [
     "education-tutor"

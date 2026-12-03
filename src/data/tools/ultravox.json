@@ -1,0 +1,27 @@
+{
+  "slug": "ultravox",
+  "name": "Ultravox",
+  "url": "https://www.ultravox.ai/",
+  "tagline": "Real-time voice AI for building fast, natural phone and app voice agents (formerly Fixie).",
+  "about": "Ultravox, from the team formerly called Fixie, is a speech model and hosted platform for voice agents. It understands speech directly, without a separate transcription step, to keep replies fast.",
+  "pros": [
+    "Low-latency, natural conversation.",
+    "Open-weight model plus a hosted API.",
+    "Phone and web integrations."
+  ],
+  "cons": [
+    "Developer platform; needs coding to build an agent.",
+    "Usage-based pricing per minute."
+  ],
+  "capabilities": [
+    "voice-tts",
+    "agents",
+    "developer-api"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 50,
+  "addedAt": "2026-01-01",
+  "source": "legacy"
+}

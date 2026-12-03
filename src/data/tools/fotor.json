@@ -2,17 +2,16 @@
   "slug": "fotor",
   "name": "Fotor",
   "url": "https://www.fotor.com/",
-  "tagline": "Online photo editor and design tool with AI-powered enhancement and creation features.",
+  "tagline": "Online photo editor and design tool with one-click enhance, background removal and AI images.",
   "about": "Fotor combines photo editing with AI features like background removal, enhancement, and AI image generation in one platform.",
   "pros": [
-    "All-in-one platform",
-    "Easy to use",
-    "Free tier available"
+    "Easy editor in the browser and on mobile.",
+    "Many templates for social posts.",
+    "AI tools in the same app."
   ],
   "cons": [
-    "Watermarks in free tier",
-    "Limited advanced editing",
-    "Web-based limitations"
+    "Watermarks and limits on the free plan.",
+    "Basic next to Photoshop."
   ],
   "capabilities": [
     "photo-editing",

@@ -2,17 +2,15 @@
   "slug": "genei",
   "name": "Genei",
   "url": "https://www.genei.io/",
-  "tagline": "AI research assistant that summarizes and organizes academic papers and documents.",
+  "tagline": "Research tool that summarises articles and papers and helps you organise notes and references.",
   "about": "Genei helps researchers and students summarize academic papers, organize research, and extract key information.",
   "pros": [
-    "Academic focus",
-    "Organization features",
-    "Citation help"
+    "Summaries of long articles and PDFs.",
+    "Organise sources in projects.",
+    "Ask questions across your documents."
   ],
   "cons": [
-    "Subscription pricing",
-    "Learning curve",
-    "Academic content focus"
+    "Paid plans for heavier use."
   ],
   "capabilities": [
     "summarization",

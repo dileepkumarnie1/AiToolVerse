@@ -2,23 +2,23 @@
   "slug": "langflow",
   "name": "Langflow",
   "url": "https://www.langflow.org/",
-  "tagline": "Visual framework for building multi-agent and RAG applications.",
+  "tagline": "Open-source visual builder for AI agents and RAG apps, with every component editable in Python.",
   "about": "Langflow provides a visual interface for building AI applications with agents, chains, and retrieval-augmented generation.",
   "pros": [
-    "Visual builder",
-    "Open source",
-    "LangChain compatible"
+    "Drag-and-drop flows you can also export as code.",
+    "Works with most models and vector stores.",
+    "Free and open source, with a cloud option."
   ],
   "cons": [
-    "Learning curve",
-    "Debug complexity",
-    "Resource intensive"
+    "Complex flows get hard to debug."
   ],
   "capabilities": [
-    "agents"
+    "agents",
+    "app-builder",
+    "developer-api"
   ],
   "pricing": "freemium",
-  "openSource": false,
+  "openSource": true,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",

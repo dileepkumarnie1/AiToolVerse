@@ -2,17 +2,15 @@
   "slug": "kayak-ai",
   "name": "Kayak AI",
   "url": "https://www.kayak.com/",
-  "tagline": "AI-powered travel search with natural language queries and price predictions.",
+  "tagline": "Travel search with plain-language queries, price forecasts and trip ideas within budget.",
   "about": "Kayak's AI features include conversational search, price forecasts, and personalized travel recommendations based on preferences.",
   "pros": [
-    "Natural language search",
-    "Price prediction accuracy",
-    "Comprehensive results"
+    "Searches many airlines and booking sites at once.",
+    "Price forecasts and alerts."
   ],
   "cons": [
-    "Redirects to booking sites",
-    "Some features need account",
-    "Can be overwhelming with options"
+    "You book on other sites.",
+    "Results include sponsored listings."
   ],
   "capabilities": [
     "travel",

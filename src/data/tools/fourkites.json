@@ -2,22 +2,21 @@
   "slug": "fourkites",
   "name": "FourKites",
   "url": "https://www.fourkites.ai/",
-  "tagline": "AI-powered supply chain visibility platform for real-time tracking and analytics.",
+  "tagline": "Real-time shipment tracking and supply chain visibility, with predicted arrival times.",
   "about": "FourKites provides real-time supply chain visibility with AI-powered insights for shipment tracking and optimization.",
   "pros": [
-    "Real-time tracking",
-    "Predictive ETAs",
-    "Network effects"
+    "Tracks road, ocean, rail and air shipments.",
+    "Predicted arrival times.",
+    "Large carrier network."
   ],
   "cons": [
-    "Enterprise focus",
-    "Carrier coverage varies",
-    "Integration needed"
+    "Sold to large shippers.",
+    "Needs carrier and system integration."
   ],
   "capabilities": [
     "industry-ops"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

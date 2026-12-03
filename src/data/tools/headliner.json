@@ -2,17 +2,15 @@
   "slug": "headliner",
   "name": "Headliner",
   "url": "https://www.headliner.app/",
-  "tagline": "AI-powered podcast-to-video and audiogram creation.",
+  "tagline": "Turns podcast audio into shareable videos and audiograms with captions and waveforms.",
   "about": "Headliner converts podcast audio into engaging videos, audiograms, and social media clips with automated transcription and waveforms.",
   "pros": [
-    "Easy video creation",
-    "Social media optimized",
-    "Templates available"
+    "Automatic captions and waveform videos.",
+    "Sized for each social network.",
+    "Free plan available."
   ],
   "cons": [
-    "Free tier has watermark",
-    "Limited customization",
-    "Export quality varies"
+    "Watermark and limits on the free plan."
   ],
   "capabilities": [
     "podcast",

@@ -2,24 +2,21 @@
   "slug": "lexion",
   "name": "Lexion",
   "url": "https://www.lexion.ai/",
-  "tagline": "AI contract management that integrates with existing tools like email and Word.",
+  "tagline": "Contract management for operations teams, with AI that extracts terms and handles intake in email.",
   "about": "Lexion provides AI contract management that works within existing workflows, integrating with email and Office tools.",
   "pros": [
-    "Email integration",
-    "Easy adoption",
-    "Good UX"
+    "Request and route contracts from email.",
+    "AI extracts key terms from signed contracts."
   ],
   "cons": [
-    "Limited advanced features",
-    "Pricing for scale",
-    "Newer platform"
+    "Paid only."
   ],
   "capabilities": [
     "legal",
     "automation",
     "email"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

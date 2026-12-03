@@ -1,23 +1,22 @@
 {
   "slug": "kira-systems",
-  "name": "Kira Systems",
-  "url": "https://kirasystems.com/",
-  "tagline": "AI contract analysis software for due diligence and contract review.",
+  "name": "Kira",
+  "url": "https://www.litera.com/capabilities/review",
+  "tagline": "Contract review for due diligence: extracts key clauses across many contracts; now part of Litera.",
   "about": "Kira uses machine learning to extract and analyze information from contracts for due diligence and compliance.",
   "pros": [
-    "High accuracy",
-    "Multiple contract types",
-    "Due diligence focus"
+    "Extracts common clauses out of the box.",
+    "Train it to find your own clauses.",
+    "Used by many large law firms."
   ],
   "cons": [
-    "Enterprise only",
-    "Expensive",
-    "Implementation needed"
+    "Sold to law firms and legal teams.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "legal"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

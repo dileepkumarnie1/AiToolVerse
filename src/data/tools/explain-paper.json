@@ -2,17 +2,15 @@
   "slug": "explain-paper",
   "name": "Explain Paper",
   "url": "https://www.explainpaper.com/",
-  "tagline": "AI tool that explains complex sections of research papers in simple language.",
+  "tagline": "Highlight a confusing passage in a research paper and get a plain-language explanation.",
   "about": "Explain Paper lets you highlight confusing text in research papers and get AI-generated explanations in simpler terms.",
   "pros": [
-    "Simple explanations",
-    "Easy to use",
-    "Free tier"
+    "Explains exactly the passage you highlight.",
+    "Ask follow-up questions."
   ],
   "cons": [
-    "Limited to explanations",
-    "Quality varies",
-    "No deep analysis"
+    "Explains passages; it does not review the whole paper.",
+    "Explanations can be wrong, so check them."
   ],
   "capabilities": [
     "research-search",

@@ -1,7 +1,7 @@
 // Validates every catalog file and pipeline. Runs before each build and in CI.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { PIPELINES_FILE, RIVALS_FILE, TAXONOMY, WEEKLY_DIR, pipelineSchema, readTools, toolSchema, weeklySchema, hostOf } from './lib/catalog.mjs';
+import { PIPELINES_FILE, RIVALS_FILE, ROOT, TAXONOMY, WEEKLY_DIR, pipelineSchema, readTools, toolSchema, weeklySchema, hostOf } from './lib/catalog.mjs';
 import { reviewFlags } from './lib/copy-rules.mjs';
 
 // Tools added on or after this date must meet the house copy rules (scripts/lib/copy-rules.mjs);
@@ -40,6 +40,26 @@ for (const pair of rivals.headline) {
     errors.push(`rivals.json: headline matchup ${pair.join(' vs ')} must be two of the first ${rivals.comparedPerGroup} tools in one group`);
   }
 }
+
+// public/_redirects: Cloudflare rejects the whole deploy on one malformed line, so check the format here.
+// Each rule is "source destination [status]"; redirects to a tool page must name a tool that exists.
+const redirectLines = readFileSync(join(ROOT, 'public/_redirects'), 'utf8').split('\n');
+let redirectRules = 0;
+redirectLines.forEach((raw, i) => {
+  const line = raw.trim();
+  if (!line || line.startsWith('#')) return;
+  redirectRules += 1;
+  const parts = line.split(/\s+/);
+  const where = `_redirects line ${i + 1}`;
+  if (parts.length < 2 || parts.length > 3) return errors.push(`${where}: expected "source destination [status]", got "${line}"`);
+  const [from, to, status] = parts;
+  if (!from.startsWith('/')) errors.push(`${where}: source must start with /`);
+  if (!/^(\/|https:\/\/)/.test(to)) errors.push(`${where}: destination must start with / or https://`);
+  if (status && !['200', '301', '302', '303', '307', '308'].includes(status)) errors.push(`${where}: unknown status "${status}"`);
+  const target = to.match(/^\/tools\/([a-z0-9-]+)\/$/);
+  if (target && !slugs.has(target[1])) errors.push(`${where}: redirects to unknown tool "${target[1]}"`);
+});
+if (redirectRules > 2000) errors.push(`_redirects has ${redirectRules} rules; Cloudflare allows 2000`);
 
 const pipelines = JSON.parse(readFileSync(PIPELINES_FILE, 'utf8'));
 const pipelineSlugs = new Set();

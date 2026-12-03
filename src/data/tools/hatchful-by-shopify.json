@@ -1,19 +1,16 @@
 {
   "slug": "hatchful-by-shopify",
-  "name": "Hatchful by Shopify",
-  "url": "https://hatchful.shopify.com/",
-  "tagline": "Free AI logo maker tailored for e-commerce and entrepreneurs with flexible options and downloadable assets.",
-  "about": "Hatchful is Shopify's free logo maker designed for entrepreneurs and e-commerce brands. It walks you through style and business-type questions to create flexible logo options with downloadable branding assets.",
+  "name": "Shopify Logo Maker",
+  "url": "https://www.shopify.com/tools/logo-maker",
+  "tagline": "Free AI logo maker from Shopify that generates logos from your business name and style.",
+  "about": "Shopify’s logo maker (formerly Hatchful) generates logo options from your business name, industry and style, and lets you download high-resolution files for free.",
   "pros": [
-    "Completely free",
-    "E-commerce focused",
-    "Easy to use",
-    "Shopify integration"
+    "Free high-resolution downloads.",
+    "No design skills needed."
   ],
   "cons": [
-    "Limited compared to paid tools",
-    "Basic customization",
-    "Best for simple logos"
+    "Fewer editing controls than a design tool.",
+    "Generic results for some industries."
   ],
   "capabilities": [
     "logo-branding",

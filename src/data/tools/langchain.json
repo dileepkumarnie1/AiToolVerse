@@ -1,13 +1,21 @@
 {
   "slug": "langchain",
-  "name": "langchain",
+  "name": "LangChain",
   "url": "https://python.langchain.com/",
-  "tagline": "🦜🔗 Build context-aware reasoning applications",
-  "about": "🦜🔗 Build context-aware reasoning applications",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source framework for building LLM apps and agents from models, tools, prompts and memory.",
+  "about": "LangChain provides building blocks for language model apps in Python and JavaScript: model connectors, tools, retrieval and an agent harness. LangGraph and LangSmith, from the same company, handle orchestration and monitoring.",
+  "pros": [
+    "Huge ecosystem of integrations.",
+    "Python and JavaScript versions.",
+    "Free and open source."
+  ],
+  "cons": [
+    "Abstractions can be heavy for simple apps.",
+    "The API has changed often."
+  ],
   "capabilities": [
-    "chat-assistant"
+    "developer-api",
+    "agents"
   ],
   "pricing": "free",
   "openSource": true,

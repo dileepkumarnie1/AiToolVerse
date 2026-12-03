@@ -1,23 +1,19 @@
 {
   "slug": "jan",
-  "name": "jan",
+  "name": "Jan",
   "url": "https://jan.ai/",
-  "tagline": "Jan is building Open Superintelligence. It’s the open-source ChatGPT alternative that leverages the best of open-source AI.",
-  "about": "Jan is building Open Superintelligence. It’s the open-source ChatGPT alternative that leverages the best of open-source AI.",
+  "tagline": "Open-source ChatGPT alternative that runs AI models on your computer or connects to cloud models.",
+  "about": "Jan is a desktop app for Windows, macOS and Linux. Download open models to run offline, or add API keys for GPT, Claude and others, all in one chat interface.",
   "pros": [
-    "Open source and extensible.",
-    "Good for drafting and Q&A.",
-    "Great for research and discovery."
+    "Runs models fully offline.",
+    "Also works with cloud models.",
+    "Free and open source."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "May require fact‑checking.",
-    "Coverage and speed can vary."
+    "Local models need a capable computer."
   ],
   "capabilities": [
-    "chat-assistant",
-    "graphic-design",
-    "research-search"
+    "chat-assistant"
   ],
   "pricing": "free",
   "openSource": true,
