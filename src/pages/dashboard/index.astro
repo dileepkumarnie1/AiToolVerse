@@ -5,6 +5,13 @@ import Dashboard from '../../components/Dashboard';
 
 <Base title="My AI toolkit" description="Your personal AI tool recommendations and pipelines." noindex>
   <section class="container-page pt-14">
-    <Dashboard client:only="react" />
+    <Dashboard client:only="react">
+      <!-- Shown until the script loads (or if it can't): the page still has a heading and says what it is. -->
+      <div slot="fallback">
+        <p class="eyebrow">My tools</p>
+        <h1 class="heading-lg mt-2">My AI toolkit</h1>
+        <p class="mt-2 muted">Your recommended tools, pipelines and saved tools appear here.</p>
+      </div>
+    </Dashboard>
   </section>
 </Base>

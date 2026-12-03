@@ -4,6 +4,7 @@ import ToolAvatar from '../../components/ToolAvatar';
 import { capabilityById, comparisons, comparisonsWith, hasAlternativesPage, pipelinesUsingTool, trendOf, trends } from '../../lib/catalog';
 import { PRICING_LABEL, SKILL_LABEL, shortName } from '../../lib/labels';
 import type { Comparison, Tool } from '../../lib/types';
+import { pickDescription, pickTitle } from '../../lib/seo';
 
 export function getStaticPaths() {
   return comparisons.map((comparison) => ({ params: { slug: comparison.slug }, props: { comparison } }));
@@ -46,8 +47,8 @@ const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug
 ---
 
 <Base
-  title={`${nameA} vs ${nameB}: price, level and what each does best`}
-  description={`${nameA} or ${nameB}? Two ${group.toLowerCase()} compared on pricing, skill level, tasks, pros and cons.`.slice(0, 300)}
+  title={pickTitle(`${nameA} vs ${nameB}: price, level and what each does best`, `${nameA} vs ${nameB}: pricing and best uses`, `${nameA} vs ${nameB} compared`, `${nameA} vs ${nameB}`)}
+  description={pickDescription(`${nameA} or ${nameB}? Two ${group.toLowerCase()} compared on pricing, skill level, tasks, pros and cons.`, `${nameA} or ${nameB}? Compared on pricing, skill level, tasks, pros and cons.`)}
 >
   <article class="container-page pt-10">
     <nav aria-label="Breadcrumb" class="text-sm muted">

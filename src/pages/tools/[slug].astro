@@ -6,6 +6,7 @@ import SaveToolButton from '../../components/SaveToolButton';
 import { alternativesFor, capabilityById, categoryById, categoryOf, comparisonsWith, hasAlternativesPage, pipelinesUsingTool, pipelinesForCapability, tools } from '../../lib/catalog';
 import { PRICING_LABEL, SKILL_LABEL, shortName } from '../../lib/labels';
 import type { Tool } from '../../lib/types';
+import { pickDescription, pickTitle } from '../../lib/seo';
 
 export function getStaticPaths() {
   return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
@@ -19,11 +20,22 @@ const related = usedIn.length ? usedIn : pipelinesForCapability(primary.id).slic
 const alternatives = alternativesFor(tool, 6);
 const matchups = comparisonsWith(tool).slice(0, 6);
 const host = new URL(tool.url).hostname.replace(/^www\./, '');
-const description = `${tool.name}: ${tool.tagline} How to get started, pros and cons, pricing and the best alternatives.`.slice(0, 300);
+const description = pickDescription(
+  `${tool.name}: ${tool.tagline} How to get started, pros and cons, pricing and the best alternatives.`,
+  `${tool.name}: ${tool.tagline} Pros, cons, pricing and alternatives.`,
+  `${tool.name}: ${tool.tagline}`,
+);
+const title = pickTitle(
+  `${tool.name} — what it's for and how to use it`,
+  `${tool.name}: what it does and how to use it`,
+  `${tool.name}: guide, pricing and alternatives`,
+  `${tool.name} guide`,
+  tool.name,
+);
 ---
 
 <Base
-  title={`${tool.name} — what it's for and how to use it`}
+  title={title}
   description={description}
   jsonLd={{
     '@context': 'https://schema.org',

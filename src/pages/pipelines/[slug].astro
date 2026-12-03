@@ -4,6 +4,7 @@ import ToolAvatar from '../../components/ToolAvatar';
 import { capabilityById, pipelines, stepAlternatives, toolBySlug } from '../../lib/catalog';
 import { PRICING_LABEL, SKILL_LABEL } from '../../lib/labels';
 import type { Pipeline } from '../../lib/types';
+import { pickDescription, pickTitle } from '../../lib/seo';
 
 export function getStaticPaths() {
   return pipelines.map((pipeline) => ({ params: { slug: pipeline.slug }, props: { pipeline } }));
@@ -18,8 +19,8 @@ const steps = pipeline.steps.map((s) => ({
 ---
 
 <Base
-  title={`${pipeline.title}: AI tools step by step`}
-  description={`${pipeline.outcome} ${pipeline.summary}`.slice(0, 300)}
+  title={pickTitle(`${pipeline.title}: AI tools step by step`, `${pipeline.title}, step by step`, pipeline.title)}
+  description={pickDescription(`${pipeline.outcome} ${pipeline.summary}`, pipeline.summary, pipeline.outcome)}
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'HowTo',

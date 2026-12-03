@@ -7,6 +7,11 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # A new TypeScript major has to be adopted by Astro's type checker (astro check) first;
+      # TypeScript 7 broke the build (PR #1). Minor and patch releases still come through.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
