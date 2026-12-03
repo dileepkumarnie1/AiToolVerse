@@ -2,17 +2,17 @@
   "slug": "amplitude",
   "name": "Amplitude",
   "url": "https://amplitude.com/",
-  "tagline": "AI-powered product analytics platform for understanding user behavior.",
+  "tagline": "Product analytics that shows how people use your app, with AI predictions and insights.",
   "about": "Amplitude provides AI-powered product analytics to understand user behavior, predict outcomes, and drive growth.",
   "pros": [
-    "Deep analytics",
-    "AI predictions",
-    "User journey tracking"
+    "Detailed behavioural analytics.",
+    "Predictions about user behaviour.",
+    "User journey and funnel tracking."
   ],
   "cons": [
-    "Learning curve",
-    "Enterprise pricing",
-    "Data volume needed"
+    "Takes time to set up well.",
+    "Advanced plans are expensive.",
+    "Needs enough data to be useful."
   ],
   "capabilities": [
     "data-analysis"

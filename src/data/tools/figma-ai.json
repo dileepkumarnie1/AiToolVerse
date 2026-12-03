@@ -1,6 +1,6 @@
 {
   "slug": "figma-ai",
-  "name": "Figma AI (Diagram)",
+  "name": "Figma AI",
   "url": "https://www.figma.com/blog/introducing-figma-ai/",
   "tagline": "AI plugins and widgets within Figma to automate design tasks.",
   "about": "While Figma itself is a design tool, its ecosystem is rich with AI plugins. Diagram, for instance, can automatically generate flowcharts and diagrams from text. Other plugins assist with generating UI copy, color palettes, and design assets.",

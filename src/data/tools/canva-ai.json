@@ -2,18 +2,16 @@
   "slug": "canva-ai",
   "name": "Canva AI",
   "url": "https://www.canva.com/ai/",
-  "tagline": "AI-powered design platform for creating social media graphics and videos",
+  "tagline": "Canva's AI features: generate designs, images and text inside the Canva editor.",
   "about": "Canva AI offers Magic Design (auto-generates graphics based on prompts) and Magic Write (AI-powered caption generation) for visual-first content creation. It provides image/video creation, social templates, and brand kits, making it perfect for teams and solo creators designing posts for Instagram, LinkedIn, and more.",
   "pros": [
-    "Extensive template library",
-    "AI-powered design suggestions",
-    "Collaborative features for teams",
-    "Easy to use for non-designers"
+    "Huge template library for social posts, slides and print.",
+    "Magic Design drafts a layout from a prompt.",
+    "Easy for people who are not designers."
   ],
   "cons": [
-    "Some premium features require subscription",
-    "Can be overwhelming with too many options",
-    "Limited video editing compared to dedicated tools"
+    "Many AI features need Canva Pro.",
+    "Video editing is basic next to dedicated editors."
   ],
   "capabilities": [
     "image-generation",

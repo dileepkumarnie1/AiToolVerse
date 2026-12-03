@@ -5,9 +5,9 @@
   "tagline": "DeepMind's AI system for predicting protein structures with high accuracy.",
   "about": "AlphaFold predicts 3D protein structures from amino acid sequences, revolutionizing structural biology research.",
   "pros": [
-    "High accuracy",
-    "Free database",
-    "Revolutionary impact"
+    "Highly accurate structure predictions.",
+    "Free database of over 200 million predicted structures.",
+    "Transformed structural biology research."
   ],
   "cons": [
     "Prediction not experimental",

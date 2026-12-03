@@ -1,24 +1,22 @@
 {
   "slug": "activepieces",
-  "name": "activepieces",
+  "name": "Activepieces",
   "url": "https://www.activepieces.com/",
-  "tagline": "Activepieces is the best way to build a self-driven AI culture across HR, finance, marketing, sales and more — under the supervision of your IT ninjas",
-  "about": "Activepieces is the best way to build a self-driven AI culture across HR, finance, marketing, sales and more — under the supervision of your IT ninjas",
+  "tagline": "Open-source automation tool for building workflows and AI agents across your apps.",
+  "about": "Activepieces is an open-source automation platform. You build workflows that connect apps and include AI steps or agents, using a visual builder; it can be self-hosted or used in the cloud.",
   "pros": [
-    "Open source and extensible.",
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "Open source and self-hostable.",
+    "Visual flow builder with many app connectors.",
+    "AI steps and agents inside workflows."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "Fewer integrations than Zapier.",
+    "Self-hosting needs maintenance."
   ],
   "capabilities": [
     "automation",
-    "developer-api",
-    "graphic-design",
-    "marketing-seo"
+    "agents",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

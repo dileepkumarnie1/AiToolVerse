@@ -2,17 +2,17 @@
   "slug": "ai-dungeon",
   "name": "AI Dungeon",
   "url": "https://play.aidungeon.io/",
-  "tagline": "AI-powered text adventure game that generates infinite story possibilities.",
+  "tagline": "Text adventure game where an AI writes the story around whatever you choose to do.",
   "about": "AI Dungeon uses AI to create infinite text adventure experiences where players can do anything they can imagine.",
   "pros": [
-    "Infinite possibilities",
-    "Creative freedom",
-    "Free tier"
+    "Do or say anything; the story adapts.",
+    "Many genres and community scenarios.",
+    "Free tier."
   ],
   "cons": [
-    "Quality inconsistency",
-    "Content moderation",
-    "Subscription for best experience"
+    "Story quality is inconsistent.",
+    "Content moderation can interrupt play.",
+    "Best models need a subscription."
   ],
   "capabilities": [
     "gaming-3d"

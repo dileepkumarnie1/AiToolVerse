@@ -5,14 +5,14 @@
   "tagline": "AI search assistant that answers questions conversationally with sources.",
   "about": "Andi provides a conversational AI search experience, answering questions in a friendly way with sourced information.",
   "pros": [
-    "Conversational",
-    "Clean interface",
-    "Free to use"
+    "Conversational answers with sources.",
+    "Clean, ad-free interface.",
+    "Free."
   ],
   "cons": [
-    "Less comprehensive",
-    "Newer service",
-    "Limited features"
+    "Less comprehensive than major engines.",
+    "Newer service.",
+    "Fewer features."
   ],
   "capabilities": [
     "research-search",

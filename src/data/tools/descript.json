@@ -2,18 +2,18 @@
   "slug": "descript",
   "name": "Descript",
   "url": "https://www.descript.com/",
-  "tagline": "Revolutionary text-based audio editing with transcription, filler word removal, noise reduction, and voice cloning.",
-  "about": "Descript is the leading podcast editing tool with innovative text-based editing - edit audio by editing text. It offers automatic transcription, filler word removal, background noise reduction, multi-track editing, and voice cloning (Overdub) for corrections.",
+  "tagline": "Edit audio and video by editing the transcript, with filler-word removal and voice cloning.",
+  "about": "Descript is an audio and video editor built around the transcript: you edit the recording by editing text. It offers transcription, filler-word removal, noise reduction and voice cloning.",
   "pros": [
-    "Revolutionary text-based editing",
-    "Voice cloning for corrections",
-    "Automatic transcription",
-    "Collaborative workflows"
+    "Edit recordings by editing text.",
+    "Automatic transcription.",
+    "Removes filler words in one click.",
+    "Voice cloning to fix mistakes."
   ],
   "cons": [
-    "Learning curve for new paradigm",
-    "Advanced features require paid plan",
-    "Can be resource-intensive"
+    "Editing by text takes some getting used to.",
+    "Advanced features need a paid plan.",
+    "Can be slow on long projects."
   ],
   "capabilities": [
     "video-editing",

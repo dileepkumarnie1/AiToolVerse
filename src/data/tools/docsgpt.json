@@ -2,21 +2,21 @@
   "slug": "docsgpt",
   "name": "DocsGPT",
   "url": "https://app.docsgpt.cloud/",
-  "tagline": "DocsGPT Cloud by Arc53: An open-source assistant designed to provide instant answers about documents.DocsGPT seamlessly integrates with various data sources, chatbots, and internal tools, enhancing team productivity…",
-  "about": "DocsGPT Cloud by Arc53: An open-source assistant designed to provide instant answers about documents.DocsGPT seamlessly integrates with various data sources, chatbots, and internal tools, enhancing team productivity and customer engagement.",
+  "tagline": "Open-source assistant that answers questions from your documents and knowledge base.",
+  "about": "DocsGPT by Arc53 is an open-source assistant that answers questions using your documents and other data sources. It can be self-hosted or used as a cloud service.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Boosts developer productivity."
+    "Open source and self-hostable.",
+    "Connects to documents, websites and other sources.",
+    "Can be embedded as a chat widget or used by API."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Suggestions may need review."
+    "Answers are only as good as the documents you give it.",
+    "Self-hosting needs technical setup."
   ],
   "capabilities": [
+    "notes-knowledge",
     "chat-assistant",
-    "graphic-design",
-    "developer-api",
-    "notes-knowledge"
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

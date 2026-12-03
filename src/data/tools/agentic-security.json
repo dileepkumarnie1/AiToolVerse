@@ -1,20 +1,19 @@
 {
   "slug": "agentic-security",
-  "name": "agentic_security",
+  "name": "Agentic Security",
   "url": "https://agentic-security.vercel.app/",
-  "tagline": "Open-source LLM Vulnerability Scanner for safe and reliable AI.",
-  "about": "Open-source LLM Vulnerability Scanner for safe and reliable AI.",
+  "tagline": "Open-source scanner that tests LLM apps for vulnerabilities such as prompt injection.",
+  "about": "Agentic Security is an open-source vulnerability scanner for LLM applications. It runs attacks such as jailbreaks and prompt injection against your app to find weaknesses.",
   "pros": [
-    "Easy to get started."
+    "Open source.",
+    "Probes for jailbreaks and prompt injection."
   ],
   "cons": [
-    "May require an account or credits."
+    "Aimed at developers and security teams."
   ],
   "capabilities": [
-    "responsible-ai",
-    "agents",
-    "graphic-design",
-    "cybersecurity"
+    "cybersecurity",
+    "responsible-ai"
   ],
   "pricing": "free",
   "openSource": true,

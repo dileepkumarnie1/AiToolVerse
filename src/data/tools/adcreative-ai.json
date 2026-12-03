@@ -2,17 +2,17 @@
   "slug": "adcreative-ai",
   "name": "AdCreative.ai",
   "url": "https://www.adcreative.ai/",
-  "tagline": "AI platform for generating high-converting ad creatives and copy.",
+  "tagline": "Generates ad images and copy in the sizes each ad platform needs.",
   "about": "AdCreative.ai uses AI to generate ad creatives and copy designed for high conversion rates across advertising platforms.",
   "pros": [
-    "Conversion-focused",
-    "Quick generation",
-    "Multiple formats"
+    "Built around ad performance.",
+    "Many ad sizes at once.",
+    "Writes copy alongside visuals."
   ],
   "cons": [
-    "Subscription pricing",
-    "Generic designs possible",
-    "Needs testing"
+    "Subscription only.",
+    "Designs can look generic.",
+    "Results still need A/B testing."
   ],
   "capabilities": [
     "marketing-seo"

@@ -11,9 +11,9 @@
     "Voice cloning capabilities"
   ],
   "cons": [
-    "Pricing can be steep for heavy users",
-    "Learning curve for advanced features",
-    "Some voices may sound robotic for certain use cases"
+    "Pricing can be steep for heavy users.",
+    "Advanced controls take time to learn.",
+    "Some voices sound robotic in certain uses."
   ],
   "capabilities": [
     "voice-tts",

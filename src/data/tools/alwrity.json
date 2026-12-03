@@ -2,23 +2,21 @@
   "slug": "alwrity",
   "name": "ALwrity",
   "url": "https://alwrity.com/",
-  "tagline": "Alwrity, complete AI content creation toolkit. Factual &amp; Web researched Writing assistant for Blog articles, research reports, essay, story. Create personalized AI Agents content team. Free &amp; Open Source AI…",
-  "about": "Alwrity, complete AI content creation toolkit. Factual &amp; Web researched Writing assistant for Blog articles, research reports, essay, story. Create personalized AI Agents content team. Free &amp; Open Source AI writer.",
+  "tagline": "Open-source AI writing toolkit for researched blog posts, reports and SEO content.",
+  "about": "ALwrity is an open-source AI content toolkit. It researches topics on the web and drafts blog articles, reports and stories, with SEO tools included.",
   "pros": [
-    "Open source and extensible.",
-    "Good for drafting and Q&A.",
-    "Generates visuals quickly."
+    "Open source.",
+    "Researches the web before writing.",
+    "Includes SEO tools."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "May require fact‑checking.",
-    "Quality varies by prompt."
+    "Self-hosting needs setup.",
+    "Facts in drafts still need checking."
   ],
   "capabilities": [
+    "writing",
     "marketing-seo",
-    "chat-assistant",
-    "research-search",
-    "writing"
+    "research-search"
   ],
   "pricing": "free",
   "openSource": true,

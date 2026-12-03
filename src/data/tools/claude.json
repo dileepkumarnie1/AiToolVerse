@@ -1,6 +1,6 @@
 {
   "slug": "claude",
-  "name": "Claude (Anthropic)",
+  "name": "Claude",
   "url": "https://claude.ai/",
   "tagline": "A safety-focused AI assistant known for its large context window and thoughtful responses.",
   "about": "Claude is an AI assistant built by Anthropic with a focus on being helpful, harmless, and honest. It excels at tasks requiring a large amount of context, such as summarizing long documents or analyzing entire codebases.",

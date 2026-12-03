@@ -10,9 +10,9 @@
     "Strong performance"
   ],
   "cons": [
-    "Limited availability",
-    "Usage pricing",
-    "Fewer models"
+    "Fewer model sizes than some providers.",
+    "Pay-per-use pricing.",
+    "Rate limits on new accounts."
   ],
   "capabilities": [
     "developer-api",

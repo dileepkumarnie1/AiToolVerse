@@ -1,19 +1,19 @@
 {
   "slug": "ai-chatbot",
-  "name": "ai-chatbot",
+  "name": "Chat SDK",
   "url": "https://chat-sdk.dev/",
-  "tagline": "A free, open-source chatbot template that helps you build powerful AI applications.",
-  "about": "A free, open-source chatbot template that helps you build powerful AI applications.",
+  "tagline": "Free, open-source chatbot template from Vercel for building your own AI chat app.",
+  "about": "Chat SDK is an open-source Next.js template from Vercel for building AI chat applications, with chat history, authentication and support for many model providers.",
   "pros": [
-    "Good for drafting and Q&A."
+    "Open-source starting point with chat UI, auth and storage.",
+    "Works with many model providers."
   ],
   "cons": [
-    "May require fact‑checking."
+    "A template for developers, not a ready-made chatbot."
   ],
   "capabilities": [
-    "customer-support",
-    "chat-assistant",
-    "graphic-design"
+    "developer-api",
+    "chat-assistant"
   ],
   "pricing": "free",
   "openSource": true,

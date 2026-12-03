@@ -1,11 +1,17 @@
 {
   "slug": "ai-knowledge-graph",
-  "name": "ai-knowledge-graph",
+  "name": "AI Knowledge Graph",
   "url": "https://robert-mcdermott.medium.com/from-unstructured-text-to-interactive-knowledge-graphs-using-llms-dd02a1f71cd6",
-  "tagline": "AI Powered Knowledge Graph Generator",
-  "about": "AI Powered Knowledge Graph Generator",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source script that turns unstructured text into an interactive knowledge graph using an LLM.",
+  "about": "AI Knowledge Graph is an open-source project that uses an LLM to extract entities and relationships from text and draw them as an interactive knowledge graph.",
+  "pros": [
+    "Open source.",
+    "Produces an interactive graph you can explore."
+  ],
+  "cons": [
+    "A code project, not an app.",
+    "Needs an LLM to run."
+  ],
   "capabilities": [
     "research-search"
   ],

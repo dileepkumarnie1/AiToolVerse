@@ -1,24 +1,22 @@
 {
   "slug": "notebook-llm",
-  "name": "Notebook LLM",
+  "name": "NotebookLM",
   "url": "https://notebooklm.google.com/",
-  "tagline": "This tool helps users to add online resources, pdfs, video links to generate a educational podcast or document which simplifies learning experience",
-  "about": "Sign in - Google Accounts",
+  "tagline": "Google's research notebook: ask questions about your sources and turn them into audio overviews.",
+  "about": "NotebookLM lets you add documents, web pages and videos as sources, then ask questions, get summaries and study guides, or generate an audio overview that discusses them.",
   "pros": [
-    "Free tier available.",
-    "Open source and extensible.",
-    "Good for drafting and Q&A."
+    "Answers only from the sources you add, with citations.",
+    "Turns sources into a podcast-style audio overview.",
+    "Free with a Google account."
   ],
   "cons": [
-    "Advanced features require payment.",
-    "Subscription required for full access.",
-    "Requires setup and maintenance."
+    "Works only with the sources you upload.",
+    "Needs a Google account."
   ],
   "capabilities": [
-    "video-generation",
-    "chat-assistant",
-    "code-assistant",
-    "notes-knowledge"
+    "notes-knowledge",
+    "research-search",
+    "summarization"
   ],
   "pricing": "free",
   "openSource": false,

@@ -2,7 +2,7 @@
   "slug": "arkham-intelligence",
   "name": "Arkham Intelligence",
   "url": "https://www.arkhamintelligence.com/",
-  "tagline": "An AI-powered blockchain intelligence platform that de-anonymizes transactions.",
+  "tagline": "Blockchain analytics that links wallet addresses to real-world entities.",
   "about": "Arkham Intelligence uses an AI engine called 'ULTRA' to algorithmically link blockchain addresses to real-world identities, providing transparency into the activities of whales, funds, and other major players in the crypto ecosystem.",
   "pros": [
     "Powerful for tracking and analyzing crypto fund flows.",

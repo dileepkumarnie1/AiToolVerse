@@ -1,22 +1,22 @@
 {
   "slug": "nocobase",
-  "name": "nocobase",
+  "name": "NocoBase",
   "url": "https://www.nocobase.com/",
-  "tagline": "NocoBase is an AI-driven lightweight, extremely extensible open source no-code and low-code development platform. Quickly deploy to gain a private, controllable no-code solution!",
-  "about": "NocoBase is an AI-driven lightweight, extremely extensible open source no-code and low-code development platform. Quickly deploy to gain a private, controllable no-code solution!",
+  "tagline": "Open-source no-code and low-code platform for building internal business apps.",
+  "about": "NocoBase is an open-source platform for building internal tools and business apps. You define data models, pages and workflows visually, and extend it with plugins.",
   "pros": [
-    "Open source and extensible.",
-    "Boosts developer productivity."
+    "Open source and self-hostable.",
+    "Data models, permissions and workflows without code.",
+    "Plugin system for extending it with code."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Suggestions may need review."
+    "You host and update it yourself.",
+    "Building complex apps still takes some technical skill."
   ],
   "capabilities": [
-    "code-assistant",
+    "app-builder",
     "developer-api",
-    "chat-assistant",
-    "graphic-design"
+    "automation"
   ],
   "pricing": "free",
   "openSource": true,

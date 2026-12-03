@@ -2,18 +2,16 @@
   "slug": "synthesia",
   "name": "Synthesia",
   "url": "https://www.synthesia.io/",
-  "tagline": "Industry-leading AI video avatars with 230+ styles, 140+ languages, and natural gestures for professional content.",
-  "about": "Synthesia is the industry leader for lifelike AI video avatars, offering over 230 avatar styles and support for 140+ languages. Avatars demonstrate natural gestures, expressions, and accurate lip sync, making it ideal for professional social media and marketing videos.",
+  "tagline": "Turns a script into a video presented by an AI avatar, in 140+ languages.",
+  "about": "Synthesia creates presenter-style videos from a script. You pick an avatar and a language, and it produces a video with natural gestures and lip-sync.",
   "pros": [
-    "Most realistic video avatars",
-    "230+ avatar styles",
-    "140+ language support",
-    "Professional quality"
+    "Lifelike presenter avatars.",
+    "Over 230 avatars and 140+ languages.",
+    "No camera, studio or actors needed."
   ],
   "cons": [
-    "Premium pricing",
-    "Business-focused, not artistic",
-    "Video-centric, not static images"
+    "Most features need a paid plan.",
+    "Built for training and business video, not creative film."
   ],
   "capabilities": [
     "avatar-video",

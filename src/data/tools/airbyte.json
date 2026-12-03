@@ -1,19 +1,22 @@
 {
   "slug": "airbyte",
-  "name": "airbyte",
+  "name": "Airbyte",
   "url": "https://airbyte.com/",
-  "tagline": "Airbyte | Open-Source Data Integration Platform | ELT Tool",
-  "about": "Airbyte | Open-Source Data Integration Platform | ELT Tool",
+  "tagline": "Open-source data integration that moves data from apps and databases into your warehouse.",
+  "about": "Airbyte is an open-source ELT platform. It copies data from APIs, databases and files into warehouses and lakes using a large catalogue of connectors.",
   "pros": [
-    "Boosts developer productivity."
+    "Hundreds of ready-made connectors.",
+    "Open source, with a managed cloud option.",
+    "Builder for custom connectors."
   ],
   "cons": [
-    "Suggestions may need review."
+    "Self-hosting takes engineering time.",
+    "Cloud pricing grows with data volume."
   ],
   "capabilities": [
-    "graphic-design",
+    "data-analysis",
     "developer-api",
-    "education-tutor"
+    "automation"
   ],
   "pricing": "free",
   "openSource": true,

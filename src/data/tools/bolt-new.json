@@ -2,7 +2,7 @@
   "slug": "bolt-new",
   "name": "Bolt.new",
   "url": "https://bolt.new/",
-  "tagline": "AI-powered full‑stack web app builder for shipping prototypes and apps quickly.",
+  "tagline": "Builds and runs full-stack web apps in the browser from a prompt.",
   "about": "Bolt.new helps you generate and iterate on full-stack apps from prompts, speeding up scaffolding, UI, and integration work.",
   "pros": [],
   "cons": [],

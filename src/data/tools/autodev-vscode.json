@@ -1,25 +1,24 @@
 {
   "slug": "autodev-vscode",
-  "name": "autodev-vscode",
+  "name": "AutoDev",
   "url": "https://vscode.unitmesh.cc/",
-  "tagline": "🧙‍AutoDev - The AI-powered coding wizard with multilingual support 🌐, auto code generation 🏗️, and a helpful bug-slaying assistant 🐞! Customizable prompts 🎨 and a magic Auto Dev/Testing feature 🧪 included! 🚀",
-  "about": "🧙‍AutoDev - The AI-powered coding wizard with multilingual support 🌐, auto code generation 🏗️, and a helpful bug-slaying assistant 🐞! Customizable prompts 🎨 and a magic Auto Dev/Testing feature 🧪 included! 🚀",
+  "tagline": "Open-source AI coding assistant for VS Code with code generation, tests and custom prompts.",
+  "about": "AutoDev is an open-source AI coding assistant for VS Code. It generates code and tests, explains and fixes bugs, and supports custom prompts and multiple languages.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Boosts developer productivity."
+    "Open source.",
+    "Generates code, tests and documentation.",
+    "Customisable prompts."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Suggestions may need review."
+    "Needs your own model or API key.",
+    "Smaller community than mainstream assistants."
   ],
   "capabilities": [
     "code-assistant",
-    "chat-assistant",
-    "developer-api",
-    "translation"
+    "developer-api"
   ],
   "pricing": "freemium",
-  "openSource": false,
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",

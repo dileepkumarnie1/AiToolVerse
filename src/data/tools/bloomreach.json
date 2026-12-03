@@ -2,17 +2,17 @@
   "slug": "bloomreach",
   "name": "Bloomreach",
   "url": "https://www.bloomreach.com/",
-  "tagline": "AI-powered commerce experience cloud.",
+  "tagline": "E-commerce platform combining product search, merchandising, content and customer data.",
   "about": "Bloomreach combines AI-powered search, merchandising, content, and customer data for personalized e-commerce experiences.",
   "pros": [
-    "Comprehensive platform",
-    "Strong personalization",
-    "Scalable"
+    "Search, merchandising and marketing in one platform.",
+    "Strong personalisation.",
+    "Scales to large catalogues."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Complex implementation",
-    "Overkill for small stores"
+    "Priced for large retailers.",
+    "Complex implementation.",
+    "Overkill for small stores."
   ],
   "capabilities": [
     "ecommerce"

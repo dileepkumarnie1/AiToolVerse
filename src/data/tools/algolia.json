@@ -2,17 +2,17 @@
   "slug": "algolia",
   "name": "Algolia",
   "url": "https://www.algolia.com/",
-  "tagline": "AI-powered search and discovery platform for websites and mobile apps.",
+  "tagline": "Hosted search and recommendations for websites and apps, with AI ranking.",
   "about": "Algolia provides lightning-fast AI-powered search and recommendations for e-commerce and content sites.",
   "pros": [
-    "Extremely fast",
-    "AI features",
-    "Great documentation"
+    "Very fast search results.",
+    "Typo tolerance and relevance tuning.",
+    "Excellent documentation."
   ],
   "cons": [
-    "Can get expensive",
-    "Complex pricing",
-    "Learning curve"
+    "Costs grow quickly with usage.",
+    "Pricing is complex.",
+    "Advanced setup takes developer time."
   ],
   "capabilities": [
     "ecommerce",

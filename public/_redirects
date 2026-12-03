@@ -292,6 +292,8 @@
 /tools/le-chat/                         /tools/mistral-le-chat/                       301
 /tools/llamaindex-agents                /tools/llamaindex/                            301
 /tools/llamaindex-agents/               /tools/llamaindex/                            301
+/tools/llama-index                     /tools/llamaindex/                            301
+/tools/llama-index/                    /tools/llamaindex/                            301
 /tools/lokalise-ai                      /tools/lokalise/                              301
 /tools/lokalise-ai/                     /tools/lokalise/                              301
 /tools/lucidchart-ai                    /tools/lucidchart/                            301
