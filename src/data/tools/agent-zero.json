@@ -1,22 +1,23 @@
 {
   "slug": "agent-zero",
-  "name": "agent-zero",
+  "name": "Agent Zero",
   "url": "https://agent-zero.ai/",
-  "tagline": "Agent Zero is a next-generation AI assistant - limitless, transparent, and entirely yours. Run your own autonomous AI agents free from restrictions, centralized control, or corporate oversight.",
-  "about": "Agent Zero is a next-generation AI assistant - limitless, transparent, and entirely yours. Run your own autonomous AI agents free from restrictions, centralized control, or corporate oversight.",
+  "tagline": "Open-source framework for running your own autonomous AI agents on your machine.",
+  "about": "Agent Zero is an open-source framework for running autonomous AI agents that can use tools, write and run code, and remember context, on your own machine.",
   "pros": [
-    "Good for drafting and Q&A."
+    "Runs locally; you choose the model.",
+    "Agents can write code and use tools."
   ],
   "cons": [
-    "May require fact‑checking."
+    "Autonomous agents need supervision.",
+    "Technical setup."
   ],
   "capabilities": [
     "agents",
-    "chat-assistant",
-    "graphic-design"
+    "automation"
   ],
   "pricing": "freemium",
-  "openSource": false,
+  "openSource": true,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",

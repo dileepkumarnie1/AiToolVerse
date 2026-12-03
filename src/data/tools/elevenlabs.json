@@ -2,18 +2,16 @@
   "slug": "elevenlabs",
   "name": "ElevenLabs",
   "url": "https://elevenlabs.io/",
-  "tagline": "Hyper-realistic AI voice generation and voice cloning platform",
-  "about": "ElevenLabs is a cutting-edge AI voice synthesis platform that creates incredibly realistic, expressive voices. It offers advanced voice cloning capabilities with minimal sample requirements and supports multiple languages, making it ideal for content creators, dubbing, gaming, and localization.",
+  "tagline": "Realistic AI voices for narration, dubbing and voice cloning.",
+  "about": "ElevenLabs turns text into lifelike speech. It offers a library of voices, voice cloning from short samples, dubbing into other languages and an API for developers.",
   "pros": [
-    "Exceptionally realistic and expressive voice output",
-    "Minimal voice samples needed for cloning",
-    "Multilingual support with emotional range",
-    "Real-time voice generation capabilities"
+    "Very natural, expressive voices.",
+    "Clones a voice from a short sample.",
+    "Speaks and dubs in many languages."
   ],
   "cons": [
-    "Premium features require subscription",
-    "Voice cloning quality depends on sample audio quality",
-    "Usage limits on free tier"
+    "Clone quality depends on the sample you upload.",
+    "The free plan has a small monthly character limit."
   ],
   "capabilities": [
     "voice-tts",

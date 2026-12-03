@@ -2,17 +2,15 @@
   "slug": "albato",
   "name": "Albato",
   "url": "https://albato.com/",
-  "tagline": "Workflow automation platform with AI features and affordable pricing.",
+  "tagline": "Workflow automation platform for connecting apps, with AI steps and lower prices than the big names.",
   "about": "Albato provides simple workflow automation with AI features at an affordable price point.",
   "pros": [
-    "Affordable",
-    "Easy to use",
-    "Good for SMBs"
+    "Affordable plans.",
+    "Good fit for small businesses."
   ],
   "cons": [
-    "Limited advanced features",
-    "Fewer integrations",
-    "Basic AI"
+    "Fewer integrations than Zapier or Make.",
+    "AI features are basic."
   ],
   "capabilities": [
     "automation"

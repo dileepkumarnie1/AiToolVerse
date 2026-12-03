@@ -2,17 +2,16 @@
   "slug": "amazon-q-developer",
   "name": "Amazon Q Developer",
   "url": "https://aws.amazon.com/q/developer/",
-  "tagline": "AWS's AI assistant for developers with code generation and cloud expertise.",
+  "tagline": "AWS's AI coding assistant for writing code and working with AWS services.",
   "about": "Amazon Q Developer is AWS's AI-powered assistant for developers, helping with code, architecture, and AWS services.",
   "pros": [
-    "AWS expertise",
-    "IDE integration",
-    "Free tier available"
+    "Deep knowledge of AWS services.",
+    "Plugins for popular IDEs and the command line.",
+    "Free tier available."
   ],
   "cons": [
-    "AWS-centric",
-    "Newer than competitors",
-    "Limited general coding"
+    "Most useful if you build on AWS.",
+    "Less general-purpose than some rivals."
   ],
   "capabilities": [
     "code-assistant",

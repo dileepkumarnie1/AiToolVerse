@@ -1,24 +1,25 @@
 {
   "slug": "supabase",
-  "name": "supabase",
+  "name": "Supabase",
   "url": "https://supabase.com/",
-  "tagline": "Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.",
-  "about": "Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.",
+  "tagline": "Postgres database with authentication, storage, APIs and vector search, as a hosted service.",
+  "about": "Supabase is an open-source backend platform built on Postgres. It provides a database, authentication, instant APIs, realtime updates, file storage, edge functions and vector embeddings.",
   "pros": [
-    "Generates visuals quickly.",
-    "Great for research and discovery."
+    "Full Postgres database, not a proprietary store.",
+    "Auth, storage and realtime included.",
+    "Vector embeddings for AI apps.",
+    "Open source and self-hostable."
   ],
   "cons": [
-    "Quality varies by prompt.",
-    "Coverage and speed can vary."
+    "Free projects pause after a period of inactivity.",
+    "Costs grow with usage on paid plans."
   ],
   "capabilities": [
-    "graphic-design",
     "developer-api",
-    "research-search"
+    "app-builder"
   ],
   "pricing": "freemium",
-  "openSource": false,
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 90,
   "addedAt": "2026-01-01",

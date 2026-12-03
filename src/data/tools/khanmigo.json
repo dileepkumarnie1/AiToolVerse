@@ -1,6 +1,6 @@
 {
   "slug": "khanmigo",
-  "name": "Khanmigo (Khan Academy)",
+  "name": "Khanmigo",
   "url": "https://www.khanacademy.org/khan-labs",
   "tagline": "An AI-powered tutor and teaching assistant from Khan Academy.",
   "about": "Khanmigo is an AI tutor integrated into the Khan Academy platform. It's designed to guide students through problems without giving away the answer, acting as a Socratic learning partner. It can also assist teachers with lesson planning.",

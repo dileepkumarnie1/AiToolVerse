@@ -1,18 +1,20 @@
 {
   "slug": "liveblocks",
-  "name": "liveblocks",
+  "name": "Liveblocks",
   "url": "https://liveblocks.io/",
-  "tagline": "Liveblocks gives you ready-made features like AI Copilots, Comments, and Multiplayer Editing to make your product more engaging and grow your business.",
-  "about": "Liveblocks gives you ready-made features like AI Copilots, Comments, and Multiplayer Editing to make your product more engaging and grow your business.",
+  "tagline": "Ready-made collaboration features for apps: comments, multiplayer editing and AI copilots.",
+  "about": "Liveblocks provides APIs and components that add real-time collaboration to an app, such as comments, notifications, multiplayer editing and AI copilots.",
   "pros": [
-    "Boosts developer productivity."
+    "Drop-in comments, presence and live editing.",
+    "Works with React and common editors."
   ],
   "cons": [
-    "Suggestions may need review."
+    "Usage-based pricing as your app grows.",
+    "Your app depends on a hosted service."
   ],
   "capabilities": [
-    "graphic-design",
-    "developer-api"
+    "developer-api",
+    "app-builder"
   ],
   "pricing": "freemium",
   "openSource": false,

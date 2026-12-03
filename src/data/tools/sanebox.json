@@ -2,7 +2,7 @@
   "slug": "sanebox",
   "name": "SaneBox",
   "url": "https://www.sanebox.com/",
-  "tagline": "An AI-powered tool for cleaning up and organizing your email inbox.",
+  "tagline": "Sorts unimportant email out of your inbox based on your past behaviour.",
   "about": "SaneBox uses AI to analyze your email history and automatically filter unimportant messages out of your inbox into a separate folder. It helps you focus on what's important without changing your email client or habits.",
   "pros": [
     "Dramatically reduces inbox clutter.",

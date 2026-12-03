@@ -2,7 +2,7 @@
   "slug": "augment-code",
   "name": "Augment Code",
   "url": "https://www.augmentcode.com/",
-  "tagline": "AI coding assistant focused on codebase understanding and navigation.",
+  "tagline": "AI coding assistant that understands large codebases.",
   "about": "Augment helps developers understand and navigate large codebases with AI-powered search and explanation.",
   "pros": [
     "Codebase understanding",
@@ -10,9 +10,9 @@
     "Navigation help"
   ],
   "cons": [
-    "Newer platform",
-    "Enterprise focus",
-    "Subscription"
+    "Newer than its main rivals.",
+    "Aimed at professional teams.",
+    "Paid plans for regular use."
   ],
   "capabilities": [
     "code-assistant",

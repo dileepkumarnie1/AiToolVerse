@@ -1,6 +1,6 @@
 {
   "slug": "openai-custom-gpts",
-  "name": "OpenAI Custom GPTs (Agents)",
+  "name": "OpenAI Custom GPTs",
   "url": "https://chatgpt.com/gpts",
   "tagline": "User-built GPTs with tools, APIs, and browsing for specialized autonomous tasks.",
   "about": "OpenAI’s framework lets users create domain-specific GPTs with API calls, memory, and tool use. Effectively a platform for building personalized agentic AI.",

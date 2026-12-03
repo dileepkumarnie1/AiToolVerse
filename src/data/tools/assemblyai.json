@@ -5,14 +5,13 @@
   "tagline": "AI speech-to-text API with summarization, sentiment, and speaker detection.",
   "about": "AssemblyAI provides speech recognition APIs with advanced features like summarization, sentiment analysis, and speaker diarization.",
   "pros": [
-    "Advanced features",
-    "Good documentation",
-    "Competitive pricing"
+    "Summaries, sentiment and speaker detection.",
+    "Clear documentation.",
+    "Competitive pricing."
   ],
   "cons": [
-    "API only",
-    "Processing time",
-    "US-focused"
+    "API only, no app.",
+    "Long files take time to process."
   ],
   "capabilities": [
     "voice-tts",

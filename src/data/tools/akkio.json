@@ -5,14 +5,14 @@
   "tagline": "No-code AI platform for predictive analytics and data analysis for business teams.",
   "about": "Akkio makes machine learning accessible to business teams with drag-and-drop predictive models and automated insights.",
   "pros": [
-    "No-code ML",
-    "Fast model creation",
-    "Business-focused"
+    "Predictive models without code.",
+    "Fast model creation.",
+    "Built for business teams."
   ],
   "cons": [
-    "Limited customization",
-    "Subscription pricing",
-    "Data prep still needed"
+    "Less control than custom ML.",
+    "Subscription only.",
+    "Data still needs preparing."
   ],
   "capabilities": [
     "data-analysis",

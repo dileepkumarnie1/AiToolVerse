@@ -5,14 +5,14 @@
   "tagline": "Meta's AI audio generator for creating custom sound effects and ambient audio.",
   "about": "Audiobox by Meta generates custom sound effects, ambient audio, and voice transformations using AI from text descriptions.",
   "pros": [
-    "Free to use",
-    "Good quality",
-    "Variety of sounds"
+    "Free to try.",
+    "Generates sound effects and voices from text.",
+    "Variety of sounds."
   ],
   "cons": [
-    "Limited availability",
-    "Research focus",
-    "Less polished UI"
+    "A research demo with limited availability.",
+    "Research focus.",
+    "Less polished interface."
   ],
   "capabilities": [
     "music-generation"

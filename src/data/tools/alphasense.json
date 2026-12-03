@@ -2,17 +2,17 @@
   "slug": "alphasense",
   "name": "AlphaSense",
   "url": "https://www.alpha-sense.com/",
-  "tagline": "AI-powered market intelligence and research platform.",
+  "tagline": "Market intelligence search across filings, broker research, transcripts and news.",
   "about": "AlphaSense uses AI to search and analyze market intelligence, financial documents, and research for business decisions.",
   "pros": [
-    "Comprehensive data sources",
-    "Powerful search",
-    "Sentiment analysis"
+    "Huge range of financial and business sources.",
+    "Powerful search.",
+    "Summaries and sentiment analysis."
   ],
   "cons": [
-    "Very expensive",
-    "Enterprise only",
-    "Learning curve"
+    "Very expensive.",
+    "Sold to businesses only.",
+    "Takes time to master."
   ],
   "capabilities": [
     "finance",

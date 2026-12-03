@@ -2,7 +2,7 @@
   "slug": "betterment",
   "name": "Betterment",
   "url": "https://www.betterment.com/",
-  "tagline": "Digital investment platform with AI-powered portfolio management and financial advice.",
+  "tagline": "Robo-advisor that builds and rebalances a portfolio around your goals.",
   "about": "Betterment offers AI-driven investment management with goal-based planning, tax optimization, and optional human advice.",
   "pros": [
     "Goal-based investing",
@@ -10,9 +10,9 @@
     "Human advisor option"
   ],
   "cons": [
-    "Management fees",
-    "US only",
-    "Limited investment options"
+    "Annual management fee.",
+    "US only.",
+    "Limited investment options."
   ],
   "capabilities": [
     "finance"

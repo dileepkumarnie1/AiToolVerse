@@ -1,6 +1,6 @@
 {
   "slug": "sora",
-  "name": "Sora (OpenAI)",
+  "name": "Sora",
   "url": "https://openai.com/sora",
   "tagline": "A state-of-the-art text-to-video model for creating realistic and imaginative scenes.",
   "about": "Sora is a text-to-video model developed by OpenAI, capable of generating high-fidelity, minute-long videos from textual prompts. It demonstrates a sophisticated understanding of language, physics, and cinematic composition, allowing it to create complex scenes with multiple characters, specific types of motion, and accurate details of the subject and background.",

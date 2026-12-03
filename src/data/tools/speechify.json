@@ -11,9 +11,9 @@
     "Speed control and highlighting"
   ],
   "cons": [
-    "Premium features require subscription",
-    "Limited voice customization in free tier",
-    "Can be expensive for individual users"
+    "Most voices and features need Premium.",
+    "Limited voice customisation on the free plan.",
+    "Expensive for individual users."
   ],
   "capabilities": [
     "voice-tts",

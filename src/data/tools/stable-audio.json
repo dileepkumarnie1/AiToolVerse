@@ -1,6 +1,6 @@
 {
   "slug": "stable-audio",
-  "name": "Stable Audio (Stability AI)",
+  "name": "Stable Audio",
   "url": "https://www.stableaudio.com/",
   "tagline": "An AI music and sound effect generator with audio-to-audio capabilities.",
   "about": "Stable Audio is Stability AI's platform for music and sound effect generation. The latest version can produce high-quality, full tracks up to three minutes long with coherent musical structures. A key feature is its audio-to-audio capability, allowing users to upload an audio sample and transform it using a text prompt, offering a powerful tool for remixing and sound design.",

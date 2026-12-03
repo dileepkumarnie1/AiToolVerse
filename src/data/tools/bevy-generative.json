@@ -1,21 +1,21 @@
 {
   "slug": "bevy-generative",
-  "name": "bevy_generative",
+  "name": "Bevy Generative",
   "url": "https://procedra.netlify.app/",
-  "tagline": "Procedural Generation on the web in real time! Generate dynamic content on-the-fly, from intricate landscapes to immersive 3D planets. Unleash your imagination and create captivating worlds with ease.",
-  "about": "Procedural Generation on the web in real time! Generate dynamic content on-the-fly, from intricate landscapes to immersive 3D planets. Unleash your imagination and create captivating worlds with ease.",
+  "tagline": "Procedural generation in the browser: landscapes and 3D planets generated in real time.",
+  "about": "Bevy Generative is an open-source project built with the Bevy engine that generates landscapes, planets and other content procedurally in real time in the browser.",
   "pros": [
-    "Easy to get started."
+    "Runs in the browser.",
+    "Open source."
   ],
   "cons": [
-    "May require an account or credits."
+    "An experiment, not a full game engine."
   ],
   "capabilities": [
-    "gaming-3d",
-    "writing"
+    "gaming-3d"
   ],
   "pricing": "freemium",
-  "openSource": false,
+  "openSource": true,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",

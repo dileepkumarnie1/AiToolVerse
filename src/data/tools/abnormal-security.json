@@ -2,17 +2,16 @@
   "slug": "abnormal-security",
   "name": "Abnormal Security",
   "url": "https://abnormal.ai/",
-  "tagline": "AI-powered email security platform protecting against sophisticated attacks.",
+  "tagline": "Email security that detects phishing and business email compromise by learning normal behaviour.",
   "about": "Abnormal Security uses AI to detect and prevent business email compromise and sophisticated email attacks.",
   "pros": [
-    "BEC detection",
-    "Behavioral AI",
-    "Cloud-native"
+    "Detects business email compromise.",
+    "Learns normal behaviour for each sender.",
+    "Cloud-native, connects by API."
   ],
   "cons": [
-    "Email focus only",
-    "Enterprise pricing",
-    "Integration needed"
+    "Focused on email only.",
+    "Priced for businesses."
   ],
   "capabilities": [
     "cybersecurity",

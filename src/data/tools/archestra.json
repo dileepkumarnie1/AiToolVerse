@@ -1,21 +1,21 @@
 {
   "slug": "archestra",
-  "name": "archestra",
+  "name": "Archestra",
   "url": "https://www.archestra.ai/",
-  "tagline": "Enterprise-grade platform enabling non-technical users to safely leverage AI agents and MCP (Model Context Protocol) servers with security guardrails and compliance.",
-  "about": "Enterprise-grade platform enabling non-technical users to safely leverage AI agents and MCP (Model Context Protocol) servers with security guardrails and compliance.",
+  "tagline": "Open-source platform for running AI agents and MCP servers safely, with security guardrails.",
+  "about": "Archestra is an open-source platform for running AI agents and MCP (Model Context Protocol) servers in a company, with guardrails, access controls and compliance features.",
   "pros": [
-    "Open source and extensible.",
-    "Great for research and discovery."
+    "Open source.",
+    "Guardrails against prompt injection and data leaks."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Coverage and speed can vary."
+    "Aimed at platform and security teams.",
+    "Self-hosting needs setup."
   ],
   "capabilities": [
-    "responsible-ai",
-    "research-search",
-    "agents"
+    "agents",
+    "cybersecurity",
+    "responsible-ai"
   ],
   "pricing": "free",
   "openSource": true,

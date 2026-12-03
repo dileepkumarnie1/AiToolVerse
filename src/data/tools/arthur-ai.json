@@ -10,9 +10,9 @@
     "Explainability"
   ],
   "cons": [
-    "Enterprise focus",
-    "Technical setup",
-    "ML expertise needed"
+    "Aimed at companies running ML in production.",
+    "Technical setup.",
+    "ML expertise needed."
   ],
   "capabilities": [
     "responsible-ai"

@@ -2,17 +2,14 @@
   "slug": "anthropic-claude",
   "name": "Anthropic Claude",
   "url": "https://www.anthropic.com/",
-  "tagline": "Constitutional AI focused on safety and alignment.",
+  "tagline": "Anthropic, the company behind Claude, and its research on safer AI.",
   "about": "Anthropic's Claude is built with Constitutional AI principles, prioritizing safety, honesty, and reduced harmful outputs in LLM responses.",
   "pros": [
-    "Safety-focused design",
-    "Reduced hallucinations",
-    "Transparent development"
+    "Publishes its safety research.",
+    "Constitutional AI training approach."
   ],
   "cons": [
-    "More conservative outputs",
-    "API access only",
-    "Newer platform"
+    "To chat with Claude, use claude.ai."
   ],
   "capabilities": [
     "responsible-ai"

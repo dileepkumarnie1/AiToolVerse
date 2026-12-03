@@ -2,7 +2,7 @@
   "slug": "firebase-genkit",
   "name": "Firebase Genkit",
   "url": "https://genkit.dev/",
-  "tagline": "Framework and tooling for building, shipping, and monitoring AI-powered features and agents.",
+  "tagline": "Google's open-source framework for building, testing and monitoring AI features in apps.",
   "about": "Genkit helps you build AI features with production-minded tooling like tracing, evaluation, and integrations.",
   "pros": [],
   "cons": [],

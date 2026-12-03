@@ -5,14 +5,14 @@
   "tagline": "AI talent lifecycle platform for recruiting, mobility, and workforce planning.",
   "about": "Beamery provides an AI-powered talent platform covering recruiting, internal mobility, and skills development.",
   "pros": [
-    "Comprehensive platform",
-    "Skills intelligence",
-    "Enterprise-grade"
+    "Covers recruiting, mobility and planning.",
+    "Skills intelligence.",
+    "Built for large organisations."
   ],
   "cons": [
-    "Complex implementation",
-    "Enterprise pricing",
-    "Long sales cycle"
+    "Complex to implement.",
+    "Priced for large companies.",
+    "Long sales cycle."
   ],
   "capabilities": [
     "hr-recruiting"

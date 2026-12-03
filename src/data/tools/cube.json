@@ -1,20 +1,25 @@
 {
   "slug": "cube",
-  "name": "cube",
+  "name": "Cube",
   "url": "https://cube.dev/",
-  "tagline": "Cube: Agentic Analytics Platform",
-  "about": "Cube: Agentic Analytics Platform",
+  "tagline": "Semantic layer and analytics platform that gives AI agents and BI tools consistent metrics.",
+  "about": "Cube is a semantic layer that sits between your data warehouse and the tools that query it, including BI dashboards and AI agents, so everyone uses the same metric definitions.",
   "pros": [
-    "Generates visuals quickly."
+    "One definition of each metric for every tool.",
+    "Open-source core with a managed cloud.",
+    "Caching for fast queries."
   ],
   "cons": [
-    "Quality varies by prompt."
+    "Needs data modelling work up front.",
+    "Aimed at data teams rather than casual users."
   ],
   "capabilities": [
-    "agents"
+    "data-analysis",
+    "agents",
+    "developer-api"
   ],
   "pricing": "freemium",
-  "openSource": false,
+  "openSource": true,
   "skillLevel": "intermediate",
   "popularity": 90,
   "addedAt": "2026-01-01",

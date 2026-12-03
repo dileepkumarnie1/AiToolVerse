@@ -2,17 +2,16 @@
   "slug": "you-com",
   "name": "You.com",
   "url": "https://you.com/",
-  "tagline": "AI-powered search and chat engine with privacy focus.",
+  "tagline": "Search engine with an AI chat that answers with cited sources.",
   "about": "You.com combines search, chat, and generative AI for a customizable, privacy-respecting experience.",
   "pros": [
-    "Customizable search.",
-    "Integrated chat.",
-    "No tracking."
+    "Answers cite their sources.",
+    "Choose between several AI models.",
+    "Privacy-focused search."
   ],
   "cons": [
-    "Results can vary.",
-    "Newer ecosystem.",
-    "Some features paid."
+    "Answer quality varies by question.",
+    "The strongest models need a paid plan."
   ],
   "capabilities": [
     "chat-assistant",

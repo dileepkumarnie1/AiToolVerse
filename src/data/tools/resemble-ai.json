@@ -11,9 +11,9 @@
     "Custom voice creation for brands"
   ],
   "cons": [
-    "Enterprise-focused pricing",
-    "Requires technical knowledge for API integration",
-    "No free tier for commercial projects"
+    "Pricing is aimed at businesses.",
+    "API integration needs technical knowledge.",
+    "No free tier for commercial projects."
   ],
   "capabilities": [
     "voice-tts",

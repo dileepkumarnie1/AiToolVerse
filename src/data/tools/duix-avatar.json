@@ -2,17 +2,17 @@
   "slug": "duix-avatar",
   "name": "Duix-Avatar",
   "url": "https://www.duix.com/",
-  "tagline": "Talk face-to-face with Duix, your personal visual AI companion. Get instant support, share your thoughts freely, and build a real connection. Your privacy is 100% secure. Try it now.",
-  "about": "Talk face-to-face with Duix, your personal visual AI companion. Get instant support, share your thoughts freely, and build a real connection. Your privacy is 100% secure. Try it now.",
+  "tagline": "Real-time AI video avatar you can talk to face to face.",
+  "about": "Duix is a visual AI companion: an avatar that holds a spoken conversation with you in real time.",
   "pros": [
-    "Generates visuals quickly."
+    "Speaks and reacts in real time."
   ],
   "cons": [
-    "Quality varies by prompt."
+    "A companion app, not a tool for making videos."
   ],
   "capabilities": [
-    "graphic-design",
-    "avatar-video"
+    "avatar-video",
+    "chat-assistant"
   ],
   "pricing": "freemium",
   "openSource": false,

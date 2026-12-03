@@ -1,22 +1,20 @@
 {
   "slug": "leon",
-  "name": "leon",
+  "name": "Leon",
   "url": "https://getleon.ai/",
-  "tagline": "Leon is an open-source personal assistant who can live on your server. He is built on the top of Node.js, Python and artificial intelligence concepts.",
-  "about": "Leon is an open-source personal assistant who can live on your server. He is built on the top of Node.js, Python and artificial intelligence concepts.",
+  "tagline": "Open-source personal assistant that runs on your own server.",
+  "about": "Leon is an open-source personal assistant you host yourself. It is built with Node.js and Python and can be extended with your own skills.",
   "pros": [
-    "Open source and extensible.",
-    "Good for drafting and Q&A.",
-    "Generates visuals quickly."
+    "Open source; your data stays on your server.",
+    "Extendable with skills written in Node.js or Python."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "May require fact‑checking.",
-    "Quality varies by prompt."
+    "You install and maintain it yourself.",
+    "Far fewer abilities than commercial assistants."
   ],
   "capabilities": [
     "chat-assistant",
-    "graphic-design"
+    "automation"
   ],
   "pricing": "free",
   "openSource": true,

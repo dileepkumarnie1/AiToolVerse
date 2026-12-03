@@ -2,7 +2,7 @@
   "slug": "auditoria",
   "name": "Auditoria",
   "url": "https://www.auditoria.ai/",
-  "tagline": "AI-powered finance automation for accounts payable and receivable.",
+  "tagline": "AI agents that automate accounts payable, receivables and vendor emails for finance teams.",
   "about": "Auditoria uses AI agents to automate accounts payable, accounts receivable, and vendor management processes.",
   "pros": [
     "AP/AR focus",
@@ -10,9 +10,9 @@
     "Good automation"
   ],
   "cons": [
-    "Enterprise focus",
-    "Implementation time",
-    "Specific use case"
+    "Aimed at larger finance teams.",
+    "Takes time to implement.",
+    "Covers finance operations only."
   ],
   "capabilities": [
     "finance",
