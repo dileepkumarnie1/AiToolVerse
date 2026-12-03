@@ -46,8 +46,11 @@ jobs:
         env:
           PRODUCTHUNT_TOKEN: ${{ secrets.PRODUCTHUNT_TOKEN }}
           DISCOVERY_SUMMARY_FILE: ${{ runner.temp }}/summary.md
+          DISCOVERY_SLUGS_FILE: ${{ runner.temp }}/new-slugs.txt
         run: |
           npm run discover
+          # Logos for the tools added in this run, stored locally like all others.
+          if [ -s "$DISCOVERY_SLUGS_FILE" ]; then node scripts/fetch-logos.mjs --only="$(cat "$DISCOVERY_SLUGS_FILE")"; fi
           npm run validate
 
       - name: Open pull request for review
@@ -63,3 +66,5 @@ jobs:
           add-paths: |
             src/data/tools/*.json
             src/data/discovery-state.json
+            src/data/logos.json
+            public/logos/*.webp

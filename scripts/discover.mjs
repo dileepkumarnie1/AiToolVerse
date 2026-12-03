@@ -3,7 +3,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ROOT, TOOLS_DIR, readTools, toolSchema, slugify, hostOf, inferCapabilities } from './lib/catalog.mjs';
+import { PIPELINES_FILE, RIVALS_FILE, ROOT, TOOLS_DIR, readTools, toolSchema, slugify, hostOf, inferCapabilities } from './lib/catalog.mjs';
+import { reviewFlags, tidyName, tidyTagline } from './lib/copy-rules.mjs';
 
 const STATE_FILE = join(ROOT, 'src/data/discovery-state.json');
 const MAX_NEW = Number(process.env.DISCOVERY_MAX_NEW || 8);
@@ -11,6 +12,8 @@ const LOOKBACK_DAYS = Number(process.env.DISCOVERY_LOOKBACK_DAYS || 3);
 const RESEEN_AFTER_DAYS = 120;
 const PRODUCTHUNT_TOKEN = process.env.PRODUCTHUNT_TOKEN || '';
 const SUMMARY_FILE = process.env.DISCOVERY_SUMMARY_FILE || join(tmpdir(), 'discovery-summary.md');
+// Comma-separated slugs of the tools added in this run, for the logo step in the workflow.
+const SLUGS_FILE = process.env.DISCOVERY_SLUGS_FILE || join(tmpdir(), 'discovery-slugs.txt');
 const today = new Date().toISOString().slice(0, 10);
 
 const SKIP_HOSTS = [
@@ -173,21 +176,23 @@ const main = async () => {
     const capabilities = inferCapabilities(text).slice(0, 3);
     if (capabilities.length === 0) continue;
 
-    let slug = slugify(c.name);
-    if (!slug || knownSlugs.has(slug)) slug = slugify(`${c.name}-${host.split('.')[0]}`);
-    if (!slug || knownSlugs.has(slug)) continue;
-
-    const name = site.title && site.title.length <= 30 ? shortName(site.title) : c.name;
+    const name = tidyName(site.title && site.title.length <= 30 ? shortName(site.title) : c.name);
+    // Slug from the product name, not the post title ("Show HN: a GUI for …" made 50-character slugs).
+    let slug = slugify(name);
+    if (!slug || slug.length > 40 || knownSlugs.has(slug)) slug = slugify(host.split('.')[0]);
+    if (!slug || knownSlugs.has(slug)) slug = slugify(`${name}-${host.split('.')[0]}`);
+    if (!slug || slug.length > 40 || knownSlugs.has(slug)) continue;
+    const tagline = [site.description, c.hint].map((d) => tidyTagline(d, name)).find((d) => d.length >= 10 && d.length <= 220) ?? clean(c.hint, 220);
     const tool = {
       slug,
       name,
       url: site.url,
-      tagline: site.description.length >= 10 ? site.description : c.hint,
+      tagline,
       pros: [],
       cons: [],
       capabilities,
       pricing: 'freemium',
-      openSource: false,
+      openSource: /\bopen[- ]source\b/i.test(text.join(' ')),
       skillLevel: capabilities.some((x) => ['developer-api', 'code-assistant'].includes(x)) ? 'advanced' : 'beginner',
       popularity: Math.min(80, 55 + Math.round(Math.log2(Math.max(1, c.score)) * 2)),
       addedAt: today,
@@ -210,6 +215,45 @@ const main = async () => {
   const rows = added.map(
     (t) => `| [${t.name}](${t.url}) | ${t.tagline.replace(/\|/g, '/')} | ${t.capabilities.join(', ')} | [${t.source}](${t.sourceUrl}) (${t.score}) | \`src/data/tools/${t.slug}.json\` |`,
   );
+
+  // Where each new tool will show up, and what a reviewer still has to do (see .claude/skills/add-tool/SKILL.md).
+  const pipelines = JSON.parse(readFileSync(PIPELINES_FILE, 'utf8'));
+  const rivals = JSON.parse(readFileSync(RIVALS_FILE, 'utf8'));
+  const bySlug = new Map(existing.map((t) => [t.slug, t]));
+  const checklists = added.map((t) => {
+    // Pipeline pages list the 4 most popular other tools with the step's capability (stepAlternatives in src/lib/catalog.ts).
+    const all = [...existing, ...added].sort((a, b) => b.popularity - a.popularity || a.name.localeCompare(b.name));
+    const shownIn = [];
+    const eligibleIn = [];
+    for (const p of pipelines) {
+      const steps = p.steps.filter((s) => t.capabilities.includes(s.capability));
+      if (steps.length === 0) continue;
+      const shown = steps.some((s) => all.filter((x) => x.capabilities.includes(s.capability) && !s.tools.includes(x.slug)).slice(0, 4).some((x) => x.slug === t.slug));
+      (shown ? shownIn : eligibleIn).push(p.title);
+    }
+    const list = (titles) => `${titles.slice(0, 5).join('; ')}${titles.length > 5 ? ` and ${titles.length - 5} more` : ''}`;
+    const groups = rivals.groups
+      .filter((g) => g.tools.some((slug) => bySlug.get(slug)?.capabilities[0] === t.capabilities[0]))
+      .map((g) => g.label)
+      .slice(0, 3);
+    return [
+      `### ${t.name} (\`${t.slug}\`)`,
+      ...reviewFlags(t).map((f) => `- [ ] ${f}`),
+      '- [ ] check `pricing`, `openSource`, `skillLevel` and that the first capability is the right category',
+      '- [ ] logo: check `public/logos/' + t.slug + '.webp` looks right, or delete it to keep the monogram',
+      groups.length
+        ? `- [ ] comparisons: if it is a real rival, add it to one of these groups in \`src/data/rivals.json\`: ${groups.join('; ')}`
+        : '- [ ] comparisons: no matching group in `src/data/rivals.json`; leave it out unless it has clear rivals',
+      shownIn.length ? `- shown as an alternative in: ${list(shownIn)}` : null,
+      eligibleIn.length
+        ? `- [ ] pipelines: matches a step in ${list(eligibleIn)}, but is not among the 4 most popular alternatives there; add its slug to that step's \`tools\` in \`src/data/pipelines.json\` only if it is a top pick`
+        : null,
+      shownIn.length || eligibleIn.length ? null : '- not used by any pipeline step yet',
+      '',
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
+  });
   writeFileSync(
     SUMMARY_FILE,
     [
@@ -217,13 +261,18 @@ const main = async () => {
       '',
       'Nothing is published until this PR is merged.',
       '',
-      '**To review:** open each site. To reject a tool, delete its file in this PR. Fix `pricing`, `skillLevel`, `capabilities` or the tagline if needed, then merge.',
+      '**To review:** open each site. To reject a tool, delete its file (and its logo) in this PR. Work through each checklist below, following `.claude/skills/add-tool/SKILL.md`, then merge.',
       '',
       '| Tool | Tagline | Capabilities | Source (score) | File |',
       '|---|---|---|---|---|',
       ...rows,
+      '',
+      '## Review checklists',
+      '',
+      ...checklists,
     ].join('\n'),
   );
+  writeFileSync(SLUGS_FILE, added.map((t) => t.slug).join(','));
   console.log(`Added ${added.length} candidate(s). Summary: ${SUMMARY_FILE}`);
 };
 
