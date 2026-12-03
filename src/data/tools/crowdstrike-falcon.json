@@ -2,17 +2,16 @@
   "slug": "crowdstrike-falcon",
   "name": "CrowdStrike Falcon",
   "url": "https://www.crowdstrike.com/",
-  "tagline": "AI-powered cloud-native endpoint protection platform.",
+  "tagline": "Cloud-based endpoint protection that detects and stops attacks on laptops, servers and cloud workloads.",
   "about": "CrowdStrike Falcon uses AI and machine learning for endpoint protection, threat detection, and incident response.",
   "pros": [
-    "Industry-leading protection",
-    "Cloud-native architecture",
-    "Fast threat response"
+    "Lightweight agent managed from the cloud.",
+    "Strong threat intelligence and hunting service.",
+    "Covers endpoints, cloud and identity."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Can be resource-intensive",
-    "Requires security expertise"
+    "Priced for businesses, with many paid add-ons.",
+    "A faulty 2024 update crashed millions of Windows machines."
   ],
   "capabilities": [
     "cybersecurity"

@@ -1,28 +1,25 @@
 {
   "slug": "dataline",
-  "name": "dataline",
+  "name": "DataLine",
   "url": "https://dataline.app/",
-  "tagline": "Chat with your data - AI-driven data analysis and visualization tool.",
-  "about": "Chat with your data - AI-driven data analysis and visualization tool.",
+  "tagline": "Open-source app for asking questions of your databases and files in plain language, with charts.",
+  "about": "DataLine connects to databases and CSV or Excel files, turns your questions into SQL and shows results as tables and charts. It runs locally, so your data stays on your machine.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "Runs locally; data stays on your computer.",
+    "Works with Postgres, MySQL, SQLite, CSV and Excel.",
+    "Free and open source."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "You bring your own LLM API key.",
+    "Generated queries need checking."
   ],
   "capabilities": [
     "data-analysis",
-    "chat-assistant",
-    "developer-api",
-    "science"
+    "chat-assistant"
   ],
-  "pricing": "freemium",
-  "openSource": false,
-  "skillLevel": "advanced",
+  "pricing": "free",
+  "openSource": true,
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

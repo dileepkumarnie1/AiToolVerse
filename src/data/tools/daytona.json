@@ -1,22 +1,20 @@
 {
   "slug": "daytona",
-  "name": "daytona",
+  "name": "Daytona",
   "url": "https://daytona.io/",
-  "tagline": "Deploy Al code with confidence using Daytona",
-  "about": "Deploy Al code with confidence using Daytona",
+  "tagline": "Secure sandboxes for running AI-generated code, created in milliseconds through an API.",
+  "about": "Daytona gives AI agents and apps isolated environments to run code they write. Sandboxes start in under a second, keep state between runs and are controlled through an SDK.",
   "pros": [
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "Sandboxes start in about 90 ms.",
+    "Keeps files and state between runs.",
+    "SDKs for Python and TypeScript."
   ],
   "cons": [
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "Infrastructure for developers, not an end-user tool."
   ],
   "capabilities": [
-    "code-assistant",
     "developer-api",
-    "chat-assistant",
-    "graphic-design"
+    "agents"
   ],
   "pricing": "freemium",
   "openSource": false,

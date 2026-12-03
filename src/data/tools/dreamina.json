@@ -2,17 +2,16 @@
   "slug": "dreamina",
   "name": "Dreamina",
   "url": "https://dreamina.capcut.com/",
-  "tagline": "TikTok's AI image generator with video creation capabilities.",
-  "about": "Dreamina is TikTok's AI creative platform for generating images and videos for social content.",
+  "tagline": "CapCut’s AI creative suite for generating and editing images, videos and audio.",
+  "about": "Dreamina, from CapCut, generates images and short videos from text or images using several models, and includes tools for editing, avatars and audio.",
   "pros": [
-    "TikTok integration",
-    "Video generation",
-    "Free to use"
+    "Several image and video models in one place.",
+    "Daily free credits.",
+    "Easy to move work into CapCut."
   ],
   "cons": [
-    "Social focus",
-    "Terms of service",
-    "Platform lock-in"
+    "Free credits are limited.",
+    "Owned by ByteDance, which matters to some users."
   ],
   "capabilities": [
     "image-generation",

@@ -2,22 +2,18 @@
   "slug": "brainrot-js",
   "name": "brainrot.js",
   "url": "https://brainrotjs.com/",
-  "tagline": "Create viral brainrot videos instantly with AI. Generate funny celebrity dialogues, memes, and more. The ultimate brainrot maker for content creators.",
-  "about": "Create viral brainrot videos instantly with AI. Generate funny celebrity dialogues, memes, and more. The ultimate brainrot maker for content creators.",
+  "tagline": "Makes short meme videos with celebrity-style voices and AI-written dialogue.",
+  "about": "brainrot.js generates short-form \"brainrot\" videos: pick characters and a topic, and it writes a dialogue, voices it and renders a video for social media.",
   "pros": [
-    "Accelerates video creation.",
-    "Useful for voice and audio workflows.",
-    "Boosts developer productivity."
+    "Makes a finished short video from a topic.",
+    "Free to try."
   ],
   "cons": [
-    "Render times or credit limits may apply.",
-    "May need cleanup for artifacts.",
-    "Suggestions may need review."
+    "Made for meme content only.",
+    "Celebrity-style voices raise likeness and platform-rule questions."
   ],
   "capabilities": [
     "video-generation",
-    "writing",
-    "developer-api",
     "social-media"
   ],
   "pricing": "freemium",

@@ -5,14 +5,13 @@
   "tagline": "AI symptom checker and health assistant.",
   "about": "Buoy Health uses AI to help people understand their symptoms and find appropriate care with a conversational interface.",
   "pros": [
-    "Free to use",
-    "Easy conversation",
-    "Care navigation included"
+    "Free for patients.",
+    "Asks follow-up questions like a nurse would.",
+    "Suggests the right level of care."
   ],
   "cons": [
-    "Not a replacement for doctors",
-    "US-focused",
-    "Limited to common conditions"
+    "Not a diagnosis or a replacement for a doctor.",
+    "Care options are mostly US-based."
   ],
   "capabilities": [
     "health-fitness"

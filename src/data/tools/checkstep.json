@@ -2,24 +2,23 @@
   "slug": "checkstep",
   "name": "Checkstep",
   "url": "https://checkstep.com/",
-  "tagline": "AI content moderation platform with customizable policies and workflows.",
-  "about": "Checkstep provides customizable AI moderation with policy configuration and human-in-the-loop workflows.",
+  "tagline": "Content moderation for text, images, video and audio in 100+ languages, with human review queues.",
+  "about": "Checkstep screens user content against your own policies, routes borderline cases to human moderators and keeps the records platforms need under the EU Digital Services Act and UK Online Safety Act.",
   "pros": [
-    "Customizable policies",
-    "Human review",
-    "Workflow integration"
+    "Moderates text, images, video and audio.",
+    "Policies you configure, with human review for edge cases.",
+    "Reporting for DSA and Online Safety Act duties."
   ],
   "cons": [
-    "Enterprise focus",
-    "Setup complexity",
-    "Policy design needed"
+    "Built for platforms with user content, not small sites.",
+    "Pricing by quote."
   ],
   "capabilities": [
+    "responsible-ai",
     "industry-ops",
-    "writing",
     "automation"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

@@ -2,17 +2,15 @@
   "slug": "coefficient",
   "name": "Coefficient",
   "url": "https://coefficient.io/",
-  "tagline": "AI-powered tool that connects live data to Google Sheets with GPT analysis.",
+  "tagline": "Pulls live data from Salesforce, HubSpot, databases and 100+ sources into Google Sheets and Excel.",
   "about": "Coefficient brings live data from business tools into Google Sheets and adds GPT-powered analysis capabilities.",
   "pros": [
-    "Live data sync",
-    "Google Sheets native",
-    "AI analysis"
+    "Live, scheduled data in the spreadsheet you already use.",
+    "Works with Google Sheets and Excel.",
+    "AI helps write formulas and build charts."
   ],
   "cons": [
-    "Google Sheets only",
-    "Connection limits",
-    "Pricing per connection"
+    "Refresh limits and connectors depend on the plan."
   ],
   "capabilities": [
     "data-analysis",

@@ -2,22 +2,21 @@
   "slug": "agrivi",
   "name": "Agrivi",
   "url": "https://www.agrivi.com/",
-  "tagline": "Farm management software with AI-driven best practices and analytics for sustainable farming.",
-  "about": "Agrivi provides AI-powered farming recommendations based on crop types, weather conditions, and historical data.",
+  "tagline": "Farm management and analytics software for agri-food companies and their grower networks.",
+  "about": "Agrivi brings farm, crop and grower data into one platform so agri-food enterprises can plan production, track field work and follow compliance across many farms.",
   "pros": [
-    "Knowledge base included",
-    "Multi-crop support",
-    "Compliance tracking"
+    "Manages many farms and growers in one place.",
+    "Covers planning, field records and compliance tracking.",
+    "Used in more than 50 countries."
   ],
   "cons": [
-    "Takes time to set up for your farm.",
-    "Subscription only.",
-    "Some features need customisation."
+    "Built for agri-food businesses, not small hobby farms.",
+    "Pricing is by quote after a demo."
   ],
   "capabilities": [
     "industry-ops"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

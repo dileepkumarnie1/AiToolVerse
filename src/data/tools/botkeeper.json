@@ -2,22 +2,20 @@
   "slug": "botkeeper",
   "name": "Botkeeper",
   "url": "https://www.botkeeper.com/",
-  "tagline": "AI-powered bookkeeping for accounting firms and businesses.",
-  "about": "Botkeeper combines AI with human accountants to provide automated bookkeeping services for businesses and firms.",
+  "tagline": "Automated bookkeeping for accounting firms, combining software with accounting staff.",
+  "about": "Botkeeper automates transaction categorisation and reconciliation for accounting firms, backed by human accountants for review, so firms can take on more clients.",
   "pros": [
-    "AI + human hybrid",
-    "Scales well",
-    "Good for firms"
+    "Automates routine categorisation and reconciliation.",
+    "Human accountants review the work."
   ],
   "cons": [
-    "Premium pricing",
-    "Firm focus",
-    "Less for solo businesses"
+    "Sold to accounting firms, not small businesses directly.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "finance"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

@@ -2,17 +2,15 @@
   "slug": "coupa",
   "name": "Coupa",
   "url": "https://www.coupa.com/",
-  "tagline": "AI-powered business spend management platform with supply chain visibility.",
+  "tagline": "Business spend management: procurement, invoices, expenses and supplier management in one platform.",
   "about": "Coupa provides AI-powered spend management and supply chain visibility for enterprises to optimize procurement.",
   "pros": [
-    "Comprehensive platform",
-    "AI recommendations",
-    "Large ecosystem"
+    "Procurement, invoicing and expenses in one system.",
+    "Spend insights from a large customer network."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Complex implementation",
-    "Learning curve"
+    "Long implementation for large companies.",
+    "Priced for enterprises."
   ],
   "capabilities": [
     "industry-ops"

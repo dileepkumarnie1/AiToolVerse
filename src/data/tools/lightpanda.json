@@ -1,0 +1,27 @@
+{
+  "slug": "lightpanda",
+  "name": "Lightpanda",
+  "url": "https://lightpanda.io/",
+  "tagline": "Headless browser built from scratch for AI agents and automation, faster and lighter than headless Chrome.",
+  "about": "Lightpanda is a headless browser written in Zig for machines rather than people. It runs pages and JavaScript for scraping, testing and AI agents, and works with Puppeteer and Playwright through the Chrome DevTools Protocol.",
+  "pros": [
+    "Uses far less memory than headless Chrome.",
+    "Works with Puppeteer and Playwright scripts.",
+    "Open source."
+  ],
+  "cons": [
+    "Still in beta; some websites do not work yet.",
+    "No visible browser window; for code only."
+  ],
+  "capabilities": [
+    "browser",
+    "automation",
+    "developer-api"
+  ],
+  "pricing": "freemium",
+  "openSource": true,
+  "skillLevel": "advanced",
+  "popularity": 50,
+  "addedAt": "2026-01-01",
+  "source": "legacy"
+}

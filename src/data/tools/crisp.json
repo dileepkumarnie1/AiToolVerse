@@ -2,25 +2,21 @@
   "slug": "crisp",
   "name": "Crisp",
   "url": "https://www.crispthinking.com/",
-  "tagline": "AI-powered brand safety and content moderation for digital advertising.",
+  "tagline": "Brand safety and content risk detection for advertisers and online platforms.",
   "about": "Crisp provides contextual AI for brand safety in digital advertising, ensuring ads appear in safe environments.",
   "pros": [
-    "Brand safety focus",
-    "Contextual analysis",
-    "Ad tech integration"
+    "Flags harmful content around ads.",
+    "Contextual checks, not only keyword lists."
   ],
   "cons": [
-    "Advertising focus",
-    "Enterprise pricing",
-    "Specific use case"
+    "Built for advertisers and platforms, not individuals.",
+    "Pricing by quote."
   ],
   "capabilities": [
-    "industry-ops",
-    "writing",
-    "marketing-seo",
-    "responsible-ai"
+    "responsible-ai",
+    "marketing-seo"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

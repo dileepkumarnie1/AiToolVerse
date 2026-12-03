@@ -1,24 +1,19 @@
 {
   "slug": "deeplake",
-  "name": "deeplake",
+  "name": "Deep Lake",
   "url": "https://activeloop.ai/",
-  "tagline": "Activeloop&#x27;s AI data analyst is for teams that work with complex, unstructured data. Search, index, and retrieve text, images, video, and audio in one place.",
-  "about": "Activeloop&#x27;s AI data analyst is for teams that work with complex, unstructured data. Search, index, and retrieve text, images, video, and audio in one place.",
+  "tagline": "Database for AI agents and apps that stores and searches text, images, video and audio.",
+  "about": "Deep Lake, from Activeloop, stores multimodal data with embeddings and lets you search and stream it to models and agents. It started as an open-source data format for deep learning.",
   "pros": [
-    "Generates visuals quickly.",
-    "Accelerates video creation.",
-    "Useful for voice and audio workflows."
+    "Stores and searches many data types together.",
+    "Streams data straight to training and agents."
   ],
   "cons": [
-    "Quality varies by prompt.",
-    "Render times or credit limits may apply.",
-    "May need cleanup for artifacts."
+    "For engineering teams; requires code."
   ],
   "capabilities": [
-    "image-generation",
-    "video-generation",
     "developer-api",
-    "research-search"
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": false,

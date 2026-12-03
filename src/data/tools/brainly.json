@@ -2,17 +2,15 @@
   "slug": "brainly",
   "name": "Brainly",
   "url": "https://brainly.com/",
-  "tagline": "AI-powered homework help platform with community answers and explanations.",
+  "tagline": "Homework help with community answers and AI step-by-step explanations across school subjects.",
   "about": "Brainly combines AI-generated explanations with community answers to help students with homework across subjects.",
   "pros": [
-    "Wide subject coverage",
-    "Community answers",
-    "AI explanations"
+    "Covers most school subjects.",
+    "Answers from both students and AI explanations."
   ],
   "cons": [
-    "Answer quality varies",
-    "Subscription for full access",
-    "Ads in free tier"
+    "Community answers can be wrong.",
+    "Ads and limits on the free plan."
   ],
   "capabilities": [
     "education-tutor"

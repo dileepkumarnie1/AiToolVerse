@@ -2,18 +2,16 @@
   "slug": "cinc",
   "name": "CINC",
   "url": "https://www.cincpro.com/",
-  "tagline": "AI-powered lead generation and CRM for real estate",
+  "tagline": "Lead generation and CRM for real estate agents and teams, with automated follow-up.",
   "about": "CINC (Commissions Inc) provides AI-powered lead generation, scoring, nurturing, and CRM features specifically for real estate professionals. It integrates MLS listings and personalizes property recommendations to improve conversion rates.",
   "pros": [
-    "Excellent lead generation tools",
-    "Automated follow-up campaigns",
-    "MLS integration",
-    "Personalized property matching"
+    "Generates buyer and seller leads through its own ads.",
+    "Automated text and email follow-up.",
+    "IDX website with MLS listings."
   ],
   "cons": [
-    "Requires monthly subscription",
-    "Learning curve for new users",
-    "Best suited for active real estate professionals"
+    "Monthly cost on top of ad spend.",
+    "Best for active teams with time to work leads."
   ],
   "capabilities": [
     "real-estate",

@@ -1,18 +1,16 @@
 {
   "slug": "chorus-ai",
-  "name": "Chorus.ai",
+  "name": "Chorus",
   "url": "https://www.chorus.ai/",
-  "tagline": "Conversation intelligence for sales teams.",
-  "about": "Chorus.ai (now ZoomInfo) captures and analyzes sales conversations to provide coaching, deal intelligence, and market insights.",
+  "tagline": "Records and analyses sales calls for coaching and deal insight; part of ZoomInfo.",
+  "about": "Chorus records sales calls and meetings, transcribes them and highlights topics, competitors and next steps so managers can coach reps and track deals. ZoomInfo owns it.",
   "pros": [
-    "Deep conversation analysis",
-    "Deal insights",
-    "Team performance tracking"
+    "Searchable recordings of every sales call.",
+    "Coaching and deal insights from real conversations."
   ],
   "cons": [
-    "Expensive",
-    "Requires adoption across team",
-    "Part of ZoomInfo now"
+    "Sold within ZoomInfo’s platform.",
+    "Only pays off when the whole team uses it."
   ],
   "capabilities": [
     "sales-crm",

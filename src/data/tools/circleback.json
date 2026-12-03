@@ -2,18 +2,16 @@
   "slug": "circleback",
   "name": "Circleback",
   "url": "https://www.circleback.ai/",
-  "tagline": "Premium AI meeting assistant with exceptional summarization and integration with Slack, Notion, and CRMs.",
-  "about": "Circleback offers premium AI meeting assistance with highly accurate summaries, speaker recognition, and deep integrations with popular tools like Slack, Notion, HubSpot, and Salesforce. It's designed for teams wanting automated meeting memory.",
+  "tagline": "Records virtual and in-person meetings and writes notes, action items and searchable team knowledge.",
+  "about": "Circleback joins or records your meetings, transcribes them in 100+ languages and writes notes and action items. It can send them to Slack, Notion, HubSpot or Salesforce automatically.",
   "pros": [
-    "Highly accurate summaries and action items",
-    "Excellent speaker recognition",
-    "Deep workflow integrations",
-    "Automated note sharing"
+    "Detailed notes and action items.",
+    "Works for in-person meetings as well as calls.",
+    "Sends notes to Slack, Notion and CRMs."
   ],
   "cons": [
-    "Premium pricing",
-    "May be expensive for small teams",
-    "Requires integration setup"
+    "No permanent free plan.",
+    "Integrations take some setup."
   ],
   "capabilities": [
     "meeting-notes",

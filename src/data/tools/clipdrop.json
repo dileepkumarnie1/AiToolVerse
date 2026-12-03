@@ -2,21 +2,20 @@
   "slug": "clipdrop",
   "name": "Clipdrop",
   "url": "https://clipdrop.co/",
-  "tagline": "AI-powered image enhancement and background removal.",
+  "tagline": "Web image tools for removing backgrounds, cleaning up photos, upscaling and relighting.",
   "about": "Clipdrop provides tools for background removal, relighting, upscaling, and more using AI.",
   "pros": [
-    "Fast and accurate.",
-    "Multiple enhancement tools.",
-    "Free tier available."
+    "Fast background removal and object clean-up.",
+    "Several image tools in one place.",
+    "Free to try."
   ],
   "cons": [
-    "Credits for heavy use.",
-    "Some features paid.",
-    "Web-based only."
+    "Watermarks and limits on the free plan.",
+    "Web only."
   ],
   "capabilities": [
-    "image-generation",
-    "video-editing"
+    "photo-editing",
+    "image-generation"
   ],
   "pricing": "freemium",
   "openSource": false,

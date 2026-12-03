@@ -2,23 +2,22 @@
   "slug": "botpress",
   "name": "Botpress",
   "url": "https://botpress.com/",
-  "tagline": "Open-source chatbot builder with visual flow editor and GPT integration.",
-  "about": "Botpress is an open-source platform for building AI chatbots with a visual editor and native LLM integration.",
+  "tagline": "Platform for building AI agents for customer support that answer, resolve tickets and act in your systems.",
+  "about": "Botpress is a builder for AI support agents. You design flows visually, connect a knowledge base and your systems, and deploy to the web, WhatsApp, Slack and other channels.",
   "pros": [
-    "Open source option",
-    "Visual builder",
-    "GPT integration"
+    "Visual flow builder plus code where you need it.",
+    "Many channel and system integrations.",
+    "No per-seat cost; pay for usage."
   ],
   "cons": [
-    "Learning curve",
-    "Self-hosting complexity",
-    "Enterprise features paid"
+    "Complex flows take time to design and test.",
+    "Usage costs grow with message volume."
   ],
   "capabilities": [
     "customer-support",
     "chat-assistant"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,

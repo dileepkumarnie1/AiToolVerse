@@ -2,17 +2,16 @@
   "slug": "colossyan",
   "name": "Colossyan",
   "url": "https://www.colossyan.com/",
-  "tagline": "AI video platform for creating learning and development videos with AI presenters.",
-  "about": "Colossyan specializes in creating AI-generated training videos with diverse AI presenters for corporate learning.",
+  "tagline": "Turns a PDF, deck or process document into a training video with AI presenters, in 120+ languages.",
+  "about": "Colossyan is a video tool for learning and development teams. It drafts a training video from your documents, presents it with AI avatars, adds quizzes and branching, and translates it.",
   "pros": [
-    "L&D focused",
-    "Diverse avatars",
-    "Translation features"
+    "Drafts training videos from existing documents.",
+    "Quizzes and branching scenarios inside videos.",
+    "Translation into 120+ languages."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Specific use case",
-    "Limited creativity"
+    "Avatar delivery is less natural for marketing video.",
+    "Most features need a paid plan."
   ],
   "capabilities": [
     "video-generation",

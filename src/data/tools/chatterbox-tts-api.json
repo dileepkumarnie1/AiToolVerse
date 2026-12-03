@@ -1,22 +1,19 @@
 {
   "slug": "chatterbox-tts-api",
-  "name": "chatterbox-tts-api",
+  "name": "Chatterbox TTS API",
   "url": "https://chatterboxtts.com/",
-  "tagline": "Local, OpenAI-compatible text-to-speech (TTS) API using Chatterbox, enabling users to generate voice cloned speech anywhere the OpenAI API is used (e.g. Open WebUI, AnythingLLM, etc.) with multilingual support.",
-  "about": "Local, OpenAI-compatible text-to-speech (TTS) API using Chatterbox, enabling users to generate voice cloned speech anywhere the OpenAI API is used (e.g. Open WebUI, AnythingLLM, etc.) with multilingual support.",
+  "tagline": "Local, OpenAI-compatible text-to-speech server built on the Chatterbox model, with voice cloning.",
+  "about": "Chatterbox TTS API wraps the open Chatterbox speech model in an OpenAI-compatible endpoint, so apps such as Open WebUI or AnythingLLM can use cloned, multilingual voices on your own hardware.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Generates visuals quickly.",
-    "Useful for voice and audio workflows."
+    "Drop-in replacement for the OpenAI speech endpoint.",
+    "Runs locally, so text never leaves your machine.",
+    "Voice cloning from a short sample."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Quality varies by prompt.",
-    "May need cleanup for artifacts."
+    "Needs your own hardware, ideally a GPU.",
+    "Setup requires the command line."
   ],
   "capabilities": [
-    "music-generation",
-    "chat-assistant",
     "voice-tts",
     "developer-api"
   ],

@@ -1,18 +1,16 @@
 {
   "slug": "docusign-ai",
-  "name": "DocuSign AI",
+  "name": "Docusign IAM",
   "url": "https://www.docusign.com/",
-  "tagline": "AI-powered electronic signature platform with intelligent document analysis and workflow automation.",
-  "about": "DocuSign uses AI to streamline agreement processes, automatically extracting key terms, detecting anomalies, and suggesting next steps in contract workflows.",
+  "tagline": "E-signature and agreement management, with AI that finds key terms and dates across your contracts.",
+  "about": "Docusign’s agreement platform covers creating, signing and managing contracts. Its AI features extract terms, dates and obligations from signed agreements so you can search and track them.",
   "pros": [
-    "Industry-leading e-signature solution",
-    "Intelligent contract analysis",
-    "Extensive integrations"
+    "The most widely used e-signature service.",
+    "Finds renewal dates and terms across agreements.",
+    "Many integrations."
   ],
   "cons": [
-    "Premium pricing for advanced features",
-    "Learning curve for complex workflows",
-    "Can be overkill for simple use cases"
+    "AI features need the higher-priced plans."
   ],
   "capabilities": [
     "notes-knowledge",

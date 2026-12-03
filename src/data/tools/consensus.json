@@ -2,7 +2,7 @@
   "slug": "consensus",
   "name": "Consensus",
   "url": "https://consensus.app/",
-  "tagline": "An AI-powered search engine for finding evidence-based answers in research.",
+  "tagline": "Search engine that answers questions from peer-reviewed research, with citations to the papers.",
   "about": "Consensus is a search engine that uses AI to find and synthesize findings directly from scientific research. It's designed to provide evidence-based answers to questions by showing you what the published literature says.",
   "pros": [
     "Provides direct access to findings from scientific papers.",

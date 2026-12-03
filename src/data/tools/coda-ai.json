@@ -2,17 +2,16 @@
   "slug": "coda-ai",
   "name": "Coda AI",
   "url": "https://coda.io/product/ai",
-  "tagline": "AI features in Coda for document automation and intelligent assistance.",
+  "tagline": "AI assistant inside Coda docs that writes, summarises, fills tables and takes actions for your team.",
   "about": "Coda AI adds intelligent features to Coda docs including writing assistance, summarization, and data analysis.",
   "pros": [
-    "Integrated in docs",
-    "Automation",
-    "Versatile"
+    "Works on your docs and tables in place.",
+    "Can fill columns and run actions across rows.",
+    "Included free for doc makers."
   ],
   "cons": [
-    "Coda-specific",
-    "Learning curve",
-    "Subscription for AI"
+    "Only useful if your team works in Coda.",
+    "Coda’s docs-as-apps model takes time to learn."
   ],
   "capabilities": [
     "notes-knowledge",

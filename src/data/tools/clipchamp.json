@@ -2,21 +2,20 @@
   "slug": "clipchamp",
   "name": "Clipchamp",
   "url": "https://clipchamp.com/",
-  "tagline": "Microsoft's free online video editor with AI-powered features and templates.",
+  "tagline": "Microsoft’s free video editor for the browser and Windows, with templates, captions and AI voiceover.",
   "about": "Clipchamp is Microsoft's free video editor with AI features including text-to-speech, auto-captions, and smart templates.",
   "pros": [
-    "Free with Microsoft account",
-    "AI text-to-speech",
-    "Good templates"
+    "Free plan exports up to 1080p without watermark.",
+    "Auto-captions and text-to-speech voiceover.",
+    "Built into Windows."
   ],
   "cons": [
-    "Export quality limits",
-    "Requires Microsoft account",
-    "Limited advanced features"
+    "Needs a Microsoft account.",
+    "Basic next to professional editors."
   ],
   "capabilities": [
-    "video-generation",
-    "video-editing"
+    "video-editing",
+    "voice-tts"
   ],
   "pricing": "free",
   "openSource": false,

@@ -2,17 +2,15 @@
   "slug": "crypto-com-ai",
   "name": "Crypto.com AI",
   "url": "https://crypto.com/",
-  "tagline": "AI-powered cryptocurrency trading insights.",
+  "tagline": "Crypto exchange app with an AI assistant for market questions and portfolio insights.",
   "about": "Crypto.com integrates AI for market analysis, trading signals, and portfolio insights within their cryptocurrency exchange platform.",
   "pros": [
-    "Integrated with exchange",
-    "Market insights",
-    "Multiple crypto assets"
+    "Assistant built into the exchange app.",
+    "Covers hundreds of cryptocurrencies."
   ],
   "cons": [
-    "Requires Crypto.com account",
-    "AI features limited",
-    "Trading risks"
+    "Only useful with a Crypto.com account.",
+    "Crypto trading carries real risk of loss."
   ],
   "capabilities": [
     "finance"

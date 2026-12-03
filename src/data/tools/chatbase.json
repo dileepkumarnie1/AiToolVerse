@@ -2,17 +2,16 @@
   "slug": "chatbase",
   "name": "Chatbase",
   "url": "https://www.chatbase.co/",
-  "tagline": "Build custom ChatGPT-like chatbots trained on your own data.",
-  "about": "Chatbase lets you create custom AI chatbots trained on your documents, websites, or knowledge base.",
+  "tagline": "Builds AI agents for customer service and sales, trained on your website and documents.",
+  "about": "Chatbase turns your website, files and help docs into an AI agent you can embed on your site or connect to channels such as WhatsApp and Slack. Agents can also take actions in connected tools.",
   "pros": [
-    "Easy data training",
-    "Quick setup",
-    "Embeddable"
+    "Quick setup from a URL or uploaded files.",
+    "Embeds on any website.",
+    "Connects to common support and messaging tools."
   ],
   "cons": [
-    "Limited customization",
-    "Pricing for volume",
-    "GPT-dependent"
+    "Message credits run out quickly on busy sites.",
+    "Answers depend on the quality of your source content."
   ],
   "capabilities": [
     "customer-support",

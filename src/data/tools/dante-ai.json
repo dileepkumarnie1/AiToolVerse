@@ -2,23 +2,18 @@
   "slug": "dante-ai",
   "name": "Dante AI",
   "url": "https://dante-ai.com/",
-  "tagline": "Create AI chatbots trained on your data with no coding required.",
+  "tagline": "Builds AI chatbots trained on your documents and website, without coding.",
   "about": "Dante AI enables anyone to create custom AI chatbots trained on their documents and data without coding.",
   "pros": [
-    "No coding",
-    "Easy data upload",
-    "Multi-language"
+    "Upload files or a site and get a working chatbot.",
+    "Embeds on websites and messaging channels."
   ],
   "cons": [
-    "Limited customization",
-    "Subscription required",
-    "Quality varies"
+    "Fewer customisation options than developer platforms."
   ],
   "capabilities": [
     "customer-support",
-    "chat-assistant",
-    "code-assistant",
-    "app-builder"
+    "chat-assistant"
   ],
   "pricing": "freemium",
   "openSource": false,

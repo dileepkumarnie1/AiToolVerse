@@ -2,17 +2,16 @@
   "slug": "contentstudio",
   "name": "ContentStudio",
   "url": "https://contentstudio.io/",
-  "tagline": "AI-powered content marketing and social media management platform.",
-  "about": "ContentStudio combines content discovery, AI writing, and social management for content marketing teams.",
+  "tagline": "Social media manager that plans, writes and schedules posts across networks in your brand voice.",
+  "about": "ContentStudio plans, writes and publishes posts across social networks and blogs. It learns your brand voice, suggests content and reports on what performs best.",
   "pros": [
-    "Content discovery",
-    "AI writing",
-    "Good pricing"
+    "Publishing to all major social networks.",
+    "Writes posts in your brand voice.",
+    "Content discovery and analytics included."
   ],
   "cons": [
-    "Interface can be busy",
-    "AI quality varies",
-    "Learning curve"
+    "Busy interface with many features.",
+    "AI drafts still need editing."
   ],
   "capabilities": [
     "social-media",

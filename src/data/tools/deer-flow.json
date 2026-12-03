@@ -1,23 +1,19 @@
 {
   "slug": "deer-flow",
-  "name": "deer-flow",
+  "name": "DeerFlow",
   "url": "https://deerflow.tech/",
-  "tagline": "Deep Exploration and Efficient Research, an AI tool that combines language models with specialized tools for research tasks.",
-  "about": "Deep Exploration and Efficient Research, an AI tool that combines language models with specialized tools for research tasks.",
+  "tagline": "Open-source agent framework from ByteDance for deep research and long multi-step tasks.",
+  "about": "DeerFlow is built on LangChain and LangGraph. It coordinates agents that search the web, run code and write reports, and you run it yourself with your own model keys.",
   "pros": [
-    "Open source and extensible.",
-    "Generates visuals quickly.",
-    "Great for research and discovery."
+    "Research agents that cite sources and write reports.",
+    "Free and open source."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Quality varies by prompt.",
-    "Coverage and speed can vary."
+    "Needs setup, model keys and Python."
   ],
   "capabilities": [
-    "chat-assistant",
+    "agents",
     "research-search",
-    "graphic-design",
     "developer-api"
   ],
   "pricing": "free",

@@ -2,17 +2,15 @@
   "slug": "designs-ai",
   "name": "Designs.ai",
   "url": "https://designs.ai/",
-  "tagline": "AI-powered creative platform for logos, videos, mockups, and more.",
+  "tagline": "Creative suite that turns one brief into on-brand images, video, copy, logos and slides.",
   "about": "Designs.ai offers multiple AI design tools for creating logos, videos, mockups, and marketing materials.",
   "pros": [
-    "Multiple tools",
-    "All-in-one",
-    "Quick creation"
+    "Many content types from one brief.",
+    "Logo maker and brand kit included."
   ],
   "cons": [
-    "Subscription required",
-    "Quality varies",
-    "Template-based"
+    "Results vary between tools in the suite.",
+    "Most output needs a paid plan."
   ],
   "capabilities": [
     "graphic-design",

@@ -2,21 +2,19 @@
   "slug": "coohom",
   "name": "Coohom",
   "url": "https://www.coohom.com/",
-  "tagline": "3D interior design platform with AI-powered rendering and furniture placement.",
+  "tagline": "Online floor planner and 3D interior designer with fast photorealistic renders.",
   "about": "Coohom provides professional-grade 3D interior design with AI-accelerated rendering and furniture library.",
   "pros": [
-    "Professional quality",
-    "Fast rendering",
-    "Large catalog"
+    "Free 2D and 3D floor plans online.",
+    "Large catalogue of furniture models.",
+    "Quick photorealistic renders."
   ],
   "cons": [
-    "Learning curve",
-    "Subscription pricing",
-    "Complex for beginners"
+    "Pro features and high-resolution renders cost extra.",
+    "Takes practice to use well."
   ],
   "capabilities": [
     "interior-design",
-    "graphic-design",
     "gaming-3d"
   ],
   "pricing": "freemium",

@@ -2,24 +2,21 @@
   "slug": "blackbox-ai",
   "name": "Blackbox AI",
   "url": "https://www.blackbox.ai/",
-  "tagline": "AI code search and autocomplete for developers.",
-  "about": "Blackbox AI provides code search, autocomplete, and code generation for multiple languages.",
+  "tagline": "Secure AI infrastructure: encrypted inference, model training and security agents for GPU machines.",
+  "about": "Blackbox now sells infrastructure for running and training models privately. Prompts stay encrypted to the GPU, security agents scan the machines models run on, and training agents improve models against your own benchmarks.",
   "pros": [
-    "Fast code search.",
-    "Supports many languages.",
-    "Free tier available."
+    "Prompts are encrypted from your app to the GPU.",
+    "Covers both training and inference."
   ],
   "cons": [
-    "Premium for advanced features.",
-    "Not always accurate.",
-    "Limited IDE integrations."
+    "Infrastructure for engineering teams, not a coding assistant for individuals any more.",
+    "Sales-led: pricing through a demo."
   ],
   "capabilities": [
-    "code-assistant",
-    "chat-assistant",
-    "developer-api"
+    "developer-api",
+    "cybersecurity"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,

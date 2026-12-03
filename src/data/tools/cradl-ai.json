@@ -2,22 +2,19 @@
   "slug": "cradl-ai",
   "name": "Cradl AI",
   "url": "https://www.cradl.ai/",
-  "tagline": "Build and train custom document parsing models without coding expertise.",
+  "tagline": "Extracts data from documents for automation teams, sending only uncertain values to human review.",
   "about": "Cradl AI enables teams to create custom document extraction models through a user-friendly interface for unique document types.",
   "pros": [
-    "No coding required",
-    "Custom model training",
-    "Quick deployment"
+    "Learns from each correction.",
+    "Human review only for values it is unsure of.",
+    "Connects to automation platforms."
   ],
   "cons": [
-    "Requires training data",
-    "Advanced features need technical knowledge",
-    "Newer platform"
+    "Needs sample documents to train on."
   ],
   "capabilities": [
-    "notes-knowledge",
-    "code-assistant",
-    "app-builder"
+    "automation",
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": false,

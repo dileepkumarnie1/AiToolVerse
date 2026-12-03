@@ -2,17 +2,16 @@
   "slug": "datarobot",
   "name": "DataRobot",
   "url": "https://www.datarobot.com/",
-  "tagline": "Enterprise AI platform for automated machine learning.",
+  "tagline": "Enterprise platform for building, deploying and monitoring machine-learning and generative AI apps.",
   "about": "DataRobot provides an end-to-end platform for building, deploying, and maintaining AI models with automated machine learning.",
   "pros": [
-    "Comprehensive AutoML platform",
-    "Enterprise-grade features",
-    "Model deployment included"
+    "AutoML builds and compares many models for you.",
+    "Deployment and monitoring included.",
+    "Governance features for regulated industries."
   ],
   "cons": [
-    "Very expensive",
-    "Complex setup",
-    "Requires data science knowledge"
+    "Priced for large enterprises.",
+    "Needs data science skills to use well."
   ],
   "capabilities": [
     "data-analysis",

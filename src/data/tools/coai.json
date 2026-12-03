@@ -1,14 +1,21 @@
 {
   "slug": "coai",
-  "name": "coai",
+  "name": "CoAI",
   "url": "https://coai.dev/",
-  "tagline": "🚀 Next Generation AI One-Stop Internationalization Solution. 🚀 下一代 AI 一站式 B/C 端解决方案，支持 OpenAI，Midjourney，Claude，讯飞星火，Stable Diffusion，DALL·E，ChatGLM，通义千问，腾讯混元，360 智脑，百川 AI，火山方舟，新必应，Gemini，Moonshot…",
-  "about": "🚀 Next Generation AI One-Stop Internationalization Solution. 🚀 下一代 AI 一站式 B/C 端解决方案，支持 OpenAI，Midjourney，Claude，讯飞星火，Stable Diffusion，DALL·E，ChatGLM，通义千问，腾讯混元，360 智脑，百川 AI，火山方舟，新必应，Gemini，Moonshot 等模型，支持对话分享，自定义预设，云端同步，模型市场，支持弹性计费和订阅计划模式，支持图片解析，支持联网搜索，支持模型缓存，丰富美观的后台管理与仪表盘数据统计。",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source platform for running your own AI chat service across 35+ model providers, with billing.",
+  "about": "CoAI is a self-hosted LLM gateway and chat app. It connects many model providers behind one interface and adds user accounts, subscriptions, usage billing and an admin dashboard.",
+  "pros": [
+    "Connects 35+ model providers.",
+    "Built-in user management and billing.",
+    "Open source and self-hosted."
+  ],
+  "cons": [
+    "You run and maintain the server.",
+    "Much of the community is Chinese-speaking."
+  ],
   "capabilities": [
-    "image-generation",
-    "chat-assistant"
+    "chat-assistant",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

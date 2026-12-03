@@ -2,23 +2,21 @@
   "slug": "donotpay",
   "name": "DoNotPay",
   "url": "https://donotpay.com/",
-  "tagline": "AI-powered consumer legal assistance and automation.",
+  "tagline": "Consumer app for routine disputes: parking ticket appeals, cancelling free trials and small claims.",
   "about": "DoNotPay automates consumer legal tasks like ticket appeals, refunds, and small claims with AI-powered form generation and negotiation.",
   "pros": [
-    "Affordable",
-    "Many use cases",
-    "Easy to use"
+    "Handles many small consumer chores.",
+    "Templates for letters and claims."
   ],
   "cons": [
-    "Limited to certain jurisdictions",
-    "Not for complex legal issues",
-    "Effectiveness varies"
+    "Not a lawyer; unsuitable for serious legal problems.",
+    "Needs a paid subscription for any task."
   ],
   "capabilities": [
     "legal",
     "automation"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

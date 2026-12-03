@@ -5,14 +5,13 @@
   "tagline": "Visual tool to find and explore academic papers.",
   "about": "Connected Papers creates visual graphs of related academic papers to help researchers explore literature and find relevant work.",
   "pros": [
-    "Beautiful visualizations",
-    "Helps discover related papers",
-    "Easy to use"
+    "Shows related papers as a visual graph.",
+    "Finds prior and derivative works of a paper.",
+    "Simple to start from one known paper."
   ],
   "cons": [
-    "Limited searches in free tier",
-    "Requires registration",
-    "Not comprehensive"
+    "A few graphs a month on the free plan.",
+    "Coverage depends on the Semantic Scholar database."
   ],
   "capabilities": [
     "research-search",

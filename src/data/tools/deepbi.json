@@ -2,17 +2,22 @@
   "slug": "deepbi",
   "name": "DeepBI",
   "url": "https://www.deepbi.com/",
-  "tagline": "LLM based data scientist, AI native data application. AI-driven infinite thinking redefines BI.",
-  "about": "LLM based data scientist, AI native data application. AI-driven infinite thinking redefines BI.",
-  "pros": [],
-  "cons": [],
-  "capabilities": [
-    "data-analysis",
-    "science"
+  "tagline": "Amazon advertising tool that manages and optimises PPC campaigns for sellers.",
+  "about": "DeepBI helps Amazon sellers improve listings, manage sponsored-product ads with AI and cut wasted ad spend. It was earlier an open-source BI project; the company now focuses on Amazon ads.",
+  "pros": [
+    "Manages Amazon PPC bids and keywords automatically.",
+    "Aims to lower ACOS and wasted spend."
   ],
-  "pricing": "free",
-  "openSource": true,
-  "skillLevel": "advanced",
+  "cons": [
+    "Amazon sellers only."
+  ],
+  "capabilities": [
+    "ecommerce",
+    "marketing-seo"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

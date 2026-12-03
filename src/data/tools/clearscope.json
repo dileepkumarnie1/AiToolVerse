@@ -2,17 +2,16 @@
   "slug": "clearscope",
   "name": "Clearscope",
   "url": "https://www.clearscope.io/",
-  "tagline": "AI content optimization platform for creating high-ranking SEO content.",
-  "about": "Clearscope uses AI to help content teams create content that ranks, with keyword recommendations and content grading.",
+  "tagline": "SEO content tool: research what people search for, write optimised pages and track rankings.",
+  "about": "Clearscope suggests the terms and questions a page should cover, grades drafts against top-ranking pages, and monitors how pages rank in Google and are mentioned by AI search.",
   "pros": [
-    "Enterprise-grade",
-    "Clean interface",
-    "Good recommendations"
+    "Clear grades and term suggestions while you write.",
+    "Integrates with Google Docs and WordPress.",
+    "Tracks visibility in AI answers as well as Google."
   ],
   "cons": [
-    "Expensive",
-    "Enterprise focus",
-    "Limited free trial"
+    "Expensive for solo writers.",
+    "Doesn’t write the content for you."
   ],
   "capabilities": [
     "marketing-seo",

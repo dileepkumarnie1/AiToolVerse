@@ -3,17 +3,15 @@
   "name": "Aidoc",
   "url": "https://www.aidoc.com/",
   "tagline": "Medical imaging AI that flags urgent findings in CT, MRI and X-ray scans for radiologists.",
-  "about": "Aidoc provides FDA-cleared AI-powered radiology solutions for medical imaging that flags urgent findings in CT scans, MRI, and X-rays. It integrates directly with PACS and helps radiologists detect anomalies quickly, cutting image interpretation time and reducing missed diagnoses.",
+  "about": "Aidoc provides FDA-cleared AI that reads CT, MRI and X-ray images and flags urgent findings, such as bleeds or clots, so radiologists see them first. It plugs into hospital imaging systems.",
   "pros": [
-    "FDA-cleared for medical use",
-    "Reduces diagnostic errors",
-    "Speeds up radiology workflows",
-    "Supports multiple imaging modalities"
+    "FDA-cleared algorithms for several urgent findings.",
+    "Works inside existing radiology systems (PACS).",
+    "Puts critical cases at the top of the reading list."
   ],
   "cons": [
-    "Requires PACS integration",
-    "Premium pricing",
-    "Focused on radiology only"
+    "Sold to hospitals and health systems only.",
+    "Needs IT integration before it is useful."
   ],
   "capabilities": [
     "health-fitness"

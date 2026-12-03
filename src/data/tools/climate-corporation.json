@@ -1,18 +1,16 @@
 {
   "slug": "climate-corporation",
-  "name": "Climate Corporation",
+  "name": "Climate FieldView",
   "url": "https://climate.com/",
-  "tagline": "Digital agriculture platform with AI-driven insights for optimizing farm operations.",
-  "about": "Climate Corporation uses AI and satellite data to provide farmers with insights on planting, fertilizing, and protecting crops.",
+  "tagline": "Digital farming app that maps fields and analyses planting, spraying and yield data.",
+  "about": "Climate FieldView, from Bayer, collects data from farm equipment and satellite imagery so growers can see field variation, compare hybrids and plan seeding and fertiliser.",
   "pros": [
-    "Data-driven recommendations",
-    "Climate analysis",
-    "Integrates with equipment"
+    "Pulls data straight from planters and combines.",
+    "Field maps from satellite imagery."
   ],
   "cons": [
-    "Bayer/Monsanto ownership concerns",
-    "Learning curve",
-    "Primarily for large farms"
+    "Owned by Bayer, which some growers are wary of.",
+    "Best value on larger farms."
   ],
   "capabilities": [
     "industry-ops"

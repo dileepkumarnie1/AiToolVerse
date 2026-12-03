@@ -2,24 +2,22 @@
   "slug": "cogram",
   "name": "Cogram",
   "url": "https://www.cogram.com/",
-  "tagline": "AI meeting assistant that takes notes and tracks action items automatically.",
-  "about": "Cogram automatically takes notes during meetings, identifies action items, and integrates with your tools.",
+  "tagline": "Assistant for architecture and engineering firms: files project email, writes minutes and tracks RFIs.",
+  "about": "Cogram works on project communication for architecture, engineering and construction teams. It files email to projects, writes meeting minutes and field reports, and keeps track of RFIs and submittals.",
   "pros": [
-    "Automatic notes",
-    "Action tracking",
-    "CRM integration"
+    "Built around AEC project workflows.",
+    "Meeting minutes and field reports from recordings.",
+    "Keeps RFIs and submittals tracked."
   ],
   "cons": [
-    "Meeting focus only",
-    "Subscription pricing",
-    "Integration setup"
+    "Only for architecture, engineering and construction firms."
   ],
   "capabilities": [
     "meeting-notes",
-    "notes-knowledge",
-    "automation"
+    "email",
+    "industry-ops"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
