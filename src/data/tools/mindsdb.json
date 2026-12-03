@@ -1,26 +1,24 @@
 {
   "slug": "mindsdb",
-  "name": "mindsdb",
+  "name": "MindsHub",
   "url": "https://mindshub.ai/",
-  "tagline": "MindsDB enables humans, AI agents, and applications to get highly accurate answers across disparate data sources and types.",
+  "tagline": "One API for leading AI models plus agents you can delegate work to, with team spending controls (formerly MindsDB).",
   "about": "MindsDB enables humans, AI agents, and applications to get highly accurate answers across disparate data sources and types.",
   "pros": [
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "Many models through one API.",
+    "Team access and spending controls."
   ],
   "cons": [
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "A newer product after the MindsDB rebrand."
   ],
   "capabilities": [
-    "research-search",
-    "graphic-design",
     "developer-api",
-    "automation"
+    "agents",
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

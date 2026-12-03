@@ -2,22 +2,18 @@
   "slug": "planner-5d",
   "name": "Planner 5D",
   "url": "https://planner5d.com/",
-  "tagline": "AI-enhanced home design app for creating floor plans and 3D room visualizations.",
+  "tagline": "Home design app for 2D floor plans and 3D room designs, on web and mobile.",
   "about": "Planner 5D combines AI with 3D design tools to help users create floor plans and visualize home interiors.",
   "pros": [
-    "Floor plan creation",
-    "3D visualization",
-    "Large library"
+    "Easy floor plans for non-designers.",
+    "Large furniture catalogue.",
+    "Realistic renders."
   ],
   "cons": [
-    "Premium for full features",
-    "Learning curve",
-    "Catalog limits"
+    "Most catalogue items need a paid plan."
   ],
   "capabilities": [
     "interior-design",
-    "graphic-design",
-    "scheduling",
     "gaming-3d"
   ],
   "pricing": "freemium",

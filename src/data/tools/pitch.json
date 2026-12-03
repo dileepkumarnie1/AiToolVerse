@@ -2,17 +2,15 @@
   "slug": "pitch",
   "name": "Pitch",
   "url": "https://pitch.com/",
-  "tagline": "Collaborative presentation software with AI-powered design assistance.",
+  "tagline": "Collaborative presentation software for teams, with templates, live editing and analytics on shared decks.",
   "about": "Pitch combines collaborative presentation creation with AI design assistance for modern teams.",
   "pros": [
-    "Beautiful design",
-    "Real-time collaboration",
-    "Good templates"
+    "Polished templates.",
+    "Real-time collaboration and comments.",
+    "See who viewed shared decks."
   ],
   "cons": [
-    "Learning curve",
-    "Limited AI depth",
-    "Subscription pricing"
+    "Fewer animation options than PowerPoint."
   ],
   "capabilities": [
     "presentations",

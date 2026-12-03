@@ -2,12 +2,12 @@
   "slug": "promptfoo",
   "name": "promptfoo",
   "url": "https://www.promptfoo.dev/",
-  "tagline": "Test prompts and guardrails locally and in CI.",
+  "tagline": "Open-source tool for testing prompts, models and AI security (red teaming) locally and in CI.",
   "about": "Define eval datasets and run regressions to keep prompts reliable.",
   "pros": [
-    "Great for CI.",
-    "Model‑agnostic.",
-    "Lightweight."
+    "Runs in CI to catch prompt regressions.",
+    "Red-teaming tests for AI security.",
+    "Works with any model."
   ],
   "cons": [
     "Requires crafting datasets.",

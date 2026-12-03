@@ -2,20 +2,20 @@
   "slug": "nous-hermes",
   "name": "Nous Hermes",
   "url": "https://nousresearch.com/",
-  "tagline": "Fine-tuned open-source model known for instruction following and helpfulness.",
-  "about": "Nous Hermes models are fine-tuned versions of open-source LLMs optimized for helpful responses and instruction following.",
+  "tagline": "Open-weight Hermes models and the open-source Hermes Agent, from Nous Research.",
+  "about": "Nous Research trains the Hermes family of open-weight language models, tuned to follow instructions and use tools, and builds Hermes Agent, an open-source agent harness. Models run locally or through hosted providers.",
   "pros": [
-    "Good fine-tuning",
-    "Community favorite",
-    "Free to use"
+    "Open weights you can run yourself.",
+    "Good at instructions and tool use.",
+    "Free to download."
   ],
   "cons": [
-    "Self-hosting",
-    "Resource intensive",
-    "No official API"
+    "Running large models needs serious hardware."
   ],
   "capabilities": [
-    "chat-assistant"
+    "chat-assistant",
+    "developer-api",
+    "agents"
   ],
   "pricing": "free",
   "openSource": true,

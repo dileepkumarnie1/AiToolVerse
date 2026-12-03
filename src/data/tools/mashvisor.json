@@ -2,18 +2,15 @@
   "slug": "mashvisor",
   "name": "Mashvisor",
   "url": "https://www.mashvisor.com/",
-  "tagline": "AI-powered real estate investment analysis and ROI forecasting",
+  "tagline": "Rental property research: Airbnb and long-term rental data, comps and return estimates for investors.",
   "about": "Mashvisor uses AI to compare short- and long-term rental investments, analyze cash flow, and forecast ROI on rental properties. It provides data-driven insights for real estate investors to make informed decisions.",
   "pros": [
-    "Comprehensive investment analysis",
-    "Short-term and long-term rental comparison",
-    "Market data and trends",
-    "Cash flow projections"
+    "Compares short- and long-term rental returns.",
+    "Airbnb comps and occupancy data."
   ],
   "cons": [
-    "Limited free tier",
-    "Data may not cover all markets",
-    "Best for investment properties only"
+    "US markets only.",
+    "Estimates depend on data quality in each area."
   ],
   "capabilities": [
     "real-estate",

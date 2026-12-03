@@ -2,17 +2,15 @@
   "slug": "piktochart",
   "name": "Piktochart",
   "url": "https://piktochart.com/",
-  "tagline": "AI-powered visual content maker for infographics, presentations, and reports.",
+  "tagline": "Makes infographics, reports, presentations and social graphics from a prompt or your data.",
   "about": "Piktochart uses AI to help create infographics, presentations, and visual reports from data.",
   "pros": [
-    "Infographic focus",
-    "Data visualization",
-    "Easy to use"
+    "Strong infographic and report templates.",
+    "Turns data into charts quickly."
   ],
   "cons": [
-    "Infographic-oriented",
-    "Subscription for full features",
-    "Limited customization"
+    "Free plan limits downloads.",
+    "Fewer layout controls than a full design tool."
   ],
   "capabilities": [
     "graphic-design",

@@ -2,18 +2,14 @@
   "slug": "mymemo-ai",
   "name": "MyMemo AI",
   "url": "https://mymemo.ai/",
-  "tagline": "Transforms personal data into actionable wisdom with AI-powered insights from notes, links, images, and audio.",
+  "tagline": "Personal knowledge base that saves notes, links, files and audio and lets you chat with them.",
   "about": "MyMemo transforms various inputs (notes, links, images, audio) into a unified platform, extracting key insights and allowing users to query their knowledge base for advice or information with targeted search and creative prompts.",
   "pros": [
-    "Multi-format input support",
-    "AI-powered insight extraction",
-    "Query your knowledge base",
-    "Good for creative work"
+    "Saves many content types in one place.",
+    "Ask questions across everything you saved."
   ],
   "cons": [
-    "Learning curve for optimal use",
-    "Requires consistent input",
-    "AI insights quality varies with data"
+    "Only as useful as what you add."
   ],
   "capabilities": [
     "notes-knowledge"

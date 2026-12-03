@@ -2,21 +2,17 @@
   "slug": "polarr",
   "name": "Polarr",
   "url": "https://www.polarr.com/",
-  "tagline": "AI-powered photo and video editor with intelligent filters and advanced editing tools.",
+  "tagline": "Photo and video editor with filters you can create, share and apply in one tap.",
   "about": "Polarr offers AI-powered photo and video editing with intelligent auto-enhancement, custom filters, and professional tools.",
   "pros": [
-    "Cross-platform",
-    "Advanced tools",
-    "Custom filter creation"
+    "Huge library of shareable filters.",
+    "Web and mobile apps."
   ],
   "cons": [
-    "Subscription for full features",
-    "Learning curve",
-    "Resource intensive"
+    "Most filters and tools need Pro."
   ],
   "capabilities": [
     "photo-editing",
-    "video-generation",
     "video-editing"
   ],
   "pricing": "freemium",

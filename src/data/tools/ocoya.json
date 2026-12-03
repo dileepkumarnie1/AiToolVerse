@@ -2,17 +2,15 @@
   "slug": "ocoya",
   "name": "Ocoya",
   "url": "https://www.ocoya.com/",
-  "tagline": "AI-powered social media management with content creation and scheduling.",
+  "tagline": "Marketing assistant that writes, designs and schedules social posts, SEO content and email in your brand voice.",
   "about": "Ocoya combines AI content creation with social media scheduling and analytics in one platform.",
   "pros": [
-    "All-in-one",
-    "AI content",
-    "Affordable"
+    "Writing, design and scheduling in one tool.",
+    "Many social networks supported."
   ],
   "cons": [
-    "Newer platform",
-    "Content quality varies",
-    "Limited analytics"
+    "Analytics are basic.",
+    "AI drafts need editing."
   ],
   "capabilities": [
     "social-media",

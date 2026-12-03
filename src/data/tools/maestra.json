@@ -2,19 +2,18 @@
   "slug": "maestra",
   "name": "Maestra",
   "url": "https://maestra.ai/",
-  "tagline": "AI-powered transcription, captioning, voiceover, and dubbing in 80+ languages.",
-  "about": "Maestra combines transcription, translation, voiceover, and dubbing in one platform for global content localization.",
+  "tagline": "Live translation for meetings, conferences and broadcasts: attendees follow in their language by QR code.",
+  "about": "Maestra translates speech live for events. Attendees scan a QR code and read captions or listen in their own language in the browser. It also offers transcription, subtitles and dubbing for recorded media.",
   "pros": [
-    "All-in-one solution",
-    "Many languages",
-    "Voice dubbing"
+    "No app for attendees; it runs in the browser.",
+    "Organisers can set it up themselves.",
+    "Also does subtitles and dubbing for recordings."
   ],
   "cons": [
-    "Complex pricing",
-    "Quality varies",
-    "Processing time"
+    "Machine translation can miss specialist terms."
   ],
   "capabilities": [
+    "translation",
     "transcription",
     "voice-tts"
   ],

@@ -1,24 +1,23 @@
 {
   "slug": "nuance-dax",
-  "name": "Nuance DAX",
+  "name": "Microsoft Dragon Copilot",
   "url": "https://www.microsoft.com/en-us/health-solutions/clinical-workflow/dragon-copilot",
-  "tagline": "AI-powered ambient clinical documentation that creates notes from doctor-patient conversations.",
-  "about": "DAX listens to doctor-patient conversations and automatically generates clinical documentation, reducing physician burnout.",
+  "tagline": "Clinical documentation assistant that writes notes from doctor-patient conversations (formerly Nuance DAX).",
+  "about": "Dragon Copilot combines Nuance’s DAX ambient listening and Dragon dictation. It records the visit, drafts the clinical note in the electronic health record and automates follow-up tasks.",
   "pros": [
-    "Reduces documentation time",
-    "Ambient listening",
-    "EHR integration"
+    "Drafts notes from the conversation itself.",
+    "Integrates with major EHRs such as Epic.",
+    "Dictation and ambient capture in one product."
   ],
   "cons": [
-    "Expensive",
-    "Training required",
-    "Privacy considerations"
+    "Sold to health systems.",
+    "Notes still need clinician review."
   ],
   "capabilities": [
     "health-fitness",
     "notes-knowledge"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

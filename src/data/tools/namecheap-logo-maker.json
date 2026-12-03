@@ -2,17 +2,14 @@
   "slug": "namecheap-logo-maker",
   "name": "Namecheap Logo Maker",
   "url": "https://www.namecheap.com/logo-maker/",
-  "tagline": "Free AI logo generator integrated with domain services.",
+  "tagline": "Free logo maker from Namecheap that generates logo options from your business name.",
   "about": "Namecheap's AI logo maker provides free logo design with optional paid high-resolution downloads, integrated with their domain services.",
   "pros": [
-    "Free basic version",
-    "Easy to use",
-    "Domain integration"
+    "No design skills needed.",
+    "Pairs with Namecheap domains and hosting."
   ],
   "cons": [
-    "Basic features",
-    "Pay for high-res",
-    "Limited customization"
+    "Basic customisation."
   ],
   "capabilities": [
     "logo-branding",

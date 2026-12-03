@@ -2,23 +2,18 @@
   "slug": "polymer",
   "name": "Polymer",
   "url": "https://www.polymersearch.com/",
-  "tagline": "AI-powered data visualization and dashboard creation.",
+  "tagline": "Embeddable AI analytics: add dashboards and plain-language data questions to your own app.",
   "about": "Polymer turns data into beautiful, interactive dashboards using AI, without requiring coding or data science skills.",
   "pros": [
-    "No coding required",
-    "Beautiful visualizations",
-    "Fast dashboard creation"
+    "Dashboards your users can explore.",
+    "API for embedding in products."
   ],
   "cons": [
-    "Limited customization",
-    "Free tier restrictive",
-    "Less powerful than dedicated BI tools"
+    "For product teams, not one-off analysis."
   ],
   "capabilities": [
     "data-analysis",
-    "code-assistant",
-    "app-builder",
-    "science"
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,

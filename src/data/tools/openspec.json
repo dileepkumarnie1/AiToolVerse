@@ -2,23 +2,22 @@
   "slug": "openspec",
   "name": "OpenSpec",
   "url": "https://openspec.dev/",
-  "tagline": "OpenSpec is a lightweight, spec‑driven framework for coding agents and CLIs — universal, open source, and no API keys or MCP required.",
+  "tagline": "Open-source, spec-driven workflow for coding agents: agree on a written spec before code changes.",
   "about": "OpenSpec is a lightweight, spec‑driven framework for coding agents and CLIs — universal, open source, and no API keys or MCP required.",
   "pros": [
-    "Open source and extensible."
+    "Keeps agents and people aligned on what to build.",
+    "Works with most coding agents; no API keys."
   ],
   "cons": [
-    "Requires setup and maintenance."
+    "Adds a planning step to every change."
   ],
   "capabilities": [
     "code-assistant",
-    "developer-api",
-    "chat-assistant",
-    "graphic-design"
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

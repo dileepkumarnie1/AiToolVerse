@@ -1,24 +1,22 @@
 {
   "slug": "openai-edge-tts",
-  "name": "openai-edge-tts",
+  "name": "OpenAI Edge TTS",
   "url": "https://tts.travisvn.com/",
-  "tagline": "Listen to high-quality text-to-speech samples and use Edge TTS, a free, OpenAI-compatible API leveraging Microsoft Edge voices.",
+  "tagline": "Free, self-hosted text-to-speech server that mimics the OpenAI API using Microsoft Edge voices.",
   "about": "Listen to high-quality text-to-speech samples and use Edge TTS, a free, OpenAI-compatible API leveraging Microsoft Edge voices.",
   "pros": [
-    "Useful for voice and audio workflows.",
-    "Great for research and discovery."
+    "Drop-in for apps that expect OpenAI speech.",
+    "Hundreds of free voices and languages."
   ],
   "cons": [
-    "May need cleanup for artifacts.",
-    "Coverage and speed can vary."
+    "Depends on Microsoft’s Edge voice service."
   ],
   "capabilities": [
     "voice-tts",
-    "developer-api",
-    "research-search"
+    "developer-api"
   ],
-  "pricing": "freemium",
-  "openSource": false,
+  "pricing": "free",
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",

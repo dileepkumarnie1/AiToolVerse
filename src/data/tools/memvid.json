@@ -1,28 +1,23 @@
 {
   "slug": "memvid",
-  "name": "memvid",
+  "name": "Memvid",
   "url": "https://www.memvid.com/",
-  "tagline": "Store AI Memory as video files. Branch like Git. Carry anywhere in 50KB.",
+  "tagline": "Stores an AI agent’s memory in one portable file with built-in search, instead of a vector database.",
   "about": "Store AI Memory as video files. Branch like Git. Carry anywhere in 50KB.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Accelerates video creation.",
-    "Great for research and discovery."
+    "One file to copy or version.",
+    "Hybrid search built in."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Render times or credit limits may apply.",
-    "Coverage and speed can vary."
+    "A young project; for developers."
   ],
   "capabilities": [
-    "research-search",
-    "chat-assistant",
-    "graphic-design",
-    "video-generation"
+    "developer-api",
+    "agents"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

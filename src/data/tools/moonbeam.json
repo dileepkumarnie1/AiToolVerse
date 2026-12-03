@@ -2,17 +2,14 @@
   "slug": "moonbeam",
   "name": "Moonbeam",
   "url": "https://www.gomoonbeam.com/",
-  "tagline": "AI writing assistant specialized in long-form content like blog posts, essays, and articles.",
+  "tagline": "Long-form writing assistant for blog posts and essays, from outline to draft.",
   "about": "Moonbeam helps writers create structured long-form content with AI-powered outlines, introductions, and paragraph generation.",
   "pros": [
-    "Structured approach",
-    "Good for blogs",
-    "Outline generation"
+    "Outline-first workflow for long pieces.",
+    "Templates for blogs and essays."
   ],
   "cons": [
-    "Long-form focus only",
-    "Subscription pricing",
-    "Limited customization"
+    "Drafts need editing and fact-checking."
   ],
   "capabilities": [
     "writing",

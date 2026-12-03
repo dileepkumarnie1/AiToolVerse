@@ -493,6 +493,18 @@
 /tools/langchain-agents                 /tools/langchain/                             301
 /tools/langchain-agents/                /tools/langchain/                             301
 
+# Removed in copy clean-up batch 4 (Dec 2026)
+/tools/mint /best/finance/ 301
+/tools/mint/ /best/finance/ 301
+/tools/prezo /best/presentations/ 301
+/tools/prezo/ /best/presentations/ 301
+/tools/pymetrics /best/hr-recruiting/ 301
+/tools/pymetrics/ /best/hr-recruiting/ 301
+/tools/modelbench /best/responsible-ai/ 301
+/tools/modelbench/ /best/responsible-ai/ 301
+/tools/microsoft-copilot-for-outlook /tools/microsoft-copilot-for-m365/ 301
+/tools/microsoft-copilot-for-outlook/ /tools/microsoft-copilot-for-m365/ 301
+
 # Anything else under the old sections
 /category/*                             /categories/                                  301
 /use-case/*                             /pipelines/                                   301

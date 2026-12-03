@@ -2,17 +2,14 @@
   "slug": "octane-ai",
   "name": "Octane AI",
   "url": "https://www.octaneai.com/",
-  "tagline": "AI-powered quiz and personalization platform for Shopify stores.",
+  "tagline": "Product-finder quizzes for Shopify stores, built by AI, with shopper insights.",
   "about": "Octane AI helps Shopify stores create product recommendation quizzes and personalized shopping experiences.",
   "pros": [
-    "Conversion-focused",
-    "Easy quiz builder",
-    "Shopify integration"
+    "AI builds an on-brand quiz from a description.",
+    "Collects zero-party data on shoppers."
   ],
   "cons": [
-    "Shopify only",
-    "Subscription pricing",
-    "Quiz focus only"
+    "Shopify only."
   ],
   "capabilities": [
     "ecommerce"

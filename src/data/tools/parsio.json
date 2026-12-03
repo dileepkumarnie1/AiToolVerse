@@ -2,7 +2,7 @@
   "slug": "parsio",
   "name": "Parsio",
   "url": "https://parsio.io/",
-  "tagline": "AI-powered email and document parser for extracting structured data automatically.",
+  "tagline": "Extracts data from emails, PDFs and documents and sends it to Google Sheets, databases or 6000+ apps.",
   "about": "Parsio extracts data from emails, PDFs, and documents automatically, integrating with popular tools like Google Sheets and Zapier.",
   "pros": [
     "Easy email forwarding setup",

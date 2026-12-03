@@ -2,23 +2,21 @@
   "slug": "monitaur",
   "name": "Monitaur",
   "url": "https://monitaur.ai/",
-  "tagline": "AI governance and auditing platform for model risk management.",
+  "tagline": "AI governance software for documenting, testing and auditing models across their lifecycle.",
   "about": "Monitaur provides AI auditing and governance tools for model risk management and regulatory compliance.",
   "pros": [
-    "Audit focus",
-    "Compliance-oriented",
-    "Risk management"
+    "Audit trail for each model.",
+    "Expert help for regulated industries such as insurance."
   ],
   "cons": [
-    "Enterprise focus",
-    "Regulatory use case",
-    "Setup complexity"
+    "For organisations with formal model risk programmes.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "responsible-ai",
     "legal"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

@@ -2,20 +2,18 @@
   "slug": "ra-aid",
   "name": "RA.Aid",
   "url": "https://ra-aid.ai/",
-  "tagline": "Open-source AI assistant that helps you develop software autonomously through research, planning, and implementation.",
+  "tagline": "Open-source coding agent for the terminal that researches, plans and then implements changes.",
   "about": "Open-source AI assistant that helps you develop software autonomously through research, planning, and implementation.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Great for research and discovery."
+    "Separate research, planning and coding stages.",
+    "Free and open source."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Coverage and speed can vary."
+    "Terminal only; needs model API keys."
   ],
   "capabilities": [
-    "agents",
-    "chat-assistant",
-    "research-search"
+    "code-assistant",
+    "agents"
   ],
   "pricing": "free",
   "openSource": true,

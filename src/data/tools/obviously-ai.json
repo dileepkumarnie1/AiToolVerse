@@ -2,22 +2,18 @@
   "slug": "obviously-ai",
   "name": "Obviously AI",
   "url": "https://www.obviously.ai/",
-  "tagline": "No-code machine learning platform for creating predictive models in minutes.",
+  "tagline": "No-code machine learning: upload data, pick what to predict, and get a model with explanations.",
   "about": "Obviously AI allows anyone to build ML models by simply uploading data and clicking what they want to predict.",
   "pros": [
-    "Extremely easy",
-    "Fast results",
-    "No expertise needed"
+    "Builds a prediction model in a few clicks.",
+    "Explains which factors drive predictions."
   ],
   "cons": [
-    "Limited model types",
-    "Less control",
-    "Subscription required"
+    "Fewer controls than data science tools.",
+    "Paid plans for real use."
   ],
   "capabilities": [
     "data-analysis",
-    "code-assistant",
-    "app-builder",
     "science"
   ],
   "pricing": "freemium",

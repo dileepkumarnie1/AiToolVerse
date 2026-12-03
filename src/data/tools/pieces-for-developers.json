@@ -1,18 +1,16 @@
 {
   "slug": "pieces-for-developers",
-  "name": "Pieces for Developers",
+  "name": "Pieces",
   "url": "https://pieces.app/",
-  "tagline": "AI-powered code snippet manager with intelligent context saving and retrieval.",
+  "tagline": "Developer tool that builds long-term memory of your work so AI tools can use your past context.",
   "about": "Pieces helps developers save, enrich, and reuse code snippets with AI that captures context and provides intelligent search.",
   "pros": [
-    "Smart snippet saving",
-    "Context awareness",
-    "Multiple IDE support"
+    "Remembers code, decisions and context across tools.",
+    "Runs on-device for privacy.",
+    "Plugins for IDEs and browsers."
   ],
   "cons": [
-    "Learning curve",
-    "Subscription for full features",
-    "Storage limits"
+    "Capturing activity in the background is not for everyone."
   ],
   "capabilities": [
     "code-assistant",

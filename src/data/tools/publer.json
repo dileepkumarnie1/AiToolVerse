@@ -2,17 +2,15 @@
   "slug": "publer",
   "name": "Publer",
   "url": "https://publer.com/",
-  "tagline": "Social media scheduling tool with AI-powered features for content creation.",
+  "tagline": "Social media scheduler for many accounts, with AI captions, team approvals and analytics.",
   "about": "Publer provides social media scheduling with AI features for generating captions and optimizing posting times.",
   "pros": [
-    "Affordable",
-    "Easy to use",
-    "AI captions"
+    "Supports many networks, including Google Business and Bluesky.",
+    "Generous free plan.",
+    "AI writes captions and images."
   ],
   "cons": [
-    "Limited analytics",
-    "Basic AI features",
-    "Smaller platform"
+    "Analytics are lighter than enterprise tools."
   ],
   "capabilities": [
     "social-media",

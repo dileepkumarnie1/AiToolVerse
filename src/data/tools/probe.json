@@ -1,24 +1,20 @@
 {
   "slug": "probe",
-  "name": "probe",
-  "url": "https://probelabs.com/",
-  "tagline": "AI-friendly, fully local, semantic code search tool designed to power the next generation of AI coding assistants",
+  "name": "Probe",
+  "url": "https://github.com/probelabs/probe",
+  "tagline": "Open-source, local code search for AI agents that combines ripgrep speed with syntax-aware results.",
   "about": "AI-friendly, fully local, semantic code search tool designed to power the next generation of AI coding assistants",
   "pros": [
-    "Open source and extensible.",
-    "Good for drafting and Q&A.",
-    "Great for research and discovery."
+    "Returns whole functions and blocks, not just lines.",
+    "Runs fully locally.",
+    "Free and open source."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "May require fact‑checking.",
-    "Coverage and speed can vary."
+    "Command line and MCP setup required."
   ],
   "capabilities": [
-    "research-search",
-    "chat-assistant",
-    "graphic-design",
-    "code-assistant"
+    "code-assistant",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

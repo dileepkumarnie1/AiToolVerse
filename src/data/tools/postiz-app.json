@@ -1,24 +1,23 @@
 {
   "slug": "postiz-app",
-  "name": "postiz-app",
+  "name": "Postiz",
   "url": "https://postiz.com/",
-  "tagline": "Streamline your social media with Postiz. Schedule posts, analyze performance, and manage all accounts in one place.",
+  "tagline": "Open-source social media scheduler for 30+ networks that AI agents can also plan and post through.",
   "about": "Streamline your social media with Postiz. Schedule posts, analyze performance, and manage all accounts in one place.",
   "pros": [
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "Schedules to 30+ networks.",
+    "Open source and self-hostable.",
+    "Agents can post through it."
   ],
   "cons": [
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "The hosted version is paid."
   ],
   "capabilities": [
     "social-media",
-    "graphic-design",
-    "developer-api"
+    "scheduling"
   ],
   "pricing": "freemium",
-  "openSource": false,
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",

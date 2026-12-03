@@ -1,21 +1,24 @@
 {
   "slug": "photoprism",
-  "name": "photoprism",
+  "name": "PhotoPrism",
   "url": "https://www.photoprism.app/",
-  "tagline": "AI-Powered Photos App for the Decentralized Web",
-  "about": "AI-Powered Photos App for the Decentralized Web",
+  "tagline": "Self-hosted photo library that tags, organises and finds your photos with AI, privately.",
+  "about": "PhotoPrism runs on your own server or NAS. It indexes photos and videos, recognises faces, objects and places, and lets you browse and share them without a cloud service.",
   "pros": [
-    "Generates visuals quickly."
+    "Your photos stay on your own hardware.",
+    "Face and object recognition.",
+    "Free community edition."
   ],
   "cons": [
-    "Quality varies by prompt."
+    "Needs a server or NAS and some setup."
   ],
   "capabilities": [
-    "developer-api"
+    "photo-editing",
+    "notes-knowledge"
   ],
   "pricing": "freemium",
-  "openSource": false,
-  "skillLevel": "advanced",
+  "openSource": true,
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

@@ -2,18 +2,16 @@
   "slug": "miro",
   "name": "Miro",
   "url": "https://miro.com/",
-  "tagline": "Collaborative online whiteboard with AI-powered diagramming and templates",
+  "tagline": "Online whiteboard for teams, with AI that clusters notes, drafts diagrams and summarises boards.",
   "about": "Miro is a collaborative online whiteboard platform with AI features, extensive templates, and powerful diagramming tools for teams and remote collaboration.",
   "pros": [
-    "Infinite canvas for creativity",
-    "Huge template library",
-    "Excellent for remote teams",
-    "Many integrations (Zoom, Slack, etc.)"
+    "Infinite canvas with a huge template library.",
+    "Real-time collaboration.",
+    "Integrates with Zoom, Slack, Jira and more."
   ],
   "cons": [
-    "Can be overwhelming for simple tasks",
-    "Free plan limits boards",
-    "Performance can slow with very large boards"
+    "Busy for simple tasks.",
+    "Free plan limits editable boards."
   ],
   "capabilities": [
     "diagrams",

@@ -1,25 +1,26 @@
 {
   "slug": "nanobrowser",
-  "name": "nanobrowser",
+  "name": "Nanobrowser",
   "url": "https://nanobrowser.ai/",
-  "tagline": "Open-Source Chrome extension for AI-powered web automation. Run multi-agent workflows using your own LLM API key.",
-  "about": "Open-Source Chrome extension for AI-powered web automation. Run multi-agent workflows using your own LLM API key.",
+  "tagline": "Free, open-source AI agent extension for Chrome and Edge that clicks, types and reads pages for you.",
+  "about": "Nanobrowser runs agents in your own logged-in browser using your own model keys (OpenAI, Anthropic, Gemini, local models and others). It is an open-source alternative to paid browser agents.",
   "pros": [
-    "Open source and extensible.",
-    "Generates visuals quickly."
+    "Works in your own browser and logins.",
+    "Bring your own model, including local ones.",
+    "Free and open source."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Quality varies by prompt."
+    "You pay for model usage.",
+    "Agents can still get stuck on complex pages."
   ],
   "capabilities": [
-    "automation",
-    "developer-api",
-    "agents"
+    "browser",
+    "agents",
+    "automation"
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

@@ -2,17 +2,16 @@
   "slug": "luminar-neo",
   "name": "Luminar Neo",
   "url": "https://skylum.com/luminar",
-  "tagline": "AI-powered photo editor with advanced retouching, sky replacement, and creative effects.",
+  "tagline": "Photo editor from Skylum with one-click sky replacement, portrait retouching and relighting.",
   "about": "Luminar Neo uses AI for one-click enhancements, portrait retouching, sky replacement, and creative effects in a professional editor.",
   "pros": [
-    "Powerful AI tools",
-    "Non-destructive editing",
-    "One-time purchase option"
+    "Quick AI fixes for skies, portraits and light.",
+    "Works as a plugin for Lightroom and Photoshop.",
+    "One-time purchase option."
   ],
   "cons": [
-    "Resource intensive",
-    "Learning curve",
-    "Subscription or purchase required"
+    "Slow on older computers.",
+    "Some tools are paid extensions."
   ],
   "capabilities": [
     "photo-editing"

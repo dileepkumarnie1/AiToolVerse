@@ -2,22 +2,20 @@
   "slug": "pixlr",
   "name": "Pixlr",
   "url": "https://pixlr.com/",
-  "tagline": "Free online photo editor with AI-powered tools for quick edits and creative effects.",
+  "tagline": "Free online photo editor with AI tools for background removal, generative fill and image creation.",
   "about": "Pixlr offers AI-powered photo editing tools in the browser including background removal, smart cutout, and auto-fix features.",
   "pros": [
-    "Free tier available",
-    "No installation needed",
-    "AI-powered tools"
+    "Runs in the browser, no install.",
+    "Many AI tools on the free plan."
   ],
   "cons": [
-    "Ads in free version",
-    "Limited advanced features",
-    "Requires internet"
+    "Ads on the free plan.",
+    "Less precise than desktop editors."
   ],
   "capabilities": [
     "photo-editing"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

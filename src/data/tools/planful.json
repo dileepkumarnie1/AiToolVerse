@@ -2,22 +2,20 @@
   "slug": "planful",
   "name": "Planful",
   "url": "https://planful.com/",
-  "tagline": "AI-powered financial planning and analysis platform for FP&A teams.",
+  "tagline": "Financial planning and analysis software for budgeting, forecasting, consolidation and reporting.",
   "about": "Planful provides AI-powered financial planning, budgeting, and analysis tools for finance teams.",
   "pros": [
-    "Comprehensive FP&A",
-    "AI forecasting",
-    "Good reporting"
+    "Budgeting, close and reporting in one platform.",
+    "Built for finance teams, not only analysts."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Learning curve",
-    "Implementation time"
+    "Implementation takes weeks.",
+    "Priced for mid-size and large companies."
   ],
   "capabilities": [
     "finance"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

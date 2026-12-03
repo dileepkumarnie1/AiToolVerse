@@ -1,18 +1,16 @@
 {
   "slug": "people-ai",
-  "name": "People.ai",
+  "name": "Backstory",
   "url": "https://www.backstory.ai/",
-  "tagline": "AI revenue operations and intelligence platform.",
+  "tagline": "Revenue intelligence that reads sales emails, meetings and calls to show which deals are at risk (formerly People.ai).",
   "about": "People.ai automatically captures and analyzes revenue activities to provide insights on pipeline, forecasting, and team performance.",
   "pros": [
-    "Automatic activity capture",
-    "Revenue insights",
-    "Good integrations"
+    "Captures sales activity automatically.",
+    "Flags at-risk deals and next steps."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Complex platform",
-    "Requires buy-in"
+    "Sold to large sales teams.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "sales-crm"

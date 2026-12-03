@@ -2,22 +2,20 @@
   "slug": "monarch-money",
   "name": "Monarch Money",
   "url": "https://www.monarch.com/",
-  "tagline": "AI-powered financial planning platform for households with collaborative features.",
+  "tagline": "Personal finance app for tracking accounts, budgets, investments and goals, alone or with a partner.",
   "about": "Monarch helps households manage money together with AI-powered insights, goal tracking, and collaborative budgeting tools.",
   "pros": [
-    "Collaborative features",
-    "Comprehensive tracking",
-    "Clean interface"
+    "Share finances with a partner.",
+    "Investments and net worth alongside budgets.",
+    "Clean web and mobile apps."
   ],
   "cons": [
-    "Subscription required",
-    "Relatively new",
-    "Limited free tier"
+    "Subscription only, after a trial."
   ],
   "capabilities": [
     "finance"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

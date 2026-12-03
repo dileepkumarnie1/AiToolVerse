@@ -2,17 +2,16 @@
   "slug": "moveworks",
   "name": "Moveworks",
   "url": "https://www.moveworks.com/",
-  "tagline": "Enterprise AI platform for IT support automation and employee self-service.",
+  "tagline": "AI assistant for employees that answers questions and completes IT, HR and finance requests.",
   "about": "Moveworks automates IT support for enterprises, resolving employee issues instantly through natural language.",
   "pros": [
-    "IT-focused",
-    "Enterprise-grade",
-    "High resolution rate"
+    "Resolves common IT and HR requests on its own.",
+    "Works in Slack and Microsoft Teams.",
+    "Connects to many business systems."
   ],
   "cons": [
-    "Enterprise only",
-    "Expensive",
-    "IT focus limits use"
+    "Sold to large enterprises.",
+    "Long rollout across systems."
   ],
   "capabilities": [
     "customer-support",

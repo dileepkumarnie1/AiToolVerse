@@ -2,17 +2,16 @@
   "slug": "mixpanel",
   "name": "Mixpanel",
   "url": "https://mixpanel.com/",
-  "tagline": "Product analytics with AI insights for understanding user engagement.",
+  "tagline": "Product analytics with session replay, experiments and plain-language questions about your data.",
   "about": "Mixpanel provides self-serve product analytics with AI-powered insights for tracking user engagement and conversion.",
   "pros": [
-    "Self-serve",
-    "Good UX",
-    "Free tier"
+    "Self-serve reports for non-analysts.",
+    "Session replay and experiments in the same tool.",
+    "Free plan with a generous event allowance."
   ],
   "cons": [
-    "Event-based pricing",
-    "Complex for large data",
-    "Learning curve"
+    "Event tracking needs planning upfront.",
+    "Costs grow with event volume."
   ],
   "capabilities": [
     "data-analysis"
