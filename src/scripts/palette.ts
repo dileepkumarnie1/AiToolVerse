@@ -1,12 +1,14 @@
 // The search box that opens from any page: Ctrl/⌘ K, "/" or any element marked data-search-open.
 // Loaded on first use, so pages that never search do not download it.
-import MiniSearch from 'minisearch';
+import { createIndex, rank, type Candidate, type Doc } from '../lib/search';
 
 // Row layouts match src/pages/data/search.json.ts.
-type ToolRow = [slug: string, name: string, tagline: string, capability: string, pricing: string, logo: 0 | 1, popularity: number];
+// capabilities holds indexes into SearchIndex.capabilities.
+type ToolRow = [slug: string, name: string, tagline: string, capability: string, pricing: string, logo: 0 | 1, popularity: number, capabilities: number[]];
 type PipelineRow = [slug: string, title: string, outcome: string];
 type CompareRow = [slug: string, a: string, b: string];
 interface SearchIndex {
+  capabilities: [id: string, keywords: string[]][];
   tools: ToolRow[];
   pipelines: PipelineRow[];
   comparisons: CompareRow[];
@@ -60,31 +62,37 @@ const load = () =>
   (loading ??= fetch('/data/search.json')
     .then((res) => (res.ok ? (res.json() as Promise<SearchIndex>) : Promise.reject(new Error(String(res.status)))))
     .then((index) => {
-      const byId = new Map<string, { entry: Entry; weight: number }>();
-      const docs: { id: string; name: string; text: string; caps: string }[] = [];
+      const byId = new Map<string, Entry>();
+      const candidates = new Map<string, Candidate>();
+      const docs: Doc[] = [];
+      const capabilities = index.capabilities.map(([id, keywords]) => ({ id, keywords }));
+      const add = (id: string, entry: Entry, doc: Omit<Doc, 'id'>, candidate: Omit<Candidate, 'id'>) => {
+        byId.set(id, entry);
+        docs.push({ id, ...doc });
+        candidates.set(id, { id, ...candidate });
+      };
       for (const row of index.tools) {
-        byId.set(`t:${row[0]}`, { entry: toolEntry(row), weight: 0.5 + row[6] / 100 });
-        docs.push({ id: `t:${row[0]}`, name: row[1], text: row[2], caps: row[3] });
+        add(`t:${row[0]}`, toolEntry(row), { name: row[1], text: row[2], caps: row[3] }, {
+          name: row[1],
+          capabilities: row[7].map((i) => capabilities[i]?.id ?? ''),
+          weight: 0.5 + row[6] / 100,
+        });
       }
       for (const row of index.pipelines) {
-        byId.set(`p:${row[0]}`, { entry: { group: 'Pipelines', href: `/pipelines/${row[0]}/`, title: row[1], detail: row[2] }, weight: 1 });
-        docs.push({ id: `p:${row[0]}`, name: row[1], text: row[2], caps: '' });
+        const entry = { group: 'Pipelines', href: `/pipelines/${row[0]}/`, title: row[1], detail: row[2] };
+        add(`p:${row[0]}`, entry, { name: row[1], text: row[2], caps: '' }, { name: row[1], capabilities: [], weight: 1 });
       }
       for (const row of index.comparisons) {
         const title = `${row[1]} vs ${row[2]}`;
-        byId.set(`c:${row[0]}`, { entry: { group: 'Compare', href: `/compare/${row[0]}/`, title, detail: 'Side-by-side comparison' }, weight: 1 });
-        docs.push({ id: `c:${row[0]}`, name: title, text: '', caps: '' });
+        const entry = { group: 'Compare', href: `/compare/${row[0]}/`, title, detail: 'Side-by-side comparison' };
+        add(`c:${row[0]}`, entry, { name: title, text: '', caps: '' }, { name: title, capabilities: [], weight: 1 });
       }
-      const mini = new MiniSearch({ fields: ['name', 'text', 'caps'], searchOptions: { boost: { name: 3, caps: 2 }, prefix: true, fuzzy: 0.15 } });
-      mini.addAll(docs);
+      const mini = createIndex(docs);
       popular = [...index.tools].sort((a, b) => b[6] - a[6]).slice(0, 5).map((row) => ({ ...toolEntry(row), group: 'Popular tools' }));
       search = (query) => {
         const taken: Record<string, number> = {};
-        return mini
-          .search(query)
-          .map((hit) => ({ ...byId.get(hit.id as string)!, score: hit.score }))
-          .sort((a, b) => b.score * b.weight - a.score * a.weight)
-          .map((hit) => hit.entry)
+        return rank(mini, query, candidates, capabilities)
+          .map((id) => byId.get(id)!)
           .filter((entry) => (taken[entry.group] = (taken[entry.group] ?? 0) + 1) <= LIMITS[entry.group])
           .sort((a, b) => Object.keys(LIMITS).indexOf(a.group) - Object.keys(LIMITS).indexOf(b.group));
       };

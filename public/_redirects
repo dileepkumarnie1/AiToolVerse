@@ -16,6 +16,12 @@
 /docs/privacy.md                        /privacy/                                     301
 /docs/terms.md                          /terms/                                       301
 
+# Section roots that have no page of their own
+/best                                   /categories/                                  301
+/best/                                  /categories/                                  301
+/alternatives                           /compare/                                     301
+/alternatives/                          /compare/                                     301
+
 # Old categories
 /category/text-and-chat                 /categories/writing/                          301
 /category/text-and-chat/                /categories/writing/                          301

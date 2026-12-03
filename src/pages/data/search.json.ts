@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { capabilityById, comparisons, pipelines, tools } from '../../lib/catalog';
+import { capabilities, capabilityById, comparisons, pipelines, tools } from '../../lib/catalog';
 
 const shortName = (name: string) => name.replace(/\s*\(.*?\)/g, '').trim();
 
@@ -8,7 +8,17 @@ const shortName = (name: string) => name.replace(/\s*\(.*?\)/g, '').trim();
 export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({
-      tools: tools.map((t) => [t.slug, t.name, t.tagline, capabilityById.get(t.capabilities[0])?.label ?? '', t.pricing, t.logo ? 1 : 0, t.popularity]),
+      capabilities: capabilities.map((c) => [c.id, c.keywords]),
+      tools: tools.map((t) => [
+        t.slug,
+        t.name,
+        t.tagline,
+        capabilityById.get(t.capabilities[0])?.label ?? '',
+        t.pricing,
+        t.logo ? 1 : 0,
+        t.popularity,
+        t.capabilities.map((id) => capabilities.findIndex((c) => c.id === id)),
+      ]),
       pipelines: pipelines.map((p) => [p.slug, p.title, p.outcome]),
       comparisons: comparisons.map((c) => [c.slug, shortName(c.a.name), shortName(c.b.name)]),
     }),

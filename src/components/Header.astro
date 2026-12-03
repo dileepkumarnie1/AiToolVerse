@@ -10,14 +10,22 @@ const links = [
   { href: '/trending/', label: 'Trending' },
   { href: '/weekly/', label: 'Weekly' },
 ];
+const current = (href: string) => path.startsWith(href);
 ---
 
+<!--
+  One bar at every width. Wide screens show the links in the bar; narrower ones move them, the
+  dark/light switch and "Get my plan" into a menu. The menu is a <details> element, so it opens
+  without JavaScript; src/scripts/ui.ts only adds closing it on Esc or a click elsewhere.
+  The bar is a size container: the wordmark hides when the bar is too narrow (small phones, or
+  large text settings), so the buttons never run off the screen.
+-->
 <header class="site-header sticky top-0 z-40 pt-3">
   <div class="container-page">
-    <div class="nav-pill flex h-14 items-center justify-between gap-2 rounded-full pl-4 pr-2.5">
-      <a href="/" class="flex shrink-0 items-center gap-2" aria-label="AIToolVerse home">
-        <Logo id="logo-header" class="h-7 w-7" />
-        <span class="wordmark">AI<span>ToolVerse</span></span>
+    <div class="nav-pill @container relative flex h-14 items-center justify-between gap-2 rounded-full pl-3 pr-2 sm:pl-4 sm:pr-2.5">
+      <a href="/" class="flex min-w-0 items-center gap-2" aria-label="AIToolVerse home">
+        <Logo id="logo-header" class="h-7 w-7 shrink-0" />
+        <span class="wordmark hidden @[17rem]:inline">AI<span>ToolVerse</span></span>
       </a>
       <nav aria-label="Main" class="hidden items-center gap-0.5 lg:flex">
         {
@@ -26,37 +34,56 @@ const links = [
               href={l.href}
               class:list={[
                 'rounded-full px-3 py-1.5 text-sm font-medium transition',
-                path.startsWith(l.href) ? 'bg-ink-950/5 text-ink-950 dark:bg-white/10 dark:text-white' : 'text-ink-600 hover:text-ink-950 dark:text-ink-300 dark:hover:text-white',
+                current(l.href) ? 'bg-ink-950/5 text-ink-950 dark:bg-white/10 dark:text-white' : 'text-ink-600 hover:text-ink-950 dark:text-ink-300 dark:hover:text-white',
               ]}
-              aria-current={path.startsWith(l.href) ? 'page' : undefined}
+              aria-current={current(l.href) ? 'page' : undefined}
             >
               {l.label}
             </a>
           ))
         }
       </nav>
-      <div class="flex items-center gap-1.5">
+      <div class="flex shrink-0 items-center gap-1.5">
         <a href="/tools/" data-search-open class="search-trigger" aria-label="Search" title="Search">
           <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
           <kbd class="hidden sm:inline" data-shortcut>Ctrl K</kbd>
         </a>
-        <button type="button" class="icon-btn" data-theme-toggle aria-pressed="true" aria-label="Dark look" title="Switch between the dark and light look">
+        <button type="button" class="icon-btn hidden lg:inline-flex" data-theme-toggle aria-pressed="true" aria-label="Dark look" title="Switch between the dark and light look">
           <svg aria-hidden="true" class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
           <svg aria-hidden="true" class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
         </button>
         <a href="/start/" class="btn-primary hidden py-2 md:inline-flex">Get my plan</a>
         <AuthButton client:idle />
+        <details class="site-menu lg:hidden" data-site-menu>
+          <summary class="icon-btn" aria-label="Menu" title="Menu">
+            <svg aria-hidden="true" class="site-menu-open h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+            <svg aria-hidden="true" class="site-menu-close h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          </summary>
+          <div class="site-menu-panel">
+            <nav aria-label="Main mobile">
+              <ul>
+                {
+                  links.map((l) => (
+                    <li>
+                      <a href={l.href} class:list={['site-menu-link', current(l.href) && 'is-current']} aria-current={current(l.href) ? 'page' : undefined}>
+                        {l.label}
+                      </a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </nav>
+            <div class="site-menu-foot">
+              <a href="/start/" class="btn-primary w-full md:hidden">Get my plan</a>
+              <button type="button" class="btn-secondary w-full" data-theme-toggle aria-pressed="true">
+                <svg aria-hidden="true" class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+                <svg aria-hidden="true" class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+                <span class="dark:hidden">Dark look</span><span class="hidden dark:inline">Light look</span>
+              </button>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </div>
-  <nav aria-label="Main mobile" class="container-page mt-2 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
-    {
-      links.map((l) => (
-        <a href={l.href} class:list={['nav-chip', path.startsWith(l.href) && 'is-current']} aria-current={path.startsWith(l.href) ? 'page' : undefined}>
-          {l.label}
-        </a>
-      ))
-    }
-    <a href="/start/" class="nav-chip font-semibold text-brand-700 md:hidden dark:text-brand-300">Get my plan</a>
-  </nav>
 </header>

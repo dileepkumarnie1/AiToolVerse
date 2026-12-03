@@ -148,24 +148,74 @@ li.glass {
 [data-theme='dark'] .wordmark {
   color: #fff;
 }
-.nav-chip {
-  flex-shrink: 0;
-  border-radius: 9999px;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-ink-600);
+/* Menu for narrower screens (src/components/Header.astro). A solid panel, so page content never shows through. */
+.site-menu > summary {
+  list-style: none;
+  cursor: pointer;
 }
-.nav-chip.is-current {
-  background: rgb(19 19 31 / 0.06);
+.site-menu > summary::-webkit-details-marker {
+  display: none;
+}
+.site-menu .site-menu-close,
+.site-menu[open] .site-menu-open {
+  display: none;
+}
+.site-menu[open] .site-menu-close {
+  display: block;
+}
+.site-menu-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: min(20rem, 100%);
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 1.25rem;
+  border: 1px solid rgb(220 220 234);
+  background: #fff;
+  padding: 0.5rem;
+  box-shadow: 0 24px 48px -20px rgb(19 19 31 / 0.35);
+  animation: menu-in 0.18s ease-out both;
+}
+[data-theme='dark'] .site-menu-panel {
+  border-color: rgb(255 255 255 / 0.1);
+  background: #121124;
+  box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.9);
+}
+.site-menu-link {
+  display: block;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-ink-700);
+}
+.site-menu-link:hover,
+.site-menu-link.is-current {
+  background: rgb(19 19 31 / 0.05);
   color: var(--color-ink-950);
 }
-[data-theme='dark'] .nav-chip {
-  color: var(--color-ink-300);
+[data-theme='dark'] .site-menu-link {
+  color: var(--color-ink-200);
 }
-[data-theme='dark'] .nav-chip.is-current {
-  background: rgb(255 255 255 / 0.1);
+[data-theme='dark'] .site-menu-link:hover,
+[data-theme='dark'] .site-menu-link.is-current {
+  background: rgb(255 255 255 / 0.08);
   color: #fff;
+}
+.site-menu-foot {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid rgb(138 138 166 / 0.25);
+  padding: 0.75rem 0.25rem 0.25rem;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 kbd {
   border-radius: 0.4rem;
@@ -328,9 +378,10 @@ kbd {
 }
 @media (max-width: 767px) {
   .uni {
-    --r1: 64px;
-    --r2: 108px;
-    --r3: 152px;
+    /* Scale with the screen so the outer logos stay inside it on narrow phones. */
+    --r3: min(152px, calc(50vw - 26px));
+    --r2: calc(var(--r3) * 0.71);
+    --r1: calc(var(--r3) * 0.42);
     --chip: 36px;
     --core: 60px;
     height: 250px;
@@ -1204,7 +1255,8 @@ kbd {
   .vs,
   .pulse-dot::after,
   .snap-item,
-  .palette[open] .palette-box {
+  .palette[open] .palette-box,
+  .site-menu-panel {
     animation: none !important;
   }
   .rotator > span {
