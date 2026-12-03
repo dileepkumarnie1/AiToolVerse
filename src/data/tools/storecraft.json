@@ -1,22 +1,22 @@
 {
   "slug": "storecraft",
-  "name": "storecraft",
+  "name": "Storecraft",
   "url": "https://storecraft.app/",
-  "tagline": "Storecraft - Next Gen Commerce-As-Code",
+  "tagline": "Open-source, headless commerce backend written in JavaScript that runs on many platforms.",
   "about": "Storecraft - Next Gen Commerce-As-Code",
   "pros": [
-    "Boosts developer productivity."
+    "Runs on Node, Deno, Bun and serverless.",
+    "Free and open source."
   ],
   "cons": [
-    "Suggestions may need review."
+    "For developers; you build the storefront."
   ],
   "capabilities": [
     "ecommerce",
-    "code-assistant",
     "developer-api"
   ],
-  "pricing": "freemium",
-  "openSource": false,
+  "pricing": "free",
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",

@@ -2,22 +2,20 @@
   "slug": "samsara",
   "name": "Samsara",
   "url": "https://www.samsara.com/",
-  "tagline": "AI-powered operations cloud for fleet management and industrial IoT.",
+  "tagline": "Connected operations platform for fleets and field work: GPS, dash cams, safety and maintenance.",
   "about": "Samsara provides AI-powered fleet management, driver safety, and industrial operations monitoring.",
   "pros": [
-    "Comprehensive IoT",
-    "Good analytics",
-    "Easy deployment"
+    "AI dash cams for driver safety.",
+    "Fleet tracking and maintenance in one app."
   ],
   "cons": [
-    "Hardware costs",
-    "Subscription pricing",
-    "Fleet focus"
+    "Needs Samsara hardware.",
+    "Subscription per vehicle or device."
   ],
   "capabilities": [
     "industry-ops"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

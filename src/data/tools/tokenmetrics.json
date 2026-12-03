@@ -1,8 +1,8 @@
 {
   "slug": "tokenmetrics",
-  "name": "TokenMetrics",
+  "name": "Token Metrics",
   "url": "https://www.tokenmetrics.com/",
-  "tagline": "AI-driven crypto analytics and investment research platform.",
+  "tagline": "Crypto research platform with ratings, indices and signals based on quantitative models.",
   "about": "TokenMetrics is an investment research platform that uses machine learning to analyze on-chain data, social sentiment, and developer activity. It provides quantitative ratings and price predictions for thousands of crypto assets to help investors make data-driven decisions.",
   "pros": [
     "Provides actionable data-driven grades and insights.",

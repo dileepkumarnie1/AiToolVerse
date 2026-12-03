@@ -1,24 +1,20 @@
 {
   "slug": "sembly-ai",
-  "name": "Sembly AI",
+  "name": "Sembly",
   "url": "https://www.sembly.ai/",
-  "tagline": "Automatically generate accurate meeting notes and transcripts. Sembly joins your meetings, works in the background, and delivers summaries you can trust.",
+  "tagline": "Meeting assistant that records online meetings and writes notes, tasks, decisions and follow-ups.",
   "about": "Automatically generate accurate meeting notes and transcripts. Sembly joins your meetings, works in the background, and delivers summaries you can trust.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Generates visuals quickly.",
-    "Great for research and discovery."
+    "Notes with tasks and decisions.",
+    "Drafts follow-up documents.",
+    "Free plan available."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Quality varies by prompt.",
-    "Coverage and speed can vary."
+    "Online meetings only."
   ],
   "capabilities": [
-    "chat-assistant",
-    "automation",
-    "summarization",
-    "graphic-design"
+    "meeting-notes",
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

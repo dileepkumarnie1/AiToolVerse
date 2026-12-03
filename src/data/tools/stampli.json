@@ -2,22 +2,18 @@
   "slug": "stampli",
   "name": "Stampli",
   "url": "https://www.stampli.com/",
-  "tagline": "AI-powered accounts payable automation with invoice processing.",
+  "tagline": "Accounts payable and procure-to-pay platform with Billy, an AI that learns how you code invoices.",
   "about": "Stampli uses AI to automate accounts payable, learning from your approvals to speed up invoice processing.",
   "pros": [
-    "Learns from behavior",
-    "Easy to use",
-    "Good integrations"
+    "Learns your coding and approvals.",
+    "Connects to many ERPs."
   ],
   "cons": [
-    "AP-focused only",
-    "Volume-based pricing",
-    "Some manual review still needed"
+    "Pricing by quote."
   ],
   "capabilities": [
     "finance",
-    "automation",
-    "voice-tts"
+    "automation"
   ],
   "pricing": "freemium",
   "openSource": false,

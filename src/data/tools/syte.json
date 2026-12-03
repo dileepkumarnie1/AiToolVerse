@@ -2,24 +2,21 @@
   "slug": "syte",
   "name": "Syte",
   "url": "https://www.syte.ai/",
-  "tagline": "Visual AI platform for product discovery with visual search and recommendations.",
+  "tagline": "Product discovery for online stores: visual and text search, recommendations and automatic tagging.",
   "about": "Syte enables visual product discovery with AI that lets customers search by image and find similar products.",
   "pros": [
-    "Visual search",
-    "Fashion-focused",
-    "Camera search"
+    "Shoppers search with a photo.",
+    "Auto-tags product catalogues."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Implementation complexity",
-    "Category-specific"
+    "Sold to retailers."
   ],
   "capabilities": [
     "ecommerce",
     "research-search",
     "fashion"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

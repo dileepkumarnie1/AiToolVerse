@@ -1,23 +1,20 @@
 {
   "slug": "ray",
-  "name": "ray",
+  "name": "Ray",
   "url": "https://ray.io/",
-  "tagline": "Ray is an open source framework for managing, executing, and optimizing compute needs. Unify AI workloads with Ray by Anyscale. Try it for free today.",
-  "about": "Ray is an open source framework for managing, executing, and optimizing compute needs. Unify AI workloads with Ray by Anyscale. Try it for free today.",
+  "tagline": "Open-source framework for scaling Python and AI workloads, such as training and inference, across clusters.",
+  "about": "Ray runs Python code across many machines and includes libraries for data processing, training, tuning and model serving. Anyscale, its creator, offers a managed version.",
   "pros": [
-    "Open source and extensible.",
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "Scales from a laptop to large clusters.",
+    "Libraries for training, tuning and serving.",
+    "Free and open source."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "Distributed systems knowledge helps.",
+    "Cluster setup and tuning take work."
   ],
   "capabilities": [
-    "developer-api",
-    "notes-knowledge",
-    "education-tutor"
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

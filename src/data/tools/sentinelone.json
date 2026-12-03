@@ -2,17 +2,15 @@
   "slug": "sentinelone",
   "name": "SentinelOne",
   "url": "https://www.sentinelone.com/",
-  "tagline": "AI-driven autonomous endpoint security platform.",
+  "tagline": "Endpoint, cloud and identity security platform with automated detection and response.",
   "about": "SentinelOne provides AI-powered autonomous threat detection and response across endpoints, cloud, and identity.",
   "pros": [
-    "Autonomous response",
-    "Cross-platform support",
-    "Good threat intelligence"
+    "Can stop and roll back attacks automatically.",
+    "Covers Windows, macOS, Linux and cloud."
   ],
   "cons": [
-    "Expensive",
-    "Complex configuration",
-    "False positives possible"
+    "Priced for businesses.",
+    "Policies need tuning to cut noise."
   ],
   "capabilities": [
     "cybersecurity",

@@ -2,17 +2,15 @@
   "slug": "roomgpt",
   "name": "RoomGPT",
   "url": "https://www.roomgpt.io/",
-  "tagline": "Free AI tool that generates room designs from photos using Stable Diffusion.",
+  "tagline": "Upload a room photo and get redesigned versions in different styles.",
   "about": "RoomGPT uses AI to reimagine your rooms in different styles, providing quick design inspiration from photos.",
   "pros": [
-    "Free to use",
-    "Quick results",
-    "Multiple styles"
+    "Quick design ideas.",
+    "Simple to use."
   ],
   "cons": [
-    "Limited quality",
-    "No customization",
-    "Basic features only"
+    "Basic controls.",
+    "Lower quality than paid tools."
   ],
   "capabilities": [
     "interior-design",

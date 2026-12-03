@@ -1,20 +1,18 @@
 {
   "slug": "sendsteps-ai",
-  "name": "Sendsteps.ai",
+  "name": "Sendsteps",
   "url": "https://www.sendsteps.com/",
-  "tagline": "AI-powered interactive presentation platform with audience engagement.",
+  "tagline": "Lesson platform for teachers: build interactive lessons with AI, run live quizzes and see what students learned.",
   "about": "Sendsteps combines AI presentation creation with interactive audience engagement features.",
   "pros": [
-    "Interactive features",
-    "Audience engagement",
-    "AI creation"
+    "Live polls and quizzes in lessons.",
+    "AI drafts lesson material."
   ],
   "cons": [
-    "Presentation + polls focus",
-    "Subscription pricing",
-    "Learning curve"
+    "Aimed at education."
   ],
   "capabilities": [
+    "education-tutor",
     "presentations"
   ],
   "pricing": "freemium",

@@ -2,17 +2,14 @@
   "slug": "removal-ai",
   "name": "Removal.ai",
   "url": "https://removal.ai/",
-  "tagline": "AI-powered background removal for images with batch processing.",
+  "tagline": "Removes image backgrounds in seconds, with batch processing and an API.",
   "about": "Removal.ai provides AI background removal with batch processing and API access.",
   "pros": [
-    "Batch processing",
-    "API available",
-    "Good quality"
+    "No sign-up for quick removals.",
+    "Batch processing and API."
   ],
   "cons": [
-    "Credits-based",
-    "Premium for high-res",
-    "Some artifacts"
+    "Full-resolution downloads use credits."
   ],
   "capabilities": [
     "photo-editing",

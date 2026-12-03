@@ -2,17 +2,15 @@
   "slug": "semantic-scholar",
   "name": "Semantic Scholar",
   "url": "https://www.semanticscholar.org/",
-  "tagline": "AI-powered academic search engine by Allen Institute.",
+  "tagline": "Free academic search engine from Ai2 with one-line paper summaries and citation context.",
   "about": "Semantic Scholar uses AI to help researchers discover scientific literature with features like citation analysis and paper summaries.",
   "pros": [
-    "Completely free",
-    "AI-powered summaries",
-    "Citation network visualization"
+    "Free, with no paywall for search.",
+    "TLDR summaries of papers.",
+    "Shows how papers cite each other."
   ],
   "cons": [
-    "Limited to academic papers",
-    "UI can be complex",
-    "Not all papers indexed"
+    "Coverage is strongest in science and computing."
   ],
   "capabilities": [
     "research-search",

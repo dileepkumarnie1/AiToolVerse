@@ -1,18 +1,16 @@
 {
   "slug": "spark-ai",
-  "name": "Spark AI",
+  "name": "Spark",
   "url": "https://sparkmailapp.com/",
-  "tagline": "Email client with AI-powered writing assistance and smart features.",
+  "tagline": "Email client for Gmail, Outlook and iCloud with a smart inbox, AI writing and meeting notes.",
   "about": "Spark is an email client with AI writing assistance and smart organization.",
   "pros": [
-    "Good email client",
-    "AI writing help",
-    "Cross-platform"
+    "Unifies several accounts.",
+    "Smart inbox sorts mail.",
+    "On Mac, Windows, iOS and Android."
   ],
   "cons": [
-    "Subscription for AI",
-    "Privacy concerns",
-    "Different from traditional clients"
+    "AI features need Spark Premium."
   ],
   "capabilities": [
     "email",

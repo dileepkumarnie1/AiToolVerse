@@ -1,21 +1,20 @@
 {
   "slug": "trustgraph",
-  "name": "trustgraph",
+  "name": "TrustGraph",
   "url": "https://trustgraph.ai/",
-  "tagline": "TrustGraph is a production-ready platform for building post-training agentic systems. Combine your domain data with LLMs through unified infrastructure: real-time data pipelines, knowledge graph construction, vector…",
+  "tagline": "Open-source platform that turns your data into a knowledge graph and controls what AI agents can see.",
   "about": "TrustGraph is a production-ready platform for building post-training agentic systems. Combine your domain data with LLMs through unified infrastructure: real-time data pipelines, knowledge graph construction, vector retrieval, and agent orchestration.",
   "pros": [
-    "Open source and extensible.",
-    "Great for research and discovery."
+    "Graph-based context for agents.",
+    "Open source (Apache 2.0); any cloud or model."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Coverage and speed can vary."
+    "Complex to deploy."
   ],
   "capabilities": [
-    "research-search",
-    "graphic-design",
-    "agents"
+    "developer-api",
+    "agents",
+    "research-search"
   ],
   "pricing": "free",
   "openSource": true,

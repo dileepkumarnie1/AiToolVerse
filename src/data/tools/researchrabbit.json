@@ -2,23 +2,21 @@
   "slug": "researchrabbit",
   "name": "ResearchRabbit",
   "url": "https://www.researchrabbit.ai/",
-  "tagline": "AI-powered research discovery and collection tool.",
+  "tagline": "Finds related papers, builds citation maps and tracks new research for literature reviews.",
   "about": "ResearchRabbit helps researchers discover papers, visualize connections, and organize literature reviews with AI recommendations.",
   "pros": [
-    "Completely free",
-    "Great paper recommendations",
-    "Collection management"
+    "Recommends papers from your collections.",
+    "Visual citation and author maps."
   ],
   "cons": [
-    "Requires account",
-    "Learning curve",
-    "UI can be overwhelming"
+    "Needs an account.",
+    "Graphs get crowded on big topics."
   ],
   "capabilities": [
     "research-search",
     "science"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

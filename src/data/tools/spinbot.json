@@ -2,17 +2,15 @@
   "slug": "spinbot",
   "name": "Spinbot",
   "url": "https://spinbot.com/",
-  "tagline": "Free AI paraphrasing tool for rewriting text content.",
+  "tagline": "Free paraphrasing tool that rewrites text automatically.",
   "about": "Spinbot provides free AI-powered text paraphrasing and rewriting.",
   "pros": [
-    "Free to use",
-    "Simple interface",
-    "Quick results"
+    "No sign-up.",
+    "Fast for short text."
   ],
   "cons": [
-    "Quality varies",
-    "Spinning-style output",
-    "Basic features"
+    "Rewrites often read awkwardly.",
+    "Can change meaning."
   ],
   "capabilities": [
     "writing"

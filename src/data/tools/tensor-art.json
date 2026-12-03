@@ -2,22 +2,19 @@
   "slug": "tensor-art",
   "name": "Tensor.Art",
   "url": "https://tensor.art/",
-  "tagline": "Free AI image generation platform with multiple models and community features.",
+  "tagline": "Image generation site with many community models and LoRAs, and daily free credits.",
   "about": "Tensor.Art provides access to various AI image models for free, with community features for sharing and discovering creations.",
   "pros": [
-    "Free to use",
-    "Multiple models",
-    "Active community"
+    "Many community models.",
+    "Free daily credits."
   ],
   "cons": [
-    "Slower generation",
-    "Quality varies",
-    "Limited control"
+    "Busy during peak times."
   ],
   "capabilities": [
     "image-generation"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

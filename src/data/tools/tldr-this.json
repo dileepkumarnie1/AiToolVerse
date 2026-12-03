@@ -2,17 +2,13 @@
   "slug": "tldr-this",
   "name": "TLDR This",
   "url": "https://tldrthis.com/",
-  "tagline": "Free AI summarizer that condenses articles and documents into key points.",
+  "tagline": "Summarises articles and documents into short key points.",
   "about": "TLDR This automatically summarizes any piece of text into concise, easy-to-digest content using advanced AI.",
   "pros": [
-    "Free to use",
-    "Browser extension",
-    "Quick results"
+    "Browser extension for one-click summaries."
   ],
   "cons": [
-    "Limited advanced features",
-    "Quality varies",
-    "Basic output"
+    "Free plan is limited."
   ],
   "capabilities": [
     "summarization"

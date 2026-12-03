@@ -2,18 +2,15 @@
   "slug": "recraft",
   "name": "Recraft",
   "url": "https://recraft.ai/",
-  "tagline": "AI design tool for generating consistent brand assets, logos, and vector graphics",
+  "tagline": "Image generator and design tool for vectors, logos, mockups and on-brand illustrations.",
   "about": "Recraft AI specializes in generating consistent brand assets, vector graphics, and logos with precise control over style and format for designers and marketers.",
   "pros": [
-    "Excellent for brand consistency",
-    "Vector output support",
-    "Style control and brand kits",
-    "Professional quality results"
+    "Generates real vector (SVG) graphics.",
+    "Custom styles keep a brand consistent.",
+    "Mockups and editing tools built in."
   ],
   "cons": [
-    "More focused on commercial use",
-    "Learning curve for full feature set",
-    "Premium features require subscription"
+    "Commercial rights need a paid plan."
   ],
   "capabilities": [
     "image-generation",

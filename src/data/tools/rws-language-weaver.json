@@ -2,17 +2,14 @@
   "slug": "rws-language-weaver",
   "name": "RWS Language Weaver",
   "url": "https://www.rws.com/language-weaver/",
-  "tagline": "Enterprise neural machine translation platform.",
+  "tagline": "Secure machine translation for enterprises, in the cloud or on-premise, with custom models.",
   "about": "Language Weaver offers secure, on-premise neural machine translation for enterprises with customizable industry-specific models.",
   "pros": [
-    "On-premise option",
-    "Customizable models",
-    "High security"
+    "On-premise deployment for sensitive data.",
+    "Adapts to your terminology."
   ],
   "cons": [
-    "Enterprise only",
-    "Complex deployment",
-    "Expensive"
+    "Enterprise sales only."
   ],
   "capabilities": [
     "translation"

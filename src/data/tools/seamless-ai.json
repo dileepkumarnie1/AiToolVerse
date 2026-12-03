@@ -2,17 +2,15 @@
   "slug": "seamless-ai",
   "name": "Seamless.AI",
   "url": "https://seamless.ai/",
-  "tagline": "AI-powered sales leads platform with real-time contact verification.",
+  "tagline": "B2B contact finder that searches for verified emails and direct dials for sales prospecting.",
   "about": "Seamless.AI uses AI to find and verify B2B contact information in real-time for sales prospecting.",
   "pros": [
-    "Real-time verification",
-    "Large database",
-    "Browser extension"
+    "Large contact database.",
+    "Chrome extension for LinkedIn."
   ],
   "cons": [
-    "Aggressive sales",
-    "Data accuracy varies",
-    "Pricing"
+    "Contact data can be out of date.",
+    "Annual contracts on most paid plans."
   ],
   "capabilities": [
     "sales-crm"

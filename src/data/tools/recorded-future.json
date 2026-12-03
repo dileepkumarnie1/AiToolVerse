@@ -2,17 +2,16 @@
   "slug": "recorded-future",
   "name": "Recorded Future",
   "url": "https://www.recordedfuture.com/",
-  "tagline": "AI-powered threat intelligence platform for proactive security operations.",
+  "tagline": "Threat intelligence platform that tracks attackers, vulnerabilities and risks across the web.",
   "about": "Recorded Future uses AI to analyze threat data from across the internet, providing actionable intelligence for security teams.",
   "pros": [
-    "Comprehensive intelligence",
-    "Real-time data",
-    "Integrations"
+    "Very broad intelligence sources.",
+    "Prioritises threats relevant to you.",
+    "Integrates with SIEM and SOAR tools."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Complex setup",
-    "Data volume overwhelming"
+    "Priced for security teams at larger companies.",
+    "Lots of data to tune."
   ],
   "capabilities": [
     "cybersecurity"

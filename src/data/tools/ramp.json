@@ -2,17 +2,16 @@
   "slug": "ramp",
   "name": "Ramp",
   "url": "https://ramp.com/",
-  "tagline": "AI-powered expense management and corporate cards.",
+  "tagline": "Spend management for businesses: corporate cards, expenses, travel and bill pay with automation.",
   "about": "Ramp uses AI to automate expense management, detect savings opportunities, and streamline corporate spending.",
   "pros": [
-    "Saves money automatically",
-    "Good integrations",
-    "Modern interface"
+    "Cards, expenses and bill pay in one platform.",
+    "Automatic receipt matching and policy checks.",
+    "No fee for the core plan."
   ],
   "cons": [
-    "US-only currently",
-    "Requires business account",
-    "Small businesses may not qualify"
+    "For registered businesses only.",
+    "Mainly built for US companies."
   ],
   "capabilities": [
     "finance"

@@ -2,22 +2,19 @@
   "slug": "regie-ai",
   "name": "Regie.ai",
   "url": "https://www.regie.ai/",
-  "tagline": "AI platform for creating personalized sales content and sequences at scale.",
+  "tagline": "Prospecting platform: finds buyers, enriches contacts, researches signals and runs a parallel dialer.",
   "about": "Regie uses AI to generate personalized sales content, email sequences, and social touches for sales teams.",
   "pros": [
-    "Personalization at scale",
-    "Multi-channel",
-    "Integrations"
+    "Finds and enriches contacts for outreach.",
+    "Dials several lines at once.",
+    "Built-in CRM on every plan."
   ],
   "cons": [
-    "Content needs review",
-    "Enterprise focus",
-    "Setup complexity"
+    "Built for outbound sales teams."
   ],
   "capabilities": [
     "sales-crm",
-    "writing",
-    "social-media"
+    "writing"
   ],
   "pricing": "freemium",
   "openSource": false,

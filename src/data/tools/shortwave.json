@@ -2,17 +2,15 @@
   "slug": "shortwave",
   "name": "Shortwave",
   "url": "https://www.shortwave.com/",
-  "tagline": "AI-powered email with smart organization, search, and writing assistance.",
+  "tagline": "Email client with an AI assistant that organises, writes, searches and schedules from a prompt.",
   "about": "Shortwave provides AI-powered email with smart organization and writing features.",
   "pros": [
-    "Great organization",
-    "AI features",
-    "Clean design"
+    "AI search across your whole mailbox.",
+    "Drafts replies in your style.",
+    "Bundles and inbox organisation."
   ],
   "cons": [
-    "Gmail only",
-    "Subscription",
-    "Learning curve"
+    "Gmail and Google Workspace accounts only."
   ],
   "capabilities": [
     "email",

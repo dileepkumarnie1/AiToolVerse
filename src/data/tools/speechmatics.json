@@ -2,20 +2,19 @@
   "slug": "speechmatics",
   "name": "Speechmatics",
   "url": "https://www.speechmatics.com/",
-  "tagline": "AI speech recognition supporting multiple languages with high accuracy.",
+  "tagline": "Speech-to-text API that handles accents, multiple speakers and mixed languages.",
   "about": "Speechmatics provides highly accurate speech recognition across many languages for enterprise applications.",
   "pros": [
-    "Many languages",
-    "High accuracy",
-    "On-premise option"
+    "Strong with accents and noisy audio.",
+    "Real-time and batch.",
+    "On-premise option."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Complex for simple use",
-    "Integration needed"
+    "For developers and businesses."
   ],
   "capabilities": [
-    "voice-tts"
+    "transcription",
+    "developer-api"
   ],
   "pricing": "paid",
   "openSource": false,

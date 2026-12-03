@@ -1,0 +1,26 @@
+{
+  "slug": "syllabi",
+  "name": "Syllabi",
+  "url": "https://www.syllabi-ai.com/",
+  "tagline": "Open-source chatbot builder with RAG, Python and R code execution, and deployment to Slack and Discord.",
+  "about": "Build intelligent AI chatbots with RAG, native Python/R code execution, and seamless integrations. Connect to Slack, Discord, Google Drive, and more. Free and open source.",
+  "pros": [
+    "Runs code to answer data questions.",
+    "Deploys to many channels.",
+    "Free and open source."
+  ],
+  "cons": [
+    "Self-hosting takes setup."
+  ],
+  "capabilities": [
+    "chat-assistant",
+    "agents",
+    "developer-api"
+  ],
+  "pricing": "free",
+  "openSource": true,
+  "skillLevel": "advanced",
+  "popularity": 50,
+  "addedAt": "2026-01-01",
+  "source": "legacy"
+}
