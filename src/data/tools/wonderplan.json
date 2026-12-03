@@ -2,21 +2,17 @@
   "slug": "wonderplan",
   "name": "Wonderplan",
   "url": "https://wonderplan.ai/",
-  "tagline": "AI trip planner that creates personalized itineraries based on your budget and interests.",
+  "tagline": "Trip planner that builds an itinerary from your budget and interests, with hotel search.",
   "about": "Wonderplan generates travel plans considering your budget constraints, preferred activities, and travel style.",
   "pros": [
-    "Budget-conscious planning",
-    "Interest-based suggestions",
-    "Easy to modify"
+    "Plans around a budget.",
+    "Easy to edit days and stops."
   ],
   "cons": [
-    "Limited integrations",
-    "Generic for popular destinations",
-    "Newer platform"
+    "Suggestions are generic for popular cities."
   ],
   "capabilities": [
-    "travel",
-    "finance"
+    "travel"
   ],
   "pricing": "freemium",
   "openSource": false,

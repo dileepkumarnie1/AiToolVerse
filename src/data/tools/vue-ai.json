@@ -2,7 +2,7 @@
   "slug": "vue-ai",
   "name": "Vue.ai",
   "url": "https://vue.ai/",
-  "tagline": "AI-powered visual merchandising and product recommendations.",
+  "tagline": "Enterprise AI platform for retail: product tagging, personalisation and data automation.",
   "about": "Vue.ai uses computer vision and AI to automate product tagging, visual merchandising, and personalized recommendations for fashion retail.",
   "pros": [
     "Automated product tagging",
@@ -10,9 +10,8 @@
     "Fashion-focused"
   ],
   "cons": [
-    "Fashion/apparel focus",
-    "Enterprise pricing",
-    "Requires good product images"
+    "Sold to retailers, priced by quote.",
+    "Needs good product images and data."
   ],
   "capabilities": [
     "ecommerce"

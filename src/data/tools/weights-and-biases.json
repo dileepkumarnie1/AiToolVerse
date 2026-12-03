@@ -2,20 +2,20 @@
   "slug": "weights-and-biases",
   "name": "Weights & Biases",
   "url": "https://wandb.ai/",
-  "tagline": "ML platform with experiment tracking, model management, and AI governance.",
+  "tagline": "Experiment tracking, model registry and LLM evaluation for machine learning teams.",
   "about": "Weights & Biases provides ML experiment tracking, model management, and governance features for teams.",
   "pros": [
-    "Industry standard",
-    "Good tracking",
-    "Team features"
+    "Standard tool for tracking training runs.",
+    "Weave for evaluating LLM apps.",
+    "Free for individuals."
   ],
   "cons": [
-    "ML focus",
-    "Learning curve",
-    "Pricing for scale"
+    "Costs grow with team size and usage."
   ],
   "capabilities": [
-    "responsible-ai"
+    "developer-api",
+    "responsible-ai",
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": false,

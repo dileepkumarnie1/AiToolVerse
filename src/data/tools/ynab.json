@@ -2,22 +2,21 @@
   "slug": "ynab",
   "name": "YNAB",
   "url": "https://www.ynab.com/",
-  "tagline": "AI-enhanced budgeting app based on zero-based budgeting methodology.",
+  "tagline": "Budgeting app built on giving every dollar a job, with bank syncing and goal tracking.",
   "about": "YNAB teaches budgeting with its zero-based method, enhanced with AI for smarter categorization and goal tracking.",
   "pros": [
-    "Effective methodology",
-    "Great education",
-    "Active community"
+    "Clear zero-based method.",
+    "Excellent guides and workshops.",
+    "Share with a partner."
   ],
   "cons": [
-    "Subscription required",
-    "Learning curve",
-    "Manual entry encouraged"
+    "Subscription after a free trial.",
+    "The method takes time to learn."
   ],
   "capabilities": [
     "finance"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

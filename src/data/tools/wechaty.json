@@ -1,21 +1,23 @@
 {
   "slug": "wechaty",
-  "name": "wechaty",
+  "name": "Wechaty",
   "url": "https://wechaty.js.org/",
-  "tagline": "RPA SDK for Chatbot Makers.",
+  "tagline": "Open-source SDK for building chatbots on WeChat, WhatsApp and other messaging platforms.",
   "about": "RPA SDK for Chatbot Makers.",
   "pros": [
-    "Good for drafting and Q&A."
+    "One API across several messaging apps.",
+    "Free and open source."
   ],
   "cons": [
-    "May require fact‑checking."
+    "Unofficial connectors can break when platforms change."
   ],
   "capabilities": [
-    "chat-assistant"
+    "chat-assistant",
+    "developer-api"
   ],
   "pricing": "freemium",
-  "openSource": false,
-  "skillLevel": "beginner",
+  "openSource": true,
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

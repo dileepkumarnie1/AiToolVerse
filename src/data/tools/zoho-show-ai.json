@@ -1,18 +1,15 @@
 {
   "slug": "zoho-show-ai",
-  "name": "Zoho Show AI",
+  "name": "Zoho Show",
   "url": "https://www.zoho.com/show/",
-  "tagline": "AI-powered presentation features in Zoho's office suite.",
+  "tagline": "Free online presentation software in Zoho Workplace, with Zia AI for drafting and design help.",
   "about": "Zoho Show provides AI-powered presentation creation as part of the Zoho productivity suite.",
   "pros": [
-    "Zoho integration",
-    "Affordable",
-    "Good for Zoho users"
+    "Free for individuals and small teams.",
+    "Works with other Zoho apps."
   ],
   "cons": [
-    "Less standalone value",
-    "Limited AI vs dedicated tools",
-    "Basic features"
+    "Fewer templates than Canva or PowerPoint."
   ],
   "capabilities": [
     "presentations",

@@ -2,17 +2,16 @@
   "slug": "wealthfront",
   "name": "Wealthfront",
   "url": "https://www.wealthfront.com/",
-  "tagline": "AI-powered robo-advisor for automated investing and financial planning.",
+  "tagline": "Automated investing and high-interest cash account, with tax-loss harvesting.",
   "about": "Wealthfront uses AI for automated portfolio management, tax-loss harvesting, and personalized financial planning.",
   "pros": [
-    "Low fees",
-    "Tax optimization",
-    "Automated investing"
+    "Low-fee automated portfolios.",
+    "Tax-loss harvesting.",
+    "High-yield cash account."
   ],
   "cons": [
-    "Limited human advice",
-    "US only",
-    "Minimum investment required"
+    "US only.",
+    "No human financial adviser."
   ],
   "capabilities": [
     "finance",

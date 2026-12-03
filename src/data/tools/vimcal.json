@@ -2,22 +2,20 @@
   "slug": "vimcal",
   "name": "Vimcal",
   "url": "https://www.vimcal.com/",
-  "tagline": "Fast, AI-enhanced calendar for busy professionals.",
+  "tagline": "Fast calendar for Google and Outlook with keyboard shortcuts, time zones and quick availability sharing.",
   "about": "Vimcal is a lightning-fast calendar with AI features for scheduling, time zone handling, and meeting analytics designed for busy professionals.",
   "pros": [
-    "Very fast",
-    "Keyboard shortcuts",
-    "Time zone features"
+    "Very fast, keyboard-driven.",
+    "Share availability by dragging.",
+    "Google and Outlook calendars together."
   ],
   "cons": [
-    "Free tier limited",
-    "Learning curve",
-    "Desktop-focused"
+    "Paid after the trial."
   ],
   "capabilities": [
     "scheduling"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

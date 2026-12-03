@@ -2,22 +2,21 @@
   "slug": "unbabel",
   "name": "Unbabel",
   "url": "https://unbabel.com/",
-  "tagline": "AI-powered translation combining machine translation with human review.",
+  "tagline": "Translation platform for businesses that combines machine translation with quality checks and human editors.",
   "about": "Unbabel combines AI translation with human review for high-quality results.",
   "pros": [
-    "Quality assurance",
-    "Enterprise-ready",
-    "Many languages"
+    "Quality estimation flags risky translations.",
+    "Human editors when quality matters.",
+    "Integrates with support tools such as Zendesk."
   ],
   "cons": [
-    "Slower than pure AI",
-    "Enterprise pricing",
-    "Review time"
+    "Sold to businesses.",
+    "Slower when human review is needed."
   ],
   "capabilities": [
     "translation"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

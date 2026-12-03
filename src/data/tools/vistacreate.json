@@ -2,17 +2,14 @@
   "slug": "vistacreate",
   "name": "VistaCreate",
   "url": "https://create.vista.com/",
-  "tagline": "Visual design platform with AI tools for social media and marketing content.",
+  "tagline": "Online design tool from Vista with templates for social posts, ads and print.",
   "about": "VistaCreate provides visual design tools with AI features for creating marketing and social media content.",
   "pros": [
-    "Good template library",
-    "AI features",
-    "Free tier"
+    "Large template library.",
+    "Free plan."
   ],
   "cons": [
-    "Limited advanced features",
-    "Watermarks on free",
-    "Template-based"
+    "Fewer advanced tools than Canva."
   ],
   "capabilities": [
     "graphic-design",

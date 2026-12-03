@@ -2,24 +2,22 @@
   "slug": "vercel-ai-sdk",
   "name": "Vercel AI SDK",
   "url": "https://ai-sdk.dev/",
-  "tagline": "TypeScript SDK for building AI-powered web applications with streaming support.",
+  "tagline": "Open-source TypeScript SDK for building AI apps with streaming, tool calls and many model providers.",
   "about": "Vercel AI SDK provides tools for building AI applications in React and Next.js with streaming, tool calling, and multi-model support.",
   "pros": [
-    "Great DX",
-    "Streaming built-in",
-    "Multiple providers"
+    "One API across many model providers.",
+    "Streaming UI helpers for React and others.",
+    "Free and open source."
   ],
   "cons": [
-    "JavaScript/TypeScript only",
-    "Vercel-focused",
-    "Limited to web"
+    "TypeScript and JavaScript only."
   ],
   "capabilities": [
     "developer-api",
     "code-assistant"
   ],
-  "pricing": "freemium",
-  "openSource": false,
+  "pricing": "free",
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",

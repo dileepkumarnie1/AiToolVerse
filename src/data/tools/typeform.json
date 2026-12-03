@@ -2,18 +2,16 @@
   "slug": "typeform",
   "name": "Typeform",
   "url": "https://www.typeform.com/",
-  "tagline": "Beautiful, conversational forms with AI-powered features and logic jumps",
+  "tagline": "Conversational forms and surveys that ask one question at a time, with logic and AI follow-ups.",
   "about": "Typeform creates beautiful, conversational forms and surveys with AI-powered insights, conditional logic, and integrations for collecting and analyzing data.",
   "pros": [
-    "Beautiful, user-friendly design",
-    "Conversational form experience",
-    "Advanced logic and branching",
-    "Great analytics and integrations"
+    "Polished, one-question-at-a-time forms.",
+    "Branching logic.",
+    "Many integrations and automated workflows."
   ],
   "cons": [
-    "Free plan limited to 10 responses/month",
-    "Can be expensive for high-volume needs",
-    "Some features require premium tiers"
+    "Free plan allows few responses.",
+    "Gets expensive at high volume."
   ],
   "capabilities": [
     "forms-surveys",

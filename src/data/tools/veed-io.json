@@ -1,18 +1,17 @@
 {
   "slug": "veed-io",
-  "name": "Veed.io",
+  "name": "VEED",
   "url": "https://www.veed.io/",
-  "tagline": "Online video editor with AI-powered features.",
+  "tagline": "Online video editor with AI avatars, dubbing, subtitles and editing, for marketers and creators.",
   "about": "Veed.io offers video editing, subtitles, and AI tools for content creators.",
   "pros": [
-    "Beginner-friendly.",
-    "AI subtitle generation.",
-    "Templates included."
+    "Accurate automatic subtitles.",
+    "Talking-head avatars and dubbing.",
+    "Edits in the browser."
   ],
   "cons": [
-    "Watermarks on free plan.",
-    "Export limits.",
-    "Some features paid."
+    "Watermark on the free plan.",
+    "Export limits on lower plans."
   ],
   "capabilities": [
     "video-generation",

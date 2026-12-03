@@ -2,17 +2,14 @@
   "slug": "vocal-remover",
   "name": "Vocal Remover",
   "url": "https://vocalremover.org/",
-  "tagline": "Free AI tool for removing vocals from songs or extracting acapellas.",
+  "tagline": "Free site that separates vocals from music to make karaoke tracks or acapellas.",
   "about": "Vocal Remover uses AI to separate vocals from music for free, useful for karaoke, remixes, and music production.",
   "pros": [
-    "Free to use",
-    "No signup required",
-    "Quick processing"
+    "No sign-up.",
+    "Extra tools for pitch, tempo and cutting."
   ],
   "cons": [
-    "Quality varies",
-    "File size limits",
-    "Basic features only"
+    "Lower quality than paid stem splitters."
   ],
   "capabilities": [
     "music-generation"
