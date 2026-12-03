@@ -4,8 +4,15 @@
   "url": "https://www.krea.ai/",
   "tagline": "Real-time AI image generation and enhancement for creating and iterating on visuals fast.",
   "about": "Krea focuses on fast visual iteration with AI generation and enhancement tools aimed at creative workflows.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Real-time generation as you sketch or type.",
+    "Access to many image and video models in one place.",
+    "Built-in upscaling and enhancement."
+  ],
+  "cons": [
+    "Compute units run out on lower plans.",
+    "Many features can overwhelm new users."
+  ],
   "capabilities": [
     "image-generation"
   ],

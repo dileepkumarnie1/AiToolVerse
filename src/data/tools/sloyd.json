@@ -2,10 +2,17 @@
   "slug": "sloyd",
   "name": "Sloyd",
   "url": "https://sloyd.ai/",
-  "tagline": "AI 3D asset generation",
-  "about": "AI 3D asset generation",
-  "pros": [],
-  "cons": [],
+  "tagline": "Generates 3D models from text or images, ready to texture, rig and export for games and 3D printing.",
+  "about": "Sloyd turns a prompt or picture into a 3D model you can refine, texture and rig in the browser. Game developers and 3D printing hobbyists use it to get usable assets quickly.",
+  "pros": [
+    "Text and image to 3D.",
+    "Rigging and export for games.",
+    "Unlimited generation on the paid plan."
+  ],
+  "cons": [
+    "Complex models still need cleanup.",
+    "Free plan has limits."
+  ],
   "capabilities": [
     "gaming-3d",
     "graphic-design"

@@ -535,6 +535,25 @@
 /tools/unscreen /best/video-editing/ 301
 /tools/unscreen/ /best/video-editing/ 301
 
+# Removed in fill-the-gaps batch 7 (Dec 2026): Arc is sunsetting for Dia, Rewind was shut down after
+# Meta bought Limitless, OpenPipe moved into Weights & Biases, GroqCloud merged into Groq
+/tools/arc-search /tools/dia/ 301
+/tools/arc-search/ /tools/dia/ 301
+/alternatives/arc-search /tools/dia/ 301
+/alternatives/arc-search/ /tools/dia/ 301
+/tools/rewind /best/research-search/ 301
+/tools/rewind/ /best/research-search/ 301
+/alternatives/rewind /best/research-search/ 301
+/alternatives/rewind/ /best/research-search/ 301
+/tools/openpipe /tools/weights-and-biases/ 301
+/tools/openpipe/ /tools/weights-and-biases/ 301
+/alternatives/openpipe /tools/weights-and-biases/ 301
+/alternatives/openpipe/ /tools/weights-and-biases/ 301
+/tools/groqcloud /tools/groq/ 301
+/tools/groqcloud/ /tools/groq/ 301
+/alternatives/groqcloud /alternatives/groq/ 301
+/alternatives/groqcloud/ /alternatives/groq/ 301
+
 # Anything else under the old sections
 /category/*                             /categories/                                  301
 /use-case/*                             /pipelines/                                   301

@@ -4,8 +4,15 @@
   "url": "https://www.wolframalpha.com/",
   "tagline": "Computational knowledge engine for math, science, data, and factual queries.",
   "about": "Wolfram Alpha answers queries using curated data and computation, and is often used for STEM and analytics workflows.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Exact answers from computation, not guesses.",
+    "Step-by-step math solutions with Pro.",
+    "Huge curated data sets."
+  ],
+  "cons": [
+    "Needs precise phrasing for best results.",
+    "Step-by-step solutions need a subscription."
+  ],
   "capabilities": [
     "research-search"
   ],

@@ -2,13 +2,20 @@
   "slug": "warp",
   "name": "Warp",
   "url": "https://www.warp.dev/",
-  "tagline": "Warp is the agentic development environment, built for coding with multiple AI agents.",
-  "about": "Warp is the agentic development environment, built for coding with multiple AI agents.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Terminal-based development environment for coding with multiple AI agents.",
+  "about": "Warp grew out of a modern terminal and now runs AI coding agents alongside your shell, editor and code review. Developers can hand tasks to several agents at once and check their changes in one place.",
+  "pros": [
+    "Fast, modern terminal.",
+    "Runs several agents in parallel.",
+    "Client code is open source."
+  ],
+  "cons": [
+    "Heavy AI use needs a paid plan.",
+    "Some features need an account."
+  ],
   "capabilities": [
     "code-assistant",
-    "chat-assistant",
+    "agents",
     "developer-api"
   ],
   "pricing": "free",

@@ -2,13 +2,18 @@
   "slug": "vellum",
   "name": "Vellum",
   "url": "https://www.vellum.ai/",
-  "tagline": "Platform to design, test, and deploy LLM workflows and agent behaviors.",
-  "about": "Vellum supports prompt/chain experimentation with production-minded deployment and monitoring.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Personal AI assistant that remembers your context and adapts to you over time.",
+  "about": "Vellum began as a platform for building LLM workflows and now offers a personal assistant built around long-term memory. It is aimed at people who want an assistant that learns their preferences and keeps their data private to them.",
+  "pros": [
+    "Long-term memory of your context.",
+    "Your data belongs to you."
+  ],
+  "cons": [
+    "Very different from the earlier developer platform.",
+    "Newer product with little track record."
+  ],
   "capabilities": [
-    "developer-api",
-    "automation",
+    "chat-assistant",
     "agents"
   ],
   "pricing": "paid",

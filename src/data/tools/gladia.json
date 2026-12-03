@@ -4,8 +4,15 @@
   "url": "https://www.gladia.io/",
   "tagline": "Speech-to-text API for transcription and audio intelligence features.",
   "about": "Gladia provides an API to transcribe audio and build speech-driven applications with common features like diarization and language support.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Real-time and batch transcription.",
+    "Speaker diarization and many languages.",
+    "Free hours to start."
+  ],
+  "cons": [
+    "API only, no end-user app.",
+    "Costs scale with audio volume."
+  ],
   "capabilities": [
     "transcription",
     "voice-tts",

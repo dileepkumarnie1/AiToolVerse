@@ -2,11 +2,20 @@
   "slug": "relevance-ai",
   "name": "Relevance AI",
   "url": "https://relevanceai.com/",
-  "tagline": "Workflows and AI automation platform",
-  "about": "Workflows and AI automation platform",
-  "pros": [],
-  "cons": [],
+  "tagline": "Builds teams of AI agents for sales and revenue work, tied to your systems and goals.",
+  "about": "Relevance AI lets go-to-market teams build specialist agents for research, prospecting and follow-ups without code. Agents connect to your CRM and other tools and work toward the revenue targets you set.",
+  "pros": [
+    "No-code agent building.",
+    "Connects to CRM and sales tools.",
+    "Free plan to try."
+  ],
+  "cons": [
+    "Credit-based pricing is hard to predict.",
+    "Focused on sales and revenue teams."
+  ],
   "capabilities": [
+    "agents",
+    "sales-crm",
     "automation"
   ],
   "pricing": "freemium",

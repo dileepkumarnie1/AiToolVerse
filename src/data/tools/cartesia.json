@@ -4,8 +4,15 @@
   "url": "https://cartesia.ai/",
   "tagline": "Real-time voice AI platform for fast, natural text-to-speech and audio experiences.",
   "about": "Cartesia focuses on low-latency voice AI for interactive apps and assistants.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Very low latency suited to live voice agents.",
+    "Voice cloning from short samples.",
+    "Speech-to-text and text-to-speech APIs."
+  ],
+  "cons": [
+    "Built for developers, not casual users.",
+    "Usage pricing grows with volume."
+  ],
   "capabilities": [
     "voice-tts"
   ],

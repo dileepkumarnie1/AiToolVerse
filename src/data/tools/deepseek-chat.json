@@ -2,10 +2,17 @@
   "slug": "deepseek-chat",
   "name": "DeepSeek Chat",
   "url": "https://chat.deepseek.com/",
-  "tagline": "Fast, high-quality LLM chat",
-  "about": "Fast, high-quality LLM chat",
-  "pros": [],
-  "cons": [],
+  "tagline": "Free chat assistant powered by DeepSeek's own models, with reasoning and web search modes.",
+  "about": "DeepSeek Chat runs on the models DeepSeek also releases as open weights. It is free on the web and in mobile apps, and handles writing, coding and step-by-step reasoning.",
+  "pros": [
+    "No subscription needed on web or mobile.",
+    "Strong at coding and reasoning.",
+    "Same models available as open weights."
+  ],
+  "cons": [
+    "Data is processed in China, which matters for some users.",
+    "Busy periods can slow responses."
+  ],
   "capabilities": [
     "chat-assistant"
   ],

@@ -4,8 +4,15 @@
   "url": "https://lemlist.com/",
   "tagline": "Outbound email platform with AI-assisted personalization and sequences.",
   "about": "Lemlist helps teams run outbound campaigns with personalization and automation at scale.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Personalised images and videos in emails.",
+    "Multichannel sequences, including LinkedIn.",
+    "Built-in lead database."
+  ],
+  "cons": [
+    "Costs rise with more channels and seats.",
+    "Deliverability depends on careful setup."
+  ],
   "capabilities": [
     "email",
     "marketing-seo",

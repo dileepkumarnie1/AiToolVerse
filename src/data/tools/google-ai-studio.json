@@ -4,8 +4,15 @@
   "url": "https://aistudio.google.com/",
   "tagline": "Google's web-based studio for prototyping and testing Gemini prompts and apps.",
   "about": "AI Studio helps you iterate on prompts, evaluate outputs, and move toward app integration.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Free access to the latest Gemini models.",
+    "Generates API keys and code in one click.",
+    "Build mode creates small apps from a prompt."
+  ],
+  "cons": [
+    "Free tier data may be used to improve Google products.",
+    "Rate limits on the free tier."
+  ],
   "capabilities": [
     "chat-assistant",
     "developer-api"

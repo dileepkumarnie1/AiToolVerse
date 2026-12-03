@@ -4,11 +4,17 @@
   "url": "https://www.litellm.ai/",
   "tagline": "OpenAI-compatible gateway for calling and routing across many LLM providers.",
   "about": "LiteLLM provides a unified API surface, routing, retries, and fallbacks to simplify multi-provider LLM apps.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "One OpenAI-style API for over 100 providers.",
+    "Budgets, rate limits and fallbacks.",
+    "Open source and self-hostable."
+  ],
+  "cons": [
+    "Another service to run and monitor.",
+    "Enterprise features need a licence."
+  ],
   "capabilities": [
-    "developer-api",
-    "code-assistant"
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

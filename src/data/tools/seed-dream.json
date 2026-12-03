@@ -1,13 +1,21 @@
 {
   "slug": "seed-dream",
-  "name": "Seed Dream",
+  "name": "Seedream",
   "url": "https://seed.bytedance.com/en/seedream4_0",
-  "tagline": "Creative ideation chat assistant",
-  "about": "Creative ideation chat assistant",
-  "pros": [],
-  "cons": [],
+  "tagline": "ByteDance's image model for generating and editing high-resolution images from text and reference images.",
+  "about": "Seedream, from ByteDance’s Seed team, creates and edits images in one model, using text prompts and several reference images at once. It is available through ByteDance apps and many image platforms and APIs.",
+  "pros": [
+    "Generation and editing in one model.",
+    "High-resolution output.",
+    "Uses several reference images at once."
+  ],
+  "cons": [
+    "Mostly used through third-party platforms.",
+    "Content rules follow each platform."
+  ],
   "capabilities": [
-    "chat-assistant"
+    "image-generation",
+    "photo-editing"
   ],
   "pricing": "freemium",
   "openSource": false,

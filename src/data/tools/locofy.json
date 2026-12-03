@@ -4,8 +4,15 @@
   "url": "https://www.locofy.ai/",
   "tagline": "Convert designs into production-ready frontend code with AI-assisted workflows.",
   "about": "Locofy turns Figma designs into code and supports faster UI implementation for teams.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Exports React, Next.js, Vue, HTML and more.",
+    "Plugins for Figma and Penpot.",
+    "Responsive code from design."
+  ],
+  "cons": [
+    "Designs need clean structure to convert well.",
+    "Generated code still needs review."
+  ],
   "capabilities": [
     "graphic-design",
     "code-assistant",

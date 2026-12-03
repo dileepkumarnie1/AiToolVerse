@@ -4,8 +4,15 @@
   "url": "https://www.gorgias.com/",
   "tagline": "Ecommerce helpdesk with AI-assisted support workflows and automation.",
   "about": "Gorgias helps ecommerce teams handle support faster with automations and AI assistance.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Deep Shopify integration.",
+    "AI agent answers and resolves common tickets.",
+    "All channels in one inbox."
+  ],
+  "cons": [
+    "Pricing based on ticket volume.",
+    "Built mainly for ecommerce brands."
+  ],
   "capabilities": [
     "ecommerce",
     "customer-support"

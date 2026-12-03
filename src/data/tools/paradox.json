@@ -1,18 +1,17 @@
 {
   "slug": "paradox",
-  "name": "Paradox (Olivia)",
+  "name": "Paradox",
   "url": "https://www.paradox.ai/",
   "tagline": "Conversational recruiting assistant for screening and scheduling.",
   "about": "Olivia automates candidate Q&A, pre‑screening, and interview scheduling via chat and SMS, especially for high‑volume roles.",
   "pros": [
-    "Great for high‑volume hiring.",
-    "Scheduling automation.",
-    "Mobile‑first experience."
+    "Handles screening and scheduling by chat and text.",
+    "Built for high-volume hiring.",
+    "Works around the clock."
   ],
   "cons": [
-    "Less depth for niche roles.",
-    "Requires tight ATS integration.",
-    "Brand/voice tuning needed."
+    "Priced for large employers, with no public plans.",
+    "Less useful for small or specialist hiring."
   ],
   "capabilities": [
     "hr-recruiting",

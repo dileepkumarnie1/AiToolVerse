@@ -4,12 +4,19 @@
   "url": "https://anythingllm.com/",
   "tagline": "All-in-one app for chatting with your documents using local or hosted LLMs.",
   "about": "AnythingLLM helps teams and individuals build document-aware chat experiences with flexible model and vector store choices.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Desktop app runs fully local with built-in models.",
+    "Works with many model providers and vector databases.",
+    "Workspaces keep documents and chats separate."
+  ],
+  "cons": [
+    "Answer quality depends on the model you pick.",
+    "Self-hosting the multi-user version takes setup."
+  ],
   "capabilities": [
-    "customer-support",
     "chat-assistant",
-    "notes-knowledge"
+    "notes-knowledge",
+    "customer-support"
   ],
   "pricing": "free",
   "openSource": true,

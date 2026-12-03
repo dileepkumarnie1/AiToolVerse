@@ -2,10 +2,17 @@
   "slug": "hunyuanvideo",
   "name": "HunyuanVideo",
   "url": "https://aivideo.hunyuan.tencent.com/",
-  "tagline": "HunyuanVideo: A Systematic Framework For Large Video Generation Model",
-  "about": "HunyuanVideo: A Systematic Framework For Large Video Generation Model",
-  "pros": [],
-  "cons": [],
+  "tagline": "Tencent's open-source video generation model for making clips from text or images.",
+  "about": "HunyuanVideo is a large video model released by Tencent with open weights. You can try it on the Hunyuan site or run it yourself, which suits researchers and developers who want a capable open video model.",
+  "pros": [
+    "Open weights you can run and fine-tune.",
+    "Text-to-video and image-to-video.",
+    "Strong motion quality for an open model."
+  ],
+  "cons": [
+    "Running it locally needs a powerful GPU.",
+    "Short clips only."
+  ],
   "capabilities": [
     "video-generation"
   ],

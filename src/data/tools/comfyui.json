@@ -2,10 +2,18 @@
   "slug": "comfyui",
   "name": "ComfyUI",
   "url": "https://www.comfy.org/",
-  "tagline": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface.",
-  "about": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Node-based app for building image, video and audio generation workflows with open diffusion models.",
+  "about": "ComfyUI lets you wire models, prompts and processing steps together as a graph of nodes, then save and share the workflow. It runs locally on your own GPU or through Comfy Cloud, and is popular with artists and developers who want fine control.",
+  "pros": [
+    "Open source and runs locally.",
+    "Precise control over every generation step.",
+    "Huge library of community nodes and workflows."
+  ],
+  "cons": [
+    "Steep learning curve for beginners.",
+    "Local use needs a capable GPU.",
+    "Community nodes vary in quality."
+  ],
   "capabilities": [
     "image-generation"
   ],

@@ -4,8 +4,15 @@
   "url": "https://www.runpod.io/",
   "tagline": "GPU cloud for running AI workloads, inference endpoints, and training jobs.",
   "about": "Runpod provides cost-effective GPU compute for deploying and running AI models.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Low GPU prices.",
+    "Serverless endpoints and on-demand pods.",
+    "Wide range of GPU types."
+  ],
+  "cons": [
+    "Community cloud reliability varies.",
+    "More hands-on than fully managed platforms."
+  ],
   "capabilities": [
     "developer-api"
   ],

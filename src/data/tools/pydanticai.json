@@ -4,11 +4,17 @@
   "url": "https://ai.pydantic.dev/",
   "tagline": "Type-safe Python framework for building LLM apps and agents with Pydantic.",
   "about": "PydanticAI helps you build structured LLM applications in Python with validated outputs and tool calling.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Validated, typed outputs.",
+    "Works with most model providers.",
+    "Made by the Pydantic team."
+  ],
+  "cons": [
+    "Python only.",
+    "Younger than other agent frameworks."
+  ],
   "capabilities": [
     "developer-api",
-    "code-assistant",
     "agents"
   ],
   "pricing": "free",

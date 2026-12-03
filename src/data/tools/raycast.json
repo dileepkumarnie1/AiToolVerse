@@ -4,8 +4,15 @@
   "url": "https://www.raycast.com/",
   "tagline": "Productivity launcher with AI features for fast workflows on your desktop.",
   "about": "Raycast helps you automate routines and use AI to speed up writing, commands, and search.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Fast keyboard launcher with many extensions.",
+    "AI chat and commands with several models.",
+    "Free core app."
+  ],
+  "cons": [
+    "AI features need a Pro plan.",
+    "Desktop only."
+  ],
   "capabilities": [
     "automation"
   ],

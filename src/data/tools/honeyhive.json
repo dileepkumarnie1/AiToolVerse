@@ -4,8 +4,15 @@
   "url": "https://www.honeyhive.ai/",
   "tagline": "Evaluation and testing platform for LLM apps with datasets and scoring.",
   "about": "HoneyHive helps teams run repeatable evals, compare prompts, and track quality over time.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Evaluation and tracing in one place.",
+    "Supports human review alongside automatic scoring.",
+    "Built on OpenTelemetry."
+  ],
+  "cons": [
+    "Aimed at teams, not hobbyists.",
+    "Pricing for larger plans is not public."
+  ],
   "capabilities": [
     "developer-api",
     "automation"

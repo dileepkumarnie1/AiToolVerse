@@ -4,8 +4,15 @@
   "url": "https://weaviate.io/",
   "tagline": "Open-source vector database with hybrid search for AI and retrieval applications.",
   "about": "Weaviate supports vector and hybrid search, making it a common choice for semantic search and RAG.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Hybrid keyword and vector search built in.",
+    "Open source with a managed cloud.",
+    "Modules for embedding and reranking."
+  ],
+  "cons": [
+    "Memory-hungry at large scale.",
+    "More setup than serverless options."
+  ],
   "capabilities": [
     "developer-api"
   ],

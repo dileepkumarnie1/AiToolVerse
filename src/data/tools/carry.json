@@ -2,12 +2,19 @@
   "slug": "carry",
   "name": "Carry",
   "url": "https://carry.md/",
-  "tagline": "Automatically back up ChatGPT, Claude, Gemini and Grok conversations as Markdown in a folder you own. Search saved chats and continue in another AI.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Backs up your ChatGPT, Claude, Gemini and Grok chats as Markdown files in a folder you own.",
+  "pros": [
+    "Plain Markdown files you keep.",
+    "Covers four major chat assistants.",
+    "Continue a saved chat in another AI."
+  ],
+  "cons": [
+    "Only useful if you use these chat services.",
+    "Newer product with a smaller user base."
+  ],
   "capabilities": [
-    "chat-assistant",
-    "research-search"
+    "notes-knowledge",
+    "chat-assistant"
   ],
   "pricing": "freemium",
   "openSource": false,
@@ -15,5 +22,6 @@
   "popularity": 65,
   "addedAt": "2026-11-27",
   "source": "hackernews",
-  "sourceUrl": "https://news.ycombinator.com/item?id=50637995"
+  "sourceUrl": "https://news.ycombinator.com/item?id=50637995",
+  "about": "Carry saves your AI conversations as plain Markdown files on your own storage, so they stay searchable even if you change services. You can search old chats and pick up a conversation in a different AI."
 }

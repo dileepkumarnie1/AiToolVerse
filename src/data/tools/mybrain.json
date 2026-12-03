@@ -2,10 +2,17 @@
   "slug": "mybrain",
   "name": "MyBrain",
   "url": "https://github.com/mhss1/MyBrain",
-  "tagline": "All-in-one productivity app and AI assistant with Tasks, Notes, Calendar, Diary and Bookmarks.",
-  "about": "All-in-one productivity app and AI assistant with Tasks, Notes, Calendar, Diary and Bookmarks.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source Android app that combines tasks, notes, calendar, diary and bookmarks with an AI assistant.",
+  "about": "MyBrain keeps everyday personal organisation in one Android app and stores data on your device. The AI assistant can work with your notes and tasks using a model provider you choose.",
+  "pros": [
+    "Open source and free.",
+    "Data stays on your device.",
+    "Many tools in one app."
+  ],
+  "cons": [
+    "Android only.",
+    "Maintained by a single developer."
+  ],
   "capabilities": [
     "automation",
     "notes-knowledge"

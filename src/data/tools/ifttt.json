@@ -2,10 +2,17 @@
   "slug": "ifttt",
   "name": "IFTTT",
   "url": "https://ifttt.ai/",
-  "tagline": "Automation platform to connect apps and devices with triggers and actions.",
+  "tagline": "Connects over 1,000 apps and devices with no-code automations, including AI steps.",
   "about": "IFTTT helps you automate repetitive tasks by connecting services and devices using simple applets.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Very easy to set up.",
+    "Strong smart-home device support.",
+    "Free plan available."
+  ],
+  "cons": [
+    "Simple trigger-and-action logic on lower plans.",
+    "Less suited to complex business workflows."
+  ],
   "capabilities": [
     "automation"
   ],

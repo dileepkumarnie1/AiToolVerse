@@ -4,8 +4,15 @@
   "url": "https://www.traceloop.com/",
   "tagline": "Tracing and observability for LLM pipelines, tools, and agent workflows.",
   "about": "Traceloop helps debug and evaluate agent runs with traces, spans, and metadata.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Built on OpenTelemetry through open-source OpenLLMetry.",
+    "Sends traces to your existing tools.",
+    "Free tier."
+  ],
+  "cons": [
+    "Needs code instrumentation.",
+    "Fewer evaluation features than dedicated tools."
+  ],
   "capabilities": [
     "developer-api",
     "automation"

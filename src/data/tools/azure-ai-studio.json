@@ -1,11 +1,19 @@
 {
   "slug": "azure-ai-studio",
-  "name": "Azure AI Studio",
+  "name": "Microsoft Foundry (formerly Azure AI Studio)",
   "url": "https://ai.azure.com/",
-  "tagline": "Enterprise-focused studio for building, evaluating, and deploying AI solutions.",
-  "about": "Azure AI Studio supports model selection, safety features, and deployment workflows for teams.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Microsoft's platform for building, evaluating and deploying AI apps and agents on Azure.",
+  "about": "Microsoft Foundry, formerly Azure AI Studio, brings model choice, agent building, evaluation and safety tools together in one place on Azure. It suits companies that already run on Azure and need enterprise security and compliance.",
+  "pros": [
+    "Large model catalog, including OpenAI models.",
+    "Built-in evaluation and content safety tools.",
+    "Fits existing Azure security and billing."
+  ],
+  "cons": [
+    "Needs an Azure subscription.",
+    "Many services and settings to learn.",
+    "Costs can be hard to predict."
+  ],
   "capabilities": [
     "chat-assistant",
     "developer-api"

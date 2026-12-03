@@ -4,8 +4,15 @@
   "url": "https://langchain-ai.github.io/langgraph/",
   "tagline": "Graph-based agent orchestration framework for building multi-step AI workflows.",
   "about": "LangGraph is designed for reliable agent control flow, state, and branching execution.",
-  "pros": [],
-  "cons": [],
+  "pros": [
+    "Fine control over agent steps and state.",
+    "Human-in-the-loop and persistence built in.",
+    "Open source for Python and JavaScript."
+  ],
+  "cons": [
+    "More code than higher-level agent tools.",
+    "Learning curve around graphs and state."
+  ],
   "capabilities": [
     "developer-api",
     "automation",
