@@ -2,18 +2,17 @@
   "slug": "nucleoid",
   "name": "Nucleoid",
   "url": "https://nucleoid.ai/",
-  "tagline": "Nucleoid is a declarative, logic-based, contextual runtime for Neuro-Symbolic AI that builds knowledge graph to process adaptive reasoning and decision-making.",
+  "tagline": "Open-source neuro-symbolic runtime that builds a knowledge graph for logic-based reasoning.",
   "about": "Nucleoid is a declarative, logic-based, contextual runtime for Neuro-Symbolic AI that builds knowledge graph to process adaptive reasoning and decision-making.",
   "pros": [
-    "Boosts developer productivity."
+    "Combines rules and logic with AI."
   ],
   "cons": [
-    "Suggestions may need review."
+    "Research-stage project for developers."
   ],
   "capabilities": [
-    "research-search",
-    "graphic-design",
-    "developer-api"
+    "developer-api",
+    "science"
   ],
   "pricing": "freemium",
   "openSource": false,

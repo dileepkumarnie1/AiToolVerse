@@ -1,22 +1,20 @@
 {
   "slug": "photoai",
-  "name": "PhotoAI",
+  "name": "Photo AI",
   "url": "https://photoai.com/",
-  "tagline": "AI tool for creating professional product photos and marketing images.",
-  "about": "PhotoAI generates professional product photos and marketing images using AI, eliminating expensive photo shoots.",
+  "tagline": "Generates photorealistic photos and videos of you or a model after training on your selfies.",
+  "about": "Photo AI trains a model on photos you upload, then generates realistic pictures and short videos of that person in any setting, for profiles, social media or product shots.",
   "pros": [
-    "Cost effective",
-    "Quick turnaround",
-    "Consistent quality"
+    "Realistic photos of yourself in any setting.",
+    "Fashion and product shots with AI models."
   ],
   "cons": [
-    "May look artificial",
-    "Limited customization",
-    "Subscription pricing"
+    "Paid plans only for training.",
+    "Results can drift from your real likeness."
   ],
   "capabilities": [
-    "marketing-seo",
-    "automation"
+    "image-generation",
+    "social-media"
   ],
   "pricing": "freemium",
   "openSource": false,

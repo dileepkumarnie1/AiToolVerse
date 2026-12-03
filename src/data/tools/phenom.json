@@ -2,7 +2,7 @@
   "slug": "phenom",
   "name": "Phenom",
   "url": "https://www.phenom.com/",
-  "tagline": "AI-driven talent experience management platform.",
+  "tagline": "Talent platform for hiring, employee development and retention, with automation for recruiters.",
   "about": "Phenom provides AI-powered talent acquisition, onboarding, and employee experience optimization for enterprises.",
   "pros": [
     "Complete talent platform",
@@ -10,9 +10,8 @@
     "Good candidate experience"
   ],
   "cons": [
-    "Enterprise pricing",
-    "Complex implementation",
-    "Requires large volume to justify cost"
+    "Priced for large employers.",
+    "Complex implementation."
   ],
   "capabilities": [
     "hr-recruiting"

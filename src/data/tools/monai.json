@@ -2,23 +2,20 @@
   "slug": "monai",
   "name": "MONAI",
   "url": "https://project-monai.github.io/",
-  "tagline": "MONAI is the leading open-source framework for healthcare imaging AI, trusted by researchers and clinicians worldwide. Build, train, and deploy medical AI solutions with industry-standard tools.",
-  "about": "MONAI is the leading open-source framework for healthcare imaging AI, trusted by researchers and clinicians worldwide. Build, train, and deploy medical AI solutions with industry-standard tools.",
+  "tagline": "Open-source framework for medical imaging AI: training, labelling and deploying models.",
+  "about": "MONAI, started by NVIDIA and King’s College London, extends PyTorch with tools for medical images, plus MONAI Label for annotation and MONAI Deploy for clinical use.",
   "pros": [
-    "Open source and extensible.",
-    "Great for research and discovery.",
-    "Boosts developer productivity."
+    "Built for medical image formats and tasks.",
+    "Large research community.",
+    "Free and open source."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Coverage and speed can vary.",
-    "Suggestions may need review."
+    "Requires deep learning and Python skills."
   ],
   "capabilities": [
     "health-fitness",
-    "research-search",
-    "graphic-design",
-    "developer-api"
+    "developer-api",
+    "science"
   ],
   "pricing": "free",
   "openSource": true,

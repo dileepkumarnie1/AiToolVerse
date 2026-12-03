@@ -1,16 +1,21 @@
 {
   "slug": "plandex",
-  "name": "plandex",
+  "name": "Plandex",
   "url": "https://github.com/plandex-ai/plandex",
-  "tagline": "Open source AI coding agent. Designed for large projects and real world tasks.",
-  "about": "Open source AI coding agent. Designed for large projects and real world tasks.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source terminal coding agent for large tasks across many files, with a sandbox for changes.",
+  "about": "Plandex plans and makes changes across large codebases from the terminal. Changes collect in a sandbox for review before they touch your files.",
+  "pros": [
+    "Handles multi-file tasks in big projects.",
+    "Changes are reviewed before applying.",
+    "Free and open source."
+  ],
+  "cons": [
+    "Terminal only.",
+    "Uses many tokens on big tasks."
+  ],
   "capabilities": [
     "code-assistant",
-    "chat-assistant",
-    "graphic-design",
-    "developer-api"
+    "agents"
   ],
   "pricing": "free",
   "openSource": true,

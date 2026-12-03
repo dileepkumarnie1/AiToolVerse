@@ -2,17 +2,15 @@
   "slug": "prezi-ai",
   "name": "Prezi AI",
   "url": "https://prezi.com/",
-  "tagline": "AI features in Prezi for dynamic, zoomable presentations.",
+  "tagline": "Interactive presentations with a zooming canvas, live polls and quizzes, and AI to draft them.",
   "about": "Prezi's AI features help create dynamic, non-linear presentations with its unique zoomable canvas.",
   "pros": [
-    "Unique format",
-    "Engaging presentations",
-    "AI assistance"
+    "Zooming canvas stands out from slides.",
+    "Live polls and quizzes from phones."
   ],
   "cons": [
-    "Different paradigm",
-    "Learning curve",
-    "Can cause motion issues"
+    "Motion can distract or cause discomfort.",
+    "Different from slides; takes practice."
   ],
   "capabilities": [
     "presentations"

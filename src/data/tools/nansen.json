@@ -2,17 +2,16 @@
   "slug": "nansen",
   "name": "Nansen",
   "url": "https://www.nansen.ai/",
-  "tagline": "Wallet labels and smart money tracking across chains.",
-  "about": "Identify entity wallets, follow flows, and analyze behavior trends.",
+  "tagline": "Crypto trading and on-chain analytics: follow labelled wallets and spot trending tokens.",
+  "about": "Nansen labels millions of blockchain wallets so you can see what funds, traders and other large holders are buying. It now also lets you trade from the app.",
   "pros": [
     "Best‑in‑class labels.",
     "Great UX.",
     "DeFi insights."
   ],
   "cons": [
-    "Expensive.",
-    "Focus on EVM chains.",
-    "Signals not investment advice."
+    "Full data needs a subscription.",
+    "Following other traders is not investment advice."
   ],
   "capabilities": [
     "finance",

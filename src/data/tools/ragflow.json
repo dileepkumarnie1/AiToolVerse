@@ -1,13 +1,21 @@
 {
   "slug": "ragflow",
-  "name": "ragflow",
+  "name": "RAGFlow",
   "url": "https://ragflow.io/",
-  "tagline": "RAGFlow is a leading open-source Retrieval-Augmented Generation (RAG) engine that fuses cutting-edge RAG with Agent capabilities to create a superior context layer for LLMs",
-  "about": "RAGFlow is a leading open-source Retrieval-Augmented Generation (RAG) engine that fuses cutting-edge RAG with Agent capabilities to create a superior context layer for LLMs",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source RAG engine with deep document parsing and an agent builder.",
+  "about": "RAGFlow parses complex documents (tables, scans, layouts), builds a knowledge base and answers questions with citations. It includes a visual builder for agents and runs with Docker.",
+  "pros": [
+    "Strong parsing of complex PDFs and tables.",
+    "Answers cite their source passages.",
+    "Free and open source."
+  ],
+  "cons": [
+    "Heavy to self-host; needs a good server."
+  ],
   "capabilities": [
-    "research-search"
+    "research-search",
+    "agents",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

@@ -1,21 +1,19 @@
 {
   "slug": "parabola",
-  "name": "Parabola",
+  "name": "Prowork",
   "url": "https://prowork.ai/",
-  "tagline": "Visual data workflow tool that combines AI with automation for ops teams.",
+  "tagline": "Automates reconciliations, audits and reports for consumer brands’ operations and finance teams (formerly Parabola).",
   "about": "Parabola helps operations teams automate data workflows visually without code, with AI-powered transformations.",
   "pros": [
-    "Data-focused",
-    "Visual interface",
-    "AI features"
+    "Visual, no-code data workflows.",
+    "Documents each step for audits."
   ],
   "cons": [
-    "Data workflow only",
-    "Learning curve",
-    "Subscription pricing"
+    "Focused on consumer brands."
   ],
   "capabilities": [
-    "automation"
+    "automation",
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": false,

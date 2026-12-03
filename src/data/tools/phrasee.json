@@ -1,18 +1,15 @@
 {
   "slug": "phrasee",
-  "name": "Phrasee",
+  "name": "Jacquard",
   "url": "https://www.jacquard.com/",
-  "tagline": "AI-powered brand language optimization for marketing.",
+  "tagline": "Marketing copy agents that write and optimise email, SMS, push and web messages in your brand voice (formerly Phrasee).",
   "about": "Phrasee uses AI to generate and optimize marketing copy for email, social media, and ads while maintaining brand voice.",
   "pros": [
-    "Maintains brand voice",
-    "A/B testing built-in",
-    "Improves engagement metrics"
+    "Learns and keeps to your brand language.",
+    "Tests and optimises copy against performance."
   ],
   "cons": [
-    "Enterprise pricing only",
-    "Requires integration setup",
-    "Learning period needed"
+    "Sold to large consumer brands."
   ],
   "capabilities": [
     "marketing-seo"

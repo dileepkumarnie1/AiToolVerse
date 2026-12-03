@@ -2,17 +2,14 @@
   "slug": "paraphrase-online",
   "name": "Paraphrase Online",
   "url": "https://www.paraphrase-online.com/",
-  "tagline": "AI paraphrasing tool with multiple modes and language support.",
+  "tagline": "Free paraphrasing site that rewrites sentences and paragraphs in different words.",
   "about": "Paraphrase Online offers AI paraphrasing with different modes for various needs.",
   "pros": [
-    "Multiple modes",
-    "Free tier",
-    "Language support"
+    "Free with no account."
   ],
   "cons": [
-    "Character limits",
-    "Quality varies",
-    "Ads in free tier"
+    "Rewrites can change meaning.",
+    "Ads on the page."
   ],
   "capabilities": [
     "writing"

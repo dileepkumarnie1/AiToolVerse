@@ -1,22 +1,23 @@
 {
   "slug": "microsoft-copilot-for-m365",
-  "name": "Microsoft Copilot for M365",
+  "name": "Microsoft 365 Copilot",
   "url": "https://www.microsoft.com/microsoft-365/copilot",
-  "tagline": "AI across Word, Excel, PowerPoint, Outlook, and Teams.",
-  "about": "Drafts, analyzes, and visualizes directly inside M365 apps using your tenant data.",
+  "tagline": "Copilot inside Word, Excel, PowerPoint, Outlook and Teams, working with your organisation’s data.",
+  "about": "Microsoft 365 Copilot drafts documents and emails, summarises meetings and threads, analyses spreadsheets and builds slides, using the files, mail and chats you have access to at work.",
   "pros": [
-    "Deep app integration.",
-    "Enterprise security.",
-    "Strong governance."
+    "Built into the Office apps people already use.",
+    "Uses your work files, mail and meetings.",
+    "Respects Microsoft 365 permissions."
   ],
   "cons": [
-    "Enterprise pricing.",
-    "Requires change management.",
-    "Feature rollout cadence."
+    "Paid per user on top of Microsoft 365.",
+    "Value depends on how well your files are organised."
   ],
   "capabilities": [
-    "automation",
-    "code-assistant"
+    "writing",
+    "email",
+    "meeting-notes",
+    "presentations"
   ],
   "pricing": "paid",
   "openSource": false,

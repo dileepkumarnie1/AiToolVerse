@@ -1,15 +1,23 @@
 {
   "slug": "midday",
-  "name": "midday",
+  "name": "Midday",
   "url": "https://midday.ai/",
-  "tagline": "Invoicing, Time tracking, File reconciliation, Storage, Financial Overview & your own Assistant made for Freelancers",
-  "about": "Invoicing, Time tracking, File reconciliation, Storage, Financial Overview & your own Assistant made for Freelancers",
-  "pros": [],
-  "cons": [],
-  "capabilities": [
-    "chat-assistant"
+  "tagline": "Business admin for freelancers and small teams: invoicing, time tracking, reconciliation and an assistant.",
+  "about": "Midday connects your bank, matches receipts to transactions, sends invoices, tracks time and gives a financial overview, with an assistant you can ask about your numbers. The code is open source.",
+  "pros": [
+    "Invoicing, time and bookkeeping in one place.",
+    "Matches receipts to transactions automatically.",
+    "Open source."
   ],
-  "pricing": "free",
+  "cons": [
+    "Paid subscription for the hosted version.",
+    "Fewer accounting features than full accounting software."
+  ],
+  "capabilities": [
+    "finance",
+    "automation"
+  ],
+  "pricing": "paid",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,

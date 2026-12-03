@@ -1,17 +1,24 @@
 {
   "slug": "open-webui",
-  "name": "open-webui",
+  "name": "Open WebUI",
   "url": "https://openwebui.com/",
-  "tagline": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
-  "about": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
-  "pros": [],
-  "cons": [],
+  "tagline": "Self-hosted ChatGPT-style interface for local and cloud models, with RAG, tools and user accounts.",
+  "about": "Open WebUI connects to Ollama, OpenAI-compatible APIs and others, and adds document chat, web search, tools and multi-user access. It runs on your own server or computer.",
+  "pros": [
+    "Works with local and cloud models.",
+    "Multi-user with permissions.",
+    "Free and widely used."
+  ],
+  "cons": [
+    "You host and update it yourself."
+  ],
   "capabilities": [
-    "chat-assistant"
+    "chat-assistant",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

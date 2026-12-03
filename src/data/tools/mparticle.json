@@ -2,22 +2,20 @@
   "slug": "mparticle",
   "name": "mParticle",
   "url": "https://www.rokt.com/rokt-mparticle/platform",
-  "tagline": "Customer data platform with AI for real-time customer intelligence.",
+  "tagline": "Customer data platform that unifies app and web data into audiences, now part of Rokt.",
   "about": "mParticle provides real-time customer data infrastructure with AI predictions and identity resolution.",
   "pros": [
-    "Real-time",
-    "Mobile-focused",
-    "Good for apps"
+    "Strong mobile app data collection.",
+    "Sends audiences to hundreds of tools."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Mobile focus",
-    "Complex implementation"
+    "Needs engineering to implement.",
+    "Priced for larger companies."
   ],
   "capabilities": [
     "data-analysis"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

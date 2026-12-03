@@ -1,22 +1,19 @@
 {
   "slug": "pandas-ai",
-  "name": "pandas-ai",
+  "name": "PandasAI",
   "url": "https://pandas-ai.com/",
-  "tagline": "Build AI Agents in 3 Lines of Code",
+  "tagline": "Ask questions about your data in plain language and get answers, charts and dashboards.",
   "about": "Build AI Agents in 3 Lines of Code",
   "pros": [
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "Natural-language queries over data.",
+    "Open-source Python library plus a hosted app."
   ],
   "cons": [
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "Generated analysis needs checking."
   ],
   "capabilities": [
     "data-analysis",
-    "developer-api",
-    "graphic-design",
-    "code-assistant"
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,

@@ -2,23 +2,21 @@
   "slug": "looklet",
   "name": "Looklet",
   "url": "https://looklet.com/",
-  "tagline": "AI-powered virtual photography for fashion e-commerce, creating on-model images without photoshoots.",
+  "tagline": "Fashion e-commerce imagery using digital and AI-generated models, without traditional photoshoots.",
   "about": "Looklet enables fashion brands to create realistic on-model product images using AI without traditional photoshoots.",
   "pros": [
-    "Reduces photoshoot costs",
-    "Consistent quality",
-    "Fast turnaround"
+    "Hundreds of real digital models plus AI-generated ones.",
+    "Consistent on-model images across a catalogue."
   ],
   "cons": [
-    "B2B only",
-    "Requires integration",
-    "May look artificial"
+    "Built for fashion brands and retailers.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "fashion",
     "ecommerce"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

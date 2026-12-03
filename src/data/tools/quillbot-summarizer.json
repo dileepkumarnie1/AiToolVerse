@@ -1,18 +1,15 @@
 {
   "slug": "quillbot-summarizer",
-  "name": "Quillbot Summarizer",
+  "name": "QuillBot Summarizer",
   "url": "https://quillbot.com/summarize",
-  "tagline": "AI summarizer that condenses text while preserving key information.",
+  "tagline": "Summarises articles and documents as key sentences or a paragraph, with adjustable length.",
   "about": "QuillBot's summarizer uses AI to condense articles, papers, and documents with different summary modes.",
   "pros": [
-    "Free tier available",
-    "Multiple modes",
-    "Integration with writing tools"
+    "Key-sentence or paragraph modes.",
+    "Adjustable summary length."
   ],
   "cons": [
-    "Word limits on free",
-    "Premium for full features",
-    "Can be verbose"
+    "Word limits on the free plan."
   ],
   "capabilities": [
     "summarization"

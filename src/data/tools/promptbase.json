@@ -2,17 +2,15 @@
   "slug": "promptbase",
   "name": "PromptBase",
   "url": "https://promptbase.com/",
-  "tagline": "Marketplace for buying and selling AI prompts.",
+  "tagline": "Marketplace for buying and selling prompts for image and text AI models.",
   "about": "PromptBase is a marketplace for buying and selling prompts for various AI models.",
   "pros": [
-    "Quality prompts",
-    "Revenue for creators",
-    "Variety"
+    "Huge range of tested prompts.",
+    "Sellers earn from their prompts."
   ],
   "cons": [
-    "Marketplace model",
-    "Quality varies",
-    "Cost per prompt"
+    "You pay per prompt.",
+    "Prompt quality varies between sellers."
   ],
   "capabilities": [
     "prompt-tools"

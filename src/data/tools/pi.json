@@ -2,17 +2,15 @@
   "slug": "pi",
   "name": "Pi",
   "url": "https://pi.ai/",
-  "tagline": "Empathetic AI assistant by Inflection focused on personal conversations and emotional support.",
+  "tagline": "Friendly AI companion from Inflection for supportive, conversational chats.",
   "about": "Pi is designed to be a kind, helpful AI companion that excels at having meaningful conversations and providing emotional support.",
   "pros": [
-    "Empathetic responses",
-    "Free to use",
-    "Natural conversation style"
+    "Warm, conversational style.",
+    "No subscription needed.",
+    "Voice conversations on mobile."
   ],
   "cons": [
-    "Limited factual capabilities",
-    "No web search",
-    "Less powerful for tasks"
+    "Weaker at complex tasks than leading assistants."
   ],
   "capabilities": [
     "chat-assistant"

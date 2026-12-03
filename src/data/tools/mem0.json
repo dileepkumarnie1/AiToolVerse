@@ -1,15 +1,22 @@
 {
   "slug": "mem0",
-  "name": "mem0",
+  "name": "Mem0",
   "url": "https://mem0.ai/",
-  "tagline": "Universal memory layer for AI Agents; Announcing OpenMemory MCP - local and secure memory management.",
-  "about": "Universal memory layer for AI Agents; Announcing OpenMemory MCP - local and secure memory management.",
-  "pros": [],
-  "cons": [],
-  "capabilities": [
-    "chat-assistant"
+  "tagline": "Memory layer for AI agents that remembers users across sessions and returns only relevant context.",
+  "about": "Mem0 stores facts from conversations and returns the relevant ones for each new request, so assistants remember users without stuffing the whole history into every prompt. Open-source library plus a hosted platform.",
+  "pros": [
+    "Cuts tokens by sending only relevant memories.",
+    "Open source, with a hosted option.",
+    "Works with most model providers."
   ],
-  "pricing": "free",
+  "cons": [
+    "A developer component, not an end-user app."
+  ],
+  "capabilities": [
+    "developer-api",
+    "agents"
+  ],
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,

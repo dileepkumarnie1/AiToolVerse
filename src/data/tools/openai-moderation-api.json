@@ -2,23 +2,20 @@
   "slug": "openai-moderation-api",
   "name": "OpenAI Moderation API",
   "url": "https://platform.openai.com/docs/guides/moderation",
-  "tagline": "Free API for detecting harmful content across multiple categories.",
+  "tagline": "Free OpenAI API that flags harmful text and images, such as harassment, violence and self-harm.",
   "about": "OpenAI's Moderation API identifies potentially harmful content including hate, violence, and self-harm for free.",
   "pros": [
-    "Free to use",
-    "Multiple categories",
-    "Easy integration"
+    "Free for OpenAI API users.",
+    "Checks both text and images.",
+    "Simple to add to an app."
   ],
   "cons": [
-    "English-focused",
-    "Categories are fixed",
-    "May miss context"
+    "Fixed categories you cannot customise.",
+    "Context-dependent content can be misjudged."
   ],
   "capabilities": [
-    "industry-ops",
-    "developer-api",
-    "writing",
-    "responsible-ai"
+    "responsible-ai",
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,

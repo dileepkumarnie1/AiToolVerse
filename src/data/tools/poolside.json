@@ -2,17 +2,14 @@
   "slug": "poolside",
   "name": "Poolside",
   "url": "https://www.poolside.ai/",
-  "tagline": "AI coding assistant built specifically for enterprise software development.",
+  "tagline": "Foundation model company building coding models and agents for enterprises.",
   "about": "Poolside is building AI specifically for software development at enterprise scale with proprietary models.",
   "pros": [
-    "Enterprise focus",
-    "Custom models",
-    "Deep integration"
+    "Models trained for software development.",
+    "Can run in a company’s own cloud."
   ],
   "cons": [
-    "Enterprise only",
-    "New company",
-    "Limited availability"
+    "Enterprise sales only."
   ],
   "capabilities": [
     "code-assistant",

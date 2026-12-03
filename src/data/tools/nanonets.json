@@ -2,22 +2,20 @@
   "slug": "nanonets",
   "name": "Nanonets",
   "url": "https://nanonets.com/",
-  "tagline": "AI-powered OCR and document processing platform for automating data extraction from invoices and forms.",
+  "tagline": "Document processing that extracts data from invoices, claims and orders into SAP, Salesforce and more.",
   "about": "Nanonets provides intelligent document processing using deep learning to extract data from unstructured documents with high accuracy.",
   "pros": [
-    "High accuracy OCR",
-    "Pre-trained models for common documents",
-    "Easy API integration"
+    "Pre-built models for invoices and receipts.",
+    "Approval workflows for finance teams.",
+    "Connects to ERPs and CRMs."
   ],
   "cons": [
-    "Custom model training requires data",
-    "Pricing based on volume",
-    "Complex documents may need fine-tuning"
+    "Unusual documents need training.",
+    "Costs grow with page volume."
   ],
   "capabilities": [
-    "notes-knowledge",
-    "voice-tts",
-    "automation"
+    "automation",
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": false,

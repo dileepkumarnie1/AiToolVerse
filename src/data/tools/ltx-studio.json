@@ -2,17 +2,16 @@
   "slug": "ltx-studio",
   "name": "LTX Studio",
   "url": "https://ltx.io/studio",
-  "tagline": "AI-powered video creation with story-driven generation and editing.",
+  "tagline": "AI video studio that turns a script or idea into storyboards, shots and finished video.",
   "about": "LTX Studio provides AI video creation focused on storytelling with generation and editing tools.",
   "pros": [
-    "Story focus",
-    "Good editing",
-    "Character consistency"
+    "Script-to-storyboard workflow.",
+    "Keeps characters consistent across shots.",
+    "Several video models in one place."
   ],
   "cons": [
-    "Beta features",
-    "Learning curve",
-    "Subscription"
+    "Clips still need editing for polish.",
+    "Credits limit output on cheaper plans."
   ],
   "capabilities": [
     "video-generation"

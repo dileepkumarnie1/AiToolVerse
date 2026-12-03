@@ -1,17 +1,25 @@
 {
   "slug": "ollama",
-  "name": "ollama",
+  "name": "Ollama",
   "url": "https://ollama.com/",
-  "tagline": "Get up and running with OpenAI gpt-oss, DeepSeek-R1, Gemma 3 and other models.",
-  "about": "Get up and running with OpenAI gpt-oss, DeepSeek-R1, Gemma 3 and other models.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Runs open AI models such as Llama, Gemma and DeepSeek on your own computer with one command.",
+  "about": "Ollama downloads and runs open models on macOS, Windows and Linux, and serves them through a local API that many apps support. Cloud models are also available.",
+  "pros": [
+    "One command to download and run a model.",
+    "Local API used by many apps.",
+    "Free and open source."
+  ],
+  "cons": [
+    "Big models need a lot of memory.",
+    "Command line first; the desktop app is basic."
+  ],
   "capabilities": [
-    "chat-assistant"
+    "chat-assistant",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

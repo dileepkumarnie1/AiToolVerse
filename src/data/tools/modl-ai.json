@@ -2,17 +2,15 @@
   "slug": "modl-ai",
   "name": "modl.ai",
   "url": "https://modl.ai/",
-  "tagline": "Game AI services including testing bots, behavior models, and tools.",
+  "tagline": "Automated game testing with AI agents that find bugs, glitches and performance problems.",
   "about": "modl.ai offers AI testing bots and design tools to accelerate QA and tune gameplay using machine learning.",
   "pros": [
-    "Automated playtesting.",
-    "Improves QA coverage.",
-    "Works with major engines."
+    "Agents play the game to find bugs.",
+    "No SDK needed to start."
   ],
   "cons": [
-    "Service engagement required.",
-    "Best for studios.",
-    "Project‑specific setup."
+    "Built for game studios.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "gaming-3d",

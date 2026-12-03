@@ -1,22 +1,20 @@
 {
   "slug": "pipeshub-ai",
-  "name": "pipeshub-ai",
+  "name": "PipesHub",
   "url": "https://pipeshub.com/",
-  "tagline": "Empower your enterprise with PipesHub – the open-source, enterprise-ready workplace AI platform that unifies your scattered business data, connects your business and enterprise apps, and powers AI agents to get work…",
+  "tagline": "Open-source workplace AI that searches company apps and data and runs agents over them.",
   "about": "Empower your enterprise with PipesHub – the open-source, enterprise-ready workplace AI platform that unifies your scattered business data, connects your business and enterprise apps, and powers AI agents to get work done. Built for teams that move fast.",
   "pros": [
-    "Open source and extensible.",
-    "Boosts developer productivity."
+    "Connects many business apps.",
+    "Self-hostable and open source."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Suggestions may need review."
+    "Needs technical setup."
   ],
   "capabilities": [
-    "automation",
-    "graphic-design",
-    "developer-api",
-    "agents"
+    "research-search",
+    "agents",
+    "automation"
   ],
   "pricing": "free",
   "openSource": true,

@@ -2,22 +2,21 @@
   "slug": "noom",
   "name": "Noom",
   "url": "https://www.noom.com/",
-  "tagline": "AI-powered weight loss and wellness app with psychology-based coaching.",
+  "tagline": "Weight-loss programme built on behaviour change, with food logging, lessons and coaching.",
   "about": "Noom uses AI and behavioral psychology to help users build healthy habits, with personalized coaching and food logging.",
   "pros": [
-    "Psychology-based approach",
-    "Personalized coaching",
-    "Educational content"
+    "Daily lessons on habits and psychology.",
+    "Food logging with a colour system.",
+    "Medication programme in the US."
   ],
   "cons": [
-    "Expensive subscription",
-    "Requires daily engagement",
-    "Some find it repetitive"
+    "Expensive subscription.",
+    "Needs daily engagement to work."
   ],
   "capabilities": [
     "health-fitness"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

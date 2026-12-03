@@ -1,22 +1,19 @@
 {
   "slug": "notebook",
-  "name": "notebook",
+  "name": "Notebook.ai",
   "url": "https://www.notebook.ai/",
-  "tagline": "Notebook.ai is a set of tools for writers and roleplayers to create magnificent universes — and everything within them.",
+  "tagline": "Worldbuilding tool for writers and roleplayers to organise characters, places and lore.",
   "about": "Notebook.ai is a set of tools for writers and roleplayers to create magnificent universes — and everything within them.",
   "pros": [
-    "Generates visuals quickly.",
-    "Great for research and discovery."
+    "Templates for characters, locations and more.",
+    "Links everything in your world together."
   ],
   "cons": [
-    "Quality varies by prompt.",
-    "Coverage and speed can vary."
+    "Most AI features need a paid plan."
   ],
   "capabilities": [
-    "gaming-3d",
-    "notes-knowledge",
     "writing",
-    "graphic-design"
+    "notes-knowledge"
   ],
   "pricing": "freemium",
   "openSource": false,

@@ -1,17 +1,24 @@
 {
   "slug": "meeting-minutes",
-  "name": "meeting-minutes",
+  "name": "Meetily",
   "url": "https://meetily.ai/",
-  "tagline": "A free and open source, self hosted Ai based live meeting note taker and minutes summary generator that can completely run in your Local device (Mac OS and windows OS Support added. Working on adding linux support…",
-  "about": "A free and open source, self hosted Ai based live meeting note taker and minutes summary generator that can completely run in your Local device (Mac OS and windows OS Support added. Working on adding linux support soon) https://meetily.zackriya.com/ is meetly ai",
-  "pros": [],
-  "cons": [],
+  "tagline": "Open-source meeting note-taker that transcribes locally and writes summaries, with no meeting bot.",
+  "about": "Meetily records meetings on your computer, transcribes them locally and writes summaries using a local model or your own API key. Nothing leaves your device unless you choose a cloud model.",
+  "pros": [
+    "Transcription runs on your device.",
+    "No bot joins your calls.",
+    "Free community edition."
+  ],
+  "cons": [
+    "Needs a reasonably powerful computer.",
+    "Fewer integrations than cloud note-takers."
+  ],
   "capabilities": [
     "meeting-notes",
     "automation",
     "summarization"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,

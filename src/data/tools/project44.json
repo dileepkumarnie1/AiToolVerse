@@ -2,22 +2,20 @@
   "slug": "project44",
   "name": "Project44",
   "url": "https://www.project44.com/",
-  "tagline": "Movement intelligence platform with AI for supply chain visibility and optimization.",
+  "tagline": "Supply chain visibility and decision platform tracking shipments across carriers and modes.",
   "about": "Project44 provides AI-powered movement intelligence connecting shippers and carriers for better supply chain visibility.",
   "pros": [
-    "Broad carrier network",
-    "Predictive analytics",
-    "API-first"
+    "Huge carrier network.",
+    "Predicted arrival times and exceptions."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Complexity",
-    "Integration effort"
+    "Sold to large shippers.",
+    "Integration effort."
   ],
   "capabilities": [
     "industry-ops"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

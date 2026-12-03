@@ -1,18 +1,24 @@
 {
   "slug": "pathway",
-  "name": "pathway",
-  "url": "https://pathway.com/",
-  "tagline": "Pathway - Fundamentally changing the way models think",
-  "about": "Pathway - Fundamentally changing the way models think",
-  "pros": [],
-  "cons": [],
+  "name": "Pathway",
+  "url": "https://github.com/pathwaycom/pathway",
+  "tagline": "Open-source Python framework for real-time data processing and live RAG pipelines.",
+  "about": "Pathway processes streaming and batch data with the same Python code and keeps indexes for retrieval up to date as documents change. The company also does research on new model architectures.",
+  "pros": [
+    "Same code for streaming and batch.",
+    "Keeps RAG indexes fresh automatically.",
+    "Open source."
+  ],
+  "cons": [
+    "For data engineers; requires Python."
+  ],
   "capabilities": [
-    "chat-assistant",
-    "research-search"
+    "developer-api",
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

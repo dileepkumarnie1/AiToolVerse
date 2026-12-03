@@ -2,18 +2,16 @@
   "slug": "lumen5",
   "name": "Lumen5",
   "url": "https://www.lumen5.com/",
-  "tagline": "AI-powered conversion of articles and text into engaging social-ready videos",
+  "tagline": "Turns blog posts, articles and documents into on-brand videos for marketing, comms and training.",
   "about": "Lumen5 automatically transforms blog posts, articles, and text content into professional-looking videos optimized for social media and marketing campaigns.",
   "pros": [
-    "Easy article-to-video conversion",
-    "Good template library",
-    "Social media optimization",
-    "Brand customization options"
+    "Builds a storyboard from a URL or document.",
+    "Brand kits keep videos consistent.",
+    "Large stock media library."
   ],
   "cons": [
-    "Watermark on free tier",
-    "Limited customization vs manual editing",
-    "Subscription required for high-resolution exports"
+    "Watermark on the free plan.",
+    "Template look; less control than a video editor."
   ],
   "capabilities": [
     "video-generation",

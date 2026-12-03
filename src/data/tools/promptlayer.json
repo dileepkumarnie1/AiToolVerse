@@ -2,7 +2,7 @@
   "slug": "promptlayer",
   "name": "PromptLayer",
   "url": "https://promptlayer.com/",
-  "tagline": "Manage, version, and monitor prompts across projects.",
+  "tagline": "Prompt management for AI teams: version prompts, run evaluations and monitor agents in production.",
   "about": "Organize prompts, track usage, and collaborate on prompt libraries.",
   "pros": [
     "Great organization.",
@@ -10,9 +10,8 @@
     "Versioning."
   ],
   "cons": [
-    "Best for teams.",
-    "Learning curve.",
-    "Requires workflow adoption."
+    "Most useful once a team shares prompts.",
+    "Adds a service between your app and the model."
   ],
   "capabilities": [
     "prompt-tools"

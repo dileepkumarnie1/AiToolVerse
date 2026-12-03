@@ -1,20 +1,18 @@
 {
   "slug": "prompt-builder",
-  "name": "Prompt-Builder",
+  "name": "Prompt Builder",
   "url": "https://buildprompts.ai/",
-  "tagline": "The ultimate tool for designing, testing, and managing reusable AI prompts.",
+  "tagline": "Tool for writing, testing and saving reusable AI prompts.",
   "about": "The ultimate tool for designing, testing, and managing reusable AI prompts.",
   "pros": [
-    "Boosts developer productivity."
+    "Keeps a library of working prompts.",
+    "Test prompts before reuse."
   ],
   "cons": [
-    "Suggestions may need review."
+    "A small, niche tool."
   ],
   "capabilities": [
-    "prompt-tools",
-    "graphic-design",
-    "developer-api",
-    "automation"
+    "prompt-tools"
   ],
   "pricing": "freemium",
   "openSource": false,
