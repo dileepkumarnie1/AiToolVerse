@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import MiniSearch from 'minisearch';
+import { createIndex, rank, type CapabilityKeywords } from '../lib/search';
 import ToolTile from './ToolTile';
 import type { Category, ToolIndexEntry } from '../lib/types';
 
@@ -7,12 +7,13 @@ interface Props {
   initialTools: ToolIndexEntry[];
   categories: Category[];
   capabilityLabels: Record<string, string>;
+  capabilityKeywords: CapabilityKeywords[];
   initialCategory?: string;
 }
 
 const PAGE = 48;
 
-export default function ToolExplorer({ initialTools, categories, capabilityLabels, initialCategory = '' }: Props) {
+export default function ToolExplorer({ initialTools, categories, capabilityLabels, capabilityKeywords, initialCategory = '' }: Props) {
   const [all, setAll] = useState<ToolIndexEntry[]>(initialTools);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(initialCategory);
@@ -39,25 +40,18 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
   }, [query, category, pricing, skill, sort]);
 
   const search = useMemo(() => {
-    const ms = new MiniSearch<ToolIndexEntry & { id: string; caps: string }>({
-      fields: ['name', 'tagline', 'caps'],
-      storeFields: ['slug'],
-      searchOptions: { boost: { name: 3, caps: 2 }, prefix: true, fuzzy: 0.15 },
-    });
-    ms.addAll(all.map((t) => ({ ...t, id: t.slug, caps: t.capabilities.map((c) => capabilityLabels[c] ?? c).join(' ') })));
-    return ms;
-  }, [all, capabilityLabels]);
+    const index = createIndex(all.map((t) => ({ id: t.slug, name: t.name, text: t.tagline, caps: t.capabilities.map((c) => capabilityLabels[c] ?? c).join(' ') })));
+    const candidates = new Map(all.map((t) => [t.slug, { id: t.slug, name: t.name, capabilities: t.capabilities, weight: 0.5 + t.popularity / 100 }]));
+    return (q: string) => rank(index, q, candidates, capabilityKeywords);
+  }, [all, capabilityLabels, capabilityKeywords]);
 
   const results = useMemo(() => {
     let list = all;
     if (query.trim()) {
       const bySlug = new Map(all.map((t) => [t.slug, t]));
-      list = search
-        .search(query.trim())
-        .map((r) => ({ tool: bySlug.get(r.id as string)!, score: r.score * (0.5 + (bySlug.get(r.id as string)?.popularity ?? 0) / 100) }))
-        .filter((x) => x.tool)
-        .sort((a, b) => b.score - a.score)
-        .map((x) => x.tool);
+      list = search(query.trim())
+        .map((slug) => bySlug.get(slug))
+        .filter((t) => t !== undefined);
     } else if (sort === 'newest') {
       list = [...all].sort((a, b) => b.addedAt.localeCompare(a.addedAt) || b.popularity - a.popularity);
     }

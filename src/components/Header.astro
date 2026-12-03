@@ -49,7 +49,7 @@ const links = [
       </div>
     </div>
   </div>
-  <nav aria-label="Main mobile" class="container-page mt-2 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] lg:hidden [&::-webkit-scrollbar]:hidden">
+  <nav aria-label="Main mobile" class="container-page mt-2 flex flex-wrap gap-1.5 pb-1 lg:hidden">
     {
       links.map((l) => (
         <a href={l.href} class:list={['nav-chip', path.startsWith(l.href) && 'is-current']} aria-current={path.startsWith(l.href) ? 'page' : undefined}>
