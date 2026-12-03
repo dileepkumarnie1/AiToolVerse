@@ -4,6 +4,8 @@ dist/
 .env
 .env.*
 !.env.example
+# Public web settings shared by every build (see the file header); safe to commit.
+!.env.production
 .DS_Store
 *.log
 .wrangler/
