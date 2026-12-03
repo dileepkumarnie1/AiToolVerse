@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type SubmitEvent } from 'react';
 import {
+  LinkRequiredError,
+  PROVIDER_LABELS,
+  clearPendingLink,
   createEmailAccount,
   isCancelled,
   registerSignInDialog,
@@ -35,7 +38,7 @@ const GithubIcon = () => (
   </svg>
 );
 
-const PROVIDERS: Record<Exclude<ProviderId, 'email'>, { label: string; Icon: () => React.JSX.Element }> = {
+export const PROVIDERS: Record<Exclude<ProviderId, 'email'>, { label: string; Icon: () => React.JSX.Element }> = {
   google: { label: 'Continue with Google', Icon: GoogleIcon },
   microsoft: { label: 'Continue with Microsoft', Icon: MicrosoftIcon },
   github: { label: 'Continue with GitHub', Icon: GithubIcon },
@@ -51,8 +54,11 @@ export default function SignInDialog() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  // Set when a new sign-in option's email already has an account: sign in the old way to connect it.
+  const [link, setLink] = useState<{ email: string; provider: ProviderId } | null>(null);
 
   const finish = (ok: boolean) => {
+    if (!ok) clearPendingLink();
     resolver.current?.(ok);
     resolver.current = null;
     ref.current?.close();
@@ -65,6 +71,8 @@ export default function SignInDialog() {
           new Promise<boolean>((resolve) => {
             resolver.current?.(false);
             resolver.current = resolve;
+            clearPendingLink();
+            setLink(null);
             setMode('signin');
             setError('');
             setNotice('');
@@ -82,7 +90,10 @@ export default function SignInDialog() {
       await action();
       if (closeAfter) finish(true);
     } catch (e) {
-      if (!isCancelled(e)) setError(signInErrorMessage(e));
+      if (e instanceof LinkRequiredError) {
+        setLink({ email: e.email, provider: e.provider });
+        setMode('signin');
+      } else if (!isCancelled(e)) setError(signInErrorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -103,7 +114,7 @@ export default function SignInDialog() {
     return run(() => (mode === 'create' ? createEmailAccount(email, password, name) : signInWithEmail(email, password)));
   };
 
-  const oauth = signInProviders.filter((p): p is Exclude<ProviderId, 'email'> => p !== 'email');
+  const oauth = signInProviders.filter((p): p is Exclude<ProviderId, 'email'> => p !== 'email' && p !== link?.provider);
   const withEmail = signInProviders.includes('email');
   const switchTo = (next: Mode) => {
     setMode(next);
@@ -123,9 +134,16 @@ export default function SignInDialog() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="sign-in-title" className="text-xl font-semibold text-(--text-strong)">
-              {TITLES[mode]}
+              {link && mode === 'signin' ? `Connect ${PROVIDER_LABELS[link.provider]} to your account` : TITLES[mode]}
             </h2>
-            <p className="mt-1 text-sm muted">Keep your plan and saved tools on every device.</p>
+            {link && mode === 'signin' ? (
+              <p className="mt-1 text-sm text-(--text)">
+                There is already an account for <strong className="text-(--text-strong)">{link.email}</strong>. Sign in the way you did before, and we will
+                connect {PROVIDER_LABELS[link.provider]} to it, so you can use either from now on.
+              </p>
+            ) : (
+              <p className="mt-1 text-sm muted">Keep your plan and saved tools on every device.</p>
+            )}
           </div>
           <button type="button" className="rounded-md p-1 muted hover:text-(--text-strong)" aria-label="Close" onClick={() => finish(false)}>
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -171,7 +189,17 @@ export default function SignInDialog() {
                 <label htmlFor="si-email" className="text-sm font-medium">
                   Email
                 </label>
-                <input id="si-email" name="email" type="email" required autoComplete="email" maxLength={254} className="input mt-1" />
+                <input
+                  key={link?.email ?? ''}
+                  id="si-email"
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  maxLength={254}
+                  defaultValue={link?.email}
+                  className="input mt-1"
+                />
               </div>
               {mode !== 'reset' && (
                 <div>

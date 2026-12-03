@@ -1,7 +1,7 @@
 // Sign-in for every page: Google One Tap (signs returning visitors in automatically), the sign-in
 // dialog's providers (Google, Microsoft, GitHub) and email with a password.
 // All of it no-ops when Firebase is not configured (see firebase.ts).
-import type { AuthProvider } from 'firebase/auth';
+import type { AuthCredential, AuthProvider, User } from 'firebase/auth';
 import { getFirebaseAuth, isFirebaseConfigured } from './firebase';
 import { syncLocalToAccount } from './userData';
 
@@ -35,7 +35,48 @@ declare global {
   }
 }
 
+export const PROVIDER_LABELS: Record<ProviderId, string> = { google: 'Google', microsoft: 'Microsoft', github: 'GitHub', email: 'email and password' };
+const FIREBASE_IDS: Record<string, ProviderId> = { 'google.com': 'google', 'microsoft.com': 'microsoft', 'github.com': 'github', password: 'email' };
+
+/**
+ * Raised when someone signs in with a new option (say GitHub) whose email already has an account
+ * through another option. The dialog asks them to sign in the old way; afterSignIn then links the
+ * new option to that account, so both work from then on.
+ */
+export class LinkRequiredError extends Error {
+  constructor(
+    readonly email: string,
+    readonly provider: ProviderId,
+  ) {
+    super('account-exists-with-different-credential');
+  }
+}
+
+let pendingLink: { credential: AuthCredential; email: string; provider: ProviderId } | null = null;
+export const clearPendingLink = () => {
+  pendingLink = null;
+};
+
+/** Adds the waiting sign-in option to the account just signed in to, if the email matches. */
+const linkPending = async (user: User) => {
+  const pending = pendingLink;
+  pendingLink = null;
+  if (!pending) return;
+  if (user.email?.toLowerCase() !== pending.email.toLowerCase()) {
+    throw Object.assign(new Error('link-email-mismatch'), { code: 'atv/link-email-mismatch' });
+  }
+  const { linkWithCredential } = await import('firebase/auth');
+  try {
+    await linkWithCredential(user, pending.credential);
+  } catch (e) {
+    // Already linked (for example after a retry) is fine; anything else is reported.
+    if (errorCode(e) !== 'auth/provider-already-linked') throw e;
+  }
+};
+
 const afterSignIn = async () => {
+  const fb = await getFirebaseAuth();
+  if (fb?.auth.currentUser) await linkPending(fb.auth.currentUser);
   try {
     localStorage.removeItem(NO_AUTO_KEY);
   } catch {
@@ -54,12 +95,42 @@ const providerFor = async (id: Exclude<ProviderId, 'email'>): Promise<AuthProvid
   return microsoft;
 };
 
+const credentialFromError = async (id: Exclude<ProviderId, 'email'>, e: unknown) => {
+  const { GoogleAuthProvider, GithubAuthProvider, OAuthProvider } = await import('firebase/auth');
+  const error = e as Parameters<typeof OAuthProvider.credentialFromError>[0];
+  if (id === 'google') return GoogleAuthProvider.credentialFromError(error);
+  if (id === 'github') return GithubAuthProvider.credentialFromError(error);
+  return OAuthProvider.credentialFromError(error);
+};
+
 export const signInWithProvider = async (id: Exclude<ProviderId, 'email'>) => {
   const fb = await getFirebaseAuth();
   if (!fb) return;
   const { signInWithPopup } = await import('firebase/auth');
-  await signInWithPopup(fb.auth, await providerFor(id));
+  try {
+    await signInWithPopup(fb.auth, await providerFor(id));
+  } catch (e) {
+    if (errorCode(e) !== 'auth/account-exists-with-different-credential') throw e;
+    const credential = await credentialFromError(id, e);
+    const email = (e as { customData?: { email?: string } }).customData?.email;
+    if (!credential || !email) throw e;
+    pendingLink = { credential, email, provider: id };
+    throw new LinkRequiredError(email, id);
+  }
   await afterSignIn();
+};
+
+/** Sign-in options already connected to the signed-in account. */
+export const linkedProviders = (user: User): ProviderId[] =>
+  user.providerData.map((p) => FIREBASE_IDS[p.providerId]).filter((p): p is ProviderId => Boolean(p));
+
+/** Connects another sign-in option to the signed-in account (dashboard → Sign-in options). */
+export const connectProvider = async (id: Exclude<ProviderId, 'email'>) => {
+  const fb = await getFirebaseAuth();
+  const user = fb?.auth.currentUser;
+  if (!user) return;
+  const { linkWithPopup } = await import('firebase/auth');
+  await linkWithPopup(user, await providerFor(id));
 };
 
 export const signInWithEmail = async (email: string, password: string) => {
@@ -116,6 +187,10 @@ export const signInErrorMessage = (e: unknown) => {
       return 'An account with this email already exists. Sign in instead.';
     case 'auth/account-exists-with-different-credential':
       return 'You already have an account with this email through another sign-in option. Please use that one.';
+    case 'atv/link-email-mismatch':
+      return 'You are signed in, but to a different email address, so the new sign-in option was not connected.';
+    case 'auth/credential-already-in-use':
+      return 'That account is already connected to a different AIToolVerse account.';
     case 'auth/invalid-email':
       return 'Please enter a valid email address.';
     case 'auth/weak-password':
