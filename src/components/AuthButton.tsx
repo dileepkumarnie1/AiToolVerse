@@ -1,17 +1,27 @@
 import { useState } from 'react';
 import { signInWithGoogle, signOutUser, useAuthUser } from '../lib/userData';
 
+const PersonIcon = () => (
+  <svg aria-hidden="true" className="h-4 w-4 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+    <circle cx="12" cy="8" r="4"></circle>
+    <path d="M4 21a8 8 0 0 1 16 0"></path>
+  </svg>
+);
+// On phones the label is hidden and the button becomes a round icon, so the header fits.
+const compact = 'btn-secondary max-sm:h-9 max-sm:w-9 max-sm:px-0';
+
 export default function AuthButton() {
   const { ready, user, signInAvailable } = useAuthUser();
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
 
-  if (!ready) return <span className="inline-block h-9 w-20" aria-hidden="true" />;
+  if (!ready) return <span className="inline-block h-9 w-9 sm:w-20" aria-hidden="true" />;
 
   if (!signInAvailable) {
     return (
-      <a href="/dashboard/" className="btn-secondary">
-        My tools
+      <a href="/dashboard/" className={compact} aria-label="My tools" title="My tools">
+        <PersonIcon />
+        <span className="max-sm:hidden">My tools</span>
       </a>
     );
   }
@@ -20,7 +30,9 @@ export default function AuthButton() {
     return (
       <button
         type="button"
-        className="btn-secondary"
+        className={compact}
+        aria-label="Sign in"
+        title="Sign in"
         disabled={busy}
         onClick={async () => {
           setBusy(true);
@@ -33,7 +45,8 @@ export default function AuthButton() {
           }
         }}
       >
-        {busy ? 'Signing in…' : 'Sign in'}
+        <PersonIcon />
+        <span className="max-sm:hidden">{busy ? 'Signing in…' : 'Sign in'}</span>
       </button>
     );
   }

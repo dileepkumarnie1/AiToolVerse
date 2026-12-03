@@ -236,7 +236,7 @@ const arrowRight = 'm9 18 6-6-6-6';
     {
       trending.length > 0 && (
         <div class="glass p-6 sm:p-8" data-reveal>
-          <div class="flex items-baseline justify-between gap-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h2 class="section-title">Trending now</h2>
             <a href="/trending/" class="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">Top 20</a>
           </div>
@@ -246,7 +246,7 @@ const arrowRight = 'm9 18 6-6-6-6';
                 <a href={`/tools/${t.slug}/`} class="group flex items-center gap-3">
                   <span class="w-5 shrink-0 text-center text-sm font-semibold tabular-nums muted">{i + 1}</span>
                   <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />
-                  <span class="w-28 shrink-0 truncate text-sm font-semibold text-ink-950 group-hover:text-brand-700 sm:w-36 dark:text-white dark:group-hover:text-brand-300">{shortName(t.name)}</span>
+                  <span class="w-20 shrink-0 truncate text-sm font-semibold min-[360px]:w-28 text-ink-950 group-hover:text-brand-700 sm:w-36 dark:text-white dark:group-hover:text-brand-300">{shortName(t.name)}</span>
                   <span class="heat flex-1" aria-hidden="true"><span class={`heat-fill heat-${heatLevel(trendOf(t).points, topPoints)}`}></span></span>
                   <span class="w-14 shrink-0 text-right text-xs tabular-nums muted">{trendOf(t).points.toLocaleString('en')}</span>
                 </a>
@@ -291,11 +291,11 @@ const arrowRight = 'm9 18 6-6-6-6';
     issue && (
       <section class="container-page mt-24" aria-labelledby="weekly-heading" data-reveal>
         <div class="glass glass-accent grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center">
-          <div>
+          <div class="min-w-0">
             <p class="eyebrow">Issue {issue.number} · <time datetime={issue.date}>{longDate(issue.date)}</time></p>
             <h2 id="weekly-heading" class="section-title mt-2">This week in AI</h2>
             <ul class="mt-5 space-y-2 text-sm text-ink-700 dark:text-ink-200">
-              {issue.news.slice(0, 3).map((item) => <li class="flex gap-2"><span class="pulse-dot" aria-hidden="true"></span><span class="min-w-0 truncate">{item.title}</span></li>)}
+              {issue.news.slice(0, 3).map((item) => <li class="flex gap-2"><span class="pulse-dot" aria-hidden="true"></span><span class="min-w-0 line-clamp-2">{item.title}</span></li>)}
             </ul>
             <p class="mt-6 flex flex-wrap items-center gap-4">
               <a href={`/weekly/${issue.slug}/`} class="btn-secondary">Read the issue</a>

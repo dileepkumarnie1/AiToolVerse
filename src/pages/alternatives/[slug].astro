@@ -61,7 +61,7 @@ const sharedTasks = (t: Tool) => t.capabilities.filter((c) => tool.capabilities.
                   </p>
                 </div>
               </div>
-              <div class="flex shrink-0 gap-2">
+              <div class="flex flex-wrap gap-2 sm:shrink-0">
                 {comparison && <a href={`/compare/${comparison.slug}/`} class="btn-secondary">Compare with {name}</a>}
                 <a href={`/tools/${t.slug}/`} class="btn-secondary">View</a>
               </div>

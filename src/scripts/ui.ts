@@ -24,6 +24,25 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((but
   });
 });
 
+/* ---------- Header menu (narrower screens): close on Esc, a click elsewhere, or opening search ---------- */
+const siteMenu = document.querySelector<HTMLDetailsElement>('[data-site-menu]');
+if (siteMenu) {
+  const close = () => {
+    if (siteMenu.open) siteMenu.open = false;
+  };
+  document.addEventListener('click', (event) => {
+    if (!siteMenu.contains(event.target as Node) || (event.target as Element).closest('a')) close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && siteMenu.open) {
+      close();
+      siteMenu.querySelector('summary')?.focus();
+    }
+  });
+  // Back/forward cache restores the page as it was left; start with the menu closed.
+  addEventListener('pageshow', close);
+}
+
 /* ---------- Search: Ctrl/⌘ K, "/" or any element marked data-search-open ---------- */
 let palette: Promise<typeof import('./palette')> | null = null;
 const openSearch = () => {
