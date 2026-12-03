@@ -9,10 +9,13 @@
 
 # Firebase's sign-in helper pages (scripts/auth-helper.mjs). The site loads /__/auth/iframe in a
 # hidden frame, so these pages must not carry the site-wide "never frame" headers. Firebase serves
-# them the same way from firebaseapp.com.
+# them the same way from firebaseapp.com. The sign-in popup (/__/auth/handler) must also keep its link to
+# the window that opened it, so it drops the opener policy too; otherwise a preview site, which opens the
+# popup on aitoolverse.ai, sees the popup as closed and sign-in silently fails.
 /__/auth/*
   ! X-Frame-Options
   ! Content-Security-Policy
+  ! Cross-Origin-Opener-Policy
   Cache-Control: public, max-age=1800
 
 /_astro/*
