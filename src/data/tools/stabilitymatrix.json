@@ -1,22 +1,23 @@
 {
   "slug": "stabilitymatrix",
-  "name": "StabilityMatrix",
+  "name": "Stability Matrix",
   "url": "https://lykos.ai/",
-  "tagline": "Multi-Platform Package Manager and Inference UI for AI Image Generation. Works with Flux and Stable Diffusion.",
+  "tagline": "Free app that installs and manages Stable Diffusion and Flux interfaces such as ComfyUI.",
   "about": "Multi-Platform Package Manager and Inference UI for AI Image Generation. Works with Flux and Stable Diffusion.",
   "pros": [
-    "Generates visuals quickly."
+    "One-click installs of popular interfaces.",
+    "Shares models between them.",
+    "Open source."
   ],
   "cons": [
-    "Quality varies by prompt."
+    "Still needs a capable graphics card."
   ],
   "capabilities": [
-    "image-generation",
-    "graphic-design"
+    "image-generation"
   ],
-  "pricing": "freemium",
-  "openSource": false,
-  "skillLevel": "beginner",
+  "pricing": "free",
+  "openSource": true,
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

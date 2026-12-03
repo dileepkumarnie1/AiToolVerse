@@ -2,24 +2,22 @@
   "slug": "reka",
   "name": "Reka",
   "url": "https://reka.ai/",
-  "tagline": "Multimodal AI assistant that can process images, audio, and text for comprehensive understanding.",
+  "tagline": "Multimodal AI models (Spark, Edge, Flash, Core) that understand video, images, audio and text.",
   "about": "Reka provides multimodal AI that can understand and generate content across text, images, and audio modalities.",
   "pros": [
-    "True multimodal capabilities",
-    "Competitive performance",
-    "Innovative features"
+    "Strong video understanding.",
+    "Models sized for edge devices up to servers."
   ],
   "cons": [
-    "Newer platform",
-    "Limited availability",
-    "Less established"
+    "Aimed at businesses and developers, not a consumer chat app."
   ],
   "capabilities": [
+    "developer-api",
     "chat-assistant"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

@@ -2,17 +2,14 @@
   "slug": "slite",
   "name": "Slite",
   "url": "https://slite.com/",
-  "tagline": "AI-powered team knowledge base with smart search and organization.",
+  "tagline": "Company knowledge base that connects your work tools and keeps answers up to date for people and AI.",
   "about": "Slite provides an AI-powered knowledge base for teams with smart organization.",
   "pros": [
-    "AI search",
-    "Clean interface",
-    "Team-focused"
+    "Ask questions across your docs and tools.",
+    "Flags outdated pages."
   ],
   "cons": [
-    "Subscription",
-    "Limited free tier",
-    "Migration effort"
+    "Small free plan."
   ],
   "capabilities": [
     "notes-knowledge",

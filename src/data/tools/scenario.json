@@ -2,17 +2,14 @@
   "slug": "scenario",
   "name": "Scenario",
   "url": "https://www.scenario.com/",
-  "tagline": "AI game asset generator for creating consistent art assets and characters.",
+  "tagline": "Generates game art in your studio’s style by training custom models on your own assets.",
   "about": "Scenario helps game developers generate consistent art assets by training custom AI models on their art style.",
   "pros": [
-    "Style consistency",
-    "Custom models",
-    "Game-focused"
+    "Custom models keep a consistent art style.",
+    "Made for game assets and characters."
   ],
   "cons": [
-    "Training required",
-    "Subscription pricing",
-    "Learning curve"
+    "Needs a set of your own art to train on."
   ],
   "capabilities": [
     "gaming-3d"

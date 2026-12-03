@@ -1,28 +1,25 @@
 {
   "slug": "repomix",
-  "name": "repomix",
+  "name": "Repomix",
   "url": "https://repomix.com/",
-  "tagline": "Pack your codebase into AI-friendly formats",
+  "tagline": "Packs a local or remote code repository into one AI-friendly file for Claude, ChatGPT and others.",
   "about": "Pack your codebase into AI-friendly formats",
   "pros": [
-    "Open source and extensible.",
-    "Generates visuals quickly.",
-    "Boosts developer productivity."
+    "One command or a web page.",
+    "XML, Markdown, JSON or plain output.",
+    "Free and open source."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Quality varies by prompt.",
-    "Suggestions may need review."
+    "Large repos exceed model context limits."
   ],
   "capabilities": [
-    "chat-assistant",
-    "graphic-design",
     "code-assistant",
+    "prompt-tools",
     "developer-api"
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

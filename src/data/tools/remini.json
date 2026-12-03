@@ -2,17 +2,15 @@
   "slug": "remini",
   "name": "Remini",
   "url": "https://remini.ai/",
-  "tagline": "AI photo enhancer that restores and improves low-quality, blurry, or old photos.",
+  "tagline": "Photo enhancer that sharpens blurry pictures and restores old photos, on mobile and web.",
   "about": "Remini uses AI to enhance photo quality, restore old pictures, and improve blurry or low-resolution images dramatically.",
   "pros": [
-    "Impressive enhancement",
-    "Old photo restoration",
-    "Easy to use"
+    "Dramatic results on old and blurry photos.",
+    "Simple mobile app."
   ],
   "cons": [
-    "Limited free uses",
-    "Can look artificial",
-    "Privacy concerns"
+    "Faces can look artificial or change slightly.",
+    "Free use is limited, with ads."
   ],
   "capabilities": [
     "photo-editing"

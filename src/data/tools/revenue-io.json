@@ -2,22 +2,20 @@
   "slug": "revenue-io",
   "name": "Revenue.io",
   "url": "https://www.revenue.io/",
-  "tagline": "AI platform for sales engagement with real-time guidance and conversation intelligence.",
+  "tagline": "Sales engagement and conversation intelligence built around Salesforce, with live call guidance.",
   "about": "Revenue.io provides AI-powered sales engagement with real-time call guidance and conversation analytics.",
   "pros": [
-    "Real-time guidance",
-    "Call analytics",
-    "Coaching insights"
+    "Works inside Salesforce.",
+    "Real-time guidance during calls."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Integration complexity",
-    "Learning curve"
+    "Salesforce-centric.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "sales-crm"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

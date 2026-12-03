@@ -2,23 +2,20 @@
   "slug": "trullion",
   "name": "Trullion",
   "url": "https://trullion.com/",
-  "tagline": "AI-powered accounting platform for lease accounting and revenue recognition.",
+  "tagline": "Accounting automation for lease accounting, revenue recognition and audit workflows.",
   "about": "Trullion uses AI to automate complex accounting processes like lease accounting and revenue recognition compliance.",
   "pros": [
-    "Complex accounting automation",
-    "Compliance-focused",
-    "AI extraction"
+    "Extracts lease data from contracts.",
+    "Audit-ready records."
   ],
   "cons": [
-    "Specific use cases",
-    "Enterprise pricing",
-    "Implementation time"
+    "Specialist accounting tool."
   ],
   "capabilities": [
     "finance",
     "legal"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

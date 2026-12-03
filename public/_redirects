@@ -505,6 +505,32 @@
 /tools/microsoft-copilot-for-outlook /tools/microsoft-copilot-for-m365/ 301
 /tools/microsoft-copilot-for-outlook/ /tools/microsoft-copilot-for-m365/ 301
 
+# Removed or renamed in copy clean-up batch 5 (Dec 2026); Sora was discontinued by OpenAI in 2026
+/tools/syllabi-open-source-agentic-ai-with-tools-rag-and-multi-chan /tools/syllabi/ 301
+/tools/syllabi-open-source-agentic-ai-with-tools-rag-and-multi-chan/ /tools/syllabi/ 301
+/tools/sora /best/video-generation/ 301
+/tools/sora/ /best/video-generation/ 301
+/tools/remove-bg /best/photo-editing/ 301
+/tools/remove-bg/ /best/photo-editing/ 301
+/tools/snapfeet /best/fashion/ 301
+/tools/snapfeet/ /best/fashion/ 301
+/tools/skyline-ai /best/real-estate/ 301
+/tools/skyline-ai/ /best/real-estate/ 301
+/tools/real-estate-ai-agent /best/real-estate/ 301
+/tools/real-estate-ai-agent/ /best/real-estate/ 301
+/tools/stable-diffusion-ommer-lab /tools/stable-diffusion/ 301
+/tools/stable-diffusion-ommer-lab/ /tools/stable-diffusion/ 301
+/alternatives/sora /best/video-generation/ 301
+/alternatives/sora/ /best/video-generation/ 301
+/compare/runway-vs-sora /alternatives/runway/ 301
+/compare/runway-vs-sora/ /alternatives/runway/ 301
+/compare/pika-vs-sora /alternatives/pika/ 301
+/compare/pika-vs-sora/ /alternatives/pika/ 301
+/compare/kling-ai-vs-sora /alternatives/kling-ai/ 301
+/compare/kling-ai-vs-sora/ /alternatives/kling-ai/ 301
+/compare/luma-dream-machine-vs-sora /alternatives/luma-dream-machine/ 301
+/compare/luma-dream-machine-vs-sora/ /alternatives/luma-dream-machine/ 301
+
 # Anything else under the old sections
 /category/*                             /categories/                                  301
 /use-case/*                             /pipelines/                                   301

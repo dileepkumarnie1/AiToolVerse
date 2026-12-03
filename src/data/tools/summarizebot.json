@@ -2,17 +2,14 @@
   "slug": "summarizebot",
   "name": "SummarizeBot",
   "url": "https://www.summarizebot.com/",
-  "tagline": "AI tool that summarizes text, URLs, images, and audio files.",
+  "tagline": "Summarisation and text analysis service for documents, links, images and audio, with an API.",
   "about": "SummarizeBot can summarize various content types including text, articles, PDFs, and even images with text.",
   "pros": [
-    "Multiple formats",
-    "API available",
-    "Quick processing"
+    "Handles many file types.",
+    "API for developers."
   ],
   "cons": [
-    "Limited free tier",
-    "Accuracy varies",
-    "Basic interface"
+    "Basic interface."
   ],
   "capabilities": [
     "summarization"

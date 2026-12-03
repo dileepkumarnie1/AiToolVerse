@@ -2,17 +2,14 @@
   "slug": "sitegpt",
   "name": "SiteGPT",
   "url": "https://sitegpt.ai/",
-  "tagline": "Train a chatbot on your website content to answer visitor questions.",
+  "tagline": "Chatbot trained on your website content to answer visitors’ questions.",
   "about": "SiteGPT creates a custom chatbot trained on your website content to provide instant answers to visitors.",
   "pros": [
-    "Website-focused",
-    "Quick setup",
-    "Auto-training"
+    "Trains on your site automatically.",
+    "Quick to embed."
   ],
   "cons": [
-    "Website content only",
-    "Accuracy depends on content",
-    "Subscription pricing"
+    "Answers are only as good as your content."
   ],
   "capabilities": [
     "customer-support",

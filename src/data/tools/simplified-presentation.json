@@ -2,17 +2,14 @@
   "slug": "simplified-presentation",
   "name": "Simplified Presentation",
   "url": "https://simplified.com/ai-presentation-maker",
-  "tagline": "AI presentation maker with design, animation, and team collaboration.",
+  "tagline": "Presentation maker inside Simplified that drafts an on-brand deck from a brief.",
   "about": "Simplified's AI presentation maker creates designed slides with animations and team collaboration features.",
   "pros": [
-    "Full design suite",
-    "Animation",
-    "Free tier"
+    "Free plan includes PDF export.",
+    "Part of a larger design and content suite."
   ],
   "cons": [
-    "Part of larger suite",
-    "Learning curve",
-    "Premium for full features"
+    "Few templates compared with dedicated slide tools."
   ],
   "capabilities": [
     "presentations",

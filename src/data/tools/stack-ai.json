@@ -1,23 +1,20 @@
 {
   "slug": "stack-ai",
-  "name": "Stack AI",
+  "name": "StackAI",
   "url": "https://www.stackai.com/",
-  "tagline": "No-code platform for building AI workflows and chatbots with LLMs.",
+  "tagline": "No-code platform for enterprises to build and deploy AI agents with security and compliance controls.",
   "about": "Stack AI provides a visual builder for creating AI workflows and chatbots using various LLMs and data sources.",
   "pros": [
-    "Visual workflow builder",
-    "Multiple LLMs",
-    "Data connectors"
+    "Drag-and-drop agent builder.",
+    "Many data connectors.",
+    "Compliance features for enterprises."
   ],
   "cons": [
-    "Learning curve",
-    "Pricing",
-    "New platform"
+    "Enterprise focus and pricing."
   ],
   "capabilities": [
-    "customer-support",
-    "chat-assistant",
-    "code-assistant",
+    "agents",
+    "automation",
     "app-builder"
   ],
   "pricing": "freemium",

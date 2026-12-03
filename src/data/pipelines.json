@@ -318,7 +318,7 @@
     "difficulty": "beginner",
     "timeToResult": "2 hours",
     "steps": [
-      { "title": "Clean product shots", "description": "Remove backgrounds and fix lighting from simple phone photos.", "capability": "photo-editing", "tools": ["photoroom", "remove-bg"] },
+      { "title": "Clean product shots", "description": "Remove backgrounds and fix lighting from simple phone photos.", "capability": "photo-editing", "tools": ["photoroom", "clipdrop"] },
       { "title": "Lifestyle scenes", "description": "Place products in realistic scenes that match your brand.", "capability": "image-generation", "tools": ["adobe-firefly", "clipdrop"] },
       { "title": "Write the listing", "description": "Generate benefit-led product descriptions with your keywords.", "capability": "ecommerce", "tools": ["shopify-magic", "copy-ai"] },
       { "title": "Create ads", "description": "Turn photos into ad creatives and social posts.", "capability": "social-media", "tools": ["predis-ai"] }

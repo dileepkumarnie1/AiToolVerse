@@ -2,24 +2,23 @@
   "slug": "replicate",
   "name": "Replicate",
   "url": "https://replicate.com/",
-  "tagline": "Platform to run and deploy open-source machine learning models via API.",
+  "tagline": "Runs open-source AI models through a cloud API, billed by the second; also hosts your own models.",
   "about": "Replicate lets developers run open-source ML models in the cloud with a simple API, including Stable Diffusion and Llama.",
   "pros": [
-    "Easy model deployment",
-    "Pay per use",
-    "Wide model selection"
+    "Thousands of ready models behind one API.",
+    "Pay only for compute you use.",
+    "Deploy custom models with Cog."
   ],
   "cons": [
-    "Cold starts",
-    "Costs can scale",
-    "Limited customization"
+    "Cold starts can slow rarely used models.",
+    "Costs add up at scale."
   ],
   "capabilities": [
     "developer-api",
     "code-assistant"
   ],
-  "pricing": "free",
-  "openSource": true,
+  "pricing": "paid",
+  "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",

@@ -2,22 +2,18 @@
   "slug": "slidebean",
   "name": "Slidebean",
   "url": "https://slidebean.com/",
-  "tagline": "AI-powered presentation maker with automatic design and layout.",
+  "tagline": "Pitch deck maker for startups, with AI layouts and an optional design agency.",
   "about": "Slidebean uses AI to automatically design presentations, popular with startups for pitch decks.",
   "pros": [
-    "Automatic design",
-    "Startup focus",
-    "Time-saving"
+    "Pitch deck templates for fundraising.",
+    "Agency help if you want it done for you."
   ],
   "cons": [
-    "Template-based",
-    "Limited customization",
-    "Subscription required"
+    "Limited design control."
   ],
   "capabilities": [
     "presentations",
-    "graphic-design",
-    "automation"
+    "graphic-design"
   ],
   "pricing": "freemium",
   "openSource": false,

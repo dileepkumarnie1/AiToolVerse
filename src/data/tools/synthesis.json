@@ -1,24 +1,21 @@
 {
   "slug": "synthesis",
-  "name": "Synthesis",
+  "name": "Synthesis Tutor",
   "url": "https://www.synthesis.com/tutor",
-  "tagline": "AI-powered learning program teaching problem-solving through games and simulations.",
+  "tagline": "Adaptive maths tutor for children, from the team behind the SpaceX-founded school, on iPad and desktop.",
   "about": "Synthesis teaches critical thinking and problem-solving to kids through collaborative games and AI-facilitated discussions.",
   "pros": [
-    "Unique approach",
-    "Collaboration focus",
-    "Engaging games"
+    "Adapts to each child’s pace.",
+    "Game-like and engaging."
   ],
   "cons": [
-    "Subscription required",
-    "Limited age range",
-    "Competitive environment"
+    "Elementary maths only.",
+    "Subscription."
   ],
   "capabilities": [
-    "education-tutor",
-    "gaming-3d"
+    "education-tutor"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

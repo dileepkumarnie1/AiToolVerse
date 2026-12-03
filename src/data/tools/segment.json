@@ -2,17 +2,15 @@
   "slug": "segment",
   "name": "Segment",
   "url": "https://www.twilio.com/en-us/segment",
-  "tagline": "Customer data platform with AI for collecting, cleaning, and activating data.",
+  "tagline": "Twilio’s customer data platform: collects event data from apps and sites and sends it to other tools.",
   "about": "Segment provides a customer data platform that collects, cleans, and routes data to various tools with AI enhancement.",
   "pros": [
-    "Many integrations",
-    "Data unification",
-    "Industry standard"
+    "Hundreds of destinations.",
+    "One tracking setup for every tool."
   ],
   "cons": [
-    "Expensive at scale",
-    "Complex setup",
-    "Technical knowledge needed"
+    "Expensive as traffic grows.",
+    "Needs engineering to set up well."
   ],
   "capabilities": [
     "data-analysis",

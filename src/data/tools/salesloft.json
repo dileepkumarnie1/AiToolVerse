@@ -1,18 +1,16 @@
 {
   "slug": "salesloft",
-  "name": "SalesLoft",
+  "name": "Salesloft",
   "url": "https://www.salesloft.com/",
-  "tagline": "AI-powered sales engagement platform for modern revenue teams.",
+  "tagline": "Sales engagement and revenue platform: cadences, call recording, forecasting and buyer signals.",
   "about": "SalesLoft provides AI-enhanced sales engagement with workflow automation, coaching, and revenue intelligence.",
   "pros": [
-    "Comprehensive platform",
-    "AI insights",
-    "Enterprise-ready"
+    "Cadences, calls and forecasting in one platform.",
+    "Includes Drift chat for website leads.",
+    "Strong CRM integrations."
   ],
   "cons": [
-    "Expensive",
-    "Complex implementation",
-    "Learning curve"
+    "Priced for larger sales teams."
   ],
   "capabilities": [
     "sales-crm"

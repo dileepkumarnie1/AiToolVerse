@@ -2,17 +2,14 @@
   "slug": "slab",
   "name": "Slab",
   "url": "https://slab.com/",
-  "tagline": "Knowledge management tool with AI-powered search and discovery.",
+  "tagline": "Team wiki and knowledge base with search across your docs and connected tools.",
   "about": "Slab provides team knowledge management with AI-powered search and discovery features.",
   "pros": [
-    "Good search",
-    "Clean design",
-    "Integrations"
+    "Clean editor that non-technical teams like.",
+    "Unified search across integrations."
   ],
   "cons": [
-    "Per-user pricing",
-    "Limited AI features",
-    "Team focus only"
+    "Per-user pricing."
   ],
   "capabilities": [
     "notes-knowledge"

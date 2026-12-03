@@ -2,21 +2,18 @@
   "slug": "rev-ai",
   "name": "Rev AI",
   "url": "https://www.rev.com/services/speech-to-text-apis",
-  "tagline": "Speech-to-text API combining AI and human transcription for maximum accuracy.",
+  "tagline": "Speech-to-text API from Rev, with AI transcription and access to human transcribers.",
   "about": "Rev AI provides speech recognition with optional human review for industries requiring the highest accuracy.",
   "pros": [
-    "Human review option",
-    "Multiple languages",
-    "High accuracy"
+    "Accurate English transcription.",
+    "Human transcription when needed.",
+    "Async and streaming APIs."
   ],
   "cons": [
-    "Higher cost for human review",
-    "Processing time",
-    "Enterprise focus"
+    "Human transcription costs much more."
   ],
   "capabilities": [
     "transcription",
-    "voice-tts",
     "developer-api"
   ],
   "pricing": "freemium",

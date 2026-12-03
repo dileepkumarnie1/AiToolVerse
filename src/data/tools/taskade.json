@@ -2,22 +2,20 @@
   "slug": "taskade",
   "name": "Taskade",
   "url": "https://www.taskade.com/",
-  "tagline": "AI-powered productivity platform for task management, notes, and team collaboration.",
+  "tagline": "Builds business apps such as CRMs and dashboards from a prompt, with AI agents and automations.",
   "about": "Taskade combines task management, notes, and AI agents for team productivity and automated workflow creation.",
   "pros": [
-    "All-in-one platform",
-    "AI agents",
-    "Real-time collaboration"
+    "Apps, agents and automations in one workspace.",
+    "Real-time collaboration.",
+    "Free plan."
   ],
   "cons": [
-    "Can be overwhelming",
-    "Subscription for full features",
-    "Learning curve"
+    "Many features to learn."
   ],
   "capabilities": [
-    "automation",
-    "notes-knowledge",
-    "agents"
+    "app-builder",
+    "agents",
+    "automation"
   ],
   "pricing": "freemium",
   "openSource": false,

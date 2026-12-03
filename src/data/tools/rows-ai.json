@@ -2,17 +2,15 @@
   "slug": "rows-ai",
   "name": "Rows AI",
   "url": "https://rows.com/",
-  "tagline": "Spreadsheet with built-in AI for data analysis, summaries, and automated tasks.",
+  "tagline": "Spreadsheet with AI that analyses data from 50+ sources, PDFs and bank accounts in plain language.",
   "about": "Rows combines a modern spreadsheet interface with AI capabilities for natural language analysis and automated workflows.",
   "pros": [
-    "Familiar interface",
-    "AI built-in",
-    "Integrations"
+    "Ask questions without formulas.",
+    "Built-in connectors to many data sources.",
+    "Free plan."
   ],
   "cons": [
-    "Learning curve",
-    "Limited vs Excel",
-    "Team pricing"
+    "Fewer advanced functions than Excel."
   ],
   "capabilities": [
     "data-analysis",

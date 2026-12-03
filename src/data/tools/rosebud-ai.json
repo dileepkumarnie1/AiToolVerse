@@ -2,17 +2,15 @@
   "slug": "rosebud-ai",
   "name": "Rosebud AI",
   "url": "https://www.rosebud.ai/",
-  "tagline": "AI platform for creating games using natural language without coding.",
+  "tagline": "Describe a game and Rosebud builds a playable 2D or 3D browser game you can share.",
   "about": "Rosebud AI lets anyone create games by describing them in natural language, no programming required.",
   "pros": [
-    "No coding needed",
-    "Fast prototyping",
-    "Accessible"
+    "Playable game from a description.",
+    "Share by link; players find it on Rosebud Play.",
+    "Edit the code if you want."
   ],
   "cons": [
-    "Limited complexity",
-    "Quality varies",
-    "Early stage"
+    "Best for small games and prototypes."
   ],
   "capabilities": [
     "gaming-3d",

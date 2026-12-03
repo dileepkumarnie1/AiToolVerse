@@ -2,24 +2,21 @@
   "slug": "strateos",
   "name": "Strateos",
   "url": "https://strateos.com/",
-  "tagline": "Robotic cloud lab platform for automated life science research.",
+  "tagline": "Robotic cloud lab where scientists design and run life-science experiments remotely.",
   "about": "Strateos provides robotic cloud laboratories that automate life science experiments with high reproducibility.",
   "pros": [
-    "High reproducibility",
-    "24/7 operation",
-    "Scalable"
+    "Reproducible automated experiments.",
+    "No lab hardware of your own needed."
   ],
   "cons": [
-    "High cost",
-    "Limited experiment types",
-    "Complex setup"
+    "Limited to supported experiment types."
   ],
   "capabilities": [
     "science",
     "research-search",
     "automation"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

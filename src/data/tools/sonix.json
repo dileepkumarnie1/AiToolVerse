@@ -2,17 +2,15 @@
   "slug": "sonix",
   "name": "Sonix",
   "url": "https://sonix.ai/",
-  "tagline": "Automated transcription service with translation and subtitle generation in 40+ languages.",
+  "tagline": "Automated transcription in 54+ languages with summaries, speaker detection and subtitles.",
   "about": "Sonix provides fast automated transcription with built-in translation and subtitle export capabilities.",
   "pros": [
-    "Fast turnaround",
-    "Many languages",
-    "Subtitle export"
+    "Many languages.",
+    "Good editor with speaker labels.",
+    "Free trial without a card."
   ],
   "cons": [
-    "Pay per minute",
-    "Accuracy varies",
-    "Basic editor"
+    "Pay per minute adds up."
   ],
   "capabilities": [
     "transcription",

@@ -2,22 +2,21 @@
   "slug": "rebuy",
   "name": "Rebuy",
   "url": "https://www.rebuyengine.com/",
-  "tagline": "AI-powered personalization engine for Shopify with recommendations and smart cart.",
+  "tagline": "Shopify app for AI upsells, bundles, a smart cart and post-purchase offers.",
   "about": "Rebuy provides AI personalization for Shopify stores including product recommendations, smart cart, and reorder flows.",
   "pros": [
-    "Shopify-native",
-    "Multiple features",
-    "Easy setup"
+    "Upsells across cart, checkout and post-purchase.",
+    "Built for Shopify.",
+    "14-day free trial."
   ],
   "cons": [
-    "Shopify only",
-    "Revenue-based pricing",
-    "Can get expensive"
+    "Shopify only.",
+    "Pricing rises with store revenue."
   ],
   "capabilities": [
     "ecommerce"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

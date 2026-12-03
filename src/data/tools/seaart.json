@@ -1,23 +1,20 @@
 {
   "slug": "seaart",
-  "name": "Seaart",
+  "name": "SeaArt",
   "url": "https://www.seaart.ai/",
-  "tagline": "Free AI art generator with multiple models and community features.",
+  "tagline": "Community platform for creating AI art, video and audio, with many models and AI characters.",
   "about": "Seaart provides free AI image generation with access to multiple models and a community for sharing.",
   "pros": [
-    "Free credits daily",
-    "Multiple models",
-    "Active community"
+    "Many models and styles.",
+    "Daily free credits."
   ],
   "cons": [
-    "Quality varies",
-    "Slower generation",
-    "Limited control"
+    "Lots of community content to filter."
   ],
   "capabilities": [
     "image-generation"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

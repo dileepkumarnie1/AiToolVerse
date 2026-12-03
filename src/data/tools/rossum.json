@@ -2,17 +2,15 @@
   "slug": "rossum",
   "name": "Rossum",
   "url": "https://rossum.ai/",
-  "tagline": "AI document processing platform for automating business document workflows.",
+  "tagline": "Document processing for transactional workflows such as invoices, orders and logistics paperwork.",
   "about": "Rossum uses cognitive data capture to understand documents like a human would, learning from corrections and improving over time.",
   "pros": [
-    "Learns from corrections",
-    "Handles complex layouts",
-    "Enterprise-grade security"
+    "Learns from your corrections.",
+    "Handles varied layouts without templates.",
+    "Automates the whole workflow, not just extraction."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Implementation requires planning",
-    "Best suited for high-volume use"
+    "Priced for high-volume businesses."
   ],
   "capabilities": [
     "notes-knowledge",

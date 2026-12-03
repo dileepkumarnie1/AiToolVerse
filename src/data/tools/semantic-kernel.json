@@ -2,24 +2,22 @@
   "slug": "semantic-kernel",
   "name": "Semantic Kernel",
   "url": "https://learn.microsoft.com/semantic-kernel/",
-  "tagline": "Microsoft's SDK for building AI agents and integrating LLMs into applications.",
+  "tagline": "Microsoft’s open-source SDK for building AI agents and adding LLMs to C#, Python and Java apps.",
   "about": "Semantic Kernel is Microsoft's SDK for building AI agents and integrating LLMs into enterprise applications.",
   "pros": [
-    "Microsoft backing",
-    "Enterprise-ready",
-    "Multi-language"
+    "Works in C#, Python and Java.",
+    "Fits well with Azure and .NET.",
+    "Free and open source."
   ],
   "cons": [
-    "Microsoft ecosystem",
-    "Learning curve",
-    "Less community than LangChain"
+    "Smaller community than LangChain."
   ],
   "capabilities": [
     "agents",
     "developer-api"
   ],
-  "pricing": "paid",
-  "openSource": false,
+  "pricing": "free",
+  "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",

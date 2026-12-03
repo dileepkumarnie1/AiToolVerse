@@ -2,17 +2,15 @@
   "slug": "stitch-fix",
   "name": "Stitch Fix",
   "url": "https://www.stitchfix.com/",
-  "tagline": "AI-powered personal styling service with human stylists and curated clothing selections.",
+  "tagline": "Personal styling service where algorithms and human stylists choose clothes to send you.",
   "about": "Stitch Fix combines AI algorithms with human stylists to select and deliver personalized clothing based on your style preferences.",
   "pros": [
-    "Personalized selections",
-    "Human stylist touch",
-    "Easy returns"
+    "Stylists plus data pick for you.",
+    "Try at home, return what you don’t keep."
   ],
   "cons": [
-    "Styling fee",
-    "Hit or miss items",
-    "Limited to their inventory"
+    "Styling fee per box.",
+    "US only."
   ],
   "capabilities": [
     "fashion"

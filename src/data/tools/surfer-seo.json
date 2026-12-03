@@ -2,17 +2,15 @@
   "slug": "surfer-seo",
   "name": "Surfer SEO",
   "url": "https://surfer.ai/",
-  "tagline": "An AI-powered tool for optimizing content to rank higher on search engines.",
+  "tagline": "SEO and AI-visibility tool: track brand mentions in ChatGPT and Google, and optimise content.",
   "about": "Surfer SEO analyzes the top-ranking pages for a given keyword and provides a data-driven blueprint for how to write and structure your content to rank. It gives recommendations on keywords, structure, word count, and more.",
   "pros": [
-    "Provides data-driven insights for SEO.",
-    "Helps optimize content before it's published.",
-    "Integrates with other writing tools like Jasper and Google Docs."
+    "Tracks mentions in AI answers as well as Google.",
+    "Content editor with live optimisation score."
   ],
   "cons": [
-    "Has a steep learning curve.",
-    "Subscription can be expensive for individuals.",
-    "Recommendations should be treated as guidelines, not strict rules."
+    "Expensive for individuals.",
+    "Scores are guidance, not rules."
   ],
   "capabilities": [
     "marketing-seo",

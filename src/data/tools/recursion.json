@@ -2,25 +2,22 @@
   "slug": "recursion",
   "name": "Recursion",
   "url": "https://www.recursion.com/",
-  "tagline": "AI-powered drug discovery platform using cellular imaging and machine learning.",
+  "tagline": "Drug discovery company that uses automated biology labs and machine learning to find new medicines.",
   "about": "Recursion combines AI with automated cell biology to accelerate drug discovery across multiple disease areas.",
   "pros": [
-    "Massive dataset",
-    "Multiple programs",
-    "Pharmaceutical partnerships"
+    "Huge proprietary biology datasets.",
+    "Partnerships with large pharma companies."
   ],
   "cons": [
-    "Pharma industry focus",
-    "Long timelines",
-    "Complex technology"
+    "A drug developer, not a product you can sign up for."
   ],
   "capabilities": [
     "science",
     "research-search"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

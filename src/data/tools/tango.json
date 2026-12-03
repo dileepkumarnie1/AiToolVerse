@@ -2,22 +2,18 @@
   "slug": "tango",
   "name": "Tango",
   "url": "https://www.tango.ai/",
-  "tagline": "AI tool that creates how-to guides from screen recordings automatically.",
+  "tagline": "Captures a workflow as you click and turns it into a step-by-step guide with screenshots.",
   "about": "Tango automatically creates step-by-step guides as you click through processes.",
   "pros": [
-    "Automatic documentation",
-    "Easy to use",
-    "Browser extension"
+    "Guides write themselves as you work.",
+    "Shows guidance inside apps.",
+    "Free plan."
   ],
   "cons": [
-    "Screenshot-based",
-    "Limited editing",
-    "Subscription for teams"
+    "Screenshots need redacting for sensitive data."
   ],
   "capabilities": [
     "screen-recording",
-    "education-tutor",
-    "video-generation",
     "notes-knowledge"
   ],
   "pricing": "freemium",

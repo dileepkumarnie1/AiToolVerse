@@ -1,24 +1,23 @@
 {
   "slug": "super-agent-party",
-  "name": "super-agent-party",
+  "name": "Super Agent Party",
   "url": "https://www.agentparty.top/",
-  "tagline": "Super Agent Party - AI Agent Platform",
+  "tagline": "Open-source AI companion platform: desktop companions, virtual streamers, chat bots and smart home control.",
   "about": "Super Agent Party - AI Agent Platform",
   "pros": [
-    "Generates visuals quickly."
+    "Many companion and bot uses in one app.",
+    "Open source."
   ],
   "cons": [
-    "Quality varies by prompt."
+    "Docs are mostly Chinese-first."
   ],
   "capabilities": [
-    "code-assistant",
     "agents",
-    "chat-assistant",
-    "developer-api"
+    "chat-assistant"
   ],
   "pricing": "freemium",
-  "openSource": false,
-  "skillLevel": "advanced",
+  "openSource": true,
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

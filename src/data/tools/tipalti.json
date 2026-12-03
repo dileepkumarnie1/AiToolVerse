@@ -2,23 +2,20 @@
   "slug": "tipalti",
   "name": "Tipalti",
   "url": "https://tipalti.com/",
-  "tagline": "AI-powered global payables automation platform for finance teams.",
+  "tagline": "Global payables automation for mid-market companies: invoices, supplier payments and tax compliance.",
   "about": "Tipalti automates global payables from procurement to payment with AI-powered processes and compliance.",
   "pros": [
-    "Global payments",
-    "Tax compliance",
-    "Strong automation"
+    "Pays suppliers in many countries and currencies.",
+    "Collects tax forms automatically."
   ],
   "cons": [
-    "Enterprise pricing",
-    "Complex setup",
-    "Payables focus only"
+    "Priced for mid-market companies."
   ],
   "capabilities": [
     "finance",
     "automation"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,

@@ -1,25 +1,22 @@
 {
   "slug": "sweep",
-  "name": "sweep",
+  "name": "Sweep",
   "url": "https://github.com/sweepai/sweep",
-  "tagline": "Sweep is the best AI assistant for JetBrains.",
+  "tagline": "AI coding assistant for JetBrains IDEs with autocomplete, chat and an agent.",
   "about": "Sweep is the best AI assistant for JetBrains.",
   "pros": [
-    "Good for drafting and Q&A.",
-    "Boosts developer productivity."
+    "Built for JetBrains IDEs.",
+    "Fast next-edit autocomplete."
   ],
   "cons": [
-    "May require fact‑checking.",
-    "Suggestions may need review."
+    "JetBrains only."
   ],
   "capabilities": [
-    "code-assistant",
-    "chat-assistant",
-    "developer-api"
+    "code-assistant"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

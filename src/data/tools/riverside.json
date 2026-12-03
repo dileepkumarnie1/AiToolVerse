@@ -2,17 +2,16 @@
   "slug": "riverside",
   "name": "Riverside",
   "url": "https://riverside.com/",
-  "tagline": "AI-powered podcast recording with high-quality audio and transcription.",
+  "tagline": "Online studio for recording podcasts and video in high quality, with AI editing and clips.",
   "about": "Riverside provides high-quality remote podcast recording with AI transcription and editing features.",
   "pros": [
-    "High quality",
-    "Remote recording",
-    "AI transcription"
+    "Records each guest locally for studio quality.",
+    "Edits by editing the transcript.",
+    "Makes short clips automatically."
   ],
   "cons": [
-    "Subscription pricing",
-    "Internet required",
-    "Learning curve"
+    "Guests need a stable connection and a modern browser.",
+    "Free plan has watermarks."
   ],
   "capabilities": [
     "podcast",

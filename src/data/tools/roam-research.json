@@ -2,18 +2,16 @@
   "slug": "roam-research",
   "name": "Roam Research",
   "url": "https://roamresearch.com/",
-  "tagline": "Networked thought tool with AI-driven contextual linking and bidirectional connections",
+  "tagline": "Note-taking app built on bidirectional links, daily notes and block references.",
   "about": "Roam Research pioneered networked note-taking with bidirectional links, daily notes, and AI-powered contextual connections for researchers and deep thinkers.",
   "pros": [
-    "Pioneered bidirectional linking concept",
-    "Excellent for research and deep work",
-    "Strong community and resources",
-    "Powerful query and filter capabilities"
+    "Pioneered linked, block-based notes.",
+    "Powerful queries.",
+    "Real-time collaboration or local-only storage."
   ],
   "cons": [
-    "Expensive subscription model",
-    "Interface can be confusing for newcomers",
-    "Limited offline functionality"
+    "Expensive compared with alternatives.",
+    "Takes time to learn."
   ],
   "capabilities": [
     "notes-knowledge",

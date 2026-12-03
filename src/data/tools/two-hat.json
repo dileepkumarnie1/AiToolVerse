@@ -1,26 +1,21 @@
 {
   "slug": "two-hat",
-  "name": "Two Hat",
+  "name": "Community Sift",
   "url": "https://developer.microsoft.com/en-us/games/products/community-sift/",
-  "tagline": "AI content moderation for gaming and social platforms with real-time filtering.",
+  "tagline": "Chat and content moderation for games and online communities, from Microsoft (formerly Two Hat).",
   "about": "Two Hat (now part of Microsoft) provides real-time chat and content moderation for gaming platforms.",
   "pros": [
-    "Gaming expertise",
-    "Real-time",
-    "Chat focus"
+    "Built for real-time game chat.",
+    "Handles slang and evasion tricks."
   ],
   "cons": [
-    "Now Microsoft/Xbox",
-    "Gaming focus",
-    "Enterprise only"
+    "For game studios and platforms."
   ],
   "capabilities": [
-    "industry-ops",
-    "chat-assistant",
-    "writing",
+    "responsible-ai",
     "gaming-3d"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

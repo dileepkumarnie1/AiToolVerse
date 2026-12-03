@@ -2,21 +2,18 @@
   "slug": "supernormal",
   "name": "Supernormal",
   "url": "https://supernormal.com/",
-  "tagline": "AI-Powered meetings · Supernormal",
+  "tagline": "Meeting note-taker for Google Meet, Zoom and Teams that writes notes and action items.",
   "about": "AI-Powered meetings · Supernormal",
   "pros": [
-    "Free tier available.",
-    "Open source and extensible.",
-    "Generates visuals quickly."
+    "Notes and action items after each call.",
+    "Free plan."
   ],
   "cons": [
-    "Advanced features require payment.",
-    "Subscription required for full access.",
-    "Requires setup and maintenance."
+    "Summaries can miss nuance."
   ],
   "capabilities": [
-    "automation",
-    "meeting-notes"
+    "meeting-notes",
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

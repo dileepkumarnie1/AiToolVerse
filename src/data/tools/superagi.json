@@ -2,25 +2,21 @@
   "slug": "superagi",
   "name": "SuperAGI",
   "url": "https://superagi.com/",
-  "tagline": "An open-source framework for building scalable autonomous agents.",
-  "about": "Designed to let developers build and deploy autonomous AI agents at scale. Includes memory, tool use, and monitoring features.",
+  "tagline": "AI sales agent that finds and engages prospects around the clock.",
+  "about": "SuperAGI started as an open-source agent framework and now sells AI sales agents that research prospects, send outreach and book meetings.",
   "pros": [
-    "Enterprise focus.",
-    "Extensible and open-source.",
-    "Supports monitoring."
+    "Prospecting and outreach handled by agents."
   ],
   "cons": [
-    "Smaller community.",
-    "Immature compared to LangChain.",
-    "Early adoption stage."
+    "Very different from the earlier open-source framework."
   ],
   "capabilities": [
-    "agents",
-    "developer-api"
+    "sales-crm",
+    "agents"
   ],
-  "pricing": "free",
-  "openSource": true,
-  "skillLevel": "advanced",
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

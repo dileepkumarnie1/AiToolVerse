@@ -2,17 +2,15 @@
   "slug": "soundraw",
   "name": "Soundraw",
   "url": "https://soundraw.io/",
-  "tagline": "AI music generator with full customization control.",
+  "tagline": "Generates royalty-free music you can customise instrument by instrument, with stems.",
   "about": "Soundraw generates royalty-free music with AI, allowing customization of mood, genre, length, and instruments.",
   "pros": [
-    "Royalty-free for subscribers",
-    "High customization",
-    "Professional quality"
+    "Edit song sections and instruments.",
+    "Download stems.",
+    "Royalty-free use."
   ],
   "cons": [
-    "Subscription required",
-    "Learning curve for features",
-    "Limited genre variety"
+    "Downloads need a subscription."
   ],
   "capabilities": [
     "music-generation"

@@ -2,17 +2,14 @@
   "slug": "roam-around",
   "name": "Roam Around",
   "url": "https://www.roamaround.io/",
-  "tagline": "AI travel planner that creates personalized itineraries in seconds.",
+  "tagline": "Makes a day-by-day travel itinerary from a destination and trip length.",
   "about": "Roam Around uses GPT-4 to generate custom travel itineraries based on your destination, duration, and interests.",
   "pros": [
-    "Instant itinerary generation",
-    "Free to use",
-    "Customizable plans"
+    "Instant itinerary from a destination and dates."
   ],
   "cons": [
-    "Generic suggestions sometimes",
-    "No booking integration",
-    "Limited local insights"
+    "Generic suggestions.",
+    "No booking."
   ],
   "capabilities": [
     "travel",

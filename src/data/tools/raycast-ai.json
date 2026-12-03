@@ -2,17 +2,16 @@
   "slug": "raycast-ai",
   "name": "Raycast AI",
   "url": "https://www.raycast.com/ai",
-  "tagline": "AI-powered launcher for macOS with quick access to AI chat and automations.",
+  "tagline": "AI chat and commands inside Raycast, the Mac launcher, working with your apps and extensions.",
   "about": "Raycast AI brings AI assistance to your macOS launcher for quick chat, writing help, and automated workflows.",
   "pros": [
-    "Fast access",
-    "macOS native",
-    "Extensible"
+    "AI one shortcut away on your Mac.",
+    "Uses Raycast extensions as tools.",
+    "Choice of leading models."
   ],
   "cons": [
-    "macOS only",
-    "Subscription for AI",
-    "Learning curve"
+    "AI features need Raycast Pro.",
+    "Mac first; Windows version is newer."
   ],
   "capabilities": [
     "automation",

@@ -2,22 +2,17 @@
   "slug": "suki-ai",
   "name": "Suki AI",
   "url": "https://www.suki.ai/",
-  "tagline": "AI voice assistant for physicians that automates clinical documentation.",
+  "tagline": "Ambient clinical assistant that listens to patient visits and writes the notes into the EHR.",
   "about": "Suki is an AI assistant for doctors that creates clinical notes through voice commands, learning each physician's preferences.",
   "pros": [
-    "Voice-first",
-    "Learns preferences",
-    "Multi-specialty"
+    "Ambient notes with no dictation needed.",
+    "Integrates with major EHRs."
   ],
   "cons": [
-    "Subscription pricing",
-    "EHR integration needed",
-    "Learning period"
+    "Sold to health systems and clinics."
   ],
   "capabilities": [
     "health-fitness",
-    "voice-tts",
-    "chat-assistant",
     "notes-knowledge"
   ],
   "pricing": "freemium",

@@ -2,17 +2,14 @@
   "slug": "squadcast",
   "name": "Squadcast",
   "url": "https://squadcast.fm/",
-  "tagline": "Remote recording platform for podcasts with AI-powered features.",
+  "tagline": "Browser studio for recording remote podcasts and video interviews in high quality.",
   "about": "Squadcast provides professional remote podcast recording with AI features for transcription and production.",
   "pros": [
-    "Professional quality",
-    "Reliable",
-    "Good support"
+    "Records locally for clean quality.",
+    "Auto-saves to the cloud."
   ],
   "cons": [
-    "Subscription required",
-    "Less AI than some",
-    "Simpler editing"
+    "Fewer editing tools than Riverside or Descript."
   ],
   "capabilities": [
     "podcast"

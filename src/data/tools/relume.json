@@ -2,21 +2,18 @@
   "slug": "relume",
   "name": "Relume",
   "url": "https://www.relume.ai/",
-  "tagline": "AI-powered website builder and design system tool.",
+  "tagline": "Builds a business website with AI from a description, with hosting and your own domain.",
   "about": "Relume generates website sitemaps and wireframes using AI, then exports to Figma or Webflow for development.",
   "pros": [
-    "Fast website planning",
-    "Figma and Webflow export",
-    "Good starting point"
+    "Sitemap and wireframes in minutes.",
+    "Exports to Figma and Webflow, or hosts the site."
   ],
   "cons": [
-    "Requires refinement",
-    "Subscription for full features",
-    "Limited to certain frameworks"
+    "Generated sites still need your content and edits."
   ],
   "capabilities": [
-    "graphic-design",
-    "app-builder"
+    "app-builder",
+    "graphic-design"
   ],
   "pricing": "freemium",
   "openSource": false,

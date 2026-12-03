@@ -1,21 +1,18 @@
 {
   "slug": "rever",
-  "name": "rever",
+  "name": "Rever",
   "url": "https://rever.ai/",
-  "tagline": "Open-source finance automation tool with AI-driven accounting, real-time analytics, AP automation, reconciliation &amp; three-way matching.",
+  "tagline": "Finance automation agents that check transactions, recover missed value and speed up the close.",
   "about": "Open-source finance automation tool with AI-driven accounting, real-time analytics, AP automation, reconciliation &amp; three-way matching.",
   "pros": [
-    "Open source and extensible.",
-    "Generates visuals quickly."
+    "Checks every in-scope transaction.",
+    "People keep final approval."
   ],
   "cons": [
-    "Requires setup and maintenance.",
-    "Quality varies by prompt."
+    "Built for finance teams at larger companies."
   ],
   "capabilities": [
     "finance",
-    "graphic-design",
-    "notes-knowledge",
     "automation"
   ],
   "pricing": "free",
