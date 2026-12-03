@@ -1,9 +1,10 @@
+import { requestSignIn } from '../lib/auth';
 import { useEffect, useMemo, useState } from 'react';
 import taxonomy from '../data/taxonomy.json';
 import ToolTile from './ToolTile';
 import PipelineTile from './PipelineTile';
 import { capabilityWeights, recommendPipelines, recommendTools, scoreTool, toolkitByCapability } from '../lib/match';
-import { deleteMyData, loadUserData, onUserDataChange, signInWithGoogle, useAuthUser } from '../lib/userData';
+import { deleteMyData, loadUserData, onUserDataChange, useAuthUser } from '../lib/userData';
 import type { PipelineIndexEntry, Profile, ToolIndexEntry } from '../lib/types';
 
 const capLabel = new Map(taxonomy.capabilities.map((c) => [c.id, c.label]));
@@ -141,7 +142,7 @@ export default function Dashboard() {
       {signInAvailable && !user && (
         <div className="card mt-6 flex flex-col items-start justify-between gap-3 border-brand-200 bg-brand-50/60 p-5 sm:flex-row sm:items-center dark:bg-brand-500/5">
           <p className="text-sm text-ink-700 dark:text-ink-200">Your plan is saved in this browser only. Sign in to keep it across devices.</p>
-          <button type="button" className="btn-primary" onClick={() => signInWithGoogle().catch(() => {})}>Sign in with Google</button>
+          <button type="button" className="btn-primary" onClick={() => requestSignIn().catch(() => {})}>Sign in</button>
         </div>
       )}
 

@@ -1,6 +1,7 @@
+import { requestSignIn } from '../lib/auth';
 import { useEffect, useState } from 'react';
 import taxonomy from '../data/taxonomy.json';
-import { loadUserData, saveProfile, signInWithGoogle, useAuthUser } from '../lib/userData';
+import { loadUserData, saveProfile, useAuthUser } from '../lib/userData';
 import type { Choice, Pricing, Profile, SkillLevel } from '../lib/types';
 
 type StepId = 'goals' | 'tasks' | 'interests' | 'skill' | 'budget';
@@ -57,7 +58,10 @@ export default function Assessment() {
   const finish = async (withSignIn: boolean) => {
     setSaving(true);
     try {
-      if (withSignIn) await signInWithGoogle();
+      if (withSignIn && !(await requestSignIn())) {
+        setSaving(false);
+        return;
+      }
       await saveProfile(profile);
       window.location.assign('/dashboard/');
     } catch (e) {

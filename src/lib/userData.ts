@@ -41,21 +41,6 @@ export const useAuthUser = (): UserState => {
   return state;
 };
 
-export const signInWithGoogle = async () => {
-  const fb = await getFirebaseAuth();
-  if (!fb) return;
-  const { GoogleAuthProvider, signInWithPopup } = await import('firebase/auth');
-  await signInWithPopup(fb.auth, new GoogleAuthProvider());
-  await syncLocalToAccount();
-};
-
-export const signOutUser = async () => {
-  const fb = await getFirebaseAuth();
-  if (!fb) return;
-  const { signOut } = await import('firebase/auth');
-  await signOut(fb.auth);
-};
-
 const userDoc = async () => {
   const user = (await getFirebaseAuth())?.auth.currentUser;
   if (!user) return null;
@@ -126,8 +111,8 @@ export const toggleSavedTool = async (slug: string) => {
   return next.includes(slug);
 };
 
-/** After first sign-in, keep anything the visitor set up before logging in. */
-const syncLocalToAccount = async () => {
+/** After sign-in, keeps anything the visitor set up before logging in. */
+export const syncLocalToAccount = async () => {
   const d = await userDoc();
   if (!d) return;
   const remote = await readAccount(d);

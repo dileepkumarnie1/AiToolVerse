@@ -8,15 +8,16 @@ const newsletterProvider = (import.meta.env.PUBLIC_NEWSLETTER_PROVIDER as string
 <Base title="Privacy policy" description="What AIToolVerse collects, why, and how to delete it.">
   <article class="container-page max-w-3xl space-y-5 pt-14 leading-relaxed text-ink-700 dark:text-ink-200 [&_h2]:mt-10 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-ink-950 dark:[&_h2]:text-white [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
     <h1 class="heading-lg">Privacy policy</h1>
-    <p class="text-sm muted">Last updated: October 2026</p>
+    <p class="text-sm muted">Last updated: December 2026</p>
     <p>AIToolVerse helps you find AI tools. We collect as little as possible and never sell your data or show ads.</p>
 
     <h2>Without an account</h2>
     <p>Your assessment answers and saved tools are stored only in your browser's local storage. They are not sent to us. Clearing your browser data removes them.</p>
 
-    <h2>With an account (Sign in with Google)</h2>
+    <h2>With an account</h2>
+    <p>You can sign in with Google, Microsoft or GitHub, or with any email address and a password, depending on the options shown when you sign in.</p>
     <ul>
-      <li><strong>Sign-in data:</strong> your name, email address and profile photo from Google, held by Firebase Authentication to keep you signed in.</li>
+      <li><strong>Sign-in data:</strong> your email address and, if you sign in through Google, Microsoft or GitHub, the name and profile photo that service shares. Firebase Authentication holds this to keep you signed in. If you use a password, Firebase stores it in hashed form; we never see it.</li>
       <li><strong>Your plan:</strong> your assessment answers (goals, tasks, interests, experience, budget) and saved tools, stored in our database so they sync across devices.</li>
       <li><strong>Suggestions:</strong> if you suggest a tool, we store the link, name and note with your user ID.</li>
     </ul>
@@ -31,13 +32,16 @@ const newsletterProvider = (import.meta.env.PUBLIC_NEWSLETTER_PROVIDER as string
       )
     }
 
+    <h2>Automatic sign-in with Google</h2>
+    <p>If you are not signed in, pages load Google's sign-in script so Google can offer a one-click sign-in, and sign you back in automatically if you used it before. Google can see that you visited the page; it shares nothing with us unless you choose to sign in. Signing out stops the automatic sign-in on that browser.</p>
+
     <h2>Security and abuse prevention</h2>
     <p>We use Firebase App Check with Google reCAPTCHA to make sure requests come from our real website. reCAPTCHA is subject to Google's Privacy Policy and Terms of Service.</p>
 
     <h2>Service providers</h2>
     <ul>
       <li>Cloudflare: website hosting and delivery.</li>
-      <li>Google Firebase: sign-in and database.</li>
+      <li>Google Firebase: sign-in and database. Google, Microsoft and GitHub: sign-in, if you choose them.</li>
       {newsletter && <li>{newsletterProvider}: newsletter delivery.</li>}
     </ul>
     <p>We do not use analytics or advertising trackers. Links to tools take you to third-party sites with their own policies.</p>
