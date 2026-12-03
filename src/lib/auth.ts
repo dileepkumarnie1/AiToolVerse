@@ -83,7 +83,8 @@ const afterSignIn = async () => {
     // storage blocked; nothing to clear
   }
   window.google?.accounts.id.cancel();
-  await syncLocalToAccount();
+  // Sign-in already succeeded; a failed copy of browser-only data must not be reported as a failed sign-in.
+  await syncLocalToAccount().catch((e) => console.warn('Could not copy browser data to the account', e));
 };
 
 const providerFor = async (id: Exclude<ProviderId, 'email'>): Promise<AuthProvider> => {
