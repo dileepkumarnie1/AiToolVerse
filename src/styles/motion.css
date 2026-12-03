@@ -770,3 +770,74 @@ kbd {
 [data-theme='dark'] .row-progress > span {
   background: var(--color-brand-300);
 }
+
+/* ---------- Home hero: example pipelines (src/scripts/hero-rotator.ts) ---------- */
+/* Every example sits in the same grid cell, so the card is as tall as the longest one and never jumps. */
+.hero-slides {
+  display: grid;
+}
+.hero-slide {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.4s ease,
+    visibility 0.4s;
+}
+.hero-slide:not([data-active]) {
+  visibility: hidden;
+  opacity: 0;
+}
+.hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 1rem;
+}
+.hero-dots[hidden] {
+  display: none;
+}
+.hero-dot {
+  /* A 24px tap target around a small visible dot. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  border-radius: 999px;
+}
+.hero-dot::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--rule-strong);
+  transition:
+    background-color 0.2s,
+    width 0.2s;
+}
+.hero-dot:hover::before {
+  background: var(--muted);
+}
+.hero-dot[aria-current='true']::before {
+  width: 1.4rem;
+  background: var(--accent-ink);
+}
+.hero-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+}
+.hero-pause:hover {
+  color: var(--text-strong);
+  border-color: var(--rule-strong);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-dot::before {
+    transition: none;
+  }
+}
