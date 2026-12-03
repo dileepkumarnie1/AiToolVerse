@@ -27,20 +27,22 @@ npm run build      # validates the catalog, then builds to dist/
 | `npm run trends` | Rebuilds `trends.json`. The Trending page, the home page and the dashboard read it |
 | `npm run weekly` | Drafts this week's issue from the most-discussed AI stories. Edit the file before committing |
 
-New tools arrive via the **Discover new tools** workflow every 2 days as a pull request. The **Weekly issue and trending refresh** workflow opens a pull request every Monday with a drafted issue and fresh trending data. Nothing is published until you merge. To reject a tool or a story, delete it in the pull request.
+New tools arrive via the **Discover new tools** workflow every 2 days as a pull request. The **Weekly issue and trending refresh** workflow opens a pull request every Monday with a drafted issue and fresh trending data. Nothing is published until you merge. To reject a tool or a story, delete it in the pull request. Each discovered tool comes with a review checklist; the rules for a good entry (name, tagline, pros and cons, logo, comparisons, pipelines) are in [`.claude/skills/add-tool/SKILL.md`](.claude/skills/add-tool/SKILL.md), and the same file is the guide for adding a tool by hand.
 
 ## Features
 
 - **Search from any page:** Ctrl/⌘ K or `/` opens a search over tools, comparisons and pipelines (`src/scripts/palette.ts`, index at `/data/search.json`).
-- **Compare and alternatives:** `/compare/a-vs-b/` and `/alternatives/tool/`. The matchups come from hand-picked groups of real competitors (`RIVAL_GROUPS` in `src/lib/catalog.ts`); add a tool to a group to give it pages.
+- **Compare and alternatives:** `/compare/a-vs-b/` and `/alternatives/tool/`. The matchups come from hand-picked groups of real competitors (`src/data/rivals.json`, checked by `npm run validate`); add a tool to a group to give it pages.
 - **Trending:** `/trending/` ranks tools by Hacker News points. It measures attention, not quality; `/about/#trending` explains this to visitors.
 - **This week in AI:** `/weekly/`, with an RSS feed at `/weekly/rss.xml`.
 - **Newsletter:** set `PUBLIC_NEWSLETTER_ACTION` (your email provider's subscribe address), `PUBLIC_NEWSLETTER_FIELD` and `PUBLIC_NEWSLETTER_PROVIDER` to show the sign-up form. The form posts straight to the provider, the build adds the provider to the security policy, and the privacy page names it. Without these, visitors are offered the RSS feed.
 
 ## Design
 
+The design system (colours, type, components, motion, the Hallmark audit) is documented in [`DESIGN.md`](DESIGN.md).
+
 - Two looks. Dark is the default; the header button switches to light and the choice is saved in the browser. `?theme=light` or `?theme=dark` in a link sets it.
-- Motion and glass styles live in `src/styles/motion.css`; behaviour in `src/scripts/ui.ts`. Pages work without the script, and all movement is switched off for visitors whose device asks for reduced motion.
+- Motion and component styles live in `src/styles/motion.css`; behaviour in `src/scripts/ui.ts`. Pages work without the script, and all movement is switched off for visitors whose device asks for reduced motion.
 - The security policy blocks inline `style` attributes, so positions, delays and bar widths are set with classes in the stylesheet.
 - The logo is `src/components/Logo.astro` (and `public/favicon.svg`): an "A" drawn as a constellation, each star a tool and each line a path between tools.
 

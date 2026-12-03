@@ -2,6 +2,7 @@ import taxonomy from '../data/taxonomy.json';
 import pipelinesData from '../data/pipelines.json';
 import logoSlugs from '../data/logos.json';
 import trendsData from '../data/trends.json';
+import rivals from '../data/rivals.json';
 import type { Capability, Category, Choice, Comparison, Pipeline, PipelineIndexEntry, Tool, ToolIndexEntry, TrendData, WeeklyIssue } from './types';
 
 const toolModules = import.meta.glob<Tool>('../data/tools/*.json', { eager: true, import: 'default' });
@@ -145,55 +146,13 @@ export const toPipelineIndexEntry = (p: Pipeline): PipelineIndexEntry => ({
 
 /* ---------- Comparisons and alternatives ---------- */
 
-// Groups of well-known tools that are real alternatives to each other, best-known first.
-// They are chosen by hand: the catalog's task tags are too coarse to pick fair matchups automatically.
-// A slug that is missing from the catalog is skipped.
-const RIVAL_GROUPS: { label: string; tools: string[] }[] = [
-  { label: 'AI chat assistants', tools: ['chatgpt', 'claude', 'gemini', 'perplexity-ai', 'microsoft-copilot', 'grok', 'deepseek-chat', 'mistral-le-chat', 'meta-ai', 'kimi', 'poe'] },
-  { label: 'AI coding assistants', tools: ['cursor', 'github-copilot', 'claude-code', 'windsurf', 'openai-codex', 'cline', 'google-antigravity', 'zed', 'gemini-cli', 'kiro', 'amp', 'continue', 'aider', 'amazon-q-developer', 'jetbrains-ai-assistant'] },
-  { label: 'AI app builders', tools: ['lovable', 'bolt-new', 'v0', 'replit-agent', 'base44', 'bubble', 'builder-io'] },
-  { label: 'AI website builders', tools: ['wix', 'webflow', 'framer-ai'] },
-  { label: 'AI image generators', tools: ['midjourney', 'dall-e-3', 'ideogram', 'adobe-firefly', 'leonardo-ai', 'stable-diffusion', 'flux', 'freepik', 'recraft', 'nightcafe'] },
-  { label: 'AI video generators', tools: ['runway', 'pika', 'kling-ai', 'sora', 'luma-dream-machine', 'google-veo', 'google-flow', 'hailuo-ai', 'higgsfield', 'pixverse', 'dreamina', 'invideo', 'haiper'] },
-  { label: 'AI avatar video tools', tools: ['synthesia', 'heygen', 'd-id', 'colossyan', 'tavus', 'captions'] },
-  { label: 'AI voice generators', tools: ['elevenlabs', 'murf-ai', 'wellsaid-labs', 'resemble-ai', 'speechify', 'naturalreader', 'cartesia', 'hume-ai'] },
-  { label: 'AI music generators', tools: ['suno-ai', 'udio', 'aiva', 'soundraw', 'boomy', 'mubert'] },
-  { label: 'AI meeting assistants', tools: ['otter-ai', 'fireflies-ai', 'fathom', 'granola', 'tl-dv', 'read-ai', 'zoom-ai-companion', 'krisp', 'avoma', 'circleback'] },
-  { label: 'AI dictation tools', tools: ['wispr-flow', 'superwhisper'] },
-  { label: 'AI writing assistants', tools: ['grammarly', 'quillbot', 'wordtune', 'languagetool', 'prowritingaid', 'hemingway-editor', 'sudowrite', 'lex', 'novelai'] },
-  { label: 'AI marketing copy tools', tools: ['jasper-ai', 'copy-ai', 'writesonic', 'anyword', 'rytr', 'hyperwrite'] },
-  { label: 'SEO tools', tools: ['semrush', 'ahrefs', 'surfer-seo', 'clearscope', 'frase'] },
-  { label: 'Automation platforms', tools: ['zapier', 'n8n', 'make', 'gumloop', 'ifttt', 'pipedream', 'activepieces', 'bardeen', 'lindy'] },
-  { label: 'AI agents', tools: ['manus', 'genspark', 'openclaw'] },
-  { label: 'AI research tools', tools: ['perplexity-ai', 'consensus', 'elicit', 'notebook-llm', 'you-com', 'chatpdf', 'scite', 'scispace', 'paperpal', 'semantic-scholar', 'kagi'] },
-  { label: 'AI note-taking tools', tools: ['notion-ai', 'obsidian', 'mem', 'reflect', 'tana', 'capacities', 'coda-ai'] },
-  { label: 'AI presentation makers', tools: ['gamma', 'beautiful-ai', 'canva-presentations', 'pitch', 'decktopus', 'napkin-ai', 'plusai', 'magicslides'] },
-  { label: 'AI video editors', tools: ['capcut', 'descript', 'veed-io', 'opus-clip', 'kapwing', 'filmora', 'submagic', 'pictory', 'clipchamp'] },
-  { label: 'AI design tools', tools: ['canva-ai', 'figma-ai', 'adobe-express', 'picsart', 'uizard', 'google-stitch', 'looka', 'designs-ai', 'visily'] },
-  { label: 'AI translation tools', tools: ['deepl', 'google-translate', 'unbabel', 'lokalise'] },
-  { label: 'AI browsers', tools: ['perplexity-comet', 'chatgpt-atlas', 'dia', 'arc-browser'] },
-  { label: 'AI customer support agents', tools: ['intercom-fin', 'zendesk-ai', 'decagon', 'sierra', 'tidio'] },
-  { label: 'AI voice agent platforms', tools: ['vapi', 'retell-ai'] },
-  { label: 'AI model platforms', tools: ['hugging-face', 'openrouter', 'groq', 'together-ai', 'replicate', 'fireworks-ai', 'cerebras', 'amazon-bedrock'] },
-  { label: 'Language learning apps', tools: ['duolingo-max', 'speak', 'elsa-speak'] },
-];
-// Each group's five best-known tools are compared with one another; the whole group is listed as alternatives.
-const COMPARED_PER_GROUP = 5;
-// Matchups shown first on the Compare page and on the home page.
-const HEADLINE_MATCHUPS = [
-  ['chatgpt', 'claude'],
-  ['cursor', 'github-copilot'],
-  ['midjourney', 'ideogram'],
-  ['synthesia', 'heygen'],
-  ['chatgpt', 'gemini'],
-  ['lovable', 'bolt-new'],
-  ['otter-ai', 'fireflies-ai'],
-  ['elevenlabs', 'murf-ai'],
-  ['zapier', 'n8n'],
-  ['suno-ai', 'udio'],
-  ['runway', 'pika'],
-  ['grammarly', 'quillbot'],
-];
+// Groups of well-known tools that are real alternatives to each other, best-known first, and the
+// matchups shown first on the Compare page and the home page. Both live in src/data/rivals.json and are
+// chosen by hand: the catalog's task tags are too coarse to pick fair matchups automatically.
+// validate-catalog.mjs rejects slugs that are not in the catalog.
+const RIVAL_GROUPS: { label: string; tools: string[] }[] = rivals.groups;
+const COMPARED_PER_GROUP = rivals.comparedPerGroup;
+const HEADLINE_MATCHUPS = rivals.headline as [string, string][];
 
 export const compareSlug = (a: Pick<Tool, 'slug'>, b: Pick<Tool, 'slug'>) => [a.slug, b.slug].sort().join('-vs-');
 

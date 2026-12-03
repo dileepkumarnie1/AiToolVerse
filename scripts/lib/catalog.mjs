@@ -5,6 +5,7 @@ import { z } from 'zod';
 export const ROOT = new URL('../../', import.meta.url).pathname;
 export const TOOLS_DIR = join(ROOT, 'src/data/tools');
 export const PIPELINES_FILE = join(ROOT, 'src/data/pipelines.json');
+export const RIVALS_FILE = join(ROOT, 'src/data/rivals.json');
 export const TAXONOMY = JSON.parse(readFileSync(join(ROOT, 'src/data/taxonomy.json'), 'utf8'));
 
 const capabilityIds = TAXONOMY.capabilities.map((c) => c.id);
