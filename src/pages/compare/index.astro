@@ -17,7 +17,7 @@ const rest = comparisons.filter((c) => !headline.has(c.slug));
     <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         headlineComparisons.map((c) => (
-          <a href={`/compare/${c.slug}/`} data-tilt class="glass card-hover flex items-center justify-between gap-3 p-5">
+          <a href={`/compare/${c.slug}/`} class="glass card-hover flex items-center justify-between gap-3 p-5">
             <span class="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
               <ToolAvatar slug={c.a.slug} name={c.a.name} logo={c.a.logo} />
               <span class="w-full truncate text-sm font-semibold text-ink-950 dark:text-white">{shortName(c.a.name)}</span>

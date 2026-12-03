@@ -20,9 +20,9 @@ const current = (href: string) => path.startsWith(href);
   The bar is a size container: the wordmark hides when the bar is too narrow (small phones, or
   large text settings), so the buttons never run off the screen.
 -->
-<header class="site-header sticky top-0 z-40 pt-3">
+<header class="site-header sticky top-0 z-40">
   <div class="container-page">
-    <div class="nav-pill @container relative flex h-14 items-center justify-between gap-2 rounded-full pl-3 pr-2 sm:pl-4 sm:pr-2.5">
+    <div class="@container relative flex h-16 items-center justify-between gap-2">
       <a href="/" class="flex min-w-0 items-center gap-2" aria-label="AIToolVerse home">
         <Logo id="logo-header" class="h-7 w-7 shrink-0" />
         <span class="wordmark hidden @[17rem]:inline">AI<span>ToolVerse</span></span>
@@ -32,10 +32,7 @@ const current = (href: string) => path.startsWith(href);
           links.map((l) => (
             <a
               href={l.href}
-              class:list={[
-                'rounded-full px-3 py-1.5 text-sm font-medium transition',
-                current(l.href) ? 'bg-ink-950/5 text-ink-950 dark:bg-white/10 dark:text-white' : 'text-ink-600 hover:text-ink-950 dark:text-ink-300 dark:hover:text-white',
-              ]}
+              class="nav-link"
               aria-current={current(l.href) ? 'page' : undefined}
             >
               {l.label}

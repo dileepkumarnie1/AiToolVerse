@@ -1,38 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import Logo from '../components/Logo.astro';
 import ToolAvatar from '../components/ToolAvatar';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { SKILL_LABEL, heatLevel, longDate, shortName } from '../lib/labels';
-import { categories, goals, headlineComparisons, knownTools, pipelines, toolBySlug, tools, toolsInCategory, trendOf, trendingTools, trends, weeklyIssues } from '../lib/catalog';
-import type { Tool } from '../lib/types';
+import { categories, goals, headlineComparisons, pipelines, toolBySlug, tools, toolsInCategory, trendOf, trendingTools, trends, weeklyIssues } from '../lib/catalog';
 
 const present = <T,>(value: T | undefined): value is T => value !== undefined;
 const toolCount = Math.floor(tools.length / 50) * 50;
-
-// Words that rotate in the headline. The first one is shown alone when motion is reduced.
-const ROTATING = ['anything', 'writing', 'video', 'coding', 'design', 'music', 'research'];
-
-// Tools that orbit in the hero: inner, middle and outer ring. The ring sizes (4, 6, 8) are fixed in motion.css.
-// A pick without a stored logo is skipped and the ring is topped up with the next best-known tool that has one.
-const ORBIT_PICKS = [
-  ['chatgpt', 'claude', 'perplexity-ai', 'gemini'],
-  ['cursor', 'lovable', 'elevenlabs', 'suno-ai', 'runway', 'notion-ai'],
-  ['midjourney', 'ideogram', 'github-copilot', 'synthesia', 'n8n', 'descript', 'otter-ai', 'adobe-firefly'],
-];
-const inOrbit = new Set<Tool>();
-const orbits = ORBIT_PICKS.map((picks) => {
-  const ring = picks.map((slug) => toolBySlug.get(slug)).filter(present).filter((t) => t.logo && !inOrbit.has(t));
-  for (const t of knownTools) {
-    if (ring.length >= picks.length) break;
-    if (t.logo && !ring.includes(t) && !inOrbit.has(t) && !ORBIT_PICKS.flat().includes(t.slug)) ring.push(t);
-  }
-  ring.forEach((t) => inOrbit.add(t));
-  return ring;
-});
-
-const marquee = knownTools.filter((t) => t.logo && !inOrbit.has(t)).slice(0, 32);
-const marqueeRows = [marquee.slice(0, 16), marquee.slice(16)];
 
 // Hand-picked starting points per goal; the first three that exist in the catalog are shown.
 const GOAL_PICKS: Record<string, string[]> = {
@@ -70,133 +44,97 @@ const topPoints = trending[0] ? trendOf(trending[0]).points : 1;
 const bothLogos = (c: (typeof headlineComparisons)[number]) => Boolean(c.a.logo && c.b.logo);
 const matchups = [...headlineComparisons.filter(bothLogos), ...headlineComparisons.filter((c) => !bothLogos(c))].slice(0, 6);
 const issue = weeklyIssues[0];
-const stats = [
-  { value: toolCount, suffix: '+', label: 'tools' },
-  { value: pipelines.length, suffix: '', label: 'pipelines' },
-  { value: categories.length, suffix: '', label: 'categories' },
-  { value: 0, suffix: '', label: 'paid rankings' },
-];
+// The hero shows one real pipeline, step by step, with the tools each step uses.
+const preview = pipelines.find((p) => p.slug === 'start-a-youtube-channel') ?? pipelines[0];
+const previewSteps = preview.steps.map((s) => ({ title: s.title, tools: s.tools.map((slug) => toolBySlug.get(slug)).filter(present).slice(0, 2) }));
+// Example searches under the search box; each opens the tool list already filtered.
+const EXAMPLES = ['meeting notes', 'logo design', 'voiceover', 'build an app'];
 const arrowLeft = 'm15 18-6-6 6-6';
 const arrowRight = 'm9 18 6-6-6-6';
 ---
-
 <Base
-  title="AIToolVerse — Find the right AI tool for anything"
+  title="AIToolVerse: find the right AI tool for anything"
   description={`An independent guide to ${toolCount}+ AI tools. Search, compare side by side, see what is trending, and get a personal plan with step-by-step pipelines.`}
   jsonLd={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'AIToolVerse', url: 'https://aitoolverse.ai/', potentialAction: { '@type': 'SearchAction', target: 'https://aitoolverse.ai/tools/?q={query}', 'query-input': 'required name=query' } }}
 >
-  <section class="hero relative overflow-hidden">
-    <div class="grid-floor" aria-hidden="true"></div>
-    <div class="container-page pt-12 text-center sm:pt-16">
-      <h1 class="hero-title rise d-0">
-        <span class="sr-only">Find the right AI tool for anything you want to do</span>
-        <span aria-hidden="true">
-          <span class="hero-kicker">Find the AI for</span>
-          <span class="rotator">{ROTATING.map((word) => <span class="gradient-text">{word}</span>)}</span>
-        </span>
-      </h1>
-      <p class="rise mx-auto mt-4 max-w-md text-lg muted d-1">{toolCount}+ tools, matched to your goal.</p>
-      <div class="rise mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row d-2">
+  <section class="container-page grid gap-12 pt-14 pb-6 sm:pt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+    <div class="min-w-0">
+      <h1 class="hero-title">The right AI tool, and the steps to use it.</h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed muted">
+        {tools.length.toLocaleString('en')} tools, {pipelines.length} step-by-step pipelines. No paid rankings.
+      </p>
+      <div class="mt-8">
         <a href="/tools/" data-search-open class="hero-search">
           <svg aria-hidden="true" class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-          <span class="flex-1 text-left">Search tools</span>
+          <span class="flex-1 text-left">Search tools, tasks or categories</span>
           <kbd data-shortcut>Ctrl K</kbd>
         </a>
-        <a href="/start/" class="btn-primary px-6 py-3.5 text-base">Get my plan</a>
+        <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+          <span class="muted">Try</span>
+          {EXAMPLES.map((q) => <a href={`/tools/?q=${encodeURIComponent(q)}`} class="try-link">{q}</a>)}
+        </p>
       </div>
+      <p class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a href="/start/" class="btn-primary px-6 py-3 text-base">Get my plan</a>
+        <span class="text-sm muted">A few questions, then tools and pipelines matched to you.</span>
+      </p>
     </div>
 
-    <div class="uni rise d-3" data-uni role="group" aria-label="Featured AI tools">
-      <div class="uni-scene">
-        <div class="uni-tilt">
-          <div class="uni-core" aria-hidden="true"><Logo id="logo-core" class="h-1/2 w-1/2" /></div>
-          <div class="uni-plane">
-            {
-              orbits.map((ring, r) => (
-                <div class={`uni-ring uni-ring-${r + 1} sats-${ring.length}`}>
-                  {ring.map((t) => (
-                    <a href={`/tools/${t.slug}/`} class="sat" aria-label={shortName(t.name)} draggable="false">
-                      <span class="sat-face">
-                        <span class="sat-body">
-                          <img src={`/logos/${t.slug}.webp`} alt="" width="96" height="96" decoding="async" draggable="false" />
-                          <span class="sat-label">{shortName(t.name)}</span>
-                        </span>
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              ))
-            }
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {/* A moving sample of the directory for the eye. Hidden from screen readers and the Tab key,
-      which would otherwise have to step through 64 moving links; every tool is reachable through search. */}
-  <section class="marquee-band" aria-hidden="true">
-    {
-      marqueeRows.map((row, r) => (
-        <div class={`marquee ${r === 1 ? 'marquee-reverse' : ''}`}>
-          <div class="marquee-track">
-            {[0, 1].map((copy) => (
-              <ul class="marquee-list" data-copy={copy}>
-                {row.map((t) => (
-                  <li>
-                    <a href={`/tools/${t.slug}/`} class="marquee-chip" tabindex="-1">
-                      <img src={`/logos/${t.slug}.webp`} alt="" width="96" height="96" loading="lazy" decoding="async" />
-                      {shortName(t.name)}
-                    </a>
-                  </li>
+    <figure class="min-w-0 self-start lg:pt-3" aria-labelledby="preview-heading">
+      <figcaption class="text-sm muted">A pipeline, for example</figcaption>
+      <h2 id="preview-heading" class="mt-2 text-3xl leading-tight text-(--text-strong)">
+        <a href={`/pipelines/${preview.slug}/`} class="hover:underline hover:decoration-1 hover:underline-offset-4">{preview.title}</a>
+      </h2>
+      <p class="mt-2 text-sm muted">{preview.outcome}</p>
+      <ol class="steps mt-5 border-b border-(--rule)">
+        {
+          previewSteps.map((s) => (
+            <li class="step">
+              <span class="text-sm font-medium text-(--text-strong)">{s.title}</span>
+              <span class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                {s.tools.map((t) => (
+                  <a href={`/tools/${t.slug}/`} class="inline-flex items-center gap-1.5 text-xs muted hover:text-(--text-strong)">
+                    <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />
+                    {shortName(t.name)}
+                  </a>
                 ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      ))
-    }
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-4 text-sm">
+        <a href={`/pipelines/${preview.slug}/`} class="font-semibold text-(--accent-ink) hover:underline">See every step</a>
+        <span class="muted">, {preview.timeToResult}, {SKILL_LABEL[preview.difficulty].toLowerCase()}</span>
+      </p>
+    </figure>
   </section>
 
-  <section class="container-page mt-16" aria-label="AIToolVerse in numbers" data-reveal>
-    <dl class="glass grid grid-cols-2 sm:grid-cols-4">
+  <section class="container-page mt-24" aria-labelledby="goals-heading">
+    <h2 id="goals-heading" class="section-title">Start with a goal</h2>
+    <ul class="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
       {
-        stats.map((s) => (
-          <div class="flex flex-col-reverse px-4 py-6 text-center">
-            <dt class="mt-1 text-sm muted">{s.label}</dt>
-            <dd class="text-4xl font-semibold tracking-tight text-ink-950 tabular-nums sm:text-5xl dark:text-white" data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</dd>
-          </div>
-        ))
-      }
-    </dl>
-  </section>
-
-  <section class="container-page relative mt-24" aria-labelledby="goals-heading">
-    <div class="aurora aurora-a" aria-hidden="true"></div>
-    <h2 id="goals-heading" class="section-title" data-reveal>Start with a goal</h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        goalTiles.map((g, i) => (
-          <div data-reveal class={`d-${i % 3}`}>
-            <a href={`/start/?goal=${g.id}`} data-tilt class="glass goal-tile">
+        goalTiles.map((g) => (
+          <li>
+            <a href={`/start/?goal=${g.id}`} class="goal-tile">
               <span class="goal-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={g.icon}></path></svg>
               </span>
               <span class="goal-name">{g.name}</span>
-              <span class="logo-stack" aria-hidden="true">{g.picks.map((t) => <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} />)}</span>
+              <span class="logo-stack" aria-hidden="true">{g.picks.map((t) => <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />)}</span>
               <span class="sr-only">with tools such as {g.picks.map((t) => shortName(t.name)).join(', ')}</span>
             </a>
-          </div>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </section>
 
   <section class="container-page mt-24" aria-labelledby="pipelines-heading" data-row>
-    <div class="flex items-end justify-between gap-4" data-reveal>
+    <div class="flex items-end justify-between gap-4">
       <h2 id="pipelines-heading" class="section-title">Follow a proven path</h2>
       <div class="flex shrink-0 items-center gap-2">
-        <a href="/pipelines/" class="mr-1 text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">All {pipelines.length}</a>
+        <a href="/pipelines/" class="mr-1 text-sm font-semibold text-(--accent-ink) hover:underline">All {pipelines.length}</a>
         <button type="button" class="icon-btn hidden sm:inline-flex" data-row-prev aria-label="Previous pipelines">
           <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={arrowLeft}></path></svg>
         </button>
@@ -205,11 +143,11 @@ const arrowRight = 'm9 18 6-6-6-6';
         </button>
       </div>
     </div>
-    <div class="snap-row mt-4 d-1" data-reveal>
+    <div class="snap-row mt-4">
       {
         pipelineRow.map((p) => (
           <div class="snap-item">
-            <a href={`/pipelines/${p.slug}/`} data-tilt class="glass card-hover flex h-full flex-col p-6">
+            <a href={`/pipelines/${p.slug}/`} class="glass card-hover flex h-full flex-col p-6">
               <span class="flow" aria-hidden="true">
                 {p.flow.map((t, i) => (
                   <>
@@ -218,11 +156,9 @@ const arrowRight = 'm9 18 6-6-6-6';
                   </>
                 ))}
               </span>
-              <h3 class="mt-5 text-lg font-semibold tracking-tight text-ink-950 dark:text-white">{p.title}</h3>
-              <span class="mt-auto flex flex-wrap gap-2 pt-5">
-                <span class="chip">{p.steps.length} steps</span>
-                <span class="chip">{p.timeToResult}</span>
-                <span class="chip">{SKILL_LABEL[p.difficulty]}</span>
+              <h3 class="mt-5 text-lg font-semibold tracking-tight text-(--text-strong)">{p.title}</h3>
+              <span class="mt-auto pt-4 text-sm muted">
+                {p.steps.length} steps, {p.timeToResult}, {SKILL_LABEL[p.difficulty].toLowerCase()}
               </span>
             </a>
           </div>
@@ -231,14 +167,13 @@ const arrowRight = 'm9 18 6-6-6-6';
     </div>
   </section>
 
-  <section class="container-page relative mt-24 grid gap-6 lg:grid-cols-2">
-    <div class="aurora aurora-b" aria-hidden="true"></div>
+  <section class="container-page mt-20 grid gap-14 lg:grid-cols-2 lg:gap-16">
     {
       trending.length > 0 && (
-        <div class="glass p-6 sm:p-8" data-reveal>
+        <div class="rule-top min-w-0 pt-6">
           <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h2 class="section-title">Trending now</h2>
-            <a href="/trending/" class="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">Top 20</a>
+            <a href="/trending/" class="text-sm font-semibold text-(--accent-ink) hover:underline">Top 20</a>
           </div>
           <ol class="mt-6 space-y-4">
             {trending.map((t, i) => (
@@ -246,7 +181,7 @@ const arrowRight = 'm9 18 6-6-6-6';
                 <a href={`/tools/${t.slug}/`} class="group flex items-center gap-3">
                   <span class="w-5 shrink-0 text-center text-sm font-semibold tabular-nums muted">{i + 1}</span>
                   <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />
-                  <span class="w-20 shrink-0 truncate text-sm font-semibold min-[360px]:w-28 text-ink-950 group-hover:text-brand-700 sm:w-36 dark:text-white dark:group-hover:text-brand-300">{shortName(t.name)}</span>
+                  <span class="w-20 shrink-0 truncate text-sm font-semibold text-(--text-strong) group-hover:underline min-[360px]:w-28 sm:w-36">{shortName(t.name)}</span>
                   <span class="heat flex-1" aria-hidden="true"><span class={`heat-fill heat-${heatLevel(trendOf(t).points, topPoints)}`}></span></span>
                   <span class="w-14 shrink-0 text-right text-xs tabular-nums muted">{trendOf(t).points.toLocaleString('en')}</span>
                 </a>
@@ -259,20 +194,20 @@ const arrowRight = 'm9 18 6-6-6-6';
     }
     {
       matchups.length > 0 && (
-        <div class="glass p-6 sm:p-8" data-reveal>
+        <div class="rule-top min-w-0 pt-6">
           <div class="flex items-baseline justify-between gap-3">
             <h2 class="section-title">Head to head</h2>
-            <a href="/compare/" class="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">All matchups</a>
+            <a href="/compare/" class="text-sm font-semibold text-(--accent-ink) hover:underline">All matchups</a>
           </div>
           <ul class="mt-6 grid gap-3 sm:grid-cols-2">
             {matchups.map((c) => (
               <li>
-                <a href={`/compare/${c.slug}/`} data-tilt class="matchup">
+                <a href={`/compare/${c.slug}/`} class="matchup">
                   <span class="matchup-side">
                     <ToolAvatar slug={c.a.slug} name={c.a.name} logo={c.a.logo} />
                     <span class="matchup-name">{shortName(c.a.name)}</span>
                   </span>
-                  <span class="vs vs-sm" aria-hidden="true">VS</span>
+                  <span class="vs vs-sm" aria-hidden="true">vs</span>
                   <span class="sr-only">versus</span>
                   <span class="matchup-side">
                     <ToolAvatar slug={c.b.slug} name={c.b.name} logo={c.b.logo} />
@@ -289,43 +224,55 @@ const arrowRight = 'm9 18 6-6-6-6';
 
   {
     issue && (
-      <section class="container-page mt-24" aria-labelledby="weekly-heading" data-reveal>
-        <div class="glass glass-accent grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-center">
+      <section class="container-page mt-24" aria-labelledby="weekly-heading">
+        <div class="rule-top grid gap-8 pt-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
           <div class="min-w-0">
-            <p class="eyebrow">Issue {issue.number} · <time datetime={issue.date}>{longDate(issue.date)}</time></p>
-            <h2 id="weekly-heading" class="section-title mt-2">This week in AI</h2>
-            <ul class="mt-5 space-y-2 text-sm text-ink-700 dark:text-ink-200">
-              {issue.news.slice(0, 3).map((item) => <li class="flex gap-2"><span class="pulse-dot" aria-hidden="true"></span><span class="min-w-0 line-clamp-2">{item.title}</span></li>)}
-            </ul>
-            <p class="mt-6 flex flex-wrap items-center gap-4">
+            <h2 id="weekly-heading" class="section-title">This week in AI</h2>
+            <p class="mt-2 text-sm muted">Issue {issue.number} · <time datetime={issue.date}>{longDate(issue.date)}</time></p>
+            <p class="mt-4 max-w-sm text-sm leading-relaxed muted">News, new tools and what is trending, every Monday.</p>
+            <div class="mt-6"><NewsletterForm id="home-email" /></div>
+          </div>
+          <div class="min-w-0">
+            <ol class="steps border-b border-(--rule)">
+              {issue.news.slice(0, 4).map((item) => (
+                <li class="step">
+                  <span class="text-sm leading-relaxed text-(--text-strong)">{item.title}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-5 flex flex-wrap items-center gap-4">
               <a href={`/weekly/${issue.slug}/`} class="btn-secondary">Read the issue</a>
-              {weeklyIssues.length > 1 && <a href="/weekly/" class="text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">Previous weeks</a>}
+              {weeklyIssues.length > 1 && <a href="/weekly/" class="text-sm font-semibold text-(--accent-ink) hover:underline">Previous weeks</a>}
             </p>
           </div>
-          <div><NewsletterForm id="home-email" /></div>
         </div>
       </section>
     )
   }
 
   <section class="container-page mt-24" aria-labelledby="cat-heading">
-    <h2 id="cat-heading" class="section-title" data-reveal>Browse by category</h2>
-    <p class="mt-6 flex flex-wrap gap-2.5" data-reveal>
+    <div class="flex items-baseline justify-between gap-3">
+      <h2 id="cat-heading" class="section-title">Browse by category</h2>
+      <a href="/categories/" class="text-sm font-semibold text-(--accent-ink) hover:underline">All categories</a>
+    </div>
+    <ul class="cat-index mt-6">
       {
         categories.map((c) => (
-          <a href={`/categories/${c.id}/`} class="category-chip">
-            {c.label}
-            <span>{toolsInCategory(c.id).length}</span>
-          </a>
+          <li>
+            <a href={`/categories/${c.id}/`} class="cat-link">
+              {c.label}
+              <span>{toolsInCategory(c.id).length}</span>
+            </a>
+          </li>
         ))
       }
-    </p>
+    </ul>
   </section>
 
-  <section class="container-page mt-24" data-reveal>
-    <div class="glass cta-band">
-      <h2 class="heading-display">Find yours in <span class="gradient-text">60 seconds</span>.</h2>
-      <a href="/start/" class="btn-primary mt-8 px-8 py-4 text-base">Get my plan</a>
+  <section class="container-page mt-24">
+    <div class="rule-top flex flex-col gap-6 pt-10 sm:flex-row sm:items-end sm:justify-between">
+      <h2 class="heading-display max-w-2xl">Not sure where to start? Get a plan in a minute.</h2>
+      <a href="/start/" class="btn-primary shrink-0 px-7 py-3.5 text-base">Get my plan</a>
     </div>
   </section>
 </Base>
