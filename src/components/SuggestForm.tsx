@@ -1,6 +1,7 @@
+import { requestSignIn } from '../lib/auth';
 import { useState, type SubmitEvent } from 'react';
 import { getFirebase } from '../lib/firebase';
-import { signInWithGoogle, useAuthUser } from '../lib/userData';
+import { useAuthUser } from '../lib/userData';
 
 const MAX_PER_DAY = 5;
 
@@ -23,7 +24,7 @@ export default function SuggestForm() {
     return (
       <div className="card p-7">
         <p className="text-ink-700 dark:text-ink-200">Sign in to suggest a tool. This keeps the directory free of spam.</p>
-        <button type="button" className="btn-primary mt-5" onClick={() => signInWithGoogle().catch(() => {})}>Sign in with Google</button>
+        <button type="button" className="btn-primary mt-5" onClick={() => requestSignIn().catch(() => {})}>Sign in</button>
       </div>
     );
   }

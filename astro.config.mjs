@@ -8,6 +8,9 @@ import { THEME_SCRIPT } from './src/lib/theme.mjs';
 
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'PUBLIC_');
 const authDomain = env.PUBLIC_FIREBASE_AUTH_DOMAIN || '';
+// Google One Tap (src/lib/auth.ts) loads Google's sign-in script, frame and stylesheet; only allowed when it is on.
+const oneTap = Boolean(env.PUBLIC_GOOGLE_CLIENT_ID);
+const gsi = 'https://accounts.google.com/gsi/';
 // The newsletter sign-up form posts straight to the provider, so its address must be allowed.
 const newsletterOrigin = env.PUBLIC_NEWSLETTER_ACTION ? new URL(env.PUBLIC_NEWSLETTER_ACTION).origin : '';
 if (newsletterOrigin && !newsletterOrigin.startsWith('https://')) throw new Error('PUBLIC_NEWSLETTER_ACTION must be an https address');
@@ -39,14 +42,16 @@ export default defineConfig({
           'https://firebaseinstallations.googleapis.com',
           'https://content-firebaseappcheck.googleapis.com',
           'https://www.google.com',
+          ...(oneTap ? [gsi] : []),
         ].join(' '),
-        `frame-src https://www.google.com https://recaptcha.google.com${authDomain ? ` https://${authDomain}` : ''}`,
+        `frame-src https://www.google.com https://recaptcha.google.com${authDomain ? ` https://${authDomain}` : ''}${oneTap ? ` ${gsi}` : ''}`,
       ],
       scriptDirective: {
-        resources: ["'self'", 'https://apis.google.com', 'https://www.google.com/recaptcha/', 'https://www.gstatic.com/recaptcha/'],
+        resources: ["'self'", 'https://apis.google.com', 'https://www.google.com/recaptcha/', 'https://www.gstatic.com/recaptcha/', ...(oneTap ? [`${gsi}client`] : [])],
         // The one hand-written inline script: it sets the light or dark look before first paint (see Base.astro).
         hashes: [`sha256-${createHash('sha256').update(THEME_SCRIPT).digest('base64')}`],
       },
+      ...(oneTap ? { styleDirective: { resources: ["'self'", `${gsi}style`] } } : {}),
     },
   },
 });

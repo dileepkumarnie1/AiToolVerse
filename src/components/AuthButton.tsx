@@ -1,5 +1,7 @@
-import { useState } from 'react';
-import { signInWithGoogle, signOutUser, useAuthUser } from '../lib/userData';
+import { useEffect, useState } from 'react';
+import { requestSignIn, signOutUser, startOneTap } from '../lib/auth';
+import { useAuthUser } from '../lib/userData';
+import SignInDialog from './SignInDialog';
 
 const PersonIcon = () => (
   <svg aria-hidden="true" className="h-4 w-4 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -15,6 +17,11 @@ export default function AuthButton() {
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
 
+  // Offer Google One Tap once the page has settled, only to visitors who are not signed in.
+  useEffect(() => {
+    if (ready && signInAvailable && !user) startOneTap().catch((e) => console.warn('One Tap unavailable', e));
+  }, [ready, signInAvailable, user]);
+
   if (!ready) return <span className="inline-block h-9 w-9 sm:w-20" aria-hidden="true" />;
 
   if (!signInAvailable) {
@@ -28,26 +35,29 @@ export default function AuthButton() {
 
   if (!user) {
     return (
-      <button
-        type="button"
-        className={compact}
-        aria-label="Sign in"
-        title="Sign in"
-        disabled={busy}
-        onClick={async () => {
-          setBusy(true);
-          try {
-            await signInWithGoogle();
-          } catch (e) {
-            console.warn('Sign-in cancelled or failed', e);
-          } finally {
-            setBusy(false);
-          }
-        }}
-      >
-        <PersonIcon />
-        <span className="max-sm:hidden">{busy ? 'Signing in…' : 'Sign in'}</span>
-      </button>
+      <>
+        <button
+          type="button"
+          className={compact}
+          aria-label="Sign in"
+          title="Sign in"
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);
+            try {
+              await requestSignIn();
+            } catch (e) {
+              console.warn('Sign-in failed', e);
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          <PersonIcon />
+          <span className="max-sm:hidden">Sign in</span>
+        </button>
+        <SignInDialog />
+      </>
     );
   }
 
