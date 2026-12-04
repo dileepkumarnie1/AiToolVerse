@@ -1,0 +1,26 @@
+{
+  "slug": "evenup",
+  "name": "EvenUp",
+  "url": "https://www.evenuplaw.com/",
+  "tagline": "AI platform for personal injury law firms: intake, demand letters, negotiation and litigation support.",
+  "about": "EvenUp drafts demand letters and other documents, gives case insights from a large personal injury dataset, and automates client communication for personal injury firms.",
+  "pros": [
+    "Specialised in personal injury.",
+    "Drafts demand letters fast."
+  ],
+  "cons": [
+    "Only for personal injury practices.",
+    "US-focused."
+  ],
+  "capabilities": [
+    "legal",
+    "writing"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

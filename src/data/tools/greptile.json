@@ -1,0 +1,26 @@
+{
+  "slug": "greptile",
+  "name": "Greptile",
+  "url": "https://www.greptile.com/",
+  "tagline": "AI code reviewer that reviews and tests pull requests with the context of your whole codebase.",
+  "about": "Greptile builds a graph of your codebase and uses agents to review every pull request, flag bugs and security issues, and learn your team's conventions. It also has a CLI.",
+  "pros": [
+    "Reviews with whole-codebase context.",
+    "Learns your team's rules over time."
+  ],
+  "cons": [
+    "Paid after a trial.",
+    "Can add noise on very small changes."
+  ],
+  "capabilities": [
+    "code-assistant",
+    "cybersecurity"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

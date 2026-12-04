@@ -1,0 +1,26 @@
+{
+  "slug": "graphite",
+  "name": "Graphite",
+  "url": "https://graphite.com/",
+  "tagline": "Code review platform for GitHub with stacked pull requests, an AI reviewer and a merge queue.",
+  "about": "Graphite replaces GitHub's pull request workflow with stacked PRs, a PR inbox, an AI code reviewer, chat about changes and a merge queue. Cursor's cloud agents also work inside it.",
+  "pros": [
+    "Stacked PRs speed up review.",
+    "AI review and merge queue in one tool."
+  ],
+  "cons": [
+    "GitHub only.",
+    "Team plans are paid after the trial."
+  ],
+  "capabilities": [
+    "code-assistant",
+    "automation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

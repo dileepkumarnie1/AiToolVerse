@@ -1,0 +1,26 @@
+{
+  "slug": "unify",
+  "name": "Unify",
+  "url": "https://www.unifygtm.com/",
+  "tagline": "Outbound sales platform with agents, B2B data, intent signals, sequences and a dialer.",
+  "about": "Unify gives sales reps agents that research accounts and contacts, intent signals, email sequences with deliverability tools and a dialer.",
+  "pros": [
+    "Signals and outreach in one place.",
+    "Agents research prospects for each rep."
+  ],
+  "cons": [
+    "Aimed at B2B sales teams.",
+    "Advanced plans are paid."
+  ],
+  "capabilities": [
+    "sales-crm",
+    "agents"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

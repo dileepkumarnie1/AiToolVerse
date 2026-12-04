@@ -1,0 +1,26 @@
+{
+  "slug": "xbow",
+  "name": "XBOW",
+  "url": "https://xbow.com/",
+  "tagline": "Autonomous penetration testing that finds vulnerabilities and proves each one with a working exploit.",
+  "about": "XBOW attacks your exposed applications like an attacker, validates every finding with a working exploit and re-tests after you fix it.",
+  "pros": [
+    "Every finding comes with proof.",
+    "Tests many apps continuously."
+  ],
+  "cons": [
+    "For security teams; sold through demos.",
+    "Only test systems you are authorised to."
+  ],
+  "capabilities": [
+    "cybersecurity",
+    "agents"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

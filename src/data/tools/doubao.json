@@ -1,0 +1,28 @@
+{
+  "slug": "doubao",
+  "name": "Doubao",
+  "url": "https://www.doubao.com/",
+  "tagline": "ByteDance's chat assistant for questions, writing, translation, coding and video generation.",
+  "about": "Doubao is ByteDance's general AI assistant, widely used in China. It answers questions, writes and translates text, helps with code and can generate video with ByteDance's Seedance model. The interface is mainly in Chinese.",
+  "pros": [
+    "One of the most used assistants in China.",
+    "Video generation built into the chat app."
+  ],
+  "cons": [
+    "Interface and content are mainly Chinese.",
+    "Data is handled by ByteDance."
+  ],
+  "capabilities": [
+    "chat-assistant",
+    "writing",
+    "translation",
+    "video-generation"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 74,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

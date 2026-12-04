@@ -1,0 +1,26 @@
+{
+  "slug": "reve",
+  "name": "Reve",
+  "url": "https://reve.com/",
+  "tagline": "Image generator and editor for creating, editing and designing pictures from text.",
+  "about": "Reve creates images from a prompt and lets you edit and design them in the same app, with its own image model.",
+  "pros": [
+    "Strong prompt following.",
+    "Editing in the same place as generation."
+  ],
+  "cons": [
+    "Fewer extra tools than larger suites.",
+    "Heavier use needs a paid plan."
+  ],
+  "capabilities": [
+    "image-generation",
+    "photo-editing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

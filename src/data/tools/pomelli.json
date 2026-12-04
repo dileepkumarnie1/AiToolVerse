@@ -1,0 +1,27 @@
+{
+  "slug": "pomelli",
+  "name": "Pomelli",
+  "url": "https://labs.google.com/pomelli/about",
+  "tagline": "Google Labs experiment that generates on-brand marketing content for small businesses.",
+  "about": "Pomelli learns your brand from your website and generates social posts and marketing content that match it. It is an experiment from Google Labs.",
+  "pros": [
+    "Learns your brand automatically.",
+    "Free while in Labs."
+  ],
+  "cons": [
+    "An experiment that may change or close.",
+    "Limited availability by country."
+  ],
+  "capabilities": [
+    "marketing-seo",
+    "social-media",
+    "graphic-design"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "fyxer",
+  "name": "Fyxer",
+  "url": "https://www.fyxer.com/",
+  "tagline": "Assistant for client-facing teams that reads your email, chat, calendar and meetings and briefs you on each client.",
+  "about": "Fyxer connects to Google or Microsoft accounts and organises work into client Spaces. Ask it where things stand and it answers from your emails and meetings; it also prepares briefings and meeting prep.",
+  "pros": [
+    "Answers from email and meetings together.",
+    "Works with Google and Microsoft."
+  ],
+  "cons": [
+    "Needs broad access to your inbox.",
+    "Paid after the free trial."
+  ],
+  "capabilities": [
+    "email",
+    "meeting-notes",
+    "agents"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "screen-studio",
+  "name": "Screen Studio",
+  "url": "https://screen.studio/",
+  "tagline": "Mac screen recorder that adds smooth zooms, cursor motion and framing automatically.",
+  "about": "Screen Studio records your screen and makes it look edited: automatic zoom on clicks, smooth cursor movement, backgrounds and sound, for demos, tutorials and social videos.",
+  "pros": [
+    "Polished results with little editing.",
+    "Popular for product demos."
+  ],
+  "cons": [
+    "Mac only.",
+    "Paid licence."
+  ],
+  "capabilities": [
+    "screen-recording",
+    "video-editing"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

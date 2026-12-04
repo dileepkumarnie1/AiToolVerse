@@ -1,0 +1,26 @@
+{
+  "slug": "formbricks",
+  "name": "Formbricks",
+  "url": "https://formbricks.com/",
+  "tagline": "Open-source surveys and feedback platform you can run on your own servers.",
+  "about": "Formbricks runs in-app, website and link surveys and experience management in your own infrastructure, with AI that uses a model you have approved.",
+  "pros": [
+    "Open source and self-hostable.",
+    "Data stays in your own database."
+  ],
+  "cons": [
+    "Self-hosting needs maintenance.",
+    "Enterprise features are licensed."
+  ],
+  "capabilities": [
+    "forms-surveys",
+    "data-analysis"
+  ],
+  "pricing": "freemium",
+  "openSource": true,
+  "skillLevel": "intermediate",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

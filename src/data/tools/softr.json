@@ -1,0 +1,27 @@
+{
+  "slug": "softr",
+  "name": "Softr",
+  "url": "https://www.softr.io/",
+  "tagline": "Builds business apps such as client portals, CRMs and intranets on your data, with AI and workflows.",
+  "about": "Softr lets teams build portals, internal tools and dashboards on top of its own database or connected data such as Airtable and Google Sheets. You can start from a prompt, add workflows and AI agents, and publish as mobile apps.",
+  "pros": [
+    "Good for client portals and internal tools.",
+    "Works with data you already have."
+  ],
+  "cons": [
+    "Less flexible than writing code.",
+    "Advanced features need paid plans."
+  ],
+  "capabilities": [
+    "app-builder",
+    "automation",
+    "forms-surveys"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

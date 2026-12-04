@@ -1,0 +1,26 @@
+{
+  "slug": "quadratic",
+  "name": "Quadratic",
+  "url": "https://www.quadratichq.com/",
+  "tagline": "Spreadsheet with Python, SQL and AI agents that pull data, analyse it and write it up in docs and slides.",
+  "about": "Quadratic is a browser spreadsheet where you can write Python, SQL, JavaScript or formulas, connect databases and apps, and ask agents to do the analysis. It now includes docs and slides.",
+  "pros": [
+    "Code and AI inside the spreadsheet.",
+    "Connects to databases directly."
+  ],
+  "cons": [
+    "More technical than Excel.",
+    "Team features are paid."
+  ],
+  "capabilities": [
+    "data-analysis",
+    "code-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

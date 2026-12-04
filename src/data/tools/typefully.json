@@ -1,0 +1,27 @@
+{
+  "slug": "typefully",
+  "name": "Typefully",
+  "url": "https://typefully.com/",
+  "tagline": "Writing and scheduling app for X, LinkedIn, Threads, Bluesky and Mastodon posts.",
+  "about": "Typefully gives you a focused editor for social posts and threads, AI help to polish drafts, team comments, cross-posting, scheduling and analytics.",
+  "pros": [
+    "Pleasant editor for threads.",
+    "Cross-posts to five networks."
+  ],
+  "cons": [
+    "No Instagram or TikTok.",
+    "AI and team features are paid."
+  ],
+  "capabilities": [
+    "social-media",
+    "writing",
+    "scheduling"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

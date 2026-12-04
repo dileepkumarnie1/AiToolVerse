@@ -1,0 +1,26 @@
+{
+  "slug": "sesame",
+  "name": "Sesame",
+  "url": "https://www.sesame.com/",
+  "tagline": "Voice assistant app with natural, expressive speech for talking things through, on iOS and Android.",
+  "about": "Sesame makes voice assistants you talk to like a person. They help you think through ideas and follow your curiosity; the apps are on iOS and Android, and the company is working on glasses.",
+  "pros": [
+    "Very natural-sounding conversation.",
+    "Voice-first, so it works hands-free."
+  ],
+  "cons": [
+    "Mobile only for now.",
+    "Fewer tools and integrations than ChatGPT or Gemini."
+  ],
+  "capabilities": [
+    "chat-assistant",
+    "voice-tts"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

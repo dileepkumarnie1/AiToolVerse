@@ -1,0 +1,26 @@
+{
+  "slug": "akiflow",
+  "name": "Akiflow",
+  "url": "https://akiflow.com/",
+  "tagline": "Time-blocking planner that collects tasks from your apps and puts them on your calendar.",
+  "about": "Akiflow pulls tasks from email, Slack and other tools into one inbox and lets you time-block them on your calendar, with an AI assistant, meeting assistant and keyboard shortcuts.",
+  "pros": [
+    "Collects tasks from many apps.",
+    "Fast, keyboard-driven."
+  ],
+  "cons": [
+    "Paid only.",
+    "Best for people who plan every day."
+  ],
+  "capabilities": [
+    "scheduling",
+    "notes-knowledge"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

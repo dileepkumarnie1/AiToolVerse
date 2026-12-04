@@ -1,0 +1,26 @@
+{
+  "slug": "microsoft-designer",
+  "name": "Microsoft Designer",
+  "url": "https://designer.microsoft.com/",
+  "tagline": "Free design app from Microsoft for social posts, invitations, cards and graphics from a prompt.",
+  "about": "Microsoft Designer turns an idea into a designed graphic, such as a social post, invitation or card, and lets you edit the result. It is also built into Microsoft 365 apps.",
+  "pros": [
+    "Free with a Microsoft account.",
+    "Quick social posts and invitations."
+  ],
+  "cons": [
+    "Fewer templates and controls than Canva.",
+    "More generations need Microsoft 365."
+  ],
+  "capabilities": [
+    "graphic-design",
+    "image-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

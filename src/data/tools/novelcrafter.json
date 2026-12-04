@@ -1,0 +1,25 @@
+{
+  "slug": "novelcrafter",
+  "name": "Novelcrafter",
+  "url": "https://www.novelcrafter.com/",
+  "tagline": "Novel-writing app with a story bible and AI help that uses your own characters and world.",
+  "about": "Novelcrafter organises your novel with a Codex of characters, locations and lore, tracks how they change, and lets you write with AI models that draw on that context.",
+  "pros": [
+    "Story bible keeps AI consistent.",
+    "Choose your own AI models."
+  ],
+  "cons": [
+    "Subscription.",
+    "Takes time to set up a Codex."
+  ],
+  "capabilities": [
+    "writing"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

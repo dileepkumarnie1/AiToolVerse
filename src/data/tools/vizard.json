@@ -1,0 +1,26 @@
+{
+  "slug": "vizard",
+  "name": "Vizard",
+  "url": "https://vizard.ai/",
+  "tagline": "Turns long videos into short clips for TikTok, Reels and Shorts, with an agent for new videos.",
+  "about": "Vizard finds the best moments in a long video, cuts them into captioned vertical clips and schedules them. Its agent can also create videos from a prompt.",
+  "pros": [
+    "Try it without signing up.",
+    "Clips, captions and scheduling in one place."
+  ],
+  "cons": [
+    "Clip picks still need a human check.",
+    "Similar to Opus Clip."
+  ],
+  "capabilities": [
+    "video-editing",
+    "social-media"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

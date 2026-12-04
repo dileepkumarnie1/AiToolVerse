@@ -1,0 +1,27 @@
+{
+  "slug": "fal",
+  "name": "fal",
+  "url": "https://fal.ai/",
+  "tagline": "API platform for running image, video and audio generation models fast, with serverless GPUs.",
+  "about": "fal gives developers one API to hundreds of generative media models, plus serverless compute and training, with fast inference.",
+  "pros": [
+    "Many media models behind one API.",
+    "Fast inference."
+  ],
+  "cons": [
+    "Pay-as-you-go costs need watching.",
+    "For developers."
+  ],
+  "capabilities": [
+    "developer-api",
+    "image-generation",
+    "video-generation"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 70,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "blotato",
+  "name": "Blotato",
+  "url": "https://www.blotato.com/",
+  "tagline": "Social media posting API and MCP server that lets AI agents publish to 11 platforms.",
+  "about": "Blotato connects AI assistants such as Claude and ChatGPT to social networks, so they can publish posts, read analytics and handle Instagram and Facebook messages.",
+  "pros": [
+    "Lets your AI assistant post for you.",
+    "Covers 11 platforms."
+  ],
+  "cons": [
+    "Setup is technical for some users.",
+    "Paid after the trial."
+  ],
+  "capabilities": [
+    "social-media",
+    "automation",
+    "developer-api"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 52,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

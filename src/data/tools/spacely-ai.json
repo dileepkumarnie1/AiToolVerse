@@ -1,0 +1,26 @@
+{
+  "slug": "spacely-ai",
+  "name": "Spacely AI",
+  "url": "https://www.spacely.ai/",
+  "tagline": "Interior design renders from a room photo or a description, for homeowners and designers.",
+  "about": "Spacely AI restyles rooms from a photo or prompt into photorealistic renders in the style you describe, with a team canvas for design projects.",
+  "pros": [
+    "Client-ready renders quickly.",
+    "Free to start."
+  ],
+  "cons": [
+    "Renders are ideas, not plans.",
+    "Advanced features are paid."
+  ],
+  "capabilities": [
+    "interior-design",
+    "real-estate"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

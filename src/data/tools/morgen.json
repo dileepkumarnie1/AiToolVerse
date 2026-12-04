@@ -1,0 +1,26 @@
+{
+  "slug": "morgen",
+  "name": "Morgen",
+  "url": "https://www.morgen.so/",
+  "tagline": "Daily planner that puts your tasks onto your calendar automatically, with an AI assistant.",
+  "about": "Morgen brings calendars and tasks from many tools into one planner, auto-schedules tasks into your day and includes Kai, an AI assistant for planning.",
+  "pros": [
+    "Combines calendars from many accounts.",
+    "Auto-schedules tasks."
+  ],
+  "cons": [
+    "Paid after the trial.",
+    "Planning still needs daily attention."
+  ],
+  "capabilities": [
+    "scheduling",
+    "automation"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

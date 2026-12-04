@@ -1,0 +1,27 @@
+{
+  "slug": "fellou",
+  "name": "Fellou",
+  "url": "https://fellou.ai/",
+  "tagline": "AI browser that carries out multi-step tasks across websites and writes reports.",
+  "about": "Fellou is a browser with an agent that breaks tasks down and acts across sites, such as researching competitors, compiling reports or planning trips, in a workspace that runs alongside yours.",
+  "pros": [
+    "Runs long tasks across many sites.",
+    "Produces reports from research."
+  ],
+  "cons": [
+    "Credits for heavier use.",
+    "Actions on accounts need care."
+  ],
+  "capabilities": [
+    "browser",
+    "agents",
+    "research-search"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

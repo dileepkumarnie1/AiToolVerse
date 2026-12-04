@@ -1,0 +1,27 @@
+{
+  "slug": "jules",
+  "name": "Jules",
+  "url": "https://jules.google/",
+  "tagline": "Google's autonomous coding agent that works on your GitHub repository in a cloud VM and proposes a diff.",
+  "about": "You pick a GitHub repository and branch, describe a task or label an issue, and Jules clones the code into a cloud VM, plans the change with Gemini, and shows a diff for you to approve before opening a pull request.",
+  "pros": [
+    "Runs in the cloud, so your machine stays free.",
+    "Assign tasks straight from GitHub issues.",
+    "Free tier from Google."
+  ],
+  "cons": [
+    "GitHub only.",
+    "Works asynchronously, not for live pair programming."
+  ],
+  "capabilities": [
+    "code-assistant",
+    "agents"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 70,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

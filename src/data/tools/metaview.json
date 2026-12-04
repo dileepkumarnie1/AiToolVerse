@@ -1,0 +1,27 @@
+{
+  "slug": "metaview",
+  "name": "Metaview",
+  "url": "https://www.metaview.ai/",
+  "tagline": "Recruiting platform with agents for sourcing, screening calls and interview notes.",
+  "about": "Metaview's agents source candidates, review applications, run screening calls and write interview notes, and its workspace tracks hiring data.",
+  "pros": [
+    "Interview notes without typing.",
+    "Agents cover sourcing to screening."
+  ],
+  "cons": [
+    "Aimed at hiring teams.",
+    "Advanced agents are paid."
+  ],
+  "capabilities": [
+    "hr-recruiting",
+    "meeting-notes",
+    "agents"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

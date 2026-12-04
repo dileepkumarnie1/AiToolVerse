@@ -1,0 +1,26 @@
+{
+  "slug": "rosebud",
+  "name": "Rosebud",
+  "url": "https://www.rosebud.app/",
+  "tagline": "AI journaling app that asks reflective questions and helps you spot patterns.",
+  "about": "Rosebud lets you write or speak your thoughts, then asks personalised follow-up questions and shows patterns over time, with habits and goals.",
+  "pros": [
+    "Thoughtful reflection prompts.",
+    "Voice or text entries."
+  ],
+  "cons": [
+    "Subscription for full use.",
+    "Not a replacement for therapy."
+  ],
+  "capabilities": [
+    "health-fitness",
+    "notes-knowledge"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "undermind",
+  "name": "Undermind",
+  "url": "https://www.undermind.ai/",
+  "tagline": "Research assistant that reads full papers to find the relevant scientific literature, citing every source.",
+  "about": "Undermind searches the scientific literature for a detailed question, reading full texts and figures, ranks the papers it finds and builds a library you can keep researching from.",
+  "pros": [
+    "Finds papers keyword search misses.",
+    "Cites every source."
+  ],
+  "cons": [
+    "Built for researchers.",
+    "Free searches are limited."
+  ],
+  "capabilities": [
+    "research-search",
+    "science"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

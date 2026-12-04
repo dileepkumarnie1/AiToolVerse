@@ -1,0 +1,26 @@
+{
+  "slug": "juicebox",
+  "name": "Juicebox",
+  "url": "https://juicebox.ai/",
+  "tagline": "Recruiting platform that finds, verifies and emails candidates from 800M+ profiles with one prompt.",
+  "about": "Juicebox searches profiles from many sources, learns how you search, verifies contact details and runs outreach, with agents for sourcing.",
+  "pros": [
+    "Natural-language candidate search.",
+    "Contact details and outreach included."
+  ],
+  "cons": [
+    "Paid for regular use.",
+    "Profile data can be out of date."
+  ],
+  "capabilities": [
+    "hr-recruiting",
+    "agents"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "flowith",
+  "name": "Flowith",
+  "url": "https://flowith.io/",
+  "tagline": "Canvas for writing, image, video and building with 60+ models side by side, plus AI agents.",
+  "about": "Flowith lays your work out on one canvas where you can branch an idea across many models, compare results and keep the best. It covers images, video, writing and building, with agents that work alongside you.",
+  "pros": [
+    "Compare many models on the same prompt.",
+    "Canvas makes branching ideas easy."
+  ],
+  "cons": [
+    "A lot of options for a first-time user.",
+    "Credit-based pricing."
+  ],
+  "capabilities": [
+    "chat-assistant",
+    "image-generation",
+    "video-generation",
+    "agents"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "macwhisper",
+  "name": "MacWhisper",
+  "url": "https://www.macwhisper.com/",
+  "tagline": "Mac app that transcribes audio and video files on your own computer, privately.",
+  "about": "MacWhisper transcribes recordings on your Mac using Whisper, Parakeet and other models, with speaker recognition and full-text search. Audio never has to leave your device. There is also an iPhone and iPad app.",
+  "pros": [
+    "Runs on device, so recordings stay private.",
+    "Free version to start."
+  ],
+  "cons": [
+    "Mac and iOS only.",
+    "Large models need a recent Mac."
+  ],
+  "capabilities": [
+    "transcription"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

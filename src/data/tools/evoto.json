@@ -1,0 +1,25 @@
+{
+  "slug": "evoto",
+  "name": "Evoto",
+  "url": "https://www.evoto.ai/",
+  "tagline": "Photo editor for photographers: RAW editing, colour grading and portrait retouching at volume.",
+  "about": "Evoto handles culling, RAW editing, colour grading and portrait retouching for large batches, on desktop, iPad, mobile and the web.",
+  "pros": [
+    "Batch portrait retouching.",
+    "Desktop, iPad and web."
+  ],
+  "cons": [
+    "Subscription for full use.",
+    "Aimed at professionals."
+  ],
+  "capabilities": [
+    "photo-editing"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

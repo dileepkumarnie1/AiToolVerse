@@ -1,0 +1,27 @@
+{
+  "slug": "factory",
+  "name": "Factory",
+  "url": "https://factory.ai/",
+  "tagline": "Coding agents (Droids) that plan, build, review and ship code across desktop, terminal, web and CLI.",
+  "about": "Factory provides autonomous coding agents for companies. Its Droids plan, write, test and validate changes across your codebase, work with any model and can run in your own environment.",
+  "pros": [
+    "Model-agnostic agents.",
+    "Desktop, CLI and web clients.",
+    "Built for enterprise governance."
+  ],
+  "cons": [
+    "Aimed at engineering organisations.",
+    "Heavy use needs a paid plan."
+  ],
+  "capabilities": [
+    "code-assistant",
+    "agents"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 66,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

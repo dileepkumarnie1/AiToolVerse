@@ -1,0 +1,27 @@
+{
+  "slug": "strawberry",
+  "name": "Strawberry",
+  "url": "https://strawberrybrowser.com/",
+  "tagline": "Browser with AI companions that do work for you inside the accounts you are signed into.",
+  "about": "Strawberry is a desktop browser where you create AI companions for sales, marketing or research work. They learn your workflows and work on websites you are logged into.",
+  "pros": [
+    "Works in your logged-in accounts.",
+    "Companions for repeat work."
+  ],
+  "cons": [
+    "Desktop only.",
+    "Needs care with account access."
+  ],
+  "capabilities": [
+    "browser",
+    "agents",
+    "automation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 54,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

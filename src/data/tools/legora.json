@@ -1,0 +1,27 @@
+{
+  "slug": "legora",
+  "name": "Legora",
+  "url": "https://legora.com/",
+  "tagline": "Collaborative AI for lawyers to research, review and draft faster.",
+  "about": "Legora is a legal AI platform used by law firms and in-house teams for research, document review and drafting, built on an agentic system with firm knowledge and integrations.",
+  "pros": [
+    "Built for legal work.",
+    "Collaboration across teams."
+  ],
+  "cons": [
+    "Sold to firms through demos.",
+    "Output still needs a lawyer's review."
+  ],
+  "capabilities": [
+    "legal",
+    "research-search",
+    "writing"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

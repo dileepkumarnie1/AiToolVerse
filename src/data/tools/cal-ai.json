@@ -1,0 +1,25 @@
+{
+  "slug": "cal-ai",
+  "name": "Cal AI",
+  "url": "https://www.calai.app/",
+  "tagline": "Calorie tracking app: snap a photo of a meal to get calories and nutrients.",
+  "about": "Cal AI estimates calories and nutrients from a photo, a barcode scan or a description of your meal, and tracks them against your goals.",
+  "pros": [
+    "Logging a meal takes seconds.",
+    "Very popular and highly rated."
+  ],
+  "cons": [
+    "Photo estimates can be off.",
+    "Subscription for full use."
+  ],
+  "capabilities": [
+    "health-fitness"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

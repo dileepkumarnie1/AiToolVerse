@@ -1,0 +1,26 @@
+{
+  "slug": "pebblely",
+  "name": "Pebblely",
+  "url": "https://pebblely.com/",
+  "tagline": "Creates product photos with new backgrounds and scenes from one product image.",
+  "about": "Pebblely generates marketing images of your product for listings, social posts, websites and ads, with bulk generation.",
+  "pros": [
+    "Simple to use.",
+    "Bulk generation."
+  ],
+  "cons": [
+    "Fewer controls than Claid.",
+    "Free plan is limited."
+  ],
+  "capabilities": [
+    "ecommerce",
+    "photo-editing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

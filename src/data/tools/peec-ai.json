@@ -1,0 +1,26 @@
+{
+  "slug": "peec-ai",
+  "name": "Peec AI",
+  "url": "https://peec.ai/",
+  "tagline": "Tracks how your brand shows up and is described in AI search, with recommended actions.",
+  "about": "Peec AI measures your visibility in AI assistants, how they describe your brand and products, and how AI agents crawl your pages, then suggests what to improve. It has an MCP server.",
+  "pros": [
+    "Clear AI-visibility dashboards.",
+    "Suggestions on what to fix."
+  ],
+  "cons": [
+    "Paid only.",
+    "Similar to Profound."
+  ],
+  "capabilities": [
+    "marketing-seo",
+    "data-analysis"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

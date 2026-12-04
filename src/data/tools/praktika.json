@@ -1,0 +1,26 @@
+{
+  "slug": "praktika",
+  "name": "Praktika",
+  "url": "https://praktika.ai/",
+  "tagline": "Language learning app with AI tutors you speak with, on iPhone and Android.",
+  "about": "Praktika lets you practise a new language by talking with AI tutor characters who correct your mistakes and explain in your native language.",
+  "pros": [
+    "Speaking practice with feedback.",
+    "Explanations in your own language."
+  ],
+  "cons": [
+    "Subscription for full access.",
+    "No replacement for real conversation."
+  ],
+  "capabilities": [
+    "education-tutor",
+    "translation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

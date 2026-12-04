@@ -1,0 +1,25 @@
+{
+  "slug": "hunyuan3d",
+  "name": "Hunyuan3D",
+  "url": "https://3d.hunyuan.tencent.com/",
+  "tagline": "Tencent's 3D generation platform: text, image or sketch to 3D models, textures and animation.",
+  "about": "Hunyuan3D creates 3D models from text, images or sketches, generates textures and characters, and supports low-poly output. The interface is mainly Chinese.",
+  "pros": [
+    "Text, image and sketch to 3D.",
+    "Low-poly output."
+  ],
+  "cons": [
+    "Interface mainly in Chinese.",
+    "Exports may need clean-up."
+  ],
+  "capabilities": [
+    "gaming-3d"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

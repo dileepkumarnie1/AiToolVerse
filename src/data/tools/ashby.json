@@ -1,0 +1,27 @@
+{
+  "slug": "ashby",
+  "name": "Ashby",
+  "url": "https://www.ashbyhq.com/",
+  "tagline": "All-in-one recruiting software: applicant tracking, CRM and sourcing, scheduling and analytics, with AI throughout.",
+  "about": "Ashby combines an applicant tracking system, candidate CRM, interview scheduling and analytics, with AI features including an AI interviewer.",
+  "pros": [
+    "One system for the whole hiring process.",
+    "Strong analytics."
+  ],
+  "cons": [
+    "Priced for growing companies.",
+    "Takes time to set up."
+  ],
+  "capabilities": [
+    "hr-recruiting",
+    "scheduling",
+    "data-analysis"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

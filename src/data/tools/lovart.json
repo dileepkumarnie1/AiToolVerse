@@ -1,0 +1,27 @@
+{
+  "slug": "lovart",
+  "name": "Lovart",
+  "url": "https://www.lovart.ai/",
+  "tagline": "Design agent that creates posters, logos, packaging, social posts and video ads from a conversation.",
+  "about": "You describe what you need and Lovart plans and produces the designs, from a menu poster to a full brand campaign, on a canvas you can keep refining. Reusable skills cover common design jobs.",
+  "pros": [
+    "Whole campaigns from one conversation.",
+    "Canvas for refining results."
+  ],
+  "cons": [
+    "Brand-critical work still needs a designer.",
+    "Credits limit output."
+  ],
+  "capabilities": [
+    "graphic-design",
+    "logo-branding",
+    "image-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

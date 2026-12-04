@@ -1,0 +1,26 @@
+{
+  "slug": "google-flow-music",
+  "name": "Google Flow Music",
+  "url": "https://www.flowmusic.app/",
+  "tagline": "Google's studio for making and remixing songs with the Lyria model, and directing music videos with Veo.",
+  "about": "Google Flow Music (formerly Producer.ai) lets you chat with a producer to create full songs, remix tracks, make instruments and effects, and direct music videos with Veo.",
+  "pros": [
+    "Full songs with Google's Lyria model.",
+    "Music videos in the same app."
+  ],
+  "cons": [
+    "Newer and changing quickly.",
+    "Usage limits depend on plan."
+  ],
+  "capabilities": [
+    "music-generation",
+    "video-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

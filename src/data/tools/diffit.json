@@ -1,0 +1,25 @@
+{
+  "slug": "diffit",
+  "name": "Diffit",
+  "url": "https://web.diffit.me/",
+  "tagline": "Makes print-ready classroom resources at the right reading level for each student, including maths.",
+  "about": "Diffit adapts texts, articles and topics into levelled readings, questions and activities, so every student can access grade-level content. It now does maths too.",
+  "pros": [
+    "Levelled materials in minutes.",
+    "Print-ready formats."
+  ],
+  "cons": [
+    "Premium features are paid.",
+    "Check facts before handing out."
+  ],
+  "capabilities": [
+    "education-tutor"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

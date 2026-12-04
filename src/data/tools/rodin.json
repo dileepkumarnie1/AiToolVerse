@@ -1,0 +1,25 @@
+{
+  "slug": "rodin",
+  "name": "Rodin",
+  "url": "https://hyper3d.ai/",
+  "tagline": "Generates 3D models from images or text, nearly ready for production, with an API.",
+  "about": "Hyper3D Rodin creates 3D assets from one or more images or a text prompt, turns images into editable 3D worlds, and offers an API and MCP server.",
+  "pros": [
+    "High-quality 3D assets.",
+    "API and MCP for workflows."
+  ],
+  "cons": [
+    "Paid after the free trial.",
+    "Complex objects may need clean-up."
+  ],
+  "capabilities": [
+    "gaming-3d"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

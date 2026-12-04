@@ -1,0 +1,26 @@
+{
+  "slug": "numerous",
+  "name": "Numerous.ai",
+  "url": "https://numerous.ai/",
+  "tagline": "Add-on that brings ChatGPT into Google Sheets and Excel with a simple =AI formula.",
+  "about": "Numerous.ai lets you use AI in any cell to write, categorise or clean data, without API keys.",
+  "pros": [
+    "Simple =AI formula.",
+    "No API keys needed."
+  ],
+  "cons": [
+    "Paid after the trial.",
+    "Large sheets use many credits."
+  ],
+  "capabilities": [
+    "data-analysis",
+    "writing"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 54,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

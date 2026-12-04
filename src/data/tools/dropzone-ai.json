@@ -1,0 +1,26 @@
+{
+  "slug": "dropzone-ai",
+  "name": "Dropzone AI",
+  "url": "https://www.dropzone.ai/",
+  "tagline": "AI agents that investigate security alerts, hunt threats and act on new threat intelligence.",
+  "about": "Dropzone AI works every alert in a security operations centre as it arrives, investigates and hunts the leads it opens, while analysts make the final call.",
+  "pros": [
+    "Investigates every alert.",
+    "Analysts stay in control."
+  ],
+  "cons": [
+    "For security operations teams.",
+    "Sold through demos."
+  ],
+  "capabilities": [
+    "cybersecurity",
+    "agents"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

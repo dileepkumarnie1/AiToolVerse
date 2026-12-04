@@ -1,0 +1,26 @@
+{
+  "slug": "day-ai",
+  "name": "Day AI",
+  "url": "https://day.ai/",
+  "tagline": "AI-native CRM that builds a company brain from Slack, email and meetings for sales teams.",
+  "about": "Day AI gathers context from your team's conversations and tools into a context graph, and gives you agents that work on top of it for go-to-market work, as an alternative to a traditional CRM.",
+  "pros": [
+    "Builds the CRM from your existing conversations.",
+    "Agents work on shared context."
+  ],
+  "cons": [
+    "A newer approach to CRM.",
+    "Needs access to many tools."
+  ],
+  "capabilities": [
+    "sales-crm",
+    "agents"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 54,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

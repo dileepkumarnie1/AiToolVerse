@@ -1,0 +1,25 @@
+{
+  "slug": "chronicle",
+  "name": "Chronicle",
+  "url": "https://chroniclehq.com/",
+  "tagline": "Turns docs, notes and data into editable, on-brand presentations.",
+  "about": "Chronicle drafts presentation decks from your documents, notes and business context, keeping your brand, and you edit them in its own editor. It has an API and MCP server.",
+  "pros": [
+    "Draws on your own documents.",
+    "Fully editable, on-brand decks."
+  ],
+  "cons": [
+    "Newer than Gamma or Pitch.",
+    "Team features need a paid plan."
+  ],
+  "capabilities": [
+    "presentations"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}
