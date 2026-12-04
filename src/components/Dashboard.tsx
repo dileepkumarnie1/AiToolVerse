@@ -5,8 +5,8 @@ import ToolTile from './ToolTile';
 import SignInOptions from './SignInOptions';
 import ConfirmEmailNotice from './ConfirmEmailNotice';
 import PipelineTile from './PipelineTile';
-import { capabilityWeights, recommendPipelines, recommendTools, scoreTool, toolkitByCapability } from '../lib/match';
-import { deleteMyData, loadUserData, onUserDataChange, useAuthUser } from '../lib/userData';
+import { recommendPipelines, recommendTools, toolkitByCapability } from '../lib/match';
+import { cachedUserData, deleteMyData, loadUserData, onUserDataChange, useAuthUser } from '../lib/userData';
 import type { PipelineIndexEntry, Profile, ToolIndexEntry } from '../lib/types';
 
 const capLabel = new Map(taxonomy.capabilities.map((c) => [c.id, c.label]));
@@ -32,13 +32,22 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!ready) return;
+    // Show this browser's copy of the account at once, then refresh it from the account.
+    const cached = user ? cachedUserData(user.uid) : null;
+    if (cached) {
+      setProfile(cached.profile);
+      setSaved(cached.savedTools);
+      setLoaded(true);
+    }
     const refresh = () =>
       loadUserData()
         .then((d) => {
           setProfile(d.profile);
           setSaved(d.savedTools);
         })
-        .catch(() => setError('Could not load your saved data.'))
+        .catch(() => {
+          if (!cached) setError('Could not load your saved data.');
+        })
         .finally(() => setLoaded(true));
     refresh();
     return onUserDataChange(refresh);
@@ -46,21 +55,16 @@ export default function Dashboard() {
 
   const plan = useMemo(() => {
     if (!tools || !profile) return null;
-    const weights = capabilityWeights(profile);
-    const cutoff = new Date(Date.now() - 45 * 86400_000).toISOString().slice(0, 10);
+    // Kept short on purpose: three picks and two pipelines first, the rest one click away.
     return {
-      picks: recommendTools(tools, profile, 6),
-      pipelines: recommendPipelines(pipelines, profile, 4),
+      picks: recommendTools(tools, profile, 3),
+      pipelines: recommendPipelines(pipelines, profile, 2),
       toolkit: toolkitByCapability(tools, profile, 4, 3),
-      fresh: tools
-        .filter((t) => t.addedAt >= cutoff && scoreTool(t, weights, profile) > 0)
-        .sort((a, b) => b.addedAt.localeCompare(a.addedAt))
-        .slice(0, 4),
     };
   }, [tools, pipelines, profile]);
 
   const trending = useMemo(
-    () => (tools ? [...tools].sort((a, b) => (b.trend ?? 0) - (a.trend ?? 0) || b.popularity - a.popularity).slice(0, 8) : []),
+    () => (tools ? [...tools].sort((a, b) => (b.trend ?? 0) - (a.trend ?? 0) || b.popularity - a.popularity).slice(0, 4) : []),
     [tools],
   );
   const savedTools = useMemo(() => (tools ? saved.map((s) => tools.find((t) => t.slug === s)).filter((t) => t !== undefined) : []), [tools, saved]);
@@ -119,7 +123,7 @@ export default function Dashboard() {
           <a href="/start/" className="btn-primary mt-6">Start the assessment</a>
         </div>
         {savedTools.length > 0 && savedSection}
-        <h2 className="heading-lg mt-14">Trending right now</h2>
+        <h2 className="mt-14 text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Popular right now</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {trending.map((t) => (
             <ToolTile key={t.slug} tool={t} capabilityLabel={label(t.capabilities[0])} />
@@ -172,8 +176,10 @@ export default function Dashboard() {
         </section>
       )}
 
-      <section className="mt-14" aria-labelledby="toolkit">
-        <h2 id="toolkit" className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Your toolkit by task</h2>
+      <details className="group mt-14">
+        <summary className="cursor-pointer list-none text-xl font-semibold tracking-tight text-ink-900 dark:text-white [&::-webkit-details-marker]:hidden">
+          More tools for each of your tasks <span className="text-sm font-normal muted group-open:hidden">(show)</span>
+        </summary>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           {plan?.toolkit.map((s) => (
             <div key={s.capability} className="card p-5">
@@ -194,18 +200,7 @@ export default function Dashboard() {
             </div>
           ))}
         </div>
-      </section>
-
-      {plan && plan.fresh.length > 0 && (
-        <section className="mt-14" aria-labelledby="fresh">
-          <h2 id="fresh" className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">New for you</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {plan.fresh.map((t) => (
-              <ToolTile key={t.slug} tool={t} capabilityLabel={label(t.capabilities[0])} />
-            ))}
-          </div>
-        </section>
-      )}
+      </details>
 
       {savedSection}
       {dataSection}
