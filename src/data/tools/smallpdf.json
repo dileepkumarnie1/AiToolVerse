@@ -13,7 +13,8 @@
     "Free plan limits daily tasks."
   ],
   "capabilities": [
-    "notes-knowledge"
+    "notes-knowledge",
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

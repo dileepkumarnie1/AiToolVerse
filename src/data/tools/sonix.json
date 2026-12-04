@@ -15,7 +15,8 @@
   "capabilities": [
     "transcription",
     "translation",
-    "automation"
+    "automation",
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

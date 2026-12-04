@@ -16,7 +16,7 @@
   ],
   "capabilities": [
     "automation",
-    "code-assistant",
+    "agents",
     "app-builder"
   ],
   "pricing": "freemium",

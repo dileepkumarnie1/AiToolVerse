@@ -15,7 +15,8 @@
     "Can be slow during peak usage times."
   ],
   "capabilities": [
-    "image-generation"
+    "image-generation",
+    "logo-branding"
   ],
   "pricing": "freemium",
   "openSource": false,

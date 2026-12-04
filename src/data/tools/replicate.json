@@ -14,8 +14,7 @@
     "Costs add up at scale."
   ],
   "capabilities": [
-    "developer-api",
-    "code-assistant"
+    "developer-api"
   ],
   "pricing": "paid",
   "openSource": false,

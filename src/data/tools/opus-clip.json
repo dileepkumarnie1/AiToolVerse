@@ -15,10 +15,9 @@
     "Brand styling customization limited on lower tiers."
   ],
   "capabilities": [
-    "video-generation",
     "video-editing",
     "social-media",
-    "automation"
+    "video-generation"
   ],
   "pricing": "freemium",
   "openSource": false,

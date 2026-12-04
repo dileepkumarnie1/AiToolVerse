@@ -17,7 +17,7 @@ Use the role variables in components, not raw scale values, so both themes work:
 | `--paper-3` | `#1f2119` | `#ecede4` | monogram tiles, wells |
 | `--rule` / `--rule-strong` | `#2c2f26` / `#3d4035` | `#dcddd2` / `#c4c6ba` | hairlines, borders |
 | `--text` / `--text-strong` | `#ecede4` / `#f6f6f0` | `#24261e` / `#11120e` | body / headings |
-| `--muted` | `#8f9284` | `#6b6e60` | secondary text |
+| `--muted` | `#8f9284` | `#66695b` | secondary text |
 | `--accent-ink` | `#d4ff3a` | `#4a6310` | accent text and links (lime is unreadable on light paper) |
 | `--focus` | `#d4ff3a` | `#4a6310` | focus outline |
 | `--scrim` | | `rgb(11 12 9 / 0.6)` | behind dialogs |

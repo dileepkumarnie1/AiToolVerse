@@ -14,8 +14,9 @@
     "Most features need a paid plan."
   ],
   "capabilities": [
+    "avatar-video",
     "video-generation",
-    "avatar-video"
+    "translation"
   ],
   "pricing": "freemium",
   "openSource": false,

@@ -14,7 +14,8 @@
     "Some features cost extra."
   ],
   "capabilities": [
-    "meeting-notes"
+    "meeting-notes",
+    "summarization"
   ],
   "pricing": "paid",
   "openSource": false,

@@ -14,8 +14,8 @@
     "Credits run out quickly."
   ],
   "capabilities": [
-    "video-generation",
-    "avatar-video"
+    "avatar-video",
+    "video-generation"
   ],
   "pricing": "freemium",
   "openSource": false,

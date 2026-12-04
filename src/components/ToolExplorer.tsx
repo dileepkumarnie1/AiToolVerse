@@ -9,11 +9,13 @@ interface Props {
   capabilityLabels: Record<string, string>;
   capabilityKeywords: CapabilityKeywords[];
   initialCategory?: string;
+  /** Size of the whole catalog. The page ships only the first tools; the rest load after. */
+  total: number;
 }
 
 const PAGE = 48;
 
-export default function ToolExplorer({ initialTools, categories, capabilityLabels, capabilityKeywords, initialCategory = '' }: Props) {
+export default function ToolExplorer({ initialTools, categories, capabilityLabels, capabilityKeywords, initialCategory = '', total }: Props) {
   const [all, setAll] = useState<ToolIndexEntry[]>(initialTools);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(initialCategory);
@@ -60,6 +62,10 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
     );
   }, [all, search, query, category, pricing, skill, sort]);
 
+  // Until the full list arrives, an unfiltered view should still report the whole catalog.
+  const unfiltered = !query.trim() && !category && !pricing && !skill;
+  const count = unfiltered ? Math.max(total, results.length) : results.length;
+
   const select = 'input w-auto py-2 pr-8';
 
   return (
@@ -104,8 +110,9 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
       </div>
 
       <p className="mt-6 text-sm muted" aria-live="polite">
-        {results.length} {results.length === 1 ? 'tool' : 'tools'}
+        {count} {count === 1 ? 'tool' : 'tools'}
         {query && <> for “{query}”</>}
+        {count > limit && <>, showing the first {limit}</>}
       </p>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -122,10 +129,10 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
         </div>
       )}
 
-      {results.length > limit && (
+      {count > limit && (
         <div className="mt-10 text-center">
           <button type="button" className="btn-secondary" onClick={() => setLimit((l) => l + PAGE)}>
-            Show more ({results.length - limit} left)
+            Show {Math.min(PAGE, count - limit)} more ({count - limit} left)
           </button>
         </div>
       )}

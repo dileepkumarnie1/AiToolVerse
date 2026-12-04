@@ -14,7 +14,8 @@
   ],
   "capabilities": [
     "notes-knowledge",
-    "social-media"
+    "social-media",
+    "summarization"
   ],
   "pricing": "free",
   "openSource": false,

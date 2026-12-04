@@ -15,9 +15,7 @@
     "Support primarily for open models"
   ],
   "capabilities": [
-    "chat-assistant",
-    "developer-api",
-    "code-assistant"
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,

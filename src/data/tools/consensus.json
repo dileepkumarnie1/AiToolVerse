@@ -16,7 +16,8 @@
   ],
   "capabilities": [
     "research-search",
-    "science"
+    "science",
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

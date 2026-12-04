@@ -18,6 +18,7 @@
   "capabilities": [
     "meeting-notes",
     "transcription",
+    "summarization",
     "notes-knowledge",
     "sales-crm"
   ],

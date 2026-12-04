@@ -16,9 +16,7 @@
     "Some voices sound robotic in certain uses."
   ],
   "capabilities": [
-    "voice-tts",
-    "writing",
-    "presentations"
+    "voice-tts"
   ],
   "pricing": "freemium",
   "openSource": false,

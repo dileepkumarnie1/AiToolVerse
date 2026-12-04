@@ -16,8 +16,7 @@
   ],
   "capabilities": [
     "graphic-design",
-    "diagrams",
-    "automation"
+    "diagrams"
   ],
   "pricing": "freemium",
   "openSource": false,

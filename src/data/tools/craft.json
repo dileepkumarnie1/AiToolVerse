@@ -15,7 +15,8 @@
   ],
   "capabilities": [
     "notes-knowledge",
-    "writing"
+    "writing",
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

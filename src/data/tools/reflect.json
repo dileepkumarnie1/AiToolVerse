@@ -17,7 +17,8 @@
   ],
   "capabilities": [
     "notes-knowledge",
-    "chat-assistant"
+    "chat-assistant",
+    "summarization"
   ],
   "pricing": "paid",
   "openSource": false,

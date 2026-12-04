@@ -16,7 +16,8 @@
   ],
   "capabilities": [
     "chat-assistant",
-    "research-search"
+    "research-search",
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

@@ -16,7 +16,8 @@
     "Focused primarily on English"
   ],
   "capabilities": [
-    "writing"
+    "writing",
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

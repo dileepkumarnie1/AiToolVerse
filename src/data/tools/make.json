@@ -16,9 +16,7 @@
   ],
   "capabilities": [
     "automation",
-    "graphic-design",
-    "code-assistant",
-    "app-builder"
+    "agents"
   ],
   "pricing": "freemium",
   "openSource": false,

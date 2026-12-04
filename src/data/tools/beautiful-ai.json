@@ -16,9 +16,8 @@
     "Higher price point for teams"
   ],
   "capabilities": [
-    "graphic-design",
     "presentations",
-    "automation"
+    "graphic-design"
   ],
   "pricing": "paid",
   "openSource": false,
