@@ -2,27 +2,27 @@
   "slug": "shortly-ai",
   "name": "Shortly AI",
   "url": "https://www.shortlyai.com/",
-  "tagline": "AI writing assistant for long-form content creation with simple interface.",
-  "about": "Shortly AI focuses on helping writers create long-form content with minimal friction using GPT-powered text generation.",
+  "tagline": "One subscription to chat with 100+ AI models, including ChatGPT, Claude and Gemini.",
+  "about": "Shortly AI has changed from a long-form writing assistant into an all-in-one chatbot. One subscription gives access to 100+ models from OpenAI, Anthropic, Google, xAI, Mistral, DeepSeek and others, with sources, file chat, writing help and image generation, plus a page to compare models.",
   "pros": [
-    "Simple interface",
-    "Good for long-form",
-    "No complex features"
+    "Many leading models in one place.",
+    "Compare models before choosing.",
+    "Free to try."
   ],
   "cons": [
-    "Limited features",
-    "No team features",
-    "Basic compared to competitors"
+    "Usage limits depend on plan.",
+    "No longer focused on long-form writing."
   ],
   "capabilities": [
-    "writing",
     "chat-assistant",
-    "social-media"
+    "writing",
+    "image-generation"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

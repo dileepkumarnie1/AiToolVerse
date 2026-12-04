@@ -627,3 +627,22 @@
 /tools/luma-ai/ /tools/luma-dream-machine/ 301
 /alternatives/luma-ai /alternatives/luma-dream-machine/ 301
 /alternatives/luma-ai/ /alternatives/luma-dream-machine/ 301
+
+# Removed in tool entries batch 5 (Dec 2026): splash.ai domain is for sale; sigma.ai now belongs to an
+# AI evaluation company, not the browser; Replit Ghostwriter became Replit Agent; Scenario.gg is Scenario
+/tools/splash /best/music-generation/ 301
+/tools/splash/ /best/music-generation/ 301
+/alternatives/splash /best/music-generation/ 301
+/alternatives/splash/ /best/music-generation/ 301
+/tools/sigma-ai-browser /best/browser/ 301
+/tools/sigma-ai-browser/ /best/browser/ 301
+/alternatives/sigma-ai-browser /best/browser/ 301
+/alternatives/sigma-ai-browser/ /best/browser/ 301
+/tools/replit-ghostwriter /tools/replit-agent/ 301
+/tools/replit-ghostwriter/ /tools/replit-agent/ 301
+/alternatives/replit-ghostwriter /tools/replit-agent/ 301
+/alternatives/replit-ghostwriter/ /tools/replit-agent/ 301
+/tools/scenario-gg /tools/scenario/ 301
+/tools/scenario-gg/ /tools/scenario/ 301
+/alternatives/scenario-gg /tools/scenario/ 301
+/alternatives/scenario-gg/ /tools/scenario/ 301

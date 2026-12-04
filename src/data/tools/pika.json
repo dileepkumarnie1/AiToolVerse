@@ -2,25 +2,27 @@
   "slug": "pika",
   "name": "Pika",
   "url": "https://pika.art/",
-  "tagline": "A user-friendly platform for generating short, high-quality video clips from text.",
-  "about": "Pika specializes in text-to-video and image-to-video generation, aiming to make video creation accessible to everyone. It's known for its ease of use and the cinematic quality of its output.",
+  "tagline": "Video, image and audio studio with Pika's own models plus Kling, Seedance, Veo and others.",
+  "about": "Pika started with its own text-to-video model and is now a creative platform with many models. Video apps cover studio editing, captions, product ads, swapping objects, motion transfer and extending clips; there are also image and character studios and music, speech and sound-effect tools. It has an API and works in ChatGPT.",
   "pros": [
-    "Very simple and intuitive interface.",
-    "Generates visually impressive video clips.",
-    "Free to try with a daily credit allowance."
+    "Many leading models in one app.",
+    "Fun effects such as swap and motion transfer.",
+    "Image and audio tools too."
   ],
   "cons": [
-    "Limited to very short video clips (a few seconds).",
-    "Less control over video details compared to professional software.",
-    "High demand can lead to long generation queues."
+    "Credits run out quickly on video.",
+    "Quality depends on the model you pick."
   ],
   "capabilities": [
-    "video-generation"
+    "video-generation",
+    "image-generation",
+    "music-generation"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

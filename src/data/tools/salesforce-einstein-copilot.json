@@ -1,28 +1,28 @@
 {
   "slug": "salesforce-einstein-copilot",
-  "name": "Salesforce Einstein Copilot",
-  "url": "https://www.salesforce.com/products/einstein/copilot/",
-  "tagline": "Conversational Copilot embedded across Salesforce clouds.",
-  "about": "Einstein Copilot helps reps draft emails, update records, and get pipeline insights with grounded data from Salesforce.",
+  "name": "Salesforce Agentforce",
+  "url": "https://www.salesforce.com/agentforce/",
+  "tagline": "AI agents across Salesforce for sales, service and marketing (formerly Einstein Copilot).",
+  "about": "Einstein Copilot became Agentforce Assistant and has now been folded into Agentforce, Salesforce's platform for AI agents. Agents work alongside staff across Sales, Service and Marketing clouds, built with Agentforce Builder and grounded in your Salesforce data, with voice and developer tools.",
   "pros": [
-    "Native Salesforce context.",
-    "Secure data grounding.",
-    "Automates repetitive CRM work."
+    "Works directly on your Salesforce data.",
+    "Agents for sales, service and marketing.",
+    "Builder and developer tools for custom agents."
   ],
   "cons": [
-    "Salesforce licensing required.",
-    "Feature availability varies by cloud.",
-    "Customization effort for best results."
+    "Only for Salesforce customers.",
+    "Pricing is complex and adds up."
   ],
   "capabilities": [
     "sales-crm",
-    "chat-assistant",
-    "code-assistant"
+    "agents",
+    "customer-support"
   ],
   "pricing": "paid",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
