@@ -441,7 +441,8 @@ kbd {
 }
 .snap-item {
   flex: 0 0 auto;
-  width: min(80vw, 320px);
+  /* On phones a good part of the next card shows, so the row reads as scrollable. */
+  width: min(72vw, 320px);
   scroll-snap-align: start;
 }
 

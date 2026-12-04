@@ -14,6 +14,9 @@ const gsi = 'https://accounts.google.com/gsi/';
 // The newsletter sign-up form posts straight to the provider, so its address must be allowed.
 const newsletterOrigin = env.PUBLIC_NEWSLETTER_ACTION ? new URL(env.PUBLIC_NEWSLETTER_ACTION).origin : '';
 if (newsletterOrigin && !newsletterOrigin.startsWith('https://')) throw new Error('PUBLIC_NEWSLETTER_ACTION must be an https address');
+// Cloudflare Web Analytics (cookie-free page counts): its script and the address it reports to, only when a site key is set.
+const analytics = Boolean(env.PUBLIC_CF_ANALYTICS_SITE);
+if (analytics && !/^[a-f0-9]{32}$/.test(env.PUBLIC_CF_ANALYTICS_SITE)) throw new Error('PUBLIC_CF_ANALYTICS_SITE must be the 32-character site key from Cloudflare Web Analytics');
 
 // Only public, domain-restricted values may use the PUBLIC_ prefix; they ship to every browser.
 const leaked = Object.keys(env).filter((k) => /SECRET|PRIVATE|SERVICE_ACCOUNT|GEMINI|OPENAI|ANTHROPIC|TOKEN/i.test(k));
@@ -46,11 +49,12 @@ export default defineConfig({
           'https://content-firebaseappcheck.googleapis.com',
           'https://www.google.com',
           ...(oneTap ? [gsi] : []),
+          ...(analytics ? ['https://cloudflareinsights.com'] : []),
         ].join(' '),
         `frame-src https://www.google.com https://recaptcha.google.com${authDomain ? ` https://${authDomain}` : ''}${oneTap ? ` ${gsi}` : ''}`,
       ],
       scriptDirective: {
-        resources: ["'self'", 'https://apis.google.com', 'https://www.google.com/recaptcha/', 'https://www.gstatic.com/recaptcha/', ...(oneTap ? [`${gsi}client`] : [])],
+        resources: ["'self'", 'https://apis.google.com', 'https://www.google.com/recaptcha/', 'https://www.gstatic.com/recaptcha/', ...(oneTap ? [`${gsi}client`] : []), ...(analytics ? ['https://static.cloudflareinsights.com/beacon.min.js'] : [])],
         // The one hand-written inline script: it sets the light or dark look before first paint (see Base.astro).
         hashes: [`sha256-${createHash('sha256').update(THEME_SCRIPT).digest('base64')}`],
       },

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 
 const newsletter = Boolean(import.meta.env.PUBLIC_NEWSLETTER_ACTION);
 const newsletterProvider = (import.meta.env.PUBLIC_NEWSLETTER_PROVIDER as string | undefined) || 'our email provider';
+const analytics = Boolean(import.meta.env.PUBLIC_CF_ANALYTICS_SITE);
 ---
 
 <Base title="Privacy policy" description="What AIToolVerse collects, why, and how to delete it.">
@@ -47,7 +48,17 @@ const newsletterProvider = (import.meta.env.PUBLIC_NEWSLETTER_PROVIDER as string
       <li>Google Firebase: sign-in and database. Google, Microsoft and GitHub: sign-in, if you choose them.</li>
       {newsletter && <li>{newsletterProvider}: newsletter delivery.</li>}
     </ul>
-    <p>We do not use analytics or advertising trackers. Links to tools take you to third-party sites with their own policies.</p>
+    {
+      analytics ? (
+        <p>
+          We count visits with Cloudflare Web Analytics, which records the page, the referring site, the browser type and country, and how fast the
+          page loaded. It uses no cookies and does not identify or follow individual visitors. We do not use advertising trackers. Links to tools
+          take you to third-party sites with their own policies.
+        </p>
+      ) : (
+        <p>We do not use analytics or advertising trackers. Links to tools take you to third-party sites with their own policies.</p>
+      )
+    }
 
     <h2>Your rights</h2>
     <p>You can view and change your answers any time, and delete your data and account from your dashboard ("Delete my data and account"). You can also email <a class="text-brand-700 underline dark:text-brand-300" href="mailto:support@aitoolverse.ai">support@aitoolverse.ai</a> to request access, correction or deletion. We respond within 30 days, in line with applicable laws such as India's Digital Personal Data Protection Act and the GDPR.</p>
