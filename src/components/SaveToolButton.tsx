@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { loadUserData, onUserDataChange, toggleSavedTool, useAuthUser } from '../lib/userData';
+import { cachedUserData, loadUserData, onUserDataChange, toggleSavedTool, useAuthUser } from '../lib/userData';
 
 export default function SaveToolButton({ slug }: { slug: string }) {
   const { ready, user } = useAuthUser();
@@ -8,7 +8,15 @@ export default function SaveToolButton({ slug }: { slug: string }) {
 
   useEffect(() => {
     if (!ready) return;
-    const refresh = () => loadUserData().then((d) => setSaved(d.savedTools.includes(slug))).catch(() => {});
+    // Signed in: read this browser's copy of the account (kept fresh by the dashboard and every save),
+    // so browsing tool pages does not touch the database or App Check. Only without a copy, read once.
+    const refresh = () => {
+      const cached = user ? cachedUserData(user.uid) : null;
+      if (cached) return setSaved(cached.savedTools.includes(slug));
+      loadUserData()
+        .then((d) => setSaved(d.savedTools.includes(slug)))
+        .catch(() => {});
+    };
     refresh();
     return onUserDataChange(refresh);
   }, [ready, user, slug]);

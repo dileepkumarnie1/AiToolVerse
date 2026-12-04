@@ -33,7 +33,8 @@ export default defineConfig({
         "object-src 'none'",
         `form-action 'self'${newsletterOrigin ? ` ${newsletterOrigin}` : ''}`,
         "font-src 'self'",
-        "img-src 'self' data: https://lh3.googleusercontent.com",
+        // Profile photos: Google (lh3) and GitHub (avatars) sign-ins.
+        "img-src 'self' data: https://lh3.googleusercontent.com https://avatars.githubusercontent.com",
         [
           "connect-src 'self'",
           'https://identitytoolkit.googleapis.com',
