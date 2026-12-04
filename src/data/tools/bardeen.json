@@ -2,19 +2,19 @@
   "slug": "bardeen",
   "name": "Bardeen",
   "url": "https://www.bardeen.ai/",
-  "tagline": "An AI-first browser automation tool to automate repetitive tasks and workflows.",
-  "about": "Bardeen is a browser extension that uses AI to automate workflows directly in your browser. It excels at scraping data from websites, integrating with web apps, and creating custom automations without needing to leave your current tab.",
+  "tagline": "Finds sales leads with an AI web scraper, then enriches and qualifies them.",
+  "about": "Bardeen has moved from general browser automation to lead generation. Its agentic web scraper and web search find prospects, AI qualifies them, and contact enrichment adds validated emails and phone numbers so sales teams can reach them.",
   "pros": [
-    "Excellent for web scraping and browser-based tasks.",
-    "AI-powered to understand context from the current web page.",
-    "Generous free tier and intuitive to get started with."
+    "Scrapes lead lists from any website.",
+    "Adds validated emails and phone numbers.",
+    "AI qualifies leads before outreach."
   ],
   "cons": [
-    "Limited to what can be done within a browser.",
-    "Fewer deep integrations with backend services compared to Zapier/Make.",
-    "Can be resource-intensive as it runs as a browser extension."
+    "Now focused on sales, not general automation.",
+    "Enrichment runs on paid credits."
   ],
   "capabilities": [
+    "sales-crm",
     "automation",
     "browser"
   ],
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

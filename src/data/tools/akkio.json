@@ -2,28 +2,26 @@
   "slug": "akkio",
   "name": "Akkio",
   "url": "https://www.akkio.com/",
-  "tagline": "No-code AI platform for predictive analytics and data analysis for business teams.",
-  "about": "Akkio makes machine learning accessible to business teams with drag-and-drop predictive models and automated insights.",
+  "tagline": "AI platform for media agencies: audience building, campaign planning and measurement.",
+  "about": "Akkio helps media agencies and data providers plan and run campaigns from their data. Teams chat with internal documents for strategy, build audience segments from first- and third-party data, run propensity and media mix models, and measure performance in one place.",
   "pros": [
-    "Predictive models without code.",
-    "Fast model creation.",
-    "Built for business teams."
+    "Built around agency campaign workflows.",
+    "Audience segmentation and media mix modelling.",
+    "Strategists and data teams share one platform."
   ],
   "cons": [
-    "Less control than custom ML.",
-    "Subscription only.",
-    "Data still needs preparing."
+    "Sold to agencies through demos.",
+    "No longer a general no-code ML tool."
   ],
   "capabilities": [
     "data-analysis",
-    "code-assistant",
-    "app-builder",
-    "science"
+    "marketing-seo"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

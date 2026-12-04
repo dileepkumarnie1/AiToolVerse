@@ -2,27 +2,27 @@
   "slug": "augment-code",
   "name": "Augment Code",
   "url": "https://www.augmentcode.com/",
-  "tagline": "AI coding assistant that understands large codebases.",
-  "about": "Augment helps developers understand and navigate large codebases with AI-powered search and explanation.",
+  "tagline": "Platform for running coding agents across a team, from ticket to reviewed pull request.",
+  "about": "Augment Code's Cosmos platform runs coding agents across the software lifecycle: code review, test coverage, incident investigation, ticket-to-PR work, migrations and security fixes. Its context engine gives agents an understanding of large codebases. Augment Code has joined Harness.",
   "pros": [
-    "Codebase understanding",
-    "Good for large projects",
-    "Navigation help"
+    "Handles large codebases well.",
+    "Covers review, testing and incidents, not just writing code.",
+    "CLI and cloud agents."
   ],
   "cons": [
-    "Newer than its main rivals.",
-    "Aimed at professional teams.",
+    "Aimed at engineering organisations.",
     "Paid plans for regular use."
   ],
   "capabilities": [
     "code-assistant",
-    "chat-assistant",
-    "developer-api"
+    "agents",
+    "automation"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

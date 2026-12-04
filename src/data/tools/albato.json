@@ -2,23 +2,27 @@
   "slug": "albato",
   "name": "Albato",
   "url": "https://albato.com/",
-  "tagline": "Workflow automation platform for connecting apps, with AI steps and lower prices than the big names.",
-  "about": "Albato provides simple workflow automation with AI features at an affordable price point.",
+  "tagline": "App integrations and AI agents for SaaS products, plus self-serve automation for teams.",
+  "about": "Albato connects 1,000+ apps. SaaS companies embed it to offer white-label integrations, AI agents and a unified MCP server inside their own product. Individuals and teams can also use it directly as a no-code automation platform.",
   "pros": [
-    "Affordable plans.",
-    "Good fit for small businesses."
+    "1,000+ connectors.",
+    "White-label embedding for SaaS products.",
+    "Self-serve plans for teams."
   ],
   "cons": [
-    "Fewer integrations than Zapier or Make.",
-    "AI features are basic."
+    "Embedded plans are sold through demos.",
+    "Fewer integrations than Zapier."
   ],
   "capabilities": [
-    "automation"
+    "automation",
+    "developer-api",
+    "agents"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

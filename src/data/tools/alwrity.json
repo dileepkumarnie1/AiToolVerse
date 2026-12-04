@@ -2,26 +2,27 @@
   "slug": "alwrity",
   "name": "ALwrity",
   "url": "https://alwrity.com/",
-  "tagline": "Open-source AI writing toolkit for researched blog posts, reports and SEO content.",
-  "about": "ALwrity is an open-source AI content toolkit. It researches topics on the web and drafts blog articles, reports and stories, with SEO tools included.",
+  "tagline": "Digital marketing platform that writes researched, fact-checked content without prompting.",
+  "about": "ALwrity is a marketing platform that plans, creates, publishes and analyses content. It researches the web so drafts are fact-checked, uses open-source models, and has tools for blogs, LinkedIn, YouTube and stories. It started as an open-source toolkit and now also runs as a hosted service.",
   "pros": [
-    "Open source.",
     "Researches the web before writing.",
-    "Includes SEO tools."
+    "Covers blogs, LinkedIn and YouTube.",
+    "Open-source roots."
   ],
   "cons": [
-    "Self-hosting needs setup.",
-    "Facts in drafts still need checking."
+    "Facts in drafts still need checking.",
+    "Hosted plans cost money."
   ],
   "capabilities": [
     "writing",
     "marketing-seo",
     "research-search"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

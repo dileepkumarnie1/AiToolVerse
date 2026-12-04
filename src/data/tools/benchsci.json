@@ -2,26 +2,27 @@
   "slug": "benchsci",
   "name": "BenchSci",
   "url": "https://www.benchsci.com/",
-  "tagline": "AI platform for finding and selecting antibodies for scientific research.",
-  "about": "BenchSci uses AI to help scientists find the best antibodies for their experiments, reducing research failures.",
+  "tagline": "AI research environment that answers preclinical R&D questions from papers and data.",
+  "about": "BenchSci's EMET is an agentic research environment for biotech and pharma scientists. You ask a research question in plain language and it chains domain-specific skills across scientific databases and 38M+ publications, including closed-access papers, to reason toward an answer.",
   "pros": [
-    "Reduces failed experiments",
-    "Comprehensive database",
-    "Validated data"
+    "Reads closed-access papers through licences.",
+    "Built by scientists for R&D questions.",
+    "Free academic sign-up."
   ],
   "cons": [
-    "Subscription only.",
-    "Focused on antibodies and reagents.",
-    "Sold to research organisations."
+    "Aimed at life-science R&D.",
+    "Enterprise use is sold to organisations."
   ],
   "capabilities": [
     "science",
-    "research-search"
+    "research-search",
+    "agents"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

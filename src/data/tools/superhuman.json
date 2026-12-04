@@ -2,28 +2,27 @@
   "slug": "superhuman",
   "name": "Superhuman",
   "url": "https://superhuman.com/",
-  "tagline": "Premium AI email client with blazing speed, smart templates, and inbox zero features for high-volume users.",
-  "about": "Superhuman combines AI-powered email composition with a blazing-fast interface designed for professionals who handle high email volumes. It learns your writing style, offers smart templates, and includes features to help achieve inbox zero.",
+  "tagline": "Work suite with a fast email app, AI docs and an assistant that works in every app.",
+  "about": "Superhuman now covers more than email. Superhuman Mail is the fast, keyboard-driven email app; Docs is an AI workspace for documents and databases; and Go is an AI assistant (including Grammarly) that works across apps and browser tabs, with agents you can add.",
   "pros": [
-    "Incredibly fast and efficient interface",
-    "AI learns your writing style",
-    "Smart email prioritization",
-    "Keyboard-driven productivity"
+    "Very fast email with keyboard shortcuts.",
+    "Mail, docs and an assistant in one suite.",
+    "Includes Grammarly writing help."
   ],
   "cons": [
-    "Expensive premium pricing ($30/month)",
-    "Gmail/Outlook only",
-    "Requires investment in learning shortcuts"
+    "Mail is a premium subscription.",
+    "A lot of products to learn."
   ],
   "capabilities": [
     "email",
-    "automation",
-    "chat-assistant"
+    "writing",
+    "automation"
   ],
   "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
