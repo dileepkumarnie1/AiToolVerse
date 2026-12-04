@@ -2,26 +2,27 @@
   "slug": "magical",
   "name": "Magical",
   "url": "https://www.getmagical.com/",
-  "tagline": "AI text expander and automation tool that works across any website or app.",
-  "about": "Magical automates repetitive typing tasks with AI-powered text expansion and data transfer between tabs.",
+  "tagline": "AI agents that handle healthcare operations work, from patient access to revenue cycle.",
+  "about": "Magical has moved from a text expander to AI agents for healthcare providers and payers. Its pre-trained agents carry out operational work inside healthcare systems, such as patient access, scheduling, eligibility and revenue-cycle tasks, for health systems, orthopaedic and behavioural health practices.",
   "pros": [
-    "Works everywhere",
-    "Easy setup",
-    "Time saving"
+    "Agents built for specific healthcare workflows.",
+    "Works across existing healthcare systems."
   ],
   "cons": [
-    "Browser-based only",
-    "Premium features paid",
-    "Privacy considerations"
+    "Only for healthcare organisations.",
+    "Sold through demos.",
+    "No longer a text expander for individuals."
   ],
   "capabilities": [
-    "browser",
+    "health-fitness",
+    "agents",
     "automation"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

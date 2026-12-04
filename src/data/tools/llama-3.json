@@ -1,18 +1,16 @@
 {
   "slug": "llama-3",
   "name": "Llama 3",
-  "url": "https://www.llama.com/",
-  "tagline": "Meta's open-source large language model available for free use and customization.",
-  "about": "Llama 3 is Meta's latest open-source LLM offering competitive performance with closed models while being freely available for research and commercial use.",
+  "url": "https://dev.meta.ai/",
+  "tagline": "Meta's earlier open-weight language models; Meta's developer platform now leads with its Muse models.",
+  "about": "Llama 3 is a family of open-weight language models from Meta that you can download, run and fine-tune yourself. Meta's developer site now centres on its newer Muse models, including the open-weight Muse Spark Open, while keeping Llama documentation and downloads available.",
   "pros": [
-    "Free and open source",
-    "Highly customizable",
-    "Competitive performance"
+    "Free to download and run yourself.",
+    "Large ecosystem of fine-tunes and tools."
   ],
   "cons": [
-    "Requires technical setup",
-    "Resource intensive",
-    "No hosted service from Meta"
+    "Older than Meta's current models.",
+    "Running the larger versions needs serious hardware."
   ],
   "capabilities": [
     "chat-assistant"
@@ -22,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

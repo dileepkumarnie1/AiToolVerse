@@ -2,28 +2,27 @@
   "slug": "ludo-ai",
   "name": "Ludo.ai",
   "url": "https://ludo.ai/",
-  "tagline": "AI game design and playtesting automation",
-  "about": "Ludo.ai automates game concept development, level design, and playtesting, identifying bugs and balancing issues quickly. It provides AI-powered assistance throughout the game development process from ideation to testing.",
+  "tagline": "Generates game assets: sprites, animations, icons, UI, textures, music, 3D and video.",
+  "about": "Ludo.ai generates production-ready assets for game developers: sprites and animations, 2D art in a consistent style, icons, UI, textures, music, 3D models and video, with an image editor to adjust them. Assets are made to drop straight into a game engine.",
   "pros": [
-    "Automated playtesting",
-    "Game concept generation",
-    "Balance and bug detection",
-    "Data-driven insights"
+    "Covers most asset types a small team needs.",
+    "Keeps a consistent art style.",
+    "Free credits to start."
   ],
   "cons": [
-    "Cannot replace human playtesting entirely",
-    "Limited to certain game types",
-    "Subscription required for full features"
+    "Credit-based for regular use.",
+    "Generated art still needs curation."
   ],
   "capabilities": [
     "gaming-3d",
-    "graphic-design",
-    "automation"
+    "image-generation",
+    "graphic-design"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

@@ -2,19 +2,21 @@
   "slug": "inworld-ai",
   "name": "Inworld AI",
   "url": "https://inworld.ai/",
-  "tagline": "Intelligent NPCs with personalities, memory, and real‑time dialogue.",
-  "about": "Inworld powers dynamic NPCs that react, emote, and converse naturally, with SDKs for popular engines.",
+  "tagline": "Real-time voice models and fast model hosting for consumer AI apps such as companions and games.",
+  "about": "Inworld started with AI characters for games and now sells the building blocks: expressive text-to-speech, real-time speech-to-text and speech-to-speech for live voice conversations, plus Inworld Inference for hosting text, image and video models with low latency. It is aimed at developers of companion, social and gaming apps.",
   "pros": [
-    "Rich character tools and memory.",
-    "Unity/Unreal integrations.",
-    "Conversation safety features."
+    "Low-latency voice for live conversations.",
+    "Speech in, speech out and model hosting from one provider.",
+    "Built for consumer-scale apps."
   ],
   "cons": [
-    "Online dependency for inference.",
-    "Latency considerations.",
-    "Usage‑based pricing."
+    "Developer APIs, not an app for end users.",
+    "No longer a ready-made NPC tool."
   ],
   "capabilities": [
+    "voice-tts",
+    "developer-api",
+    "transcription",
     "gaming-3d"
   ],
   "pricing": "paid",
@@ -22,5 +24,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
