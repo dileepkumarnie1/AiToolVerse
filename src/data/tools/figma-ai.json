@@ -1,21 +1,21 @@
 {
   "slug": "figma-ai",
   "name": "Figma AI",
-  "url": "https://www.figma.com/blog/introducing-figma-ai/",
-  "tagline": "AI plugins and widgets within Figma to automate design tasks.",
-  "about": "While Figma itself is a design tool, its ecosystem is rich with AI plugins. Diagram, for instance, can automatically generate flowcharts and diagrams from text. Other plugins assist with generating UI copy, color palettes, and design assets.",
+  "url": "https://www.figma.com/ai/",
+  "tagline": "AI built into Figma: generate designs and working prototypes from prompts, and speed up design chores.",
+  "about": "Figma AI is the set of AI features across Figma's products. Figma Make turns a prompt into working code and prototypes, Weave builds AI workflows for images, video and audio, and Figma Design adds AI for first drafts, renaming layers, visual search and image editing.",
   "pros": [
-    "Integrates directly into the industry-standard design tool.",
-    "Massive time-saver for repetitive design tasks.",
-    "Many plugins are free to use."
+    "Built into the tool most product teams already use.",
+    "Prompt-to-prototype with Figma Make.",
+    "Handles repetitive chores such as naming layers."
   ],
   "cons": [
-    "Functionality is dependent on third-party plugin developers.",
-    "Can be a collection of single-task tools rather than one cohesive AI.",
-    "Quality and reliability of plugins can vary."
+    "AI use draws on plan credits.",
+    "Generated designs still need a designer's pass."
   ],
   "capabilities": [
     "graphic-design",
+    "app-builder",
     "diagrams"
   ],
   "pricing": "freemium",
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

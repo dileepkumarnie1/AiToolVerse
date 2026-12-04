@@ -1,18 +1,17 @@
 {
   "slug": "google-veo",
   "name": "Google Veo",
-  "url": "https://deepmind.google/technologies/veo/",
-  "tagline": "Cinematic text‑to‑video model previewed by Google DeepMind.",
-  "about": "Advanced T2V with strong scene coherence and camera control showcased in research demos.",
+  "url": "https://deepmind.google/models/veo/",
+  "tagline": "Google DeepMind's video model that generates cinematic clips with sound from text or images.",
+  "about": "Veo is Google DeepMind's video generation model, now at version 3.1. It turns a text prompt or reference images into short cinematic clips with native audio, and is available in the Gemini app, in Google Flow and to developers through the Gemini API and Vertex AI.",
   "pros": [
-    "High fidelity.",
-    "Advanced camera controls.",
-    "Research‑grade quality."
+    "Generates video and sound together.",
+    "Strong prompt following and camera control.",
+    "Available in Gemini, Flow and the API."
   ],
   "cons": [
-    "Limited access.",
-    "Evolving features.",
-    "Unclear timelines for GA."
+    "Clip length is limited.",
+    "Heavier use needs a paid Google AI plan or API credits."
   ],
   "capabilities": [
     "video-generation"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
