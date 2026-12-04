@@ -13,8 +13,8 @@ import type { Profile } from './types';
 const GUEST_PROFILE_KEY = 'atv_guest_profile_v2';
 const GUEST_SAVED_KEY = 'atv_guest_saved_v2';
 const CACHE_PREFIX = 'atv_account_cache_v1:';
-// Before Dec 2026 the site wrote these for signed-in people too, so they may hold another
-// account's data. They are shown to signed-out visitors but never copied into an account.
+// Before Dec 2026 the site wrote these for signed-in people too, so on a shared browser they may
+// hold another person's account data. They are never shown or copied, only removed.
 const LEGACY_PROFILE_KEY = 'atv_profile_v1';
 const LEGACY_SAVED_KEY = 'atv_saved_tools_v1';
 const MAX_SAVED = 300;
@@ -53,10 +53,10 @@ const writeLocal = (key: string, value: unknown) => {
   }
 };
 
-const readGuest = (): UserData => ({
-  profile: readLocal(GUEST_PROFILE_KEY, isValidProfile) ?? readLocal(LEGACY_PROFILE_KEY, isValidProfile),
-  savedTools: readLocal(GUEST_SAVED_KEY, isSlugList) ?? readLocal(LEGACY_SAVED_KEY, isSlugList) ?? [],
-});
+const readGuest = (): UserData => {
+  removeLocal(LEGACY_PROFILE_KEY, LEGACY_SAVED_KEY);
+  return { profile: readLocal(GUEST_PROFILE_KEY, isValidProfile), savedTools: readLocal(GUEST_SAVED_KEY, isSlugList) ?? [] };
+};
 
 const isUserData = (v: unknown): v is UserData =>
   typeof v === 'object' && v !== null && (v as UserData).profile !== undefined && isSlugList((v as UserData).savedTools) && ((v as UserData).profile === null || isValidProfile((v as UserData).profile));
