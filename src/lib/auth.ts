@@ -144,11 +144,45 @@ export const signInWithEmail = async (email: string, password: string) => {
 
 export const createEmailAccount = async (email: string, password: string, name: string) => {
   const fb = await getFirebaseAuth();
-  if (!fb) return;
+  if (!fb) return { emailSent: false };
   const { createUserWithEmailAndPassword, updateProfile } = await import('firebase/auth');
   const { user } = await createUserWithEmailAndPassword(fb.auth, email, password);
   if (name) await updateProfile(user, { displayName: name });
+  // The account works straight away; the email proves the address belongs to whoever typed it.
+  const emailSent = await sendConfirmationEmail().then(
+    () => true,
+    (e) => (console.warn('Could not send the confirmation email', e), false),
+  );
   await afterSignIn();
+  return { emailSent };
+};
+
+/** True for a password account whose email address has not been confirmed yet. */
+export const needsEmailConfirmation = (user: User | null) => Boolean(user && !user.emailVerified && user.providerData.some((p) => p.providerId === 'password'));
+
+/** Sends (or resends) the "confirm your email" link. It brings the person back to their dashboard. */
+export const sendConfirmationEmail = async () => {
+  const user = (await getFirebaseAuth())?.auth.currentUser;
+  if (!user || user.emailVerified) return;
+  const { sendEmailVerification } = await import('firebase/auth');
+  try {
+    await sendEmailVerification(user, { url: `${location.origin}/dashboard/` });
+  } catch (e) {
+    // The return link must be on an approved domain (Firebase → Authentication → Settings); on any
+    // other address, such as a new branch preview, send Firebase's standard link instead.
+    if (!['auth/unauthorized-continue-uri', 'auth/unauthorized-domain', 'auth/invalid-continue-uri'].includes(errorCode(e))) throw e;
+    await sendEmailVerification(user);
+  }
+};
+
+/**
+ * Checks with Firebase whether the address has been confirmed since sign-in (the link opens in
+ * another tab). Once it has, the sign-in token is refreshed so the database rules see it too.
+ */
+export const refreshEmailConfirmation = async (user: User) => {
+  await user.reload();
+  if (user.emailVerified) await user.getIdToken(true);
+  return user.emailVerified;
 };
 
 export const sendPasswordReset = async (email: string) => {
@@ -201,6 +235,8 @@ export const signInErrorMessage = (e: unknown) => {
       return 'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.';
     case 'auth/too-many-requests':
       return 'Too many attempts. Please wait a few minutes and try again.';
+    case 'auth/quota-exceeded':
+      return 'We could not send the email just now. Please try again later.';
     case 'auth/network-request-failed':
       return 'Could not reach the sign-in service. Check your connection and try again.';
     case 'auth/operation-not-allowed':

@@ -39,8 +39,11 @@ service cloud.firestore {
     }
 
     // Tool suggestions: create-only, max 5 per user per day (doc id = uid_day_slot), never readable by clients.
+    // Email-and-password accounts must have confirmed their address first (Google and GitHub sign-ins have
+    // already proved it), so throwaway sign-ups cannot flood the review queue.
     match /suggestions/{id} {
       allow create: if signedIn()
+        && (request.auth.token.firebase.sign_in_provider != 'password' || request.auth.token.email_verified == true)
         && id.matches('^' + request.auth.uid + '_' + string(int(math.floor(request.time.toMillis() / 86400000))) + '_[0-4]$')
         && request.resource.data.keys().hasOnly(['url', 'name', 'note', 'uid', 'createdAt'])
         && request.resource.data.uid == request.auth.uid

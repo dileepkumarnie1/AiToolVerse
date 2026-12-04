@@ -14,7 +14,7 @@ import {
   type ProviderId,
 } from '../lib/auth';
 
-type Mode = 'signin' | 'create' | 'reset';
+type Mode = 'signin' | 'create' | 'reset' | 'confirm';
 
 const GoogleIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4">
@@ -44,7 +44,7 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'email'>, { label: string; Ic
   github: { label: 'Continue with GitHub', Icon: GithubIcon },
 };
 
-const TITLES: Record<Mode, string> = { signin: 'Sign in', create: 'Create an account', reset: 'Reset your password' };
+const TITLES: Record<Mode, string> = { signin: 'Sign in', create: 'Create an account', reset: 'Reset your password', confirm: 'Check your inbox' };
 
 /** Sign-in options in a modal. Mounted once by the header; any island opens it with requestSignIn(). */
 export default function SignInDialog() {
@@ -56,8 +56,15 @@ export default function SignInDialog() {
   const [notice, setNotice] = useState('');
   // Set when a new sign-in option's email already has an account: sign in the old way to connect it.
   const [link, setLink] = useState<{ email: string; provider: ProviderId } | null>(null);
+  // After "Create an account" the person is signed in, so closing the dialog counts as success.
+  const [createdEmail, setCreatedEmail] = useState('');
+  const [emailSent, setEmailSent] = useState(true);
+  const signedIn = useRef(false);
 
-  const finish = (ok: boolean) => {
+  const finish = (requested: boolean) => {
+    setEmailSent(true);
+    const ok = requested || signedIn.current;
+    signedIn.current = false;
     if (!ok) clearPendingLink();
     resolver.current?.(ok);
     resolver.current = null;
@@ -73,6 +80,7 @@ export default function SignInDialog() {
             resolver.current = resolve;
             clearPendingLink();
             setLink(null);
+            signedIn.current = false;
             setMode('signin');
             setError('');
             setNotice('');
@@ -111,7 +119,16 @@ export default function SignInDialog() {
         setNotice('If an account uses this email, a reset link is on its way. Check your inbox and spam folder.');
       }, false);
     }
-    return run(() => (mode === 'create' ? createEmailAccount(email, password, name) : signInWithEmail(email, password)));
+    if (mode === 'create') {
+      return run(async () => {
+        const result = await createEmailAccount(email, password, name);
+        setEmailSent(result.emailSent);
+        signedIn.current = true;
+        setCreatedEmail(email);
+        setMode('confirm');
+      }, false);
+    }
+    return run(() => signInWithEmail(email, password));
   };
 
   const oauth = signInProviders.filter((p): p is Exclude<ProviderId, 'email'> => p !== 'email' && p !== link?.provider);
@@ -152,7 +169,7 @@ export default function SignInDialog() {
           </button>
         </div>
 
-        {mode !== 'reset' && oauth.length > 0 && (
+        {(mode === 'signin' || mode === 'create') && oauth.length > 0 && (
           <div className="mt-5 space-y-2">
             {oauth.map((id) => {
               const { label, Icon } = PROVIDERS[id];
@@ -167,7 +184,26 @@ export default function SignInDialog() {
           </div>
         )}
 
-        {withEmail && (
+        {mode === 'confirm' && (
+          <div className="mt-5 space-y-4">
+            {emailSent ? (
+              <p className="text-sm">
+                Your account is ready and you are signed in. We sent a link to <strong className="text-(--text-strong)">{createdEmail}</strong> to confirm the
+                address is yours. Open it when you can; it may take a minute and can land in spam.
+              </p>
+            ) : (
+              <p className="text-sm">
+                Your account is ready and you are signed in. We could not send the confirmation email to{' '}
+                <strong className="text-(--text-strong)">{createdEmail}</strong> just now; you can resend it from your dashboard in a few minutes.
+              </p>
+            )}
+            <button type="button" className="btn-primary w-full" onClick={() => finish(true)}>
+              Continue
+            </button>
+          </div>
+        )}
+
+        {withEmail && mode !== 'confirm' && (
           <>
             {mode !== 'reset' && oauth.length > 0 && (
               <div className="my-5 flex items-center gap-3 text-xs muted">
