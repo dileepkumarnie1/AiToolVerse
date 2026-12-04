@@ -2,18 +2,16 @@
   "slug": "mailmaestro",
   "name": "MailMaestro",
   "url": "https://www.maestrolabs.com/",
-  "tagline": "AI email assistant that learns from your writing history to mimic your personal style and tone.",
-  "about": "MailMaestro analyzes your email history to learn and mimic your personal writing style. It's particularly strong for users who want AI assistance that sounds authentically like them, with native Outlook integration.",
+  "tagline": "AI email assistant for Outlook and Gmail that drafts, summarises and sorts mail, from Maestro Labs.",
+  "about": "MailMaestro writes and replies to email, summarises long threads and helps manage your inbox in Outlook and Gmail. Maestro Labs also makes TeamsMaestro, a meeting note-taker for Teams, Meet and Zoom, plus a scheduling assistant and a Word add-in.",
   "pros": [
-    "Learns your personal writing style",
-    "Maintains authentic tone",
-    "Good Outlook integration",
-    "Privacy-focused approach"
+    "Works inside Outlook and Gmail.",
+    "Summarises long threads.",
+    "Free plan to start."
   ],
   "cons": [
-    "Requires email history to train",
-    "Limited to Outlook/Gmail initially",
-    "Learning period required for best results"
+    "Best suited to Microsoft 365 users.",
+    "Meeting notes are a separate product."
   ],
   "capabilities": [
     "email",
@@ -26,5 +24,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

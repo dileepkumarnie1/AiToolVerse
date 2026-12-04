@@ -1,18 +1,17 @@
 {
   "slug": "jetbrains-ai-assistant",
-  "name": "JetBrains AI Assistant",
-  "url": "https://www.jetbrains.com/ai/",
-  "tagline": "Native AI coding features across JetBrains IDEs.",
-  "about": "Inline chat, code generation, and refactors within JetBrains products.",
+  "name": "JetBrains AI",
+  "url": "https://www.jetbrains.com/ai-ides/",
+  "tagline": "AI in JetBrains IDEs: code completion, built-in or connected coding agents, and your choice of models.",
+  "about": "JetBrains AI brings unlimited code completion and next-edit suggestions to IntelliJ IDEA, PyCharm and the other JetBrains IDEs. You can use JetBrains' own agents or connect others, such as Claude Agent, Codex or Copilot, through the Agent Client Protocol, with frontier, local or bring-your-own-key models. JetBrains Air adds a workspace for running agents on tasks and automations.",
   "pros": [
-    "Tight IDE integration.",
-    "Good refactor support.",
-    "Quality code edits."
+    "Works inside the IDEs many developers already use.",
+    "Connect other coding agents through ACP.",
+    "Bring your own keys or local models."
   ],
   "cons": [
-    "Paid add‑on.",
-    "Model choice opaque.",
-    "Variable results on niche stacks."
+    "Agent use draws on AI credits.",
+    "Best value only if you use JetBrains IDEs."
   ],
   "capabilities": [
     "code-assistant",
@@ -24,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

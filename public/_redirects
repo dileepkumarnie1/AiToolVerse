@@ -616,3 +616,14 @@
 /tools/inflection-pi/ /tools/pi/ 301
 /alternatives/inflection-pi /tools/pi/ 301
 /alternatives/inflection-pi/ /tools/pi/ 301
+
+# Removed in tool entries batch 4 (Dec 2026): OpenAI retired the Assistants API (moved to the
+# Responses API); Luma AI duplicated Luma (Dream Machine) once Luma dropped 3D capture
+/tools/openai-assistants-api /tools/openai-api/ 301
+/tools/openai-assistants-api/ /tools/openai-api/ 301
+/alternatives/openai-assistants-api /tools/openai-api/ 301
+/alternatives/openai-assistants-api/ /tools/openai-api/ 301
+/tools/luma-ai /tools/luma-dream-machine/ 301
+/tools/luma-ai/ /tools/luma-dream-machine/ 301
+/alternatives/luma-ai /alternatives/luma-dream-machine/ 301
+/alternatives/luma-ai/ /alternatives/luma-dream-machine/ 301

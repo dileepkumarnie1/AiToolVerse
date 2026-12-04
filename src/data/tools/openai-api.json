@@ -2,7 +2,7 @@
   "slug": "openai-api",
   "name": "OpenAI API",
   "url": "https://platform.openai.com/",
-  "tagline": "API access to GPT-4, DALL-E, and other OpenAI models for building AI applications.",
+  "tagline": "API access to OpenAI's models for text, images, audio and agents.",
   "about": "OpenAI's API provides access to powerful language and vision models including GPT-4, GPT-4 Vision, and DALL-E for developers.",
   "pros": [
     "Most capable models",

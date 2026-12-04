@@ -1,18 +1,17 @@
 {
   "slug": "manus",
   "name": "Manus",
-  "url": "https://en.wikipedia.org/wiki/Manus_(AI_agent)",
-  "tagline": "Commercial autonomous agent capable of independent planning and execution.",
-  "about": "Released in 2025, Manus is considered the first true commercial autonomous AI agent. It plans and executes complex workflows without continuous human oversight.",
+  "url": "https://manus.im/",
+  "tagline": "General AI agent that builds slides, websites, games, designs and video, and does wide research.",
+  "about": "Manus is an AI agent you give a task in plain language. It plans and carries it out on its own, producing slide decks, websites, games, images, music and video, or running wide research across many sources. It is available on the web, desktop and mobile, with team plans and an API.",
   "pros": [
-    "Commercial-grade autonomy.",
-    "First mover in autonomous agents.",
-    "Potential to set new standards."
+    "Handles long, multi-step tasks on its own.",
+    "Many output types from one prompt.",
+    "Web, desktop and mobile apps."
   ],
   "cons": [
-    "Very new, adoption unknown.",
-    "Safety and oversight concerns.",
-    "Likely expensive."
+    "Credit-based pricing adds up on big tasks.",
+    "Results still need checking."
   ],
   "capabilities": [
     "agents"
@@ -22,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

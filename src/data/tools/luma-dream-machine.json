@@ -1,26 +1,27 @@
 {
   "slug": "luma-dream-machine",
-  "name": "Luma Dream Machine",
-  "url": "https://lumalabs.ai/dream-machine",
-  "tagline": "High‑quality text‑to‑video and video‑to‑video generation.",
-  "about": "Generates cinematic clips with good motion and style adherence from short prompts.",
+  "name": "Luma",
+  "url": "https://lumalabs.ai/",
+  "tagline": "Creative AI agents and Ray video models for making video, ads, product shots and brand visuals.",
+  "about": "Luma (formerly Dream Machine) is a creative platform built on its own Ray video models. Luma Agents research, generate and refine video, images and design work while keeping your brand kit and characters consistent. It also has an API and works inside Claude and ChatGPT.",
   "pros": [
-    "Crisp visuals.",
-    "Consistent motion.",
-    "Simple UI."
+    "Strong video models with fine shot control.",
+    "Keeps brand and characters consistent.",
+    "Free to try."
   ],
   "cons": [
-    "Short clip limits.",
-    "High demand queues.",
-    "Watermarks on free tiers."
+    "Heavier use needs a paid plan.",
+    "Clips still need editing to finish."
   ],
   "capabilities": [
-    "video-generation"
+    "video-generation",
+    "image-generation"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
