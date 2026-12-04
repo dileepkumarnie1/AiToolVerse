@@ -14,8 +14,8 @@
     "Export limits on lower plans."
   ],
   "capabilities": [
-    "video-generation",
     "video-editing",
+    "video-generation",
     "transcription"
   ],
   "pricing": "freemium",

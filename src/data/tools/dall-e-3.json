@@ -15,8 +15,7 @@
     "Subject to OpenAI's content restrictions."
   ],
   "capabilities": [
-    "image-generation",
-    "chat-assistant"
+    "image-generation"
   ],
   "pricing": "paid",
   "openSource": false,

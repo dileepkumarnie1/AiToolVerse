@@ -15,7 +15,11 @@
     "Some advanced features require a subscription."
   ],
   "capabilities": [
-    "chat-assistant"
+    "chat-assistant",
+    "writing",
+    "summarization",
+    "research-search",
+    "image-generation"
   ],
   "pricing": "freemium",
   "openSource": false,

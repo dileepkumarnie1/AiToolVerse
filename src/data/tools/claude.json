@@ -15,7 +15,10 @@
     "API access is more limited than some competitors."
   ],
   "capabilities": [
-    "chat-assistant"
+    "chat-assistant",
+    "writing",
+    "summarization",
+    "research-search"
   ],
   "pricing": "freemium",
   "openSource": false,

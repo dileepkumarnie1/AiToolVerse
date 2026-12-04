@@ -14,8 +14,9 @@
     "Replica use needs care around consent."
   ],
   "capabilities": [
+    "avatar-video",
     "video-generation",
-    "avatar-video"
+    "developer-api"
   ],
   "pricing": "paid",
   "openSource": false,

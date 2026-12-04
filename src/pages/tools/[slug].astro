@@ -22,6 +22,13 @@ const alternatives = alternativesFor(tool, 6);
 const matchups = comparisonsWith(tool).slice(0, 6);
 // The sidebar lists the first few pipelines; the rest open under "Show all" (a <details>, so no script needed).
 const TOP_PIPELINES = 5;
+const formatDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Imported entries carry the import date, not a real one, so only show dates that mean something.
+const dateNote = tool.reviewedAt
+  ? `Last checked against ${tool.name}'s site on ${formatDate(tool.reviewedAt)}.`
+  : tool.source !== 'legacy'
+    ? `Added on ${formatDate(tool.addedAt)}.`
+    : '';
 const host = new URL(tool.url).hostname.replace(/^www\./, '');
 const description = pickDescription(
   `${tool.name}: ${tool.tagline} How to get started, pros and cons, pricing and the best alternatives.`,
@@ -157,7 +164,7 @@ const title = pickTitle(
             <li>Read how your data is used and whether it trains models.</li>
             <li>Never paste passwords, keys or sensitive personal data.</li>
           </ul>
-          <p class="mt-4 text-xs muted">Listed {tool.addedAt}. Information may change; we are not affiliated with {tool.name}.</p>
+          <p class="mt-4 text-xs muted">{dateNote} Features and prices change, so check the official site before you pay. We are not affiliated with {tool.name}.</p>
         </section>
       </aside>
     </div>

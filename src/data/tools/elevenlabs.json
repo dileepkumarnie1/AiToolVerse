@@ -15,7 +15,9 @@
   ],
   "capabilities": [
     "voice-tts",
-    "music-generation"
+    "music-generation",
+    "translation",
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,

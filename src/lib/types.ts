@@ -15,6 +15,7 @@ export interface Tool {
   skillLevel: SkillLevel;
   popularity: number;
   addedAt: string;
+  reviewedAt?: string;
   source: 'legacy' | 'hackernews' | 'producthunt' | 'suggestion' | 'manual';
   sourceUrl?: string;
   /** Set at build time when public/logos/<slug>.webp exists. */

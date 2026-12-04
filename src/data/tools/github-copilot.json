@@ -16,6 +16,7 @@
   ],
   "capabilities": [
     "code-assistant",
+    "agents",
     "developer-api"
   ],
   "pricing": "paid",

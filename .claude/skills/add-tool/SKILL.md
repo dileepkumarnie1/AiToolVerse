@@ -67,6 +67,7 @@ Rendered as the "Strengths" and "Watch out for" lists on the tool page and side 
 | `skillLevel` | `beginner` (sign up and use it), `intermediate` (some setup or domain knowledge), `advanced` (code, API keys, self-hosting). |
 | `popularity` | 0–100; orders every list. Well-known leaders 85–98, established tools 65–84, niche or new 45–64. New tools from discovery start at 55–80 by community score. Compare with similar tools before going high: a new tool shouldn't outrank its category's leaders. |
 | `addedAt` | Today, `YYYY-MM-DD`. Drives "Just added" on the trending page and new-tool suggestions on the dashboard. |
+| `reviewedAt` | Optional. The date (`YYYY-MM-DD`) you checked the entry against the tool's own site. The tool page shows it as "Last checked…". Set or update it only after an actual check, never in bulk. |
 | `source` | `manual` when you add it by hand; the bot uses `hackernews` / `producthunt`; `suggestion` for user suggestions. `sourceUrl` is optional (the post or suggestion). |
 
 Text fields can't contain `<` or `>`.

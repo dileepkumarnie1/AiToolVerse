@@ -16,8 +16,7 @@
   ],
   "capabilities": [
     "code-assistant",
-    "chat-assistant",
-    "graphic-design",
+    "agents",
     "developer-api"
   ],
   "pricing": "freemium",

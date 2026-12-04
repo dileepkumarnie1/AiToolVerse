@@ -15,10 +15,9 @@
     "Limited control"
   ],
   "capabilities": [
+    "app-builder",
     "code-assistant",
-    "agents",
-    "chat-assistant",
-    "developer-api"
+    "agents"
   ],
   "pricing": "freemium",
   "openSource": false,

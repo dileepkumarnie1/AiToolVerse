@@ -14,8 +14,9 @@
     "Exports can be slow for long videos."
   ],
   "capabilities": [
+    "video-editing",
     "video-generation",
-    "video-editing"
+    "transcription"
   ],
   "pricing": "freemium",
   "openSource": false,

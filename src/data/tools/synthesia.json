@@ -16,7 +16,8 @@
   "capabilities": [
     "avatar-video",
     "video-generation",
-    "voice-tts"
+    "voice-tts",
+    "translation"
   ],
   "pricing": "paid",
   "openSource": false,

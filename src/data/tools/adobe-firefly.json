@@ -16,7 +16,7 @@
   ],
   "capabilities": [
     "image-generation",
-    "responsible-ai"
+    "photo-editing"
   ],
   "pricing": "freemium",
   "openSource": false,

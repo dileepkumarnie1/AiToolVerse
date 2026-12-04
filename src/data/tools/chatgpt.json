@@ -16,7 +16,10 @@
   ],
   "capabilities": [
     "chat-assistant",
-    "summarization"
+    "writing",
+    "summarization",
+    "research-search",
+    "image-generation"
   ],
   "pricing": "freemium",
   "openSource": false,

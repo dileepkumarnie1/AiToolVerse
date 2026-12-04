@@ -15,8 +15,7 @@
     "Generative AI features are newer and less developed than dedicated chatbots."
   ],
   "capabilities": [
-    "writing",
-    "chat-assistant"
+    "writing"
   ],
   "pricing": "freemium",
   "openSource": false,

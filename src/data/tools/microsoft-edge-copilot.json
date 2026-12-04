@@ -14,7 +14,8 @@
   ],
   "capabilities": [
     "browser",
-    "chat-assistant"
+    "chat-assistant",
+    "summarization"
   ],
   "pricing": "free",
   "openSource": false,

@@ -16,7 +16,8 @@
   "capabilities": [
     "notes-knowledge",
     "automation",
-    "meeting-notes"
+    "meeting-notes",
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

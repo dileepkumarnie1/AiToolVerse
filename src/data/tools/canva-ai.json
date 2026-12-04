@@ -14,10 +14,10 @@
     "Video editing is basic next to dedicated editors."
   ],
   "capabilities": [
+    "graphic-design",
     "image-generation",
-    "social-media",
     "video-generation",
-    "graphic-design"
+    "social-media"
   ],
   "pricing": "freemium",
   "openSource": false,

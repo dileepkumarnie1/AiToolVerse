@@ -19,7 +19,8 @@
     "sales-crm",
     "meeting-notes",
     "chat-assistant",
-    "notes-knowledge"
+    "notes-knowledge",
+    "summarization"
   ],
   "pricing": "paid",
   "openSource": false,

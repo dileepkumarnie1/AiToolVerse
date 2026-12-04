@@ -15,7 +15,9 @@
     "Source-available, not open source under OSI rules."
   ],
   "capabilities": [
-    "automation"
+    "automation",
+    "agents",
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,

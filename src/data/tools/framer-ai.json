@@ -15,8 +15,10 @@
     "Can be more complex than necessary for very simple sites."
   ],
   "capabilities": [
+    "app-builder",
     "graphic-design",
-    "writing"
+    "writing",
+    "translation"
   ],
   "pricing": "freemium",
   "openSource": false,

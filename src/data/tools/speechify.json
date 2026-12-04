@@ -16,8 +16,7 @@
     "Expensive for individual users."
   ],
   "capabilities": [
-    "voice-tts",
-    "writing"
+    "voice-tts"
   ],
   "pricing": "freemium",
   "openSource": false,
