@@ -1,6 +1,7 @@
 // Enhancements shared by every page: the dark/light switch, the header menu, search and row carousels.
 // Pages work without this script; it only adds convenience. Nothing is hidden waiting for it.
 import { THEME_COLORS, THEME_KEY } from '../lib/theme.mjs';
+import { shareLink } from '../lib/share';
 
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -171,7 +172,6 @@ document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) =>
   let timer = 0;
   button.hidden = false;
   button.addEventListener('click', async () => {
-    const { shareLink } = await import('../lib/share');
     const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href;
     const result = await shareLink(url, document.title);
     if (!label || (result !== 'copied' && result !== 'failed')) return;
