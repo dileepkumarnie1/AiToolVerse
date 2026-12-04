@@ -144,13 +144,17 @@ export const signInWithEmail = async (email: string, password: string) => {
 
 export const createEmailAccount = async (email: string, password: string, name: string) => {
   const fb = await getFirebaseAuth();
-  if (!fb) return;
+  if (!fb) return { emailSent: false };
   const { createUserWithEmailAndPassword, updateProfile } = await import('firebase/auth');
   const { user } = await createUserWithEmailAndPassword(fb.auth, email, password);
   if (name) await updateProfile(user, { displayName: name });
   // The account works straight away; the email proves the address belongs to whoever typed it.
-  await sendConfirmationEmail().catch((e) => console.warn('Could not send the confirmation email', e));
+  const emailSent = await sendConfirmationEmail().then(
+    () => true,
+    (e) => (console.warn('Could not send the confirmation email', e), false),
+  );
   await afterSignIn();
+  return { emailSent };
 };
 
 /** True for a password account whose email address has not been confirmed yet. */

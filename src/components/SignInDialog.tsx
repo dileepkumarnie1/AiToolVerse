@@ -58,9 +58,11 @@ export default function SignInDialog() {
   const [link, setLink] = useState<{ email: string; provider: ProviderId } | null>(null);
   // After "Create an account" the person is signed in, so closing the dialog counts as success.
   const [createdEmail, setCreatedEmail] = useState('');
+  const [emailSent, setEmailSent] = useState(true);
   const signedIn = useRef(false);
 
   const finish = (requested: boolean) => {
+    setEmailSent(true);
     const ok = requested || signedIn.current;
     signedIn.current = false;
     if (!ok) clearPendingLink();
@@ -119,7 +121,8 @@ export default function SignInDialog() {
     }
     if (mode === 'create') {
       return run(async () => {
-        await createEmailAccount(email, password, name);
+        const result = await createEmailAccount(email, password, name);
+        setEmailSent(result.emailSent);
         signedIn.current = true;
         setCreatedEmail(email);
         setMode('confirm');
@@ -183,10 +186,17 @@ export default function SignInDialog() {
 
         {mode === 'confirm' && (
           <div className="mt-5 space-y-4">
-            <p className="text-sm">
-              Your account is ready and you are signed in. We sent a link to <strong className="text-(--text-strong)">{createdEmail}</strong> to confirm the
-              address is yours. Open it when you can; it may take a minute and can land in spam.
-            </p>
+            {emailSent ? (
+              <p className="text-sm">
+                Your account is ready and you are signed in. We sent a link to <strong className="text-(--text-strong)">{createdEmail}</strong> to confirm the
+                address is yours. Open it when you can; it may take a minute and can land in spam.
+              </p>
+            ) : (
+              <p className="text-sm">
+                Your account is ready and you are signed in. We could not send the confirmation email to{' '}
+                <strong className="text-(--text-strong)">{createdEmail}</strong> just now; you can resend it from your dashboard in a few minutes.
+              </p>
+            )}
             <button type="button" className="btn-primary w-full" onClick={() => finish(true)}>
               Continue
             </button>
