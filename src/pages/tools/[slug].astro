@@ -3,8 +3,9 @@ import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
 import ToolTile from '../../components/ToolTile';
 import SaveToolButton from '../../components/SaveToolButton';
+import ShareLink from '../../components/ShareLink.astro';
 import { alternativesFor, capabilityById, categoryById, categoryOf, comparisonsWith, hasAlternativesPage, pipelinesUsingTool, pipelinesForCapability, tools } from '../../lib/catalog';
-import { PRICING_LABEL, SKILL_LABEL, shortName } from '../../lib/labels';
+import { PRICING_LABEL, SKILL_LABEL, longDate, shortName } from '../../lib/labels';
 import type { Tool } from '../../lib/types';
 import { pickDescription, pickTitle } from '../../lib/seo';
 import PipelineLink from '../../components/PipelineLink.astro';
@@ -22,12 +23,11 @@ const alternatives = alternativesFor(tool, 6);
 const matchups = comparisonsWith(tool).slice(0, 6);
 // The sidebar lists the first few pipelines; the rest open under "Show all" (a <details>, so no script needed).
 const TOP_PIPELINES = 5;
-const formatDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 // Imported entries carry the import date, not a real one, so only show dates that mean something.
 const dateNote = tool.reviewedAt
-  ? `Last checked against ${tool.name}'s site on ${formatDate(tool.reviewedAt)}.`
+  ? `Last checked against ${tool.name}'s site on ${longDate(tool.reviewedAt)}.`
   : tool.source !== 'legacy'
-    ? `Added on ${formatDate(tool.addedAt)}.`
+    ? `Added on ${longDate(tool.addedAt)}.`
     : '';
 const host = new URL(tool.url).hostname.replace(/^www\./, '');
 const description = pickDescription(
@@ -47,6 +47,8 @@ const title = pickTitle(
 <Base
   title={title}
   description={description}
+  ogImage={`/og/tools/${tool.slug}.png`}
+  ogImageAlt={`${tool.name}: ${tool.tagline}`}
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -71,7 +73,8 @@ const title = pickTitle(
           <p class="mt-2 max-w-2xl text-lg muted">{tool.tagline}</p>
         </div>
       </div>
-      <div class="flex shrink-0 gap-2">
+      <div class="flex shrink-0 flex-wrap gap-2">
+        <ShareLink />
         <SaveToolButton client:visible slug={tool.slug} />
         <a href={tool.url} target="_blank" rel="noopener noreferrer nofollow" class="btn-primary">Visit {host} ↗</a>
       </div>

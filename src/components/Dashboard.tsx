@@ -5,6 +5,8 @@ import ToolTile from './ToolTile';
 import SignInOptions from './SignInOptions';
 import ConfirmEmailNotice from './ConfirmEmailNotice';
 import PipelineTile from './PipelineTile';
+import ShareButton from './ShareButton';
+import { planPath } from '../lib/planLink';
 import { recommendPipelines, recommendTools, toolkitByCapability } from '../lib/match';
 import { cachedUserData, deleteMyData, loadUserData, onUserDataChange, useAuthUser } from '../lib/userData';
 import type { PipelineIndexEntry, Profile, ToolIndexEntry } from '../lib/types';
@@ -144,7 +146,10 @@ export default function Dashboard() {
             Based on: {profile.tasks.map((t) => taxonomy.tasks.find((x) => x.id === t)?.label).filter(Boolean).join(', ')}
           </p>
         </div>
-        <a href="/start/" className="btn-secondary">Edit answers</a>
+        <div className="flex flex-wrap gap-2">
+          <ShareButton url={planPath(profile)} title="My AI toolkit on AIToolVerse" label="Share my plan" />
+          <a href="/start/" className="btn-secondary">Edit answers</a>
+        </div>
       </div>
 
       {user && <ConfirmEmailNotice user={user} className="mt-6" />}

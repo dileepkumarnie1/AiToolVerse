@@ -1,6 +1,7 @@
 // Enhancements shared by every page: the dark/light switch, the header menu, search and row carousels.
 // Pages work without this script; it only adds convenience. Nothing is hidden waiting for it.
 import { THEME_COLORS, THEME_KEY } from '../lib/theme.mjs';
+import { shareLink } from '../lib/share';
 
 const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -162,4 +163,20 @@ document.querySelectorAll<HTMLElement>('[data-row]').forEach((wrap) => {
   row.addEventListener('dragstart', (event) => event.preventDefault());
 
   sync();
+});
+
+/* ---------- Share buttons (ShareLink.astro): share sheet on phones, copy the link elsewhere ---------- */
+document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) => {
+  const label = button.querySelector<HTMLElement>('[data-share-label]');
+  const original = label?.textContent ?? 'Share';
+  let timer = 0;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href;
+    const result = await shareLink(url, document.title);
+    if (!label || (result !== 'copied' && result !== 'failed')) return;
+    label.textContent = result === 'copied' ? 'Link copied' : 'Could not copy';
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (label.textContent = original), 2500);
+  });
 });

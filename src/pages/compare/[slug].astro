@@ -1,8 +1,9 @@
 ---
+import ShareLink from '../../components/ShareLink.astro';
 import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
 import { capabilityById, comparisons, comparisonsWith, hasAlternativesPage, pipelinesUsingTool, trendOf, trends } from '../../lib/catalog';
-import { PRICING_LABEL, SKILL_LABEL, shortName } from '../../lib/labels';
+import { PRICING_LABEL, SKILL_LABEL, midSentence, shortName } from '../../lib/labels';
 import type { Comparison, Tool } from '../../lib/types';
 import { pickDescription, pickTitle } from '../../lib/seo';
 
@@ -28,7 +29,7 @@ const reasons = (x: Tool, y: Tool) => {
   if (PRICE_RANK[x.pricing] < PRICE_RANK[y.pricing]) list.push(x.pricing === 'free' ? 'You want a tool that is free to use.' : 'You want to start on a free plan.');
   if (SKILL_RANK[x.skillLevel] < SKILL_RANK[y.skillLevel]) list.push('You want the easier of the two to start with.');
   if (x.openSource && !y.openSource) list.push('You prefer open-source software.');
-  for (const c of only(x, y).slice(0, 2)) list.push(`You also need ${label(c).toLowerCase()}.`);
+  for (const c of only(x, y).slice(0, 2)) list.push(`You also need ${midSentence(label(c))}.`);
   if (pipelineCount(x) > pipelineCount(y)) list.push(`You want a ready-made path: it is used in ${pipelineCount(x)} of our pipelines.`);
   return list;
 };
@@ -47,13 +48,18 @@ const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug
 ---
 
 <Base
+  ogImage={`/og/compare/${comparison.slug}.png`}
+  ogImageAlt={`${nameA} vs ${nameB} compared`}
   title={pickTitle(`${nameA} vs ${nameB}: price, level and what each does best`, `${nameA} vs ${nameB}: pricing and best uses`, `${nameA} vs ${nameB} compared`, `${nameA} vs ${nameB}`)}
-  description={pickDescription(`${nameA} or ${nameB}? Two ${group.toLowerCase()} compared on pricing, skill level, tasks, pros and cons.`, `${nameA} or ${nameB}? Compared on pricing, skill level, tasks, pros and cons.`)}
+  description={pickDescription(`${nameA} or ${nameB}? Two ${midSentence(group)} compared on pricing, skill level, tasks, pros and cons.`, `${nameA} or ${nameB}? Compared on pricing, skill level, tasks, pros and cons.`)}
 >
   <article class="container-page pt-10">
-    <nav aria-label="Breadcrumb" class="text-sm muted">
-      <a href="/compare/" class="hover:text-ink-900 dark:hover:text-white">Compare</a> / {group}
-    </nav>
+    <div class="flex items-center justify-between gap-4">
+      <nav aria-label="Breadcrumb" class="text-sm muted">
+        <a href="/compare/" class="hover:text-ink-900 dark:hover:text-white">Compare</a> / {group}
+      </nav>
+      <ShareLink label="Share this comparison" />
+    </div>
 
     <header class="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-4 border-y border-(--rule) py-8 sm:py-12">
       <a href={`/tools/${a.slug}/`} class="flex flex-col items-center gap-3 text-center">

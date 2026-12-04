@@ -1,0 +1,15 @@
+---
+// "Share" button for static pages. Hidden until src/scripts/ui.ts wires it up, so it never shows without JavaScript.
+interface Props {
+  label?: string;
+  class?: string;
+}
+const { label = 'Share', class: className = 'btn-secondary' } = Astro.props;
+---
+
+<button type="button" class={className} data-share hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"></path>
+  </svg>
+  <span data-share-label aria-live="polite">{label}</span>
+</button>
