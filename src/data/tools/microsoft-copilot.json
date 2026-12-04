@@ -1,18 +1,17 @@
 {
   "slug": "microsoft-copilot",
   "name": "Microsoft Copilot",
-  "url": "https://copilot.microsoft.com/",
-  "tagline": "Web chat assistant with Bing context and plugins.",
-  "about": "Brings web‑aware chat, image creation, and graph‑based answers in one place.",
+  "url": "https://copilot.com/",
+  "tagline": "Microsoft's AI assistant for chat, writing, images and web answers, on the web, Windows and phones.",
+  "about": "Microsoft Copilot is a general AI assistant. You can chat, ask questions answered from the web, create images and get help with writing; with a Microsoft 365 plan it also works inside Word, Excel and Outlook.",
   "pros": [
-    "Good web grounding.",
-    "Image generation built‑in.",
-    "Free access level."
+    "Answers use current web results with links.",
+    "Image creation built in.",
+    "Free to use with a Microsoft account."
   ],
   "cons": [
-    "Occasional guardrail friction.",
-    "Regional variation.",
-    "Less controllable than APIs."
+    "The deepest Office features need a Microsoft 365 plan.",
+    "Fewer settings to control than tools built for power users."
   ],
   "capabilities": [
     "chat-assistant",
@@ -26,5 +25,6 @@
   "skillLevel": "advanced",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

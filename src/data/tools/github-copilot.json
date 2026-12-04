@@ -2,12 +2,12 @@
   "slug": "github-copilot",
   "name": "GitHub Copilot",
   "url": "https://github.com/features/copilot",
-  "tagline": "An AI pair programmer that offers autocomplete-style suggestions as you code.",
-  "about": "GitHub Copilot is a cloud-based artificial intelligence tool developed by GitHub and OpenAI to assist users of various code editors by autocompleting code. It understands context from comments and code to suggest individual lines and whole functions instantly.",
+  "tagline": "GitHub's AI coding agent: from an issue to a reviewed pull request, in your editor, terminal and on GitHub.",
+  "about": "GitHub Copilot started as code autocomplete and is now a coding agent. You can assign it an issue and it opens a pull request, review code with it, or use it in your editor, the terminal and on github.com, with a choice of AI models.",
   "pros": [
-    "Dramatically speeds up coding and reduces boilerplate.",
-    "Integrates seamlessly into popular code editors.",
-    "Learns from your coding style."
+    "Works from issue to pull request inside GitHub.",
+    "Available in the major editors and the terminal.",
+    "Free tier for individuals."
   ],
   "cons": [
     "Requires a subscription after the trial period.",
@@ -24,5 +24,6 @@
   "skillLevel": "advanced",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

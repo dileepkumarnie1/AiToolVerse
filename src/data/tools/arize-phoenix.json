@@ -1,7 +1,7 @@
 {
   "slug": "arize-phoenix",
   "name": "Arize Phoenix",
-  "url": "https://phoenix.arize.com/",
+  "url": "https://arize.com/phoenix/",
   "tagline": "Open-source observability for LLM apps and retrieval-augmented generation.",
   "about": "Phoenix helps you trace, debug, and evaluate LLM and RAG systems with structured telemetry.",
   "pros": [
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

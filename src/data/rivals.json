@@ -17,7 +17,7 @@
     {"label":"SEO tools","tools":["semrush","ahrefs","surfer-seo","clearscope","frase"]},
     {"label":"Automation platforms","tools":["zapier","n8n","make","gumloop","ifttt","pipedream","activepieces","bardeen","lindy"]},
     {"label":"AI agents","tools":["manus","genspark","openclaw"]},
-    {"label":"AI research tools","tools":["perplexity-ai","consensus","elicit","notebook-llm","you-com","chatpdf","scite","scispace","paperpal","semantic-scholar","kagi"]},
+    {"label":"AI research tools","tools":["perplexity-ai","consensus","elicit","notebook-llm","chatpdf","scite","scispace","paperpal","semantic-scholar","kagi"]},
     {"label":"AI note-taking tools","tools":["notion-ai","obsidian","mem","reflect","tana","capacities","coda-ai"]},
     {"label":"AI presentation makers","tools":["gamma","beautiful-ai","canva-presentations","pitch","decktopus","napkin-ai","plusai","magicslides"]},
     {"label":"AI video editors","tools":["capcut","descript","veed-io","opus-clip","kapwing","filmora","submagic","pictory","clipchamp"]},
