@@ -2,25 +2,27 @@
   "slug": "you-com",
   "name": "You.com",
   "url": "https://you.com/",
-  "tagline": "Search engine with an AI chat that answers with cited sources.",
-  "about": "You.com combines search, chat, and generative AI for a customizable, privacy-respecting experience.",
+  "tagline": "Web search and research APIs that give AI apps and agents current, cited information.",
+  "about": "You.com now focuses on developers: its APIs return web search results, page contents, answers and longer research reports for AI applications and agents to use. It is no longer mainly a consumer search engine.",
   "pros": [
-    "Answers cite their sources.",
-    "Choose between several AI models.",
-    "Privacy-focused search."
+    "Gives AI apps fresh web results with sources.",
+    "Search, page extraction and research in one API.",
+    "Free tier to try the API."
   ],
   "cons": [
-    "Answer quality varies by question.",
-    "The strongest models need a paid plan."
+    "Aimed at developers; not an everyday search engine any more.",
+    "Usage-based pricing to plan for at scale."
   ],
   "capabilities": [
-    "chat-assistant",
-    "research-search"
+    "developer-api",
+    "research-search",
+    "agents"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

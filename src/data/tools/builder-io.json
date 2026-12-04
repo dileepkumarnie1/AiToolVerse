@@ -2,25 +2,28 @@
   "slug": "builder-io",
   "name": "Builder.io",
   "url": "https://www.builder.io/",
-  "tagline": "Visual web builder with AI capabilities for generating and editing pages.",
-  "about": "Builder.io combines a visual editor with AI to speed up landing pages and content updates.",
+  "tagline": "A shared workspace where engineers, designers and marketers change a real codebase with AI agents, in your own components.",
+  "about": "Builder.io lets a whole product team work in the real app instead of handing files around. Engineers push a branch, then designers, product managers and marketers use its agent to adjust layout, copy and UI with the existing design system, and the changes come back as code for review.",
   "pros": [
-    "Turns Figma designs into code with AI.",
-    "Visual editing for marketers on top of your own components.",
-    "Works with React, Vue, Angular and others."
+    "Non-engineers can change the live product in code.",
+    "Uses your own components and design system.",
+    "Changes arrive as pull requests to review."
   ],
   "cons": [
-    "Setup needs developer time.",
-    "Advanced features sit in higher tiers."
+    "Needs developer setup to connect the codebase.",
+    "Most useful for teams, less so for solo builders."
   ],
   "capabilities": [
+    "app-builder",
+    "code-assistant",
     "graphic-design",
-    "developer-api"
+    "agents"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

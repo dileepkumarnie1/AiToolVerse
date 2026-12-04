@@ -2,12 +2,12 @@
   "slug": "cursor",
   "name": "Cursor",
   "url": "https://cursor.com/",
-  "tagline": "An AI-first code editor designed for pair-programming with a powerful AI.",
-  "about": "Cursor is a standalone code editor built from the ground up for AI-assisted development. It's a fork of VS Code that deeply integrates features like code generation, debugging with AI, and project-wide understanding of your codebase.",
+  "tagline": "A code editor built around AI agents that plan and write code across your project, plus fast autocomplete as you type.",
+  "about": "Cursor is a code editor based on VS Code, built around AI. Its agents take a task, plan the change and edit files across your project, and you can hand work off to agents running in the background, while autocomplete predicts your next edit as you type.",
   "pros": [
-    "Deeply integrated AI features feel native.",
-    "Can understand and work with your entire codebase.",
-    "Offers a generous free tier."
+    "Agents work across the whole codebase, not one file.",
+    "Familiar VS Code layout, settings and extensions.",
+    "Fast, accurate next-edit autocomplete."
   ],
   "cons": [
     "Is a separate application, not a plugin for your existing editor.",
@@ -24,5 +24,6 @@
   "skillLevel": "advanced",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

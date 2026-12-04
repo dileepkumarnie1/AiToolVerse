@@ -2,17 +2,15 @@
   "slug": "dall-e-3",
   "name": "DALL-E 3",
   "url": "https://openai.com/dall-e-3",
-  "tagline": "OpenAI's advanced image generation model, integrated into ChatGPT Plus.",
-  "about": "DALL-E 3 is the latest version of OpenAI's text-to-image model. It is known for its ability to follow complex prompts with a high degree of accuracy and nuance, and it's directly integrated into the ChatGPT interface for paid users.",
+  "tagline": "OpenAI's 2023 text-to-image model, since succeeded by the image generation built into ChatGPT.",
+  "about": "DALL-E 3 was OpenAI's image model from 2023, known for following detailed prompts and for its ChatGPT integration. OpenAI now points people to ChatGPT Images, its newer image generation inside ChatGPT, so use ChatGPT for current results.",
   "pros": [
-    "Excellent at interpreting complex, detailed prompts.",
-    "Natively integrated with ChatGPT for easy use.",
-    "Generally better at rendering text and hands than previous models."
+    "Follows long, detailed prompts well.",
+    "Easy to use through ChatGPT."
   ],
   "cons": [
-    "Requires a ChatGPT Plus subscription.",
-    "Less artistic control compared to Midjourney's parameters.",
-    "Subject to OpenAI's content restrictions."
+    "Superseded by newer image generation in ChatGPT.",
+    "Less control over style than Midjourney."
   ],
   "capabilities": [
     "image-generation"
@@ -22,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

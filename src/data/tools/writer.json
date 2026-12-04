@@ -1,28 +1,29 @@
 {
   "slug": "writer",
-  "name": "Writer",
+  "name": "WRITER",
   "url": "https://writer.com/",
-  "tagline": "Enterprise generative AI platform for accurate, on-brand content.",
-  "about": "Writer is an enterprise-grade generative AI platform that lets organizations ground models in their own data, brand, and style guidelines so every output is consistent, accurate, and compliant across teams.",
+  "tagline": "Enterprise AI agent platform for marketing, sales and support teams, grounded in company knowledge and brand rules.",
+  "about": "WRITER gives large companies agents and multi-step playbooks that work across their business apps. Its Enterprise Brain grounds the agents in brand guidelines, product knowledge and compliance rules, and it ships its own models and governance tools.",
   "pros": [
-    "Supports brand and style governance.",
-    "Private data grounding improves factual accuracy.",
-    "Enterprise security and compliance features."
+    "Agents follow brand, product and compliance rules.",
+    "Playbooks automate multi-step work across business apps.",
+    "Enterprise security and governance built in."
   ],
   "cons": [
-    "Higher cost for smaller teams.",
-    "Setup and data integration required.",
-    "Less oriented to open-ended creative exploration."
+    "Sold to larger companies through demos, not self-serve plans.",
+    "Needs setup and connected data to pay off."
   ],
   "capabilities": [
-    "chat-assistant",
+    "agents",
     "writing",
-    "voice-tts"
+    "marketing-seo",
+    "automation"
   ],
   "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

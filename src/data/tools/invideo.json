@@ -1,29 +1,29 @@
 {
   "slug": "invideo",
-  "name": "InVideo",
+  "name": "invideo",
   "url": "https://invideo.io/",
-  "tagline": "Online video editor that turns a script or article into a video with stock footage.",
-  "about": "InVideo is a web-based video creation platform that uses AI to help users turn text content, such as blog posts, into videos. It offers a large library of templates, stock footage, and music, making it ideal for social media and marketing content.",
+  "tagline": "An agentic video editor: upload footage, describe the edit and its AI agents find the shots and cut the video.",
+  "about": "invideo has moved from template-based text-to-video to an editing agent. It watches and logs your clips, finds moments when you describe them, applies changes across many shots at once, and can also generate images and video with built-in AI models. It works on the web and inside ChatGPT and Claude.",
   "pros": [
-    "AI text-to-video feature is great for content repurposing.",
-    "Massive library of templates and stock assets.",
-    "User-friendly interface for beginners."
+    "Finds moments in long footage from a description.",
+    "Applies one change across many clips.",
+    "Image and video generation models included."
   ],
   "cons": [
-    "AI-generated videos can feel generic and require customization.",
-    "Exporting in high resolution is a premium feature.",
-    "The editor can sometimes be slow and buggy."
+    "Plans and credits take some reading to understand.",
+    "Agent edits still need a human review."
   ],
   "capabilities": [
+    "video-editing",
     "video-generation",
     "social-media",
-    "video-editing",
-    "marketing-seo"
+    "agents"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

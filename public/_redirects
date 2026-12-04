@@ -558,3 +558,12 @@
 /category/*                             /categories/                                  301
 /use-case/*                             /pipelines/                                   301
 /stacks/*                               /pipelines/                                   301
+# You.com became a developer API (Dec 2026); it left the research-tool comparisons.
+/compare/perplexity-ai-vs-you-com /alternatives/perplexity-ai/ 301
+/compare/perplexity-ai-vs-you-com/ /alternatives/perplexity-ai/ 301
+/compare/consensus-vs-you-com /alternatives/consensus/ 301
+/compare/consensus-vs-you-com/ /alternatives/consensus/ 301
+/compare/elicit-vs-you-com /alternatives/elicit/ 301
+/compare/elicit-vs-you-com/ /alternatives/elicit/ 301
+/compare/notebook-llm-vs-you-com /alternatives/notebook-llm/ 301
+/compare/notebook-llm-vs-you-com/ /alternatives/notebook-llm/ 301

@@ -2,17 +2,16 @@
   "slug": "copy-ai",
   "name": "Copy.ai",
   "url": "https://www.copy.ai/",
-  "tagline": "An AI writing tool with a large suite of templates for marketing and sales copy.",
-  "about": "Copy.ai is an AI-powered writing tool that helps generate a wide range of marketing copy and other content. It provides over 90 templates and tools for tasks like writing blog posts, social media updates, ad copy, and sales emails. It is known for its user-friendly interface and features that can automate marketing workflows and maintain a consistent brand voice.",
+  "tagline": "A go-to-market AI platform that runs sales and marketing workflows: prospecting, lead research, CRM enrichment and content.",
+  "about": "Copy.ai started as a copywriting tool and now calls itself a GTM AI platform. Teams build workflows from actions, data tables and agents that research accounts, process inbound leads, enrich the CRM and produce on-brand content.",
   "pros": [
-    "Extensive library of templates for specific marketing tasks.",
-    "Real-time web search capability allows for more current content generation.",
-    "Generous free plan and cost-effective for teams."
+    "Workflows cover sales and marketing, not just copy.",
+    "Brand voice and data tables keep output consistent.",
+    "Connects to CRMs and other sales tools."
   ],
   "cons": [
-    "Long-form content editor is less robust than some competitors.",
-    "Generated content always requires fact-checking for accuracy.",
-    "Lacks built-in SEO optimization tools and a plagiarism checker."
+    "Built for teams; heavy for someone who only wants quick copy.",
+    "Getting the most from it means designing workflows."
   ],
   "capabilities": [
     "marketing-seo",
@@ -25,5 +24,6 @@
   "skillLevel": "intermediate",
   "popularity": 96,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

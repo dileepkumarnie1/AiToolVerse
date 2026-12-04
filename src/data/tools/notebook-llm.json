@@ -1,16 +1,16 @@
 {
   "slug": "notebook-llm",
-  "name": "NotebookLM",
-  "url": "https://notebooklm.google.com/",
-  "tagline": "Google's research notebook: ask questions about your sources and turn them into audio overviews.",
-  "about": "NotebookLM lets you add documents, web pages and videos as sources, then ask questions, get summaries and study guides, or generate an audio overview that discusses them.",
+  "name": "Gemini Notebook (formerly NotebookLM)",
+  "url": "https://notebook.google.com/",
+  "tagline": "Google's research notebook: ask questions about your own sources and turn them into slides, mind maps, audio and video overviews.",
+  "about": "Gemini Notebook, the new name for NotebookLM, works from the documents, web pages and videos you add. It answers questions with citations to those sources and can turn them into study guides, slide decks, mind maps and audio or video overviews.",
   "pros": [
     "Answers only from the sources you add, with citations.",
-    "Turns sources into a podcast-style audio overview.",
+    "Turns sources into slides, mind maps and audio or video overviews.",
     "Free with a Google account."
   ],
   "cons": [
-    "Works only with the sources you upload.",
+    "Works only with the sources you add.",
     "Needs a Google account."
   ],
   "capabilities": [
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 90,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
