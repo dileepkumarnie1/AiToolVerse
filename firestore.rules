@@ -25,10 +25,12 @@ service cloud.firestore {
         && p.budget in ['free', 'freemium', 'paid'];
     }
 
+    // progress: finished pipeline steps, each "pipeline-slug:step-index".
     function validUserDoc(d) {
-      return d.keys().hasOnly(['profile', 'savedTools', 'updatedAt'])
+      return d.keys().hasOnly(['profile', 'savedTools', 'progress', 'updatedAt'])
         && (!('profile' in d) || validProfile(d.profile))
         && (!('savedTools' in d) || isStringList(d.savedTools, 300, 60))
+        && (!('progress' in d) || isStringList(d.progress, 400, 64))
         && d.updatedAt == request.time;
     }
 

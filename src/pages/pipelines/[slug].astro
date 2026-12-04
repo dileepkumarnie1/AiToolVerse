@@ -1,4 +1,5 @@
 ---
+import PipelineProgress from '../../components/PipelineProgress';
 import ShareLink from '../../components/ShareLink.astro';
 import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
@@ -46,6 +47,10 @@ const steps = pipeline.steps.map((s) => ({
       <div><dt>Level</dt><dd>{SKILL_LABEL[pipeline.difficulty]}</dd></div>
     </dl>
 
+    <div class="mt-10">
+      <PipelineProgress client:idle slug={pipeline.slug} stepCount={pipeline.steps.length} />
+    </div>
+
     <ol class="mt-12">
       {
         steps.map((s, i) => (
@@ -86,6 +91,8 @@ const steps = pipeline.steps.map((s) => ({
                   ))}
                 </p>
               )}
+
+              <div data-step-done={i} />
             </section>
           </li>
         ))
