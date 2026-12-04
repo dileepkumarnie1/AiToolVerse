@@ -2,16 +2,16 @@
   "slug": "warp",
   "name": "Warp",
   "url": "https://www.warp.dev/",
-  "tagline": "Terminal-based development environment for coding with multiple AI agents.",
-  "about": "Warp grew out of a modern terminal and now runs AI coding agents alongside your shell, editor and code review. Developers can hand tasks to several agents at once and check their changes in one place.",
+  "tagline": "Terminal and coding agent, plus infrastructure for running teams of coding agents in the cloud.",
+  "about": "Warp started as a modern terminal and now offers three things: the Warp Terminal for agent-assisted coding, the Warp Agent CLI that runs in any terminal, and Warp Factories, infrastructure for defining and running \"software factories\" of coding agents with any model, with benchmarks, evals and automations.",
   "pros": [
-    "Fast, modern terminal.",
-    "Runs several agents in parallel.",
-    "Client code is open source."
+    "Fast terminal with built-in agents.",
+    "Agent CLI works in any terminal.",
+    "Any model, including your own."
   ],
   "cons": [
-    "Heavy AI use needs a paid plan.",
-    "Some features need an account."
+    "Factories are aimed at engineering organisations.",
+    "Heavy agent use needs a paid plan."
   ],
   "capabilities": [
     "code-assistant",
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

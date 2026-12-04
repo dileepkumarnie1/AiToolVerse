@@ -1,27 +1,28 @@
 {
   "slug": "superagent-sh",
-  "name": "Superagent.sh",
+  "name": "Superagent",
   "url": "https://superagent.sh/",
-  "tagline": "An open-source framework for building, managing, and deploying AI agents.",
-  "about": "Superagent is an open-source developer framework designed to simplify the process of creating and deploying AI agents. It provides features like long-term memory, connectivity to various data sources and tools, and a simple API for running and managing agent workflows.",
+  "tagline": "Security agents that review pull requests, red-team your app and check dependencies and images.",
+  "about": "Superagent has moved from an agent framework to security. It adds specialised security agents to your existing workflow: scanning pull requests, red-teaming, validating dependencies and container images, and protecting AI agents. You can also plug its security capabilities into your own agents over MCP.",
   "pros": [
-    "Simplifies the agent development process with a clean API.",
-    "Open-source with the option for a managed cloud platform.",
-    "Built-in support for document retrieval (RAG) and tool use."
+    "Reviews pull requests for security issues.",
+    "Plugs into existing agents over MCP.",
+    "Free plan to start."
   ],
   "cons": [
-    "Smaller community and ecosystem compared to LangChain.",
-    "As a newer framework, some features may be less mature.",
-    "The cloud platform can become costly depending on usage."
+    "No longer a general agent framework.",
+    "Findings still need a developer to judge."
   ],
   "capabilities": [
-    "agents",
-    "developer-api"
+    "cybersecurity",
+    "code-assistant",
+    "agents"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

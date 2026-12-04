@@ -2,28 +2,27 @@
   "slug": "tailor-brands",
   "name": "Tailor Brands",
   "url": "https://www.tailorbrands.com/",
-  "tagline": "Robust AI branding platform generating style guides, social posts, and landing pages for long-term consistency.",
-  "about": "Tailor Brands is a comprehensive AI branding platform that goes beyond logos to generate brand style guides, social media posts, and landing pages. Its focus is on long-term brand consistency and scalability for growing businesses.",
+  "tagline": "Helps you start and run a small business: LLC formation, logo, website, banking and bookkeeping.",
+  "about": "Tailor Brands began as an AI logo maker and now covers the whole business setup. It forms LLCs and corporations, acts as registered agent, gets an EIN and permits, and handles compliance, bookkeeping and taxes, alongside a logo maker, website, domain, business email and print store. Navi offers AI guidance along the way.",
   "pros": [
-    "Complete branding ecosystem",
-    "Style guide generation",
-    "Social media integration",
-    "Scalable for growth"
+    "Business formation and branding in one place.",
+    "Logo maker and website included.",
+    "Guided for first-time founders."
   ],
   "cons": [
-    "Subscription-based pricing",
-    "Can be complex for simple needs",
-    "Ongoing costs"
+    "US-focused for formation services.",
+    "Add-on services increase the cost."
   ],
   "capabilities": [
     "logo-branding",
-    "social-media",
-    "graphic-design"
+    "legal",
+    "app-builder"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
