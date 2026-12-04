@@ -646,3 +646,22 @@
 /tools/scenario-gg/ /tools/scenario/ 301
 /alternatives/scenario-gg /tools/scenario/ 301
 /alternatives/scenario-gg/ /tools/scenario/ 301
+
+# Removed in the blocked-sites recheck (Dec 2026): Mem shuts down 15 Jan 2027 (read-only from
+# 18 Dec 2026); Haiper closed its consumer app in 2025 and its site no longer loads
+/tools/mem /best/notes-knowledge/ 301
+/tools/mem/ /best/notes-knowledge/ 301
+/alternatives/mem /best/notes-knowledge/ 301
+/alternatives/mem/ /best/notes-knowledge/ 301
+/compare/mem-vs-notion-ai /alternatives/notion-ai/ 301
+/compare/mem-vs-notion-ai/ /alternatives/notion-ai/ 301
+/compare/mem-vs-obsidian /alternatives/obsidian/ 301
+/compare/mem-vs-obsidian/ /alternatives/obsidian/ 301
+/compare/mem-vs-reflect /alternatives/reflect/ 301
+/compare/mem-vs-reflect/ /alternatives/reflect/ 301
+/compare/mem-vs-tana /alternatives/tana/ 301
+/compare/mem-vs-tana/ /alternatives/tana/ 301
+/tools/haiper /best/video-generation/ 301
+/tools/haiper/ /best/video-generation/ 301
+/alternatives/haiper /best/video-generation/ 301
+/alternatives/haiper/ /best/video-generation/ 301

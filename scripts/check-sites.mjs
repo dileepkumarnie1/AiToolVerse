@@ -6,6 +6,7 @@
  * never work around a block.
  *
  *   node scripts/check-sites.mjs --from=150 --count=150 [--out=report.json]
+ *   node scripts/check-sites.mjs --only=slug-a,slug-b   (recheck specific tools)
  *
  * Tools are ordered by popularity (ties by slug), skipping the ones listed in --exclude (comma separated).
  */
@@ -16,13 +17,14 @@ const from = Number(arg('from', 0));
 const count = Number(arg('count', 150));
 const out = arg('out', 'site-check.json');
 const exclude = new Set(arg('exclude', '').split(',').filter(Boolean));
+const only = new Set(arg('only', '').split(',').filter(Boolean));
 
 const dir = 'src/data/tools';
 const tools = readdirSync(dir)
   .map((f) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')))
-  .filter((t) => !exclude.has(t.slug))
+  .filter((t) => !exclude.has(t.slug) && (!only.size || only.has(t.slug)))
   .sort((a, b) => b.popularity - a.popularity || a.slug.localeCompare(b.slug))
-  .slice(from, from + count);
+  .slice(only.size ? 0 : from, only.size ? undefined : from + count);
 
 const UA = 'AIToolVerse-catalog-check/1.0 (+https://aitoolverse.ai/about/)';
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&#0?39;|&#x27;|&rsquo;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
