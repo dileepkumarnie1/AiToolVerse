@@ -272,7 +272,7 @@
       { "title": "Search with sources", "description": "Ask specific questions and open the cited sources for important claims.", "capability": "research-search", "tools": ["perplexity-ai", "microsoft-copilot"] },
       { "title": "Go deep on documents", "description": "Upload PDFs and articles and ask questions across all of them.", "capability": "notes-knowledge", "tools": ["notebook-llm"] },
       { "title": "Synthesize a brief", "description": "Write a one-page brief: what we know, what is uncertain, what to do next.", "capability": "writing", "tools": ["claude", "chatgpt"] },
-      { "title": "Save to your second brain", "description": "Store the brief with links so it compounds over time.", "capability": "notes-knowledge", "tools": ["obsidian", "mem"] }
+      { "title": "Save to your second brain", "description": "Store the brief with links so it compounds over time.", "capability": "notes-knowledge", "tools": ["obsidian", "notion-ai"] }
     ]
   },
   {

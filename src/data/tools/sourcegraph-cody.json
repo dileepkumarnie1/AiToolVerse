@@ -2,27 +2,27 @@
   "slug": "sourcegraph-cody",
   "name": "Sourcegraph Cody",
   "url": "https://sourcegraph.com/cody",
-  "tagline": "Codebase‑aware AI for large repos with powerful context windows.",
-  "about": "Understands big monorepos, references, and symbols to answer and refactor at scale.",
+  "tagline": "AI coding assistant that draws context from your whole codebase; now for Sourcegraph Enterprise customers.",
+  "about": "Cody is Sourcegraph's AI coding assistant. It uses current LLMs together with Sourcegraph's code search to pull context from local and remote repositories, so it can explain, write and fix code across large codebases. It runs in VS Code, JetBrains IDEs, Visual Studio and the web, and is now offered only with Sourcegraph Enterprise.",
   "pros": [
-    "Great code navigation context.",
-    "Handles big repos.",
-    "IDE + chat + CLI."
+    "Context from large and multiple repositories.",
+    "Works in the main IDEs and on the web.",
+    "Uses current models."
   ],
   "cons": [
-    "Best with Sourcegraph setup.",
-    "Paid for enterprise scale.",
-    "Learning curve for config."
+    "Enterprise only; no free or individual plan.",
+    "Needs a Sourcegraph deployment."
   ],
   "capabilities": [
     "code-assistant",
     "chat-assistant",
     "developer-api"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
