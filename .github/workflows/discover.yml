@@ -54,6 +54,7 @@ jobs:
           npm run validate
 
       - name: Open pull request for review
+        id: pr
         if: steps.pending.outputs.open == '0'
         uses: peter-evans/create-pull-request@v8
         with:
@@ -63,8 +64,20 @@ jobs:
           title: 'New AI tools for review'
           body-path: ${{ runner.temp }}/summary.md
           labels: discovery
+          reviewers: ${{ github.repository_owner }}
           add-paths: |
             src/data/tools/*.json
             src/data/discovery-state.json
             src/data/logos.json
             public/logos/*.webp
+
+      # GitHub does not reliably notify anyone about pull requests opened by Actions (see scripts/notify-review.sh).
+      - name: Email the reviewer
+        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+        continue-on-error: true
+        env:
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+        run: |
+          scripts/notify-review.sh "AIToolVerse: New AI tools ready for review (#${{ steps.pr.outputs.pull-request-number }})" "$RUNNER_TEMP/summary.md" "${{ steps.pr.outputs.pull-request-url }}"
