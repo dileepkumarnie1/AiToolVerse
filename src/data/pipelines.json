@@ -44,7 +44,7 @@
     "timeToResult": "1 day",
     "steps": [
       { "title": "Plan the episode", "description": "Outline segments and questions, and research your guest.", "capability": "chat-assistant", "tools": ["claude", "chatgpt"] },
-      { "title": "Record in studio quality", "description": "Record locally on each side so the audio stays crisp even if the internet drops.", "capability": "podcast", "tools": ["riverside"] },
+      { "title": "Record in studio quality", "description": "Record locally on each side so the audio stays crisp even if the internet drops.", "capability": "podcast", "tools": ["riverside", "squadcast"] },
       { "title": "Clean up the audio", "description": "Remove background noise, echo and filler words in one pass.", "capability": "podcast", "tools": ["adobe-podcast", "descript"] },
       { "title": "Transcript and show notes", "description": "Generate a transcript, summary, chapters and key takeaways for your podcast page.", "capability": "transcription", "tools": ["descript", "happy-scribe"] },
       { "title": "Promote with clips", "description": "Cut the best moments into vertical clips with captions.", "capability": "video-editing", "tools": ["opus-clip"] }

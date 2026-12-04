@@ -2,29 +2,28 @@
   "slug": "trupeer",
   "name": "Trupeer",
   "url": "https://trupeer.ai/",
-  "tagline": "AI script generation, voiceovers, product video automation with multi-language support",
-  "about": "Trupeer automates product video creation with AI-generated scripts, voiceovers, and multi-language support, perfect for creating software demos and product tutorials at scale.",
+  "tagline": "Captures how work is done and turns it into training videos, process maps and docs for people and AI agents.",
+  "about": "Trupeer records your operational know-how and turns it into AI-made training videos, process maps and documentation. Teams use it for software rollouts and ERP migrations, in-app walkthroughs, workforce training, and preparing processes for AI agents to carry out.",
   "pros": [
-    "AI script generation saves time",
-    "Automatic voiceover in multiple languages",
-    "Great for creating product demos at scale",
-    "Professional-looking results"
+    "Turns screen captures into training content.",
+    "Process maps and docs from the same capture.",
+    "Free plan to start."
   ],
   "cons": [
-    "Limited customization in free tier",
-    "AI-generated content may need editing",
-    "Pricing increases with usage"
+    "Now aimed at enterprise rollouts.",
+    "Generated videos need review."
   ],
   "capabilities": [
     "screen-recording",
-    "video-generation",
+    "education-tutor",
     "automation",
-    "education-tutor"
+    "video-generation"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

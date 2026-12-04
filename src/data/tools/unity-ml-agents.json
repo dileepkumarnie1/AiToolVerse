@@ -1,29 +1,27 @@
 {
   "slug": "unity-ml-agents",
   "name": "Unity ML-Agents",
-  "url": "https://unity.com/products/machine-learning-agents",
-  "tagline": "Machine learning toolkit for training intelligent game agents",
-  "about": "Unity ML-Agents Toolkit integrates with the Unity engine to train intelligent agents and NPCs using reinforcement learning and imitation learning. Developers use this for adaptive NPC behaviors, procedural content, and scalable difficulty, making it popular among indie and AAA studios.",
+  "url": "https://github.com/Unity-Technologies/ml-agents",
+  "tagline": "Open-source Unity toolkit for training game and simulation agents with reinforcement and imitation learning.",
+  "about": "ML-Agents is Unity's open-source toolkit that turns games and simulations into environments for training intelligent agents. It uses deep reinforcement learning and imitation learning, with a Python API for training and a Unity package for running the trained agents.",
   "pros": [
-    "Open source and free",
-    "Integrates with Unity engine",
-    "Flexible reinforcement learning",
-    "Active community support"
+    "Open source and free.",
+    "Works with any Unity scene.",
+    "Reinforcement and imitation learning."
   ],
   "cons": [
-    "Requires machine learning knowledge",
-    "Can be resource-intensive",
-    "Steep learning curve"
+    "Needs Unity and Python knowledge.",
+    "Training takes time and compute."
   ],
   "capabilities": [
     "gaming-3d",
-    "agents",
-    "education-tutor"
+    "agents"
   ],
   "pricing": "free",
-  "openSource": false,
+  "openSource": true,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
