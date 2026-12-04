@@ -2,26 +2,27 @@
   "slug": "murf-ai",
   "name": "Murf AI",
   "url": "https://murf.ai/",
-  "tagline": "AI voice generator with 200+ voices in 20+ languages",
-  "about": "Murf AI is a comprehensive AI voice generator platform designed for multimedia content creation. It offers over 200 realistic AI voices across 20+ languages with advanced customization options for pitch, pace, and pronunciation. Perfect for podcasts, videos, presentations, and e-learning.",
+  "tagline": "AI voices for voiceovers, plus speech APIs and voice agents for businesses.",
+  "about": "Murf AI started as a voiceover tool for creators and now also sells text-to-speech and speech-to-text APIs and AI voice agents for call centres, sales and support. Creators can still turn scripts into voiceovers, dub and translate.",
   "pros": [
-    "Extensive voice library with diverse accents and tones",
-    "Advanced voice customization controls",
-    "Team collaboration features",
-    "Voice cloning capabilities"
+    "Large library of voices and languages.",
+    "Voiceover studio and APIs from one company.",
+    "Dubbing and translation."
   ],
   "cons": [
-    "Pricing can be steep for heavy users.",
-    "Advanced controls take time to learn.",
-    "Some voices sound robotic in certain uses."
+    "Pricing climbs with heavy use.",
+    "Some voices sound flat in long reads."
   ],
   "capabilities": [
-    "voice-tts"
+    "voice-tts",
+    "transcription",
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

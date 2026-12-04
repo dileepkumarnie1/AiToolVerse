@@ -2,18 +2,16 @@
   "slug": "motion",
   "name": "Motion",
   "url": "https://www.usemotion.com/",
-  "tagline": "AI scheduling assistant that automates tasks and meetings, minimizes decision fatigue with advanced project management.",
-  "about": "Motion is frequently rated as one of the best AI scheduling assistants. It automates both task and meeting scheduling using intelligent algorithms, offers advanced project management features, and includes ROI analysis and focus time blocking.",
+  "tagline": "Work app that schedules tasks onto your calendar, manages projects and takes meeting notes.",
+  "about": "Motion combines an AI calendar that plans your day, a task manager, project management with Gantt charts, meeting booking and a meeting notetaker. It also has AI docs, dashboards and workflows for repeatable projects.",
   "pros": [
-    "Intelligent task and meeting scheduling",
-    "Reduces decision fatigue",
-    "Project management features",
-    "ROI tracking"
+    "Plans tasks onto your calendar automatically.",
+    "Projects, tasks, meetings and notes in one app.",
+    "Templates for agencies and service businesses."
   ],
   "cons": [
-    "Higher price point ($19/month)",
-    "Learning curve for full features",
-    "Can be overwhelming initially"
+    "Paid only.",
+    "Many features to learn."
   ],
   "capabilities": [
     "scheduling",
@@ -25,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

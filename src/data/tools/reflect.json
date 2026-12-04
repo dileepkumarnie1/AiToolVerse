@@ -2,28 +2,26 @@
   "slug": "reflect",
   "name": "Reflect",
   "url": "https://reflect.app/",
-  "tagline": "Networked note-taking with ChatGPT-4 built-in for idea connection, journaling, and knowledge building.",
-  "about": "Reflect ties your notes across time, connecting ideas and enabling seamless flow of thoughts. Its strong AI integration with ChatGPT-4 supports summaries, context-aware suggestions, and knowledge building from daily notes and journal entries.",
+  "tagline": "Open-source note-taking app with daily notes, backlinks and local Markdown files.",
+  "about": "Reflect Open is an open-source note-taking app built around daily notes and backlinks. Notes are local Markdown files in a folder you choose, synced through iCloud Drive or Git. Optional AI features answer questions with links to your notes, summarise and improve writing, using your own API key.",
   "pros": [
-    "Networked thought connections",
-    "Built-in ChatGPT-4",
-    "Great for journaling",
-    "Daily note workflow"
+    "Open source, and free on Mac.",
+    "Your notes stay as Markdown files you own.",
+    "AI is optional and uses your own key."
   ],
   "cons": [
-    "Subscription only.",
-    "Linked notes take time to pay off.",
-    "Can feel overwhelming at first."
+    "iPhone and iPad apps need a subscription.",
+    "AI usage is billed by your model provider."
   ],
   "capabilities": [
     "notes-knowledge",
-    "chat-assistant",
     "summarization"
   ],
-  "pricing": "paid",
-  "openSource": false,
+  "pricing": "freemium",
+  "openSource": true,
   "skillLevel": "beginner",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

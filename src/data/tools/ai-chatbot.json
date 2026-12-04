@@ -2,23 +2,25 @@
   "slug": "ai-chatbot",
   "name": "Chat SDK",
   "url": "https://chat-sdk.dev/",
-  "tagline": "Free, open-source chatbot template from Vercel for building your own AI chat app.",
-  "about": "Chat SDK is an open-source Next.js template from Vercel for building AI chat applications, with chat history, authentication and support for many model providers.",
+  "tagline": "Open-source TypeScript SDK from Vercel for building chat bots on Slack, Teams, Discord and more.",
+  "about": "Chat SDK is a TypeScript library from Vercel for building chat bots and agents once and running them on Slack, Microsoft Teams, Google Chat, Discord, WhatsApp and Telegram. It has type-safe event handlers and JSX cards with buttons.",
   "pros": [
-    "Open-source starting point with chat UI, auth and storage.",
-    "Works with many model providers."
+    "One codebase for many chat platforms.",
+    "Open source and free.",
+    "Works with Vercel's AI SDK."
   ],
   "cons": [
-    "A template for developers, not a ready-made chatbot."
+    "A library for developers, not a ready-made bot."
   ],
   "capabilities": [
     "developer-api",
-    "chat-assistant"
+    "agents"
   ],
   "pricing": "free",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

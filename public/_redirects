@@ -567,3 +567,33 @@
 /compare/elicit-vs-you-com/ /alternatives/elicit/ 301
 /compare/notebook-llm-vs-you-com /alternatives/notebook-llm/ 301
 /compare/notebook-llm-vs-you-com/ /alternatives/notebook-llm/ 301
+
+# Removed in tool entries batch 2 (Dec 2026): Clockwise closed (Mar 2026), Arc shuts down 22 Dec 2026
+# (its makers move users to Dia), Audiobox demo ended (Feb 2026), Charisma.ai became a film studio,
+# Amazon CodeWhisperer is now Amazon Q Developer
+/tools/clockwise /best/scheduling/ 301
+/tools/clockwise/ /best/scheduling/ 301
+/alternatives/clockwise /best/scheduling/ 301
+/alternatives/clockwise/ /best/scheduling/ 301
+/tools/arc-browser /tools/dia/ 301
+/tools/arc-browser/ /tools/dia/ 301
+/alternatives/arc-browser /tools/dia/ 301
+/alternatives/arc-browser/ /tools/dia/ 301
+/compare/arc-browser-vs-perplexity-comet /compare/dia-vs-perplexity-comet/ 301
+/compare/arc-browser-vs-perplexity-comet/ /compare/dia-vs-perplexity-comet/ 301
+/compare/arc-browser-vs-chatgpt-atlas /compare/chatgpt-atlas-vs-dia/ 301
+/compare/arc-browser-vs-chatgpt-atlas/ /compare/chatgpt-atlas-vs-dia/ 301
+/compare/arc-browser-vs-dia /tools/dia/ 301
+/compare/arc-browser-vs-dia/ /tools/dia/ 301
+/tools/audiobox /best/music-generation/ 301
+/tools/audiobox/ /best/music-generation/ 301
+/alternatives/audiobox /best/music-generation/ 301
+/alternatives/audiobox/ /best/music-generation/ 301
+/tools/charisma-ai /best/gaming-3d/ 301
+/tools/charisma-ai/ /best/gaming-3d/ 301
+/alternatives/charisma-ai /best/gaming-3d/ 301
+/alternatives/charisma-ai/ /best/gaming-3d/ 301
+/tools/amazon-codewhisperer /tools/amazon-q-developer/ 301
+/tools/amazon-codewhisperer/ /tools/amazon-q-developer/ 301
+/alternatives/amazon-codewhisperer /alternatives/amazon-q-developer/ 301
+/alternatives/amazon-codewhisperer/ /alternatives/amazon-q-developer/ 301

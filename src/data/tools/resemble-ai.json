@@ -2,21 +2,20 @@
   "slug": "resemble-ai",
   "name": "Resemble AI",
   "url": "https://www.resemble.ai/",
-  "tagline": "Real-time voice conversion and custom voice cloning API",
-  "about": "Resemble AI specializes in real-time voice conversion and voice cloning APIs, making it a favorite among developers and creative professionals who need bespoke voices for their applications. It offers neural voice synthesis with emotional control and accent adaptation.",
+  "tagline": "Detects deepfake audio, video and images, and watermarks media to show where it came from.",
+  "about": "Resemble AI started as a voice cloning company and now focuses on deepfake detection for businesses. Its models check audio, video and images for synthetic content, protect meetings and contact centres from impersonation, and add imperceptible watermarks for provenance and C2PA compliance. It runs in the cloud or on-premises, with APIs and a Chrome extension.",
   "pros": [
-    "Real-time voice synthesis capabilities",
-    "Excellent API for developers",
-    "Emotional tone control",
-    "Custom voice creation for brands"
+    "Detects synthetic voices, faces and images in one platform.",
+    "Watermarking for provenance and C2PA compliance.",
+    "Cloud or on-premises deployment."
   ],
   "cons": [
-    "Pricing is aimed at businesses.",
-    "API integration needs technical knowledge.",
-    "No free tier for commercial projects."
+    "Built and priced for businesses.",
+    "Integration needs developer work."
   ],
   "capabilities": [
-    "voice-tts",
+    "cybersecurity",
+    "responsible-ai",
     "developer-api"
   ],
   "pricing": "paid",
@@ -24,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

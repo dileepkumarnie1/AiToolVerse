@@ -23,7 +23,7 @@
     {"label":"AI video editors","tools":["capcut","descript","veed-io","opus-clip","kapwing","filmora","submagic","pictory","clipchamp"]},
     {"label":"AI design tools","tools":["canva-ai","figma-ai","adobe-express","picsart","uizard","google-stitch","looka","designs-ai","visily"]},
     {"label":"AI translation tools","tools":["deepl","google-translate","unbabel","lokalise"]},
-    {"label":"AI browsers","tools":["perplexity-comet","chatgpt-atlas","dia","arc-browser"]},
+    {"label":"AI browsers","tools":["perplexity-comet","chatgpt-atlas","dia"]},
     {"label":"AI customer support agents","tools":["intercom-fin","zendesk-ai","decagon","sierra","tidio"]},
     {"label":"AI voice agent platforms","tools":["vapi","retell-ai"]},
     {"label":"AI model platforms","tools":["hugging-face","openrouter","groq","together-ai","replicate","fireworks-ai","cerebras","amazon-bedrock"]},

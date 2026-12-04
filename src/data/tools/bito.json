@@ -2,28 +2,26 @@
   "slug": "bito",
   "name": "Bito",
   "url": "https://bito.ai/",
-  "tagline": "AI assistant for developers with IDE integration for code generation and explanation.",
-  "about": "Bito brings AI assistance to your IDE with features for code generation, explanation, test generation, and documentation.",
+  "tagline": "Routes coding agents' requests to the best model to cut costs, and reviews code.",
+  "about": "Bito's Governor sits between coding agents such as Claude Code, Cursor, Codex and GitHub Copilot and the models they call. It grounds each request in your codebase and picks a model for it, aiming to cut cost per task without losing quality. Bito also offers AI code reviews and a context engine.",
   "pros": [
-    "Multiple IDE support",
-    "Code explanations",
-    "Security focus"
+    "Works with the coding agents teams already use.",
+    "Aims to lower model spend on coding tasks.",
+    "Includes AI code reviews."
   ],
   "cons": [
-    "Team features are paid.",
-    "Quality varies by task.",
-    "Many features to learn."
+    "Only useful if you already run coding agents.",
+    "Savings depend on your workload."
   ],
   "capabilities": [
     "code-assistant",
-    "chat-assistant",
-    "developer-api",
-    "notes-knowledge"
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
