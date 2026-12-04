@@ -2,27 +2,27 @@
   "slug": "pipedream",
   "name": "Pipedream",
   "url": "https://pipedream.com/",
-  "tagline": "Developer-focused automation platform with code and AI capabilities.",
-  "about": "Pipedream provides workflow automation for developers with the ability to write code and use AI in automations.",
+  "tagline": "Gives AI agents 10,000+ ready-made tools across 3,000+ APIs, with sign-in handled for you.",
+  "about": "Pipedream is now an integration layer for AI agents. Developers connect an agent or MCP client to Pipedream and get 10,000+ tools across 3,000+ APIs, with user authentication managed. Conduit helps companies roll out AI securely across their organisation, and its workflow automation is still available.",
   "pros": [
-    "Developer-friendly",
-    "Free tier generous",
-    "Code support"
+    "Huge catalogue of tools for agents.",
+    "Handles each user's sign-in to apps.",
+    "Works with any MCP client."
   ],
   "cons": [
-    "Technical focus",
-    "Less visual",
-    "Not for non-developers"
+    "Built for developers.",
+    "Usage-based pricing at scale."
   ],
   "capabilities": [
-    "automation",
-    "code-assistant",
-    "developer-api"
+    "developer-api",
+    "agents",
+    "automation"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

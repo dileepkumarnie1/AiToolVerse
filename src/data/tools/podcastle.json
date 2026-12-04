@@ -1,21 +1,20 @@
 {
   "slug": "podcastle",
-  "name": "Podcastle",
+  "name": "Async (formerly Podcastle)",
   "url": "https://async.com/",
-  "tagline": "Web-based AI platform for podcast recording and editing with voice clarity enhancement and smart editing.",
-  "about": "Podcastle is a comprehensive web-based platform for both recording (including remote guests) and editing podcasts. It provides quality transcription, voice clarity enhancement, background noise removal, and smart editing that automatically trims filler sounds.",
+  "tagline": "Chat-based video editor: cuts filler and bad takes, syncs to music, cleans audio and generates B-roll.",
+  "about": "Podcastle is now Async, an AI video editor you direct by chat. It removes filler words, pauses, repeats and bad takes, cuts to the beat of a music track, cleans up voices with Magic Dust, and generates B-roll, voice or music inside the edit.",
   "pros": [
-    "All-in-one recording and editing",
-    "Web-based, no installation",
-    "Remote guest recording",
-    "Smart audio cleanup"
+    "Edit by describing what you want.",
+    "Cleans audio and removes filler in one pass.",
+    "Generates B-roll and music in the same tool."
   ],
   "cons": [
-    "Requires internet connection",
-    "Limited offline capabilities",
-    "Paid plans for advanced features"
+    "Edits still need a review.",
+    "Generation runs on credits."
   ],
   "capabilities": [
+    "video-editing",
     "podcast",
     "voice-tts"
   ],
@@ -24,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }
