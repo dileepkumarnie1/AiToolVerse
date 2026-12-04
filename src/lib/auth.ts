@@ -3,7 +3,7 @@
 // All of it no-ops when Firebase is not configured (see firebase.ts).
 import type { AuthCredential, AuthProvider, User } from 'firebase/auth';
 import { getFirebaseAuth, isFirebaseConfigured } from './firebase';
-import { syncLocalToAccount } from './userData';
+import { clearAccountCache, syncLocalToAccount } from './userData';
 
 export type ProviderId = 'google' | 'microsoft' | 'github' | 'email';
 const ALL_PROVIDERS: ProviderId[] = ['google', 'microsoft', 'github', 'email'];
@@ -83,8 +83,9 @@ const afterSignIn = async () => {
     // storage blocked; nothing to clear
   }
   window.google?.accounts.id.cancel();
-  // Sign-in already succeeded; a failed copy of browser-only data must not be reported as a failed sign-in.
-  await syncLocalToAccount().catch((e) => console.warn('Could not copy browser data to the account', e));
+  // Runs in the background so the sign-in window closes at once; the dashboard refreshes when it is done.
+  // Sign-in already succeeded, so a failed copy is only logged.
+  void syncLocalToAccount().catch((e) => console.warn('Could not copy browser data to the account', e));
 };
 
 const providerFor = async (id: Exclude<ProviderId, 'email'>): Promise<AuthProvider> => {
@@ -195,6 +196,8 @@ export const sendPasswordReset = async (email: string) => {
 export const signOutUser = async () => {
   const fb = await getFirebaseAuth();
   if (!fb) return;
+  // Leave nothing of this account behind for the next person on a shared browser.
+  if (fb.auth.currentUser) clearAccountCache(fb.auth.currentUser.uid);
   try {
     localStorage.setItem(NO_AUTO_KEY, '1');
   } catch {
