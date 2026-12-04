@@ -12,7 +12,8 @@ const PersonIcon = () => (
 // On phones the label is hidden and the button becomes a round icon, so the header fits.
 const compact = 'btn-secondary max-sm:h-9 max-sm:w-9 max-sm:px-0';
 
-export default function AuthButton() {
+/** The header's sign-in button, or the account menu once signed in. */
+function AccountButton() {
   const { ready, user, signInAvailable } = useAuthUser();
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
@@ -35,29 +36,26 @@ export default function AuthButton() {
 
   if (!user) {
     return (
-      <>
-        <button
-          type="button"
-          className={compact}
-          aria-label="Sign in"
-          title="Sign in"
-          disabled={busy}
-          onClick={async () => {
-            setBusy(true);
-            try {
-              await requestSignIn();
-            } catch (e) {
-              console.warn('Sign-in failed', e);
-            } finally {
-              setBusy(false);
-            }
-          }}
-        >
-          <PersonIcon />
-          <span className="max-sm:hidden">Sign in</span>
-        </button>
-        <SignInDialog />
-      </>
+      <button
+        type="button"
+        className={compact}
+        aria-label="Sign in"
+        title="Sign in"
+        disabled={busy}
+        onClick={async () => {
+          setBusy(true);
+          try {
+            await requestSignIn();
+          } catch (e) {
+            console.warn('Sign-in failed', e);
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        <PersonIcon />
+        <span className="max-sm:hidden">Sign in</span>
+      </button>
     );
   }
 
@@ -94,5 +92,19 @@ export default function AuthButton() {
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * The sign-in dialog stays mounted whether or not someone is signed in: signing in changes the
+ * button to the account menu mid-flow, and the dialog must survive that to finish (for example the
+ * "check your inbox" step, or telling the assessment that sign-in succeeded).
+ */
+export default function AuthButton() {
+  return (
+    <>
+      <AccountButton />
+      <SignInDialog />
+    </>
   );
 }

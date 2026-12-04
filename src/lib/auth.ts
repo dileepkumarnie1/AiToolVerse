@@ -161,7 +161,14 @@ export const sendConfirmationEmail = async () => {
   const user = (await getFirebaseAuth())?.auth.currentUser;
   if (!user || user.emailVerified) return;
   const { sendEmailVerification } = await import('firebase/auth');
-  await sendEmailVerification(user, { url: `${location.origin}/dashboard/` });
+  try {
+    await sendEmailVerification(user, { url: `${location.origin}/dashboard/` });
+  } catch (e) {
+    // The return link must be on an approved domain (Firebase → Authentication → Settings); on any
+    // other address, such as a new branch preview, send Firebase's standard link instead.
+    if (!['auth/unauthorized-continue-uri', 'auth/unauthorized-domain', 'auth/invalid-continue-uri'].includes(errorCode(e))) throw e;
+    await sendEmailVerification(user);
+  }
 };
 
 /**
