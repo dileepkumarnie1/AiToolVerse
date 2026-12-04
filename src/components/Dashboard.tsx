@@ -14,12 +14,28 @@ import type { PipelineIndexEntry, Profile, ToolIndexEntry } from '../lib/types';
 const capLabel = new Map(taxonomy.capabilities.map((c) => [c.id, c.label]));
 const label = (id: string) => capLabel.get(id) ?? id;
 
+// "New for your tasks" lists tools added since the visit before today. The dates live in this browser only.
+const SEEN_KEY = 'atv_dashboard_seen_v1';
+const previousVisit = (): string | null => {
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const seen = JSON.parse(localStorage.getItem(SEEN_KEY) || 'null') as { prev?: string; last?: string } | null;
+    const next = seen?.last === today ? seen : { prev: seen?.last, last: today };
+    localStorage.setItem(SEEN_KEY, JSON.stringify(next));
+    return next.prev ?? null;
+  } catch {
+    return null;
+  }
+};
+
 export default function Dashboard() {
   const { ready, user, signInAvailable } = useAuthUser();
   const [tools, setTools] = useState<ToolIndexEntry[] | null>(null);
   const [pipelines, setPipelines] = useState<PipelineIndexEntry[]>([]);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
+  const [progress, setProgress] = useState<string[]>([]);
+  const [since] = useState(previousVisit);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState('');
 
@@ -39,6 +55,7 @@ export default function Dashboard() {
     if (cached) {
       setProfile(cached.profile);
       setSaved(cached.savedTools);
+      setProgress(cached.progress);
       setLoaded(true);
     }
     const refresh = () =>
@@ -46,6 +63,7 @@ export default function Dashboard() {
         .then((d) => {
           setProfile(d.profile);
           setSaved(d.savedTools);
+          setProgress(d.progress);
         })
         .catch(() => {
           if (!cached) setError('Could not load your saved data.');
@@ -69,6 +87,30 @@ export default function Dashboard() {
     () => (tools ? [...tools].sort((a, b) => (b.trend ?? 0) - (a.trend ?? 0) || b.popularity - a.popularity).slice(0, 4) : []),
     [tools],
   );
+  // Pipelines started but not finished, most complete first.
+  const inProgress = useMemo(() => {
+    const done = new Map<string, number>();
+    progress.forEach((entry) => {
+      const slug = entry.slice(0, entry.lastIndexOf(':'));
+      done.set(slug, (done.get(slug) ?? 0) + 1);
+    });
+    return pipelines
+      .map((p) => ({ pipeline: p, done: Math.min(done.get(p.slug) ?? 0, p.stepCount) }))
+      .filter((x) => x.done > 0 && x.done < x.pipeline.stepCount)
+      .sort((a, b) => b.done / b.pipeline.stepCount - a.done / a.pipeline.stepCount)
+      .slice(0, 3);
+  }, [progress, pipelines]);
+
+  // Tools added since the last visit that fit the plan. Empty on a first visit, so new accounts stay simple.
+  const newForYou = useMemo(() => {
+    if (!tools || !profile || !since) return [];
+    return recommendTools(
+      tools.filter((t) => t.addedAt > since),
+      profile,
+      3,
+    );
+  }, [tools, profile, since]);
+
   const savedTools = useMemo(() => (tools ? saved.map((s) => tools.find((t) => t.slug === s)).filter((t) => t !== undefined) : []), [tools, saved]);
 
   if (error) return <p className="card p-6 text-rose-600">{error}</p>;
@@ -94,13 +136,13 @@ export default function Dashboard() {
   const dataSection = (
     <section className="mt-16 border-t border-ink-200 pt-8 dark:border-white/10">
       <h2 className="text-sm font-semibold text-ink-900 dark:text-white">Your data</h2>
-      <p className="mt-1 text-sm muted">We store only your answers and saved tools{user ? ' in your account' : ' in this browser'}.</p>
+      <p className="mt-1 text-sm muted">We store only your answers, saved tools and pipeline progress{user ? ' in your account' : ' in this browser'}.</p>
       {user && <SignInOptions user={user} />}
       <button
         type="button"
         className="mt-4 text-sm font-semibold text-rose-600 hover:underline"
         onClick={async () => {
-          if (!window.confirm('Delete your answers, saved tools' + (user ? ' and your account' : '') + '? This cannot be undone.')) return;
+          if (!window.confirm('Delete your answers, saved tools, progress' + (user ? ' and your account' : '') + '? This cannot be undone.')) return;
           try {
             await deleteMyData();
             window.location.assign('/');
@@ -114,6 +156,29 @@ export default function Dashboard() {
     </section>
   );
 
+  const progressSection = inProgress.length > 0 && (
+    <section className="mt-12" aria-labelledby="continue">
+      <h2 id="continue" className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Continue where you left off</h2>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {inProgress.map(({ pipeline, done }) => (
+          <li key={pipeline.slug}>
+            <a href={`/pipelines/${pipeline.slug}/`} className="card card-hover block p-5">
+              <span className="block font-semibold text-(--text-strong)">{pipeline.title}</span>
+              <span className="mt-3 flex gap-1" aria-hidden="true">
+                {Array.from({ length: pipeline.stepCount }, (_, i) => (
+                  <span key={i} className={`h-1.5 flex-1 rounded-full ${i < done ? 'bg-ink-950 dark:bg-brand-300' : 'bg-(--rule-strong)'}`} />
+                ))}
+              </span>
+              <span className="mt-2 block text-sm muted">
+                {done} of {pipeline.stepCount} steps done
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
   if (!profile) {
     return (
       <div>
@@ -124,6 +189,7 @@ export default function Dashboard() {
           <p className="mt-2 max-w-xl muted">Answer five quick questions and we will recommend the tools and pipelines that fit your goals, skills and budget.</p>
           <a href="/start/" className="btn-primary mt-6">Start the assessment</a>
         </div>
+        {progressSection}
         {savedTools.length > 0 && savedSection}
         <h2 className="mt-14 text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Popular right now</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -159,6 +225,20 @@ export default function Dashboard() {
           <p className="text-sm text-ink-700 dark:text-ink-200">Your plan is saved in this browser only. Sign in to keep it across devices.</p>
           <button type="button" className="btn-primary" onClick={() => requestSignIn().catch(() => {})}>Sign in</button>
         </div>
+      )}
+
+      {progressSection}
+
+      {newForYou.length > 0 && (
+        <section className="mt-12" aria-labelledby="new-for-you">
+          <h2 id="new-for-you" className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">New for your tasks</h2>
+          <p className="mt-1 text-sm muted">Added since your last visit.</p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {newForYou.map((t) => (
+              <ToolTile key={t.slug} tool={t} capabilityLabel={label(t.capabilities[0])} />
+            ))}
+          </div>
+        </section>
       )}
 
       <section className="mt-12" aria-labelledby="picks">
