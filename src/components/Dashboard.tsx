@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import taxonomy from '../data/taxonomy.json';
 import ToolTile from './ToolTile';
 import SignInOptions from './SignInOptions';
+import ConfirmEmailNotice from './ConfirmEmailNotice';
 import PipelineTile from './PipelineTile';
 import { capabilityWeights, recommendPipelines, recommendTools, scoreTool, toolkitByCapability } from '../lib/match';
 import { deleteMyData, loadUserData, onUserDataChange, useAuthUser } from '../lib/userData';
@@ -110,6 +111,7 @@ export default function Dashboard() {
   if (!profile) {
     return (
       <div>
+        {user && <ConfirmEmailNotice user={user} className="mb-6" />}
         <div className="card p-8 sm:p-10">
           <p className="eyebrow">Welcome{name ? `, ${name}` : ''}</p>
           <h1 className="heading-lg mt-2">Let's build your personal AI toolkit</h1>
@@ -140,6 +142,8 @@ export default function Dashboard() {
         </div>
         <a href="/start/" className="btn-secondary">Edit answers</a>
       </div>
+
+      {user && <ConfirmEmailNotice user={user} className="mt-6" />}
 
       {signInAvailable && !user && (
         <div className="card mt-6 flex flex-col items-start justify-between gap-3 border-brand-200 bg-brand-50/60 p-5 sm:flex-row sm:items-center dark:bg-brand-500/5">

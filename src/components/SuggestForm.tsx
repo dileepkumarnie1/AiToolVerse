@@ -1,4 +1,5 @@
-import { requestSignIn } from '../lib/auth';
+import { needsEmailConfirmation, requestSignIn } from '../lib/auth';
+import ConfirmEmailNotice from './ConfirmEmailNotice';
 import { useState, type SubmitEvent } from 'react';
 import { getFirebase } from '../lib/firebase';
 import { useAuthUser } from '../lib/userData';
@@ -8,6 +9,7 @@ const MAX_PER_DAY = 5;
 export default function SuggestForm() {
   const { ready, user, signInAvailable } = useAuthUser();
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'limit'>('idle');
+  const [confirmed, setConfirmed] = useState(false);
 
   if (!ready) return null;
 
@@ -25,6 +27,16 @@ export default function SuggestForm() {
       <div className="card p-7">
         <p className="text-ink-700 dark:text-ink-200">Sign in to suggest a tool. This keeps the directory free of spam.</p>
         <button type="button" className="btn-primary mt-5" onClick={() => requestSignIn().catch(() => {})}>Sign in</button>
+      </div>
+    );
+  }
+
+  // Password accounts confirm their email first; the database rules ask for the same.
+  if (needsEmailConfirmation(user) && !confirmed) {
+    return (
+      <div>
+        <p className="mb-4 text-sm muted">Confirm your email address before suggesting a tool. This keeps the directory free of spam.</p>
+        <ConfirmEmailNotice user={user} onConfirmed={() => setConfirmed(true)} />
       </div>
     );
   }
