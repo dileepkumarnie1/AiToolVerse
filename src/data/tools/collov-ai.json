@@ -1,0 +1,27 @@
+{
+  "slug": "collov-ai",
+  "name": "Collov AI",
+  "url": "https://collov.ai/",
+  "tagline": "Virtual staging for property listings: furnish empty rooms and fix photos with AI.",
+  "about": "Collov AI stages empty rooms with furniture in many styles, keeps furniture consistent across angles, and adds edits such as decluttering, twilight skies and pool water.",
+  "pros": [
+    "Many photo fixes for listings.",
+    "Consistent staging across angles."
+  ],
+  "cons": [
+    "Paid plans for regular use.",
+    "Disclose virtual staging to buyers."
+  ],
+  "capabilities": [
+    "real-estate",
+    "interior-design",
+    "photo-editing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 54,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "parloa",
+  "name": "Parloa",
+  "url": "https://www.parloa.com/",
+  "tagline": "Platform for building, testing and running voice and chat AI agents for large customer service teams.",
+  "about": "Parloa lets enterprises build AI agents that handle phone and chat conversations such as delivery questions, billing and bookings, test them before launch and manage them at scale.",
+  "pros": [
+    "Strong on phone conversations.",
+    "Testing tools before launch."
+  ],
+  "cons": [
+    "For large companies.",
+    "Sold through demos."
+  ],
+  "capabilities": [
+    "customer-support",
+    "agents",
+    "voice-tts"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

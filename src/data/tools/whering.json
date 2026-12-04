@@ -1,0 +1,25 @@
+{
+  "slug": "whering",
+  "name": "Whering",
+  "url": "https://www.whering.co/",
+  "tagline": "Digital wardrobe and styling app for planning outfits from the clothes you already own.",
+  "about": "Whering lets you catalogue your wardrobe, plan outfits and get styling ideas, with a Chrome extension to save items from the web.",
+  "pros": [
+    "Free digital wardrobe.",
+    "Large community."
+  ],
+  "cons": [
+    "Cataloguing clothes takes time.",
+    "Fewer AI features than Alta."
+  ],
+  "capabilities": [
+    "fashion"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 54,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

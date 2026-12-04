@@ -1,0 +1,26 @@
+{
+  "slug": "heptabase",
+  "name": "Heptabase",
+  "url": "https://heptabase.com/",
+  "tagline": "Visual knowledge base where you break sources into cards on whiteboards to understand a subject.",
+  "about": "Heptabase helps you study and think: import PDFs, web pages, videos and podcasts, split them into cards (by hand or with AI) and arrange them on whiteboards and in databases. An AI tutor can turn a goal into a course.",
+  "pros": [
+    "Whiteboards suit deep learning.",
+    "Imports from Readwise and Zotero."
+  ],
+  "cons": [
+    "Paid after the trial.",
+    "Takes time to set up a system."
+  ],
+  "capabilities": [
+    "notes-knowledge",
+    "research-search"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "rork",
+  "name": "Rork",
+  "url": "https://rork.com/",
+  "tagline": "Builds native iPhone, Android and web apps from a chat and helps you publish them to the app stores.",
+  "about": "You describe the app and Rork writes it in Swift for iOS, Kotlin for Android or for the web, with a backend for data, sign-in and storage. It also checks for likely App Store rejections and makes store screenshots.",
+  "pros": [
+    "Real native apps, not wrappers.",
+    "Helps with App Store publishing."
+  ],
+  "cons": [
+    "Complex apps still need a developer.",
+    "Credits run out on big projects."
+  ],
+  "capabilities": [
+    "app-builder",
+    "code-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

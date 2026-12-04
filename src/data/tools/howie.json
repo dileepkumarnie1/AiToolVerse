@@ -1,0 +1,26 @@
+{
+  "slug": "howie",
+  "name": "Howie",
+  "url": "https://howie.com/",
+  "tagline": "AI assistant you copy into email to schedule meetings and protect your calendar; now part of Google Labs.",
+  "about": "You add Howie to an email thread and it finds times across your calendars, books the meeting, follows up and sends reminders, as a human assistant would. It works by email, SMS and iMessage.",
+  "pros": [
+    "Schedules by email like a human assistant.",
+    "Checks several calendars."
+  ],
+  "cons": [
+    "Built around Google Calendar.",
+    "Now part of Google Labs, so it may change."
+  ],
+  "capabilities": [
+    "scheduling",
+    "email"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

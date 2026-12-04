@@ -1,0 +1,26 @@
+{
+  "slug": "brisk-teaching",
+  "name": "Brisk Teaching",
+  "url": "https://www.briskteaching.com/",
+  "tagline": "Free AI tools for teachers in a browser extension: quizzes, lesson plans, rubrics, feedback and slides.",
+  "about": "Brisk works as a layer over the tools and websites teachers already use, with 30+ tools for planning, feedback and differentiation. Brisk Boost gives students safe, interactive AI, and districts get governance controls.",
+  "pros": [
+    "Works inside tools teachers already use.",
+    "Free for individual teachers."
+  ],
+  "cons": [
+    "Advanced school features are paid.",
+    "Generated material still needs a teacher's check."
+  ],
+  "capabilities": [
+    "education-tutor",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

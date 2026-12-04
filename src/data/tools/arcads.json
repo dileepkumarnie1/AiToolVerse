@@ -1,0 +1,27 @@
+{
+  "slug": "arcads",
+  "name": "Arcads",
+  "url": "https://www.arcads.ai/",
+  "tagline": "Makes user-generated-style video ads with 1,000+ AI actors or your own avatar.",
+  "about": "Arcads writes and produces ads in the style of user-generated content, using a library of AI actors or a custom avatar, for paid social campaigns.",
+  "pros": [
+    "Large library of AI actors.",
+    "Fast way to test many ad variations."
+  ],
+  "cons": [
+    "Built for advertisers, not general video.",
+    "Paid plans only after the trial."
+  ],
+  "capabilities": [
+    "avatar-video",
+    "marketing-seo",
+    "video-generation"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

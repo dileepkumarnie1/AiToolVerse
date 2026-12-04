@@ -1,0 +1,26 @@
+{
+  "slug": "vidu",
+  "name": "Vidu",
+  "url": "https://www.vidu.com/",
+  "tagline": "Video generator from text, images or reference shots, with consistent characters across scenes.",
+  "about": "Vidu generates video from a prompt, images or reference images, keeping a subject consistent across shots. It has templates, an agent and an API.",
+  "pros": [
+    "Keeps characters consistent from references.",
+    "Templates for quick social clips."
+  ],
+  "cons": [
+    "Credit-based pricing.",
+    "Longer stories need several generations."
+  ],
+  "capabilities": [
+    "video-generation",
+    "image-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

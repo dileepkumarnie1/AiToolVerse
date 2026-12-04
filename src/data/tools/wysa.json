@@ -1,0 +1,26 @@
+{
+  "slug": "wysa",
+  "name": "Wysa",
+  "url": "https://www.wysa.com/",
+  "tagline": "Mental health support app with an AI coach, used by health services and employers.",
+  "about": "Wysa offers AI-guided self-help for everyday mental health, plus programmes used by healthcare providers, insurers, employers and the NHS.",
+  "pros": [
+    "Clinical evidence published.",
+    "Used by health services."
+  ],
+  "cons": [
+    "Main programmes are sold to health services and employers.",
+    "Not for crises."
+  ],
+  "capabilities": [
+    "health-fitness",
+    "chat-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

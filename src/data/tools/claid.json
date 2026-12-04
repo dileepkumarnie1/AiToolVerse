@@ -1,0 +1,27 @@
+{
+  "slug": "claid",
+  "name": "Claid",
+  "url": "https://claid.ai/",
+  "tagline": "Product photography and fashion imagery with AI backgrounds, on-model photos and editing tools, plus an API.",
+  "about": "Claid turns simple product shots into photoshoot-style images, with AI backgrounds, AI fashion models, background removal, upscaling and image-to-video. Most tools are available by API.",
+  "pros": [
+    "On-model fashion photos.",
+    "API for every tool."
+  ],
+  "cons": [
+    "Credit-based pricing.",
+    "Results need checking for product accuracy."
+  ],
+  "capabilities": [
+    "ecommerce",
+    "photo-editing",
+    "image-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

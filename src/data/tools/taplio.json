@@ -1,0 +1,27 @@
+{
+  "slug": "taplio",
+  "name": "Taplio",
+  "url": "https://taplio.com/",
+  "tagline": "LinkedIn growth tool: write and schedule posts, find ideas, make carousels and engage with the right people.",
+  "about": "Taplio helps you grow on LinkedIn with post writing, scheduling at your best times, viral post inspiration, carousels, analytics and engagement tools. It also works from Claude and ChatGPT.",
+  "pros": [
+    "Everything for LinkedIn in one place.",
+    "Large library of example posts."
+  ],
+  "cons": [
+    "LinkedIn only.",
+    "Paid after the trial."
+  ],
+  "capabilities": [
+    "social-media",
+    "writing",
+    "scheduling"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

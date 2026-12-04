@@ -1,0 +1,27 @@
+{
+  "slug": "aqua-voice",
+  "name": "Aqua Voice",
+  "url": "https://aquavoice.com/",
+  "tagline": "Dictation for Mac, Windows and phones that turns speech into clean text in any app.",
+  "about": "Aqua Voice lets you speak into any app and pastes accurate, formatted text. It also has a meeting note-taker that works without a bot joining the call.",
+  "pros": [
+    "Very accurate dictation.",
+    "Works in every app on desktop and mobile."
+  ],
+  "cons": [
+    "Free plan is limited.",
+    "Similar to Wispr Flow."
+  ],
+  "capabilities": [
+    "transcription",
+    "writing",
+    "meeting-notes"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

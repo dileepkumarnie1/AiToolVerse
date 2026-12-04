@@ -1,0 +1,26 @@
+{
+  "slug": "eraser",
+  "name": "Eraser",
+  "url": "https://www.eraser.io/",
+  "tagline": "Architecture diagrams and design docs for engineers, generated from prompts, code and your cloud.",
+  "about": "Eraser creates technical diagrams and design documents with AI, builds maps from live systems and keeps codebase diagrams up to date. DiagramGPT is its free diagram generator.",
+  "pros": [
+    "Diagrams from code and cloud setups.",
+    "Design docs and diagrams together."
+  ],
+  "cons": [
+    "Aimed at engineering teams.",
+    "Full features are paid."
+  ],
+  "capabilities": [
+    "diagrams",
+    "code-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

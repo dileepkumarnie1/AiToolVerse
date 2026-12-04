@@ -1,0 +1,26 @@
+{
+  "slug": "snyk",
+  "name": "Snyk",
+  "url": "https://snyk.io/",
+  "tagline": "Security platform that finds and fixes vulnerabilities in code, dependencies, containers and AI agents.",
+  "about": "Snyk scans your code, open-source dependencies, container images and infrastructure code, suggests fixes, and now also secures AI-written code and AI agents.",
+  "pros": [
+    "Covers code, dependencies and containers.",
+    "Suggests fixes as code is written."
+  ],
+  "cons": [
+    "Enterprise features are costly.",
+    "Findings can be noisy without tuning."
+  ],
+  "capabilities": [
+    "cybersecurity",
+    "code-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 74,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

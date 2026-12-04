@@ -1,0 +1,26 @@
+{
+  "slug": "semgrep",
+  "name": "Semgrep",
+  "url": "https://semgrep.dev/",
+  "tagline": "Code security scanning for source code, secrets and dependencies, with AI triage and fixes.",
+  "about": "Semgrep scans code, secrets and open-source dependencies with rules from its community registry, and uses AI to triage findings, scan AI-generated code and suggest fixes.",
+  "pros": [
+    "Large community rule registry.",
+    "AI cuts false positives."
+  ],
+  "cons": [
+    "Rules take time to tune.",
+    "Full platform is paid."
+  ],
+  "capabilities": [
+    "cybersecurity",
+    "code-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 66,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

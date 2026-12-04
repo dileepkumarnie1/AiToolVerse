@@ -1,0 +1,26 @@
+{
+  "slug": "jamie",
+  "name": "Jamie",
+  "url": "https://www.meetjamie.ai/",
+  "tagline": "Meeting notes without a bot on the call, with data kept in the EU.",
+  "about": "Jamie records meetings from your device rather than joining as a bot, then writes notes and lets you search past meetings and automate follow-ups. Data is hosted in the EU, and it is ISO 27001 certified.",
+  "pros": [
+    "No bot joins the call.",
+    "EU data hosting."
+  ],
+  "cons": [
+    "Aimed mainly at finance, law and consulting firms.",
+    "Free plan is limited."
+  ],
+  "capabilities": [
+    "meeting-notes",
+    "transcription"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

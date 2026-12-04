@@ -1,0 +1,25 @@
+{
+  "slug": "lara-translate",
+  "name": "Lara Translate",
+  "url": "https://laratranslate.com/",
+  "tagline": "Translates text, documents, images and audio in 200+ languages, with feedback on translation quality.",
+  "about": "Lara is an AI translator for text, documents, images, audio and live interpretation. It can explain its choices and rate translation quality, and says translations are not stored or used to train it.",
+  "pros": [
+    "Explains and rates its translations.",
+    "Documents, images and audio."
+  ],
+  "cons": [
+    "Free plan has limits.",
+    "Newer than DeepL."
+  ],
+  "capabilities": [
+    "translation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

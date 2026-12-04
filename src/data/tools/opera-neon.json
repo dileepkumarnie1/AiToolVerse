@@ -1,0 +1,26 @@
+{
+  "slug": "opera-neon",
+  "name": "Opera Neon",
+  "url": "https://www.operaneon.com/",
+  "tagline": "Agentic browser from Opera that researches, manages tabs and carries out tasks for you.",
+  "about": "Opera Neon is a subscription browser that reads pages, compares sources and turns tabs and notes into finished output, and can act on websites when you ask.",
+  "pros": [
+    "Agent built into the browser.",
+    "Works on your open tabs."
+  ],
+  "cons": [
+    "The agent features are paid only.",
+    "Agent actions still need checking."
+  ],
+  "capabilities": [
+    "browser",
+    "agents"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

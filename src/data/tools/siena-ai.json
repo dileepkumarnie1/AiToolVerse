@@ -1,0 +1,26 @@
+{
+  "slug": "siena-ai",
+  "name": "Siena AI",
+  "url": "https://www.siena.cx/",
+  "tagline": "Customer service agents for online stores that answer shoppers with empathy and handle reviews.",
+  "about": "Siena AI provides AI agents for e-commerce brands that resolve support conversations, manage reviews and analyse topics across conversations.",
+  "pros": [
+    "Built for e-commerce support.",
+    "Handles reviews too."
+  ],
+  "cons": [
+    "Sold through demos.",
+    "Needs setup for your policies."
+  ],
+  "capabilities": [
+    "customer-support",
+    "ecommerce"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 54,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

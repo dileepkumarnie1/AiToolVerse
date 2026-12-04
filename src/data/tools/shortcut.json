@@ -1,0 +1,26 @@
+{
+  "slug": "shortcut",
+  "name": "Shortcut",
+  "url": "https://shortcut.ai/",
+  "tagline": "AI agent for Excel that builds and edits spreadsheets and financial models.",
+  "about": "Shortcut works as an Excel add-in that builds models such as LBOs, DCFs and three-statement models, traces numbers to source files and edits workbooks for you.",
+  "pros": [
+    "Strong on financial models.",
+    "Works inside Excel."
+  ],
+  "cons": [
+    "Built for finance work.",
+    "Models still need review."
+  ],
+  "capabilities": [
+    "data-analysis",
+    "finance"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

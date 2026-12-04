@@ -1,0 +1,26 @@
+{
+  "slug": "tolan",
+  "name": "Tolan",
+  "url": "https://www.tolans.com/",
+  "tagline": "Friendly AI companion app that helps you talk through what is on your mind and take things off your plate.",
+  "about": "Tolan is a mobile companion: an animated character you chat with that helps you make sense of your day and offers to handle small tasks. Its makers publish research on what a healthy AI companion looks like.",
+  "pros": [
+    "Warm, encouraging companion character.",
+    "Highly rated on the App Store."
+  ],
+  "cons": [
+    "iPhone only.",
+    "A companion, not a productivity assistant."
+  ],
+  "capabilities": [
+    "chat-assistant",
+    "health-fitness"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

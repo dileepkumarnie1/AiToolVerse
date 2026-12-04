@@ -1,0 +1,26 @@
+{
+  "slug": "profound",
+  "name": "Profound",
+  "url": "https://www.tryprofound.com/",
+  "tagline": "Shows how ChatGPT, Gemini and other AI assistants answer questions about your brand, and helps you act on it.",
+  "about": "Profound monitors answer engines, shows prompt volumes and how AI shopping and agents see your products, and provides marketing agents to improve your visibility.",
+  "pros": [
+    "Detailed AI-search visibility data.",
+    "Agents to act on findings."
+  ],
+  "cons": [
+    "Priced for marketing teams, not individuals.",
+    "A young field that is changing fast."
+  ],
+  "capabilities": [
+    "marketing-seo",
+    "data-analysis"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

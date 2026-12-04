@@ -1,0 +1,26 @@
+{
+  "slug": "folk",
+  "name": "folk",
+  "url": "https://www.folk.app/",
+  "tagline": "Lightweight AI CRM for small teams, with a Chrome extension, enrichment, sequences and sales assistants.",
+  "about": "folk captures contacts from LinkedIn, Gmail and WhatsApp with its extension, enriches them, runs email sequences and pipelines, and adds AI sales assistants and call recording.",
+  "pros": [
+    "Quick to set up.",
+    "Captures contacts from LinkedIn and email."
+  ],
+  "cons": [
+    "Less depth than larger CRMs.",
+    "Paid after the trial."
+  ],
+  "capabilities": [
+    "sales-crm",
+    "email"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "creatify",
+  "name": "Creatify",
+  "url": "https://creatify.ai/",
+  "tagline": "Ad agent that researches your market, makes video and image ads, launches them and optimises results.",
+  "about": "Creatify produces video ads with 1,500+ AI actors, image ads and playable ads, clones ads from a link, and launches them on Meta, Google, TikTok and other channels. Its agent, Max, runs and optimises campaigns with your approval.",
+  "pros": [
+    "From ad creation to launch in one tool.",
+    "Competitor and trending-ads tracking."
+  ],
+  "cons": [
+    "Aimed at performance marketers.",
+    "Credit-based pricing."
+  ],
+  "capabilities": [
+    "avatar-video",
+    "marketing-seo",
+    "video-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

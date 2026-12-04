@@ -1,0 +1,26 @@
+{
+  "slug": "doji",
+  "name": "Doji",
+  "url": "https://www.doji.com/",
+  "tagline": "Fashion app where you create an AI likeness and try on real luxury products.",
+  "about": "Doji creates an AI version of you so you can try on real designer clothes, explore new looks and shop the ones you like.",
+  "pros": [
+    "Try-on with a realistic likeness.",
+    "Real products you can buy."
+  ],
+  "cons": [
+    "Mobile only.",
+    "Mostly higher-end brands."
+  ],
+  "capabilities": [
+    "fashion",
+    "ecommerce"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 54,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "attio",
+  "name": "Attio",
+  "url": "https://attio.com/",
+  "tagline": "CRM for revenue teams with enrichment, call recording, AI agents and workflows.",
+  "about": "Attio is a flexible CRM: it syncs and structures your data, enriches records, records and analyses calls, forecasts, and lets you build workflows and custom agents. It connects to Slack, ChatGPT and Claude.",
+  "pros": [
+    "Flexible data model.",
+    "Agents and workflows built in."
+  ],
+  "cons": [
+    "Fewer native integrations than Salesforce or HubSpot.",
+    "Advanced features need higher plans."
+  ],
+  "capabilities": [
+    "sales-crm",
+    "agents",
+    "automation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 72,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

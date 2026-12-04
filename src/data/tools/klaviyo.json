@@ -1,0 +1,28 @@
+{
+  "slug": "klaviyo",
+  "name": "Klaviyo",
+  "url": "https://www.klaviyo.com/",
+  "tagline": "Email, SMS and WhatsApp marketing for online stores, with a customer data platform and AI agents.",
+  "about": "Klaviyo is a B2C CRM for e-commerce: email and SMS campaigns and flows, segmentation, forms, reviews and a helpdesk, built on its customer data platform. Composer is its AI marketing agent and Customer Agent handles support.",
+  "pros": [
+    "Deep Shopify and e-commerce integration.",
+    "Marketing and service on one data platform."
+  ],
+  "cons": [
+    "Cost grows with your contact list.",
+    "Many features to learn."
+  ],
+  "capabilities": [
+    "ecommerce",
+    "email",
+    "marketing-seo",
+    "customer-support"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 78,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

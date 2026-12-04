@@ -1,0 +1,28 @@
+{
+  "slug": "skywork",
+  "name": "Skywork",
+  "url": "https://skywork.ai/",
+  "tagline": "Workspace agent that turns a prompt into researched documents, slides, spreadsheets, podcasts and web pages.",
+  "about": "Skywork runs deep research on your request and produces finished files: reports, slide decks, sheets, podcasts or a web page. It also has design, image and video tools.",
+  "pros": [
+    "Many output formats from one prompt.",
+    "Research built into every output."
+  ],
+  "cons": [
+    "Credits limit how much you can generate.",
+    "Outputs still need checking and editing."
+  ],
+  "capabilities": [
+    "agents",
+    "presentations",
+    "research-search",
+    "data-analysis"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 63,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

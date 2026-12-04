@@ -1,0 +1,28 @@
+{
+  "slug": "poke",
+  "name": "Poke",
+  "url": "https://poke.com/",
+  "tagline": "Personal assistant you text on iMessage, WhatsApp or Telegram that connects to your apps and acts proactively.",
+  "about": "Poke lives in your messaging apps rather than its own app. You text it like a contact, connect services such as email, calendar and Notion, and it handles tasks and reminders and reaches out proactively.",
+  "pros": [
+    "Works inside the messaging apps you already use.",
+    "Connects to many everyday apps.",
+    "Proactive rather than waiting to be asked."
+  ],
+  "cons": [
+    "Needs access to your accounts to be useful.",
+    "Heavier use runs on paid credits."
+  ],
+  "capabilities": [
+    "chat-assistant",
+    "automation",
+    "email"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

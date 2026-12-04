@@ -1,0 +1,26 @@
+{
+  "slug": "daydream",
+  "name": "Daydream",
+  "url": "https://daydream.ing/",
+  "tagline": "Fashion shopping assistant: chat to find clothes across 10,000+ brands.",
+  "about": "Daydream lets you describe what you want and searches thousands of fashion stores in one chat, learning your style as you save and refine.",
+  "pros": [
+    "Search many stores at once.",
+    "Learns your style."
+  ],
+  "cons": [
+    "Fashion only.",
+    "Results depend on partner stores."
+  ],
+  "capabilities": [
+    "fashion",
+    "ecommerce"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 54,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

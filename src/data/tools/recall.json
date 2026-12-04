@@ -1,0 +1,26 @@
+{
+  "slug": "recall",
+  "name": "Recall",
+  "url": "https://www.recall.it/",
+  "tagline": "Summarises videos, podcasts, PDFs and articles and saves them to a knowledge base you can chat with.",
+  "about": "Recall turns YouTube videos, podcasts, PDFs and web pages into summaries, links related items together and lets you chat with your saved knowledge using ChatGPT, Claude or Gemini.",
+  "pros": [
+    "Summarises many content types.",
+    "Links related saved items."
+  ],
+  "cons": [
+    "Most features need a paid plan.",
+    "Similar to NotebookLM."
+  ],
+  "capabilities": [
+    "summarization",
+    "notes-knowledge"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

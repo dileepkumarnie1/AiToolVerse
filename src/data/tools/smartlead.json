@@ -1,0 +1,26 @@
+{
+  "slug": "smartlead",
+  "name": "Smartlead",
+  "url": "https://www.smartlead.ai/",
+  "tagline": "Cold email platform for outbound at scale, with warm-up, deliverability tools, lead finding and a unified inbox.",
+  "about": "Smartlead runs cold email campaigns across many inboxes, with warm-up and placement testing, verified lead search, AI agents, a dialer and one inbox for all replies.",
+  "pros": [
+    "Strong deliverability tooling.",
+    "Unlimited email warm-up."
+  ],
+  "cons": [
+    "Built for high-volume outbound.",
+    "Cold email must follow anti-spam law."
+  ],
+  "capabilities": [
+    "sales-crm",
+    "email"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

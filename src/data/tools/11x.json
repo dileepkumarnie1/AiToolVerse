@@ -1,0 +1,27 @@
+{
+  "slug": "11x",
+  "name": "11x",
+  "url": "https://www.11x.ai/",
+  "tagline": "AI sales agents that find leads, run multichannel outreach and book meetings.",
+  "about": "11x provides AI agents for inbound, outbound and account expansion: lead databases and web prospecting, qualification, multi-language sequences, calling and event follow-up.",
+  "pros": [
+    "Covers prospecting to booked meetings.",
+    "Outreach in many languages."
+  ],
+  "cons": [
+    "Sold through demos, priced for companies.",
+    "AI outreach needs close monitoring."
+  ],
+  "capabilities": [
+    "sales-crm",
+    "agents",
+    "email"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

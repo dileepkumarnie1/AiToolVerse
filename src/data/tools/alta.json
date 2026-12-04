@@ -1,0 +1,25 @@
+{
+  "slug": "alta",
+  "name": "Alta",
+  "url": "https://www.altadaily.com/",
+  "tagline": "AI stylist and digital closet that suggests outfits from the clothes you own.",
+  "about": "Alta turns photos of your clothes into a digital closet, lets you try outfits on an avatar of you and suggests daily outfits for your plans and the weather.",
+  "pros": [
+    "Built around your own wardrobe.",
+    "Virtual try-on on your avatar."
+  ],
+  "cons": [
+    "Photographing a wardrobe takes time.",
+    "Mobile app focus."
+  ],
+  "capabilities": [
+    "fashion"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "liner",
+  "name": "Liner",
+  "url": "https://liner.com/",
+  "tagline": "AI search and research agents that answer with citations, for everyday search, academic work and drafts.",
+  "about": "Liner offers agents for cited everyday search, academic research and professional writing, and an API.",
+  "pros": [
+    "Answers with citations.",
+    "Academic research mode."
+  ],
+  "cons": [
+    "Advanced agents need a paid plan.",
+    "Similar to Perplexity."
+  ],
+  "capabilities": [
+    "research-search",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

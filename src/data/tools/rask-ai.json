@@ -1,0 +1,27 @@
+{
+  "slug": "rask-ai",
+  "name": "Rask AI",
+  "url": "https://www.rask.ai/",
+  "tagline": "Translates and dubs videos into 135+ languages with voice cloning and lip sync.",
+  "about": "Rask AI localises video and audio: it translates speech, clones the speaker's voice, syncs lips and translates on-screen text, with an API for scale.",
+  "pros": [
+    "Lip sync and voice cloning together.",
+    "On-screen text translation."
+  ],
+  "cons": [
+    "Paid for most use.",
+    "Dubs still need a native-speaker check."
+  ],
+  "capabilities": [
+    "translation",
+    "video-editing",
+    "voice-tts"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

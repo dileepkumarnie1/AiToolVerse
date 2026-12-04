@@ -1,0 +1,27 @@
+{
+  "slug": "saner-ai",
+  "name": "Saner.AI",
+  "url": "https://www.saner.ai/",
+  "tagline": "Personal assistant for people with ADHD that manages notes, email and tasks and tells you what to do first.",
+  "about": "You talk to Saner and it organises notes, emails, tasks and calendar for you, replans your day when things slip and suggests what to do next.",
+  "pros": [
+    "Designed for people with ADHD.",
+    "Replans your day when things change."
+  ],
+  "cons": [
+    "Needs access to email and calendar.",
+    "Paid for full use."
+  ],
+  "capabilities": [
+    "notes-knowledge",
+    "scheduling",
+    "email"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 54,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

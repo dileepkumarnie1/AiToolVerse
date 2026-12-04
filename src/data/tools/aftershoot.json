@@ -1,0 +1,25 @@
+{
+  "slug": "aftershoot",
+  "name": "Aftershoot",
+  "url": "https://aftershoot.com/",
+  "tagline": "Culls, edits and retouches photo shoots in your own style, for professional photographers.",
+  "about": "Aftershoot picks the best images from thousands, edits whole shoots in your signature style, retouches portraits and delivers galleries.",
+  "pros": [
+    "Learns your editing style.",
+    "Huge time saver on big shoots."
+  ],
+  "cons": [
+    "Subscription.",
+    "Built for professional photographers."
+  ],
+  "capabilities": [
+    "photo-editing"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

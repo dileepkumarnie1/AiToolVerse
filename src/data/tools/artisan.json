@@ -1,0 +1,27 @@
+{
+  "slug": "artisan",
+  "name": "Artisan",
+  "url": "https://www.artisan.co/",
+  "tagline": "AI sales rep, Ava, that finds accounts, writes outreach and runs campaigns until a meeting is booked.",
+  "about": "Artisan's Ava is an AI business development rep. It finds companies and contacts that fit your profile, enriches them, spots signals, writes personalised outreach and runs sequences; your team handles the conversations.",
+  "pros": [
+    "End-to-end outbound in one platform.",
+    "B2B and local business data."
+  ],
+  "cons": [
+    "Priced for companies.",
+    "Automated outreach needs oversight."
+  ],
+  "capabilities": [
+    "sales-crm",
+    "agents",
+    "email"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

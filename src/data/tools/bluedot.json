@@ -1,0 +1,26 @@
+{
+  "slug": "bluedot",
+  "name": "Bluedot",
+  "url": "https://www.bluedothq.com/",
+  "tagline": "Meeting note-taker that records online and in-person meetings without a bot and syncs notes to your tools.",
+  "about": "Bluedot captures, transcribes and summarises meetings through a Chrome extension, desktop or mobile app, with no bot joining. Notes sync to your CRM, Notion or Claude.",
+  "pros": [
+    "No bot on the call.",
+    "Works for in-person meetings too."
+  ],
+  "cons": [
+    "Free plan is limited.",
+    "Similar to many note-takers."
+  ],
+  "capabilities": [
+    "meeting-notes",
+    "transcription"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

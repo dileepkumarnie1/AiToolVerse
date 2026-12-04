@@ -1,0 +1,25 @@
+{
+  "slug": "bevel",
+  "name": "Bevel",
+  "url": "https://www.bevel.health/",
+  "tagline": "Health coach app that makes sense of your wearable data, from sleep and strain to recovery.",
+  "about": "Bevel turns signals from wearables and other health data into strain, sleep and recovery scores, with an AI health coach. It is free to start on iPhone.",
+  "pros": [
+    "Works with existing wearables.",
+    "Free to start."
+  ],
+  "cons": [
+    "iPhone only.",
+    "Coaching is not medical advice."
+  ],
+  "capabilities": [
+    "health-fitness"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

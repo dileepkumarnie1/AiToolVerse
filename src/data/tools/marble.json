@@ -1,0 +1,26 @@
+{
+  "slug": "marble",
+  "name": "Marble",
+  "url": "https://marble.worldlabs.ai/",
+  "tagline": "World Labs' tool for creating and sharing explorable 3D worlds from prompts and images.",
+  "about": "Marble generates 3D worlds from text, images or video that you can explore and edit, from World Labs.",
+  "pros": [
+    "Explorable 3D worlds from a prompt.",
+    "Edit worlds after generating them."
+  ],
+  "cons": [
+    "Generation can take time.",
+    "Paid plans for more worlds."
+  ],
+  "capabilities": [
+    "gaming-3d",
+    "image-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

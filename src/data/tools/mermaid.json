@@ -1,0 +1,25 @@
+{
+  "slug": "mermaid",
+  "name": "Mermaid",
+  "url": "https://mermaid.ai/",
+  "tagline": "Diagram tool from the team behind Mermaid.js: build flowcharts from a prompt, a document or code.",
+  "about": "Mermaid turns a prompt, a pasted document or Mermaid code into diagrams such as flowcharts and sequence diagrams, with a visual editor for teams.",
+  "pros": [
+    "From the makers of Mermaid.js.",
+    "Prompt, code or visual editing."
+  ],
+  "cons": [
+    "Team features are paid.",
+    "Less freeform than a whiteboard."
+  ],
+  "capabilities": [
+    "diagrams"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

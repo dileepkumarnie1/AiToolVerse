@@ -1,0 +1,26 @@
+{
+  "slug": "guidde",
+  "name": "Guidde",
+  "url": "https://www.guidde.com/",
+  "tagline": "Turns a screen recording into a step-by-step video guide with AI voice-over for training.",
+  "about": "Guidde captures a process as you click through it and produces a how-to video and guide with narration, for employee training and software adoption.",
+  "pros": [
+    "How-to videos from one recording.",
+    "AI voice-over in many languages."
+  ],
+  "cons": [
+    "Aimed at business training.",
+    "Free plan is limited."
+  ],
+  "capabilities": [
+    "screen-recording",
+    "education-tutor"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

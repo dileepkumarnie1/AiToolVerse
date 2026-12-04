@@ -1,0 +1,27 @@
+{
+  "slug": "hebbia",
+  "name": "Hebbia",
+  "url": "https://www.hebbia.com/",
+  "tagline": "AI research platform for investors, bankers and lawyers that works across large sets of documents.",
+  "about": "Hebbia's Matrix and Max let finance and legal teams analyse many documents at once, such as data rooms and filings, and turn individual AI work into shared firm knowledge.",
+  "pros": [
+    "Handles large document sets.",
+    "Built for deal work."
+  ],
+  "cons": [
+    "Aimed at finance and law firms rather than individuals.",
+    "Sold through demos."
+  ],
+  "capabilities": [
+    "finance",
+    "research-search",
+    "data-analysis"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 62,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

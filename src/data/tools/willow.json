@@ -1,0 +1,26 @@
+{
+  "slug": "willow",
+  "name": "Willow",
+  "url": "https://willowvoice.com/",
+  "tagline": "Voice dictation and AI keyboard for typing by speaking on Mac, Windows, iPhone and Android.",
+  "about": "Willow turns speech into polished text wherever you type, from emails to coding tools, and edits it as you go. It is used by teams in sales, support, law and healthcare.",
+  "pros": [
+    "Works across apps and devices.",
+    "Edits filler words automatically."
+  ],
+  "cons": [
+    "Free plan is limited.",
+    "Similar to Wispr Flow."
+  ],
+  "capabilities": [
+    "transcription",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

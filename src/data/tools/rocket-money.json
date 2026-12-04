@@ -1,0 +1,25 @@
+{
+  "slug": "rocket-money",
+  "name": "Rocket Money",
+  "url": "https://www.rocketmoney.com/",
+  "tagline": "Personal finance app that finds and cancels subscriptions, tracks spending and builds a budget.",
+  "about": "Rocket Money connects your accounts to show spending, find and cancel unwanted subscriptions and build a budget. Rowan is its AI financial agent.",
+  "pros": [
+    "Finds forgotten subscriptions.",
+    "Can cancel them for you."
+  ],
+  "cons": [
+    "Many features need Premium.",
+    "Needs your bank accounts linked."
+  ],
+  "capabilities": [
+    "finance"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 70,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

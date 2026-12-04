@@ -1,0 +1,27 @@
+{
+  "slug": "layer",
+  "name": "Layer",
+  "url": "https://layer.ai/",
+  "tagline": "Creative platform for game studios and e-commerce: images, video, 3D and audio with 500+ models, trained on your style.",
+  "about": "Layer gives teams many generation and editing tools, from inpainting and relighting to vectorising and virtual try-on, and lets them train models on their own art style.",
+  "pros": [
+    "Trains on your own art style.",
+    "Huge set of editing tools."
+  ],
+  "cons": [
+    "Aimed at studios and teams.",
+    "Credit-based pricing."
+  ],
+  "capabilities": [
+    "gaming-3d",
+    "image-generation",
+    "graphic-design"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 56,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

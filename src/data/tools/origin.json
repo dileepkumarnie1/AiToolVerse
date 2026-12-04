@@ -1,0 +1,25 @@
+{
+  "slug": "origin",
+  "name": "Origin",
+  "url": "https://useorigin.com/",
+  "tagline": "Financial planning app with an AI adviser that tracks your money and suggests ways to save.",
+  "about": "Origin brings spending, investing, forecasting and estate planning into one app, and its AI adviser proactively points out savings, such as idle cash or credit improvements. It also supports couples.",
+  "pros": [
+    "Budgeting, investing and planning together.",
+    "Proactive suggestions."
+  ],
+  "cons": [
+    "No free plan beyond a trial.",
+    "Needs your accounts linked."
+  ],
+  "capabilities": [
+    "finance"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

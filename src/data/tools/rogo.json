@@ -1,0 +1,27 @@
+{
+  "slug": "rogo",
+  "name": "Rogo",
+  "url": "https://rogo.com/",
+  "tagline": "AI platform for banks and investment firms with financial agents for research and models.",
+  "about": "Rogo provides purpose-built financial agents that run end-to-end workflows such as LBO models, research and deal materials for leading financial institutions.",
+  "pros": [
+    "Built for investment banking work.",
+    "Works with financial data and models."
+  ],
+  "cons": [
+    "Aimed at banks and investment firms rather than individuals.",
+    "Sold through demos."
+  ],
+  "capabilities": [
+    "finance",
+    "research-search",
+    "data-analysis"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 58,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

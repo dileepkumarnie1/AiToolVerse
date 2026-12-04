@@ -1,0 +1,28 @@
+{
+  "slug": "opencode",
+  "name": "OpenCode",
+  "url": "https://opencode.ai/",
+  "tagline": "Open-source coding agent for the terminal, desktop and phone that works with free models or 200+ providers.",
+  "about": "OpenCode is an open-source AI coding agent. It runs on your machine and you can use it from the terminal, a desktop app, your phone or your own code, with free models or keys from 200+ providers such as Claude, GPT and Gemini.",
+  "pros": [
+    "Open source and model-agnostic.",
+    "Terminal, desktop and mobile clients.",
+    "Free models to start."
+  ],
+  "cons": [
+    "You manage your own model keys and costs.",
+    "Less polished than Claude Code for some workflows."
+  ],
+  "capabilities": [
+    "code-assistant",
+    "agents",
+    "developer-api"
+  ],
+  "pricing": "free",
+  "openSource": true,
+  "skillLevel": "advanced",
+  "popularity": 72,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}

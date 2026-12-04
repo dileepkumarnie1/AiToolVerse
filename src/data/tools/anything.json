@@ -1,0 +1,25 @@
+{
+  "slug": "anything",
+  "name": "Anything",
+  "url": "https://www.anything.com/",
+  "tagline": "AI agent that turns a description into mobile apps, sites and tools built with code.",
+  "about": "Anything builds apps, websites and internal tools from a description, writing real code, and can add AI models and 40+ integrations to what it builds.",
+  "pros": [
+    "Mobile apps and websites from one prompt.",
+    "Integrations added for you."
+  ],
+  "cons": [
+    "Results need testing before launch.",
+    "Credit-based pricing."
+  ],
+  "capabilities": [
+    "app-builder"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-04",
+  "reviewedAt": "2026-12-04",
+  "source": "manual"
+}
