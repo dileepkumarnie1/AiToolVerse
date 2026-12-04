@@ -1,21 +1,21 @@
 {
   "slug": "hootsuite-owlywriter-ai",
-  "name": "Hootsuite OwlyWriter AI",
+  "name": "Hootsuite AI",
   "url": "https://www.hootsuite.com/platform/ai",
-  "tagline": "AI captions, ideas, and repurposing for social marketers.",
-  "about": "OwlyWriter generates captions, repurposes posts, and drafts content calendars, integrated with Hootsuite’s suite.",
+  "tagline": "AI in Hootsuite that drafts posts in your brand voice, spots trends and writes social reports.",
+  "about": "Hootsuite's AI, formerly sold as OwlyWriter, now includes Wisdom, a social AI assistant that draws on real-time social conversations to suggest trends and draft posts, campaigns and content calendars in your brand voice. The Yeti agent writes research and reporting briefs, and AI also sorts and answers inbox messages.",
   "pros": [
-    "Fits existing Hootsuite flows.",
-    "Helps ideation and repurposing.",
-    "Team collaboration."
+    "Uses live social conversation, not just web data.",
+    "Drafts whole campaigns and calendars.",
+    "Publishes without leaving Hootsuite."
   ],
   "cons": [
-    "Requires Hootsuite plan.",
-    "Results still need editing.",
-    "Cost scales with seats."
+    "Needs a Hootsuite plan.",
+    "Drafts still need editing."
   ],
   "capabilities": [
     "social-media",
+    "writing",
     "scheduling"
   ],
   "pricing": "paid",
@@ -23,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-04",
   "source": "legacy"
 }

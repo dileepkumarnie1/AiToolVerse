@@ -597,3 +597,22 @@
 /tools/amazon-codewhisperer/ /tools/amazon-q-developer/ 301
 /alternatives/amazon-codewhisperer /alternatives/amazon-q-developer/ 301
 /alternatives/amazon-codewhisperer/ /alternatives/amazon-q-developer/ 301
+
+# Removed in tool entries batch 3 (Dec 2026): Drift replaced by Salesloft's chat agents (with 1mind);
+# Overdub, Designs.ai Presentation and Inflection Pi duplicated Descript, Designs.ai and Pi
+/tools/drift /tools/salesloft/ 301
+/tools/drift/ /tools/salesloft/ 301
+/alternatives/drift /tools/salesloft/ 301
+/alternatives/drift/ /tools/salesloft/ 301
+/tools/descript-overdub /tools/descript/ 301
+/tools/descript-overdub/ /tools/descript/ 301
+/alternatives/descript-overdub /alternatives/descript/ 301
+/alternatives/descript-overdub/ /alternatives/descript/ 301
+/tools/designs-ai-presentation /tools/designs-ai/ 301
+/tools/designs-ai-presentation/ /tools/designs-ai/ 301
+/alternatives/designs-ai-presentation /tools/designs-ai/ 301
+/alternatives/designs-ai-presentation/ /tools/designs-ai/ 301
+/tools/inflection-pi /tools/pi/ 301
+/tools/inflection-pi/ /tools/pi/ 301
+/alternatives/inflection-pi /tools/pi/ 301
+/alternatives/inflection-pi/ /tools/pi/ 301
