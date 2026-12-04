@@ -19,6 +19,8 @@ const year = new Date().getFullYear();
 ---
 
 <Base
+  ogImage={`/og/best/${capability.id}.png`}
+  ogImageAlt={`Best AI tools for ${capability.label.toLowerCase()}`}
   title={`Best AI tools for ${capability.label.toLowerCase()} (${year})`}
   description={`Compare ${list.length} AI tools for ${capability.label.toLowerCase()}, with a quick-start guide, starter prompt and step-by-step pipelines.`}
 >

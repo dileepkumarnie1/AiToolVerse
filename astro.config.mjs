@@ -23,7 +23,9 @@ export default defineConfig({
   site: 'https://aitoolverse.ai',
   trailingSlash: 'always',
   markdown: { syntaxHighlight: false },
-  integrations: [react(), sitemap({ filter: (page) => !/\/(dashboard|suggest)\//.test(page) })],
+  // Render pages in parallel; the social preview images (src/pages/og/) make the build CPU-bound.
+  build: { concurrency: 4 },
+  integrations: [react(), sitemap({ filter: (page) => !/\/(dashboard|suggest|plan)\//.test(page) })],
   vite: { plugins: [tailwindcss()] },
   security: {
     csp: {

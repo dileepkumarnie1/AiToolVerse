@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import SharedPlan from '../../components/SharedPlan';
+// The plan lives in the link's query string, so every shared plan is this one page; it stays out of search results.
+---
+
+<Base
+  title="A shared AI toolkit"
+  description="An AI toolkit someone shared with you: top tools and step-by-step pipelines for their tasks. Make your own in 60 seconds."
+  noindex
+  ogImage="/og/plan.png"
+  ogImageAlt="My AI toolkit, picked in 60 seconds on AIToolVerse"
+>
+  <section class="container-page pt-14">
+    <SharedPlan client:load />
+  </section>
+</Base>

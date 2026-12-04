@@ -163,3 +163,20 @@ document.querySelectorAll<HTMLElement>('[data-row]').forEach((wrap) => {
 
   sync();
 });
+
+/* ---------- Share buttons (ShareLink.astro): share sheet on phones, copy the link elsewhere ---------- */
+document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) => {
+  const label = button.querySelector<HTMLElement>('[data-share-label]');
+  const original = label?.textContent ?? 'Share';
+  let timer = 0;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const { shareLink } = await import('../lib/share');
+    const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href;
+    const result = await shareLink(url, document.title);
+    if (!label || (result !== 'copied' && result !== 'failed')) return;
+    label.textContent = result === 'copied' ? 'Link copied' : 'Could not copy';
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (label.textContent = original), 2500);
+  });
+});
