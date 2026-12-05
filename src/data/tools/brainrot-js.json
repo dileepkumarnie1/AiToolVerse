@@ -1,9 +1,9 @@
 {
   "slug": "brainrot-js",
-  "name": "brainrot.js",
+  "name": "Brainrot.js",
   "url": "https://brainrotjs.com/",
   "tagline": "Makes short meme videos with celebrity-style voices and AI-written dialogue.",
-  "about": "brainrot.js generates short-form \"brainrot\" videos: pick characters and a topic, and it writes a dialogue, voices it and renders a video for social media.",
+  "about": "Brainrot.js generates short-form \"brainrot\" videos: pick characters and a topic, and it writes a dialogue, voices it and renders a video for social media.",
   "pros": [
     "Makes a finished short video from a topic.",
     "Free to try."
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

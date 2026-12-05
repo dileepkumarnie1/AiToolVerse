@@ -1,16 +1,16 @@
 {
   "slug": "comp",
   "name": "Comp AI",
-  "url": "https://trycomp.ai/",
+  "url": "https://www.trycomp.ai/",
   "tagline": "Open-source compliance automation for SOC 2, ISO 27001, HIPAA and GDPR.",
-  "about": "Comp AI collects evidence from your cloud and tools, writes policies and tracks controls so a company can get ready for a SOC 2 or ISO 27001 audit. The core is open source; the paid service includes the audit.",
+  "about": "Comp AI collects evidence from your cloud and tools, writes policies and tracks controls so a company can get ready for a SOC 2 or ISO 27001 audit. The core is open source; paid plans include the audit and a penetration test.",
   "pros": [
     "Hundreds of integrations for automatic evidence.",
     "Policies drafted for you.",
     "Open-source core."
   ],
   "cons": [
-    "You still need an auditor, which costs extra or comes with paid plans."
+    "The open-source version doesn't include an auditor."
   ],
   "capabilities": [
     "legal",
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,8 +2,8 @@
   "slug": "assemblyai",
   "name": "AssemblyAI",
   "url": "https://www.assemblyai.com/",
-  "tagline": "AI speech-to-text API with summarization, sentiment, and speaker detection.",
-  "about": "AssemblyAI provides speech recognition APIs with advanced features like summarization, sentiment analysis, and speaker diarization.",
+  "tagline": "Speech-to-text and speech understanding APIs, plus text-to-speech for voice agents.",
+  "about": "AssemblyAI provides APIs for pre-recorded and real-time transcription, summaries, speaker detection and guardrails, and text-to-speech for voice agents.",
   "pros": [
     "Summaries, sentiment and speaker detection.",
     "Clear documentation.",
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,8 +2,8 @@
   "slug": "sim",
   "name": "Sim",
   "url": "https://www.sim.ai/",
-  "tagline": "Open-source, drag-and-drop builder for AI agent workflows that connect to 100+ apps.",
-  "about": "Sim is an open-source platform for building and deploying AI agent workflows with a drag-and-drop editor and integrations with over 100 apps.",
+  "tagline": "Open-source workspace for building, sharing and governing AI agents, with 280+ integrations.",
+  "about": "Sim lets teams design agent workflows visually, through chat or in code, with knowledge bases, tables and logs. It supports every major model provider, spending limits and permissions, and can be self-hosted.",
   "pros": [
     "Visual editor for agent workflows.",
     "Open source, with a hosted version.",
@@ -17,10 +17,11 @@
     "automation",
     "developer-api"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 55,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

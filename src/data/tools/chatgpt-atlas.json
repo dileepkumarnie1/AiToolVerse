@@ -2,18 +2,16 @@
   "slug": "chatgpt-atlas",
   "name": "ChatGPT Atlas",
   "url": "https://chatgpt.com/atlas",
-  "tagline": "OpenAI's AI-native browser with deep ChatGPT integration, agent-mode automation, and persistent memory for research workflows.",
-  "about": "ChatGPT Atlas is OpenAI's groundbreaking AI-native browser that integrates ChatGPT directly into the browsing experience. It offers persistent memory across sessions, contextual understanding of web pages, and agentic automation that can complete multi-step tasks autonomously.",
+  "tagline": "OpenAI's web browser with ChatGPT built in, including an agent mode that carries out tasks on websites.",
+  "about": "ChatGPT Atlas puts ChatGPT next to every page you visit, so you can ask about a page without copying it. Optional browser memories let it recall context, and agent mode can click through sites to finish tasks.",
   "pros": [
-    "Deep integration with ChatGPT for contextual assistance",
-    "Persistent memory remembers your research across sessions",
-    "Agent-mode can automate complex multi-step tasks",
-    "Understanding of page context without manual copy-paste"
+    "Ask ChatGPT about any page without copy and paste.",
+    "Agent mode carries out tasks on websites.",
+    "Optional memories carry context across sessions."
   ],
   "cons": [
-    "Still in early access with limited availability",
-    "Requires ChatGPT Plus subscription for full features",
-    "May have privacy concerns with cloud-based AI processing"
+    "Agent mode needs a paid ChatGPT plan.",
+    "Gives an AI access to your browsing, so check the privacy settings."
   ],
   "capabilities": [
     "browser",

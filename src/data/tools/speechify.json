@@ -2,13 +2,12 @@
   "slug": "speechify",
   "name": "Speechify",
   "url": "https://speechify.com/",
-  "tagline": "Natural AI narration for accessibility and productivity",
-  "about": "Speechify is a popular text-to-speech tool known for its natural-sounding narration and accessibility features. It's widely used for audiobooks, educational content, and productivity, supporting multiple platforms including web, mobile, and browser extensions.",
+  "tagline": "Text-to-speech that reads books, PDFs and web pages aloud, plus voice typing and AI voiceovers.",
+  "about": "Speechify reads any text aloud in natural voices on phone, desktop and browser, with speed control and highlighting. It also offers voice typing, AI podcasts made from documents, and a studio for voiceovers and dubbing.",
   "pros": [
-    "Highly natural narration quality",
-    "Cross-platform availability",
-    "Great accessibility features",
-    "Speed control and highlighting"
+    "Natural voices with adjustable speed.",
+    "Apps for iPhone, Android, Mac, Windows and browsers.",
+    "Highlights text as it reads."
   ],
   "cons": [
     "Most voices and features need Premium.",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,18 +2,16 @@
   "slug": "krisp",
   "name": "Krisp",
   "url": "https://krisp.ai/",
-  "tagline": "Removes background noise from calls and takes meeting notes.",
-  "about": "Krisp is unique in combining industry-leading noise cancellation with meeting transcription and note-taking. It's ideal for users in noisy environments who need both clean audio and automated notes.",
+  "tagline": "Noise cancellation for calls plus an AI notetaker that records, transcribes and summarises meetings.",
+  "about": "Krisp removes background noise, voices and echo from calls in any meeting app, and its notetaker writes transcripts and summaries. It also offers accent conversion and live voice translation for call centres.",
   "pros": [
-    "Excellent noise cancellation",
-    "Improves audio quality significantly",
-    "Easy to deploy and use",
-    "Works with all meeting platforms"
+    "Strong noise cancellation in any call app.",
+    "Notes and transcripts from the same app.",
+    "Free plan available."
   ],
   "cons": [
-    "Transcription features less advanced than specialists",
-    "Primarily focused on audio quality",
-    "Summarization more limited"
+    "Notes are simpler than in dedicated notetakers.",
+    "Most features and minutes need a paid plan."
   ],
   "capabilities": [
     "meeting-notes",
@@ -25,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,8 +2,8 @@
   "slug": "onyx",
   "name": "Onyx",
   "url": "https://onyx.app/",
-  "tagline": "Open-source AI search and chat across your company documents and apps.",
-  "about": "The open-source AI enterprise search platform that helps teams find information across all company data.",
+  "tagline": "Open-source AI search and chat across your company's documents and apps, for people and agents.",
+  "about": "Onyx connects to company tools such as Slack, Google Drive and Confluence and gives people and AI agents accurate answers from that knowledge. The company is joining Zoom.",
   "pros": [
     "Open source and self-hostable.",
     "Connects to tools like Slack, Google Drive and Confluence."
@@ -16,10 +16,11 @@
     "chat-assistant",
     "research-search"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 58,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

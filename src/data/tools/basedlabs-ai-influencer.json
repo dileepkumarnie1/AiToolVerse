@@ -1,9 +1,9 @@
 {
   "slug": "basedlabs-ai-influencer",
-  "name": "BasedLabs AI Influencer",
+  "name": "BasedLabs",
   "url": "https://www.basedlabs.ai/",
-  "tagline": "Tailored for influencer marketing with custom AI model training for consistent photorealistic content across scenarios.",
-  "about": "BasedLabs AI Influencer Generator is tailored for influencer marketing, allowing you to train a custom AI model on a specific face for consistent content across scenarios. Ideal for brands managing AI Instagram influencers.",
+  "tagline": "An AI image and video generator with face swap and tools for creating consistent virtual influencers.",
+  "about": "BasedLabs offers more than 50 image and video models, face swap and voice tools in one place. Its influencer tool keeps one face consistent across many images and videos.",
   "pros": [
     "Consistent face across content.",
     "Photorealistic results.",
@@ -25,5 +25,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

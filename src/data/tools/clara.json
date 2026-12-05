@@ -1,19 +1,17 @@
 {
   "slug": "clara",
   "name": "Clara",
-  "url": "https://claralabs.com/",
-  "tagline": "Virtual assistant for meeting coordination handling scheduling via email in natural language like a human assistant.",
-  "about": "Clara offers near-human virtual assistant capabilities for meeting coordination. It handles scheduling via email in natural language, automates replies and reminders, and manages multi-participant coordination while learning your communication style.",
+  "url": "https://www.claralabs.com/",
+  "tagline": "An AI scheduling assistant you copy into email threads to book meetings for you.",
+  "about": "You CC Clara on an email thread; she proposes times, handles every reply and confirms the meeting. It is used by executives, recruiters, agencies, and legal and finance teams working in Outlook.",
   "pros": [
-    "Near-human email interaction",
-    "Multi-participant coordination",
-    "Learns communication style",
-    "Professional appearance"
+    "Works by email, so guests need nothing new.",
+    "Handles back-and-forth with several participants.",
+    "Free trial."
   ],
   "cons": [
-    "Higher cost",
-    "Email-only interface",
-    "May need training period"
+    "Costs more than self-serve booking links.",
+    "Scheduling happens by email only."
   ],
   "capabilities": [
     "scheduling",
@@ -26,5 +24,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

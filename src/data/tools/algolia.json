@@ -2,8 +2,8 @@
   "slug": "algolia",
   "name": "Algolia",
   "url": "https://www.algolia.com/",
-  "tagline": "Hosted search and recommendations for websites and apps, with AI ranking.",
-  "about": "Algolia provides lightning-fast AI-powered search and recommendations for e-commerce and content sites.",
+  "tagline": "Hosted search, recommendations and AI agents for websites and online stores.",
+  "about": "Algolia provides fast hosted search with typo tolerance and AI ranking, plus recommendations and agents, through APIs used by online stores and content sites.",
   "pros": [
     "Very fast search results.",
     "Typo tolerance and relevance tuning.",
@@ -20,8 +20,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

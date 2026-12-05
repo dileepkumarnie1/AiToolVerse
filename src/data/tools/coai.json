@@ -1,7 +1,7 @@
 {
   "slug": "coai",
   "name": "CoAI",
-  "url": "https://coai.dev/",
+  "url": "https://www.coai.dev/",
   "tagline": "Open-source platform for running your own AI chat service across 35+ model providers, with billing.",
   "about": "CoAI is a self-hosted LLM gateway and chat app. It connects many model providers behind one interface and adds user accounts, subscriptions, usage billing and an admin dashboard.",
   "pros": [
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

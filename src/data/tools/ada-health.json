@@ -3,7 +3,7 @@
   "name": "Ada Health",
   "url": "https://ada.com/",
   "tagline": "Symptom checker app that asks questions and suggests possible causes and next steps.",
-  "about": "Ada uses AI to assess symptoms through a conversational interface, helping users understand conditions and next steps.",
+  "about": "Ada asks you questions about your symptoms and suggests possible causes and what to do next, such as self-care or seeing a doctor. It also has a medical library written by doctors.",
   "pros": [
     "Simple, conversational questions.",
     "Covers a wide range of symptoms.",
@@ -22,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

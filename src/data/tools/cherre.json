@@ -3,7 +3,7 @@
   "name": "Cherre",
   "url": "https://cherre.com/",
   "tagline": "Real estate data platform that connects property, portfolio and market data for analysis.",
-  "about": "Cherre provides a data platform that connects and analyzes real estate data from multiple sources using AI.",
+  "about": "Cherre connects internal and third-party property data in one platform for real estate asset and investment managers, with workflows and AI agents on top.",
   "pros": [
     "Joins internal and third-party property data.",
     "Feeds dashboards, models and reporting tools."
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

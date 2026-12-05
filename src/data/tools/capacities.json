@@ -2,18 +2,16 @@
   "slug": "capacities",
   "name": "Capacities",
   "url": "https://capacities.io/",
-  "tagline": "Object-based note-taking system with AI for structured knowledge management and networked thinking.",
-  "about": "Capacities uses an object-based approach to note-taking, where everything is a structured object (person, book, idea) that can be interconnected. AI helps organize and surface connections between your knowledge objects.",
+  "tagline": "Note-taking app that organises ideas as connected objects, such as people, books and projects, instead of folders.",
+  "about": "Capacities stores each note as a typed object that links to others, with daily notes, queries and a calendar. AI features come with the Pro plan, and there are apps for Mac, Windows, Linux, iOS and Android.",
   "pros": [
-    "Unique object-based approach",
-    "Strong for structured knowledge",
-    "Networked thinking support",
-    "Beautiful interface"
+    "Objects and links instead of folders.",
+    "Apps for desktop, phone and tablet.",
+    "Free plan available."
   ],
   "cons": [
-    "Learning curve for object model",
-    "Different from traditional notes",
-    "Still evolving platform"
+    "The object model takes getting used to.",
+    "AI and advanced features need Pro."
   ],
   "capabilities": [
     "notes-knowledge"
@@ -23,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

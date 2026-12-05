@@ -2,18 +2,16 @@
   "slug": "auphonic",
   "name": "Auphonic",
   "url": "https://auphonic.com/",
-  "tagline": "AI audio post-production with normalization, noise reduction, level adjustments, and direct platform publishing.",
-  "about": "Auphonic is an AI-powered audio post-production platform offering normalization, noise reduction, automatic level adjustments, and transcription. It ensures broadcast-quality sound and can publish directly to multiple podcast platforms.",
+  "tagline": "Automatic audio post-production for podcasts and video: levelling, noise reduction, filler-word cuts and transcripts.",
+  "about": "Auphonic processes uploaded audio to balance levels, remove noise and reverb, cut filler words and silence, and meet loudness standards. It also writes transcripts and show notes and can publish to podcast hosts.",
   "pros": [
-    "Broadcast-quality output",
-    "Automatic level normalization",
-    "Direct publishing to platforms",
-    "Minimal manual intervention"
+    "Consistent loudness with little manual work.",
+    "Cuts filler words, coughs and silence.",
+    "Publishes straight to podcast and video platforms."
   ],
   "cons": [
-    "Limited transcription hours on free tier",
-    "Less editing features than full DAWs",
-    "Focused on post-production only"
+    "The free plan covers only a few hours of audio a month.",
+    "Not a full audio editor."
   ],
   "capabilities": [
     "podcast",
@@ -24,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

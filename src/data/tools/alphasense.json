@@ -3,7 +3,7 @@
   "name": "AlphaSense",
   "url": "https://www.alpha-sense.com/",
   "tagline": "Market intelligence search across filings, broker research, transcripts and news.",
-  "about": "AlphaSense uses AI to search and analyze market intelligence, financial documents, and research for business decisions.",
+  "about": "AlphaSense searches company filings, broker research, expert interviews, transcripts and news, with an AI agent that answers questions and summarises findings. It has add-ins for PowerPoint and Excel.",
   "pros": [
     "Huge range of financial and business sources.",
     "Powerful search.",
@@ -20,8 +20,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

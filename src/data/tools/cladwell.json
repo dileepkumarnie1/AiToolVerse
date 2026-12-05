@@ -1,12 +1,12 @@
 {
   "slug": "cladwell",
   "name": "Cladwell",
-  "url": "https://www.cladwell.com/",
+  "url": "https://cladwell.com/",
   "tagline": "Wardrobe app that suggests daily outfits from the clothes you already own.",
-  "about": "Cladwell digitizes your wardrobe and uses AI to suggest daily outfits, helping you maximize your existing clothes.",
+  "about": "Cladwell is a personal stylist app: you add the clothes you own, discover your colours and style, and it suggests outfits from your wardrobe.",
   "pros": [
-    "Outfit ideas from your own wardrobe.",
-    "Takes the weather into account."
+    "Outfit ideas from clothes you already own.",
+    "Guidance on the colours and style that suit you."
   ],
   "cons": [
     "You have to add your clothes first.",
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

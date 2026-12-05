@@ -2,18 +2,16 @@
   "slug": "augmedix",
   "name": "Augmedix",
   "url": "https://www.augmedix.com/",
-  "tagline": "AI medical transcription and documentation assistant",
-  "about": "Augmedix provides AI-powered medical transcription and patient documentation via voice recognition and ambient listening. It automates clinical documentation, allowing healthcare providers to spend more time with patients and less time on paperwork.",
+  "tagline": "Ambient AI that listens to clinician and patient visits and writes the medical notes.",
+  "about": "Augmedix captures the conversation in the exam room and turns it into complete notes in the electronic health record, from emergency departments to primary care.",
   "pros": [
-    "Reduces documentation time",
-    "Ambient listening technology",
-    "Improves clinician productivity",
-    "HIPAA compliant"
+    "Writes notes from the conversation itself.",
+    "Works across settings from emergency care to primary care.",
+    "Several products for different needs and budgets."
   ],
   "cons": [
-    "Requires a stable internet connection.",
-    "Notes may need editing for accuracy.",
-    "Subscription only."
+    "Sold to healthcare organisations.",
+    "Notes may need editing for accuracy."
   ],
   "capabilities": [
     "health-fitness",
@@ -25,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

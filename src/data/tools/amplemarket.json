@@ -2,12 +2,12 @@
   "slug": "amplemarket",
   "name": "Amplemarket",
   "url": "https://www.amplemarket.com/",
-  "tagline": "AI sales platform that automates outbound prospecting and multichannel engagement.",
-  "about": "Amplemarket automates the entire outbound sales process from finding leads to multichannel engagement using AI.",
+  "tagline": "Sales platform with a B2B database, buying signals and AI agents for multichannel outreach.",
+  "about": "Amplemarket combines more than 200 million B2B profiles and buying signals with email, call and social steps in one workflow. Its Duo AI researches accounts, writes first messages and drafts replies.",
   "pros": [
-    "Full automation",
-    "Multichannel",
-    "AI personalization"
+    "Data, signals and outreach in one platform.",
+    "AI drafts personalised first messages and replies.",
+    "Deliverability tools built in."
   ],
   "cons": [
     "Priced for sales teams.",
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -1,7 +1,7 @@
 {
   "slug": "cogram",
   "name": "Cogram",
-  "url": "https://www.cogram.com/",
+  "url": "https://cogram.com/",
   "tagline": "Assistant for architecture and engineering firms: files project email, writes minutes and tracks RFIs.",
   "about": "Cogram works on project communication for architecture, engineering and construction teams. It files email to projects, writes meeting minutes and field reports, and keeps track of RFIs and submittals.",
   "pros": [
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Coursebox",
   "url": "https://www.coursebox.ai/",
   "tagline": "Turns a prompt or your documents into an online course with quizzes, videos and an AI tutor.",
-  "about": "Coursebox automates curriculum design from simple outlines or existing materials to full courses, including quiz generation and assessment alignment. It integrates AI tutoring throughout course delivery for personalized learning experiences.",
+  "about": "Coursebox drafts a course from a prompt or your documents, then adds lessons, quizzes, videos and an AI tutor. You can run it on Coursebox's learning platform, white-label it or export it as SCORM.",
   "pros": [
     "Drafts a full course structure quickly.",
     "Generates quizzes from your content.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

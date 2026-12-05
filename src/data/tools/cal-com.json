@@ -2,26 +2,25 @@
   "slug": "cal-com",
   "name": "Cal.com",
   "url": "https://cal.com/",
-  "tagline": "Open-source scheduling with AI features for booking optimization.",
-  "about": "Cal.com is an open-source scheduling platform with AI features for booking.",
+  "tagline": "Open-source scheduling for booking meetings with you or your team, with booking pages and routing.",
+  "about": "Cal.com lets people book time with you or your team from shareable booking pages, and connects to calendars and video tools. It is open source and can be self-hosted, or used as a hosted service.",
   "pros": [
-    "Open source",
-    "Self-hosting",
-    "Feature-rich"
+    "Open source and self-hostable.",
+    "Booking pages for individuals and teams.",
+    "Free plan for individuals."
   ],
   "cons": [
-    "Self-host complexity",
-    "Enterprise for full AI",
-    "Setup time"
+    "Self-hosting takes setup.",
+    "Advanced team features need paid plans."
   ],
   "capabilities": [
-    "scheduling",
-    "travel"
+    "scheduling"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

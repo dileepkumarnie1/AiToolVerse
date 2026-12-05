@@ -5,14 +5,13 @@
   "tagline": "Collaborative AI art platform for creating and mixing images using genetic algorithms.",
   "about": "Artbreeder lets users create images by mixing existing ones and adjusting parameters, creating unique variations through collaboration.",
   "pros": [
-    "Unique mixing concept",
-    "Collaborative creation",
-    "Character creation"
+    "Mixes existing images into new variations.",
+    "Collaborative: build on other people's images.",
+    "Good for creating characters."
   ],
   "cons": [
-    "Limited prompts",
-    "Specific style",
-    "Free tier limits"
+    "Fewer prompt controls than leading image generators.",
+    "Its look doesn't suit every job."
   ],
   "capabilities": [
     "image-generation"

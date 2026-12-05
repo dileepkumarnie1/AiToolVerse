@@ -1,27 +1,27 @@
 {
   "slug": "crewai",
   "name": "CrewAI",
-  "url": "https://www.crewai.com/",
-  "tagline": "An open-source framework for orchestrating collaborative, role-playing AI agents.",
-  "about": "CrewAI is a framework designed to enable multiple AI agents to collaborate to accomplish complex tasks. It facilitates breaking down a goal into specialized roles (e.g., 'Researcher', 'Writer', 'Critique'), assigning tasks to each, and managing their interaction to produce a cohesive result.",
+  "url": "https://crewai.com/",
+  "tagline": "Framework and platform for building teams of AI agents, open source or run on your own infrastructure.",
+  "about": "CrewAI lets developers define agents with roles and tasks that work together, using its open-source Python framework. Its enterprise platform runs those agents in your own environment, with memory and evaluations.",
   "pros": [
-    "Excellent for simulating team dynamics and complex workflows.",
-    "The role-based design is intuitive and powerful.",
-    "Open-source and highly customizable with strong community support."
+    "Role-based design is easy to follow.",
+    "Open-source framework with a large community.",
+    "Enterprise runtime for any cloud and model."
   ],
   "cons": [
-    "Can be overly complex for simple, single-agent tasks.",
-    "Effectiveness is highly dependent on the LLM's ability to role-play accurately.",
-    "Managing the flow of information between agents can be challenging."
+    "Overkill for single-agent tasks.",
+    "Multi-agent runs can be slow and costly."
   ],
   "capabilities": [
     "agents",
     "developer-api"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

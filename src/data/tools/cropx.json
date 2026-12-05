@@ -2,25 +2,25 @@
   "slug": "cropx",
   "name": "CropX",
   "url": "https://cropx.com/",
-  "tagline": "Soil intelligence platform using AI and sensors for precision irrigation and nutrient management.",
-  "about": "CropX combines soil sensors with AI to provide precise irrigation and fertilization recommendations based on soil conditions.",
+  "tagline": "Digital agronomy platform combining soil sensors and farm software for irrigation, nutrition and disease decisions.",
+  "about": "CropX pairs in-field soil sensors with farm management software for irrigation planning, crop nutrition, disease control and sustainability reporting.",
   "pros": [
-    "Accurate soil data",
-    "Water savings",
-    "Easy sensor installation"
+    "Soil data straight from sensors in the field.",
+    "Irrigation and nutrition planning in one place.",
+    "Also works with data from other farm systems."
   ],
   "cons": [
-    "Hardware investment",
-    "Ongoing sensor maintenance",
-    "Data interpretation needed"
+    "Sensors cost extra and need maintaining.",
+    "Aimed at commercial farms."
   ],
   "capabilities": [
     "industry-ops"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

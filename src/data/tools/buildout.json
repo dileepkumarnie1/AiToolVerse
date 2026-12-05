@@ -3,7 +3,7 @@
   "name": "Buildout",
   "url": "https://www.buildout.com/",
   "tagline": "Commercial real estate brokerage software: prospecting, CRM, marketing, underwriting and deals.",
-  "about": "Buildout provides AI tools for commercial real estate marketing, proposal generation, and deal management.",
+  "about": "Buildout connects prospecting, CRM, marketing, underwriting, workflows and reporting for commercial real estate brokerages, with AI built into each step.",
   "pros": [
     "Brokerage workflow from prospecting to closing in one system.",
     "Generates property marketing materials and listing sites."
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

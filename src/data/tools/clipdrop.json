@@ -3,7 +3,7 @@
   "name": "Clipdrop",
   "url": "https://clipdrop.co/",
   "tagline": "Web image tools for removing backgrounds, cleaning up photos, upscaling and relighting.",
-  "about": "Clipdrop provides tools for background removal, relighting, upscaling, and more using AI.",
+  "about": "Clipdrop is a set of web image tools: background removal and replacement, object clean-up, uncrop, upscaling, resizing for social media and text-to-image.",
   "pros": [
     "Fast background removal and object clean-up.",
     "Several image tools in one place.",
@@ -22,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
