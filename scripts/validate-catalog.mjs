@@ -4,9 +4,13 @@ import { join } from 'node:path';
 import { PIPELINES_FILE, RIVALS_FILE, ROOT, TAXONOMY, WEEKLY_DIR, pipelineSchema, readTools, toolSchema, weeklySchema, hostOf } from './lib/catalog.mjs';
 import { reviewFlags } from './lib/copy-rules.mjs';
 
-// Tools added on or after this date must meet the house copy rules (scripts/lib/copy-rules.mjs);
-// older entries are being cleaned up in batches and are not reported.
+// Tools added on or after this date must meet the house copy rules (scripts/lib/copy-rules.mjs),
+// including a check against the tool's own site (reviewedAt). A tool that breaks them fails the
+// build, so an unfinished entry can't be published. Older entries are not checked.
+// The discovery bot runs with --drafts: its new entries are drafts for a reviewer to finish, so
+// their problems are listed as warnings there and fail CI on the pull request until fixed.
 const RULES_SINCE = '2026-12-04';
+const DRAFTS = process.argv.includes('--drafts');
 
 const errors = [];
 const slugs = new Set();
@@ -27,7 +31,10 @@ for (const { file, data } of readTools()) {
   hosts.set(key, file);
   if (parsed.data.addedAt >= RULES_SINCE) for (const flag of reviewFlags(parsed.data)) flagged.push(`${file}: ${flag}`);
 }
-for (const line of flagged) console.warn(`warn: ${line}`);
+for (const line of flagged) {
+  if (DRAFTS) console.warn(`warn: ${line}`);
+  else errors.push(line);
+}
 
 // Comparison groups and featured matchups may only name tools that exist.
 const rivals = JSON.parse(readFileSync(RIVALS_FILE, 'utf8'));

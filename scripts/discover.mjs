@@ -182,7 +182,11 @@ const main = async () => {
     if (!slug || slug.length > 40 || knownSlugs.has(slug)) slug = slugify(host.split('.')[0]);
     if (!slug || knownSlugs.has(slug)) slug = slugify(`${name}-${host.split('.')[0]}`);
     if (!slug || slug.length > 40 || knownSlugs.has(slug)) continue;
-    const tagline = [site.description, c.hint].map((d) => tidyTagline(d, name)).find((d) => d.length >= 10 && d.length <= 220) ?? clean(c.hint, 220);
+    // A draft for the reviewer: the first sentence of the site's description, preferring one that is
+    // already under 140 characters (the house rule); longer ones are flagged in the PR checklist.
+    const firstSentence = (d) => tidyTagline(String(d || '').split(/(?<=[.!?])\s/)[0], name);
+    const drafts = [site.description, c.hint].map(firstSentence).filter((d) => d.length >= 10 && d.length <= 220);
+    const tagline = drafts.find((d) => d.length <= 140) ?? drafts[0] ?? clean(c.hint, 220);
     const tool = {
       slug,
       name,
@@ -194,7 +198,9 @@ const main = async () => {
       pricing: 'freemium',
       openSource: /\bopen[- ]source\b/i.test(text.join(' ')),
       skillLevel: capabilities.some((x) => ['developer-api', 'code-assistant'].includes(x)) ? 'advanced' : 'beginner',
-      popularity: Math.min(80, 55 + Math.round(Math.log2(Math.max(1, c.score)) * 2)),
+      // New and unproven: the add-tool guide's niche/new band (45-64), so a launch-day spike can't
+      // outrank a category's established tools. A reviewer can raise it with good reason.
+      popularity: Math.min(64, 50 + Math.round(Math.log2(Math.max(1, c.score)))),
       addedAt: today,
       source: c.source,
       sourceUrl: c.sourceUrl,
@@ -262,6 +268,8 @@ const main = async () => {
       'Nothing is published until this PR is merged.',
       '',
       '**To review:** open each site. To reject a tool, delete its file (and its logo) in this PR. Work through each checklist below, following `.claude/skills/add-tool/SKILL.md`, then merge.',
+      '',
+      '**CI fails on this PR until every entry meets the house rules** (an about, 2 to 4 pros and at least one con, a short plain tagline, and `reviewedAt` once you have checked the tool on its own site). Merging before that would also fail the site build, so nothing half-finished is published.',
       '',
       '| Tool | Tagline | Capabilities | Source (score) | File |',
       '|---|---|---|---|---|',
