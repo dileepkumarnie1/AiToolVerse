@@ -1,18 +1,17 @@
 {
   "slug": "chaingpt",
   "name": "ChainGPT",
-  "url": "https://chaingpt.org/",
-  "tagline": "AI infrastructure for crypto and blockchain applications.",
-  "about": "ChainGPT provides AI tools for crypto analysis, smart contract development, NFT generation, and blockchain security audits.",
+  "url": "https://www.chaingpt.org/",
+  "tagline": "AI tools for crypto: a Web3 chatbot, smart-contract generator and auditor, trading assistant and NFT generator.",
+  "about": "ChainGPT offers crypto-focused AI tools in one web app, plus an API and SDK for developers. Some access is tied to its own token.",
   "pros": [
-    "Crypto-native AI",
-    "Multiple tools",
-    "Smart contract assistance"
+    "Many crypto-specific tools in one place.",
+    "Smart-contract generation and auditing.",
+    "API and SDK for developers."
   ],
   "cons": [
-    "Requires crypto knowledge",
-    "Token-based access",
-    "Niche use case"
+    "Useful only if you work with crypto.",
+    "Some features are tied to its token."
   ],
   "capabilities": [
     "finance"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

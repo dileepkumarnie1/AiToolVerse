@@ -1,9 +1,9 @@
 {
   "slug": "code2prompt",
-  "name": "code2prompt",
+  "name": "Code2Prompt",
   "url": "https://code2prompt.dev/",
   "tagline": "Command-line tool that turns a codebase into one prompt for an LLM, with a file tree and token count.",
-  "about": "code2prompt walks a folder, filters files with glob patterns and packs the source into a single formatted prompt you can paste into any chat model. It is open source.",
+  "about": "Code2Prompt walks a folder, filters files with glob patterns and packs the source into a single formatted prompt you can paste into any chat model. It is open source.",
   "pros": [
     "Packs a whole repo into one prompt.",
     "Include and exclude patterns plus token counts.",
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -1,27 +1,26 @@
 {
   "slug": "camel-ai",
-  "name": "Camel-AI",
+  "name": "CAMEL-AI",
   "url": "https://www.camel-ai.org/",
-  "tagline": "Framework for multi-agent roleplay and collaboration.",
-  "about": "Camel-AI explores how autonomous agents interact through role-playing. Useful for research in negotiation, governance, and collaboration dynamics.",
+  "tagline": "Open-source framework and community for building and studying multi-agent AI systems.",
+  "about": "CAMEL is a Python framework for building systems of cooperating agents, used for data generation, world simulation and task automation. Related projects include OWL and OASIS.",
   "pros": [
-    "Novel collaboration experiments.",
-    "Great for multi-agent research.",
-    "Potential for creativity/diplomacy."
+    "Open source and research-backed.",
+    "Tools for simulating large numbers of agents."
   ],
   "cons": [
-    "Not production-ready.",
-    "Mostly research-focused.",
-    "Limited adoption."
+    "Aimed at researchers and developers.",
+    "Less polished than commercial agent platforms."
   ],
   "capabilities": [
     "agents",
     "research-search"
   ],
-  "pricing": "freemium",
-  "openSource": false,
-  "skillLevel": "intermediate",
+  "pricing": "free",
+  "openSource": true,
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

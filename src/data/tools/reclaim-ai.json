@@ -2,17 +2,16 @@
   "slug": "reclaim-ai",
   "name": "Reclaim.ai",
   "url": "https://reclaim.ai/",
-  "tagline": "An AI scheduling assistant that finds the best time for your tasks, habits, and meetings.",
-  "about": "Reclaim.ai connects to your Google Calendar and intelligently blocks time for your tasks, routines, and habits. It's designed to be flexible, automatically rescheduling items as your day changes, ensuring your priorities are protected.",
+  "tagline": "AI calendar app that schedules tasks, habits, focus time and meetings around your day.",
+  "about": "Reclaim connects to Google Calendar or Outlook and finds time for your tasks, habits, breaks and meetings, moving them automatically when plans change. Scheduling links and team analytics are included.",
   "pros": [
-    "Excellent for time-blocking and protecting focus time.",
-    "Flexible scheduling automatically adapts to changes.",
-    "Free plan is very capable for individuals."
+    "Protects focus time automatically.",
+    "Reschedules when your day changes.",
+    "Works with Google Calendar and Outlook."
   ],
   "cons": [
-    "Primarily works with Google Calendar.",
-    "Can take some time to set up and configure properly.",
-    "The user interface can feel a bit dated."
+    "Takes some setup to match your priorities.",
+    "Team features need a paid plan."
   ],
   "capabilities": [
     "scheduling",
@@ -23,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

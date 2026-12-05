@@ -2,17 +2,16 @@
   "slug": "blockade-labs-skybox",
   "name": "Blockade Labs Skybox",
   "url": "https://www.blockadelabs.com/",
-  "tagline": "Generate 360° skyboxes and environments from prompts.",
-  "about": "Create panoramic HDRIs/backgrounds for 3D scenes quickly.",
+  "tagline": "Generates 360° skyboxes and HDRI lighting for 3D scenes from text prompts.",
+  "about": "Skybox AI creates wraparound panoramic worlds you can step into in a 360 viewer, or export as 32-bit HDRIs to light scenes in Blender, Unreal, Unity and Three.js.",
   "pros": [
-    "Great for environment mood.",
-    "Fast results.",
-    "Downloadable assets."
+    "Fast panoramic environments from a prompt.",
+    "HDRI export for lighting 3D scenes.",
+    "Works with Blender, Unreal, Unity and Three.js."
   ],
   "cons": [
-    "Not full scenes.",
-    "Style constraints.",
-    "Credits needed for HD."
+    "Makes backgrounds, not full 3D scenes.",
+    "The latest model needs a paid plan."
   ],
   "capabilities": [
     "gaming-3d",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

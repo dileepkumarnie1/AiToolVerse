@@ -1,18 +1,16 @@
 {
   "slug": "buffer-ai-assistant",
   "name": "Buffer AI Assistant",
-  "url": "https://buffer.com/ai",
-  "tagline": "Generate on‑brand social posts and ideas inside Buffer.",
-  "about": "Buffer’s AI helps brainstorm, draft, and repurpose content across networks, integrated with your scheduling calendar.",
+  "url": "https://buffer.com/ai-assistant",
+  "tagline": "AI assistant in Buffer for drafting, repurposing and refining social media posts.",
+  "about": "Buffer's AI Assistant writes and rewrites posts for each network, inside the same tool you use to plan, schedule and analyse them.",
   "pros": [
-    "Tight with scheduling and analytics.",
-    "Easy brand tone prompts.",
-    "Good free tier."
+    "Works next to your scheduling calendar.",
+    "Repurposes one post for several networks."
   ],
   "cons": [
-    "Best for SMB and creators.",
-    "Limited long‑form tools.",
-    "Network feature parity varies."
+    "Built for short social posts only.",
+    "Basic compared with dedicated writing tools."
   ],
   "capabilities": [
     "social-media",
@@ -24,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

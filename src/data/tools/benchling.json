@@ -2,8 +2,8 @@
   "slug": "benchling",
   "name": "Benchling",
   "url": "https://www.benchling.com/",
-  "tagline": "R&D cloud platform with AI for life sciences research and development.",
-  "about": "Benchling provides a cloud platform for life sciences R&D with AI-powered tools for sequences, notebooks, and data.",
+  "tagline": "R&D platform for biotech that unifies scientific data and automates lab work with AI agents.",
+  "about": "Benchling combines an electronic lab notebook, registry and inventory, and adds agents that plan experiments, extract data from records and analyse results.",
   "pros": [
     "Notebook, registry and inventory in one platform.",
     "Collaboration features.",
@@ -20,8 +20,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

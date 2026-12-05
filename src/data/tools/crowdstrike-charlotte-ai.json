@@ -3,16 +3,15 @@
   "name": "CrowdStrike Charlotte AI",
   "url": "https://www.crowdstrike.com/charlotte-ai/",
   "tagline": "Conversational security analyst for the CrowdStrike Falcon platform.",
-  "about": "Charlotte AI enables natural‑language queries and guided investigations across Falcon telemetry and detections.",
+  "about": "Charlotte AI is an agentic security analyst inside the CrowdStrike Falcon platform. It answers questions in plain language, investigates detections and carries out routine response steps.",
   "pros": [
-    "Powerful on Falcon data.",
-    "Speeds up investigations.",
-    "Guided response workflows."
+    "Works directly on Falcon data.",
+    "Speeds up investigation and triage.",
+    "Can take routine response actions."
   ],
   "cons": [
-    "Tied to CrowdStrike ecosystem.",
-    "License tier dependent.",
-    "Requires tuned detections."
+    "Only for CrowdStrike Falcon customers.",
+    "Availability depends on your licence tier."
   ],
   "capabilities": [
     "cybersecurity",
@@ -23,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

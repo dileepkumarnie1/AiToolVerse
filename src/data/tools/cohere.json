@@ -2,17 +2,16 @@
   "slug": "cohere",
   "name": "Cohere",
   "url": "https://cohere.com/",
-  "tagline": "Enterprise-grade language AI platform with powerful APIs for NLP tasks.",
-  "about": "Cohere provides foundation language models, embeddings, and APIs for natural language processing. Focused on enterprise deployments with strong privacy and security features.",
+  "tagline": "Enterprise AI company offering private, customisable language models, search and an AI workspace.",
+  "about": "Cohere provides Command language models, Embed and Rerank for search, and speech, translation and document-parsing models. Its North platform gives employees agents and search over company data, and can be deployed privately.",
   "pros": [
-    "Enterprise-grade security and compliance",
-    "High-quality embeddings for search and classification",
-    "Flexible deployment options"
+    "Strong embedding and reranking models for search.",
+    "Private and on-premises deployment options.",
+    "A workspace with agents for business users."
   ],
   "cons": [
-    "Premium pricing for enterprises",
-    "Less known in consumer market",
-    "Steeper learning curve for developers"
+    "Aimed at enterprises, not consumers.",
+    "Smaller developer community than the largest model providers."
   ],
   "capabilities": [
     "chat-assistant",
@@ -23,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

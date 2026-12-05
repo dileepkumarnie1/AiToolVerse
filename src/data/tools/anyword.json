@@ -1,18 +1,17 @@
 {
   "slug": "anyword",
   "name": "Anyword",
-  "url": "https://anyword.com/",
-  "tagline": "AI copy with predictive performance scoring.",
-  "about": "Generate and test marketing copy variants with audience‑based predictions.",
+  "url": "https://www.anyword.com/",
+  "tagline": "Marketing copy generator that predicts performance using A/B test data.",
+  "about": "Anyword writes ads, emails and web copy, and scores each version by its likely performance based on A/B test data. It works on its own or inside Claude, ChatGPT, Gemini and Copilot.",
   "pros": [
-    "Performance scoring.",
-    "Ad/channel templates.",
-    "Brand voice."
+    "Scores copy before you publish it.",
+    "Templates for ads and other channels.",
+    "Keeps to your brand voice."
   ],
   "cons": [
-    "Paid tiers for teams.",
-    "Training needs data.",
-    "Predictions are estimates."
+    "Paid plans after a trial.",
+    "Scores are predictions, not results."
   ],
   "capabilities": [
     "marketing-seo",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

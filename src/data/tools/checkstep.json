@@ -1,7 +1,7 @@
 {
   "slug": "checkstep",
   "name": "Checkstep",
-  "url": "https://checkstep.com/",
+  "url": "https://www.checkstep.com/",
   "tagline": "Content moderation for text, images, video and audio in 100+ languages, with human review queues.",
   "about": "Checkstep screens user content against your own policies, routes borderline cases to human moderators and keeps the records platforms need under the EU Digital Services Act and UK Online Safety Act.",
   "pros": [
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

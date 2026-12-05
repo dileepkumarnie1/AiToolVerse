@@ -2,25 +2,25 @@
   "slug": "arable",
   "name": "Arable",
   "url": "https://www.arable.com/",
-  "tagline": "In-field sensing and analytics platform for precision agriculture and crop modeling.",
-  "about": "Arable provides continuous field-level data through AI-powered sensors that track weather, crop, and soil conditions in real-time.",
+  "tagline": "Field sensors and crop analytics that help growers and food companies use less water.",
+  "about": "Arable places sensors in fields to measure weather, crop and water conditions, and turns the data into irrigation and crop insights for growers and enterprises.",
   "pros": [
-    "Comprehensive field data",
-    "Real-time monitoring",
-    "Predictive analytics"
+    "Continuous data from each field.",
+    "Tracks water savings.",
+    "Crop and weather insights in one dashboard."
   ],
   "cons": [
-    "Hardware required.",
-    "Subscription model.",
-    "Sensors need installing in the field."
+    "Needs sensors installed in the field.",
+    "Aimed at commercial growers."
   ],
   "capabilities": [
     "industry-ops"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

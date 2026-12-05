@@ -5,9 +5,9 @@
   "tagline": "AI agents that automate accounts payable, receivables and vendor emails for finance teams.",
   "about": "Auditoria uses AI agents to automate accounts payable, accounts receivable, and vendor management processes.",
   "pros": [
-    "AP/AR focus",
-    "AI agents",
-    "Good automation"
+    "Agents for payables, receivables and vendor emails.",
+    "Helpdesk agents answer vendor and customer questions.",
+    "Cash forecasting and research tools."
   ],
   "cons": [
     "Aimed at larger finance teams.",
@@ -18,10 +18,11 @@
     "finance",
     "automation"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

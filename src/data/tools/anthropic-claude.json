@@ -3,7 +3,7 @@
   "name": "Anthropic Claude",
   "url": "https://www.anthropic.com/",
   "tagline": "Anthropic, the company behind Claude, and its research on safer AI.",
-  "about": "Anthropic's Claude is built with Constitutional AI principles, prioritizing safety, honesty, and reduced harmful outputs in LLM responses.",
+  "about": "Anthropic is an AI safety and research company and a public benefit corporation. It builds the Claude models and publishes research on making AI safer and easier to understand.",
   "pros": [
     "Publishes its safety research.",
     "Constitutional AI training approach."
@@ -14,10 +14,11 @@
   "capabilities": [
     "responsible-ai"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

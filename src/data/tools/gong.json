@@ -2,13 +2,12 @@
   "slug": "gong",
   "name": "Gong",
   "url": "https://www.gong.io/",
-  "tagline": "Revenue intelligence platform with conversation analytics",
-  "about": "Gong transforms meeting intelligence by recording, transcribing, summarizing, and analyzing sales calls with deal risk scoring. Best for post-call coaching, pipeline inspection, and boosting sales rep performance using actionable insights from customer conversations.",
+  "tagline": "Revenue AI platform that records and analyses sales conversations to forecast deals and coach reps.",
+  "about": "Gong captures calls, emails and meetings, then uses analytics and AI agents to spot deal risks, forecast revenue, coach reps and update the CRM.",
   "pros": [
-    "Deep conversation analytics",
-    "Actionable coaching insights",
-    "Pipeline visibility and risk detection",
-    "Integrates with major CRMs"
+    "Detailed analysis of sales conversations.",
+    "Pipeline and forecast visibility.",
+    "Agents for follow-up and CRM updates."
   ],
   "cons": [
     "Expensive, aimed at sales teams.",
@@ -26,5 +25,6 @@
   "skillLevel": "beginner",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

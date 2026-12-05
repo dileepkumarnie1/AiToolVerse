@@ -2,22 +2,21 @@
   "slug": "adobe-podcast",
   "name": "Adobe Podcast",
   "url": "https://podcast.adobe.com/",
-  "tagline": "Free web tools for cleaning up voice recordings, including Enhance Speech.",
-  "about": "Adobe Podcast offers a suite of free AI tools for podcasters and content creators. Its most famous feature is 'Enhance Speech,' which can make amateur voice recordings sound as if they were recorded in a professional studio by removing noise and echo.",
+  "tagline": "Web tools for recording, transcribing and editing voice audio, including Enhance Speech.",
+  "about": "Adobe Podcast records, transcribes and edits audio in the browser. Its Enhance Speech tool removes noise and echo so voice recordings sound as if they were made in a studio.",
   "pros": [
-    "'Enhance Speech' feature is incredibly effective and free.",
-    "Simple, web-based interface is very easy to use.",
-    "Also includes a tool for checking microphone quality."
+    "Enhance Speech cleans up noisy recordings well.",
+    "Runs in the browser.",
+    "Free to start."
   ],
   "cons": [
-    "Limited to audio enhancement, not a full editor.",
-    "File size and duration limits apply to the free tools.",
-    "Part of Adobe's ecosystem, which may encourage paid subscriptions."
+    "Free use has file length limits.",
+    "Not a full multitrack audio editor."
   ],
   "capabilities": [
     "podcast"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 53,

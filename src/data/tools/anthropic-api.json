@@ -1,18 +1,17 @@
 {
   "slug": "anthropic-api",
-  "name": "Anthropic API",
+  "name": "Claude Platform",
   "url": "https://claude.com/platform/api",
-  "tagline": "API access to Claude models with focus on safety and long context windows.",
-  "about": "Anthropic's API provides access to Claude models known for large context windows and safety-focused design.",
+  "tagline": "Anthropic's platform for building with Claude models: the API, managed agents and tools for running agents in production.",
+  "about": "The Claude Platform gives developers API access to Claude models, plus a managed agent harness, context management and the infrastructure to run agents in production.",
   "pros": [
-    "Large context window",
-    "Safety focus",
-    "Strong performance"
+    "Access to the latest Claude models.",
+    "Managed agents and tools for long-running work.",
+    "Detailed documentation and SDKs."
   ],
   "cons": [
-    "Fewer model sizes than some providers.",
     "Pay-per-use pricing.",
-    "Rate limits on new accounts."
+    "Rate limits are lower on new accounts."
   ],
   "capabilities": [
     "developer-api",
@@ -23,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
