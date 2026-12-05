@@ -105,11 +105,20 @@ export const pipelinesUsingTool = (slug: string) => pipelines.filter((p) => p.st
 export const pipelinesForCapability = (capabilityId: string) =>
   pipelines.filter((p) => p.steps.some((s) => s.capability === capabilityId));
 
-/** Step alternatives: other popular tools with the same capability, excluding the step's picks. */
-export const stepAlternatives = (capabilityId: string, exclude: string[], limit = 4) =>
-  toolsWithCapability(capabilityId)
-    .filter((t) => !exclude.includes(t.slug))
-    .slice(0, limit);
+/**
+ * Step alternatives: other popular tools with the step's capability, excluding the step's picks.
+ * Tools whose main job (first capability) is the step's capability, or the same main job as one of
+ * the picks, come first: a presentation tool that also does forms shouldn't outrank form builders,
+ * and a paper-search step shouldn't suggest lab software just because both count as science.
+ * Tools that only have the capability as a side job fill any remaining slots.
+ */
+export const stepAlternatives = (capabilityId: string, picks: string[], limit = 4) => {
+  const mainJobs = new Set([capabilityId, ...picks.map((s) => toolBySlug.get(s)?.capabilities[0]).filter((c) => c !== undefined)]);
+  const candidates = toolsWithCapability(capabilityId).filter((t) => !picks.includes(t.slug));
+  const sameJob = candidates.filter((t) => mainJobs.has(t.capabilities[0]));
+  const sideJob = candidates.filter((t) => !mainJobs.has(t.capabilities[0]));
+  return [...sameJob, ...sideJob].slice(0, limit);
+};
 
 export const newestTools = (limit = 12) =>
   [...tools].sort((a, b) => b.addedAt.localeCompare(a.addedAt) || b.popularity - a.popularity).slice(0, limit);

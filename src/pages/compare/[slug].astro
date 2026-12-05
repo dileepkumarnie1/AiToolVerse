@@ -43,7 +43,14 @@ const rows = [
   { label: 'Open source', a: a.openSource ? 'Yes' : 'No', b: b.openSource ? 'Yes' : 'No' },
   { label: 'Used in our pipelines', a: String(pipelineCount(a)), b: String(pipelineCount(b)) },
   { label: `${trends.source}, last ${trends.windowDays} days`, a: trendText(a), b: trendText(b) },
-];
+].filter((row) => row.label !== 'Used in our pipelines' || row.a !== '0' || row.b !== '0');
+// Only show task columns that have something in them; an empty "Only X" column says nothing.
+const taskGroups = [
+  { title: 'Both', caps: shared },
+  { title: `Only ${nameA}`, caps: only(a, b) },
+  { title: `Only ${nameB}`, caps: only(b, a) },
+].filter((g) => g.caps.length > 0);
+const taskCols = taskGroups.length === 3 ? 'md:grid-cols-3' : taskGroups.length === 2 ? 'md:grid-cols-2' : '';
 const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug !== comparison.slug).slice(0, 8);
 ---
 
@@ -110,25 +117,23 @@ const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug
       </div>
     </section>
 
-    <section class="mt-12" aria-labelledby="tasks">
-      <h2 id="tasks" class="heading-lg">What each one does</h2>
-      <div class="mt-5 grid gap-8 md:grid-cols-3">
-        {
-          [
-            { title: 'Both', caps: shared },
-            { title: `Only ${nameA}`, caps: only(a, b) },
-            { title: `Only ${nameB}`, caps: only(b, a) },
-          ].map((group) => (
-            <div class="rule-top pt-4">
-              <h3 class="text-sm font-semibold text-(--text-strong)">{group.title}</h3>
-              <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                {group.caps.length > 0 ? group.caps.map((c) => <a href={`/best/${c}/`} class="try-link">{label(c)}</a>) : <span class="muted">Nothing listed</span>}
-              </p>
-            </div>
-          ))
-        }
-      </div>
-    </section>
+    {taskGroups.length > 0 && (
+      <section class="mt-12" aria-labelledby="tasks">
+        <h2 id="tasks" class="heading-lg">What each one does</h2>
+        <div class={`mt-5 grid gap-8 ${taskCols}`}>
+          {
+            taskGroups.map((group) => (
+              <div class="rule-top pt-4">
+                <h3 class="text-sm font-semibold text-(--text-strong)">{group.title}</h3>
+                <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  {group.caps.map((c) => <a href={`/best/${c}/`} class="try-link">{label(c)}</a>)}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    )}
 
     <section class="mt-12" aria-labelledby="choose">
       <h2 id="choose" class="heading-lg">Which should you choose?</h2>

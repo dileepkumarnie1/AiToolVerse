@@ -29,6 +29,11 @@ const dateNote = tool.reviewedAt
   : tool.source !== 'legacy'
     ? `Added on ${longDate(tool.addedAt)}.`
     : '';
+// The starter prompt belongs to the category, not the tool. Advanced tools (libraries, APIs,
+// self-hosted dashboards) are mostly not driven by prompts, so show it for them only when their
+// main job is one you do by typing a prompt.
+const PROMPT_FIRST = new Set(['chat-assistant', 'writing', 'prompt-tools', 'code-assistant', 'app-builder', 'agents', 'image-generation', 'video-generation', 'music-generation', 'research-search', 'presentations']);
+const showPrompt = tool.skillLevel !== 'advanced' || PROMPT_FIRST.has(primary.id);
 const host = new URL(tool.url).hostname.replace(/^www\./, '');
 const description = pickDescription(
   `${tool.name}: ${tool.tagline} How to get started, pros and cons, pricing and the best alternatives.`,
@@ -110,6 +115,7 @@ const title = pickTitle(
 
         <section aria-labelledby="howto">
           <h2 id="howto" class="section-title">How to get started</h2>
+          <p class="mt-2 text-sm muted">General steps that apply to most tools of this kind, not only {shortName(tool.name)}.</p>
           <ol class="steps mt-5 border-b border-(--rule)">
             {
               primary.howTo.map((step) => (
@@ -119,10 +125,12 @@ const title = pickTitle(
               ))
             }
           </ol>
-          <div class="note mt-6">
-            <p class="text-sm font-semibold text-(--text-strong)">Starter prompt</p>
-            <p class="mt-2 font-mono text-sm text-(--text)">{primary.samplePrompt}</p>
-          </div>
+          {showPrompt && (
+            <div class="note mt-6">
+              <p class="text-sm font-semibold text-(--text-strong)">Starter prompt</p>
+              <p class="mt-2 font-mono text-sm text-(--text)">{primary.samplePrompt}</p>
+            </div>
+          )}
         </section>
 
         {

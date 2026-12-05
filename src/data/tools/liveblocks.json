@@ -13,13 +13,12 @@
     "Your app depends on a hosted service."
   ],
   "capabilities": [
-    "developer-api",
-    "app-builder"
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "advanced",
-  "popularity": 90,
+  "popularity": 58,
   "addedAt": "2026-01-01",
   "source": "legacy"
 }
