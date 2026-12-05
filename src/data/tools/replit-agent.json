@@ -2,17 +2,16 @@
   "slug": "replit-agent",
   "name": "Replit Agent",
   "url": "https://replit.com/",
-  "tagline": "AI coding agent that can build complete applications from prompts.",
-  "about": "Replit Agent can build complete applications from natural language descriptions, handling the full development process.",
+  "tagline": "AI agent in Replit that builds and deploys apps, websites and slides from a description.",
+  "about": "Replit Agent plans, codes and deploys apps and websites from plain-language instructions, with databases, security checks and integrations built in. It runs in the browser and also works from ChatGPT and Claude through MCP.",
   "pros": [
-    "Full app building",
-    "No setup needed",
-    "Deployment included"
+    "Builds and deploys in one place.",
+    "No local setup.",
+    "Databases and hosting included."
   ],
   "cons": [
-    "Replit platform",
-    "Cost at scale",
-    "Limited control"
+    "Costs rise with agent usage.",
+    "Apps live on Replit's platform."
   ],
   "capabilities": [
     "app-builder",
@@ -21,8 +20,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

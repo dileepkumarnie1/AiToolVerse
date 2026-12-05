@@ -3,7 +3,7 @@
   "name": "Relativity",
   "url": "https://www.relativity.com/",
   "tagline": "E-discovery and legal data platform, with Relativity aiR for AI-assisted document review.",
-  "about": "Relativity provides AI-powered e-discovery, document review, and legal hold management for law firms and corporations.",
+  "about": "Relativity's platform handles e-discovery, investigations, contract review and data breach response. Relativity aiR uses AI to review documents, and claiR is a conversational assistant for lawyers.",
   "pros": [
     "Widely used standard in e-discovery.",
     "AI review speeds up large document sets."
@@ -17,8 +17,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

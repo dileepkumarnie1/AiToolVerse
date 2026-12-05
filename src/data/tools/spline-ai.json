@@ -1,18 +1,17 @@
 {
   "slug": "spline-ai",
-  "name": "Spline AI",
+  "name": "Spline",
   "url": "https://spline.design/",
-  "tagline": "3D design in the browser with AI assistance.",
-  "about": "Generate and edit 3D scenes and assets with AI prompts in a web editor.",
+  "tagline": "Browser-based 3D design tool for interactive web scenes, with AI agents that build and edit them.",
+  "about": "Spline lets teams design, animate and texture 3D scenes in the browser and publish them as interactive elements for websites and apps. AI agents can create and edit objects in a scene alongside you.",
   "pros": [
-    "Low barrier to 3D.",
-    "Interactive web output.",
-    "Fun to prototype."
+    "Easier 3D than traditional modelling tools.",
+    "Exports interactive 3D for the web.",
+    "Real-time collaboration with people and agents."
   ],
   "cons": [
-    "Browser performance limits.",
-    "Not for heavy production.",
-    "Learning curve for 3D beginners."
+    "Not built for production film or game assets.",
+    "Complex scenes can be heavy in the browser."
   ],
   "capabilities": [
     "graphic-design",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

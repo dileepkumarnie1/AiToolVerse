@@ -3,7 +3,7 @@
   "name": "SocialBee",
   "url": "https://socialbee.com/",
   "tagline": "Social media manager with content categories, AI posts in your voice, scheduling and analytics.",
-  "about": "SocialBee generates posts with image/caption bundles, allows customization of voice and tone, schedules across channels, and provides deep analytics. It organizes posts for consistent brand presentation with high-quality content generation.",
+  "about": "SocialBee plans, creates and schedules posts for many social networks, sorts them into content categories you can recycle, writes posts with AI in your voice, and handles comments, DMs and analytics reports.",
   "pros": [
     "Content categories make evergreen posting easy.",
     "AI writes posts in your brand voice."
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Trint",
   "url": "https://trint.com/",
   "tagline": "Transcription and editing in 50+ languages for newsrooms and media teams, with collaboration.",
-  "about": "Trint combines AI transcription with a collaborative editor designed for journalists, podcasters, and content teams.",
+  "about": "Trint transcribes audio and video in many languages, lets teams edit and verify transcripts together, and turns them into captions, translations and rough cuts. It is used by newsrooms, broadcasters and other media teams.",
   "pros": [
     "Collaborative transcript editor.",
     "Used widely in newsrooms."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

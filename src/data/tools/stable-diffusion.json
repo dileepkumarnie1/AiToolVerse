@@ -2,25 +2,25 @@
   "slug": "stable-diffusion",
   "name": "Stable Diffusion",
   "url": "https://stability.ai/",
-  "tagline": "A powerful, open-source image generation model that can be run locally.",
-  "about": "Stable Diffusion is a deep learning, text-to-image model released by Stability AI. Its main distinction is that it is open source and can be run on consumer-grade hardware, allowing for immense flexibility, privacy, and customization.",
+  "tagline": "Stability AI's family of image models, available as downloadable weights and through its API.",
+  "about": "Stable Diffusion models from Stability AI generate and edit images from text. The weights can be downloaded and run on your own hardware under Stability's licence, and a large community builds fine-tuned models and tools around them. Stability also offers audio, video and 3D models.",
   "pros": [
-    "Free and open source.",
-    "Can be run locally for privacy and no usage costs.",
-    "Huge community and ecosystem of custom models (checkpoints)."
+    "Weights you can run on your own hardware.",
+    "Huge community of fine-tuned models and tools.",
+    "API and enterprise licences available."
   ],
   "cons": [
-    "Requires technical knowledge to set up and run locally.",
-    "Quality can be inconsistent without fine-tuning and specific models.",
-    "Web-based versions (like DreamStudio) have usage credits."
+    "Running locally needs a capable graphics card and setup.",
+    "Commercial use above a revenue limit needs a licence."
   ],
   "capabilities": [
     "image-generation"
   ],
-  "pricing": "free",
-  "openSource": true,
+  "pricing": "freemium",
+  "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

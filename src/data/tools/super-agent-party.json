@@ -3,7 +3,7 @@
   "name": "Super Agent Party",
   "url": "https://www.agentparty.top/",
   "tagline": "Open-source AI companion platform: desktop companions, virtual streamers, chat bots and smart home control.",
-  "about": "Super Agent Party - AI Agent Platform",
+  "about": "Super Agent Party is an open-source app for AI companions: VRM desktop characters, virtual streamers, chat bots for messaging apps and smart home control, with plugins, MCP servers and skills.",
   "pros": [
     "Many companion and bot uses in one app.",
     "Open source."
@@ -20,5 +20,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

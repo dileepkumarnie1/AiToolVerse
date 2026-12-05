@@ -3,7 +3,7 @@
   "name": "Sonix",
   "url": "https://sonix.ai/",
   "tagline": "Automated transcription in 54+ languages with summaries, speaker detection and subtitles.",
-  "about": "Sonix provides fast automated transcription with built-in translation and subtitle export capabilities.",
+  "about": "Sonix transcribes audio and video in over 54 languages, translates transcripts, creates subtitles and writes summaries and chapters. AI workspaces answer questions across your recordings and documents with cited sources.",
   "pros": [
     "Many languages.",
     "Good editor with speaker labels.",
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

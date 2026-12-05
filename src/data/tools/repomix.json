@@ -3,7 +3,7 @@
   "name": "Repomix",
   "url": "https://repomix.com/",
   "tagline": "Packs a local or remote code repository into one AI-friendly file for Claude, ChatGPT and others.",
-  "about": "Pack your codebase into AI-friendly formats",
+  "about": "Repomix packs a local or remote code repository into one XML, Markdown, JSON or plain text file that you can paste into Claude, ChatGPT or Gemini. It runs as a command, a web page, a browser extension or an MCP server.",
   "pros": [
     "One command or a web page.",
     "XML, Markdown, JSON or plain output.",
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

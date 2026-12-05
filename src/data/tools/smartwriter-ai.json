@@ -2,18 +2,16 @@
   "slug": "smartwriter-ai",
   "name": "SmartWriter.ai",
   "url": "https://www.smartwriter.ai/",
-  "tagline": "AI tool for personalizing cold outreach at scale with automated research and custom icebreakers.",
-  "about": "SmartWriter.ai focuses on personalizing cold outreach emails at scale. It automatically researches prospects and generates custom icebreakers, making it ideal for sales teams managing large outreach campaigns.",
+  "tagline": "Writes personalised cold emails and outreach from automated research on each prospect.",
+  "about": "SmartWriter researches prospects and writes personalised cold emails and icebreakers at scale. It also automates SEO backlink outreach and generates social media content.",
   "pros": [
-    "Automated prospect research",
-    "Personalized icebreakers at scale",
-    "Good for cold outreach",
-    "Time-saving for sales teams"
+    "Personalisation from automated research.",
+    "Handles large lists quickly.",
+    "Backlink outreach as well as sales emails."
   ],
   "cons": [
-    "Expensive for individual users",
-    "Requires good prospect data",
-    "Can feel automated if not customized"
+    "Emails can still sound automated.",
+    "Results depend on good prospect data."
   ],
   "capabilities": [
     "sales-crm",
@@ -25,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

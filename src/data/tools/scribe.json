@@ -2,17 +2,16 @@
   "slug": "scribe",
   "name": "Scribe",
   "url": "https://scribe.com/",
-  "tagline": "AI tool that automatically creates step-by-step guides from screen recordings.",
-  "about": "Scribe automatically creates step-by-step documentation by recording your screen as you work.",
+  "tagline": "Turns your screen actions into step-by-step guides, and shares workflow know-how with AI agents.",
+  "about": "Scribe captures a process as you click through it and writes a step-by-step guide with screenshots. Autocapture finds workflows to document and improve, and its MCP server and API pass that context to AI agents.",
   "pros": [
-    "Auto documentation",
-    "Time-saving",
-    "Easy sharing"
+    "Guides written as you work.",
+    "Easy to edit and share.",
+    "Workflow context for AI agents through MCP."
   ],
   "cons": [
-    "Subscription for teams",
-    "Screenshot-based",
-    "Limited editing"
+    "Team features and branding need a paid plan.",
+    "Guides are screenshot-based, so UI changes date them."
   ],
   "capabilities": [
     "automation",
@@ -20,8 +19,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "intermediate",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

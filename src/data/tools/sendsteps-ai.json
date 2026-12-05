@@ -3,7 +3,7 @@
   "name": "Sendsteps",
   "url": "https://www.sendsteps.com/",
   "tagline": "Lesson platform for teachers: build interactive lessons with AI, run live quizzes and see what students learned.",
-  "about": "Sendsteps combines AI presentation creation with interactive audience engagement features.",
+  "about": "Sendsteps helps teachers build interactive lessons with AI, run live polls and quizzes, check which students understood and improve the next lesson. It also runs surveys and course evaluations.",
   "pros": [
     "Live polls and quizzes in lessons.",
     "AI drafts lesson material."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

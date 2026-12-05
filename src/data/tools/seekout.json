@@ -3,7 +3,7 @@
   "name": "SeekOut",
   "url": "https://www.seekout.com/",
   "tagline": "Recruiting platform with AI agents that source from 1B+ profiles, screen applicants and engage candidates.",
-  "about": "SeekOut helps recruiters find candidates with hard-to-find skills using AI search across multiple sources.",
+  "about": "SeekOut searches over a billion profiles and your ATS for candidates, screens applicants with AI and flags fraud, and engages candidates at scale. It also works inside Copilot, ChatGPT, Claude and Gemini.",
   "pros": [
     "Huge candidate database.",
     "Strong for technical and hard-to-find skills."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

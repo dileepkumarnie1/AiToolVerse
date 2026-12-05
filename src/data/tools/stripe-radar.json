@@ -2,25 +2,25 @@
   "slug": "stripe-radar",
   "name": "Stripe Radar",
   "url": "https://stripe.com/radar",
-  "tagline": "ML‑powered fraud detection and risk scoring for payments.",
-  "about": "Radar uses network‑level signals across Stripe to block fraud, score risk, and reduce chargebacks.",
+  "tagline": "Fraud detection from Stripe that scores payments, accounts and customer behaviour for risk.",
+  "about": "Stripe Radar uses data from across Stripe's network to block fraudulent payments, flag account fraud and customer abuse, and let you write rules and review risky payments. It can protect payments on other processors too.",
   "pros": [
-    "Easy enablement on Stripe.",
-    "Custom rules and reviews.",
-    "Good network effects."
+    "Turned on by default for Stripe payments.",
+    "Custom rules and manual review queues.",
+    "Covers account fraud and abuse, not only payments."
   ],
   "cons": [
-    "Tied to Stripe processing.",
-    "Requires rule tuning.",
-    "Hard to compare against bespoke models."
+    "Advanced features cost extra per transaction.",
+    "Rules need tuning to avoid blocking good customers."
   ],
   "capabilities": [
     "finance"
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

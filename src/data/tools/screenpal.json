@@ -2,18 +2,16 @@
   "slug": "screenpal",
   "name": "ScreenPal",
   "url": "https://screenpal.com/",
-  "tagline": "Easy screen capture with AI-generated captions, content recognition, and editing tools",
-  "about": "ScreenPal (formerly Screencast-O-Matic) is an affordable screen recording and editing tool with AI-powered captions and content recognition, perfect for educators and trainers.",
+  "tagline": "Screen recorder and video editor, formerly Screencast-O-Matic, popular with teachers.",
+  "about": "ScreenPal records your screen and webcam online or on desktop, edits videos, takes screenshots and adds captions and quizzes. It is widely used in education.",
   "pros": [
-    "Affordable pricing for educators and students",
-    "AI-generated captions and transcription",
-    "Easy to use for beginners",
-    "Cross-platform support (Windows, Mac, Chrome)"
+    "Low prices for teachers and students.",
+    "Quizzes inside videos.",
+    "Online and desktop recorders."
   ],
   "cons": [
-    "Limited advanced editing features compared to pro tools",
-    "Watermark on free version recordings",
-    "Storage limits on lower tier plans"
+    "Watermark on free recordings.",
+    "Fewer editing features than professional editors."
   ],
   "capabilities": [
     "screen-recording",
@@ -25,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

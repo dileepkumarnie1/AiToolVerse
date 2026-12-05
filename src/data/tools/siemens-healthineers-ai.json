@@ -2,26 +2,25 @@
   "slug": "siemens-healthineers-ai",
   "name": "Siemens Healthineers AI",
   "url": "https://www.siemens-healthineers.com/",
-  "tagline": "AI-enhanced medical imaging and diagnostics platform",
-  "about": "Siemens Healthineers provides AI-powered MRI, CT, and X-ray analysis that integrates imaging data with electronic health records for enhanced accuracy. It boosts diagnostic precision in radiology and speeds up workflow with evidence-based insights.",
+  "tagline": "Medical technology company whose imaging, lab and IT systems include AI for diagnosis and workflow.",
+  "about": "Siemens Healthineers makes MRI, CT and X-ray systems, laboratory diagnostics and healthcare IT. AI features help with image reconstruction, reading and reporting for radiologists and clinicians.",
   "pros": [
-    "Comprehensive imaging solutions",
-    "EHR integration",
-    "High diagnostic accuracy",
-    "Global support network"
+    "AI built into widely used imaging systems.",
+    "Covers imaging, lab and IT.",
+    "Global service and training."
   ],
   "cons": [
-    "Enterprise-level investment",
-    "Complex deployment",
-    "Requires specialized training"
+    "Sold to hospitals and health systems.",
+    "AI features depend on the equipment you own."
   ],
   "capabilities": [
     "health-fitness"
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

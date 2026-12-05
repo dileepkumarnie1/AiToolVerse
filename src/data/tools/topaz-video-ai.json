@@ -1,28 +1,26 @@
 {
   "slug": "topaz-video-ai",
-  "name": "Topaz Video AI",
-  "url": "https://www.topazlabs.com/topaz-video-ai",
-  "tagline": "AI video enhancement and upscaling for improving video quality and resolution",
-  "about": "Topaz Video AI specializes in enhancing and upscaling video quality using AI, making old or low-resolution footage look sharper and more professional.",
+  "name": "Topaz Video",
+  "url": "https://www.topazlabs.com/topaz-video",
+  "tagline": "Video enhancement software that upscales, denoises, stabilises and smooths footage.",
+  "about": "Topaz Video upscales footage to higher resolutions, removes noise and compression artefacts, stabilises shaky video and creates slow motion by generating frames. It runs on your computer and in the cloud.",
   "pros": [
-    "Excellent video quality enhancement",
-    "Professional-grade upscaling",
-    "Batch processing capabilities",
-    "One-time purchase model"
+    "Strong upscaling of old or low-resolution footage.",
+    "Frame interpolation for slow motion.",
+    "Batch processing."
   ],
   "cons": [
-    "Higher upfront cost",
-    "Resource-intensive processing",
-    "Requires powerful hardware for best results"
+    "Sold as a subscription.",
+    "Processing is slow without a strong graphics card."
   ],
   "capabilities": [
-    "video-editing",
-    "photo-editing"
+    "video-editing"
   ],
   "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Revenue.io",
   "url": "https://www.revenue.io/",
   "tagline": "Sales engagement and conversation intelligence built around Salesforce, with live call guidance.",
-  "about": "Revenue.io provides AI-powered sales engagement with real-time call guidance and conversation analytics.",
+  "about": "Revenue.io, formerly RingDNA, is a Salesforce-native platform for predictive dialing, sales engagement, live call guidance, conversation intelligence, coaching and AI agents.",
   "pros": [
     "Works inside Salesforce.",
     "Real-time guidance during calls."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

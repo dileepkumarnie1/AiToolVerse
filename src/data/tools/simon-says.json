@@ -3,7 +3,7 @@
   "name": "Simon Says",
   "url": "https://www.simonsaysai.com/",
   "tagline": "Transcription, captions and translation for video editors, with plugins for Premiere, Final Cut, Avid and Resolve.",
-  "about": "Simon Says provides AI transcription with direct integration into video editing software like Premiere Pro and Final Cut Pro.",
+  "about": "Simon Says transcribes, translates and subtitles video in over 100 languages, with extensions for Premiere Pro, Final Cut Pro, DaVinci Resolve and Avid, a Mac app and an on-premise option.",
   "pros": [
     "Plugins for major video editors.",
     "100+ languages."
@@ -13,7 +13,6 @@
   ],
   "capabilities": [
     "transcription",
-    "video-generation",
     "translation",
     "video-editing"
   ],
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

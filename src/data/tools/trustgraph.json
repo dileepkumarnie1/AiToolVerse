@@ -3,7 +3,7 @@
   "name": "TrustGraph",
   "url": "https://trustgraph.ai/",
   "tagline": "Open-source platform that turns your data into a knowledge graph and controls what AI agents can see.",
-  "about": "TrustGraph is a production-ready platform for building post-training agentic systems. Combine your domain data with LLMs through unified infrastructure: real-time data pipelines, knowledge graph construction, vector retrieval, and agent orchestration.",
+  "about": "TrustGraph builds context graphs and ontologies that combine a company's knowledge, rules, prompts and policies to make AI more accurate and controllable. Its tools are open source, and the team also offers architecture and tuning engagements.",
   "pros": [
     "Graph-based context for agents.",
     "Open source (Apache 2.0); any cloud or model."
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

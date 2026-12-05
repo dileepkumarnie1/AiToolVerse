@@ -2,18 +2,16 @@
   "slug": "transifex",
   "name": "Transifex",
   "url": "https://www.transifex.com/",
-  "tagline": "Comprehensive localization management supporting 450+ languages with SEO optimization and continuous workflows.",
-  "about": "Transifex offers comprehensive localization management for global websites and apps. It supports 450+ languages, includes SEO optimization features, and enables continuous workflow support for rapid go-to-market.",
+  "tagline": "Localisation platform for software and websites, with AI translation and continuous delivery.",
+  "about": "Transifex keeps apps and websites translated as they change, plugging into code repositories and CI/CD pipelines, translating with AI and giving translators tools for review and collaboration.",
   "pros": [
-    "Massive language support (450+)",
-    "SEO optimization built-in",
-    "Continuous localization workflows",
-    "Real-time collaboration"
+    "Continuous localisation for code and websites.",
+    "AI translation with human review.",
+    "Integrations with developer tools."
   ],
   "cons": [
-    "Enterprise-focused pricing",
-    "Less suitable for casual users",
-    "Can be overwhelming for small projects"
+    "Priced for companies.",
+    "Setup takes developer time."
   ],
   "capabilities": [
     "translation",
@@ -21,8 +19,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

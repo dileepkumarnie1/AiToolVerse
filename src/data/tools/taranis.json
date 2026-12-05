@@ -3,7 +3,7 @@
   "name": "Taranis",
   "url": "https://www.taranis.com/",
   "tagline": "Crop monitoring with leaf-level aerial imagery and AI to spot pests, disease and weeds early.",
-  "about": "Taranis captures ultra-high resolution crop imagery and uses AI to identify issues at the leaf level before they become visible.",
+  "about": "Taranis flies drones and aircraft over fields to capture leaf-level images, and its AI spots pests, disease, weeds and nutrient problems early. Agronomists and growers get recommendations and yield impact estimates.",
   "pros": [
     "Very high-resolution field imagery.",
     "Finds problems early."
@@ -19,5 +19,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

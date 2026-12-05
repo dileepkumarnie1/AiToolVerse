@@ -6,7 +6,8 @@
   "about": "Slab provides team knowledge management with AI-powered search and discovery features.",
   "pros": [
     "Clean editor that non-technical teams like.",
-    "Unified search across integrations."
+    "Search across Slab and connected tools.",
+    "Free for up to 10 users."
   ],
   "cons": [
     "Per-user pricing."
@@ -19,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

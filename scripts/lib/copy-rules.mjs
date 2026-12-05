@@ -56,7 +56,7 @@ export const tidyName = (name) => {
 };
 
 /** Products whose makers write the name in lower case on purpose, so the repo-name check skips them. */
-export const NAMES_WRITTEN_LOWERCASE = new Set(['elizaOS', 'fal', 'folk', 'hireEZ', 'iplan.ai', 'joinly', 'mParticle', 'modl.ai', 'n8n', 'o9 Solutions', 'v0']);
+export const NAMES_WRITTEN_LOWERCASE = new Set(['elizaOS', 'fal', 'folk', 'hireEZ', 'iplan.ai', 'joinly', 'mParticle', 'modl.ai', 'n8n', 'o9 Solutions', 'tl;dv', 'v0']);
 
 /** What a reviewer should fix before a tool is published. Empty when the entry meets the house rules. */
 export const reviewFlags = (tool) => {

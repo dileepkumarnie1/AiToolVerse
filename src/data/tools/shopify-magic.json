@@ -1,18 +1,17 @@
 {
   "slug": "shopify-magic",
-  "name": "Shopify Magic",
-  "url": "https://www.shopify.com/magic",
-  "tagline": "AI features across Shopify for product text, customer support, and more.",
-  "about": "Shopify Magic helps write product descriptions, answer chats, and personalize storefront content.",
+  "name": "Shopify Sidekick",
+  "url": "https://www.shopify.com/sidekick",
+  "tagline": "Shopify's AI assistant that helps build your store, write product content and run the business.",
+  "about": "Sidekick is built into Shopify. It answers questions about your store and sales, writes product descriptions and emails, edits images, builds store pages and carries out admin tasks from a prompt.",
   "pros": [
-    "Built into Shopify admin.",
-    "Fast copy generation.",
-    "Improves store ops."
+    "Built into the Shopify admin.",
+    "Knows your store data.",
+    "Included with Shopify plans."
   ],
   "cons": [
-    "Limited outside Shopify.",
-    "Quality varies by input.",
-    "Advanced features require paid plans."
+    "Only works for Shopify stores.",
+    "Suggestions still need checking."
   ],
   "capabilities": [
     "ecommerce",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,17 +2,16 @@
   "slug": "tavily",
   "name": "Tavily",
   "url": "https://tavily.com/",
-  "tagline": "AI search API optimized for AI agents and RAG applications.",
-  "about": "Tavily provides a search API specifically designed for AI applications, agents, and retrieval-augmented generation.",
+  "tagline": "Web search and extraction API for AI agents, returning clean, relevant content for LLMs.",
+  "about": "Tavily gives AI agents real-time web access through endpoints for search, content extraction, crawling, site mapping and in-depth research, returning results formatted for LLMs.",
   "pros": [
-    "Designed for AI",
-    "Good for RAG",
-    "Fast API"
+    "Results ready to pass to an LLM.",
+    "Search, extract, crawl and research in one API.",
+    "Free monthly credits to start."
   ],
   "cons": [
-    "API only",
-    "Developer-focused",
-    "Usage pricing"
+    "An API for developers, not an app.",
+    "Costs grow with search volume."
   ],
   "capabilities": [
     "research-search",
@@ -24,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Rever",
   "url": "https://rever.ai/",
   "tagline": "Finance automation agents that check transactions, recover missed value and speed up the close.",
-  "about": "Open-source finance automation tool with AI-driven accounting, real-time analytics, AP automation, reconciliation &amp; three-way matching.",
+  "about": "Rever's agents check every in-scope transaction across accounts payable and receivable, reconciliations and the period close, chase rebates, credits and overcharges, and build cash forecasts. Finance teams keep the final approval.",
   "pros": [
     "Checks every in-scope transaction.",
     "People keep final approval."
@@ -17,8 +17,9 @@
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,18 +2,16 @@
   "slug": "tella",
   "name": "Tella",
   "url": "https://www.tella.com/",
-  "tagline": "Modern collaborative video platform for quick screen tutorials with team branding and cloud editing",
-  "about": "Tella is a modern video platform that makes it easy to create and share screen recordings for tutorials, demos, and presentations with collaborative features and team branding options.",
+  "tagline": "Screen recorder and AI video editor for demos, tutorials and video messages, exporting up to 4K.",
+  "about": "Tella records your screen, camera, microphone and system audio, then edits the result with AI, adding chapters, removing mistakes and cutting short clips, before you share a link or export.",
   "pros": [
-    "Simple and intuitive interface for quick recordings",
-    "Great for remote team collaboration",
-    "Built-in editing and annotation features",
-    "Cloud-based storage and easy sharing"
+    "Recording and editing in one tool.",
+    "AI removes filler and mistakes.",
+    "Exports up to 4K."
   ],
   "cons": [
-    "Requires subscription for advanced features",
-    "Limited offline capabilities",
-    "Storage limitations on free tier"
+    "Most features need a paid plan.",
+    "Simpler editing than a full video editor."
   ],
   "capabilities": [
     "screen-recording",
@@ -24,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

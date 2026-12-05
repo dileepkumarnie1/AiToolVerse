@@ -3,7 +3,7 @@
   "name": "Taskade",
   "url": "https://www.taskade.com/",
   "tagline": "Builds business apps such as CRMs and dashboards from a prompt, with AI agents and automations.",
-  "about": "Taskade combines task management, notes, and AI agents for team productivity and automated workflow creation.",
+  "about": "Taskade turns plain-language descriptions into working apps such as CRMs and dashboards, with AI agents that have tools and knowledge, automations that run on triggers, and shared projects for tasks and docs.",
   "pros": [
     "Apps, agents and automations in one workspace.",
     "Real-time collaboration.",
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

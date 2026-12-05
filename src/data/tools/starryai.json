@@ -3,7 +3,7 @@
   "name": "StarryAI",
   "url": "https://starryai.com/",
   "tagline": "Image and video generator on web and mobile, with editing and photo-to-image.",
-  "about": "StarryAI is a mobile-first AI art generator that creates unique artwork from text descriptions with various artistic styles.",
+  "about": "starryai generates and edits images and videos from text or a photo, with styles, photoshoots, upscaling, background removal and a YouTube thumbnail maker, on the web and in its apps.",
   "pros": [
     "Easy mobile app.",
     "Free daily credits."
@@ -19,5 +19,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

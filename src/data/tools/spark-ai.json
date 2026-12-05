@@ -3,7 +3,7 @@
   "name": "Spark",
   "url": "https://sparkmailapp.com/",
   "tagline": "Email client for Gmail, Outlook and iCloud with a smart inbox, AI writing and meeting notes.",
-  "about": "Spark is an email client with AI writing assistance and smart organization.",
+  "about": "Spark brings Gmail, Outlook and iCloud accounts into one smart inbox, with a calendar, meeting notes and AI that drafts replies automatically. It is available on Mac, Windows, iPhone, iPad and Android, and has a command-line tool.",
   "pros": [
     "Unifies several accounts.",
     "Smart inbox sorts mail.",
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

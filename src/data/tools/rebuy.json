@@ -3,7 +3,7 @@
   "name": "Rebuy",
   "url": "https://www.rebuyengine.com/",
   "tagline": "Shopify app for AI upsells, bundles, a smart cart and post-purchase offers.",
-  "about": "Rebuy provides AI personalization for Shopify stores including product recommendations, smart cart, and reorder flows.",
+  "about": "Rebuy adds AI product recommendations, a smart cart, dynamic bundles and checkout and post-purchase offers to Shopify stores to raise order value.",
   "pros": [
     "Upsells across cart, checkout and post-purchase.",
     "Built for Shopify.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

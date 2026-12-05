@@ -3,12 +3,11 @@
   "name": "Varonis",
   "url": "https://www.varonis.com/",
   "tagline": "Data security platform that finds sensitive data, fixes risky access and detects threats.",
-  "about": "Varonis is a data-centric security platform that uses AI for real-time risk analysis, behavior-based threat detection, and automated remediation of suspicious activities. Excellent for organizations focused on data protection and compliance.",
+  "about": "Varonis finds and classifies sensitive data, fixes risky access, detects threats with managed detection and response, and secures AI tools and agents that touch company data. Varonis is joining Proofpoint.",
   "pros": [
-    "Strong data protection and classification",
-    "AI-assisted risk remediation",
-    "Compliance support",
-    "Insider threat detection"
+    "Finds sensitive data across many systems.",
+    "Automatic fixes for risky access.",
+    "Managed threat detection included."
   ],
   "cons": [
     "Complex initial setup",
@@ -16,13 +15,13 @@
     "Enterprise-focused pricing"
   ],
   "capabilities": [
-    "cybersecurity",
-    "legal"
+    "cybersecurity"
   ],
   "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

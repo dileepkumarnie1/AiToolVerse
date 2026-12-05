@@ -3,7 +3,7 @@
   "name": "Storecraft",
   "url": "https://storecraft.app/",
   "tagline": "Open-source, headless commerce backend written in JavaScript that runs on many platforms.",
-  "about": "Storecraft - Next Gen Commerce-As-Code",
+  "about": "Storecraft is an open-source TypeScript commerce backend. It runs on Node, Deno, Bun, AWS Lambda, Cloudflare Workers and more, works with MongoDB, SQLite, Postgres or MySQL, and is extended with your own code and payment gateways.",
   "pros": [
     "Runs on Node, Deno, Bun and serverless.",
     "Free and open source."
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,6 +3,7 @@
   "name": "Unstract",
   "url": "https://unstract.com/",
   "tagline": "Turns a described process into document automation workflows that extract and check data.",
+  "about": "Unstract builds workflows that pull structured data out of documents such as invoices, contracts and forms, using fixed rules where accuracy matters and AI where it helps. The core is open source, with a hosted version.",
   "pros": [
     "Workflows from a plain description.",
     "Open-source core."
@@ -20,6 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
-  "source": "legacy",
-  "about": "Unstract builds workflows that pull structured data out of documents such as invoices, contracts and forms, using fixed rules where accuracy matters and AI where it helps. The core is open source, with a hosted version."
+  "reviewedAt": "2026-12-05",
+  "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Upscayl",
   "url": "https://upscayl.org/",
   "tagline": "Free, open-source image upscaler for Windows, macOS and Linux that runs on your own computer.",
-  "about": "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows.",
+  "about": "Upscayl is a free, open-source desktop app for Windows, macOS and Linux that upscales images on your own computer with several AI models. Upscayl Cloud is a paid online version.",
   "pros": [
     "Free with no limits.",
     "Runs locally; images stay private.",
@@ -15,10 +15,11 @@
   "capabilities": [
     "photo-editing"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

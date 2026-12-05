@@ -2,17 +2,16 @@
   "slug": "snappa",
   "name": "Snappa",
   "url": "https://snappa.com/",
-  "tagline": "Quick graphic design tool with AI features for social media and marketing.",
-  "about": "Snappa provides quick graphic design with AI features focused on social media and marketing visuals.",
+  "tagline": "Graphic design tool that turns a prompt into social posts, ads, thumbnails and blog graphics.",
+  "about": "Snappa creates graphics for social media, ads, blogs and YouTube from a prompt or its templates, with stock photos and a simple editor.",
   "pros": [
-    "Quick and easy",
-    "Good templates",
-    "Social focus"
+    "Graphics from a single prompt.",
+    "Templates sized for each platform.",
+    "Very quick to learn."
   ],
   "cons": [
-    "Limited AI depth",
-    "Template-dependent",
-    "Subscription for download"
+    "Free plan limits downloads.",
+    "Fewer features than Canva."
   ],
   "capabilities": [
     "graphic-design",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

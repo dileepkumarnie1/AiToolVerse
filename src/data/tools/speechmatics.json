@@ -3,7 +3,7 @@
   "name": "Speechmatics",
   "url": "https://www.speechmatics.com/",
   "tagline": "Speech-to-text API that handles accents, multiple speakers and mixed languages.",
-  "about": "Speechmatics provides highly accurate speech recognition across many languages for enterprise applications.",
+  "about": "Speechmatics provides speech-to-text APIs for real conversations, with accents, several speakers and mixed languages, in real time or batch. It runs in the cloud or on your own infrastructure and offers a medical model, Oak.",
   "pros": [
     "Strong with accents and noisy audio.",
     "Real-time and batch.",
@@ -18,8 +18,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

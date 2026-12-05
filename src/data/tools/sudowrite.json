@@ -2,17 +2,16 @@
   "slug": "sudowrite",
   "name": "Sudowrite",
   "url": "https://www.sudowrite.com/",
-  "tagline": "AI writing assistant designed specifically for fiction writers and storytellers.",
-  "about": "Sudowrite helps fiction writers overcome writer's block with AI-powered suggestions, story development, and prose enhancement.",
+  "tagline": "AI writing partner for fiction, with its own story model, feedback on drafts and help planning novels.",
+  "about": "Sudowrite helps novelists brainstorm, plan, draft and revise. Muse, its model trained for fiction, writes in your style, Feedback gives notes on what to fix in a story, and Chat answers questions about your manuscript.",
   "pros": [
-    "Fiction-focused features",
-    "Story development tools",
-    "Maintains author voice"
+    "Built for fiction, not marketing copy.",
+    "Story feedback as well as drafting.",
+    "Keeps characters and plot details in context."
   ],
   "cons": [
-    "Subscription cost",
-    "Not for non-fiction",
-    "Suggestions may vary in quality"
+    "Credits run out quickly on long drafts.",
+    "Not suited to non-fiction."
   ],
   "capabilities": [
     "writing"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
