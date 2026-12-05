@@ -3,7 +3,7 @@
   "name": "Weights & Biases",
   "url": "https://wandb.ai/",
   "tagline": "Experiment tracking, model registry and LLM evaluation for machine learning teams.",
-  "about": "Weights & Biases provides ML experiment tracking, model management, and governance features for teams.",
+  "about": "Weights & Biases tracks training runs, compares experiments and manages models for ML teams. Weave traces, evaluates and monitors LLM applications in production.",
   "pros": [
     "Standard tool for tracking training runs.",
     "Weave for evaluating LLM apps.",
@@ -19,8 +19,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

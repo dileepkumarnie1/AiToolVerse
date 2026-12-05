@@ -2,24 +2,26 @@
   "slug": "vue-ai",
   "name": "Vue.ai",
   "url": "https://vue.ai/",
-  "tagline": "Enterprise AI platform for retail: product tagging, personalisation and data automation.",
-  "about": "Vue.ai uses computer vision and AI to automate product tagging, visual merchandising, and personalized recommendations for fashion retail.",
+  "tagline": "Enterprise AI orchestration platform connecting business data, models and workflows.",
+  "about": "Vue.ai, known for retail AI such as product tagging and personalisation, now offers an enterprise AI platform with a data hub, business-specific models and workflow automation, alongside banking products from its group.",
   "pros": [
-    "Automated product tagging",
-    "Visual search",
-    "Fashion-focused"
+    "Retail-specific AI for tagging and personalisation.",
+    "Data hub and workflows in one platform."
   ],
   "cons": [
-    "Sold to retailers, priced by quote.",
-    "Needs good product images and data."
+    "Sold to enterprises, priced by quote.",
+    "Needs good product data to work well."
   ],
   "capabilities": [
-    "ecommerce"
+    "ecommerce",
+    "automation",
+    "data-analysis"
   ],
   "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

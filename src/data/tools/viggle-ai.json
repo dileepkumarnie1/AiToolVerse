@@ -3,7 +3,7 @@
   "name": "Viggle AI",
   "url": "https://viggle.ai/",
   "tagline": "Animates characters from a photo with motion from a video, for memes, games and creative clips.",
-  "about": "Viggle AI makes any character dance and move with AI-powered animation from simple inputs.",
+  "about": "Viggle animates characters with motion from a video or template, swaps characters into clips and makes memes. It also offers games, motion capture with PINOC, an API and an MCP server for AI agents.",
   "pros": [
     "Fun, fast character animation.",
     "Meme maker and API."
@@ -19,5 +19,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

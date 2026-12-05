@@ -2,18 +2,16 @@
   "slug": "zoho-books",
   "name": "Zoho Books",
   "url": "https://www.zoho.com/books/",
-  "tagline": "Smart automation for invoicing and financial analytics",
-  "about": "Zoho Books offers smart automation for invoice handling, predictive analytics, and global team support. Seamless integration with other Zoho products is an advantage for teams using a broader Zoho ecosystem.",
+  "tagline": "Accounting software for small businesses: invoicing, expenses, banking, inventory and tax, with AI.",
+  "about": "Zoho Books handles quotes, invoices, bills, expenses, banking, inventory, projects and tax compliance such as GST, with reports and AI that helps with everyday tasks and insights. It connects to other Zoho apps.",
   "pros": [
-    "Affordable pricing",
-    "Good Zoho ecosystem integration",
-    "Multi-currency support",
-    "Automation features"
+    "Affordable, with a free plan for small businesses.",
+    "Strong local tax compliance in several countries.",
+    "Works with the wider Zoho suite."
   ],
   "cons": [
-    "Interface can feel dated",
-    "Customer support could be better",
-    "Some features require higher tiers"
+    "Some features only on higher plans.",
+    "Best value inside the Zoho ecosystem."
   ],
   "capabilities": [
     "finance",
@@ -22,8 +20,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "intermediate",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

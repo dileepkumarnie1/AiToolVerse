@@ -2,18 +2,16 @@
   "slug": "whimsical",
   "name": "Whimsical",
   "url": "https://whimsical.com/",
-  "tagline": "Fast, collaborative diagramming with AI assistance for wireframes and flowcharts",
-  "about": "Whimsical provides fast, beautiful diagramming tools with AI assistance for creating flowcharts, wireframes, mind maps, and docs in a collaborative environment.",
+  "tagline": "Whiteboards and docs for product teams: flowcharts, wireframes, mind maps and diagrams, with AI agents.",
+  "about": "Whimsical combines diagrams, flowcharts, mind maps, wireframes and docs in one workspace. You can generate diagrams with AI and connect the AI agents you already use to work on boards.",
   "pros": [
-    "Extremely fast and responsive",
-    "Beautiful, clean design",
-    "Great for collaboration",
-    "Multiple diagram types (flowcharts, wireframes, mind maps)"
+    "Very quick to make clean diagrams.",
+    "Docs and boards in one place.",
+    "Connects to your own AI agents."
   ],
   "cons": [
-    "Free tier limits board count",
-    "Fewer integrations than enterprise tools",
-    "Advanced features require paid plan"
+    "Free plan limits boards.",
+    "Fewer integrations than Miro."
   ],
   "capabilities": [
     "diagrams",
@@ -24,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "ZenCtrl",
   "url": "https://fotographer.ai/zenctrl",
   "tagline": "Open-source tool that generates consistent new views and scenes of a subject from one image.",
-  "about": "ZenCtrl redefines consistency in AI image generation. It produces high-quality, multi-view, and diverse-scene outputs from a single image without any training—ideal for reimagining existing subjects.",
+  "about": "ZenCtrl generates new views and scenes of a subject from a single image, keeping it consistent without training. It is open source on GitHub and Hugging Face and available in Fotographer.ai's web app.",
   "pros": [
     "Consistent subject from a single photo.",
     "No training needed."
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

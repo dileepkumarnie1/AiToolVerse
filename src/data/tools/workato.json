@@ -2,17 +2,16 @@
   "slug": "workato",
   "name": "Workato",
   "url": "https://www.workato.com/",
-  "tagline": "An enterprise-grade iPaaS platform for automating complex business workflows.",
-  "about": "Workato is an integration platform as a service (iPaaS) designed for enterprise-level automation. It allows businesses to automate complex workflows across the entire organization, from HR and finance to marketing and IT, with a focus on security, governance, and scalability.",
+  "tagline": "Enterprise platform for integrations, automation and AI agents, with governance built in.",
+  "about": "Workato connects apps and data, automates workflows across departments and runs AI agents, with an AI gateway, API gateway and MCP servers to control what AI can access.",
   "pros": [
-    "Extremely powerful and scalable for enterprise needs.",
-    "Combines integration, automation, and AI in a single platform.",
-    "Strong governance and security features."
+    "Integrations, automation and agents in one platform.",
+    "Strong security and governance.",
+    "Scales across a whole company."
   ],
   "cons": [
-    "Primarily aimed at large businesses and can be very expensive.",
-    "Has a significant learning curve for non-technical users.",
-    "Overkill for simple, personal, or small business automations."
+    "Priced for large businesses.",
+    "More than small teams need."
   ],
   "capabilities": [
     "automation",
@@ -20,8 +19,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

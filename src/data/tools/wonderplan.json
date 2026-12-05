@@ -3,7 +3,7 @@
   "name": "Wonderplan",
   "url": "https://wonderplan.ai/",
   "tagline": "Trip planner that builds an itinerary from your budget and interests, with hotel search.",
-  "about": "Wonderplan generates travel plans considering your budget constraints, preferred activities, and travel style.",
+  "about": "Wonderplan builds a day-by-day travel itinerary from your destination, dates, budget and interests. You can reorder, add or remove stops on one page, and it suggests deals and attractions.",
   "pros": [
     "Plans around a budget.",
     "Easy to edit days and stops."
@@ -19,5 +19,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

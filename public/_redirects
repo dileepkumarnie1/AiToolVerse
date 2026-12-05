@@ -694,6 +694,10 @@
 /tools/stable-diffusion-xl              /tools/stable-diffusion/                      301
 /tools/stable-diffusion-xl/             /tools/stable-diffusion/                      301
 
+# Removed in the batch 6 re-check (shutting down)
+/tools/zappy                            /best/screen-recording/                       301
+/tools/zappy/                           /best/screen-recording/                       301
+
 # Wildcard rules stay at the very end. Cloudflare counts every rule after the first wildcard as
 # "dynamic" and allows only 100 of those, so new redirects go above this block.
 # Anything else under the old sections

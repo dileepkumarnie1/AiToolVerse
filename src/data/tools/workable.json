@@ -2,18 +2,16 @@
   "slug": "workable",
   "name": "Workable",
   "url": "https://www.workable.com/",
-  "tagline": "All-in-one AI recruitment platform with automated candidate matching",
-  "about": "Workable is an all-in-one recruitment platform with built-in AI for resume parsing, automated candidate shortlisting and matching, plus workflow automations for sourcing and interview coordination. Strong for SMBs due to ease of use and integrations.",
+  "tagline": "Recruiting and HR software with an AI agent that sources, screens and engages candidates.",
+  "about": "Workable is an applicant tracking system and HR platform. Its AI recruiting agent sources, screens and contacts candidates inside the ATS, alongside job posting, interviews, onboarding and employee records.",
   "pros": [
-    "User-friendly interface",
-    "Comprehensive recruitment features",
-    "Strong integrations with other tools",
-    "Good for rapid hiring cycles"
+    "AI agent handles sourcing and screening.",
+    "Posts jobs to many boards at once.",
+    "Recruiting and HR in one system."
   ],
   "cons": [
-    "Can be pricey for small teams",
-    "Advanced features require higher tier plans",
-    "Learning curve for full feature utilization"
+    "Advanced features on higher plans.",
+    "Costs rise with company size."
   ],
   "capabilities": [
     "hr-recruiting",
@@ -24,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

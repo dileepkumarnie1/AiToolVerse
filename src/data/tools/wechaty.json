@@ -3,7 +3,7 @@
   "name": "Wechaty",
   "url": "https://wechaty.js.org/",
   "tagline": "Open-source SDK for building chatbots on WeChat, WhatsApp and other messaging platforms.",
-  "about": "RPA SDK for Chatbot Makers.",
+  "about": "Wechaty is an open-source SDK for building chatbots that work across WeChat, WhatsApp and other messaging platforms with a few lines of code, handling contacts, rooms and messages.",
   "pros": [
     "One API across several messaging apps.",
     "Free and open source."
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

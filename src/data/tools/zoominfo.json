@@ -2,18 +2,16 @@
   "slug": "zoominfo",
   "name": "ZoomInfo",
   "url": "https://www.zoominfo.com/",
-  "tagline": "B2B sales intelligence and lead generation platform",
-  "about": "ZoomInfo is a leading B2B sales intelligence platform that provides real-time insights, contact data, and intent signals. It helps sales teams identify, qualify, and engage prospects with AI-driven tools for targeting and outreach.",
+  "tagline": "B2B data and go-to-market platform: company and contact data, buyer intent and AI for sales and marketing.",
+  "about": "ZoomInfo provides company and contact data, buyer intent signals and enrichment for sales and marketing teams, and uses AI to find in-market accounts, map buying committees and move deals forward.",
   "pros": [
-    "Extensive B2B contact database",
-    "Real-time buyer intent data",
-    "Excellent data accuracy",
-    "Strong integration capabilities"
+    "Very large B2B contact and company database.",
+    "Buyer intent signals.",
+    "Enriches your CRM automatically."
   ],
   "cons": [
-    "Premium enterprise pricing",
-    "Can be overwhelming for small teams",
-    "Requires training to maximize value"
+    "Expensive, usually on annual contracts.",
+    "Data still needs checking before outreach."
   ],
   "capabilities": [
     "sales-crm"
@@ -23,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

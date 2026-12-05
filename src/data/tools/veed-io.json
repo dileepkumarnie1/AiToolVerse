@@ -3,7 +3,7 @@
   "name": "VEED",
   "url": "https://www.veed.io/",
   "tagline": "Online video editor with AI avatars, dubbing, subtitles and editing, for marketers and creators.",
-  "about": "Veed.io offers video editing, subtitles, and AI tools for content creators.",
+  "about": "VEED is a browser-based video platform that generates videos, AI avatars, voices and images from prompts, and edits with AI: subtitles, dubbing, clips, eye contact correction and noise removal.",
   "pros": [
     "Accurate automatic subtitles.",
     "Talking-head avatars and dubbing.",
@@ -23,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

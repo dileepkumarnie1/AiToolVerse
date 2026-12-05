@@ -2,18 +2,16 @@
   "slug": "wiz",
   "name": "Wiz",
   "url": "https://www.wiz.io/",
-  "tagline": "Cloud security posture management with AI insights",
-  "about": "Wiz provides AI-powered visibility into cloud environments and assets, mapping potential attack paths and monitoring for vulnerabilities. Especially valuable for organizations managing multi-cloud setups or migrating to cloud infrastructure.",
+  "tagline": "Cloud security platform that connects code, cloud and runtime to find and fix risks.",
+  "about": "Wiz scans cloud accounts without agents, maps resources into a security graph, and finds vulnerabilities, misconfigurations, exposed secrets and attack paths from code to runtime, including AI workloads.",
   "pros": [
-    "Comprehensive cloud security visibility",
-    "Attack path analysis",
-    "Multi-cloud support",
-    "Fast deployment"
+    "Fast agentless setup.",
+    "Security graph shows real attack paths.",
+    "Covers code, cloud and runtime."
   ],
   "cons": [
-    "Cloud-focused only",
-    "Can be expensive for small cloud deployments",
-    "Requires cloud infrastructure knowledge"
+    "Priced for companies with large cloud estates.",
+    "Many findings to triage at first."
   ],
   "capabilities": [
     "cybersecurity"
@@ -23,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

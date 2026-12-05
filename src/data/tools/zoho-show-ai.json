@@ -3,7 +3,7 @@
   "name": "Zoho Show",
   "url": "https://www.zoho.com/show/",
   "tagline": "Free online presentation software in Zoho Workplace, with Zia AI for drafting and design help.",
-  "about": "Zoho Show provides AI-powered presentation creation as part of the Zoho productivity suite.",
+  "about": "Zoho Show is an online presentation app for creating, collaborating on, publishing and broadcasting slides on any device. Zia, Zoho's AI, turns an idea into a full presentation and helps write and design slides.",
   "pros": [
     "Free for individuals and small teams.",
     "Works with other Zoho apps."
@@ -12,13 +12,13 @@
     "Fewer templates than Canva or PowerPoint."
   ],
   "capabilities": [
-    "presentations",
-    "automation"
+    "presentations"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "intermediate",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

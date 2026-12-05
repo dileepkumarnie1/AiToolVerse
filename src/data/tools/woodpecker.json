@@ -3,7 +3,7 @@
   "name": "Woodpecker",
   "url": "https://github.com/operantai/woodpecker",
   "tagline": "Open-source red-teaming tool from Operant AI for testing AI apps, Kubernetes and APIs for security flaws.",
-  "about": "Operant AI - 3D Runtime Protection",
+  "about": "Woodpecker is Operant AI's open-source red-teaming tool. It runs attack tests against AI apps, Kubernetes clusters and APIs to find security weaknesses before attackers do.",
   "pros": [
     "Free red-team tests for AI and cloud apps.",
     "Open source."
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
