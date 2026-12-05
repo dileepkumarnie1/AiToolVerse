@@ -52,6 +52,9 @@ for (const pair of rivals.headline) {
 // Each rule is "source destination [status]"; redirects to a tool page must name a tool that exists.
 const redirectLines = readFileSync(join(ROOT, 'public/_redirects'), 'utf8').split('\n');
 let redirectRules = 0;
+// Cloudflare treats every rule after the first wildcard or placeholder as "dynamic" and allows only 100,
+// so wildcard rules belong at the end of the file.
+let dynamicRules = 0;
 redirectLines.forEach((raw, i) => {
   const line = raw.trim();
   if (!line || line.startsWith('#')) return;
@@ -60,6 +63,7 @@ redirectLines.forEach((raw, i) => {
   const where = `_redirects line ${i + 1}`;
   if (parts.length < 2 || parts.length > 3) return errors.push(`${where}: expected "source destination [status]", got "${line}"`);
   const [from, to, status] = parts;
+  if (dynamicRules || /[*:]/.test(from)) dynamicRules += 1;
   if (!from.startsWith('/')) errors.push(`${where}: source must start with /`);
   if (!/^(\/|https:\/\/)/.test(to)) errors.push(`${where}: destination must start with / or https://`);
   if (status && !['200', '301', '302', '303', '307', '308'].includes(status)) errors.push(`${where}: unknown status "${status}"`);
@@ -67,6 +71,7 @@ redirectLines.forEach((raw, i) => {
   if (target && !slugs.has(target[1])) errors.push(`${where}: redirects to unknown tool "${target[1]}"`);
 });
 if (redirectRules > 2000) errors.push(`_redirects has ${redirectRules} rules; Cloudflare allows 2000`);
+if (dynamicRules > 100) errors.push(`_redirects has ${dynamicRules} rules from the first wildcard on; Cloudflare allows 100. Move wildcard rules to the end of the file`);
 
 const pipelines = JSON.parse(readFileSync(PIPELINES_FILE, 'utf8'));
 const pipelineSlugs = new Set();
