@@ -554,10 +554,6 @@
 /alternatives/groqcloud /alternatives/groq/ 301
 /alternatives/groqcloud/ /alternatives/groq/ 301
 
-# Anything else under the old sections
-/category/*                             /categories/                                  301
-/use-case/*                             /pipelines/                                   301
-/stacks/*                               /pipelines/                                   301
 # You.com became a developer API (Dec 2026); it left the research-tool comparisons.
 /compare/perplexity-ai-vs-you-com /alternatives/perplexity-ai/ 301
 /compare/perplexity-ai-vs-you-com/ /alternatives/perplexity-ai/ 301
@@ -673,3 +669,10 @@
 /alternatives/gemini-cli/ /tools/google-antigravity/ 301
 /tools/compass-ai /best/real-estate/ 301
 /tools/compass-ai/ /best/real-estate/ 301
+
+# Wildcard rules stay at the very end. Cloudflare counts every rule after the first wildcard as
+# "dynamic" and allows only 100 of those, so new redirects go above this block.
+# Anything else under the old sections
+/category/*                             /categories/                                  301
+/use-case/*                             /pipelines/                                   301
+/stacks/*                               /pipelines/                                   301
