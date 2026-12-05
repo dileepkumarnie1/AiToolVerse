@@ -2,19 +2,28 @@
   "slug": "offlaneai",
   "name": "OfflaneAI",
   "url": "https://offlaneai.com/",
-  "tagline": "Transcribe audio and video, remove backgrounds and objects, text to speech, upscale, compress and convert images, OCR, video to GIF, QR codes — free AI tools that run on your device. No uploads, no sign-up, no limits.",
-  "pros": [],
-  "cons": [],
+  "tagline": "Free collection of about 50 photo, audio and document tools that run in your browser without uploading files.",
+  "about": "OfflaneAI bundles tools such as background and object removal, image upscaling, transcription with subtitles, text to speech, vocal removal and OCR. The AI models run on your own device, so files stay on it and no account is needed.",
+  "pros": [
+    "Files are processed on your device, not uploaded.",
+    "No sign-up for any of the tools.",
+    "Covers images, audio, video and PDFs in one place."
+  ],
+  "cons": [
+    "Speed depends on your device; long videos are slow.",
+    "Each tool is simpler than a dedicated editor."
+  ],
   "capabilities": [
     "photo-editing",
-    "browser",
-    "video-generation"
+    "transcription",
+    "voice-tts"
   ],
-  "pricing": "freemium",
+  "pricing": "free",
   "openSource": false,
   "skillLevel": "beginner",
-  "popularity": 65,
+  "popularity": 55,
   "addedAt": "2026-12-05",
+  "reviewedAt": "2026-12-05",
   "source": "hackernews",
   "sourceUrl": "https://news.ycombinator.com/item?id=50766754"
 }

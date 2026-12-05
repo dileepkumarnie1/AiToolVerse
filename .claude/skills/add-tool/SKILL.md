@@ -65,9 +65,9 @@ Rendered as the "Strengths" and "Watch out for" lists on the tool page and side 
 | `pricing` | `free` (no paid plan), `freemium` (useful free plan or trial plus paid), `paid` (must pay to use it seriously). |
 | `openSource` | `true` only if the code is published under an open-source licence. "Open weights" or a public SDK alone is not. |
 | `skillLevel` | `beginner` (sign up and use it), `intermediate` (some setup or domain knowledge), `advanced` (code, API keys, self-hosting). |
-| `popularity` | 0–100; orders every list. Well-known leaders 85–98, established tools 65–84, niche or new 45–64. New tools from discovery start at 55–80 by community score. Compare with similar tools before going high: a new tool shouldn't outrank its category's leaders. |
+| `popularity` | 0–100; orders every list. Well-known leaders 85–98, established tools 65–84, niche or new 45–64. New tools from discovery start at 50–64 by community score. Compare with similar tools before going high: a new tool shouldn't outrank its category's leaders. |
 | `addedAt` | Today, `YYYY-MM-DD`. Drives "Just added" on the trending page and new-tool suggestions on the dashboard. |
-| `reviewedAt` | Optional. The date (`YYYY-MM-DD`) you checked the entry against the tool's own site. The tool page shows it as "Last checked…". Set or update it only after an actual check, never in bulk. |
+| `reviewedAt` | Required for tools added since 2026-12-04 (older entries may lack it). The date (`YYYY-MM-DD`) you checked the entry against the tool's own site. The tool page shows it as "Last checked…". Set or update it only after an actual check, never in bulk. |
 | `source` | `manual` when you add it by hand; the bot uses `hackernews` / `producthunt`; `suggestion` for user suggestions. `sourceUrl` is optional (the post or suggestion). |
 
 Text fields can't contain `<` or `>`.
@@ -105,13 +105,13 @@ Add the slug to a step's `tools` only when it is a top pick for exactly that ste
 ## 11. Check and ship
 
 ```bash
-npm run validate     # schema, slugs, rivals, plus warn: lines from the house rules: clear all of yours
+npm run validate     # schema, slugs, rivals and the house rules: tools added since 2026-12-04 fail on any rule break, including a missing reviewedAt
 npm run check
 npm run build
 npm run dev          # look at /tools/<slug>/, its category page and any comparison page you created
 ```
 
-Then branch, commit (one tool or one batch per PR) and open a PR. The Cloudflare preview is the place to check the page on a phone. The bot's PRs carry a checklist per tool; tick each item or fix the file.
+Then branch, commit (one tool or one batch per PR) and open a PR. The Cloudflare preview is the place to check the page on a phone. The discovery bot's PRs are drafts: they carry a checklist per tool and CI fails until every entry meets these rules, so finish each file to this guide (about, pros and cons, plain tagline, capabilities, a check on its own site and `reviewedAt`) or delete it, then merge.
 
 ## Template
 

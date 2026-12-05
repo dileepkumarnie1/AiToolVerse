@@ -51,7 +51,7 @@ jobs:
           npm run discover
           # Logos for the tools added in this run, stored locally like all others.
           if [ -s "$DISCOVERY_SLUGS_FILE" ]; then node scripts/fetch-logos.mjs --only="$(cat "$DISCOVERY_SLUGS_FILE")"; fi
-          npm run validate
+          npm run validate -- --drafts
 
       - name: Open pull request for review
         id: pr

@@ -55,15 +55,22 @@ export const tidyName = (name) => {
     .join(' ');
 };
 
+/** Products whose makers write the name in lower case on purpose, so the repo-name check skips them. */
+export const NAMES_WRITTEN_LOWERCASE = new Set(['fal', 'folk']);
+
 /** What a reviewer should fix before a tool is published. Empty when the entry meets the house rules. */
 export const reviewFlags = (tool) => {
   const flags = [];
+  if (!tool.reviewedAt) flags.push('not checked against its own site yet: check every field there, then set "reviewedAt" to that date');
   if (BUZZWORDS.test(tool.tagline)) flags.push(`tagline uses marketing words ("${tool.tagline.match(BUZZWORDS)[0]}"): say what the tool does`);
   if (/…$/.test(tool.tagline)) flags.push('tagline was cut off: rewrite it as one complete sentence');
   if (tool.tagline.length > 140) flags.push('tagline is long: aim for one sentence under 140 characters');
-  if (/^[a-z]/.test(tool.name) || /[_]/.test(tool.name)) flags.push('name looks like a repo name: use the product name as the maker writes it');
+  if (!/\.$/.test(tool.tagline.trim())) flags.push('tagline should be one sentence ending with a full stop');
+  if (/!/.test(tool.tagline)) flags.push('tagline has an exclamation mark: keep it plain');
+  if (tool.tagline.toLowerCase().startsWith(tool.name.toLowerCase())) flags.push('tagline starts with the product name: start with what the tool is');
+  if (((/^[a-z]/.test(tool.name) && !NAMES_WRITTEN_LOWERCASE.has(tool.name)) || /[_]/.test(tool.name))) flags.push('name looks like a repo name: use the product name as the maker writes it');
   if (/\((?:by |from )?[A-Z][\w.]*(?: AI| Inc\.?| Labs)?\)$/.test(tool.name)) flags.push('name ends with a company in brackets: drop it unless it disambiguates');
-  if (tool.pros.length === 0 || tool.cons.length === 0) flags.push('add 2 to 4 specific pros and cons');
+  if (tool.pros.length < 2 || tool.cons.length < 1) flags.push('add 2 to 4 specific pros and at least one specific con');
   for (const line of [...tool.pros, ...tool.cons]) if (isGenericLine(line)) flags.push(`generic pro/con "${line}": replace with something specific or remove`);
   if (!tool.about) flags.push('add an "about" of one to three plain sentences');
   else if (tool.about.trim() === tool.tagline.trim()) flags.push('"about" repeats the tagline: describe how it works and who it is for');
