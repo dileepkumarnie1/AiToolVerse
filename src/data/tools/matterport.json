@@ -2,21 +2,19 @@
   "slug": "matterport",
   "name": "Matterport",
   "url": "https://matterport.com/",
-  "tagline": "3D digital twins for property listings, design, and operations.",
-  "about": "Matterport captures spaces into interactive 3D tours with AI features for measurement, floor plans, and virtual staging.",
+  "tagline": "3D capture platform that turns buildings into virtual tours, floor plans and digital twins.",
+  "about": "Matterport scans spaces with its own cameras, other 3D cameras or a phone and builds interactive 3D tours, schematic floor plans, measurements, photos and point clouds. It is used for property marketing, construction and facilities management.",
   "pros": [
-    "High‑quality 3D tours.",
-    "Measurement/floor plan tools.",
-    "Broad camera/app support."
+    "Widely recognised 3D tours for listings.",
+    "Floor plans and measurements from one scan.",
+    "Captures with a phone or professional cameras."
   ],
   "cons": [
-    "Scanning workflow learning curve.",
-    "Hosting costs for many tours.",
-    "Best with good capture hardware."
+    "Hosting many active tours needs a paid plan.",
+    "Best results need a dedicated camera."
   ],
   "capabilities": [
     "real-estate",
-    "graphic-design",
     "gaming-3d"
   ],
   "pricing": "freemium",
@@ -24,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

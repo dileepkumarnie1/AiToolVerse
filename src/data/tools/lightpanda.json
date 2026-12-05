@@ -10,7 +10,7 @@
     "Open source."
   ],
   "cons": [
-    "Still in beta; some websites do not work yet.",
+    "Some websites still do not work.",
     "No visible browser window; for code only."
   ],
   "capabilities": [
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

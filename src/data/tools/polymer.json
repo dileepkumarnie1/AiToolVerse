@@ -2,14 +2,15 @@
   "slug": "polymer",
   "name": "Polymer",
   "url": "https://www.polymersearch.com/",
-  "tagline": "Embeddable AI analytics: add dashboards and plain-language data questions to your own app.",
-  "about": "Polymer turns data into beautiful, interactive dashboards using AI, without requiring coding or data science skills.",
+  "tagline": "AI dashboards and embedded analytics: build reports from your data and add them to your own app.",
+  "about": "Polymer builds interactive dashboards from spreadsheets, Shopify, Google Sheets and other sources, answers questions about your data in chat and lets you embed charts in your own product.",
   "pros": [
-    "Dashboards your users can explore.",
-    "API for embedding in products."
+    "Dashboards generated from your data.",
+    "Ask questions in chat.",
+    "Embed charts in your own app."
   ],
   "cons": [
-    "For product teams, not one-off analysis."
+    "Fewer data connectors than larger BI tools."
   ],
   "capabilities": [
     "data-analysis",
@@ -17,8 +18,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

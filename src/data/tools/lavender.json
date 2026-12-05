@@ -2,18 +2,16 @@
   "slug": "lavender",
   "name": "Lavender",
   "url": "https://www.lavender.ai/",
-  "tagline": "Sales-focused email assistant that boosts reply rates with AI coaching and personalization for outreach.",
-  "about": "Lavender is popular among sales teams for improving cold email reply rates. It provides AI coaching, personalization suggestions, and analytics to help sales professionals craft more effective outreach emails.",
+  "tagline": "Email coach for sales teams that scores and improves cold emails, plus Ora, an agent that drafts them.",
+  "about": "Lavender works in your inbox as a browser extension, scoring sales emails as you write and suggesting fixes and personalisation. Ora, its sales agent, drafts outreach for you, and it also offers CRM enrichment.",
   "pros": [
-    "Specialized for sales outreach",
-    "Improves reply rates significantly",
-    "Personalization recommendations",
-    "Email scoring and analytics"
+    "Real-time scoring while you write.",
+    "Personalisation suggestions from prospect data.",
+    "Ora drafts outreach for you."
   ],
   "cons": [
-    "Sales-focused features may not suit general use",
-    "Pricing can add up for teams",
-    "Learning curve for optimization"
+    "Built for sales outreach, not general email.",
+    "Costs add up across a sales team."
   ],
   "capabilities": [
     "email",
@@ -25,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

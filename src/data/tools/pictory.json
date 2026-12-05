@@ -2,17 +2,16 @@
   "slug": "pictory",
   "name": "Pictory",
   "url": "https://pictory.ai/",
-  "tagline": "AI video creation from text and blog posts.",
-  "about": "Pictory turns scripts and blog posts into short videos with AI narration and visuals.",
+  "tagline": "AI video maker that turns a description, script, URL, slides or audio into a video you can edit.",
+  "about": "Pictory's video agent plans scenes from a description, script, web page, PowerPoint or audio, adds stock footage, AI voices and avatars, and lets you edit by chat, by text or scene by scene. Videos can also be made from other AI assistants through its API and MCP.",
   "pros": [
-    "Fast video creation.",
-    "Script to video.",
-    "Stock footage included."
+    "Many starting points, from scripts to slides.",
+    "Edit by editing the text.",
+    "Stock footage and AI voices included."
   ],
   "cons": [
-    "Credits for heavy use.",
-    "Limited editing.",
-    "Some features paid."
+    "Template-like results for creative work.",
+    "Video minutes and AI credits are limited by plan."
   ],
   "capabilities": [
     "video-generation",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

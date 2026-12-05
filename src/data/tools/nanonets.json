@@ -3,7 +3,7 @@
   "name": "Nanonets",
   "url": "https://nanonets.com/",
   "tagline": "Document processing that extracts data from invoices, claims and orders into SAP, Salesforce and more.",
-  "about": "Nanonets provides intelligent document processing using deep learning to extract data from unstructured documents with high accuracy.",
+  "about": "Nanonets turns business processes such as accounts payable, claims and order handling into AI agents that read documents, extract data, follow your policies and send clean data to systems like SAP and Salesforce.",
   "pros": [
     "Pre-built models for invoices and receipts.",
     "Approval workflows for finance teams.",
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

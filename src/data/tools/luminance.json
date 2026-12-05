@@ -2,12 +2,12 @@
   "slug": "luminance",
   "name": "Luminance",
   "url": "https://www.luminance.com/",
-  "tagline": "Contract review and negotiation platform for legal teams, from drafting to analysis of large deal sets.",
-  "about": "Luminance applies machine learning to surface anomalies, classify clauses, and streamline large‑scale legal reviews.",
+  "tagline": "Contract platform for legal and business teams that drafts, reviews, negotiates and tracks contracts.",
+  "about": "Luminance reads contracts, flags risky clauses against your standards, drafts and negotiates in Word, and keeps a searchable repository so teams across the business can answer contract questions.",
   "pros": [
-    "Handles large document sets.",
-    "Good anomaly/cluster surfacing.",
-    "Visual dashboards for review."
+    "Reviews large contract sets quickly.",
+    "Works inside Microsoft Word.",
+    "Flags clauses that differ from your standards."
   ],
   "cons": [
     "Sold to legal teams and law firms, priced by quote.",
@@ -18,8 +18,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

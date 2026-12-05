@@ -1,18 +1,17 @@
 {
   "slug": "make",
-  "name": "Make (formerly Integromat)",
+  "name": "Make",
   "url": "https://www.make.com/",
-  "tagline": "A powerful, visual workflow automation platform for building complex integrations.",
-  "about": "Make allows you to visually create, build, and automate workflows. Its visual canvas is a key differentiator, enabling users to map out complex, multi-step scenarios with branching logic, which can be enhanced with AI modules.",
+  "tagline": "Visual automation platform for building workflows and AI agents across thousands of apps.",
+  "about": "Make, formerly Integromat, lets you build automations on a visual canvas, with branching, error handling and data tools, and AI agents that run inside workflows. It connects to over 3,500 apps.",
   "pros": [
-    "Powerful visual editor for complex workflows.",
-    "More flexible and often more cost-effective than Zapier for high-volume tasks.",
-    "Offers robust error handling and data manipulation tools."
+    "Visual canvas for complex, branching workflows.",
+    "Often cheaper than Zapier at high volume.",
+    "Strong error handling and data tools."
   ],
   "cons": [
-    "Steeper learning curve than Zapier.",
-    "The visual interface can become cluttered with very complex scenarios.",
-    "Fewer total app integrations than Zapier, but still has all the major ones."
+    "Harder to learn than Zapier.",
+    "Big scenarios become hard to follow on the canvas."
   ],
   "capabilities": [
     "automation",
@@ -20,8 +19,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

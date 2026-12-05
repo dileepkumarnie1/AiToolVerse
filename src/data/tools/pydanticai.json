@@ -1,9 +1,9 @@
 {
   "slug": "pydanticai",
-  "name": "PydanticAI",
-  "url": "https://ai.pydantic.dev/",
+  "name": "Pydantic AI",
+  "url": "https://pydantic.dev/docs/ai/overview/",
   "tagline": "Type-safe Python framework for building LLM apps and agents with Pydantic.",
-  "about": "PydanticAI helps you build structured LLM applications in Python with validated outputs and tool calling.",
+  "about": "Pydantic AI is a Python framework for agents with typed, validated outputs, tool calling, voice, images and embeddings across most model providers. It comes from the Pydantic team and works with Logfire for tracing.",
   "pros": [
     "Validated, typed outputs.",
     "Works with most model providers.",
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

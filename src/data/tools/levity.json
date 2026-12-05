@@ -3,7 +3,7 @@
   "name": "Levity",
   "url": "https://www.levity.ai/",
   "tagline": "AI automation platform for logistics teams that reads emails and documents and runs workflows.",
-  "about": "Levity automatically classifies incoming emails and attachments based on your custom categories so you can sort, route and prioritize without manual tagging.",
+  "about": "Levity reads the emails and documents that logistics companies receive, classifies and extracts what matters, and runs workflows on top, with dashboards for the operations team.",
   "pros": [
     "Built for logistics workflows.",
     "Handles emails and attachments."
@@ -20,5 +20,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

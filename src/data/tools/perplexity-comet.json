@@ -3,7 +3,7 @@
   "name": "Perplexity Comet",
   "url": "https://www.perplexity.ai/comet",
   "tagline": "Perplexity’s browser with an assistant that researches, compares and completes tasks across tabs.",
-  "about": "Perplexity Comet is an advanced AI browser that leverages Perplexity's powerful AI search engine to provide autonomous browsing capabilities. It excels at research tasks with automatic citation gathering, cross-tab context maintenance, and multi-step action completion.",
+  "about": "Comet is Perplexity's browser for Mac, Windows, iOS and Android. Its assistant reads your open tabs, researches with cited answers, organises email and carries out multi-step tasks on websites for you.",
   "pros": [
     "Assistant sees your open tabs.",
     "Can carry out multi-step tasks on sites.",
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

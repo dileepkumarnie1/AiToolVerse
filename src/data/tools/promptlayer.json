@@ -3,11 +3,11 @@
   "name": "PromptLayer",
   "url": "https://promptlayer.com/",
   "tagline": "Prompt management for AI teams: version prompts, run evaluations and monitor agents in production.",
-  "about": "Organize prompts, track usage, and collaborate on prompt libraries.",
+  "about": "PromptLayer is a prompt registry with a visual editor, versioning and deployment, plus evaluations and observability for agents in production. Domain experts can change prompts without touching the codebase.",
   "pros": [
-    "Great organization.",
-    "Team workflows.",
-    "Versioning."
+    "Non-engineers can edit and test prompts.",
+    "Versioning with regression tests.",
+    "Tracing and logs for agents."
   ],
   "cons": [
     "Most useful once a team shares prompts.",
@@ -18,8 +18,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

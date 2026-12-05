@@ -2,17 +2,16 @@
   "slug": "liveperson",
   "name": "LivePerson",
   "url": "https://www.liveperson.com/",
-  "tagline": "Enterprise conversational AI and messaging platform.",
-  "about": "LivePerson provides enterprise-grade conversational AI for customer service across messaging channels and voice.",
+  "tagline": "Enterprise platform for customer conversations, with AI agents across messaging and voice.",
+  "about": "LivePerson's Conversational Cloud runs AI and human agents across messaging channels and voice, with conversation analytics and Syntrix, a tool for testing AI agents and training live ones.",
   "pros": [
-    "Enterprise-scale",
-    "Omnichannel support",
-    "Voice AI included"
+    "AI and human agents on one platform.",
+    "Covers many messaging channels and voice.",
+    "Tools to test AI agents before launch."
   ],
   "cons": [
-    "Very expensive",
-    "Complex implementation",
-    "Long deployment time"
+    "Sold to large companies, priced by quote.",
+    "Setup takes a project, not an afternoon."
   ],
   "capabilities": [
     "customer-support",
@@ -20,8 +19,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

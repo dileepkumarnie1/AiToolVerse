@@ -3,7 +3,7 @@
   "name": "Ocoya",
   "url": "https://www.ocoya.com/",
   "tagline": "Marketing assistant that writes, designs and schedules social posts, SEO content and email in your brand voice.",
-  "about": "Ocoya combines AI content creation with social media scheduling and analytics in one platform.",
+  "about": "Ocoya writes, designs and schedules social posts, SEO articles and email newsletters in your brand voice, and handles replies to comments and DMs from one inbox. Campaigns turn one idea into weeks of content.",
   "pros": [
     "Writing, design and scheduling in one tool.",
     "Many social networks supported."
@@ -22,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

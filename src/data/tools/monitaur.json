@@ -3,7 +3,7 @@
   "name": "Monitaur",
   "url": "https://monitaur.ai/",
   "tagline": "AI governance software for documenting, testing and auditing models across their lifecycle.",
-  "about": "Monitaur provides AI auditing and governance tools for model risk management and regulatory compliance.",
+  "about": "Monitaur keeps an inventory of AI models and agents, defines policies and controls, tracks drift and bias and keeps an audit trail for each model, for companies in regulated industries such as insurance.",
   "pros": [
     "Audit trail for each model.",
     "Expert help for regulated industries such as insurance."
@@ -18,8 +18,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

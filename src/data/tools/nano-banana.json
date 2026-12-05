@@ -3,7 +3,7 @@
   "name": "Nano Banana",
   "url": "https://gemini.google/overview/image-generation/",
   "tagline": "Google's Gemini image model for creating and editing pictures with plain-language prompts.",
-  "about": "Nano Banana is the name for Gemini’s image generation and editing model, used in the Gemini app and through the Gemini API. It is good at keeping people and objects consistent across edits and at blending several images.",
+  "about": "Nano Banana is the name for Gemini's image generation and editing models, used in the Gemini app and through the Gemini API. Nano Banana 2 is free to use; Nano Banana 2.1, with better quality and reasoning, needs a Google AI plan.",
   "pros": [
     "Consistent characters across edits.",
     "Edits with plain-language instructions.",
@@ -16,10 +16,11 @@
   "capabilities": [
     "image-generation"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

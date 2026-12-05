@@ -1,18 +1,17 @@
 {
   "slug": "loom-ai",
-  "name": "Loom AI",
+  "name": "Loom",
   "url": "https://www.loom.com/",
-  "tagline": "Video messaging with AI summaries, chapters, and transcription.",
-  "about": "Loom provides video messaging with AI-powered summaries and transcription.",
+  "tagline": "Screen and video recorder for quick messages, with AI titles, summaries and transcripts.",
+  "about": "Loom records your screen, camera and voice and shares the video by link. AI adds titles, chapters, summaries and transcripts, and 'record for agent' turns a recording into a prompt any AI agent can follow.",
   "pros": [
-    "Quick recording",
-    "AI summaries",
-    "Easy sharing"
+    "Record and share in a few clicks.",
+    "Automatic transcripts, chapters and summaries.",
+    "Viewers comment and react on the video."
   ],
   "cons": [
-    "Subscription for features",
-    "Storage limits",
-    "Video focus only"
+    "Free plan limits video length and count.",
+    "AI features need a paid plan."
   ],
   "capabilities": [
     "screen-recording",
@@ -24,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

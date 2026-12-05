@@ -3,13 +3,13 @@
   "name": "Localize.city",
   "url": "https://www.localize.city/",
   "tagline": "Home-buying site that adds insights to listings, such as noise, light, schools and building issues.",
-  "about": "Localize.city provides AI-powered neighborhood insights to help home buyers and renters make better decisions.",
+  "about": "Localize.city checks New York City listings against city data, showing planned construction, open violations, noise, light, commute times and schools, and lets you check your own address.",
   "pros": [
     "Details listings leave out.",
-    "Free to search."
+    "Check any NYC address for planned construction and violations."
   ],
   "cons": [
-    "Covers a limited set of US markets."
+    "New York City only."
   ],
   "capabilities": [
     "real-estate"
@@ -19,5 +19,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

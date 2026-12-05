@@ -2,17 +2,16 @@
   "slug": "litmaps",
   "name": "Litmaps",
   "url": "https://www.litmaps.com/",
-  "tagline": "Visual literature maps to discover related research.",
-  "about": "Map citations and topics to explore adjacent and seminal works quickly.",
+  "tagline": "Literature review tool that maps citations around your seed papers to find related research.",
+  "about": "Litmaps starts from one or more papers you already know, then draws a map of the papers that cite or are cited by them. You can explore the map, get alerts for new work and share maps with a team.",
   "pros": [
-    "Great for scoping.",
-    "Visual discovery.",
-    "Easy sharing."
+    "Visual citation maps from a few seed papers.",
+    "Alerts when new related papers appear.",
+    "Shareable maps for teams and classes."
   ],
   "cons": [
-    "Coverage gaps in niche areas.",
-    "Export limits on free.",
-    "Requires manual vetting."
+    "Creating maps needs a larger screen than a phone.",
+    "Larger maps and alerts need a paid plan."
   ],
   "capabilities": [
     "research-search",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

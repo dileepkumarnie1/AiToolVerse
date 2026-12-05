@@ -3,7 +3,7 @@
   "name": "Qodo Cover",
   "url": "https://github.com/qodo-ai/qodo-cover",
   "tagline": "Open-source tool that generates unit tests to raise code coverage, keeping only tests that pass.",
-  "about": "Qodo-Cover: An AI-Powered Tool for Automated Test Generation and Code Coverage Enhancement! 💻🤖🧪🐞",
+  "about": "Qodo Cover reads your code and existing tests, generates new unit tests and keeps only the ones that build, pass and increase coverage. It runs from the command line or in CI.",
   "pros": [
     "Adds tests that actually run and pass.",
     "Free and open source."
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

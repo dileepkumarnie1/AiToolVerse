@@ -13,7 +13,7 @@
     {"label":"AI music generators","tools":["suno-ai","udio","aiva","soundraw","boomy","mubert","mureka"]},
     {"label":"AI meeting assistants","tools":["otter-ai","fireflies-ai","fathom","granola","tl-dv","read-ai","zoom-ai-companion","krisp","avoma","circleback","jamie","bluedot"]},
     {"label":"AI dictation tools","tools":["wispr-flow","superwhisper","aqua-voice","willow"]},
-    {"label":"AI writing assistants","tools":["grammarly","quillbot","wordtune","languagetool","prowritingaid","hemingway-editor","sudowrite","lex","novelai"]},
+    {"label":"AI writing assistants","tools":["grammarly","quillbot","wordtune","languagetool","prowritingaid","hemingway-editor","sudowrite","novelai"]},
     {"label":"AI marketing copy tools","tools":["jasper-ai","copy-ai","writesonic","anyword","rytr","hyperwrite"]},
     {"label":"SEO tools","tools":["semrush","ahrefs","surfer-seo","clearscope","frase"]},
     {"label":"Automation platforms","tools":["zapier","n8n","make","gumloop","ifttt","pipedream","activepieces","bardeen","lindy"]},

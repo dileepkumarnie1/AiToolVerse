@@ -3,7 +3,7 @@
   "name": "Octocode",
   "url": "https://octocode.ai/",
   "tagline": "MCP server that gives coding agents research tools for GitHub and local code: search, AST and PR history.",
-  "about": "Powerful GitHub MCP server for AI code intelligence. Transform repositories with advanced MCP integration, featuring RAG, LLM, and semantic code search for developers and AI assistants.",
+  "about": "Octocode gives coding agents 13 research tools for GitHub and local codebases, including code search, AST and LSP navigation, pull request history and package lookup. It runs as an MCP server or through the npx octocode command.",
   "pros": [
     "13 code research tools for agents.",
     "Works with Cursor, Claude and VS Code.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

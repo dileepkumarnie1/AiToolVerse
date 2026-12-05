@@ -3,7 +3,7 @@
   "name": "LibreChat",
   "url": "https://librechat.ai/",
   "tagline": "Open-source chat app that brings many AI models and providers into one self-hosted interface.",
-  "about": "LibreChat looks like a familiar chat app but works with OpenAI, Anthropic, Google, local models and more. Teams self-host it to give staff one interface with agents, file search, code interpreter and their own login rules.",
+  "about": "LibreChat looks like a familiar chat app but works with OpenAI, Anthropic, Google, local models and more. Teams self-host it to give staff one interface with agents, file search and code interpreter, under their own login rules. LibreChat is joining ClickHouse.",
   "pros": [
     "Open source and self-hostable.",
     "Switch between many model providers.",
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Backstory",
   "url": "https://www.backstory.ai/",
   "tagline": "Revenue intelligence that reads sales emails, meetings and calls to show which deals are at risk (formerly People.ai).",
-  "about": "People.ai automatically captures and analyzes revenue activities to provide insights on pipeline, forecasting, and team performance.",
+  "about": "Backstory, formerly People.ai, captures emails, meetings and calls from sales teams, connects them to accounts and deals, and answers questions about pipeline and forecast risk, including in other tools through MCP.",
   "pros": [
     "Captures sales activity automatically.",
     "Flags at-risk deals and next steps."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

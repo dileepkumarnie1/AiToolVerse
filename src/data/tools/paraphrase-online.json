@@ -5,19 +5,21 @@
   "tagline": "Free paraphrasing site that rewrites sentences and paragraphs in different words.",
   "about": "Paraphrase Online offers AI paraphrasing with different modes for various needs.",
   "pros": [
-    "Free with no account."
+    "Free to start without an account.",
+    "Rephrases whole essays and articles, not only sentences."
   ],
   "cons": [
     "Rewrites can change meaning.",
-    "Ads on the page."
+    "Some features need a Premium account."
   ],
   "capabilities": [
     "writing"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

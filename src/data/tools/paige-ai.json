@@ -3,7 +3,7 @@
   "name": "Paige AI",
   "url": "https://paige.ai/",
   "tagline": "Digital pathology AI that helps pathologists detect cancer in tissue slide images.",
-  "about": "Paige AI assists pathologists in detecting cancer with AI that analyzes tissue samples with high accuracy.",
+  "about": "Paige builds AI for digital pathology: Alba helps pathologists find cancer in whole-slide images, and its foundation models support research and drug development. Paige is now a Tempus company.",
   "pros": [
     "FDA-cleared prostate cancer detection.",
     "Works on whole-slide images."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

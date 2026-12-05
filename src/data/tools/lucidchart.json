@@ -2,18 +2,16 @@
   "slug": "lucidchart",
   "name": "Lucidchart",
   "url": "https://lucid.co/lucidchart",
-  "tagline": "Professional diagramming tool with AI features for technical and business diagrams",
-  "about": "Lucidchart is a professional diagramming application with AI-powered features for creating technical diagrams, flowcharts, org charts, and network diagrams.",
+  "tagline": "Diagramming app for flowcharts, org charts and cloud architecture, with AI that drafts diagrams.",
+  "about": "Lucidchart is a diagramming app for process maps, org charts, network and cloud architecture diagrams. AI drafts and edits diagrams from a prompt, data can be linked to shapes, and it connects to Confluence, Jira and other tools.",
   "pros": [
-    "Professional-grade features",
-    "Great for technical diagrams",
-    "Data linking capabilities",
-    "Enterprise-ready"
+    "Large shape libraries for technical diagrams.",
+    "Diagrams linked to live data.",
+    "Integrations with Atlassian, Google and Microsoft."
   ],
   "cons": [
-    "Free tier very limited",
-    "Can be expensive for teams",
-    "Steeper learning curve"
+    "Free plan limits documents and shapes.",
+    "More complex than Miro or Excalidraw."
   ],
   "capabilities": [
     "diagrams"
@@ -23,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

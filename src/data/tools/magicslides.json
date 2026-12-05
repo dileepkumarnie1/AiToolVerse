@@ -3,11 +3,11 @@
   "name": "MagicSlides",
   "url": "https://www.magicslides.app/",
   "tagline": "Creates slide decks from a topic, text, PDF or video, in Google Slides or as PowerPoint.",
-  "about": "MagicSlides is a popular add-on for Google Slides that enables quick AI-powered slide generation. It integrates stock images automatically and supports multiple languages, making it perfect for international presentations.",
+  "about": "MagicSlides turns a topic, text, PDF, document, audio or YouTube video into a slide deck, in its web app, as PowerPoint or inside Google Slides, in over 130 languages.",
   "pros": [
     "Works inside Google Slides.",
     "Builds decks from documents and YouTube videos.",
-    "Supports 100+ languages."
+    "Supports over 130 languages."
   ],
   "cons": [
     "Designs are template-based.",
@@ -23,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

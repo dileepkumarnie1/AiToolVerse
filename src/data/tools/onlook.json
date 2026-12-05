@@ -2,24 +2,25 @@
   "slug": "onlook",
   "name": "Onlook",
   "url": "https://onlook.com/",
-  "tagline": "Open-source visual editor for React sites: design in the browser and Onlook writes the code.",
-  "about": "The power of Cursor for your own website. Onlook lets you edit your React website and write your changes back to code in real-time. Iterate and experiment with AI.",
+  "tagline": "Free, local-first desktop editor where designers edit a real codebase visually, with AI coding agents.",
+  "about": "Onlook is a desktop app for Mac, Windows and Linux that lets designers change layouts and styles visually while the changes are written to the project's code. It works with Claude and Codex as coding agents.",
   "pros": [
     "Edit layouts visually and keep real code.",
-    "AI helps with changes.",
+    "Works with Claude and Codex.",
     "Open source and local-first."
   ],
   "cons": [
-    "React and Tailwind projects only."
+    "Works best with React and Tailwind projects."
   ],
   "capabilities": [
     "app-builder",
     "code-assistant"
   ],
-  "pricing": "freemium",
+  "pricing": "free",
   "openSource": true,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,17 +2,16 @@
   "slug": "microsoft-responsible-ai-toolbox",
   "name": "Microsoft Responsible AI Toolbox",
   "url": "https://responsibleaitoolbox.ai/",
-  "tagline": "Interpretability, fairness, and causal analysis tools for ML.",
-  "about": "Suite of OSS tools (Error Analysis, InterpretML, Fairlearn integrations) for responsible AI.",
+  "tagline": "Microsoft's open-source tools for checking machine learning models for errors, fairness and explanations.",
+  "about": "The Responsible AI Toolbox brings error analysis, model interpretability, fairness assessment, counterfactuals and causal analysis into one dashboard you run in a notebook.",
   "pros": [
-    "Broad coverage.",
-    "OSS and extensible.",
-    "Good docs."
+    "Several assessments in one dashboard.",
+    "Free and open source.",
+    "Notebook tutorials for each tool."
   ],
   "cons": [
-    "Multiple components to learn.",
-    "Azure‑biased samples.",
-    "Dev‑centric setup."
+    "For data scientists working in Python.",
+    "Works with traditional ML models more than LLMs."
   ],
   "capabilities": [
     "responsible-ai"
@@ -22,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

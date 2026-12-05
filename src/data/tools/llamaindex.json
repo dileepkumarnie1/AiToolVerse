@@ -2,20 +2,20 @@
   "slug": "llamaindex",
   "name": "LlamaIndex",
   "url": "https://www.llamaindex.ai/",
-  "tagline": "Data framework for building LLM applications with data ingestion and retrieval.",
-  "about": "LlamaIndex helps developers connect LLMs to external data sources for retrieval-augmented generation applications.",
+  "tagline": "Document parsing and extraction for AI apps, from the makers of the LlamaIndex framework.",
+  "about": "LlamaIndex's LlamaParse platform turns PDFs, spreadsheets and complex documents into clean text and structured data for AI apps and agents. The company also maintains the open-source LlamaIndex framework and LiteParse, a local parser.",
   "pros": [
-    "RAG-focused",
-    "Many connectors",
-    "Good documentation"
+    "Handles complex PDFs, tables and spreadsheets.",
+    "Structured extraction to your own schema.",
+    "Open-source framework and local parser too."
   ],
   "cons": [
-    "Specific use case",
-    "Can be complex",
-    "Performance tuning needed"
+    "The hosted platform bills by pages parsed.",
+    "Aimed at developers building AI apps."
   ],
   "capabilities": [
     "developer-api",
+    "data-analysis",
     "agents"
   ],
   "pricing": "freemium",
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

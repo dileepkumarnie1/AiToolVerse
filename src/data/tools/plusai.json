@@ -2,18 +2,16 @@
   "slug": "plusai",
   "name": "PlusAI",
   "url": "https://plusai.com/",
-  "tagline": "Direct integration with Google Slides and PowerPoint for instant AI slide creation and refinement.",
-  "about": "PlusAI integrates directly with Google Slides and PowerPoint, offering instant slide creation and design refinements using the latest generative AI. It's praised for ease of use and minimal editing required after generation.",
+  "tagline": "AI add-on for Google Slides and PowerPoint that creates, rewrites and reformats slides.",
+  "about": "Plus AI works inside Google Slides and PowerPoint. It turns prompts or documents into presentations, edits and reformats slides with AI, applies custom branding and offers an agent, API and MCP server.",
   "pros": [
-    "Works directly in Google Slides and PowerPoint",
-    "Minimal post-generation editing needed",
-    "Easy to use with familiar interfaces",
-    "Quick slide refinement and improvements"
+    "Works inside Slides and PowerPoint.",
+    "Builds decks from documents.",
+    "Applies your brand template."
   ],
   "cons": [
-    "Requires existing Google/Microsoft accounts",
-    "Limited standalone features",
-    "Dependent on base platform capabilities"
+    "Designs follow templates.",
+    "Most features need a paid plan."
   ],
   "capabilities": [
     "presentations",
@@ -21,8 +19,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "intermediate",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

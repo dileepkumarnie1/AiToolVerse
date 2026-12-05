@@ -3,7 +3,7 @@
   "name": "Move AI",
   "url": "https://www.move.ai/",
   "tagline": "Markerless motion capture: turns ordinary video of people into 3D animation data.",
-  "about": "Move AI extracts professional-quality motion capture data from regular smartphone or camera video using AI.",
+  "about": "Move AI captures motion from ordinary video without suits or markers. Move One works from a single phone, and its multi-camera systems are used by studios for professional animation and games.",
   "pros": [
     "No suits or markers needed.",
     "Works from phone or standard cameras.",
@@ -19,8 +19,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

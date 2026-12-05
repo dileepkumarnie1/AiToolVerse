@@ -1,7 +1,7 @@
 {
   "slug": "opera-one",
   "name": "Opera One",
-  "url": "https://www.opera.com/one",
+  "url": "https://www.opera.com/opera",
   "tagline": "Free browser with built-in AI assistant Aria, ad blocking and free VPN.",
   "about": "Opera One includes Aria, an AI assistant built into the browser for help.",
   "pros": [
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,16 +3,15 @@
   "name": "Microsoft Security Copilot",
   "url": "https://www.microsoft.com/en-us/security/business/ai-machine-learning/microsoft-security-copilot",
   "tagline": "An AI assistant for security analysts across Microsoft’s security stack.",
-  "about": "Security Copilot summarizes incidents, hunts threats, and explains findings using your Microsoft security data.",
+  "about": "Security Copilot summarises incidents, hunts threats and explains findings using your Microsoft security data, and runs AI agents for tasks such as phishing triage across Defender, Sentinel, Entra, Intune and Purview.",
   "pros": [
-    "Deep integration with Defender/Sentinel.",
-    "Great for triage and summaries.",
-    "Enterprise compliance posture."
+    "Built into Defender, Sentinel and other Microsoft tools.",
+    "Agents handle routine triage.",
+    "Plain-language incident summaries."
   ],
   "cons": [
-    "Microsoft‑centric.",
-    "Access and licensing requirements.",
-    "Data residency considerations."
+    "Mostly useful inside the Microsoft security stack.",
+    "Billed by capacity, which needs planning."
   ],
   "capabilities": [
     "cybersecurity",
@@ -23,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

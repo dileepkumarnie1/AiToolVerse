@@ -1,19 +1,17 @@
 {
   "slug": "photoroom",
-  "name": "PhotoRoom",
+  "name": "Photoroom",
   "url": "https://www.photoroom.com/",
-  "tagline": "AI background removal and product photography tool for e-commerce",
-  "about": "PhotoRoom combines AI background removal with professional product photography templates, making it ideal for e-commerce sellers and marketers creating product listings.",
+  "tagline": "Photo and video editor for online sellers: background removal, product shots and video ads.",
+  "about": "Photoroom removes backgrounds, generates product scenes and full AI photo shoots, dresses AI fashion models and turns product photos into videos and ads, on the web, phone or through an API.",
   "pros": [
-    "Excellent for product photography",
-    "Background replacement templates",
-    "Mobile app available",
-    "Batch processing capabilities"
+    "Fast, clean background removal.",
+    "Product scenes and AI models for listings.",
+    "Batch editing and an API for large catalogues."
   ],
   "cons": [
-    "Free version has watermark",
-    "Best features require Pro subscription",
-    "Focused on product/portrait photography"
+    "Free exports carry a watermark.",
+    "Most AI tools need a Pro plan."
   ],
   "capabilities": [
     "photo-editing",
@@ -24,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

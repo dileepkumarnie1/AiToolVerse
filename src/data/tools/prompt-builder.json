@@ -1,12 +1,13 @@
 {
   "slug": "prompt-builder",
-  "name": "Prompt Builder",
+  "name": "BuildPrompts",
   "url": "https://buildprompts.ai/",
-  "tagline": "Tool for writing, testing and saving reusable AI prompts.",
-  "about": "The ultimate tool for designing, testing, and managing reusable AI prompts.",
+  "tagline": "Open-source prompting IDE for assembling prompts from reusable components.",
+  "about": "BuildPrompts lets you create, store and combine prompt components to assemble prompts quickly, share context with your team and use a community library of over 1,000 components.",
   "pros": [
-    "Keeps a library of working prompts.",
-    "Test prompts before reuse."
+    "Reusable prompt components.",
+    "Community library to start from.",
+    "Free and open source."
   ],
   "cons": [
     "A small, niche tool."
@@ -15,9 +16,10 @@
     "prompt-tools"
   ],
   "pricing": "freemium",
-  "openSource": false,
-  "skillLevel": "advanced",
+  "openSource": true,
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

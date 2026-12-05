@@ -1,26 +1,28 @@
 {
   "slug": "promptfoo",
-  "name": "promptfoo",
+  "name": "Promptfoo",
   "url": "https://www.promptfoo.dev/",
-  "tagline": "Open-source tool for testing prompts, models and AI security (red teaming) locally and in CI.",
-  "about": "Define eval datasets and run regressions to keep prompts reliable.",
+  "tagline": "AI security platform for red teaming, guardrails and evaluations of LLM apps, with an open-source core.",
+  "about": "Promptfoo tests AI apps for vulnerabilities such as jailbreaks and data leaks, adds guardrails in production, scans code in CI and evaluates prompts, models and RAG pipelines. The command-line tool is open source.",
   "pros": [
-    "Runs in CI to catch prompt regressions.",
-    "Red-teaming tests for AI security.",
+    "Red-teaming tests for AI apps.",
+    "Runs in CI to catch regressions.",
     "Works with any model."
   ],
   "cons": [
-    "Requires crafting datasets.",
-    "CLI‑centric.",
-    "Manual analysis for nuanced outputs."
+    "You need to write test cases.",
+    "Enterprise features are paid."
   ],
   "capabilities": [
-    "prompt-tools"
+    "responsible-ai",
+    "prompt-tools",
+    "cybersecurity"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

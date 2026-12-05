@@ -2,8 +2,8 @@
   "slug": "memvid",
   "name": "Memvid",
   "url": "https://www.memvid.com/",
-  "tagline": "Stores an AI agent’s memory in one portable file with built-in search, instead of a vector database.",
-  "about": "Store AI Memory as video files. Branch like Git. Carry anywhere in 50KB.",
+  "tagline": "Stores an AI agent's memory and company knowledge in one portable file with built-in search.",
+  "about": "Memvid packs documents and memory into a single file with hybrid search, entity extraction and time-travel debugging, replacing a vector database and RAG pipeline. It offers developer packages and a platform for teams.",
   "pros": [
     "One file to copy or version.",
     "Hybrid search built in."
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

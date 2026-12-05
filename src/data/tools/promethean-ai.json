@@ -2,18 +2,16 @@
   "slug": "promethean-ai",
   "name": "Promethean AI",
   "url": "https://www.prometheanai.com/",
-  "tagline": "AI world-building tool for 3D environments",
-  "about": "Promethean AI generates 3D worlds and environments by interpreting natural language prompts, allowing rapid iteration during level and asset design. It helps game developers create expansive game worlds more efficiently.",
+  "tagline": "AI assistant for 3D art teams that manages assets and helps build virtual worlds.",
+  "about": "Promethean AI organises every asset and reference a team has made, makes them searchable, and helps artists build 3D scenes for games, film and architectural visualisation. It offers enterprise features and an API.",
   "pros": [
-    "Natural language world generation",
-    "Speeds up level design",
-    "Integrates with game engines",
-    "AI-assisted asset placement"
+    "Finds assets across a studio's library.",
+    "Speeds up building 3D scenes.",
+    "Works with common 3D tools."
   ],
   "cons": [
-    "Requires powerful hardware",
-    "Learning curve for optimization",
-    "Best for larger projects"
+    "Built for professional teams.",
+    "Needs your asset library set up first."
   ],
   "capabilities": [
     "gaming-3d",
@@ -21,8 +19,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

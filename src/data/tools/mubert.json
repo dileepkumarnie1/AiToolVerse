@@ -2,17 +2,16 @@
   "slug": "mubert",
   "name": "Mubert",
   "url": "https://mubert.com/",
-  "tagline": "AI music streaming and generation platform for royalty-free background music.",
-  "about": "Mubert generates endless royalty-free music streams using AI, perfect for content creators, businesses, and apps.",
+  "tagline": "AI music generator for royalty-free soundtracks that fit a video's mood and length.",
+  "about": "Mubert generates tracks from a text prompt or a mood and duration for videos, podcasts and apps. You can shape a track in a chat, edit podcasts by transcript with Mubert Cast, and use its API in your own product.",
   "pros": [
-    "Royalty-free",
-    "Endless generation",
-    "API available"
+    "Tracks fitted to your video's length.",
+    "Royalty-free licences for creators.",
+    "API for apps and games."
   ],
   "cons": [
-    "Less creative control",
-    "Generic sound",
-    "Subscription for commercial"
+    "Less control over structure than a music editor.",
+    "Commercial licences need a paid plan."
   ],
   "capabilities": [
     "music-generation"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

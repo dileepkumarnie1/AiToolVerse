@@ -3,7 +3,7 @@
   "name": "Jacquard",
   "url": "https://www.jacquard.com/",
   "tagline": "Marketing copy agents that write and optimise email, SMS, push and web messages in your brand voice (formerly Phrasee).",
-  "about": "Phrasee uses AI to generate and optimize marketing copy for email, social media, and ads while maintaining brand voice.",
+  "about": "Jacquard, formerly Phrasee, uses agents to plan, write, check and optimise marketing messages across email, SMS, push and web, learning your brand language from campaign results.",
   "pros": [
     "Learns and keeps to your brand language.",
     "Tests and optimises copy against performance."
@@ -19,5 +19,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

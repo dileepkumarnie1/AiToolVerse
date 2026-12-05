@@ -3,7 +3,7 @@
   "name": "Lexion",
   "url": "https://www.lexion.ai/",
   "tagline": "Contract management for operations teams, with AI that extracts terms and handles intake in email.",
-  "about": "Lexion provides AI contract management that works within existing workflows, integrating with email and Office tools.",
+  "about": "Lexion manages contracts from intake to signature: requests arrive by email or Slack, an AI assistant helps draft and negotiate, and signed contracts land in a searchable repository. Lexion has joined Docusign.",
   "pros": [
     "Request and route contracts from email.",
     "AI extracts key terms from signed contracts."
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

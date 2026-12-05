@@ -3,7 +3,7 @@
   "name": "Polarr",
   "url": "https://www.polarr.com/",
   "tagline": "Photo and video editor with filters you can create, share and apply in one tap.",
-  "about": "Polarr offers AI-powered photo and video editing with intelligent auto-enhancement, custom filters, and professional tools.",
+  "about": "Polarr offers photo and video editing apps with millions of filters made by creators, plus Polarr Next, a browser tool for batch editing RAW photos with AI.",
   "pros": [
     "Huge library of shareable filters.",
     "Web and mobile apps."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Project44",
   "url": "https://www.project44.com/",
   "tagline": "Supply chain visibility and decision platform tracking shipments across carriers and modes.",
-  "about": "Project44 provides AI-powered movement intelligence connecting shippers and carriers for better supply chain visibility.",
+  "about": "project44's Movement platform tracks shipments across carriers and modes, predicts arrival times and flags exceptions, and adds transport management, yard management and AI for supply chain decisions.",
   "pros": [
     "Huge carrier network.",
     "Predicted arrival times and exceptions."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

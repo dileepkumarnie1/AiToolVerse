@@ -2,17 +2,16 @@
   "slug": "mage-space",
   "name": "Mage Space",
   "url": "https://www.mage.space/",
-  "tagline": "Free unlimited AI image generation with multiple models and styles.",
-  "about": "Mage Space offers unlimited free AI image generation with various Stable Diffusion-based models.",
+  "tagline": "AI image, video and audio generator with many models, apps and characters in one place.",
+  "about": "Mage Space generates images and video with many open and frontier models and adds tools such as photoshoots, face and outfit swaps, upscaling, lip sync, text to speech and music. It also connects to Claude, ChatGPT and other agents.",
   "pros": [
-    "Unlimited free",
-    "Simple interface",
-    "No account needed"
+    "Many models in one place.",
+    "Image, video and audio tools.",
+    "Free to start."
   ],
   "cons": [
-    "NSFW content possible",
-    "Basic features",
-    "Queue times"
+    "Hosts adult content alongside general use.",
+    "Best models and speed need a paid plan."
   ],
   "capabilities": [
     "image-generation"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

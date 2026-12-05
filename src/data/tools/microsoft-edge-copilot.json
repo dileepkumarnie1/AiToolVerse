@@ -3,7 +3,7 @@
   "name": "Microsoft Edge",
   "url": "https://www.microsoft.com/edge",
   "tagline": "Microsoft’s browser with Copilot built in for summarising pages, comparing and answering questions.",
-  "about": "Microsoft Edge with Copilot brings AI assistance directly into the browser, deeply integrated with Windows 11, Office 365, and Microsoft's ecosystem. It's particularly strong for business users who need seamless integration with enterprise tools and workflows.",
+  "about": "Microsoft Edge has Copilot built in: it reads the page you are on and works across your tabs to compare options, explain what matters and help complete tasks. Edge also blocks scareware and generates images.",
   "pros": [
     "Copilot reads the page you are on.",
     "Free on Windows, macOS and mobile.",
@@ -22,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

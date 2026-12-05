@@ -3,7 +3,7 @@
   "name": "o9 Solutions",
   "url": "https://o9solutions.com/",
   "tagline": "Enterprise planning platform connecting demand, supply chain, finance and operations decisions.",
-  "about": "o9 provides an AI-powered platform for demand planning, supply planning, and integrated business operations.",
+  "about": "o9 runs demand forecasting, supply planning, production scheduling, sales and operations planning and revenue management on one platform, so planners can test scenarios across the business.",
   "pros": [
     "One planning model across the business.",
     "Scenario planning for supply disruptions."
@@ -17,8 +17,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

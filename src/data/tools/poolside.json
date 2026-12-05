@@ -2,23 +2,25 @@
   "slug": "poolside",
   "name": "Poolside",
   "url": "https://www.poolside.ai/",
-  "tagline": "Foundation model company building coding models and agents for enterprises.",
-  "about": "Poolside is building AI specifically for software development at enterprise scale with proprietary models.",
+  "tagline": "AI company making agentic coding models, including open-weight Laguna models, and a coding agent.",
+  "about": "Poolside trains models for software development. Its Laguna models have open weights on Hugging Face, the smaller one running on-device, and its 'pool' agent works in the terminal. It also serves enterprises and government.",
   "pros": [
-    "Models trained for software development.",
-    "Can run in a company’s own cloud."
+    "Open-weight coding models.",
+    "Small model runs on your own device.",
+    "Can run in a company's own cloud."
   ],
   "cons": [
-    "Enterprise sales only."
+    "Smaller developer community than the leading labs."
   ],
   "capabilities": [
     "code-assistant",
     "developer-api"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

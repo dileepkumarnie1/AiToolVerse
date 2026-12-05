@@ -1,7 +1,7 @@
 {
   "slug": "openai-moderation-api",
   "name": "OpenAI Moderation API",
-  "url": "https://platform.openai.com/docs/guides/moderation",
+  "url": "https://developers.openai.com/api/docs/guides/moderation",
   "tagline": "Free OpenAI API that flags harmful text and images, such as harassment, violence and self-harm.",
   "about": "OpenAI's Moderation API identifies potentially harmful content including hate, violence, and self-harm for free.",
   "pros": [
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

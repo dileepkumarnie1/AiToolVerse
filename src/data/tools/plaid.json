@@ -2,17 +2,16 @@
   "slug": "plaid",
   "name": "Plaid",
   "url": "https://plaid.com/",
-  "tagline": "Financial data connectivity platform that powers AI in thousands of finance apps.",
-  "about": "Plaid connects financial accounts to apps, enabling AI-powered financial services by providing secure access to banking data.",
+  "tagline": "API that lets apps connect to people's bank accounts for payments, identity, credit and fraud checks.",
+  "about": "Plaid connects apps to users' bank accounts so they can verify accounts, move money, underwrite credit and detect fraud with real-time financial data. It powers many well-known finance apps.",
   "pros": [
-    "Wide bank coverage",
-    "Secure connections",
-    "Powers major apps"
+    "Connects to thousands of banks.",
+    "Payments, credit and fraud tools on one network.",
+    "Clear docs and a sandbox for developers."
   ],
   "cons": [
-    "B2B focus",
-    "Privacy considerations",
-    "Not consumer-facing"
+    "Built for companies, not individuals.",
+    "Usage pricing needs a sales conversation at scale."
   ],
   "capabilities": [
     "finance",
@@ -23,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

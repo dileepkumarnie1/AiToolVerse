@@ -1,16 +1,17 @@
 {
   "slug": "prezi-ai",
-  "name": "Prezi AI",
+  "name": "Prezi",
   "url": "https://prezi.com/",
-  "tagline": "Interactive presentations with a zooming canvas, live polls and quizzes, and AI to draft them.",
-  "about": "Prezi's AI features help create dynamic, non-linear presentations with its unique zoomable canvas.",
+  "tagline": "Interactive presentation platform with live polls, quizzes and Q&A, and AI to build sessions from your slides.",
+  "about": "Prezi turns slides from PowerPoint, Google Slides, Canva or a PDF, or a description of your topic, into an interactive session. The audience joins polls, quizzes and games from their phones, and one link keeps working after the session.",
   "pros": [
-    "Zooming canvas stands out from slides.",
-    "Live polls and quizzes from phones."
+    "Live polls and quizzes from phones.",
+    "Imports your existing slides.",
+    "Zooming canvas stands out from slides."
   ],
   "cons": [
-    "Motion can distract or cause discomfort.",
-    "Different from slides; takes practice."
+    "Zooming motion can distract.",
+    "Interactive features need a paid plan."
   ],
   "capabilities": [
     "presentations"
@@ -20,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
