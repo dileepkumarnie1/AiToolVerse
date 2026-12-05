@@ -15,8 +15,7 @@
     "Requires technical understanding."
   ],
   "capabilities": [
-    "responsible-ai",
-    "research-search"
+    "responsible-ai"
   ],
   "pricing": "freemium",
   "openSource": false,

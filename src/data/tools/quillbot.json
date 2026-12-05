@@ -15,8 +15,7 @@
   ],
   "capabilities": [
     "writing",
-    "summarization",
-    "education-tutor"
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

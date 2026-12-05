@@ -15,8 +15,7 @@
     "Best for developers/researchers."
   ],
   "capabilities": [
-    "responsible-ai",
-    "research-search"
+    "responsible-ai"
   ],
   "pricing": "freemium",
   "openSource": false,

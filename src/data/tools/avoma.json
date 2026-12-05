@@ -17,9 +17,8 @@
   ],
   "capabilities": [
     "meeting-notes",
-    "chat-assistant",
-    "notes-knowledge",
-    "sales-crm"
+    "sales-crm",
+    "notes-knowledge"
   ],
   "pricing": "freemium",
   "openSource": false,

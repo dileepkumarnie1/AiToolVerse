@@ -14,7 +14,7 @@
   ],
   "capabilities": [
     "code-assistant",
-    "chat-assistant",
+    "notes-knowledge",
     "developer-api"
   ],
   "pricing": "freemium",

@@ -14,8 +14,8 @@
     "Rate limits on the free tier."
   ],
   "capabilities": [
-    "chat-assistant",
-    "developer-api"
+    "developer-api",
+    "prompt-tools"
   ],
   "pricing": "free",
   "openSource": false,

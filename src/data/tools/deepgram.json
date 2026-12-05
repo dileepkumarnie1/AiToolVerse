@@ -15,6 +15,7 @@
     "Technical setup needed"
   ],
   "capabilities": [
+    "transcription",
     "voice-tts",
     "developer-api"
   ],

@@ -14,8 +14,6 @@
   ],
   "capabilities": [
     "agents",
-    "research-search",
-    "education-tutor",
     "gaming-3d"
   ],
   "pricing": "free",

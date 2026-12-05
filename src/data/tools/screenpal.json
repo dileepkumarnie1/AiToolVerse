@@ -17,9 +17,8 @@
   ],
   "capabilities": [
     "screen-recording",
-    "education-tutor",
-    "writing",
-    "video-generation"
+    "video-editing",
+    "education-tutor"
   ],
   "pricing": "freemium",
   "openSource": false,

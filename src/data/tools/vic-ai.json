@@ -16,8 +16,7 @@
   ],
   "capabilities": [
     "finance",
-    "automation",
-    "voice-tts"
+    "automation"
   ],
   "pricing": "paid",
   "openSource": false,

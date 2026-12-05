@@ -18,7 +18,6 @@
   "capabilities": [
     "sales-crm",
     "meeting-notes",
-    "chat-assistant",
     "notes-knowledge",
     "summarization"
   ],

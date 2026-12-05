@@ -17,9 +17,9 @@
   ],
   "capabilities": [
     "meeting-notes",
-    "chat-assistant",
-    "notes-knowledge",
-    "translation"
+    "transcription",
+    "translation",
+    "notes-knowledge"
   ],
   "pricing": "freemium",
   "openSource": false,

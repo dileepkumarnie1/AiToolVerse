@@ -16,8 +16,7 @@
   ],
   "capabilities": [
     "email",
-    "automation",
-    "chat-assistant"
+    "automation"
   ],
   "pricing": "paid",
   "openSource": false,

@@ -15,12 +15,12 @@
     "Less for advanced learners."
   ],
   "capabilities": [
-    "education-tutor"
+    "language-learning"
   ],
   "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
-  "popularity": 50,
+  "popularity": 85,
   "addedAt": "2026-01-01",
   "source": "legacy"
 }

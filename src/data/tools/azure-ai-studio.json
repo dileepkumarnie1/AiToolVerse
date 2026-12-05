@@ -15,8 +15,8 @@
     "Costs can be hard to predict."
   ],
   "capabilities": [
-    "chat-assistant",
-    "developer-api"
+    "developer-api",
+    "agents"
   ],
   "pricing": "paid",
   "openSource": false,

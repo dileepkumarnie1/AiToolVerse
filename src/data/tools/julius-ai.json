@@ -15,8 +15,7 @@
     "Requires a paid plan for advanced data sources."
   ],
   "capabilities": [
-    "data-analysis",
-    "science"
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": false,

@@ -15,9 +15,8 @@
   ],
   "capabilities": [
     "code-assistant",
-    "chat-assistant",
-    "developer-api",
-    "automation"
+    "automation",
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,

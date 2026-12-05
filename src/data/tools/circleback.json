@@ -15,7 +15,6 @@
   ],
   "capabilities": [
     "meeting-notes",
-    "chat-assistant",
     "notes-knowledge",
     "summarization"
   ],

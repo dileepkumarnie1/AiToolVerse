@@ -146,6 +146,9 @@
     { "id": "education-tutor", "label": "Learning & tutoring", "category": "education", "keywords": ["education", "tutor", "study", "teaching", "course", "flashcard", "student", "e-learning"],
       "howTo": ["Tell it your level and goal.", "Ask it to quiz you instead of just explaining.", "Turn weak areas into flashcards."],
       "samplePrompt": "Teach me [topic] at a [level] level, then quiz me with 5 questions and explain mistakes." },
+    { "id": "language-learning", "label": "Language learning", "category": "education", "keywords": ["language learning", "learn a language", "pronunciation", "vocabulary", "fluency", "speaking practice"],
+      "howTo": ["Set your target language, level and a daily time you can keep.", "Practise speaking out loud, not only tapping answers.", "Review the words and mistakes it flags before each new lesson."],
+      "samplePrompt": "Role-play ordering at a café in [language] at [level] level. Correct my mistakes after each reply." },
 
     { "id": "finance", "label": "Finance & accounting", "category": "finance-legal", "keywords": ["finance", "financial", "accounting", "invoice", "tax", "crypto", "trading", "budgeting", "bookkeeping", "invest"],
       "howTo": ["Connect accounts read-only where possible.", "Use AI to categorize and spot trends.", "Verify anything that affects taxes with a professional."],
@@ -216,6 +219,6 @@
     { "id": "fashion", "label": "Fashion & style", "capabilities": ["fashion"] },
     { "id": "home", "label": "Home & interiors", "capabilities": ["interior-design"] },
     { "id": "investing", "label": "Personal finance & investing", "capabilities": ["finance"] },
-    { "id": "languages", "label": "Learning languages", "capabilities": ["translation", "education-tutor"] }
+    { "id": "languages", "label": "Learning languages", "capabilities": ["language-learning", "translation"] }
   ]
 }

@@ -13,8 +13,7 @@
     "Newer product with a smaller user base."
   ],
   "capabilities": [
-    "notes-knowledge",
-    "chat-assistant"
+    "notes-knowledge"
   ],
   "pricing": "freemium",
   "openSource": false,

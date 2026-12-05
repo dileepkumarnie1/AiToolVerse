@@ -15,8 +15,7 @@
   ],
   "capabilities": [
     "writing",
-    "marketing-seo",
-    "chat-assistant"
+    "marketing-seo"
   ],
   "pricing": "paid",
   "openSource": false,

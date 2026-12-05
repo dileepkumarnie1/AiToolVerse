@@ -17,9 +17,8 @@
   ],
   "capabilities": [
     "screen-recording",
-    "education-tutor",
-    "video-generation",
-    "avatar-video"
+    "avatar-video",
+    "video-editing"
   ],
   "pricing": "paid",
   "openSource": false,

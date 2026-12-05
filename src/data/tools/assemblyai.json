@@ -14,7 +14,7 @@
     "Long files take time to process."
   ],
   "capabilities": [
-    "voice-tts",
+    "transcription",
     "summarization",
     "developer-api"
   ],

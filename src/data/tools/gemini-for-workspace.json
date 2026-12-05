@@ -15,7 +15,9 @@
     "Feature parity varies by region."
   ],
   "capabilities": [
-    "automation",
+    "writing",
+    "email",
+    "summarization",
     "presentations"
   ],
   "pricing": "paid",

@@ -14,9 +14,10 @@
     "Some AI features need higher plans."
   ],
   "capabilities": [
-    "automation",
     "writing",
-    "email"
+    "email",
+    "summarization",
+    "automation"
   ],
   "pricing": "paid",
   "openSource": false,

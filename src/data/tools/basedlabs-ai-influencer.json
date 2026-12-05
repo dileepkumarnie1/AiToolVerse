@@ -17,7 +17,7 @@
   ],
   "capabilities": [
     "avatar-video",
-    "writing",
+    "image-generation",
     "marketing-seo"
   ],
   "pricing": "freemium",

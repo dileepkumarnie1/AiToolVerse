@@ -13,7 +13,8 @@
     "Needs an LLM to run."
   ],
   "capabilities": [
-    "research-search"
+    "data-analysis",
+    "developer-api"
   ],
   "pricing": "free",
   "openSource": true,

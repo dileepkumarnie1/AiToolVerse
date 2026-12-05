@@ -253,7 +253,7 @@
     "difficulty": "beginner",
     "timeToResult": "15 minutes a day",
     "steps": [
-      { "title": "Daily lessons", "description": "Build a streak with short structured lessons and AI explanations of mistakes.", "capability": "education-tutor", "tools": ["duolingo-max"] },
+      { "title": "Daily lessons", "description": "Build a streak with short structured lessons and AI explanations of mistakes.", "capability": "language-learning", "tools": ["duolingo-max"] },
       { "title": "Conversation practice", "description": "Role-play real situations (ordering food, small talk) and ask for corrections.", "capability": "chat-assistant", "tools": ["chatgpt", "pi"] },
       { "title": "Translate and check", "description": "Check natural phrasing for things you want to say.", "capability": "translation", "tools": ["deepl"] },
       { "title": "Train your ear", "description": "Listen to articles read aloud in your target language.", "capability": "voice-tts", "tools": ["speechify"] }

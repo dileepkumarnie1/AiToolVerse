@@ -15,7 +15,6 @@
     "Subscription required for regular use"
   ],
   "capabilities": [
-    "music-generation",
     "podcast",
     "automation"
   ],

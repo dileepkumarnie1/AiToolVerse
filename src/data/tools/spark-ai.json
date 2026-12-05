@@ -14,9 +14,8 @@
   ],
   "capabilities": [
     "email",
-    "chat-assistant",
     "writing",
-    "automation"
+    "meeting-notes"
   ],
   "pricing": "freemium",
   "openSource": false,

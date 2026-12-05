@@ -14,9 +14,8 @@
   ],
   "capabilities": [
     "data-analysis",
-    "summarization",
-    "science",
-    "automation"
+    "automation",
+    "summarization"
   ],
   "pricing": "freemium",
   "openSource": false,

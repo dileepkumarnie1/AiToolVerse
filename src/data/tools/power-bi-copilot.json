@@ -15,9 +15,7 @@
     "Best for MSFT shops."
   ],
   "capabilities": [
-    "data-analysis",
-    "code-assistant",
-    "science"
+    "data-analysis"
   ],
   "pricing": "paid",
   "openSource": false,

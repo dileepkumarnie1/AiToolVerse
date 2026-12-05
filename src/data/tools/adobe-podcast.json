@@ -15,9 +15,7 @@
     "Part of Adobe's ecosystem, which may encourage paid subscriptions."
   ],
   "capabilities": [
-    "music-generation",
-    "podcast",
-    "voice-tts"
+    "podcast"
   ],
   "pricing": "free",
   "openSource": false,
