@@ -2,17 +2,16 @@
   "slug": "deepgram",
   "name": "Deepgram",
   "url": "https://deepgram.com/",
-  "tagline": "Advanced speech-to-text API with real-time transcription.",
-  "about": "Deepgram provides highly accurate speech recognition APIs built on deep learning. Offers real-time and batch transcription with speaker diarization and custom model training.",
+  "tagline": "Voice AI APIs for speech-to-text, text-to-speech and real-time voice agents.",
+  "about": "Deepgram provides speech recognition for live and recorded audio, text-to-speech and a voice agent API, used by contact centres, healthcare companies and other businesses.",
   "pros": [
-    "High accuracy",
-    "Real-time processing",
-    "Custom model training"
+    "Fast, accurate real-time transcription.",
+    "Speech-to-text, text-to-speech and voice agents from one provider.",
+    "Many languages and dialects."
   ],
   "cons": [
-    "Requires API integration",
-    "Usage-based pricing",
-    "Technical setup needed"
+    "Needs development work to integrate.",
+    "Usage-based pricing grows with volume."
   ],
   "capabilities": [
     "transcription",
@@ -24,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

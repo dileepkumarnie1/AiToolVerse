@@ -2,17 +2,16 @@
   "slug": "gemini-for-workspace",
   "name": "Gemini for Workspace",
   "url": "https://workspace.google.com/solutions/ai/",
-  "tagline": "Generative AI inside Google Docs, Sheets, Slides, and Gmail.",
-  "about": "Write, analyze, and visualize with AI in Google Workspace apps.",
+  "tagline": "Google's Gemini AI built into Gmail, Docs, Sheets, Slides and Meet.",
+  "about": "Gemini helps you write, summarise, analyse and create inside Google Workspace apps, and comes with business Workspace plans.",
   "pros": [
-    "Native Workspace UX.",
-    "Good for teams on Google.",
-    "Strong collaboration."
+    "Works inside the Google apps teams already use.",
+    "Can draw on your Drive and Gmail content.",
+    "Admin controls for organisations."
   ],
   "cons": [
-    "Paid add‑on.",
-    "Admin setup.",
-    "Feature parity varies by region."
+    "Needs a paid Workspace plan.",
+    "Features vary by plan and region."
   ],
   "capabilities": [
     "writing",

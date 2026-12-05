@@ -1,7 +1,7 @@
 {
   "slug": "jan",
   "name": "Jan",
-  "url": "https://jan.ai/",
+  "url": "https://www.jan.ai/",
   "tagline": "Open-source ChatGPT alternative that runs AI models on your computer or connects to cloud models.",
   "about": "Jan is a desktop app for Windows, macOS and Linux. Download open models to run offline, or add API keys for GPT, Claude and others, all in one chat interface.",
   "pros": [
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

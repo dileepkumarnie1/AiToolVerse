@@ -3,7 +3,7 @@
   "name": "Iris.ai",
   "url": "https://iris.ai/",
   "tagline": "Controls and measures how AI models answer in regulated, expert domains such as R&D and science.",
-  "about": "Iris.ai provides an AI workspace for researchers to explore connections in literature and analyze large document collections.",
+  "about": "Iris.ai controls which sources an AI model reads and measures each step of how it answers, for regulated, expert fields such as R&D. Its products include RSpace for complex research work.",
   "pros": [
     "Controls which sources a model reads.",
     "Measures each step of an answer."
@@ -19,5 +19,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

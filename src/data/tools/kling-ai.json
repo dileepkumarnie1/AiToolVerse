@@ -2,17 +2,16 @@
   "slug": "kling-ai",
   "name": "Kling AI",
   "url": "https://kling.ai/",
-  "tagline": "Chinese AI video generator with impressive motion and physics understanding.",
-  "about": "Kling AI from Kuaishou generates videos with impressive understanding of motion and physics.",
+  "tagline": "Kuaishou's AI video and image generator, with native 4K video, motion control and avatars.",
+  "about": "Kling generates videos from text, images and reference clips, with editing, motion control and lip-synced avatars, plus an image generator. It is available on the web, in apps and by API.",
   "pros": [
-    "Good motion",
-    "Long videos",
-    "Impressive quality"
+    "Strong motion and physics.",
+    "Native 4K video on the latest model.",
+    "Free credits to try it."
   ],
   "cons": [
-    "Chinese platform",
-    "Access limitations",
-    "Waitlist possible"
+    "Generations can be slow at busy times.",
+    "High-quality video uses credits quickly."
   ],
   "capabilities": [
     "video-generation"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

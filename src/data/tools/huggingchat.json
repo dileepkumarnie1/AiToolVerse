@@ -2,25 +2,24 @@
   "slug": "huggingchat",
   "name": "HuggingChat",
   "url": "https://huggingface.co/chat/",
-  "tagline": "Free and open-source AI chat interface powered by the best open models from Hugging Face.",
-  "about": "HuggingChat provides a free ChatGPT alternative using open-source models like Llama, Falcon, and other community models.",
+  "tagline": "Free chat app from Hugging Face for talking to open-source AI models.",
+  "about": "HuggingChat picks a suitable open model for each request, or lets you choose from about 100 models, and adds an ML Intern mode for machine-learning work.",
   "pros": [
-    "Completely free",
-    "Multiple model options",
-    "Open source"
+    "A choice of many open models.",
+    "Open source."
   ],
   "cons": [
-    "Variable quality",
-    "Less consistent",
-    "Limited features"
+    "Answers vary by model.",
+    "Fewer features than leading paid assistants."
   ],
   "capabilities": [
     "chat-assistant"
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

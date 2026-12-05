@@ -670,6 +670,16 @@
 /tools/compass-ai /best/real-estate/ 301
 /tools/compass-ai/ /best/real-estate/ 301
 
+# Removed in the batch 3 re-check (duplicates, end-of-life or library repos)
+/tools/deepseek-coder                   /tools/deepseek-chat/                         301
+/tools/deepseek-coder/                  /tools/deepseek-chat/                         301
+/tools/flowise                          /best/agents/                                 301
+/tools/flowise/                         /best/agents/                                 301
+/tools/google-gemini-for-gmail          /tools/gemini-for-workspace/                  301
+/tools/google-gemini-for-gmail/         /tools/gemini-for-workspace/                  301
+/tools/hugginggpt                       /best/agents/                                 301
+/tools/hugginggpt/                      /best/agents/                                 301
+
 # Wildcard rules stay at the very end. Cloudflare counts every rule after the first wildcard as
 # "dynamic" and allows only 100 of those, so new redirects go above this block.
 # Anything else under the old sections

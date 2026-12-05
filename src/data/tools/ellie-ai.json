@@ -3,7 +3,7 @@
   "name": "Ellie",
   "url": "https://ellieai.com/",
   "tagline": "Drafts email replies in your own voice in Gmail or Outlook, ready for you to review and send.",
-  "about": "Ellie connects to Gmail or Outlook, learns how you write and prepares draft replies to your incoming email, including overnight. It also has an Outlook desktop add-in.",
+  "about": "Ellie connects to Gmail or Outlook, learns how you write and drafts replies to incoming email, including overnight. Newer products write help-centre docs from your code and answer customer support questions.",
   "pros": [
     "Drafts sound like you.",
     "Works in Gmail and Outlook."
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

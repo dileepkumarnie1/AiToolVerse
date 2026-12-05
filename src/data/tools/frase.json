@@ -2,17 +2,16 @@
   "slug": "frase",
   "name": "Frase",
   "url": "https://www.frase.io/",
-  "tagline": "Topic research and SEO briefs with content optimization.",
-  "about": "Research SERPs, create outlines, and optimize content for target keywords.",
+  "tagline": "SEO and AI-search content platform: research, write and optimise pages that rank on Google and get cited by AI.",
+  "about": "Frase researches topics, writes and optimises content in your brand voice, tracks how often AI answers cite you and audits your site.",
   "pros": [
-    "Solid briefs.",
-    "On‑page guidance.",
-    "Integrations."
+    "Research, writing and optimisation in one tool.",
+    "Tracks visibility in AI answers.",
+    "Brand voice settings."
   ],
   "cons": [
-    "Subscription cost.",
-    "Template learning curve.",
-    "SERP volatility impacts suggestions."
+    "Paid plans after a trial.",
+    "Many features to learn."
   ],
   "capabilities": [
     "marketing-seo",
@@ -24,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

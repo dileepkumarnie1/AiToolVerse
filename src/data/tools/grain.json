@@ -2,17 +2,16 @@
   "slug": "grain",
   "name": "Grain",
   "url": "https://grain.com/",
-  "tagline": "AI meeting recorder with highlights, clips, and searchable transcripts.",
-  "about": "Grain records meetings with AI-powered highlights and shareable clips.",
+  "tagline": "AI notetaker that records meetings and sends summaries, insights and coaching to your team and AI tools.",
+  "about": "Grain records and transcribes meetings, writes summaries and account insights, suggests coaching, and passes meeting context to Claude, ChatGPT and other AI tools.",
   "pros": [
-    "Highlight clips",
-    "Easy sharing",
-    "Searchable"
+    "Summaries and coaching suggestions after each call.",
+    "Sends meeting context to your AI tools and CRM.",
+    "Free plan available."
   ],
   "cons": [
-    "Subscription",
-    "Recording consent needed",
-    "Storage limits"
+    "Recording calls needs participants' consent.",
+    "Advanced features need a paid plan."
   ],
   "capabilities": [
     "meeting-notes",
@@ -24,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,26 +2,26 @@
   "slug": "langfuse",
   "name": "Langfuse",
   "url": "https://langfuse.com/",
-  "tagline": "LLM observability with traces, evals, and analytics.",
-  "about": "Monitor LLM app performance and quality with structured tracing and evaluations.",
+  "tagline": "Open-source observability and evaluation for LLM apps and agents.",
+  "about": "Langfuse traces every prompt, tool call, latency and cost in LLM apps and agents, and adds evaluations, prompt management and an AI gateway. It is open source and has joined ClickHouse.",
   "pros": [
-    "Rich tracing.",
-    "OSS + Cloud.",
-    "Good dashboards."
+    "Detailed traces of every call.",
+    "Open source, with a cloud version.",
+    "Evaluations and prompt management included."
   ],
   "cons": [
-    "Setup effort.",
-    "Data modeling choices.",
-    "Adds infra."
+    "Needs instrumentation in your code.",
+    "Self-hosting adds infrastructure to run."
   ],
   "capabilities": [
     "developer-api",
     "prompt-tools"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

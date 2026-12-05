@@ -1,19 +1,17 @@
 {
   "slug": "hootsuite-insights",
-  "name": "Hootsuite Insights",
+  "name": "Hootsuite",
   "url": "https://www.hootsuite.com/",
-  "tagline": "Enterprise social media management with AI analytics, content suggestions, and multi-account scheduling.",
-  "about": "Hootsuite is a leading enterprise social media management platform with AI-powered analytics, content suggestions, and robust multi-account scheduling. It's ideal for agencies and large teams managing multiple brands.",
+  "tagline": "Social media management suite for scheduling, inbox, analytics and listening, with built-in AI.",
+  "about": "Hootsuite brings content planning and publishing, a social inbox, analytics, social listening and employee advocacy into one suite, with AI that helps write and analyse.",
   "pros": [
-    "Comprehensive enterprise features",
-    "Multi-account management",
-    "Deep analytics",
-    "Team collaboration"
+    "Publishing, inbox and listening in one place.",
+    "Manages many accounts and brands.",
+    "Team and approval features."
   ],
   "cons": [
-    "Expensive for small teams",
-    "Complex interface",
-    "AI features limited compared to specialists"
+    "Expensive for small teams.",
+    "The large suite takes time to learn."
   ],
   "capabilities": [
     "social-media",
@@ -25,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

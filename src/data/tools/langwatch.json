@@ -3,7 +3,7 @@
   "name": "LangWatch",
   "url": "https://langwatch.ai/",
   "tagline": "Open-source LLMOps platform for tracing, evaluating and monitoring AI apps and agents.",
-  "about": "The open LLM Ops platform - Traces, Analytics, Evaluations, Datasets and Prompt Optimization ✨",
+  "about": "LangWatch traces LLM calls, runs evaluations and simulated user scenarios against agents, red-teams them and governs model use across a company. It is open source, with a cloud version.",
   "pros": [
     "Traces every LLM call.",
     "Evaluations and datasets for testing changes.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

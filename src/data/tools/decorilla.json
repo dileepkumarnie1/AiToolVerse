@@ -2,26 +2,26 @@
   "slug": "decorilla",
   "name": "Decorilla",
   "url": "https://www.decorilla.com/",
-  "tagline": "Online interior design service combining AI with professional designers.",
-  "about": "Decorilla matches clients with interior designers who use AI tools to create personalized room designs.",
+  "tagline": "Online interior design service: two designers send concepts, then you get a 3D room design and shopping list.",
+  "about": "Decorilla matches you with interior designers who each propose a concept for your room. The one you choose is developed into realistic 3D views, a floor plan and a shopping list with furniture discounts.",
   "pros": [
-    "Human designers",
-    "Full room design",
-    "Shopping lists"
+    "Concepts from two professional designers.",
+    "Realistic 3D views of your room.",
+    "Shopping list with furniture discounts."
   ],
   "cons": [
-    "Service pricing",
-    "Turnaround time",
-    "Limited revisions"
+    "Priced per room, so it costs more than design apps.",
+    "Takes days, not minutes."
   ],
   "capabilities": [
     "interior-design",
     "graphic-design"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

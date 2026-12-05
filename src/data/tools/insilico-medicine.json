@@ -2,26 +2,26 @@
   "slug": "insilico-medicine",
   "name": "Insilico Medicine",
   "url": "https://insilico.com/",
-  "tagline": "AI platform for drug discovery and aging research acceleration.",
-  "about": "Insilico Medicine uses AI to accelerate drug discovery, from target identification to clinical trials.",
+  "tagline": "Drug discovery company whose Pharma.ai software finds targets, designs molecules and predicts trial outcomes.",
+  "about": "Insilico Medicine uses its own AI suite, Pharma.ai, including PandaOmics for target discovery and Chemistry42 for molecule design, and runs its own drug pipeline. It sells the software to pharma and research groups.",
   "pros": [
-    "End-to-end platform",
-    "Multiple therapeutic areas",
-    "Research partnerships"
+    "Covers target discovery through to trial prediction.",
+    "Used on its own drug programmes.",
+    "Specialist models such as ADMET prediction."
   ],
   "cons": [
-    "Enterprise/pharma only",
-    "Long development cycles",
-    "Complex domain"
+    "Sold to pharma and research organisations.",
+    "Needs scientific expertise."
   ],
   "capabilities": [
     "science",
     "research-search"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

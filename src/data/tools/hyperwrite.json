@@ -2,17 +2,16 @@
   "slug": "hyperwrite",
   "name": "Hyperwrite",
   "url": "https://www.hyperwriteai.com/",
-  "tagline": "AI writing assistant with browser extension for real-time writing help anywhere online.",
-  "about": "Hyperwrite provides AI writing assistance directly in your browser, helping with emails, documents, and any text field online.",
+  "tagline": "AI writing assistant with autocomplete, research and rewriting, in a document editor and Chrome extension.",
+  "about": "HyperWrite suggests text as you type, researches with web search and citations, and rewrites or edits drafts, in its own editor or on any website through the Chrome extension.",
   "pros": [
-    "Works everywhere online",
-    "Browser extension",
-    "Real-time suggestions"
+    "Works on any website through the extension.",
+    "Writing suggestions with web citations.",
+    "Free plan to start."
   ],
   "cons": [
-    "Requires internet",
-    "Privacy considerations",
-    "Variable quality"
+    "Needs access to what you type on websites.",
+    "Suggestions need editing for tone and accuracy."
   ],
   "capabilities": [
     "writing",
@@ -24,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

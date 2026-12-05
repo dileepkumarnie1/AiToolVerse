@@ -2,18 +2,16 @@
   "slug": "fillout",
   "name": "Fillout",
   "url": "https://www.fillout.com/",
-  "tagline": "Modern form builder with AI features and powerful integrations",
-  "about": "Fillout is a modern, powerful form builder with AI capabilities, scheduling features, and seamless integrations for collecting information and payments.",
+  "tagline": "Form builder for forms, surveys and quizzes, with AI form creation, scheduling, payments and signatures.",
+  "about": "Fillout builds forms from a description or by drag and drop, and sends responses where you need them through 50+ integrations. It also handles scheduling, payments, PDFs and e-signatures.",
   "pros": [
-    "Modern, clean interface",
-    "Generous free tier (unlimited forms)",
-    "Scheduling and payment features",
-    "Good integrations"
+    "Describe a form and it builds it.",
+    "Generous free plan.",
+    "Scheduling, payments and signatures built in."
   ],
   "cons": [
-    "Newer platform with evolving features",
-    "Smaller community than established competitors",
-    "Some advanced features coming soon"
+    "Advanced features need a paid plan.",
+    "Smaller community than older form builders."
   ],
   "capabilities": [
     "forms-surveys"
@@ -23,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

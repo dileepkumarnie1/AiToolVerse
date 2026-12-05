@@ -3,7 +3,7 @@
   "name": "Kensho",
   "url": "https://www.kensho.com/",
   "tagline": "S&P Global’s AI unit: tools for extracting and searching financial documents and data.",
-  "about": "Kensho (S&P Global) provides AI-driven financial modeling, analytics, and automated report generation for finance professionals.",
+  "about": "Kensho, part of S&P Global, provides document extraction, transcription and data retrieval tools that make S&P Global's financial data usable by AI agents and LLM apps.",
   "pros": [
     "Built on S&P Global’s financial data.",
     "Transcription and document extraction for finance."
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "HireVue",
   "url": "https://www.hirevue.com/",
   "tagline": "Video interviewing, assessments and interview scheduling for large-scale hiring.",
-  "about": "HireVue is an AI-powered platform for video interviewing and candidate assessments. It analyzes candidate responses, tone, and engagement to assess fit, automatically scores interviews, and streamlines communication, helping reduce bias and save recruiter time.",
+  "about": "HireVue runs video interviews, assessments and interview scheduling for large employers, and adds an AI interviewer and tools to catch cheating and fraud.",
   "pros": [
     "Candidates record interviews on their own time.",
     "Assessments and scheduling in one platform.",
@@ -22,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

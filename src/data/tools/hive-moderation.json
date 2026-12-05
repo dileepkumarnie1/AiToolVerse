@@ -3,7 +3,7 @@
   "name": "Hive Moderation",
   "url": "https://hivemoderation.com/",
   "tagline": "Automated moderation of images, video, text and audio for platforms, with a moderator dashboard.",
-  "about": "Hive provides AI moderation across all content types with high accuracy for platforms and enterprises.",
+  "about": "Hive moderates images, video, text and audio through one API, detects AI-generated content and deepfakes, and has a dashboard for human reviewers. The company is now called Deploy.",
   "pros": [
     "One API for many content types.",
     "Detects AI-generated images and deepfakes.",
@@ -22,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

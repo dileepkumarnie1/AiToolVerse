@@ -2,26 +2,25 @@
   "slug": "kagi",
   "name": "Kagi",
   "url": "https://kagi.com/",
-  "tagline": "Premium search engine with AI features and no ads or tracking.",
-  "about": "Kagi is a premium, ad-free search engine with AI features like quick answers and personalized ranking.",
+  "tagline": "Paid, ad-free search engine that re-ranks results and adds AI summaries and an assistant.",
+  "about": "Kagi pulls results from several search engines, filters out spam and re-ranks them without ads or tracking. It adds quick AI answers, summaries and an assistant, alongside its own translate, maps and news tools.",
   "pros": [
-    "No ads",
-    "Privacy-focused",
-    "Quality results"
+    "No ads or tracking.",
+    "Customise rankings and block sites.",
+    "AI answers with sources."
   ],
   "cons": [
-    "Paid subscription",
-    "Less indexed content",
-    "Smaller community"
+    "Needs a paid subscription after a free trial.",
+    "A much smaller company than the major search engines."
   ],
   "capabilities": [
-    "research-search",
-    "marketing-seo"
+    "research-search"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

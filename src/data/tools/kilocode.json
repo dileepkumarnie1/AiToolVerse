@@ -2,8 +2,8 @@
   "slug": "kilocode",
   "name": "Kilo Code",
   "url": "https://kilo.ai/",
-  "tagline": "Open-source AI coding agent for VS Code and JetBrains that plans, writes and fixes code.",
-  "about": "Kilo Code is an agent that edits files, runs terminal commands and works in modes such as architect and debug. It builds on ideas from Cline and Roo Code and works with many model providers.",
+  "tagline": "Open-source AI coding agent for VS Code, JetBrains, the terminal and desktop, with 500+ models.",
+  "about": "Kilo edits files, runs commands and works in modes such as architect and debug. It works with 500+ models at provider prices, your own keys or local models, in the IDE, the command line, a desktop app or the cloud.",
   "pros": [
     "Works with hundreds of models, or your own keys.",
     "Modes for planning, coding and debugging.",
@@ -17,10 +17,11 @@
     "code-assistant",
     "agents"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

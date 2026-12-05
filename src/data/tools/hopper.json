@@ -2,17 +2,16 @@
   "slug": "hopper",
   "name": "Hopper",
   "url": "https://www.hopper.com/",
-  "tagline": "AI travel app that predicts prices and tells you when to buy flights and hotels.",
-  "about": "Hopper uses AI to analyze billions of prices daily and predict when travel costs will be lowest, saving users up to 40% on flights.",
+  "tagline": "Travel booking app for hotels, homes, flights and car rentals, known for its price predictions.",
+  "about": "Hopper lets you book stays, flights and cars, predicts whether prices will rise or fall, and offers extras such as a price freeze.",
   "pros": [
-    "Accurate price predictions",
-    "Price freeze feature",
-    "Easy mobile experience"
+    "Price predictions for flights and stays.",
+    "Price freeze and other booking options.",
+    "Hotels, flights and cars in one app."
   ],
   "cons": [
-    "Mobile app only",
-    "Limited to flights/hotels",
-    "Cancellation policies can be strict"
+    "Paid extras can raise the total price.",
+    "Some rates have strict cancellation rules."
   ],
   "capabilities": [
     "travel"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

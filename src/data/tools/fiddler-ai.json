@@ -2,25 +2,25 @@
   "slug": "fiddler-ai",
   "name": "Fiddler AI",
   "url": "https://www.fiddler.ai/",
-  "tagline": "A platform for monitoring, explaining, and analyzing AI models in production.",
-  "about": "Fiddler is an enterprise-grade Model Performance Management (MPM) platform. It helps organizations gain visibility into their production AI systems, explaining why models make certain predictions, detecting bias, and monitoring for performance drift.",
+  "tagline": "Platform for evaluating, monitoring and governing AI agents and machine-learning models in production.",
+  "about": "Fiddler gives enterprises evaluations, observability and guardrails for AI agents, plus monitoring and explainability for traditional ML models, with governance and compliance reporting.",
   "pros": [
-    "Provides crucial explainability for 'black box' models.",
-    "Helps ensure fairness and compliance.",
-    "Monitors model performance in real-time."
+    "Covers both AI agents and predictive models.",
+    "Fast guardrails for enforcing policies.",
+    "Explains individual model predictions."
   ],
   "cons": [
-    "Aimed at large enterprises with models in production.",
-    "Can be complex and expensive to implement.",
-    "Focuses on post-deployment, not the initial model training."
+    "Aimed at large enterprises.",
+    "Complex and costly to implement."
   ],
   "capabilities": [
     "responsible-ai"
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

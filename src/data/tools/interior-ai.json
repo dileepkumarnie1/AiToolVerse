@@ -3,7 +3,7 @@
   "name": "Interior AI",
   "url": "https://interiorai.com/",
   "tagline": "Redesigns a room from a photo in a chosen style, and virtually stages empty rooms for listings.",
-  "about": "Interior AI transforms photos of your rooms into new designs with different styles, furniture, and decorations using AI.",
+  "about": "Interior AI redesigns photos of rooms, exteriors and gardens in a chosen style, turns sketches and SketchUp files into realistic renders, and virtually stages empty homes for listings.",
   "pros": [
     "Instant restyling of real room photos.",
     "Virtual staging for property listings."
@@ -18,8 +18,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "intermediate",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

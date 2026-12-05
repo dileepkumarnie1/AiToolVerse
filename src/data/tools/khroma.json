@@ -2,17 +2,15 @@
   "slug": "khroma",
   "name": "Khroma",
   "url": "https://www.khroma.co/",
-  "tagline": "An AI color tool that learns your preferences to generate limitless palettes.",
-  "about": "Khroma is an AI color palette generator. You start by choosing a set of 50 colors you like, and it uses that data to train a neural network that can generate thousands of color combinations tailored to your personal style.",
+  "tagline": "Colour palette generator that learns the colours you like and suggests combinations for you.",
+  "about": "Khroma asks you to pick colours you like, trains an algorithm in your browser, then generates palettes you can view as type, gradients or images, search and save.",
   "pros": [
-    "Creates personalized color palettes based on your taste.",
-    "Generates an infinite number of combinations.",
-    "Completely free to use."
+    "Palettes tailored to your taste.",
+    "Search and save combinations."
   ],
   "cons": [
-    "The initial training process can be time-consuming.",
-    "The interface can be overwhelming with so many options.",
-    "The AI's understanding of 'good' color combinations is subjective."
+    "Choosing the starting colours takes a few minutes.",
+    "Suggestions can feel repetitive."
   ],
   "capabilities": [
     "graphic-design"
@@ -22,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

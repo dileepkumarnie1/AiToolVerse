@@ -2,8 +2,8 @@
   "slug": "datarobot",
   "name": "DataRobot",
   "url": "https://www.datarobot.com/",
-  "tagline": "Enterprise platform for building, deploying and monitoring machine-learning and generative AI apps.",
-  "about": "DataRobot provides an end-to-end platform for building, deploying, and maintaining AI models with automated machine learning.",
+  "tagline": "Enterprise platform for building, running and governing AI agents and machine-learning models.",
+  "about": "DataRobot is an enterprise platform for building, deploying and governing AI agents and machine-learning models, with ready-made agents for functions such as finance and supply chain.",
   "pros": [
     "AutoML builds and compares many models for you.",
     "Deployment and monitoring included.",
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

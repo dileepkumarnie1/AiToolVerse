@@ -1,7 +1,7 @@
 {
   "slug": "gpt4all",
   "name": "GPT4All",
-  "url": "https://nomic.ai/gpt4all",
+  "url": "https://www.nomic.ai/gpt4all",
   "tagline": "Free desktop app from Nomic for running open AI models privately on your own computer.",
   "about": "GPT4All downloads open models and runs them locally on Windows, macOS and Linux, with no internet needed. It can also chat with your local documents.",
   "pros": [
@@ -18,8 +18,9 @@
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
