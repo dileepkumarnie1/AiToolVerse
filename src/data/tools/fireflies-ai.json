@@ -2,18 +2,16 @@
   "slug": "fireflies-ai",
   "name": "Fireflies.ai",
   "url": "https://fireflies.ai/",
-  "tagline": "Advanced AI notetaker with conversation analysis, speaker insights, and deep search capabilities.",
-  "about": "Fireflies.ai goes beyond basic transcription to provide conversation analysis, speaker sentiment tracking, talk time metrics, and powerful search capabilities. It's ideal for power users and teams needing actionable insights from their meetings.",
+  "tagline": "Meeting assistant that records, transcribes and summarises calls on Zoom, Google Meet, Teams and more.",
+  "about": "Fireflies joins your meetings to record, transcribe and summarise them, then lets you search and analyse past calls. Its assistant also works across your email, messages and tasks.",
   "pros": [
-    "Deep conversation analytics and insights",
-    "Speaker sentiment and talk time tracking",
-    "Powerful search across all meetings",
-    "Strong CRM and workflow integrations"
+    "Works with most video-call platforms.",
+    "Search and analytics across past meetings.",
+    "Connects to CRMs and work tools."
   ],
   "cons": [
-    "Can be complex for simple use cases",
-    "Some features require configuration",
-    "Higher learning curve than simpler tools"
+    "A bot joins your calls.",
+    "More features than you need for simple note-taking."
   ],
   "capabilities": [
     "meeting-notes",
@@ -27,5 +25,6 @@
   "skillLevel": "intermediate",
   "popularity": 99,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

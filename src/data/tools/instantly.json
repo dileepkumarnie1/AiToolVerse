@@ -3,7 +3,7 @@
   "name": "Instantly",
   "url": "https://instantly.ai/",
   "tagline": "Cold-email outreach software with a lead database, deliverability tools and AI-written sequences.",
-  "about": "Instantly sends and manages outbound email campaigns. It includes inbox warm-up, a B2B lead database and one inbox for replies.",
+  "about": "Instantly sends and manages outbound email campaigns. It includes inbox warm-up, a B2B lead database, one inbox for replies, and AI agents that find leads and handle replies.",
   "pros": [
     "Automatic inbox warm-up to protect deliverability.",
     "Built-in B2B lead database.",
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 75,
   "addedAt": "2026-11-13",
+  "reviewedAt": "2026-12-05",
   "source": "manual"
 }

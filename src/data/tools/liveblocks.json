@@ -2,8 +2,8 @@
   "slug": "liveblocks",
   "name": "Liveblocks",
   "url": "https://liveblocks.io/",
-  "tagline": "Ready-made collaboration features for apps: comments, multiplayer editing and AI copilots.",
-  "about": "Liveblocks provides APIs and components that add real-time collaboration to an app, such as comments, notifications, multiplayer editing and AI copilots.",
+  "tagline": "Real-time sync, comments and notifications for apps where people and AI agents work together.",
+  "about": "Liveblocks provides APIs, components and a sync engine that add collaboration to an app: multiplayer editing, comments, notifications and AI agents working on the same shared data.",
   "pros": [
     "Drop-in comments, presence and live editing.",
     "Works with React and common editors."
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 58,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

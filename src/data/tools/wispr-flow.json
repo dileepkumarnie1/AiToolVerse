@@ -3,7 +3,7 @@
   "name": "Wispr Flow",
   "url": "https://wisprflow.ai/",
   "tagline": "Voice dictation that works in any app and tidies what you say into clear writing.",
-  "about": "Wispr Flow turns speech into polished text wherever you can type. It removes filler words and fixes punctuation as you speak.",
+  "about": "Wispr Flow turns speech into polished text wherever you can type. It removes filler words and fixes punctuation as you speak, and also has a notetaker for meetings.",
   "pros": [
     "Works in any text box on Mac, Windows, iPhone and Android.",
     "Removes filler words and fixes punctuation.",
@@ -22,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 80,
   "addedAt": "2026-11-13",
+  "reviewedAt": "2026-12-05",
   "source": "manual"
 }

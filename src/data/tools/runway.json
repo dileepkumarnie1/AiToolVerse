@@ -2,17 +2,16 @@
   "slug": "runway",
   "name": "Runway",
   "url": "https://runway.com/",
-  "tagline": "Video generation and editing suite: text-to-video, image-to-video and editing tools.",
-  "about": "Runway is a comprehensive platform offering a wide array of AI magic tools for video, including text-to-video generation, video-to-video style transfer, automatic background removal (rotoscoping), and much more.",
+  "tagline": "AI video generation and editing tools for creators, studios and brands.",
+  "about": "Runway generates video from text, images and reference clips with its own models, and has editing tools for changing and extending footage. It runs in the browser and on iOS and Android.",
   "pros": [
-    "Massive suite of powerful AI video tools.",
-    "Web-based and relatively easy to use.",
-    "Offers a free tier to experiment with features."
+    "Its own video models with control over camera and motion.",
+    "Editing tools alongside generation.",
+    "Web and mobile apps."
   ],
   "cons": [
-    "Video generation can be slow and is credit-intensive.",
-    "Free tier has significant limitations (e.g., watermarks, lower resolution).",
-    "Can be expensive for heavy users."
+    "Video generation uses credits quickly.",
+    "The free plan has only a small number of credits."
   ],
   "capabilities": [
     "video-generation",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

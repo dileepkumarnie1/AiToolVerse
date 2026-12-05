@@ -1,9 +1,9 @@
 {
   "slug": "langgraph",
   "name": "LangGraph",
-  "url": "https://langchain-ai.github.io/langgraph/",
-  "tagline": "Graph-based agent orchestration framework for building multi-step AI workflows.",
-  "about": "LangGraph is designed for reliable agent control flow, state, and branching execution.",
+  "url": "https://www.langchain.com/langgraph",
+  "tagline": "Open-source framework for building AI agents as graphs of steps, with fine control over state and flow.",
+  "about": "LangGraph is LangChain's low-level framework for agents. You define each step, branch and piece of state yourself, with persistence and human review built in. It is available for Python and JavaScript.",
   "pros": [
     "Fine control over agent steps and state.",
     "Human-in-the-loop and persistence built in.",
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

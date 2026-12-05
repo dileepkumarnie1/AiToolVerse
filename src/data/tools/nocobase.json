@@ -2,8 +2,8 @@
   "slug": "nocobase",
   "name": "NocoBase",
   "url": "https://www.nocobase.com/",
-  "tagline": "Open-source no-code and low-code platform for building internal business apps.",
-  "about": "NocoBase is an open-source platform for building internal tools and business apps. You define data models, pages and workflows visually, and extend it with plugins.",
+  "tagline": "Open-source platform for building internal business apps with no-code tools and AI agents.",
+  "about": "NocoBase is an open-source platform for building business systems such as CRMs and asset trackers. You define data models, pages and workflows visually, AI agents can write and run parts of the work, and plugins extend it with code.",
   "pros": [
     "Open source and self-hostable.",
     "Data models, permissions and workflows without code.",
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 60,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

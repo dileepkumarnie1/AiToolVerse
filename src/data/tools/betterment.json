@@ -3,16 +3,15 @@
   "name": "Betterment",
   "url": "https://www.betterment.com/",
   "tagline": "Robo-advisor that builds and rebalances a portfolio around your goals.",
-  "about": "Betterment offers AI-driven investment management with goal-based planning, tax optimization, and optional human advice.",
+  "about": "Betterment builds and manages a diversified portfolio for your goals, with retirement accounts, tax-saving features and the option to work with an advisor.",
   "pros": [
-    "Goal-based investing",
-    "Tax optimization",
-    "Human advisor option"
+    "Builds and rebalances a diversified portfolio for you.",
+    "Goal buckets and tax-saving features.",
+    "Option to work with a human advisor."
   ],
   "cons": [
-    "Annual management fee.",
-    "US only.",
-    "Limited investment options."
+    "Charges an annual management fee.",
+    "Less hands-on control than a regular brokerage."
   ],
   "capabilities": [
     "finance"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 66,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

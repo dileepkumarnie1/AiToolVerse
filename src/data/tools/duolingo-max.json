@@ -2,17 +2,16 @@
   "slug": "duolingo-max",
   "name": "Duolingo Max",
   "url": "https://www.duolingo.com/",
-  "tagline": "Premium AI tutor features in Duolingo (explain my answer, roleplay).",
-  "about": "Enhanced language learning with conversational practice and granular feedback.",
+  "tagline": "Duolingo's paid tier with AI features such as explanations of your answers and role-play conversations.",
+  "about": "Duolingo Max adds AI features to Duolingo's language lessons, including explanations of your mistakes and conversation practice with characters.",
   "pros": [
-    "Engaging.",
-    "Mobile first.",
-    "Granular explanations."
+    "Game-like lessons that build a daily habit.",
+    "AI explains why an answer was wrong.",
+    "Role-play conversation practice."
   ],
   "cons": [
-    "Premium tier.",
-    "Language availability varies.",
-    "Less for advanced learners."
+    "Costs more than Duolingo's standard paid plan.",
+    "Less useful for advanced learners."
   ],
   "capabilities": [
     "language-learning"

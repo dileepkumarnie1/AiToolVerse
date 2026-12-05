@@ -3,7 +3,7 @@
   "name": "Wealthfront",
   "url": "https://www.wealthfront.com/",
   "tagline": "Automated investing and high-interest cash account, with tax-loss harvesting.",
-  "about": "Wealthfront uses AI for automated portfolio management, tax-loss harvesting, and personalized financial planning.",
+  "about": "Wealthfront offers automated portfolios of stocks, bonds and ETFs, tax-loss harvesting and a high-yield cash account with no account fees.",
   "pros": [
     "Low-fee automated portfolios.",
     "Tax-loss harvesting.",
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 66,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

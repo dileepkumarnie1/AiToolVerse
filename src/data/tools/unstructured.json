@@ -2,8 +2,8 @@
   "slug": "unstructured",
   "name": "Unstructured",
   "url": "https://unstructured.io/",
-  "tagline": "Tools for parsing and preparing documents for RAG and LLM applications.",
-  "about": "Unstructured converts PDFs, HTML, docs, and more into structured content for retrieval.",
+  "tagline": "Turns PDFs, scans, spreadsheets and other documents into structured data for RAG and AI agents.",
+  "about": "Unstructured parses more than 65 file types, including tables, forms, scans, audio and video, into clean data for retrieval. It offers an API and MCP server, ETL pipelines and an open-source library.",
   "pros": [
     "Handles many file types, including PDFs and slides.",
     "Open-source library plus a hosted platform.",
@@ -19,8 +19,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

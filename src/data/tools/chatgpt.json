@@ -2,17 +2,16 @@
   "slug": "chatgpt",
   "name": "ChatGPT",
   "url": "https://chatgpt.com/",
-  "tagline": "The quintessential AI chatbot for drafting, ideation, and summarization.",
-  "about": "ChatGPT is a large language model-based chatbot developed by OpenAI. It is capable of understanding and generating human-like text, making it a versatile tool for a wide range of tasks, from writing emails to debugging code.",
+  "tagline": "OpenAI's chat assistant for questions, writing, images, research and code, on the web and in apps.",
+  "about": "ChatGPT answers questions, drafts and edits text, creates images, searches the web and runs deep research. It can also work with your files and with code.",
   "pros": [
-    "Highly versatile and conversational.",
-    "Free tier is very capable.",
-    "Massive user base and community support."
+    "Handles a very wide range of tasks.",
+    "Capable free plan.",
+    "Web search, deep research and image creation built in."
   ],
   "cons": [
-    "Knowledge cutoff (doesn't know about very recent events).",
-    "Can sometimes provide plausible but incorrect information.",
-    "Heavy usage may require a paid subscription."
+    "Can state wrong information confidently.",
+    "Heavier use needs a paid plan."
   ],
   "capabilities": [
     "chat-assistant",
@@ -26,5 +25,6 @@
   "skillLevel": "beginner",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

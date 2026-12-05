@@ -3,7 +3,7 @@
   "name": "Runpod",
   "url": "https://www.runpod.io/",
   "tagline": "GPU cloud for running AI workloads, inference endpoints, and training jobs.",
-  "about": "Runpod provides cost-effective GPU compute for deploying and running AI models.",
+  "about": "Runpod rents GPUs as on-demand pods, serverless endpoints and multi-node clusters across many regions, for inference, fine-tuning and agents. A hub offers ready-made open-source models and templates.",
   "pros": [
     "Low GPU prices.",
     "Serverless endpoints and on-demand pods.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

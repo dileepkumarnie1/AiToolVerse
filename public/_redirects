@@ -667,3 +667,7 @@
 /alternatives/haiper/ /best/video-generation/ 301
 /tools/jotform-ai                       /tools/jotform/                               301
 /tools/jotform-ai/                      /tools/jotform/                               301
+/tools/gemini-cli /tools/google-antigravity/ 301
+/tools/gemini-cli/ /tools/google-antigravity/ 301
+/alternatives/gemini-cli /tools/google-antigravity/ 301
+/alternatives/gemini-cli/ /tools/google-antigravity/ 301

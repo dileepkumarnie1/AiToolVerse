@@ -1,9 +1,9 @@
 {
   "slug": "cartesia",
   "name": "Cartesia",
-  "url": "https://cartesia.ai/",
+  "url": "https://www.cartesia.ai/",
   "tagline": "Real-time voice AI platform for fast, natural text-to-speech and audio experiences.",
-  "about": "Cartesia focuses on low-latency voice AI for interactive apps and assistants.",
+  "about": "Cartesia makes low-latency text-to-speech and speech-to-text models in many languages, plus managed voice agents for phone and support use.",
   "pros": [
     "Very low latency suited to live voice agents.",
     "Voice cloning from short samples.",
@@ -18,8 +18,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

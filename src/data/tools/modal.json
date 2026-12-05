@@ -2,8 +2,8 @@
   "slug": "modal",
   "name": "Modal",
   "url": "https://modal.com/",
-  "tagline": "Serverless platform for running Python workloads, including AI inference and pipelines.",
-  "about": "Modal helps you ship compute-heavy workloads (including ML/LLM tasks) with simple deployment.",
+  "tagline": "Serverless cloud for AI inference, training, sandboxes and batch jobs, defined in Python code.",
+  "about": "Modal runs AI workloads on GPUs that start in seconds: serving models, fine-tuning, sandboxes for coding agents and batch jobs. You define the infrastructure in Python, and it also offers hosted open-weight models.",
   "pros": [
     "Define infrastructure in Python code.",
     "Fast GPU cold starts.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

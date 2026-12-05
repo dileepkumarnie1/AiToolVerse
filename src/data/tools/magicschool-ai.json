@@ -1,18 +1,17 @@
 {
   "slug": "magicschool-ai",
-  "name": "MagicSchool AI",
+  "name": "MagicSchool",
   "url": "https://www.magicschool.ai/",
-  "tagline": "Teacher tools for lesson plans, rubrics, and feedback.",
-  "about": "Save prep time with structured outputs aligned to classroom needs.",
+  "tagline": "AI platform for schools, with teacher tools for lesson plans, rubrics and slides, plus guided tools for students.",
+  "about": "MagicSchool gives teachers ready-made AI tools for planning lessons, writing rubrics and feedback, and making slides, and gives students guided AI tools that teachers manage. Schools and districts can roll it out with privacy controls.",
   "pros": [
-    "Educator‑focused.",
-    "Good templates.",
-    "Time saver."
+    "Made for teachers, with many ready-made classroom tools.",
+    "Student tools that teachers can manage.",
+    "Free to start for individual teachers."
   ],
   "cons": [
-    "Quality varies by subject.",
-    "Subscription for full use.",
-    "Requires curricular alignment."
+    "Outputs still need checking against your curriculum.",
+    "Full features need a paid or school plan."
   ],
   "capabilities": [
     "education-tutor"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 64,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -1,25 +1,25 @@
 {
   "slug": "copilot-money",
   "name": "Copilot Money",
-  "url": "https://copilot.money/",
+  "url": "https://www.copilot.money/",
   "tagline": "Personal finance app for tracking spending, budgets, investments and net worth.",
-  "about": "Copilot Money connects your bank, card and investment accounts, categorises transactions automatically and tracks budgets and net worth. It is built for iPhone and Mac first.",
+  "about": "Copilot Money connects your bank, card and investment accounts, categorises transactions and tracks budgets, investments and net worth, with an assistant that asks before it acts. It runs on the web, iPhone, Mac and iPad.",
   "pros": [
     "Learns your categories as you correct them.",
     "Clean, fast app.",
     "Investments and net worth alongside budgets."
   ],
   "cons": [
-    "Subscription only, after a trial.",
-    "Made for Apple devices first."
+    "Subscription only, after a free trial."
   ],
   "capabilities": [
     "finance"
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "beginner",
   "popularity": 62,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

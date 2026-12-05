@@ -3,7 +3,7 @@
   "name": "Monarch Money",
   "url": "https://www.monarch.com/",
   "tagline": "Personal finance app for tracking accounts, budgets, investments and goals, alone or with a partner.",
-  "about": "Monarch helps households manage money together with AI-powered insights, goal tracking, and collaborative budgeting tools.",
+  "about": "Monarch brings all your accounts into one view to track spending, budgets, investments and goals. You can share it with a partner or a financial professional at no extra cost.",
   "pros": [
     "Share finances with a partner.",
     "Investments and net worth alongside budgets.",
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 68,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

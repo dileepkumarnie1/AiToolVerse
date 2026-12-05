@@ -3,7 +3,7 @@
   "name": "Semantic Scholar",
   "url": "https://www.semanticscholar.org/",
   "tagline": "Free academic search engine from Ai2 with one-line paper summaries and citation context.",
-  "about": "Semantic Scholar uses AI to help researchers discover scientific literature with features like citation analysis and paper summaries.",
+  "about": "Semantic Scholar searches more than 200 million papers across all fields of science, with short TLDR summaries, citation context and a free API. It is run by the non-profit Ai2.",
   "pros": [
     "Free, with no paywall for search.",
     "TLDR summaries of papers.",
@@ -22,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 74,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

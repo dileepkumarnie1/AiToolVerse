@@ -1,18 +1,17 @@
 {
   "slug": "quickbooks-ai",
-  "name": "QuickBooks + AI",
+  "name": "QuickBooks",
   "url": "https://quickbooks.intuit.com/",
-  "tagline": "Bookkeeping and invoicing with AI‑assisted categorization and insights.",
-  "about": "QuickBooks uses AI to categorize transactions, surface cash‑flow insights, and reduce manual bookkeeping.",
+  "tagline": "Small-business accounting software with built-in AI for bookkeeping, invoicing and payments.",
+  "about": "QuickBooks handles bookkeeping, invoices, payments and reports for small businesses. Its built-in AI, Intuit Intelligence, categorises transactions and does routine accounting work while you stay in control.",
   "pros": [
-    "Widely used by SMBs.",
-    "Bank feeds and rules.",
-    "Ecosystem of apps."
+    "Widely used by small businesses and accountants.",
+    "Bank feeds and rules for categorising transactions.",
+    "Large ecosystem of connected apps."
   ],
   "cons": [
-    "Advanced features on higher tiers.",
-    "Bank sync quirks occasionally.",
-    "Accountant collaboration varies by plan."
+    "Advanced features are on higher-priced plans.",
+    "Bank connections occasionally need reconnecting."
   ],
   "capabilities": [
     "finance"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 65,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,8 +2,8 @@
   "slug": "honeyhive",
   "name": "HoneyHive",
   "url": "https://www.honeyhive.ai/",
-  "tagline": "Evaluation and testing platform for LLM apps with datasets and scoring.",
-  "about": "HoneyHive helps teams run repeatable evals, compare prompts, and track quality over time.",
+  "tagline": "Observability and evaluation platform for AI agents: tracing, live quality scoring, monitoring and test datasets.",
+  "about": "HoneyHive traces every prompt, tool call and output of an AI agent, scores quality and safety on live traffic, and runs offline experiments against datasets before changes ship. It is built for teams running agents in production.",
   "pros": [
     "Evaluation and tracing in one place.",
     "Supports human review alongside automatic scoring.",
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

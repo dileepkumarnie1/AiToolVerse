@@ -2,18 +2,16 @@
   "slug": "xero",
   "name": "Xero",
   "url": "https://www.xero.com/",
-  "tagline": "Cloud-based accounting with AI automation",
-  "about": "Xero is highly rated for its cloud-based automation of data entry, invoice matching, and reconciliation. Its design makes collaboration and integration with 700+ apps straightforward, appealing to tech-savvy accountants and small businesses.",
+  "tagline": "Accounting software for small businesses, with bank reconciliation, invoicing and an AI finance assistant.",
+  "about": "Xero connects to your bank and handles invoices, payments, bills, expenses and reconciliation, and you can share it with your accountant or bookkeeper. JAX, its AI assistant, automates routine finance work.",
   "pros": [
-    "Excellent bank reconciliation",
-    "700+ integrations",
-    "User-friendly interface",
-    "Strong mobile app"
+    "Strong bank reconciliation.",
+    "Large ecosystem of connected apps.",
+    "Good mobile app."
   ],
   "cons": [
-    "Limited inventory management",
-    "Payroll is an add-on",
-    "Can be expensive for sole traders"
+    "Limited inventory management.",
+    "Can be expensive for sole traders."
   ],
   "capabilities": [
     "finance",
@@ -24,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 64,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
