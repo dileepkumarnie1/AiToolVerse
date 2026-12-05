@@ -2,17 +2,16 @@
   "slug": "zendesk-ai",
   "name": "Zendesk AI",
   "url": "https://www.zendesk.com/ai/",
-  "tagline": "AI features across Zendesk for triage, answers, and agent assist.",
-  "about": "Zendesk AI automates intent detection, routing, and suggested answers, while assisting agents with real‑time guidance and macros.",
+  "tagline": "AI built into Zendesk: agents that resolve requests, Copilot for human agents and automatic triage.",
+  "about": "Zendesk AI agents answer customers across channels, Copilot suggests replies and actions to human agents, and intelligent triage routes tickets. Zendesk Bridge connects other AI agents to the platform.",
   "pros": [
-    "Native to Zendesk workflows and SLAs.",
-    "Good intent/routing models.",
-    "Agent assist improves consistency."
+    "Built into Zendesk workflows.",
+    "AI agents and agent assist together.",
+    "Learns from your past tickets."
   ],
   "cons": [
-    "Requires Zendesk ecosystem.",
-    "Quality depends on historical ticket data.",
-    "Costs scale with usage."
+    "Needs Zendesk.",
+    "AI agents are billed per resolution."
   ],
   "capabilities": [
     "customer-support",
@@ -24,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

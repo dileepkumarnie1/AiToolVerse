@@ -1,23 +1,21 @@
 {
   "slug": "venngage-designai",
-  "name": "Venngage DesignAI",
+  "name": "Venngage",
   "url": "https://venngage.com/",
-  "tagline": "Infographic-rich presentation tool specializing in data visualization and storytelling.",
-  "about": "Venngage's DesignAI specializes in creating infographic-rich presentations. It automates both writing and layout with a focus on data visualizations and storytelling, making it ideal for marketers, educators, and data professionals.",
+  "tagline": "Infographic and design maker with 10,000+ templates and AI that drafts infographics, reports and posters.",
+  "about": "Venngage creates infographics, reports, presentations, brochures, timelines and charts from templates or an AI prompt, and checks designs for accessibility such as colour contrast.",
   "pros": [
-    "Excellent for data visualization",
-    "Strong infographic capabilities",
-    "Good for marketing and education",
-    "Automated writing and layout"
+    "Huge range of infographic templates.",
+    "AI drafts designs from a prompt.",
+    "Accessibility checks built in."
   ],
   "cons": [
-    "Infographic focus may not suit all needs",
-    "Less suitable for text-heavy presentations",
-    "Learning curve for advanced features"
+    "Downloads and branding need a paid plan.",
+    "Less flexible than a full design tool."
   ],
   "capabilities": [
-    "presentations",
     "graphic-design",
+    "presentations",
     "marketing-seo"
   ],
   "pricing": "freemium",
@@ -25,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

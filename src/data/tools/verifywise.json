@@ -3,7 +3,7 @@
   "name": "VerifyWise",
   "url": "https://verifywise.ai/",
   "tagline": "AI governance software for EU AI Act, ISO 42001 and NIST compliance, as SaaS or self-hosted.",
-  "about": "Leading AI governance platform for enterprise compliance and responsible AI deployment. Automate EU AI Act compliance.",
+  "about": "VerifyWise keeps a register of every AI system, model and vendor in a company, scores their risks, runs bias audits and LLM evaluations, enforces policies and stores evidence for auditors, across the EU AI Act, ISO 42001, NIST and other frameworks.",
   "pros": [
     "Covers 30+ frameworks.",
     "Model inventory, risks and evidence in one place.",
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

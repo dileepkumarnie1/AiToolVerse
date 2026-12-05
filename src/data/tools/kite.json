@@ -3,7 +3,7 @@
   "name": "Kite",
   "url": "https://kite.new/",
   "tagline": "Design tool your AI agents and your team share: agents draw editable layers over a hosted MCP server.",
-  "about": "Kite (kite.new) is a design tool your AI agents and your team share. Claude, ChatGPT, Cursor or Codex connect through Kite's hosted MCP server and draw real, editable layers (frames, text, components, auto layout) in the same file your team edits live. Copy to Figma, or copy any frame as HTML, React or Tailwind.",
+  "about": "Kite is a design tool your AI agents and your team share. Claude, ChatGPT, Cursor or Codex connect through Kite's hosted MCP server and draw real, editable layers (frames, text, components, auto layout) in the same file your team edits live, following your design system. Frames copy out to Figma or as HTML, React or Tailwind.",
   "pros": [
     "Agents edit real layers, not flat images.",
     "Hosted MCP server works with Claude, ChatGPT, Cursor and Codex.",
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 30,
   "addedAt": "2026-11-25",
+  "reviewedAt": "2026-12-05",
   "source": "suggestion"
 }

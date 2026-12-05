@@ -2,17 +2,16 @@
   "slug": "vic-ai",
   "name": "Vic.ai",
   "url": "https://www.vic.ai/",
-  "tagline": "AP automation with autonomous invoice processing and approvals.",
-  "about": "Vic.ai applies AI to accounts payable, extracting and coding invoices, predicting approvals, and cutting cycle times.",
+  "tagline": "AI agent for accounts payable that processes invoices, matches POs and routes approvals.",
+  "about": "Vic.ai reads, codes and matches invoices, predicts approvals and manages an AP inbox with its agent, Victoria. VicCard adds corporate cards whose charges are coded automatically.",
   "pros": [
-    "High automation rates.",
-    "Good for multi‑entity finance.",
-    "Analytics on spend."
+    "High share of invoices processed without touch.",
+    "Works across multiple entities.",
+    "Spend analytics on payables."
   ],
   "cons": [
-    "Implementation and change management.",
-    "Works best with volume.",
-    "Enterprise‑class pricing."
+    "Needs invoice volume to pay off.",
+    "Rollout involves changing AP processes."
   ],
   "capabilities": [
     "finance",
@@ -23,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

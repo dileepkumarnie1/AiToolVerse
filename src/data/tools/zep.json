@@ -3,7 +3,7 @@
   "name": "Zep",
   "url": "https://www.getzep.com/",
   "tagline": "Context layer that gives AI agents governed access to company knowledge and memory.",
-  "about": "Zep builds a knowledge graph from conversations, documents and business data, so agents can recall facts and how they change over time. It is built on Graphiti, Zep’s open-source graph library.",
+  "about": "Zep is a context layer for AI agents: it builds a knowledge graph from conversations, documents and business data, tracks how facts change over time and turns agent tasks into reusable skills, with governed access. It is built on Graphiti, Zep's open-source graph library.",
   "pros": [
     "Tracks how facts change over time.",
     "Built on open-source Graphiti.",
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

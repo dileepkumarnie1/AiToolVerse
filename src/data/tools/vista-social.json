@@ -3,7 +3,7 @@
   "name": "Vista Social",
   "url": "https://vistasocial.com/",
   "tagline": "Social media management for agencies and brands, with AI agents, scheduling, inbox and reporting.",
-  "about": "Vista Social provides modern social media management with AI features for content suggestions and scheduling.",
+  "about": "Vista Social publishes to many social networks, manages comments and messages in one inbox, runs ads, listening and review management, and reports for clients. Ask Vista agents handle recurring social media work.",
   "pros": [
     "Covers many networks, including review sites.",
     "Shared inbox and reports for clients."
@@ -19,5 +19,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

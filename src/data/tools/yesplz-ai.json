@@ -3,7 +3,7 @@
   "name": "YesPlz",
   "url": "https://yesplz.ai/",
   "tagline": "Fashion search, discovery and product tagging for online retailers, built on fashion data.",
-  "about": "YesPlz provides AI-powered fashion search using natural language descriptions and visual search for finding similar items.",
+  "about": "YesPlz powers search, filters, recommendations and product tagging for fashion stores using fashion-specific data, so shoppers and AI agents can find items by style. It integrates with Shopify and other platforms.",
   "pros": [
     "Understands fashion terms and styles.",
     "Automatic product tagging."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

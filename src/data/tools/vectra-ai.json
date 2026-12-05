@@ -2,18 +2,16 @@
   "slug": "vectra-ai",
   "name": "Vectra AI",
   "url": "https://www.vectra.ai/",
-  "tagline": "Network threat detection using behavioral AI",
-  "about": "Vectra AI monitors network behaviors using AI to spot lateral movement and advanced persistent threats before they escalate. It provides deep behavioral analytics tailored for enterprise networks with automated threat prioritization.",
+  "tagline": "Security platform that detects attacks across network, identity and cloud using behavioural AI.",
+  "about": "Vectra AI watches network, identity and cloud activity for signs of attackers, such as lateral movement and account takeover, prioritises real threats and offers managed detection and response.",
   "pros": [
-    "Advanced behavioral threat detection",
-    "Reduces alert fatigue with prioritization",
-    "Detects lateral movement and APTs",
-    "Cloud and on-premises coverage"
+    "Detects attacker behaviour, not only known signatures.",
+    "Prioritises alerts to cut noise.",
+    "Covers network, identity and cloud together."
   ],
   "cons": [
-    "Best suited for larger network environments",
-    "Requires skilled security team",
-    "Premium pricing model"
+    "Built for larger security teams.",
+    "Priced by quote."
   ],
   "capabilities": [
     "cybersecurity"
@@ -23,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

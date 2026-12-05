@@ -3,17 +3,15 @@
   "name": "Zillow",
   "url": "https://www.zillow.com/",
   "tagline": "Real estate marketplace for buying, renting and selling homes, with Zestimate home value estimates.",
-  "about": "Zillow is one of the most recognized real estate platforms featuring the Zestimate automated valuation model. It uses machine learning and computer vision to estimate home values by analyzing public records, listing data, and property images.",
+  "about": "Zillow lists homes for sale and rent across the US, with Zestimate home value estimates, rental applications and payments, mortgage tools and connections to agents.",
   "pros": [
-    "Free access to property valuations",
-    "Extensive property database",
-    "User-friendly interface",
-    "Mobile app available"
+    "Huge number of US listings.",
+    "Free Zestimate value estimates.",
+    "Tools for renters as well as buyers."
   ],
   "cons": [
-    "Valuations can have significant margins of error",
-    "Limited to residential properties",
-    "Data accuracy varies by location"
+    "Zestimates can be well off a home's real value.",
+    "US homes only."
   ],
   "capabilities": [
     "real-estate"
@@ -23,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

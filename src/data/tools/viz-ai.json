@@ -2,25 +2,25 @@
   "slug": "viz-ai",
   "name": "Viz.ai",
   "url": "https://www.viz.ai/",
-  "tagline": "AI platform for detecting and coordinating care for critical medical conditions.",
-  "about": "Viz.ai uses AI to detect critical conditions like stroke in medical imaging and coordinate rapid care response.",
+  "tagline": "Care coordination platform that detects conditions such as stroke on scans and alerts care teams.",
+  "about": "Viz.ai analyses CT and other scans for time-sensitive conditions such as stroke, aneurysm, pulmonary embolism and cardiac disease, then alerts and connects the specialists who need to act. Over 2,000 hospitals use it.",
   "pros": [
-    "FDA-cleared",
-    "Rapid detection",
-    "Care coordination"
+    "FDA-cleared detection for many conditions.",
+    "Alerts specialists on their phones.",
+    "Used in thousands of hospitals."
   ],
   "cons": [
-    "Enterprise/hospital only",
-    "Specific conditions",
-    "Integration required"
+    "Sold to hospitals and health systems.",
+    "Each condition is a separate module."
   ],
   "capabilities": [
     "health-fitness"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
