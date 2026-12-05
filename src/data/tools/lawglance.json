@@ -3,11 +3,11 @@
   "name": "LawGlance",
   "url": "https://lawglance.com/",
   "tagline": "Free legal research assistant for Indian law that answers with citations to statutes and judgments.",
-  "about": "Free, open-source initiative democratizing legal knowledge through Agentic AI workflows, RAG, and LLMs. Access Indian laws, constitutional guidance, and legal insights 24/7 with context-aware reasoning.",
+  "about": "LawGlance answers legal questions in plain language and cites the judgment or provision behind each answer. You can also search case law and statutes yourself and review a contract clause by clause. Indian Supreme Court judgments and central Acts are covered; US and Canadian law are in preparation.",
   "pros": [
     "Every answer cites its source.",
     "Search case law and statutes yourself too.",
-    "Free and open source."
+    "Clause-by-clause contract review."
   ],
   "cons": [
     "Indian law only.",
@@ -20,8 +20,9 @@
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

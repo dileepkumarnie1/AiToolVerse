@@ -1,18 +1,17 @@
 {
   "slug": "opus-clip",
-  "name": "Opus Clip",
+  "name": "OpusClip",
   "url": "https://www.opus.pro/",
-  "tagline": "AI repurposing tool that turns long videos into viral short clips automatically.",
-  "about": "Opus Clip uses AI to identify the most engaging segments of long-form video content (podcasts, webinars, interviews) and converts them into short, captioned, social-media-ready clips with automated framing, dynamic captions, and virality scoring.",
+  "tagline": "Turns long videos into short captioned clips for social media, with reframing and scheduling.",
+  "about": "OpusClip finds the strongest moments in podcasts, webinars and interviews and turns them into short clips with animated captions and reframing for each platform. It also adds B-roll, edits raw footage and schedules posts.",
   "pros": [
-    "Automatic highlight detection saves editing time.",
-    "Dynamic captions and reframing for multiple aspect ratios.",
-    "Virality score helps prioritize best clips."
+    "Finds highlight moments automatically.",
+    "Animated captions and one-click reframing.",
+    "Exports to Premiere Pro and DaVinci Resolve."
   ],
   "cons": [
-    "Free tier limits export quality and volume.",
-    "AI cuts occasionally miss full context.",
-    "Brand styling customization limited on lower tiers."
+    "Free plan adds a watermark and limits exports.",
+    "Clips can miss context from the full video."
   ],
   "capabilities": [
     "video-editing",
@@ -24,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

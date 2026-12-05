@@ -3,7 +3,7 @@
   "name": "modl.ai",
   "url": "https://modl.ai/",
   "tagline": "Automated game testing with AI agents that find bugs, glitches and performance problems.",
-  "about": "modl.ai offers AI testing bots and design tools to accelerate QA and tune gameplay using machine learning.",
+  "about": "modl.ai's AI agents play your game to run test cases, find bugs, glitches and performance problems, and report them to the QA team. Instructions are written in plain language, without SDKs or code hooks.",
   "pros": [
     "Agents play the game to find bugs.",
     "No SDK needed to start."
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

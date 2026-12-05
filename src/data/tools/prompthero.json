@@ -2,25 +2,27 @@
   "slug": "prompthero",
   "name": "PromptHero",
   "url": "https://prompthero.com/",
-  "tagline": "Prompt gallery for Midjourney, Stable Diffusion, and other models.",
-  "about": "Discover successful prompts with example outputs for popular image models; great for learning prompt patterns and styles.",
+  "tagline": "AI image and video creation with many models, plus a large gallery of prompts to learn from.",
+  "about": "PromptHero lets you create images and video with models such as Nano Banana, FLUX and Midjourney styles, and browse a gallery of prompts with their results by model and theme.",
   "pros": [
-    "Visual examples.",
-    "Great for image prompts.",
-    "Helpful for style transfer."
+    "Prompts shown with their results.",
+    "Many models in one place.",
+    "Browse by model and style."
   ],
   "cons": [
-    "Focuses on images.",
-    "Results depend on model settings.",
-    "Some content may be paywalled."
+    "Creation needs credits.",
+    "Gallery quality varies."
   ],
   "capabilities": [
-    "prompt-tools"
+    "image-generation",
+    "prompt-tools",
+    "video-generation"
   ],
   "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

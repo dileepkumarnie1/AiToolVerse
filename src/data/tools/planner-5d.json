@@ -3,7 +3,7 @@
   "name": "Planner 5D",
   "url": "https://planner5d.com/",
   "tagline": "Home design app for 2D floor plans and 3D room designs, on web and mobile.",
-  "about": "Planner 5D combines AI with 3D design tools to help users create floor plans and visualize home interiors.",
+  "about": "Planner 5D lets you draw floor plans in 2D, furnish them from a large catalogue and view rooms in 3D. AI tools design rooms, convert floor plan images and render ideas, on web, phone and desktop.",
   "pros": [
     "Easy floor plans for non-designers.",
     "Large furniture catalogue.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

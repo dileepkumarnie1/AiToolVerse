@@ -2,18 +2,16 @@
   "slug": "notta-ai",
   "name": "Notta AI",
   "url": "https://www.notta.ai/",
-  "tagline": "Multilingual transcription supporting 58+ languages with note management and easy sharing.",
-  "about": "Notta AI excels at multilingual transcription, supporting over 58 languages with high accuracy. It's perfect for international teams and includes robust note management and sharing capabilities.",
+  "tagline": "AI note-taker that records, transcribes, translates and summarises meetings in many languages.",
+  "about": "Notta records meetings with a bot or on your device, transcribes and translates them live, writes summaries and action items, and transcribes uploaded files and YouTube links. Notta Memo is a small recorder for calls.",
   "pros": [
-    "Supports 58+ languages",
-    "Fast and accurate transcription",
-    "Customizable output formats",
-    "Good app integrations"
+    "Transcribes and translates in many languages.",
+    "Bot or bot-free recording.",
+    "Bilingual transcription for mixed-language meetings."
   ],
   "cons": [
-    "Paid plans required for long meetings",
-    "Free tier has volume limitations",
-    "Some languages more accurate than others"
+    "Free plan limits minutes and meeting length.",
+    "Accuracy varies between languages."
   ],
   "capabilities": [
     "meeting-notes",
@@ -26,5 +24,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,16 +3,15 @@
   "name": "Parsio",
   "url": "https://parsio.io/",
   "tagline": "Extracts data from emails, PDFs and documents and sends it to Google Sheets, databases or 6000+ apps.",
-  "about": "Parsio extracts data from emails, PDFs, and documents automatically, integrating with popular tools like Google Sheets and Zapier.",
+  "about": "Parsio pulls data from forwarded emails, PDFs, invoices, receipts, bank statements and scans, using AI, GPT or template parsers, and sends it to Google Sheets, QuickBooks, databases or thousands of apps.",
   "pros": [
-    "Easy email forwarding setup",
-    "Multiple export options",
-    "Affordable pricing"
+    "Works without building templates first.",
+    "Parses forwarded emails as well as files.",
+    "Exports to Sheets, QuickBooks and 6,000+ apps."
   ],
   "cons": [
-    "Template-based approach",
-    "Complex documents need tuning",
-    "Limited OCR for handwriting"
+    "Handwriting and poor scans can need fixes.",
+    "Credits run out on high volumes."
   ],
   "capabilities": [
     "automation",
@@ -24,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

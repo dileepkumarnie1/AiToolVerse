@@ -2,18 +2,17 @@
   "slug": "obsidian",
   "name": "Obsidian",
   "url": "https://obsidian.md/",
-  "tagline": "Local-first markdown note-taking with AI plugins, graph views, and extensive customization",
-  "about": "Obsidian is a powerful, local-first note-taking app with markdown support, AI plugins, graph visualization, and infinite customization through community plugins.",
+  "tagline": "Private note-taking app that stores Markdown files on your device, with links, a graph view and plugins.",
+  "about": "Obsidian keeps notes as plain Markdown files on your own device. You link notes together, see them in a graph and extend the app with thousands of community plugins, including AI ones. Sync and Publish are optional paid services.",
   "pros": [
-    "Files stored locally for maximum privacy",
-    "Extensive plugin ecosystem including AI features",
-    "Graph view for visualizing connections",
-    "Free for personal use"
+    "Notes are plain files you own.",
+    "Thousands of community plugins, including AI ones.",
+    "Links and graph view connect ideas."
   ],
   "cons": [
-    "Steeper learning curve than simpler apps",
-    "Sync requires paid subscription",
-    "Mobile experience not as polished"
+    "Setting it up the way you want takes time.",
+    "Syncing between devices is a paid add-on.",
+    "AI features come from third-party plugins."
   ],
   "capabilities": [
     "notes-knowledge"
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

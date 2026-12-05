@@ -3,16 +3,15 @@
   "name": "Let's Enhance",
   "url": "https://letsenhance.io/",
   "tagline": "Upscales and enhances photos for web and print, up to 16x, with batch processing and an API.",
-  "about": "Let's Enhance uses AI to upscale and enhance images up to 16x while preserving quality for both web and print use.",
+  "about": "Let's Enhance upscales, sharpens and restores photos for web and print, removes backgrounds and turns images into video. It works in the browser, in batches, or through an API for businesses.",
   "pros": [
     "High-quality upscaling",
     "Batch processing",
     "API available"
   ],
   "cons": [
-    "Credits-based pricing",
-    "Slow for large images",
-    "Limited free tier"
+    "Credits run out quickly on large batches.",
+    "Large upscales take time."
   ],
   "capabilities": [
     "photo-editing"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

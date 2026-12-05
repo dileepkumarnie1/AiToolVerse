@@ -3,17 +3,15 @@
   "name": "Outreach",
   "url": "https://www.outreach.ai/",
   "tagline": "Sales engagement and revenue platform: email sequences, forecasting, deal coaching and AI agents.",
-  "about": "Outreach automates sales engagement with AI optimizing cadence, sequence, and response rates. Its strengths include personalized email creation, workflow management, and tracking pipeline health, making sales reps more productive while automating routine tasks.",
+  "about": "Outreach combines sales engagement sequences, conversation intelligence, deal management and forecasting with AI agents that research accounts, draft emails and flag deals at risk.",
   "pros": [
-    "Comprehensive engagement automation",
-    "AI-driven sequence optimization",
-    "Excellent analytics and reporting",
-    "Strong CRM integrations"
+    "Engagement, deals and forecasting in one platform.",
+    "AI agents for prospecting and deal follow-up.",
+    "Integrates with Salesforce and Dynamics."
   ],
   "cons": [
-    "Complex setup and configuration",
-    "Expensive for small businesses",
-    "Steep learning curve"
+    "Setup and admin take real effort.",
+    "Priced for established sales teams."
   ],
   "capabilities": [
     "sales-crm",
@@ -24,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

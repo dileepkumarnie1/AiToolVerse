@@ -3,7 +3,7 @@
   "name": "LiteLLM",
   "url": "https://www.litellm.ai/",
   "tagline": "OpenAI-compatible gateway for calling and routing across many LLM providers.",
-  "about": "LiteLLM provides a unified API surface, routing, retries, and fallbacks to simplify multi-provider LLM apps.",
+  "about": "LiteLLM is an AI gateway and Python SDK that put over 100 LLM providers behind one OpenAI-style API, with spend tracking, keys, rate limits, fallbacks and guardrails for platform teams.",
   "pros": [
     "One OpenAI-style API for over 100 providers.",
     "Budgets, rate limits and fallbacks.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

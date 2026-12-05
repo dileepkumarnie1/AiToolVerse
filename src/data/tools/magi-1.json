@@ -3,7 +3,7 @@
   "name": "MAGI-1",
   "url": "https://sand.ai/",
   "tagline": "Sand.ai's open-source video model that generates video chunk by chunk for longer, smoother clips.",
-  "about": "MAGI-1 generates video one short chunk at a time, which helps with longer clips and smooth continuation. Sand.ai released the weights openly and offers a hosted app for people who do not want to run it themselves.",
+  "about": "MAGI-1 generates video one short chunk at a time, which helps with longer clips and smooth continuation, and its weights are open. Sand.ai's newer MAGI-2 makes up to 30 seconds of 1080p video with audio through its API and partner apps.",
   "pros": [
     "Open weights.",
     "Built for extending and continuing clips.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

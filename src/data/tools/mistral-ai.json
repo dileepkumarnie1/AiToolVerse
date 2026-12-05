@@ -2,25 +2,26 @@
   "slug": "mistral-ai",
   "name": "Mistral AI",
   "url": "https://mistral.ai/",
-  "tagline": "High-performance open-source language models with efficient architecture.",
-  "about": "Mistral AI develops efficient open-source language models known for excellent performance relative to their size.",
+  "tagline": "French AI company that makes open-weight models you can run yourself or use through its API.",
+  "about": "Mistral AI trains frontier and open-weight language models. Developers use them through its API and Studio, companies deploy them on their own servers or Mistral's European cloud, and consumers use Le Chat and Vibe, its coding tool.",
   "pros": [
-    "Efficient architecture",
-    "Open source options",
-    "Strong performance per parameter"
+    "Open-weight models you can host yourself.",
+    "European company with its own cloud.",
+    "Models in many sizes, from small to frontier."
   ],
   "cons": [
-    "Less brand recognition",
-    "Smaller ecosystem",
-    "Limited support"
+    "Fewer third-party integrations than OpenAI.",
+    "Running larger models yourself needs strong hardware."
   ],
   "capabilities": [
+    "developer-api",
     "chat-assistant"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

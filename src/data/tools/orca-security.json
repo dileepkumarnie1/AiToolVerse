@@ -3,7 +3,7 @@
   "name": "Orca Security",
   "url": "https://orca.security/",
   "tagline": "Agentless cloud security platform that finds risks across AWS, Azure and Google Cloud.",
-  "about": "Orca Security provides agentless cloud security with AI-powered risk prioritization across cloud environments.",
+  "about": "Orca Security scans AWS, Azure and Google Cloud without installing agents, finds misconfigurations, vulnerabilities and exposed data, and ranks risks by attack path. It also governs AI systems running in your cloud.",
   "pros": [
     "Agentless scanning, quick to deploy.",
     "Prioritises risks by attack path.",
@@ -13,13 +13,13 @@
     "Priced for companies with large cloud estates."
   ],
   "capabilities": [
-    "cybersecurity",
-    "agents"
+    "cybersecurity"
   ],
   "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -1,7 +1,7 @@
 {
   "slug": "qwen",
   "name": "Qwen",
-  "url": "https://qwenlm.github.io/",
+  "url": "https://qwen.ai/",
   "tagline": "Alibaba's open-source large language model family with multi-modal support.",
   "about": "Qwen is Alibaba's family of open-source language models with strong multi-modal and multi-lingual capabilities.",
   "pros": [

@@ -3,7 +3,7 @@
   "name": "PipesHub",
   "url": "https://pipeshub.com/",
   "tagline": "Open-source workplace AI that searches company apps and data and runs agents over them.",
-  "about": "Empower your enterprise with PipesHub – the open-source, enterprise-ready workplace AI platform that unifies your scattered business data, connects your business and enterprise apps, and powers AI agents to get work done. Built for teams that move fast.",
+  "about": "PipesHub connects Slack, Microsoft 365, GitHub, Google Drive, Notion and other business systems, gives your team permission-aware search with citations, and lets AI agents work on that data. It is open source under Apache 2.0 and can be self-hosted.",
   "pros": [
     "Connects many business apps.",
     "Self-hostable and open source."
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

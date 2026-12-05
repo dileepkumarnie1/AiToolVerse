@@ -3,7 +3,7 @@
   "name": "Octane AI",
   "url": "https://www.octaneai.com/",
   "tagline": "Product-finder quizzes for Shopify stores, built by AI, with shopper insights.",
-  "about": "Octane AI helps Shopify stores create product recommendation quizzes and personalized shopping experiences.",
+  "about": "Octane AI's Phoenix builds a product-finder quiz for a Shopify store from your description or a document, then reports what shoppers say they want so you can personalise marketing.",
   "pros": [
     "AI builds an on-brand quiz from a description.",
     "Collects zero-party data on shoppers."
@@ -19,5 +19,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,17 +2,16 @@
   "slug": "loudly",
   "name": "Loudly",
   "url": "https://loudly.com/",
-  "tagline": "AI music creation and royalty-free music library.",
-  "about": "Loudly provides AI-powered music creation tools and a library of royalty-free tracks for content creators.",
+  "tagline": "AI music generator for royalty-free songs and instrumentals, with remixing, mastering and release.",
+  "about": "Loudly generates original music from a text description, from instrumentals to full songs with vocals. You can remix and master tracks and release them through its distribution, and developers can use its API.",
   "pros": [
-    "Royalty-free for content creation",
-    "Quick music generation",
-    "Customizable tracks"
+    "Royalty-free and licensed for commercial use.",
+    "Songs with vocals as well as instrumentals.",
+    "Distribution to streaming services."
   ],
   "cons": [
-    "Limited in free tier",
-    "Generic sound quality",
-    "Not for professional production"
+    "Free plan limits downloads and licences.",
+    "Less control than a music editor."
   ],
   "capabilities": [
     "music-generation"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

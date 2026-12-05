@@ -3,7 +3,7 @@
   "name": "Nous Hermes",
   "url": "https://nousresearch.com/",
   "tagline": "Open-weight Hermes models and the open-source Hermes Agent, from Nous Research.",
-  "about": "Nous Research trains the Hermes family of open-weight language models, tuned to follow instructions and use tools, and builds Hermes Agent, an open-source agent harness. Models run locally or through hosted providers.",
+  "about": "Nous Research trains the Hermes family of open-weight language models, tuned to follow instructions and use tools, and builds Hermes Agent, an open-source agent framework under the MIT licence. Models run locally or through hosted providers.",
   "pros": [
     "Open weights you can run yourself.",
     "Good at instructions and tool use.",
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

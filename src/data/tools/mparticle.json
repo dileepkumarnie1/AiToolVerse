@@ -3,7 +3,7 @@
   "name": "mParticle",
   "url": "https://www.rokt.com/rokt-mparticle/platform",
   "tagline": "Customer data platform that unifies app and web data into audiences, now part of Rokt.",
-  "about": "mParticle provides real-time customer data infrastructure with AI predictions and identity resolution.",
+  "about": "mParticle collects customer data from apps and websites, resolves identities and builds audiences to send to hundreds of marketing and analytics tools. It is now part of Rokt.",
   "pros": [
     "Strong mobile app data collection.",
     "Sends audiences to hundreds of tools."
@@ -20,5 +20,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Midday",
   "url": "https://midday.ai/",
   "tagline": "Business admin for freelancers and small teams: invoicing, time tracking, reconciliation and an assistant.",
-  "about": "Midday connects your bank, matches receipts to transactions, sends invoices, tracks time and gives a financial overview, with an assistant you can ask about your numbers. The code is open source.",
+  "about": "Midday connects your bank accounts, matches receipts to transactions, sends invoices, tracks billable time and exports clean books for your accountant, with an assistant you can ask about your numbers. The code is open source, and Midday is joining Ramp.",
   "pros": [
     "Invoicing, time and bookkeeping in one place.",
     "Matches receipts to transactions automatically.",
@@ -19,8 +19,9 @@
   ],
   "pricing": "paid",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Pieces",
   "url": "https://pieces.app/",
   "tagline": "Developer tool that builds long-term memory of your work so AI tools can use your past context.",
-  "about": "Pieces helps developers save, enrich, and reuse code snippets with AI that captures context and provides intelligent search.",
+  "about": "Pieces runs in the background on your computer and builds a searchable timeline of your research, chats, code, notes and meetings. You can ask about past work and pass that context to other AI tools through MCP.",
   "pros": [
     "Remembers code, decisions and context across tools.",
     "Runs on-device for privacy.",
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

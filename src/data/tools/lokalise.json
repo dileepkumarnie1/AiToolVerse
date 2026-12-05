@@ -3,7 +3,7 @@
   "name": "Lokalise",
   "url": "https://lokalise.com/",
   "tagline": "Translation management platform that plugs into development and design workflows, with AI translation.",
-  "about": "Lokalise provides translation management with AI-powered workflows for teams.",
+  "about": "Lokalise manages translations for apps, websites and content. It connects to GitHub, Figma, CMSs and Jira, translates with AI and scores the results, and keeps translation memory and glossaries for human reviewers.",
   "pros": [
     "Integrates with GitHub, Figma and many CMSs.",
     "AI translation with human review workflows.",
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

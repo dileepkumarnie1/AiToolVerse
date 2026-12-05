@@ -3,7 +3,7 @@
   "name": "Oura Ring",
   "url": "https://ouraring.com/",
   "tagline": "Smart ring that tracks sleep, readiness, activity and stress, with personalised guidance.",
-  "about": "Oura uses AI to analyze sleep stages, heart rate variability, and activity to provide personalized wellness insights.",
+  "about": "The Oura Ring measures sleep, heart rate, temperature and activity around the clock, and the app turns the data into daily sleep, readiness and activity scores with guidance.",
   "pros": [
     "Comfortable to wear at night.",
     "Detailed sleep tracking.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

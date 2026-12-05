@@ -3,7 +3,7 @@
   "name": "Postiz",
   "url": "https://postiz.com/",
   "tagline": "Open-source social media scheduler for 30+ networks that AI agents can also plan and post through.",
-  "about": "Streamline your social media with Postiz. Schedule posts, analyze performance, and manage all accounts in one place.",
+  "about": "Postiz schedules posts to over 30 social networks from one calendar, with analytics. AI agents such as Claude, ChatGPT and Cursor can plan and publish through its MCP server or CLI. It is open source and can be self-hosted.",
   "pros": [
     "Schedules to 30+ networks.",
     "Open source and self-hostable.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

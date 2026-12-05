@@ -2,27 +2,27 @@
   "slug": "lindy",
   "name": "Lindy",
   "url": "https://www.lindy.ai/",
-  "tagline": "An AI assistant that automates workflows like email management and scheduling.",
-  "about": "Lindy is a practical AI agent focused on automating common business and personal tasks. It can triage emails, schedule meetings, manage your calendar, and trigger actions in other apps. It learns from your habits to proactively handle your workflow.",
+  "tagline": "AI agent you set up for a role, such as inbox and calendar, lead outreach or support, connected to your tools.",
+  "about": "Lindy connects to your apps and company knowledge and does work for a role you choose, such as managing an inbox and calendar, lead generation, customer support, recruiting or bookkeeping. You describe the job in plain language and it runs the tasks.",
   "pros": [
-    "Focuses on solving real-world, everyday productivity problems.",
-    "User-friendly interface that is easy for non-developers to set up.",
-    "Learns and adapts to your personal preferences over time."
+    "Ready-made roles across many teams.",
+    "Connects to the apps you already use.",
+    "Set up in plain language, without code."
   ],
   "cons": [
-    "It is a paid, subscription-based service.",
-    "Requires granting extensive permissions to your email, calendar, and other apps.",
-    "May not be able to handle highly novel or creative tasks outside its scope."
+    "Needs wide access to your email, calendar and apps.",
+    "Credits are used quickly by busy agents."
   ],
   "capabilities": [
     "agents",
     "email",
     "automation"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

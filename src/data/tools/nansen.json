@@ -2,25 +2,26 @@
   "slug": "nansen",
   "name": "Nansen",
   "url": "https://www.nansen.ai/",
-  "tagline": "Crypto trading and on-chain analytics: follow labelled wallets and spot trending tokens.",
-  "about": "Nansen labels millions of blockchain wallets so you can see what funds, traders and other large holders are buying. It now also lets you trade from the app.",
+  "tagline": "Crypto trading app built on on-chain data: follow top traders and spot trending tokens.",
+  "about": "Nansen labels millions of blockchain wallets so you can see what funds and top traders are buying. You can follow them, catch new tokens early and trade crypto and tokenised stocks from the app.",
   "pros": [
-    "Best‑in‑class labels.",
-    "Great UX.",
-    "DeFi insights."
+    "Wallet labels show who is buying.",
+    "Leaderboard of top traders to follow.",
+    "Trade from the same app."
   ],
   "cons": [
-    "Full data needs a subscription.",
+    "Full analytics need a subscription.",
     "Following other traders is not investment advice."
   ],
   "capabilities": [
     "finance",
     "data-analysis"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

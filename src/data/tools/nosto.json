@@ -3,25 +3,24 @@
   "name": "Nosto",
   "url": "https://www.nosto.com/",
   "tagline": "E-commerce personalisation: product recommendations, search and merchandising in one platform.",
-  "about": "Nosto utilizes real-time shopper behavior and purchase history to suggest products both onsite and via email, boosting conversion rates and reducing cart abandonment for e-commerce stores through intelligent personalization.",
+  "about": "Nosto uses shopper behaviour and purchase history to personalise product recommendations, on-site search, category merchandising, bundles and emails for online stores.",
   "pros": [
-    "Real-time personalization engine",
-    "Increases conversion rates",
-    "Easy integration with major platforms",
-    "A/B testing capabilities"
+    "Search, merchandising and recommendations together.",
+    "Integrations with Shopify, Salesforce and other platforms.",
+    "A/B testing built in."
   ],
   "cons": [
-    "Pricing based on revenue",
-    "May require optimization period",
-    "Best for medium to large stores"
+    "Priced for mid-size and large stores.",
+    "Personalisation needs traffic to learn from."
   ],
   "capabilities": [
     "ecommerce"
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,11 +3,11 @@
   "name": "Phenom",
   "url": "https://www.phenom.com/",
   "tagline": "Talent platform for hiring, employee development and retention, with automation for recruiters.",
-  "about": "Phenom provides AI-powered talent acquisition, onboarding, and employee experience optimization for enterprises.",
+  "about": "Phenom combines a talent CRM, career site, interview scheduling, onboarding and an internal talent marketplace, with AI agents for voice screening, fraud detection and career coaching.",
   "pros": [
-    "Complete talent platform",
-    "Personalization features",
-    "Good candidate experience"
+    "Hiring, onboarding and development in one platform.",
+    "AI agents for screening and scheduling.",
+    "Internal mobility and career paths."
   ],
   "cons": [
     "Priced for large employers.",
@@ -18,8 +18,9 @@
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

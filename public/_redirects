@@ -680,6 +680,14 @@
 /tools/hugginggpt                       /best/agents/                                 301
 /tools/hugginggpt/                      /best/agents/                                 301
 
+# Removed in the batch 4 re-check (closed to new customers or archived)
+/tools/lex                              /best/writing/                                301
+/tools/lex/                             /best/writing/                                301
+/alternatives/lex                       /best/writing/                                301
+/alternatives/lex/                      /best/writing/                                301
+/tools/obviously-ai                     /best/data-analysis/                          301
+/tools/obviously-ai/                    /best/data-analysis/                          301
+
 # Wildcard rules stay at the very end. Cloudflare counts every rule after the first wildcard as
 # "dynamic" and allows only 100 of those, so new redirects go above this block.
 # Anything else under the old sections

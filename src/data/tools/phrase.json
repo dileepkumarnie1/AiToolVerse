@@ -2,18 +2,16 @@
   "slug": "phrase",
   "name": "Phrase",
   "url": "https://phrase.com/",
-  "tagline": "Centralized translation management with workflow automation, pre-translation, and QA using AI.",
-  "about": "Phrase is a centralized translation management system (TMS) with easy workflow automation. It supports both AI pre-translation and human review with built-in QA tools for maintaining quality.",
+  "tagline": "Translation and localisation platform for companies, with AI translation, quality scoring and workflows.",
+  "about": "Phrase manages translation of software, websites, documents and video. It translates with AI, scores quality, adapts content to a brand voice and routes work to human linguists through a custom workflow builder.",
   "pros": [
-    "Highly customizable workflows",
-    "Efficient automation",
-    "Good QA features",
-    "Team collaboration tools"
+    "Flexible workflow builder.",
+    "Quality scoring decides what needs human review.",
+    "Covers software, documents and video subtitles."
   ],
   "cons": [
-    "Complex feature set",
-    "Can be overwhelming for beginners",
-    "Pricing for advanced features"
+    "Many features to learn.",
+    "Advanced features need higher plans."
   ],
   "capabilities": [
     "translation",
@@ -24,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

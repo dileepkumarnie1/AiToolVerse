@@ -1,18 +1,17 @@
 {
   "slug": "later-ai",
-  "name": "Later AI",
+  "name": "Later",
   "url": "https://later.com/",
-  "tagline": "AI tools for captions, ideas, and scheduling for creators and brands.",
-  "about": "Later offers AI caption writing and planning tools alongside their visual calendar for Instagram, TikTok, and more.",
+  "tagline": "Influencer marketing and social media management platform for brands, agencies and creators.",
+  "about": "Later lets brands run influencer campaigns, plan and schedule posts across social networks and track performance, with AI help for captions and insights. Creators can join its campaign network and earn through affiliate links.",
   "pros": [
-    "Great visual planner.",
-    "Creator‑friendly.",
-    "Affordable entry tiers."
+    "Influencer campaigns and social scheduling in one place.",
+    "Visual content calendar.",
+    "Creator network for brand campaigns."
   ],
   "cons": [
-    "Limited analytics vs enterprise suites.",
-    "Network limitations change over time.",
-    "AI outputs need review."
+    "Influencer features are aimed at larger brands.",
+    "Analytics are lighter than dedicated suites."
   ],
   "capabilities": [
     "social-media"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

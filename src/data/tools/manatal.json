@@ -2,18 +2,16 @@
   "slug": "manatal",
   "name": "Manatal",
   "url": "https://www.manatal.com/",
-  "tagline": "AI-enhanced ATS with resume parsing and candidate ranking",
-  "about": "Manatal is an AI-enhanced applicant tracking system that parses resumes, scores candidates, automates interview scheduling, and offers candidate ranking based on competencies. Popular with agencies and larger teams for powerful analytics and customization options.",
+  "tagline": "Recruitment software for agencies and HR teams, with an ATS, CRM and an AI interviewer.",
+  "about": "Manatal combines an applicant tracking system and recruitment CRM with AI candidate recommendations and profile enrichment. Its AI Interviewer runs first-round interviews with many candidates at once.",
   "pros": [
-    "Powerful AI-driven candidate ranking",
-    "Excellent analytics and reporting",
-    "Good customization options",
-    "Social media enrichment"
+    "ATS and CRM in one tool.",
+    "AI recommends and enriches candidates.",
+    "AI Interviewer for first-round screening."
   ],
   "cons": [
-    "Interface can be overwhelming initially",
-    "Premium pricing for advanced features",
-    "Mobile app could be improved"
+    "Advanced features need higher plans.",
+    "Many settings to learn at first."
   ],
   "capabilities": [
     "hr-recruiting",
@@ -24,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

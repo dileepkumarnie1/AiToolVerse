@@ -2,17 +2,16 @@
   "slug": "numerai",
   "name": "Numerai",
   "url": "https://numer.ai/",
-  "tagline": "Crowdsourced hedge fund powered by ML and crypto.",
-  "about": "Numerai is a hedge fund where data scientists build ML models to predict stock market, earning cryptocurrency for good predictions.",
+  "tagline": "Data science tournament where you build models that predict the stock market for Numerai's hedge fund.",
+  "about": "Numerai gives participants clean, anonymised stock market data. You train models, often with AI coding agents, submit predictions through an API and stake cryptocurrency on them, earning or losing based on results. Signals and Crypto tournaments use your own data.",
   "pros": [
-    "Earn crypto for predictions",
-    "Data science competition",
-    "Unique model"
+    "Hedge fund quality data for free.",
+    "Rewards for models that perform.",
+    "Leaderboards and an active forum."
   ],
   "cons": [
-    "Complex concept",
-    "Requires ML skills",
-    "Earnings vary greatly"
+    "Staking puts your own crypto at risk.",
+    "Needs real machine learning skills."
   ],
   "capabilities": [
     "finance",
@@ -20,8 +19,9 @@
   ],
   "pricing": "free",
   "openSource": false,
-  "skillLevel": "intermediate",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

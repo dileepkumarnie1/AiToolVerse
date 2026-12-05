@@ -3,7 +3,7 @@
   "name": "Plantix",
   "url": "https://plantix.net/",
   "tagline": "Free app that diagnoses crop diseases, pests and nutrient problems from a photo.",
-  "about": "Plantix uses image recognition AI to identify plant diseases, pests, and nutrient deficiencies from photos with treatment recommendations.",
+  "about": "Plantix diagnoses crop diseases, pests and nutrient problems from a phone photo, suggests treatments and connects farmers with experts and a community.",
   "pros": [
     "Diagnosis from a phone photo.",
     "Treatment suggestions.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

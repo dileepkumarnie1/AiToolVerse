@@ -3,7 +3,7 @@
   "name": "Prowork",
   "url": "https://prowork.ai/",
   "tagline": "Automates reconciliations, audits and reports for consumer brands’ operations and finance teams (formerly Parabola).",
-  "about": "Parabola helps operations teams automate data workflows visually without code, with AI-powered transformations.",
+  "about": "Prowork, formerly Parabola, automates reconciliations, audits, inventory and freight checks and reports for consumer brands, connecting to the tools finance and operations teams already use.",
   "pros": [
     "Visual, no-code data workflows.",
     "Documents each step for audits."
@@ -20,5 +20,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

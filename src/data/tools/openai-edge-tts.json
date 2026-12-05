@@ -3,7 +3,7 @@
   "name": "OpenAI Edge TTS",
   "url": "https://tts.travisvn.com/",
   "tagline": "Free, self-hosted text-to-speech server that mimics the OpenAI API using Microsoft Edge voices.",
-  "about": "Listen to high-quality text-to-speech samples and use Edge TTS, a free, OpenAI-compatible API leveraging Microsoft Edge voices.",
+  "about": "OpenAI Edge TTS is an open-source server that accepts OpenAI-style text-to-speech requests and answers them with Microsoft Edge's online voices. The site lets you browse and play voice samples by language and gender.",
   "pros": [
     "Drop-in for apps that expect OpenAI speech.",
     "Hundreds of free voices and languages."
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
