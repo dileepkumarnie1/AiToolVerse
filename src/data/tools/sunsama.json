@@ -3,7 +3,7 @@
   "name": "Sunsama",
   "url": "https://www.sunsama.com/",
   "tagline": "Daily planner that pulls tasks from your tools and helps you plan a realistic day.",
-  "about": "Sunsama is a calm daily planner that uses AI to help you plan achievable days and maintain work-life balance.",
+  "about": "Sunsama is a daily planner that pulls tasks from Asana, Jira, Gmail and other tools onto your calendar and guides you through planning a realistic day and reviewing it after. It works with Claude, ChatGPT and Cursor.",
   "pros": [
     "Guided daily planning ritual.",
     "Pulls tasks from Asana, Jira, Gmail and more."
@@ -20,5 +20,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

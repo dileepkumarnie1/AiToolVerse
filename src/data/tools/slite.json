@@ -3,7 +3,7 @@
   "name": "Slite",
   "url": "https://slite.com/",
   "tagline": "Company knowledge base that connects your work tools and keeps answers up to date for people and AI.",
-  "about": "Slite provides an AI-powered knowledge base for teams with smart organization.",
+  "about": "Slite connects to the tools where work happens to build a company knowledge base, flags pages that are out of date, and answers questions from that knowledge for your team and their AI tools.",
   "pros": [
     "Ask questions across your docs and tools.",
     "Flags outdated pages."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

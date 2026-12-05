@@ -3,7 +3,7 @@
   "name": "Sembly",
   "url": "https://www.sembly.ai/",
   "tagline": "Meeting assistant that records online meetings and writes notes, tasks, decisions and follow-ups.",
-  "about": "Automatically generate accurate meeting notes and transcripts. Sembly joins your meetings, works in the background, and delivers summaries you can trust.",
+  "about": "Sembly records online meetings and writes notes with tasks and decisions. Its agents prepare documents such as client proposals, and it is aimed at consultancies and other professional services.",
   "pros": [
     "Notes with tasks and decisions.",
     "Drafts follow-up documents.",
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

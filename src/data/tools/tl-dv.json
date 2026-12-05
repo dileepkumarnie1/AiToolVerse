@@ -3,17 +3,15 @@
   "name": "tl;dv",
   "url": "https://tldv.io/",
   "tagline": "Meeting recorder for Zoom, Meet and Teams with transcripts, summaries and CRM updates.",
-  "about": "tl;dv is designed for teams who need searchable video transcripts and time-stamped highlights. It's particularly popular with UX researchers and product teams who need to extract insights from user interviews and meetings.",
+  "about": "tl;dv records Zoom, Google Meet and Teams calls, writes transcripts and summaries, finds insights across many meetings and updates your CRM. An MCP server lets Claude and ChatGPT answer questions about your meetings.",
   "pros": [
-    "Powerful search within transcripts",
-    "Time-stamped highlight reels",
-    "Excellent for UX/product research",
-    "Easy snippet sharing"
+    "Free plan with unlimited recordings.",
+    "Insights across many meetings, not just one.",
+    "CRM updates and sales coaching."
   ],
   "cons": [
-    "May be over-featured for basic note-taking",
-    "Focus on video features vs pure transcription",
-    "Learning curve for advanced features"
+    "The bot joins calls visibly.",
+    "Advanced AI features need a paid plan."
   ],
   "capabilities": [
     "meeting-notes",
@@ -27,5 +25,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

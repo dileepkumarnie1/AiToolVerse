@@ -3,9 +3,11 @@
   "name": "TissueLab",
   "url": "https://www.tissuelab.org/",
   "tagline": "Agentic platform for medical image analysis from Zhi Huang’s research lab.",
-  "about": "An agentic AI platform for medical image analysis developed by Zhi Huang Lab. Analyze medical images with cutting-edge artificial intelligence technology.",
+  "about": "TissueLab is an agentic AI platform for medical image analysis from Zhi Huang's lab. It runs online or as a Windows and Mac app, lets researchers combine models as task nodes and refine classifiers, and its code is on GitHub.",
   "pros": [
-    "Combines AI agents with pathology tools."
+    "Combines AI agents with pathology tools.",
+    "Plug in any model as a task node.",
+    "Online platform plus Windows and Mac apps."
   ],
   "cons": [
     "A research tool, not for clinical diagnosis."
@@ -20,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

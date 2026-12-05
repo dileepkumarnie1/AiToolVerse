@@ -3,7 +3,7 @@
   "name": "Soundraw",
   "url": "https://soundraw.io/",
   "tagline": "Generates royalty-free music you can customise instrument by instrument, with stems.",
-  "about": "Soundraw generates royalty-free music with AI, allowing customization of mood, genre, length, and instruments.",
+  "about": "Soundraw generates beats and tracks with a model trained on music made by its own team. You can toggle instruments, change intensity and length in a mixer, blend genres and download stems; paid plans include commercial use.",
   "pros": [
     "Edit song sections and instruments.",
     "Download stems.",
@@ -15,10 +15,11 @@
   "capabilities": [
     "music-generation"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

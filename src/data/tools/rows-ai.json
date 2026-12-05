@@ -1,9 +1,9 @@
 {
   "slug": "rows-ai",
-  "name": "Rows AI",
+  "name": "Rows",
   "url": "https://rows.com/",
   "tagline": "Spreadsheet with AI that analyses data from 50+ sources, PDFs and bank accounts in plain language.",
-  "about": "Rows combines a modern spreadsheet interface with AI capabilities for natural language analysis and automated workflows.",
+  "about": "Rows is a spreadsheet with an AI analyst: it extracts data from PDFs, imports business data from over 50 sources and answers questions in plain language, without formulas or SQL. Rows has joined Superhuman.",
   "pros": [
     "Ask questions without formulas.",
     "Built-in connectors to many data sources.",
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

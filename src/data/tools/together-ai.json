@@ -2,17 +2,16 @@
   "slug": "together-ai",
   "name": "Together AI",
   "url": "https://together.ai/",
-  "tagline": "Developer platform for serving open-source AI models reliably and cost-effectively.",
-  "about": "Together AI provides a developer platform for serving open-source AI models with high reliability and low cost. Supports fine-tuning and deployment of various open models.",
+  "tagline": "Cloud for open AI models: serverless and dedicated inference, fine-tuning and GPU clusters.",
+  "about": "Together AI runs open models through serverless APIs, batch jobs and dedicated endpoints, offers fine-tuning and post-training, and rents GPU clusters for training.",
   "pros": [
-    "Cost-effective model serving",
-    "Wide selection of open-source models",
-    "Good for developers wanting control and flexibility"
+    "Many open models behind one API.",
+    "Fine-tuning and dedicated endpoints.",
+    "GPU clusters for training."
   ],
   "cons": [
-    "Requires technical knowledge to use effectively",
-    "Less polished interface than consumer products",
-    "Support primarily for open models"
+    "For developers and ML teams.",
+    "Costs need watching at scale."
   ],
   "capabilities": [
     "developer-api"
@@ -22,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

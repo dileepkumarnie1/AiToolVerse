@@ -2,25 +2,25 @@
   "slug": "reonomy",
   "name": "Reonomy",
   "url": "https://www.reonomy.com/",
-  "tagline": "Commercial real estate intelligence and property data platform.",
-  "about": "Reonomy unifies ownership, property, and transaction data to power CRE prospecting and market research.",
+  "tagline": "US commercial real estate data platform that finds the real owners behind properties and LLCs.",
+  "about": "Reonomy combines ownership, property and transaction records for over 54 million US commercial properties, so brokers and investors can find owners behind shell companies, build prospect lists and source off-market deals.",
   "pros": [
-    "Comprehensive CRE data.",
-    "Prospecting and outreach tools.",
-    "Data exports and integrations."
+    "Finds owners behind shell LLCs.",
+    "Prospect lists from property and owner data.",
+    "API for your own systems."
   ],
   "cons": [
-    "Coverage varies by region.",
-    "Data freshness considerations.",
-    "Seat‑based pricing."
+    "US properties only.",
+    "Priced for professional teams."
   ],
   "capabilities": [
     "real-estate"
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

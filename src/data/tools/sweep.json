@@ -3,7 +3,7 @@
   "name": "Sweep",
   "url": "https://github.com/sweepai/sweep",
   "tagline": "AI coding assistant for JetBrains IDEs with autocomplete, chat and an agent.",
-  "about": "Sweep is the best AI assistant for JetBrains.",
+  "about": "Sweep is an AI coding assistant for JetBrains IDEs such as IntelliJ and PyCharm, with next-edit autocomplete, chat and an agent for larger changes.",
   "pros": [
     "Built for JetBrains IDEs.",
     "Fast next-edit autocomplete."
@@ -19,5 +19,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Ultravox",
   "url": "https://www.ultravox.ai/",
   "tagline": "Real-time voice AI for building fast, natural phone and app voice agents (formerly Fixie).",
-  "about": "Ultravox, from the team formerly called Fixie, is a speech model and hosted platform for voice agents. It understands speech directly, without a separate transcription step, to keep replies fast.",
+  "about": "Ultravox is a speech model and hosted platform for voice agents. It understands speech directly, without a separate transcription step, to keep replies fast. Ultravox has been acquired by Inworld.",
   "pros": [
     "Low-latency, natural conversation.",
     "Open-weight model plus a hosted API.",
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

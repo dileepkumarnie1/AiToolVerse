@@ -1,19 +1,17 @@
 {
   "slug": "slidesgo-ai",
   "name": "Slidesgo AI",
-  "url": "https://slidesgo.com/ai-presentations",
-  "tagline": "AI presentation generator with extensive templates and easy export to Google Slides or PowerPoint.",
-  "about": "Slidesgo's AI generator provides access to a vast template library with AI-powered customization. Integration with Freepik brings extensive design assets, and easy export to Google Slides and PowerPoint ensures compatibility with existing workflows.",
+  "url": "https://slidesgo.com/ai/presentation-maker",
+  "tagline": "Generates editable presentations from a topic using Slidesgo templates, for Google Slides and PowerPoint.",
+  "about": "Slidesgo's AI presentation maker builds a deck from a topic or PDF using its template designs, ready to edit in Google Slides or PowerPoint. It also has AI tools for teachers, such as lesson plans and quizzes.",
   "pros": [
-    "Huge template library",
-    "Easy export to Google Slides and PowerPoint",
-    "Integration with Freepik for design assets",
-    "Good team collaboration features"
+    "Large library of template designs.",
+    "Exports to Google Slides and PowerPoint.",
+    "Extra AI tools for teachers."
   ],
   "cons": [
-    "AI features less advanced than dedicated tools",
-    "Template-heavy approach may limit originality",
-    "Free version has watermarks"
+    "Decks look template-based.",
+    "Free use is limited and needs attribution."
   ],
   "capabilities": [
     "presentations"
@@ -23,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

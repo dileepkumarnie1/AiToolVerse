@@ -3,7 +3,7 @@
   "name": "StackAI",
   "url": "https://www.stackai.com/",
   "tagline": "No-code platform for enterprises to build and deploy AI agents with security and compliance controls.",
-  "about": "Stack AI provides a visual builder for creating AI workflows and chatbots using various LLMs and data sources.",
+  "about": "StackAI gives IT teams a no-code platform to build, deploy and govern AI agents across a company, with connectors to business data and compliance controls. StackAI has been acquired by Asana.",
   "pros": [
     "Drag-and-drop agent builder.",
     "Many data connectors.",
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

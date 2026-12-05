@@ -3,7 +3,7 @@
   "name": "Simplified Presentation",
   "url": "https://simplified.com/ai-presentation-maker",
   "tagline": "Presentation maker inside Simplified that drafts an on-brand deck from a brief.",
-  "about": "Simplified's AI presentation maker creates designed slides with animations and team collaboration features.",
+  "about": "Simplified's presentation maker turns a brief into an on-brand deck using its templates and themes, and exports to PDF on the free plan.",
   "pros": [
     "Free plan includes PDF export.",
     "Part of a larger design and content suite."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

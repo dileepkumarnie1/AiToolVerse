@@ -2,25 +2,27 @@
   "slug": "sprinklr",
   "name": "Sprinklr",
   "url": "https://www.sprinklr.com/",
-  "tagline": "Enterprise AI platform for customer experience across social, marketing, and service.",
-  "about": "Sprinklr provides a unified AI platform for managing customer experience across social, marketing, and service channels.",
+  "tagline": "Enterprise customer experience platform for social media, marketing, insights and contact centres.",
+  "about": "Sprinklr runs social media management, marketing, social listening and customer service across many channels on one platform, with AI agents, agent assist and conversation analytics for contact centres.",
   "pros": [
-    "Comprehensive platform",
-    "Enterprise scale",
-    "AI insights"
+    "Social, marketing and service on one platform.",
+    "Covers a very wide range of channels.",
+    "AI agents and analytics for contact centres."
   ],
   "cons": [
-    "Very expensive",
-    "Complex",
-    "Long implementation"
+    "Priced for large companies.",
+    "Rollouts take months."
   ],
   "capabilities": [
-    "social-media"
+    "social-media",
+    "customer-support",
+    "marketing-seo"
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

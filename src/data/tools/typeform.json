@@ -3,7 +3,7 @@
   "name": "Typeform",
   "url": "https://www.typeform.com/",
   "tagline": "Conversational forms and surveys that ask one question at a time, with logic and AI follow-ups.",
-  "about": "Typeform creates beautiful, conversational forms and surveys with AI-powered insights, conditional logic, and integrations for collecting and analyzing data.",
+  "about": "Typeform builds forms, surveys and quizzes that ask one question at a time, with logic, video and AI follow-ups. It adds automated workflows, AI-moderated research studies and an MCP server for AI assistants.",
   "pros": [
     "Polished, one-question-at-a-time forms.",
     "Branching logic.",
@@ -22,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

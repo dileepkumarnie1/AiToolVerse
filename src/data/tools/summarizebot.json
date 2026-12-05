@@ -2,22 +2,25 @@
   "slug": "summarizebot",
   "name": "SummarizeBot",
   "url": "https://www.summarizebot.com/",
-  "tagline": "Summarisation and text analysis service for documents, links, images and audio, with an API.",
-  "about": "SummarizeBot can summarize various content types including text, articles, PDFs, and even images with text.",
+  "tagline": "Language AI for businesses: document summarisation, extraction, semantic search and AI agents, via API.",
+  "about": "SummarizeBot provides a natural language processing API and platforms that summarise and extract data from documents, search them semantically and run AI agents, including clinical evaluation report automation for medical devices.",
   "pros": [
-    "Handles many file types.",
-    "API for developers."
+    "Handles many document types.",
+    "API for developers.",
+    "Industry platforms such as medical device reports."
   ],
   "cons": [
-    "Basic interface."
+    "Aimed at businesses rather than individuals."
   ],
   "capabilities": [
-    "summarization"
+    "summarization",
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

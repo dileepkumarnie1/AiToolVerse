@@ -3,7 +3,7 @@
   "name": "Stampli",
   "url": "https://www.stampli.com/",
   "tagline": "Accounts payable and procure-to-pay platform with Billy, an AI that learns how you code invoices.",
-  "about": "Stampli uses AI to automate accounts payable, learning from your approvals to speed up invoice processing.",
+  "about": "Stampli connects procurement, accounts payable, vendor management, expenses and payments in one platform that integrates with your ERP. Its AI, Billy, learns how your team codes and approves invoices.",
   "pros": [
     "Learns your coding and approvals.",
     "Connects to many ERPs."
@@ -20,5 +20,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -1,9 +1,9 @@
 {
   "slug": "topaz-photo-ai",
   "name": "Topaz Photo",
-  "url": "https://www.topazlabs.com/topaz-photo-ai",
+  "url": "https://www.topazlabs.com/topaz-photo",
   "tagline": "Desktop photo enhancer for noise reduction, sharpening and upscaling, standalone or as a plugin.",
-  "about": "Topaz Photo AI combines noise reduction, sharpening, and upscaling in one tool using deep learning for professional results.",
+  "about": "Topaz Photo sharpens, denoises, unblurs, upscales and restores photos, and relights or colours them, on the desktop, on the web or as a plugin for Lightroom and Photoshop.",
   "pros": [
     "Excellent noise reduction and sharpening.",
     "Works as a Lightroom and Photoshop plugin.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

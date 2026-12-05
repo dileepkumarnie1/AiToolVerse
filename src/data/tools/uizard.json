@@ -3,7 +3,7 @@
   "name": "Uizard",
   "url": "https://uizard.io/",
   "tagline": "Design app, web and desktop screens from a prompt or a hand-drawn sketch, then prototype them.",
-  "about": "Uizard uses AI to speed up the design process. It can transform hand-drawn sketches into digital wireframes, generate UI designs from text prompts, and create entire design systems, making it a powerful tool for rapid prototyping.",
+  "about": "Uizard designs screens for apps, websites and desktop software. Autodesigner generates projects and themes from a prompt, and it turns hand-drawn wireframes and screenshots into editable mockups you can prototype.",
   "pros": [
     "Can convert hand-drawn sketches into digital designs.",
     "Generates multi-screen mockups from text prompts.",
@@ -22,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

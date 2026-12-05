@@ -3,7 +3,7 @@
   "name": "Salesloft",
   "url": "https://www.salesloft.com/",
   "tagline": "Sales engagement and revenue platform: cadences, call recording, forecasting and buyer signals.",
-  "about": "SalesLoft provides AI-enhanced sales engagement with workflow automation, coaching, and revenue intelligence.",
+  "about": "Salesloft combines cadences, a dialer, conversation recording, deal management and forecasting, using buyer signals and AI agents to suggest what reps should do next. Its platform now includes Clari forecasting and Drift chat.",
   "pros": [
     "Cadences, calls and forecasting in one platform.",
     "Includes AI chat agents for website leads.",
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

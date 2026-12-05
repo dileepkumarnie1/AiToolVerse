@@ -2,18 +2,16 @@
   "slug": "textio",
   "name": "Textio",
   "url": "https://textio.com/",
-  "tagline": "AI writing assistant for inclusive job descriptions",
-  "about": "Textio uses AI to augment job descriptions and communications to be more inclusive. It reduces bias in language, offers real-time suggestions for improving postings, and increases candidate diversity through data-driven writing guidance.",
+  "tagline": "AI for recruiting and performance reviews: better job posts, interview notes and fair feedback.",
+  "about": "Textio helps write job posts and recruiting emails that attract a wider range of candidates, records interview feedback with Lavalier, and coaches managers to write fair, useful performance feedback.",
   "pros": [
-    "Reduces unconscious bias in job postings",
-    "Real-time writing suggestions",
-    "Increases diversity in applicant pools",
-    "Data-backed recommendations"
+    "Flags biased language as you write.",
+    "Covers hiring and performance reviews.",
+    "Guidance based on outcome data."
   ],
   "cons": [
-    "Subscription required for full features",
-    "Limited to text optimization",
-    "May require cultural adaptation for global use"
+    "Priced for companies, not individuals.",
+    "Suggestions are tuned for US English."
   ],
   "capabilities": [
     "hr-recruiting",
@@ -24,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -1,18 +1,17 @@
 {
   "slug": "tray-io",
-  "name": "Tray.io",
+  "name": "Tray.ai",
   "url": "https://tray.ai/",
-  "tagline": "A flexible, low-code platform for integrating cloud stacks and automating processes.",
-  "about": "Tray.io is a low-code automation platform that gives users the power to integrate their entire cloud stack using a visual workflow builder. It is known for its flexibility and its powerful connector for working with any web-based API.",
+  "tagline": "AI orchestration platform for integrations, automations, apps and agents in large companies.",
+  "about": "Tray.ai connects business apps with an integration platform for workflows, APIs and MCP, runs apps and agents that teams build with AI, and governs AI tool access through an agent gateway.",
   "pros": [
-    "Extremely flexible and powerful for API-level integrations.",
-    "Visual workflow builder is powerful for complex logic.",
-    "Scalable for both departmental and enterprise-wide use cases."
+    "Handles complex API integrations.",
+    "Governance for AI apps and agents.",
+    "Scales across departments."
   ],
   "cons": [
-    "Aimed at users with some technical knowledge.",
-    "Can be expensive, with pricing based on usage and features.",
-    "Less focused on simple, no-code automations for beginners."
+    "Built for technical teams.",
+    "Priced for larger companies."
   ],
   "capabilities": [
     "automation",
@@ -24,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Relume",
   "url": "https://www.relume.ai/",
   "tagline": "Builds a business website with AI from a description, with hosting and your own domain.",
-  "about": "Relume generates website sitemaps and wireframes using AI, then exports to Figma or Webflow for development.",
+  "about": "Relume generates a sitemap, wireframes and design for a business website from a description, then publishes and hosts it or exports it to Figma, Webflow or React. It also has an MCP server and a library of 1,000+ React components.",
   "pros": [
     "Sitemap and wireframes in minutes.",
     "Exports to Figma and Webflow, or hosts the site."
@@ -20,5 +20,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

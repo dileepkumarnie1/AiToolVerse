@@ -3,7 +3,7 @@
   "name": "Regie.ai",
   "url": "https://www.regie.ai/",
   "tagline": "Prospecting platform: finds buyers, enriches contacts, researches signals and runs a parallel dialer.",
-  "about": "Regie uses AI to generate personalized sales content, email sequences, and social touches for sales teams.",
+  "about": "Regie.ai finds buyers that match your ideal customer profile, enriches emails and phone numbers, researches recent signals and drafts outreach in your voice, then dials up to five lines at once. A CRM is included and syncs with HubSpot or Salesforce.",
   "pros": [
     "Finds and enriches contacts for outreach.",
     "Dials several lines at once.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

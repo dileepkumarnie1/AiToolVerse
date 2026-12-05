@@ -2,17 +2,16 @@
   "slug": "rath",
   "name": "Rath",
   "url": "https://kanaries.net/rath",
-  "tagline": "Open-source AI data exploration tool with automated pattern discovery.",
-  "about": "Rath automatically discovers patterns and generates visualizations from your data using AI, with open-source flexibility.",
+  "tagline": "Open-source tool from Kanaries that explores a dataset automatically and suggests charts and patterns.",
+  "about": "RATH automates exploratory data analysis: load a dataset and it finds patterns, correlations and causal links and suggests visualisations you can refine. It is open source, with a hosted version from Kanaries.",
   "pros": [
-    "Open source",
-    "Automatic discovery",
-    "Pattern detection"
+    "Finds patterns and suggests charts in one click.",
+    "Causal analysis as well as correlations.",
+    "Open source, with a hosted version."
   ],
   "cons": [
-    "Technical setup",
-    "Less polished UI",
-    "Smaller community"
+    "Smaller community than mainstream BI tools.",
+    "Large datasets need your own setup."
   ],
   "capabilities": [
     "data-analysis",
@@ -24,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

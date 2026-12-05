@@ -3,7 +3,7 @@
   "name": "Unbabel",
   "url": "https://unbabel.com/",
   "tagline": "Translation platform for businesses that combines machine translation with quality checks and human editors.",
-  "about": "Unbabel combines AI translation with human review for high-quality results.",
+  "about": "Unbabel's language operations platform translates customer service chats and content with machine translation, estimates quality and sends risky translations to its community of human editors.",
   "pros": [
     "Quality estimation flags risky translations.",
     "Human editors when quality matters.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

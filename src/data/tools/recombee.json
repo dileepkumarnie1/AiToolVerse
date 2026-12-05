@@ -2,17 +2,16 @@
   "slug": "recombee",
   "name": "Recombee",
   "url": "https://www.recombee.com/",
-  "tagline": "AI recommendation engine for e-commerce with real-time personalization.",
-  "about": "Recombee provides a flexible AI recommendation API that learns from user behavior in real-time.",
+  "tagline": "Recommendation and search engine for websites and apps, learning from user behaviour in real time.",
+  "about": "Recombee personalises recommendations and semantic search for e-commerce, media and marketplaces through a REST API, SDKs and no-code widgets, with analytics on what users engage with.",
   "pros": [
-    "Real-time learning",
-    "Flexible API",
-    "Affordable"
+    "Recommendations update in real time.",
+    "Search and recommendations from one service.",
+    "SDKs, catalogue feeds and no-code widgets."
   ],
   "cons": [
-    "Technical setup",
-    "Documentation complexity",
-    "Self-serve only"
+    "Needs developer work to integrate.",
+    "Results depend on having enough interaction data."
   ],
   "capabilities": [
     "ecommerce",
@@ -23,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "Relevance AI",
   "url": "https://relevanceai.com/",
   "tagline": "Builds teams of AI agents for sales and revenue work, tied to your systems and goals.",
-  "about": "Relevance AI lets go-to-market teams build specialist agents for research, prospecting and follow-ups without code. Agents connect to your CRM and other tools and work toward the revenue targets you set.",
+  "about": "Relevance AI lets go-to-market teams turn processes into 'factories' of specialist agents for research, prospecting and follow-ups, without code. Agents connect to your CRM and other tools and are measured on revenue goals.",
   "pros": [
     "No-code agent building.",
     "Connects to CRM and sales tools.",
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

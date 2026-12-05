@@ -3,7 +3,7 @@
   "name": "Reka",
   "url": "https://reka.ai/",
   "tagline": "Multimodal AI models (Spark, Edge, Flash, Core) that understand video, images, audio and text.",
-  "about": "Reka provides multimodal AI that can understand and generate content across text, images, and audio modalities.",
+  "about": "Reka is an AI research lab building multimodal models that process and generate video, images, audio and text in real time. Businesses in security, media and defence use them through its platform.",
   "pros": [
     "Strong video understanding.",
     "Models sized for edge devices up to servers."
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

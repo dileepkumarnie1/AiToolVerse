@@ -3,6 +3,7 @@
   "name": "Skyvern",
   "url": "https://www.skyvern.com/",
   "tagline": "Automates browser workflows with AI vision, such as logins, forms and data extraction, without selectors.",
+  "about": "Skyvern uses language and vision models to understand web pages, so automations keep working when sites change. Open-source core plus a hosted cloud.",
   "pros": [
     "No brittle selectors to maintain.",
     "Handles forms and logins on unfamiliar sites.",
@@ -21,6 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
-  "source": "legacy",
-  "about": "Skyvern uses language and vision models to understand web pages, so automations keep working when sites change. Open-source core plus a hosted cloud."
+  "reviewedAt": "2026-12-05",
+  "source": "legacy"
 }

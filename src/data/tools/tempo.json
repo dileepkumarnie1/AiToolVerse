@@ -2,25 +2,25 @@
   "slug": "tempo",
   "name": "Tempo",
   "url": "https://tempo.fit/",
-  "tagline": "AI home gym with 3D motion sensors for form correction and personalized workouts.",
-  "about": "Tempo uses 3D sensors and AI to analyze your form in real-time, providing corrections and tracking your progress.",
+  "tagline": "Home strength training with AI form feedback, adaptive plans and virtual personal training.",
+  "about": "Tempo combines home gym equipment with sensors that track your form and reps, adaptive strength plans and virtual sessions with personal trainers, through a membership.",
   "pros": [
-    "Real-time form feedback",
-    "All-in-one equipment",
-    "Live and on-demand classes"
+    "Real-time form feedback.",
+    "Plans adapt to your progress.",
+    "Virtual personal training sessions."
   ],
   "cons": [
-    "Expensive initial cost",
-    "Requires space",
-    "Monthly subscription"
+    "Equipment and membership are a significant cost.",
+    "Needs space at home."
   ],
   "capabilities": [
     "health-fitness"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

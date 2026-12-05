@@ -2,26 +2,25 @@
   "slug": "tally",
   "name": "Tally",
   "url": "https://tally.so/",
-  "tagline": "Free, unlimited forms with AI assistance and no coding required",
-  "about": "Tally offers completely free, unlimited forms with AI assistance, no branding, and powerful features without requiring coding skills.",
+  "tagline": "Form builder where you type a form like a document; unlimited forms and responses are free.",
+  "about": "Tally builds forms and surveys as you type, like writing a doc, or from an AI prompt. Unlimited forms and submissions are free, with logic, payments and integrations; Tally Pro adds branding removal and team features.",
   "pros": [
-    "Completely free with unlimited forms",
-    "No Tally branding",
-    "Simple, intuitive interface",
-    "Good for non-technical users"
+    "Unlimited forms and responses on the free plan.",
+    "Writing a form feels like a document.",
+    "Logic, payments and integrations included."
   ],
   "cons": [
-    "Fewer advanced features than paid alternatives",
-    "Smaller ecosystem of integrations",
-    "No phone support"
+    "Fewer advanced survey features than Typeform or Qualtrics.",
+    "Custom branding needs Tally Pro."
   ],
   "capabilities": [
     "forms-surveys"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

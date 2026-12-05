@@ -2,18 +2,16 @@
   "slug": "read-ai",
   "name": "Read.ai",
   "url": "https://www.read.ai/",
-  "tagline": "AI meeting assistant with video summaries, playback, and engagement metrics for remote teams.",
-  "about": "Read.ai provides comprehensive meeting intelligence including video summaries, playback features, and engagement metrics. It's particularly useful for remote teams wanting to understand meeting dynamics and participation.",
+  "tagline": "AI note-taker for meetings, with summaries, transcripts and search across meetings, email and chat.",
+  "about": "Read AI joins Zoom, Google Meet and Teams to write summaries, transcripts and action items, and searches across your meetings, email and messages. It works as a Claude connector, ChatGPT app and MCP server.",
   "pros": [
-    "Video summaries and playback",
-    "Engagement and participation metrics",
-    "Good for remote team dynamics",
-    "Action item tracking"
+    "Summaries and action items after every meeting.",
+    "Search across meetings, email and chat.",
+    "Apps for desktop, phone and browser."
   ],
   "cons": [
-    "Requires camera-on meetings for full features",
-    "Privacy concerns with engagement tracking",
-    "Learning curve for analytics"
+    "Joins meetings automatically unless you change the settings.",
+    "Engagement scores can make participants uneasy."
   ],
   "capabilities": [
     "meeting-notes",
@@ -25,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

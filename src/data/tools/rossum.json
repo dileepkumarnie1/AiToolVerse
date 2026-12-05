@@ -3,7 +3,7 @@
   "name": "Rossum",
   "url": "https://rossum.ai/",
   "tagline": "Document processing for transactional workflows such as invoices, orders and logistics paperwork.",
-  "about": "Rossum uses cognitive data capture to understand documents like a human would, learning from corrections and improving over time.",
+  "about": "Rossum reads invoices, orders and logistics documents without templates, learns from corrections and automates the workflow around them, with AI agents for finance and supply chain. Rossum is now part of Coupa.",
   "pros": [
     "Learns from your corrections.",
     "Handles varied layouts without templates.",
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

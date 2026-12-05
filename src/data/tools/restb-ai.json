@@ -2,25 +2,25 @@
   "slug": "restb-ai",
   "name": "Restb.ai",
   "url": "https://restb.ai/",
-  "tagline": "AI image recognition for real estate photos including tagging and quality analysis.",
-  "about": "Restb.ai uses AI to automatically tag and analyze real estate photos for property features and quality.",
+  "tagline": "Computer vision for real estate photos: tagging, property condition, captions and compliance checks.",
+  "about": "Restb.ai analyses property photos to tag rooms and features, score condition, write captions and descriptions, and detect watermarks and duplicates. It is used by listing services, valuation models, appraisers and insurers.",
   "pros": [
-    "Photo analysis",
-    "Auto-tagging",
-    "Quality scoring"
+    "Tags rooms and features automatically.",
+    "Condition scores for valuation models.",
+    "Photo compliance checks for listing services."
   ],
   "cons": [
-    "Photo focus only",
-    "API integration",
-    "Niche use case"
+    "Sold to real estate companies through an API.",
+    "Not a tool for individual agents."
   ],
   "capabilities": [
     "real-estate"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,18 +2,16 @@
   "slug": "smartling",
   "name": "Smartling",
   "url": "https://www.smartling.com/",
-  "tagline": "Enterprise AI translation with human post-editing, risk assessment, and workflow automation for large-scale projects.",
-  "about": "Smartling is an enterprise-level solution combining AI translation with human post-editing. It includes built-in translation risk assessment, workflow automation, and is designed for organizations needing granular control over quality and compliance.",
+  "tagline": "Translation platform for companies, combining AI translation, human translators and workflow automation.",
+  "about": "Smartling manages translation of websites, apps and documents. It translates with AI, routes work to human linguists where needed, estimates quality risk and connects to content platforms, with analytics on cost and speed.",
   "pros": [
-    "Hybrid AI + human approach",
-    "Advanced quality control",
-    "Workflow automation",
-    "Enterprise-grade features"
+    "AI and human translation in one workflow.",
+    "Quality risk estimates for each translation.",
+    "Many content platform integrations."
   ],
   "cons": [
-    "Higher learning curve",
-    "Premium enterprise pricing",
-    "Complex for simple projects"
+    "Priced for larger companies.",
+    "More than small projects need."
   ],
   "capabilities": [
     "translation",
@@ -24,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

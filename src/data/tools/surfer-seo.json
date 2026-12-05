@@ -1,9 +1,9 @@
 {
   "slug": "surfer-seo",
-  "name": "Surfer SEO",
+  "name": "Surfer",
   "url": "https://surfer.ai/",
   "tagline": "SEO and AI-visibility tool: track brand mentions in ChatGPT and Google, and optimise content.",
-  "about": "Surfer SEO analyzes the top-ranking pages for a given keyword and provides a data-driven blueprint for how to write and structure your content to rank. It gives recommendations on keywords, structure, word count, and more.",
+  "about": "Surfer tracks how often your brand is cited in ChatGPT and other AI answers as well as Google, and helps write and optimise content with an editor that scores it against top results. Surfer is part of the Positive group.",
   "pros": [
     "Tracks mentions in AI answers as well as Google.",
     "Content editor with live optimisation score."
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

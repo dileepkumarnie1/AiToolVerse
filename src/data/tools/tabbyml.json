@@ -3,16 +3,15 @@
   "name": "TabbyML",
   "url": "https://github.com/TabbyML/tabby",
   "tagline": "Self-hosted AI code assistant for completions and chat.",
-  "about": "TabbyML is an open, self‑hostable coding assistant that provides fast, private code completions and chat across editors and languages.",
+  "about": "Tabby is an open-source coding assistant you host yourself, giving private code completion and chat in VS Code, JetBrains and other editors, using open models on your own GPUs or CPUs.",
   "pros": [
-    "On‑prem and private by design.",
-    "Good performance on commodity GPUs/CPUs.",
-    "Active OSS community."
+    "Code never leaves your servers.",
+    "Works with open models of your choice.",
+    "Plugins for major editors."
   ],
   "cons": [
-    "Requires setup and ops.",
-    "Smaller model zoo than proprietary tools.",
-    "Quality depends on config and hardware."
+    "You run and maintain the server.",
+    "Quality depends on the model and hardware you choose."
   ],
   "capabilities": [
     "code-assistant",
@@ -23,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

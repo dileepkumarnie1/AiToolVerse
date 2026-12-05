@@ -1,19 +1,17 @@
 {
   "slug": "simplified-ai",
-  "name": "Simplified AI",
+  "name": "Simplified",
   "url": "https://simplified.com/",
-  "tagline": "Integrated design, writing, and collaboration platform with AI-generated text, graphics, and direct scheduling.",
-  "about": "Simplified integrates design, writing, and collaboration features with AI-generated text and graphics, extensive templates, team editing capabilities, and direct scheduling to social platforms.",
+  "tagline": "Marketing platform with AI agents that plan, create, approve and publish social content for teams.",
+  "about": "Simplified gives marketing teams brand kits, design and video tools, approvals, scheduling and reports. Riley, its agent, plans and publishes social posts, and other agents such as Claude or Codex can run it through MCP.",
   "pros": [
-    "Design and writing in one tool",
-    "Team collaboration",
-    "Good template library",
-    "Direct scheduling"
+    "Design, writing and publishing in one place.",
+    "Agents work within your brand kit.",
+    "Approvals and reports for agencies."
   ],
   "cons": [
-    "Can be overwhelming with features",
-    "Quality varies by template",
-    "Learning curve for full capabilities"
+    "Many features to learn.",
+    "Agent credits are limited by plan."
   ],
   "capabilities": [
     "social-media",
@@ -25,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

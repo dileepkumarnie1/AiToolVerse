@@ -2,25 +2,25 @@
   "slug": "savvycal",
   "name": "SavvyCal",
   "url": "https://savvycal.com/",
-  "tagline": "Smarter scheduling with personalized links and overlay calendars.",
-  "about": "SavvyCal provides smarter scheduling with personalized booking and calendar overlays.",
+  "tagline": "Scheduling links that let invitees overlay their own calendar to find a time.",
+  "about": "SavvyCal shares booking links where invitees can overlay their own calendar on your availability. You control buffers, limits and preferred times, and can send personal links to important contacts.",
   "pros": [
-    "User-friendly",
-    "Personalized experience",
-    "Clean interface"
+    "Invitees see their calendar next to yours.",
+    "Fine control over buffers, limits and preferred times.",
+    "Polished booking pages."
   ],
   "cons": [
-    "Subscription",
-    "Limited AI vs others",
-    "Smaller platform"
+    "No free plan, only a money-back guarantee.",
+    "Few AI features compared with newer schedulers."
   ],
   "capabilities": [
     "scheduling"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

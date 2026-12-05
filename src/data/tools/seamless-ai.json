@@ -3,7 +3,7 @@
   "name": "Seamless.AI",
   "url": "https://seamless.ai/",
   "tagline": "B2B contact finder that searches for verified emails and direct dials for sales prospecting.",
-  "about": "Seamless.AI uses AI to find and verify B2B contact information in real-time for sales prospecting.",
+  "about": "Seamless.AI searches for B2B contacts' emails and phone numbers, tracks buyer intent and job changes, enriches your CRM and helps write and send outreach. It has a Chrome extension for LinkedIn.",
   "pros": [
     "Large contact database.",
     "Chrome extension for LinkedIn."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

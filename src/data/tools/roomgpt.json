@@ -3,23 +3,24 @@
   "name": "RoomGPT",
   "url": "https://www.roomgpt.io/",
   "tagline": "Upload a room photo and get redesigned versions in different styles.",
-  "about": "RoomGPT uses AI to reimagine your rooms in different styles, providing quick design inspiration from photos.",
+  "about": "RoomGPT redesigns a photo of your room in a chosen style and room type, giving quick ideas for decorating.",
   "pros": [
-    "Quick design ideas.",
-    "Simple to use."
+    "Quick redesign ideas from one photo.",
+    "Very simple to use."
   ],
   "cons": [
-    "Basic controls.",
-    "Lower quality than paid tools."
+    "Few controls over the result.",
+    "Plain results compared with dedicated design tools."
   ],
   "capabilities": [
     "interior-design",
     "graphic-design"
   ],
-  "pricing": "free",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

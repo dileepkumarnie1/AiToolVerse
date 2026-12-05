@@ -3,7 +3,7 @@
   "name": "Recorded Future",
   "url": "https://www.recordedfuture.com/",
   "tagline": "Threat intelligence platform that tracks attackers, vulnerabilities and risks across the web.",
-  "about": "Recorded Future uses AI to analyze threat data from across the internet, providing actionable intelligence for security teams.",
+  "about": "Recorded Future collects threat data from across the open, deep and dark web and technical sources, and turns it into intelligence on attackers, vulnerabilities and risks to your company, with automation for security teams.",
   "pros": [
     "Very broad intelligence sources.",
     "Prioritises threats relevant to you.",
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

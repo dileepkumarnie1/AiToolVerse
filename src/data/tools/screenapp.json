@@ -2,18 +2,16 @@
   "slug": "screenapp",
   "name": "ScreenApp",
   "url": "https://screenapp.io/",
-  "tagline": "AI transcription, video summarization, editing suite, and multi-language support for screen recordings",
-  "about": "ScreenApp provides AI-powered screen recording with automatic transcription, video summarization, and support for multiple languages, making it ideal for creating searchable video content.",
+  "tagline": "Records meetings, screen and audio, then transcribes, summarises and makes them searchable.",
+  "about": "ScreenApp records meetings, your screen or audio on desktop, phone or in the browser, then transcribes with speaker labels, writes notes and summaries and lets you search for any moment.",
   "pros": [
-    "Automatic AI transcription of recordings",
-    "Video summarization features save time",
-    "Multi-language support for global teams",
-    "Searchable transcripts make content discoverable"
+    "Recording, transcription and notes in one tool.",
+    "Apps for Mac, Windows, phones and Chrome.",
+    "Search across all your recordings."
   ],
   "cons": [
-    "Requires stable internet connection for AI features",
-    "Pricing can add up for heavy users",
-    "May have accuracy issues with technical jargon"
+    "Free plan limits recording and AI use.",
+    "Technical jargon can trip up transcripts."
   ],
   "capabilities": [
     "screen-recording",
@@ -25,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

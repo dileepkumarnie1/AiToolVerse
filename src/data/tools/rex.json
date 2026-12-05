@@ -3,7 +3,7 @@
   "name": "Rex",
   "url": "https://www.rexsoftware.com/",
   "tagline": "Real estate agency platform for sales, rentals, property management and marketing.",
-  "about": "Rex provides an AI-powered CRM for real estate agencies with automated workflows and client insights.",
+  "about": "Rex is real estate agency software covering a CRM, property management, social media marketing, agency websites and trust accounting, with AI that uses your CRM data to suggest next actions.",
   "pros": [
     "Covers sales and property management in one system.",
     "Built for agencies."
@@ -20,5 +20,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

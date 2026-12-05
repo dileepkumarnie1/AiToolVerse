@@ -3,7 +3,7 @@
   "name": "Samsara",
   "url": "https://www.samsara.com/",
   "tagline": "Connected operations platform for fleets and field work: GPS, dash cams, safety and maintenance.",
-  "about": "Samsara provides AI-powered fleet management, driver safety, and industrial operations monitoring.",
+  "about": "Samsara connects vehicles, equipment and sites with its own sensors and AI dash cams, covering GPS tracking, routing, driver safety, compliance, fuel and maintenance in one platform.",
   "pros": [
     "AI dash cams for driver safety.",
     "Fleet tracking and maintenance in one app."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

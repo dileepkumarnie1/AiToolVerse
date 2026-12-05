@@ -2,17 +2,16 @@
   "slug": "vance-ai",
   "name": "Vance AI",
   "url": "https://vanceai.com/",
-  "tagline": "AI photo editing suite with tools for enhancement, restoration, upscaling, and background removal.",
-  "about": "Vance AI offers a comprehensive suite of AI-powered image tools including enhancer, sharpener, denoiser, and image enlarger.",
+  "tagline": "Online photo and video enhancement: upscaling, sharpening, denoising, restoration and background removal.",
+  "about": "VanceAI enhances, upscales, sharpens and denoises photos, removes backgrounds and generates images, with newer video tools. It offers web and desktop apps, an API, a ComfyUI node and an agent skill.",
   "pros": [
-    "Multiple tools in one",
-    "Good quality output",
-    "Desktop and web options"
+    "Many image tools in one place.",
+    "API and ComfyUI integration.",
+    "Desktop apps as well as web."
   ],
   "cons": [
-    "Credits system",
-    "Can be pricey",
-    "Variable tool quality"
+    "Runs on credits that go quickly.",
+    "Results vary between tools."
   ],
   "capabilities": [
     "photo-editing"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

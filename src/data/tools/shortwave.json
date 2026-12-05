@@ -3,7 +3,7 @@
   "name": "Shortwave",
   "url": "https://www.shortwave.com/",
   "tagline": "Email client with an AI assistant that organises, writes, searches and schedules from a prompt.",
-  "about": "Shortwave provides AI-powered email with smart organization and writing features.",
+  "about": "Shortwave is an email client for Gmail with an AI agent that organises your inbox, writes replies, searches your history and schedules meetings from a prompt. It connects to Slack, Notion, Asana, HubSpot and other tools.",
   "pros": [
     "AI search across your whole mailbox.",
     "Drafts replies in your style.",
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

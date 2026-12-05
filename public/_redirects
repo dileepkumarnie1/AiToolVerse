@@ -506,8 +506,8 @@
 /tools/microsoft-copilot-for-outlook/ /tools/microsoft-copilot-for-m365/ 301
 
 # Removed or renamed in copy clean-up batch 5 (Dec 2026); Sora was discontinued by OpenAI in 2026
-/tools/syllabi-open-source-agentic-ai-with-tools-rag-and-multi-chan /tools/syllabi/ 301
-/tools/syllabi-open-source-agentic-ai-with-tools-rag-and-multi-chan/ /tools/syllabi/ 301
+/tools/syllabi-open-source-agentic-ai-with-tools-rag-and-multi-chan /best/chat-assistant/ 301
+/tools/syllabi-open-source-agentic-ai-with-tools-rag-and-multi-chan/ /best/chat-assistant/ 301
 /tools/sora /best/video-generation/ 301
 /tools/sora/ /best/video-generation/ 301
 /tools/remove-bg /best/photo-editing/ 301
@@ -687,6 +687,12 @@
 /alternatives/lex/                      /best/writing/                                301
 /tools/obviously-ai                     /best/data-analysis/                          301
 /tools/obviously-ai/                    /best/data-analysis/                          301
+
+# Removed in the batch 5 re-check (domain lapsed, duplicate)
+/tools/syllabi                          /best/chat-assistant/                         301
+/tools/syllabi/                         /best/chat-assistant/                         301
+/tools/stable-diffusion-xl              /tools/stable-diffusion/                      301
+/tools/stable-diffusion-xl/             /tools/stable-diffusion/                      301
 
 # Wildcard rules stay at the very end. Cloudflare counts every rule after the first wildcard as
 # "dynamic" and allows only 100 of those, so new redirects go above this block.

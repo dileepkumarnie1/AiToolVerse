@@ -2,18 +2,16 @@
   "slug": "sprout-social",
   "name": "Sprout Social",
   "url": "https://sproutsocial.com/",
-  "tagline": "Comprehensive social media management with AI analytics",
-  "about": "Sprout Social is renowned for comprehensive analytics, tracking audience engagement, competitor performance, hashtag trends, and delivering actionable recommendations using AI. It's designed for brands that want to optimize their strategy and report results.",
+  "tagline": "Social media management for brands: publishing, engagement, listening, analytics and influencer marketing.",
+  "about": "Sprout Social plans and publishes posts, collects comments and messages in one inbox with AI reply suggestions, and reports on performance, competitors and trends. It also covers social listening and influencer marketing.",
   "pros": [
-    "Powerful analytics and reporting",
-    "Competitor analysis features",
-    "Team collaboration tools",
-    "Excellent customer support"
+    "Detailed analytics and reports.",
+    "One inbox for comments and messages.",
+    "Listening and influencer tools on the same platform."
   ],
   "cons": [
-    "Premium pricing for small businesses",
-    "Steep learning curve",
-    "Some features require higher tier plans"
+    "Expensive per seat for small teams.",
+    "Some features only on higher plans."
   ],
   "capabilities": [
     "social-media",
@@ -24,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
