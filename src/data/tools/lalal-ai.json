@@ -15,8 +15,7 @@
     "The quality of separation can depend on the complexity of the source audio."
   ],
   "capabilities": [
-    "music-generation",
-    "transcription"
+    "music-generation"
   ],
   "pricing": "freemium",
   "openSource": false,

@@ -16,8 +16,7 @@
   ],
   "capabilities": [
     "scheduling",
-    "automation",
-    "meeting-notes"
+    "automation"
   ],
   "pricing": "freemium",
   "openSource": false,

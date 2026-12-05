@@ -12,8 +12,7 @@
     "Sold to large companies in regulated fields."
   ],
   "capabilities": [
-    "research-search",
-    "science"
+    "responsible-ai"
   ],
   "pricing": "paid",
   "openSource": false,

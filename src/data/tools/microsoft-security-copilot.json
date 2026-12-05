@@ -16,8 +16,7 @@
   ],
   "capabilities": [
     "cybersecurity",
-    "chat-assistant",
-    "code-assistant"
+    "chat-assistant"
   ],
   "pricing": "paid",
   "openSource": false,

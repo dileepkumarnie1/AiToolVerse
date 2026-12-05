@@ -13,9 +13,9 @@
     "Windows only."
   ],
   "capabilities": [
+    "language-learning",
     "translation",
-    "transcription",
-    "education-tutor"
+    "transcription"
   ],
   "pricing": "free",
   "openSource": true,

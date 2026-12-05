@@ -16,7 +16,6 @@
   ],
   "capabilities": [
     "automation",
-    "code-assistant",
     "app-builder",
     "developer-api"
   ],

@@ -16,8 +16,7 @@
   ],
   "capabilities": [
     "data-analysis",
-    "notes-knowledge",
-    "science"
+    "notes-knowledge"
   ],
   "pricing": "freemium",
   "openSource": false,

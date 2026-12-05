@@ -17,9 +17,8 @@
   ],
   "capabilities": [
     "email",
-    "chat-assistant",
     "summarization",
-    "automation"
+    "writing"
   ],
   "pricing": "freemium",
   "openSource": false,

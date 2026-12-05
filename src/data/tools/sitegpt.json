@@ -13,8 +13,7 @@
   ],
   "capabilities": [
     "customer-support",
-    "chat-assistant",
-    "writing"
+    "chat-assistant"
   ],
   "pricing": "freemium",
   "openSource": false,

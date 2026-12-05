@@ -16,9 +16,7 @@
     "No phone support"
   ],
   "capabilities": [
-    "forms-surveys",
-    "code-assistant",
-    "app-builder"
+    "forms-surveys"
   ],
   "pricing": "free",
   "openSource": false,

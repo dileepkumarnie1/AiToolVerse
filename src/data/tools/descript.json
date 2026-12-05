@@ -18,8 +18,7 @@
   "capabilities": [
     "video-editing",
     "podcast",
-    "transcription",
-    "video-generation"
+    "transcription"
   ],
   "pricing": "freemium",
   "openSource": false,

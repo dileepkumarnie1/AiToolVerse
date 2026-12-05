@@ -16,7 +16,6 @@
   ],
   "capabilities": [
     "code-assistant",
-    "chat-assistant",
     "developer-api"
   ],
   "pricing": "free",

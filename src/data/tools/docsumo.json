@@ -15,8 +15,8 @@
     "Limited free tier"
   ],
   "capabilities": [
-    "notes-knowledge",
-    "automation"
+    "automation",
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": false,

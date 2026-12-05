@@ -16,8 +16,7 @@
   ],
   "capabilities": [
     "automation",
-    "code-assistant",
-    "app-builder"
+    "agents"
   ],
   "pricing": "paid",
   "openSource": false,

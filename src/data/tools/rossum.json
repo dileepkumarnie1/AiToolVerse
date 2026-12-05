@@ -13,8 +13,8 @@
     "Priced for high-volume businesses."
   ],
   "capabilities": [
-    "notes-knowledge",
-    "automation"
+    "automation",
+    "data-analysis"
   ],
   "pricing": "paid",
   "openSource": false,

@@ -16,8 +16,7 @@
     "Basic collaboration features"
   ],
   "capabilities": [
-    "diagrams",
-    "data-analysis"
+    "diagrams"
   ],
   "pricing": "free",
   "openSource": true,

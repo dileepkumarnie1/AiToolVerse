@@ -16,8 +16,8 @@
     "Focused on post-production only"
   ],
   "capabilities": [
-    "music-generation",
-    "podcast"
+    "podcast",
+    "automation"
   ],
   "pricing": "freemium",
   "openSource": false,

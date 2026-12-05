@@ -14,8 +14,7 @@
   ],
   "capabilities": [
     "transcription",
-    "writing",
-    "meeting-notes"
+    "writing"
   ],
   "pricing": "freemium",
   "openSource": false,

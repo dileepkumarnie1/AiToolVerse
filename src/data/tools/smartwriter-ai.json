@@ -16,10 +16,9 @@
     "Can feel automated if not customized"
   ],
   "capabilities": [
+    "sales-crm",
     "email",
-    "chat-assistant",
-    "automation",
-    "research-search"
+    "automation"
   ],
   "pricing": "freemium",
   "openSource": false,

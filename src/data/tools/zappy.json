@@ -16,9 +16,7 @@
     "Basic functionality compared to pro tools"
   ],
   "capabilities": [
-    "screen-recording",
-    "education-tutor",
-    "video-generation"
+    "screen-recording"
   ],
   "pricing": "free",
   "openSource": false,

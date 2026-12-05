@@ -16,8 +16,7 @@
   ],
   "capabilities": [
     "developer-api",
-    "code-assistant",
-    "responsible-ai"
+    "agents"
   ],
   "pricing": "freemium",
   "openSource": false,

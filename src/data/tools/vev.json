@@ -15,8 +15,8 @@
     "The AI is an assistant, not a replacement for design skills."
   ],
   "capabilities": [
-    "graphic-design",
-    "writing"
+    "app-builder",
+    "graphic-design"
   ],
   "pricing": "freemium",
   "openSource": false,

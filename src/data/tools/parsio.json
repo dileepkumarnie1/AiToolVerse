@@ -15,9 +15,9 @@
     "Limited OCR for handwriting"
   ],
   "capabilities": [
-    "notes-knowledge",
+    "automation",
     "email",
-    "automation"
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": false,

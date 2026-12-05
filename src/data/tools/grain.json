@@ -16,7 +16,6 @@
   ],
   "capabilities": [
     "meeting-notes",
-    "chat-assistant",
     "notes-knowledge",
     "video-editing"
   ],

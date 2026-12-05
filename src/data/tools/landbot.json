@@ -17,7 +17,6 @@
   "capabilities": [
     "customer-support",
     "chat-assistant",
-    "code-assistant",
     "app-builder"
   ],
   "pricing": "freemium",

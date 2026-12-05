@@ -15,9 +15,7 @@
     "Suggestions may vary in quality"
   ],
   "capabilities": [
-    "writing",
-    "chat-assistant",
-    "graphic-design"
+    "writing"
   ],
   "pricing": "freemium",
   "openSource": false,

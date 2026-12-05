@@ -15,8 +15,7 @@
   ],
   "capabilities": [
     "research-search",
-    "science",
-    "data-analysis"
+    "science"
   ],
   "pricing": "freemium",
   "openSource": false,

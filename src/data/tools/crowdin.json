@@ -17,8 +17,8 @@
   ],
   "capabilities": [
     "translation",
-    "code-assistant",
-    "automation"
+    "automation",
+    "developer-api"
   ],
   "pricing": "freemium",
   "openSource": false,

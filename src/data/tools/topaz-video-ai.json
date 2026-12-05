@@ -16,9 +16,8 @@
     "Requires powerful hardware for best results"
   ],
   "capabilities": [
-    "video-generation",
-    "photo-editing",
-    "video-editing"
+    "video-editing",
+    "photo-editing"
   ],
   "pricing": "paid",
   "openSource": false,
