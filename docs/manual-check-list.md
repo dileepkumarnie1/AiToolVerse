@@ -1,0 +1,148 @@
+# Tools still to check by hand
+
+These 128 tools have no `reviewedAt` date. The automated re-check (PRs #62 to #68, December 2026) could not read their sites: they either block automated requests or show no readable text without a browser. Everything else in the catalog has been checked against its own site.
+
+## How to check one
+
+1. Open the site in a browser.
+2. Compare it with `src/data/tools/<slug>.json`: name, URL, tagline, about, pros, cons, capabilities, pricing, open source and skill level. The rules are in `.claude/skills/add-tool/SKILL.md`.
+3. Fix anything that is wrong, then set `"reviewedAt"` to the date you checked it.
+4. If the product has closed or merged into another, remove it and add redirects above the wildcard block at the end of `public/_redirects`.
+5. Remove the tool's row from this list in the same change.
+
+Only set `reviewedAt` on tools you have actually checked.
+
+## The list
+
+Sorted by popularity, highest first, since those pages get the most visitors.
+
+| Popularity | Tool | Slug | Site |
+|---|---|---|---|
+| 99 | QuillBot | `quillbot` | https://quillbot.com/ |
+| 96 | Canva AI | `canva-ai` | https://www.canva.com/ai/ |
+| 93 | Claude | `claude` | https://claude.ai/ |
+| 93 | Gemini | `gemini` | https://gemini.google.com/ |
+| 93 | Leonardo Ai | `leonardo-ai` | https://leonardo.ai/ |
+| 93 | Midjourney | `midjourney` | https://www.midjourney.com/ |
+| 93 | Mistral Le Chat | `mistral-le-chat` | https://chat.mistral.ai/ |
+| 93 | NightCafe | `nightcafe` | https://nightcafe.studio/ |
+| 93 | Perplexity | `perplexity-ai` | https://www.perplexity.ai/ |
+| 92 | Google Translate | `google-translate` | https://translate.google.com/ |
+| 90 | Google Workspace | `google-workspace` | https://workspace.google.com/ |
+| 90 | Lovable | `lovable` | https://lovable.dev/ |
+| 90 | Meta AI | `meta-ai` | https://www.meta.ai/ |
+| 85 | Duolingo Max | `duolingo-max` | https://www.duolingo.com/ |
+| 85 | Freepik | `freepik` | https://www.freepik.com/ |
+| 82 | Character.AI | `character-ai` | https://character.ai/ |
+| 80 | Genspark | `genspark` | https://www.genspark.ai/ |
+| 80 | Kimi | `kimi` | https://www.kimi.com/ |
+| 76 | Quizlet Q-Chat | `quizlet-q-chat` | https://quizlet.com/q-chat |
+| 72 | Brainly | `brainly` | https://brainly.com/ |
+| 70 | Visily | `visily` | https://www.visily.ai/ |
+| 68 | SciSpace | `scispace` | https://typeset.io/ |
+| 64 | Scite | `scite` | https://scite.ai/ |
+| 62 | Phind | `phind` | https://www.phind.com/ |
+| 53 | Adobe Podcast | `adobe-podcast` | https://podcast.adobe.com/ |
+| 53 | Gamma | `gamma` | https://gamma.app/ |
+| 53 | Looka | `looka` | https://looka.com/ |
+| 52 | DocsGPT | `docsgpt` | https://app.docsgpt.cloud/ |
+| 50 | Ada | `ada` | https://www.ada.cx/ |
+| 50 | Adept | `adept` | https://www.adept.ai/ |
+| 50 | AI Dungeon | `ai-dungeon` | https://play.aidungeon.io/ |
+| 50 | AI Knowledge Graph | `ai-knowledge-graph` | https://robert-mcdermott.medium.com/from-unstructured-text-to-interactive-knowledge-graphs-using-llms-dd02a1f71cd6 |
+| 50 | Amazon Personalize | `amazon-personalize` | https://aws.amazon.com/personalize/ |
+| 50 | Amazon Q Developer | `amazon-q-developer` | https://aws.amazon.com/q/developer/ |
+| 50 | Andi | `andi` | https://andisearch.com/ |
+| 50 | Arkham Intelligence | `arkham-intelligence` | https://www.arkhamintelligence.com/ |
+| 50 | Artbreeder | `artbreeder` | https://www.artbreeder.com/ |
+| 50 | Beamery | `beamery` | https://beamery.com/ |
+| 50 | Bloomreach | `bloomreach` | https://www.bloomreach.com/ |
+| 50 | Bloomreach Discovery | `bloomreach-discovery` | https://www.bloomreach.com/en/products/discovery |
+| 50 | Boomy | `boomy` | https://boomy.com/ |
+| 50 | Canva Magic Design | `canva-magic-design` | https://www.canva.com/magic-design/ |
+| 50 | Canva Presentations | `canva-presentations` | https://www.canva.com/presentations/ |
+| 50 | ChatGPT Atlas | `chatgpt-atlas` | https://chatgpt.com/atlas |
+| 50 | Cherry Studio | `cherry-studio` | https://www.cherryai.com.cn/ |
+| 50 | Civitai | `civitai` | https://civitai.com/ |
+| 50 | Cleo | `cleo` | https://web.meetcleo.com/ |
+| 50 | Coupa | `coupa` | https://www.coupa.com/ |
+| 50 | Crisp | `crisp` | https://www.crispthinking.com/ |
+| 50 | Crypto.com AI | `crypto-com-ai` | https://crypto.com/ |
+| 50 | Dante AI | `dante-ai` | https://dante-ai.com/ |
+| 50 | DeepSeek Chat | `deepseek-chat` | https://chat.deepseek.com/ |
+| 50 | DemoCreator | `democreator` | https://democreator.wondershare.com/ |
+| 50 | Designs.ai | `designs-ai` | https://designs.ai/ |
+| 50 | Excalidraw | `excalidraw` | https://excalidraw.com/ |
+| 50 | Fitbod | `fitbod` | https://fitbod.me/ |
+| 50 | FlowGPT | `flowgpt` | https://flowgpt.com/ |
+| 50 | Framer AI | `framer-ai` | https://www.framer.com/ai/ |
+| 50 | Gemini for Workspace | `gemini-for-workspace` | https://workspace.google.com/solutions/ai/ |
+| 50 | Glasp | `glasp` | https://glasp.co/ |
+| 50 | Happy Scribe | `happy-scribe` | https://www.happyscribe.com/ |
+| 50 | Headlime | `headlime` | https://headlime.com/ |
+| 50 | HunyuanVideo | `hunyuanvideo` | https://aivideo.hunyuan.tencent.com/ |
+| 50 | Julius AI | `julius-ai` | https://julius.ai/ |
+| 50 | K Health | `k-health` | https://khealth.com/ |
+| 50 | Kaiber | `kaiber` | https://www.kaiber.ai/ |
+| 50 | Kira | `kira-systems` | https://www.litera.com/capabilities/review |
+| 50 | Krea | `krea` | https://www.krea.ai/ |
+| 50 | Lately | `lately` | https://www.lately.ai/ |
+| 50 | Layla AI | `layla-ai` | https://justasklayla.com/ |
+| 50 | LTX Studio | `ltx-studio` | https://ltx.io/studio |
+| 50 | Luminar Neo | `luminar-neo` | https://skylum.com/luminar |
+| 50 | Magnific AI | `magnific-ai` | https://magnific.ai/ |
+| 50 | Meshy | `meshy` | https://www.meshy.ai/ |
+| 50 | Messari | `messari` | https://messari.io/ |
+| 50 | Microsoft 365 Copilot | `microsoft-copilot-for-m365` | https://www.microsoft.com/microsoft-365/copilot |
+| 50 | Namecheap Logo Maker | `namecheap-logo-maker` | https://www.namecheap.com/logo-maker/ |
+| 50 | Noom | `noom` | https://www.noom.com/ |
+| 50 | Notebook.ai | `notebook` | https://www.notebook.ai/ |
+| 50 | Nucleoid | `nucleoid` | https://nucleoid.ai/ |
+| 50 | OpenAI API | `openai-api` | https://platform.openai.com/ |
+| 50 | OpenAI Custom GPTs | `openai-custom-gpts` | https://chatgpt.com/gpts |
+| 50 | Pabbly Connect | `pabbly-connect` | https://www.pabbly.com/connect/ |
+| 50 | PandasAI | `pandas-ai` | https://pandas-ai.com/ |
+| 50 | PathAI | `pathai` | https://pathai.com/ |
+| 50 | Pi | `pi` | https://pi.ai/ |
+| 50 | Piktochart | `piktochart` | https://piktochart.com/ |
+| 50 | Playground AI | `playground-ai` | https://playgroundai.com/ |
+| 50 | Playground v2 | `playground-v2` | https://playground.com/ |
+| 50 | Power BI Copilot | `power-bi-copilot` | https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction |
+| 50 | Prompt Perfect | `prompt-perfect` | https://promptperfect.jina.ai/ |
+| 50 | PromptBase | `promptbase` | https://promptbase.com/ |
+| 50 | Publer | `publer` | https://publer.com/ |
+| 50 | QuillBot Summarizer | `quillbot-summarizer` | https://quillbot.com/summarize |
+| 50 | Qwen | `qwen` | https://qwen.ai/ |
+| 50 | RA.Aid | `ra-aid` | https://ra-aid.ai/ |
+| 50 | Remini | `remini` | https://remini.ai/ |
+| 50 | Repurpose.io | `repurpose-io` | https://repurpose.io/ |
+| 50 | Roam Around | `roam-around` | https://www.roamaround.io/ |
+| 50 | Roam Research | `roam-research` | https://roamresearch.com/ |
+| 50 | RWS Language Weaver | `rws-language-weaver` | https://www.rws.com/language-weaver/ |
+| 50 | Sage Intacct | `sage-intacct` | https://www.sage.com/en-us/sage-business-cloud/intacct/ |
+| 50 | Scenario | `scenario` | https://www.scenario.com/ |
+| 50 | Scholarcy | `scholarcy` | https://www.scholarcy.com/ |
+| 50 | SentinelOne | `sentinelone` | https://www.sentinelone.com/ |
+| 50 | Spellbook | `spellbook` | https://spellbook.com/ |
+| 50 | Spinbot | `spinbot` | https://spinbot.com/ |
+| 50 | Stability Matrix | `stabilitymatrix` | https://lykos.ai/ |
+| 50 | Stable Audio | `stable-audio` | https://www.stableaudio.com/ |
+| 50 | Stitch Fix | `stitch-fix` | https://www.stitchfix.com/ |
+| 50 | SuperAGI | `superagi` | https://superagi.com/ |
+| 50 | Supernormal | `supernormal` | https://supernormal.com/ |
+| 50 | Tableau AI | `tableau-ai` | https://www.tableau.com/products/tableau-ai |
+| 50 | Tango | `tango` | https://www.tango.ai/ |
+| 50 | Tempus | `tempus` | https://www.tempus.com/ |
+| 50 | Tensor.Art | `tensor-art` | https://tensor.art/ |
+| 50 | TLDR This | `tldr-this` | https://tldrthis.com/ |
+| 50 | Tldraw | `tldraw` | https://www.tldraw.com/ |
+| 50 | Token Metrics | `tokenmetrics` | https://www.tokenmetrics.com/ |
+| 50 | Turbologo | `turbologo` | https://turbologo.com/ |
+| 50 | Udio | `udio` | https://www.udio.com/ |
+| 50 | Valyu Finance | `valyu-finance` | https://finance.valyu.ai/ |
+| 50 | VistaCreate | `vistacreate` | https://create.vista.com/ |
+| 50 | Vocal Remover | `vocal-remover` | https://vocalremover.org/ |
+| 50 | Voicemod | `voicemod-ai` | https://www.voicemod.net/ |
+| 50 | WebPurify | `webpurify` | https://www.webpurify.com/ |
+| 50 | WeClone | `weclone` | https://weclone.love/ |
+| 50 | Whoop | `whoop` | https://www.whoop.com/ |
