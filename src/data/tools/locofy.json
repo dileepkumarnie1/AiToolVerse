@@ -2,8 +2,8 @@
   "slug": "locofy",
   "name": "Locofy",
   "url": "https://www.locofy.ai/",
-  "tagline": "Convert designs into production-ready frontend code with AI-assisted workflows.",
-  "about": "Locofy turns Figma designs into code and supports faster UI implementation for teams.",
+  "tagline": "Turns Figma and Penpot designs into frontend code for React, Next.js, Vue, Flutter and more.",
+  "about": "Locofy converts designs into developer-friendly code through plugins for Figma and Penpot. It can run in the cloud or on-premises.",
   "pros": [
     "Exports React, Next.js, Vue, HTML and more.",
     "Plugins for Figma and Penpot.",
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

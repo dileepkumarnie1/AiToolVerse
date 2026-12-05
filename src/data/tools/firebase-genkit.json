@@ -5,7 +5,7 @@
   "tagline": "Google's open-source framework for building, testing and monitoring AI features in apps.",
   "about": "Genkit helps you build AI features with production-minded tooling like tracing, evaluation, and integrations.",
   "pros": [
-    "Open source, for JavaScript, Go and Python.",
+    "Open source, for TypeScript, Go, Dart and Python.",
     "Local developer UI for testing and tracing flows.",
     "Works with Gemini and many other models."
   ],
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 60,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

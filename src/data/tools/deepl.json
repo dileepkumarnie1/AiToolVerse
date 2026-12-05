@@ -3,7 +3,7 @@
   "name": "DeepL",
   "url": "https://www.deepl.com/translator",
   "tagline": "Translation service known for accurate, natural-sounding results.",
-  "about": "DeepL is a deep learning-based translation service that is widely considered to be one of the most accurate in the world. It excels at capturing nuance and producing translations that sound natural and fluent.",
+  "about": "DeepL translates text and whole documents with natural-sounding results. It also offers DeepL Write for improving your own writing and DeepL Voice for live conversations across languages.",
   "pros": [
     "Exceptionally high translation accuracy.",
     "Preserves the nuance and tone of the source text.",
@@ -23,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

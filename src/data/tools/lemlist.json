@@ -1,9 +1,9 @@
 {
   "slug": "lemlist",
   "name": "Lemlist",
-  "url": "https://lemlist.com/",
-  "tagline": "Outbound email platform with AI-assisted personalization and sequences.",
-  "about": "Lemlist helps teams run outbound campaigns with personalization and automation at scale.",
+  "url": "https://www.lemlist.com/",
+  "tagline": "Outbound sales platform for finding leads and reaching them by email, LinkedIn and phone.",
+  "about": "lemlist combines a lead database, email and phone finders and intent signals with multichannel sequences across email, LinkedIn and calls. It can be run from lemlist itself, from your CRM or from an AI assistant.",
   "pros": [
     "Personalised images and videos in emails.",
     "Multichannel sequences, including LinkedIn.",
@@ -23,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

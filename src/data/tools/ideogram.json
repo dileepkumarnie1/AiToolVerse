@@ -2,17 +2,16 @@
   "slug": "ideogram",
   "name": "Ideogram",
   "url": "https://ideogram.ai/",
-  "tagline": "An AI image generator that excels at rendering text and typography within images.",
-  "about": "Ideogram launched with a primary focus on solving one of the biggest challenges for AI image generators: reliably rendering text. It allows users to create images that include specific words or phrases, making it great for logos, posters, and memes.",
+  "tagline": "An AI image generator known for accurate text in images, with editing tools, video models and an API.",
+  "about": "Ideogram creates images from text descriptions and renders words reliably, which suits logos, posters and memes. It also has editing tools such as background removal, image-to-SVG and photo enhancement, and video models, in the app or through one API.",
   "pros": [
-    "Best-in-class for generating images with accurate text.",
-    "Simple and easy-to-use web interface.",
-    "Offers a free tier for generation."
+    "Renders words and lettering in images accurately.",
+    "Editing tools such as background removal and image-to-SVG.",
+    "Free plan to try it."
   ],
   "cons": [
-    "Overall image quality can be slightly lower than top competitors.",
-    "Fewer advanced features and parameters to control.",
-    "Can be slow during peak usage times."
+    "The free plan has a small number of credits.",
+    "Fewer fine controls than tools built for professional artists."
   ],
   "capabilities": [
     "image-generation",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,8 +2,8 @@
   "slug": "portkey",
   "name": "Portkey",
   "url": "https://portkey.ai/",
-  "tagline": "AI gateway for routing, governance, and reliability across LLM providers.",
-  "about": "Portkey centralizes provider routing, fallbacks, caching, and policy controls for production LLM apps.",
+  "tagline": "AI gateway and production stack for LLM apps: routing, observability, guardrails and prompt management.",
+  "about": "Portkey sits between your app and model providers to route requests, add fallbacks and caching, enforce guardrails and track usage and cost. It is now also offered to enterprises as Prisma AIRS AI Gateway.",
   "pros": [
     "Routes across many model providers.",
     "Guardrails and spend controls.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,16 +2,16 @@
   "slug": "poe",
   "name": "Poe",
   "url": "https://poe.com/",
-  "tagline": "Multi-bot chat platform to compare assistants and build/share custom bots.",
-  "about": "Poe lets you use and compare multiple AI assistants in one place and create/share custom bots with prompt instructions. It’s useful for discovery and quick side-by-side evaluation.",
+  "tagline": "A chat app for using many AI models in one place, including GPT, Claude and Gemini, plus custom bots.",
+  "about": "Poe gives you one account for chatting with thousands of AI models and bots, privately or in group chats. You can also build and share your own bots on top of them.",
   "pros": [
-    "Easy to compare assistants",
-    "Great for discovery",
-    "Custom bots"
+    "Many leading models in one app.",
+    "Group chats with several bots at once.",
+    "Build and share custom bots."
   ],
   "cons": [
-    "Capabilities depend on available providers",
-    "Not ideal for deep enterprise workflows"
+    "Heavier use of the top models needs a paid plan.",
+    "Fewer workspace features than each model's own app."
   ],
   "capabilities": [
     "chat-assistant"
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 85,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

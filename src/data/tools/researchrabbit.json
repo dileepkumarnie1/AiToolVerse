@@ -3,7 +3,7 @@
   "name": "ResearchRabbit",
   "url": "https://www.researchrabbit.ai/",
   "tagline": "Finds related papers, builds citation maps and tracks new research for literature reviews.",
-  "about": "ResearchRabbit helps researchers discover papers, visualize connections, and organize literature reviews with AI recommendations.",
+  "about": "ResearchRabbit starts from papers you already like, recommends related work and shows how papers and authors connect, so you can build and organise a literature review.",
   "pros": [
     "Recommends papers from your collections.",
     "Visual citation and author maps."
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 62,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "IFTTT",
   "url": "https://ifttt.ai/",
   "tagline": "Connects over 1,000 apps and devices with no-code automations, including AI steps.",
-  "about": "IFTTT helps you automate repetitive tasks by connecting services and devices using simple applets.",
+  "about": "IFTTT links apps and devices with automations called Applets: you choose a trigger, pick an action and adjust it. There are many ready-made Applets, and it is popular for smart-home devices.",
   "pros": [
     "Very easy to set up.",
     "Strong smart-home device support.",
@@ -18,8 +18,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "intermediate",
+  "skillLevel": "beginner",
   "popularity": 90,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,8 +2,8 @@
   "slug": "baseten",
   "name": "Baseten",
   "url": "https://www.baseten.co/",
-  "tagline": "Platform for deploying and serving ML/LLM models with production infrastructure.",
-  "about": "Baseten helps teams deploy models with autoscaling, monitoring, and optimized serving.",
+  "tagline": "Platform for serving, training and scaling open-source and custom AI models in production.",
+  "about": "Baseten hosts models behind autoscaling APIs, offers ready-made APIs for popular open models, and adds training and secure sandboxes for agents.",
   "pros": [
     "Autoscaling, including scale to zero.",
     "Open-source Truss tool for packaging models.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

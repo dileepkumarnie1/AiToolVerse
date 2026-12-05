@@ -3,7 +3,7 @@
   "name": "Khanmigo",
   "url": "https://khanmigo.ai/",
   "tagline": "Khan Academy’s tutor that guides students through problems step by step, plus planning help for teachers.",
-  "about": "Khanmigo is an AI tutor integrated into the Khan Academy platform. It's designed to guide students through problems without giving away the answer, acting as a Socratic learning partner. It can also assist teachers with lesson planning.",
+  "about": "Khanmigo is Khan Academy's AI tutor and teaching assistant. It guides learners through problems without giving away the answer, and helps teachers plan lessons and prepare materials. A writing coach helps students practise writing.",
   "pros": [
     "Guides students to answers instead of giving them away.",
     "Free for teachers in supported countries.",
@@ -16,10 +16,11 @@
   "capabilities": [
     "education-tutor"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 74,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

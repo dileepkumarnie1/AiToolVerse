@@ -2,8 +2,8 @@
   "slug": "helicone",
   "name": "Helicone",
   "url": "https://www.helicone.ai/",
-  "tagline": "LLM observability for logging, tracing, and monitoring model usage.",
-  "about": "Helicone helps teams monitor LLM calls with dashboards, traces, and usage analytics.",
+  "tagline": "AI gateway and observability for LLM apps: route, log, trace and monitor model calls.",
+  "about": "Helicone sits between your app and model providers to route requests and record them, with dashboards for cost, latency and errors. It has announced it is now part of Experiential Labs.",
   "pros": [
     "Open source and self-hostable.",
     "One-line setup through a proxy.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

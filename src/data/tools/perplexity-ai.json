@@ -1,18 +1,17 @@
 {
   "slug": "perplexity-ai",
-  "name": "Perplexity AI",
+  "name": "Perplexity",
   "url": "https://www.perplexity.ai/",
   "tagline": "A conversational search engine that provides direct answers with cited sources.",
-  "about": "Perplexity AI functions as a conversational 'answer engine,' distinguishing itself from traditional search engines by providing direct, summarized answers to user queries, complete with in-line citations of its sources.",
+  "about": "Perplexity searches the web in real time and answers questions in plain language, with in-line citations to its sources. You can ask follow-up questions and upload files.",
   "pros": [
-    "Excellent for research and learning.",
-    "Provides citations for all its claims.",
-    "Clean, ad-free interface."
+    "Shows the sources behind each answer.",
+    "Searches the web in real time.",
+    "Free to use, with a paid plan for more advanced models."
   ],
   "cons": [
-    "Less suited for creative or open-ended tasks.",
-    "Can be slower than a traditional search engine.",
-    "Pro version required for advanced features like file uploads."
+    "Answers can still misread their sources.",
+    "Less suited to creative writing than general chat assistants."
   ],
   "capabilities": [
     "chat-assistant",

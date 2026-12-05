@@ -2,7 +2,7 @@
   "slug": "anyscale",
   "name": "Anyscale",
   "url": "https://www.anyscale.com/",
-  "tagline": "AI compute platform for building and scaling AI applications (Ray-powered).",
+  "tagline": "Managed platform for running AI training, batch inference and serving at scale, built on the open-source Ray framework.",
   "about": "Anyscale is a managed platform from the creators of Ray, the open-source framework for distributed Python. Teams use it to run training, batch inference and model serving across many GPUs without managing the cluster themselves.",
   "pros": [
     "Built by the team behind Ray.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

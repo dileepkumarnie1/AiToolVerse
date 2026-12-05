@@ -3,7 +3,7 @@
   "name": "YNAB",
   "url": "https://www.ynab.com/",
   "tagline": "Budgeting app built on giving every dollar a job, with bank syncing and goal tracking.",
-  "about": "YNAB teaches budgeting with its zero-based method, enhanced with AI for smarter categorization and goal tracking.",
+  "about": "YNAB teaches a zero-based budgeting method: you give every dollar a job before you spend it. It syncs with bank accounts, tracks goals and can be shared with a partner.",
   "pros": [
     "Clear zero-based method.",
     "Excellent guides and workshops.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 72,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

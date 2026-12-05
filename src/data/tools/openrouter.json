@@ -2,8 +2,8 @@
   "slug": "openrouter",
   "name": "OpenRouter",
   "url": "https://openrouter.ai/",
-  "tagline": "Unified API to access and route across many LLMs with usage controls.",
-  "about": "OpenRouter provides a single endpoint to try and route between many model providers.",
+  "tagline": "One API for hundreds of AI models from many providers, with routing and fallback.",
+  "about": "OpenRouter gives developers a single API and key for models from many providers, covering text, images, audio and more. It routes each request to an available provider and publishes model rankings and prices.",
   "pros": [
     "One API for hundreds of models.",
     "Automatic fallback between providers.",
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -3,7 +3,7 @@
   "name": "ProWritingAid",
   "url": "https://prowritingaid.com/",
   "tagline": "A writing editor for authors, with grammar and style checks and in-depth manuscript reports.",
-  "about": "ProWritingAid checks grammar and style and produces detailed reports on a manuscript. It is aimed at fiction and long-form writers.",
+  "about": "ProWritingAid helps storytellers plan, write and edit. It checks grammar and style, produces detailed manuscript reports and gives AI critiques of chapters, plot and characters.",
   "pros": [
     "Detailed reports on style, pacing and repetition.",
     "Tools aimed at fiction authors.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 75,
   "addedAt": "2026-11-13",
+  "reviewedAt": "2026-12-05",
   "source": "manual"
 }

@@ -2,8 +2,8 @@
   "slug": "traceloop",
   "name": "Traceloop",
   "url": "https://www.traceloop.com/",
-  "tagline": "Tracing and observability for LLM pipelines, tools, and agent workflows.",
-  "about": "Traceloop helps debug and evaluate agent runs with traces, spans, and metadata.",
+  "tagline": "Evaluation and monitoring for LLM apps, built on OpenTelemetry.",
+  "about": "Traceloop traces LLM calls and agent runs through its open-source OpenLLMetry SDK, then turns evaluations and monitors into a feedback loop for each release. The company is joining ServiceNow.",
   "pros": [
     "Built on OpenTelemetry through open-source OpenLLMetry.",
     "Sends traces to your existing tools.",
@@ -11,7 +11,7 @@
   ],
   "cons": [
     "Needs code instrumentation.",
-    "Fewer evaluation features than dedicated tools."
+    "The company is joining ServiceNow, so plans may change."
   ],
   "capabilities": [
     "developer-api",
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

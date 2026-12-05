@@ -2,25 +2,25 @@
   "slug": "grok",
   "name": "Grok",
   "url": "https://grok.com/",
-  "tagline": "An AI chatbot by xAI with real-time access to the X (formerly Twitter) platform.",
-  "about": "Grok is a conversational AI developed by xAI, designed to have a bit of wit and a rebellious streak. Its unique feature is its real-time knowledge of the world via the X platform, allowing it to answer questions about very recent events.",
+  "tagline": "AI assistant for chat, images and code, with real-time answers from the web and X.",
+  "about": "Grok is an AI assistant from xAI. It chats, creates images and writes code, and answers with current information from the web and posts on X.",
   "pros": [
-    "Real-time access to information from X.",
-    "Designed to have a more engaging and humorous personality.",
-    "Can handle spicy questions that other AIs might reject."
+    "Real-time answers from the web and X.",
+    "Creates images and writes code.",
+    "Free to start."
   ],
   "cons": [
-    "Requires a premium X subscription.",
-    "Prone to sarcasm and may not be suitable for all professional tasks.",
-    "Still a very new model with ongoing development."
+    "Heavier use needs a paid plan.",
+    "Answers that lean on X posts can be unreliable."
   ],
   "capabilities": [
     "chat-assistant"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 90,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

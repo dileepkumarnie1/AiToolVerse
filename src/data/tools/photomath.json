@@ -2,17 +2,16 @@
   "slug": "photomath",
   "name": "Photomath",
   "url": "https://photomath.com/",
-  "tagline": "Step‑by‑step math solutions via camera input.",
-  "about": "Scan problems and learn steps with explanations and alternate methods.",
+  "tagline": "A math app that solves problems from a photo and explains each step.",
+  "about": "Photomath scans a printed or handwritten problem, including word problems, and shows a step-by-step solution, sometimes with several methods. A smart calculator lets you type problems in instead.",
   "pros": [
-    "Great for practice.",
-    "Clear steps.",
-    "Good OCR."
+    "Step-by-step explanations rather than only answers.",
+    "Reads word problems from a photo.",
+    "Shows more than one method for some problems."
   ],
   "cons": [
-    "Can encourage answer‑seeking.",
-    "Struggles with complex layouts.",
-    "Premium features gated."
+    "Easy to copy answers without learning the method.",
+    "The most detailed explanations need a paid plan."
   ],
   "capabilities": [
     "education-tutor"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 78,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

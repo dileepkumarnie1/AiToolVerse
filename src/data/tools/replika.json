@@ -2,17 +2,16 @@
   "slug": "replika",
   "name": "Replika",
   "url": "https://replika.com/",
-  "tagline": "AI companion for conversation and emotional support.",
-  "about": "Replika is an AI chatbot designed for personal conversation, support, and companionship.",
+  "tagline": "An AI companion app for conversation, friendship and emotional support.",
+  "about": "Replika is a chatbot companion that remembers you and adapts to you over time. You can chat, call or video chat with it as a friend, partner or mentor on iOS, Android and the web.",
   "pros": [
-    "Emotional support.",
-    "Customizable persona.",
-    "Mobile app available."
+    "Remembers past conversations and your preferences.",
+    "Text, voice and video chat.",
+    "Customisable avatar and personality."
   ],
   "cons": [
-    "Premium features gated.",
-    "Not for professional advice.",
-    "Occasional odd responses."
+    "Not a substitute for professional mental-health help.",
+    "Many features need a paid subscription."
   ],
   "capabilities": [
     "chat-assistant"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 72,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

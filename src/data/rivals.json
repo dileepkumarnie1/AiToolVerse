@@ -2,7 +2,7 @@
   "comparedPerGroup": 5,
   "groups": [
     {"label":"AI chat assistants","tools":["chatgpt","claude","gemini","perplexity-ai","microsoft-copilot","grok","deepseek-chat","mistral-le-chat","meta-ai","kimi","poe","doubao"]},
-    {"label":"AI coding assistants","tools":["cursor","github-copilot","claude-code","windsurf","openai-codex","cline","google-antigravity","zed","gemini-cli","kiro","amp","aider","amazon-q-developer","jetbrains-ai-assistant","opencode","factory","jules"]},
+    {"label":"AI coding assistants","tools":["cursor","github-copilot","claude-code","windsurf","openai-codex","cline","google-antigravity","zed","kiro","amp","aider","amazon-q-developer","jetbrains-ai-assistant","opencode","factory","jules"]},
     {"label":"AI code review tools","tools":["coderabbit","greptile","graphite"]},
     {"label":"AI app builders","tools":["lovable","bolt-new","v0","replit-agent","base44","bubble","builder-io","rork","anything","emergent"]},
     {"label":"AI website builders","tools":["wix","webflow","framer-ai"]},

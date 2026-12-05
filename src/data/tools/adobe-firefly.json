@@ -2,17 +2,16 @@
   "slug": "adobe-firefly",
   "name": "Adobe Firefly",
   "url": "https://www.adobe.com/sensei/generative-ai/firefly.html",
-  "tagline": "Adobe's family of creative generative AI models, integrated into Photoshop and other apps.",
+  "tagline": "Adobe's generative AI studio for images, video and audio, with Adobe's own and partner models.",
   "about": "Adobe Firefly is a generative AI model designed to be commercially safe. It's trained exclusively on Adobe Stock's licensed content and public domain images, and is deeply integrated into Adobe's Creative Cloud apps like Photoshop and Illustrator.",
   "pros": [
-    "Designed to be safe for commercial use.",
-    "Seamless integration with Adobe's professional creative tools.",
-    "Powerful features like Generative Fill in Photoshop."
+    "Adobe's own models are trained on licensed content for commercial use.",
+    "Built into Photoshop, Express and other Adobe apps.",
+    "Also offers partner models from Google, OpenAI and others."
   ],
   "cons": [
-    "Requires an Adobe Creative Cloud subscription for full integration.",
-    "Less suited for highly artistic or abstract styles.",
-    "Generative credits are required for heavy usage."
+    "Generative credits limit heavy use.",
+    "Full integration needs a Creative Cloud plan."
   ],
   "capabilities": [
     "image-generation",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 93,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,18 +2,16 @@
   "slug": "otter-ai",
   "name": "Otter.ai",
   "url": "https://otter.ai/",
-  "tagline": "Real-time transcription and automated meeting summaries with action item tracking for Zoom, Google Meet, and Teams.",
-  "about": "Otter.ai (OtterPilot) is one of the most popular AI meeting assistants, offering real-time transcription, automated summaries, and action item tracking. It integrates seamlessly with major video conferencing platforms and provides easy sharing and collaboration features.",
+  "tagline": "An AI meeting assistant that transcribes and summarises Zoom, Google Meet and Teams calls.",
+  "about": "Otter joins your meetings to record, transcribe and summarise them, and lists the action items. It also helps during calls and can send follow-ups and sync notes to a CRM.",
   "pros": [
-    "Highly accurate real-time transcription",
-    "Automated meeting summaries and action items",
-    "Seamless integration with Zoom, Google Meet, Teams",
-    "Intuitive interface and easy sharing"
+    "Live transcription during meetings.",
+    "Summaries and action items after each call.",
+    "Works with Zoom, Google Meet and Microsoft Teams."
   ],
   "cons": [
-    "Advanced features require paid subscription",
-    "Real-time transcription can occasionally lag",
-    "Storage limits on free tier"
+    "The free plan has monthly transcription limits.",
+    "Names and jargon in transcripts may need fixing."
   ],
   "capabilities": [
     "meeting-notes",
@@ -26,5 +24,6 @@
   "skillLevel": "beginner",
   "popularity": 99,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
