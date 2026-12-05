@@ -2,17 +2,16 @@
   "slug": "eat-this-much",
   "name": "Eat This Much",
   "url": "https://www.eatthismuch.com/",
-  "tagline": "AI meal planner that creates customized nutrition plans based on your goals and preferences.",
-  "about": "Eat This Much uses AI to generate meal plans that fit your nutritional targets, dietary restrictions, and food preferences.",
+  "tagline": "Automatic meal planner that builds daily meals and grocery lists to fit your calories, diet and budget.",
+  "about": "Eat This Much creates meal plans from your calorie and macro targets, your diet, such as keto or vegan, your budget and your schedule, then makes a grocery list.",
   "pros": [
-    "Automatic meal planning",
-    "Grocery lists generated",
-    "Flexible dietary options"
+    "Plans meals to exact calorie and macro targets.",
+    "Supports common diets.",
+    "Grocery lists made for you."
   ],
   "cons": [
-    "Premium features paid",
-    "Recipe variety varies",
-    "US-centric ingredients"
+    "Weekly plans and grocery lists need premium.",
+    "Recipes lean on US ingredients."
   ],
   "capabilities": [
     "health-fitness"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

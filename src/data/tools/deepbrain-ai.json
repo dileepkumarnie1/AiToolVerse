@@ -3,7 +3,7 @@
   "name": "DeepBrain AI Studios",
   "url": "https://www.aistudios.com/",
   "tagline": "AI video generator with 2,000+ avatars, text-to-speech and dubbing in 70+ languages.",
-  "about": "DeepBrain AI generates realistic AI avatars for video content, news, and training.",
+  "about": "AI Studios creates presenter videos from text with more than 2,000 avatars, dubs videos into 70+ languages with voice cloning, and offers interactive avatars and video generation with third-party models.",
   "pros": [
     "Large library of realistic avatars.",
     "Dubbing and voices in 70+ languages.",
@@ -23,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

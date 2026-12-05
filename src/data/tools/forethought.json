@@ -3,7 +3,7 @@
   "name": "Forethought",
   "url": "https://forethought.ai/",
   "tagline": "AI agents that resolve customer support tickets in chat and email, and route the rest.",
-  "about": "Forethought uses generative AI to resolve customer issues automatically, routing complex cases to the right agents.",
+  "about": "Forethought's AI agents resolve customer issues in chat and email and route the rest to the right people. Forethought is now part of Zendesk.",
   "pros": [
     "Learns from your past tickets and help docs.",
     "Triage and routing for tickets it does not solve.",
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

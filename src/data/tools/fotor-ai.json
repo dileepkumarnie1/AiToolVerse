@@ -1,18 +1,17 @@
 {
   "slug": "fotor-ai",
   "name": "Fotor AI",
-  "url": "https://www.fotor.com/ai/",
-  "tagline": "Photo editing and enhancement with AI features.",
-  "about": "Fotor AI offers one-click photo enhancement, background removal, and creative effects.",
+  "url": "https://www.fotor.com/ai-image-tools/",
+  "tagline": "Fotor's AI image tools: image generation, product photos, posters and photo enhancement.",
+  "about": "Fotor's AI tools generate images from text with several models, make posters and product photos, and enhance, upscale and retouch existing pictures.",
   "pros": [
-    "Easy photo editing.",
-    "Batch processing.",
-    "Free and paid plans."
+    "Several image models in one place.",
+    "Product photo and poster generators.",
+    "Enhancement and retouching tools."
   ],
   "cons": [
-    "Ads on free plan.",
-    "Limited creative control.",
-    "Some features require Pro."
+    "Free use has ads and limits.",
+    "Less control than dedicated image generators."
   ],
   "capabilities": [
     "image-generation",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

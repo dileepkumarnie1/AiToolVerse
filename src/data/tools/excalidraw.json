@@ -2,25 +2,23 @@
   "slug": "excalidraw",
   "name": "Excalidraw",
   "url": "https://excalidraw.com/",
-  "tagline": "Open-source, hand-drawn style diagramming tool with simplicity focus",
+  "tagline": "Open-source whiteboard for sketching diagrams with a hand-drawn look, alone or together.",
   "about": "Excalidraw is a free, open-source diagramming tool with a hand-drawn aesthetic, perfect for quick sketches, wireframes, and informal diagrams.",
   "pros": [
-    "Completely free and open source",
-    "Hand-drawn aesthetic",
-    "Simple and fast to use",
-    "No account required"
+    "Free and open source.",
+    "Hand-drawn style keeps diagrams informal.",
+    "No account needed to start."
   ],
   "cons": [
-    "Limited features compared to professional tools",
-    "No advanced formatting options",
-    "Basic collaboration features"
+    "Fewer features than professional diagram tools.",
+    "Limited formatting options."
   ],
   "capabilities": [
     "diagrams"
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

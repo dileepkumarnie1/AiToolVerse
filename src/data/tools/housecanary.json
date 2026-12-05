@@ -5,14 +5,13 @@
   "tagline": "Property valuations, forecasting, and analytics for real estate.",
   "about": "HouseCanary provides automated valuation models (AVMs), comparables, and market analytics for lenders and investors.",
   "pros": [
-    "Robust AVM data.",
-    "Market trend insights.",
-    "Lender/investor focus."
+    "Valuations and forecasts for over 136 million US properties.",
+    "CanaryAI assistant for agents.",
+    "Data API for lenders and investors."
   ],
   "cons": [
-    "US‑centric data.",
-    "Enterprise contracts.",
-    "Needs integration into workflows."
+    "US properties only.",
+    "Most data needs an enterprise contract."
   ],
   "capabilities": [
     "real-estate",
@@ -23,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

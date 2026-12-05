@@ -2,18 +2,16 @@
   "slug": "democreator",
   "name": "DemoCreator",
   "url": "https://democreator.wondershare.com/",
-  "tagline": "AI avatars, multiple record modes, voice changers, and auto-captions for professional demos",
+  "tagline": "Screen recorder and video editor for tutorials and demos, with AI avatars, captions and voice changers.",
   "about": "DemoCreator by Wondershare offers professional-grade screen recording with AI avatars, voice changers, and automatic captions for creating engaging product demos and tutorials.",
   "pros": [
-    "AI avatar feature for faceless videos",
-    "Multiple recording modes (screen, webcam, game)",
-    "Professional editing tools included",
-    "Auto-caption generation in multiple languages"
+    "AI avatars for videos without showing your face.",
+    "Records screen, webcam and games.",
+    "Automatic captions in several languages."
   ],
   "cons": [
-    "Paid software with no free tier",
-    "Learning curve for advanced features",
-    "Resource-intensive for older computers"
+    "Full features need a paid licence.",
+    "Heavy on older computers."
   ],
   "capabilities": [
     "screen-recording",

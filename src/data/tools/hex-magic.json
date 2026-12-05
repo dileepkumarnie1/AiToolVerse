@@ -1,18 +1,17 @@
 {
   "slug": "hex-magic",
-  "name": "Hex Magic",
+  "name": "Hex",
   "url": "https://hex.tech/",
-  "tagline": "Notebook and app platform with AI assistance for data teams.",
-  "about": "Blend SQL, Python, and charts; ship data apps with AI‑assisted analysis and docs.",
+  "tagline": "Analytics platform where people and AI agents query data, build notebooks and share dashboards.",
+  "about": "Hex combines SQL and Python notebooks, conversational analytics and shareable data apps, with AI agents that answer questions using your team's data definitions.",
   "pros": [
-    "Great UX.",
-    "Team collaboration.",
-    "Shareable apps."
+    "Notebooks, chat and dashboards in one place.",
+    "Strong collaboration for data teams.",
+    "Free plan to start."
   ],
   "cons": [
-    "Cloud‑centric.",
-    "Limits on free.",
-    "Learning curve for app building."
+    "Cloud-based only.",
+    "Building apps takes some learning."
   ],
   "capabilities": [
     "data-analysis",
@@ -23,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

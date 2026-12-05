@@ -2,8 +2,8 @@
   "slug": "gladia",
   "name": "Gladia",
   "url": "https://www.gladia.io/",
-  "tagline": "Speech-to-text API for transcription and audio intelligence features.",
-  "about": "Gladia provides an API to transcribe audio and build speech-driven applications with common features like diarization and language support.",
+  "tagline": "Speech-to-text, text-to-speech and audio intelligence APIs for voice products.",
+  "about": "Gladia transcribes live and recorded audio, identifies speakers and enriches conversations with audio intelligence, and now offers text-to-speech, all through one API.",
   "pros": [
     "Real-time and batch transcription.",
     "Speaker diarization and many languages.",
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,17 +2,16 @@
   "slug": "docsumo",
   "name": "Docsumo",
   "url": "https://www.docsumo.com/",
-  "tagline": "Document AI platform that automates data capture from documents using machine learning.",
-  "about": "Docsumo uses AI to extract, validate, and export data from documents like invoices and bank statements with minimal manual intervention.",
+  "tagline": "Document AI that extracts and cross-checks data from bank statements, invoices, insurance forms and other documents.",
+  "about": "Docsumo classifies, splits and extracts fields and tables from documents, checks values against each other and routes the results into your systems. It is used mainly in lending, banking and insurance.",
   "pros": [
-    "Pre-built document extractors",
-    "Real-time validation",
-    "REST API available"
+    "Ready-made extractors for common financial documents.",
+    "Cross-checks values across the documents in a case.",
+    "API and integrations."
   ],
   "cons": [
-    "Volume-based pricing",
-    "Setup time for custom fields",
-    "Limited free tier"
+    "Priced by page volume.",
+    "Custom document types take setup."
   ],
   "capabilities": [
     "automation",
@@ -23,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

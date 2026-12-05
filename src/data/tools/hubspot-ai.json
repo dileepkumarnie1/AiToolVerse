@@ -1,18 +1,17 @@
 {
   "slug": "hubspot-ai",
   "name": "HubSpot AI",
-  "url": "https://www.hubspot.com/ai",
-  "tagline": "AI writing, content, and CRM assistance within HubSpot.",
-  "about": "HubSpot AI helps draft emails, generate content, and surface insights across Marketing, Sales, and Service Hubs.",
+  "url": "https://www.hubspot.com/products/artificial-intelligence",
+  "tagline": "AI agents and assistants built into HubSpot's marketing, sales and service software.",
+  "about": "HubSpot's AI drafts emails and content, answers customers, researches prospects and runs agents across the HubSpot CRM, managed from its Agent Hub.",
   "pros": [
-    "Good for SMB and mid‑market.",
-    "Simple UX.",
-    "Free tier options."
+    "Works on your HubSpot CRM data.",
+    "Agents for marketing, sales and service.",
+    "Some AI features on free plans."
   ],
   "cons": [
-    "Depth varies by hub/tier.",
-    "Less flexible than custom stacks.",
-    "May require data cleanup."
+    "Depth depends on your HubSpot plan.",
+    "Most useful if you already use HubSpot."
   ],
   "capabilities": [
     "sales-crm",
@@ -24,5 +23,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

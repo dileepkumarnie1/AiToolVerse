@@ -3,7 +3,7 @@
   "name": "Fathom",
   "url": "https://www.fathom.ai/",
   "tagline": "Records, transcribes and summarises Zoom, Google Meet and Teams calls, free for individuals.",
-  "about": "Fathom joins your video calls, transcribes them and writes summaries and action items. Team plans add CRM updates and shared call libraries.",
+  "about": "Fathom joins your video calls, transcribes them and writes summaries and action items. Team plans add CRM updates and shared call libraries. Fathom is now part of Superhuman.",
   "pros": [
     "Free plan for individuals.",
     "Summaries are ready seconds after the call.",
@@ -11,7 +11,7 @@
   ],
   "cons": [
     "Team and CRM features need a paid plan.",
-    "Video calls only, not in-person meetings."
+    "Recording calls needs participants' consent."
   ],
   "capabilities": [
     "meeting-notes",
@@ -25,5 +25,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

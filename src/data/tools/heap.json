@@ -1,7 +1,7 @@
 {
   "slug": "heap",
   "name": "Heap",
-  "url": "https://heap.io/",
+  "url": "https://www.heap.io/",
   "tagline": "Product analytics that captures every user interaction automatically, from Contentsquare.",
   "about": "Heap automatically captures user interactions and uses AI to surface insights without manual event tracking.",
   "pros": [
@@ -21,5 +21,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

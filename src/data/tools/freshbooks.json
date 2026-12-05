@@ -2,26 +2,25 @@
   "slug": "freshbooks",
   "name": "FreshBooks",
   "url": "https://www.freshbooks.com/",
-  "tagline": "Simple AI accounting for freelancers and small businesses",
-  "about": "FreshBooks is easy for freelancers and service businesses, providing AI-driven payment tracking and expense categorization, wrapped in a user-friendly interface. Perfect for solo entrepreneurs and small service-based businesses.",
+  "tagline": "Invoicing and accounting software for freelancers and small service businesses.",
+  "about": "FreshBooks handles invoices, estimates, payments, expenses, time tracking and bookkeeping, and connects to Claude and ChatGPT so you can ask questions about your finances.",
   "pros": [
-    "Very user-friendly",
-    "Excellent invoicing features",
-    "Good mobile app",
-    "Time tracking built-in"
+    "Easy invoicing and online payments.",
+    "Time tracking and projects built in.",
+    "Good mobile app."
   ],
   "cons": [
-    "Limited advanced accounting features",
-    "Per-client pricing can add up",
-    "Not ideal for product-based businesses"
+    "Limited advanced accounting features.",
+    "Less suited to businesses that sell products."
   ],
   "capabilities": [
     "finance"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

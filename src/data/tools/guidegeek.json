@@ -1,18 +1,16 @@
 {
   "slug": "guidegeek",
   "name": "GuideGeek",
-  "url": "https://www.guidegeek.com/",
-  "tagline": "AI travel guide powered by ChatGPT for instant travel advice and recommendations.",
-  "about": "GuideGeek uses ChatGPT to provide instant travel advice, destination information, and personalized recommendations via chat.",
+  "url": "https://guidegeek.com/",
+  "tagline": "AI travel assistant for planning trips, with real-time information on flights, stays, restaurants and activities.",
+  "about": "GuideGeek plans trips through a simple chat, suggests destinations, compares prices for flights, hotels and activities, and helps you book.",
   "pros": [
-    "Instant responses",
-    "Wide knowledge base",
-    "Multi-platform access"
+    "Plans complex trips in one chat.",
+    "Real-time flight and hotel information."
   ],
   "cons": [
-    "Generic advice sometimes",
-    "No booking integration",
-    "May need fact-checking"
+    "Check prices and details before booking.",
+    "Suggestions can be generic for lesser-known places."
   ],
   "capabilities": [
     "travel",
@@ -23,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

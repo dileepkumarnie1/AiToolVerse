@@ -5,9 +5,9 @@
   "tagline": "Company-wide AI search and assistant over your work apps, documents and people.",
   "about": "Glean connects to tools such as Google Drive, Slack, Confluence and Salesforce, respects each user’s permissions, and lets staff search, ask questions and build agents over company knowledge.",
   "pros": [
-    "Unified search across apps.",
-    "Enterprise-grade security.",
-    "Contextual answers."
+    "Search and answers across 275+ connected apps.",
+    "Respects each user's permissions.",
+    "Build agents on company knowledge."
   ],
   "cons": [
     "Sold to companies, priced by quote.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

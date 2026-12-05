@@ -1,7 +1,7 @@
 {
   "slug": "deeplake",
   "name": "Deep Lake",
-  "url": "https://activeloop.ai/",
+  "url": "https://www.activeloop.ai/",
   "tagline": "Database for AI agents and apps that stores and searches text, images, video and audio.",
   "about": "Deep Lake, from Activeloop, stores multimodal data with embeddings and lets you search and stream it to models and agents. It started as an open-source data format for deep learning.",
   "pros": [
@@ -20,5 +20,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

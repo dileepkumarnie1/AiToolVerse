@@ -2,17 +2,16 @@
   "slug": "deepscribe",
   "name": "DeepScribe",
   "url": "https://www.deepscribe.ai/",
-  "tagline": "Ambient AI scribe that generates clinical notes from patient visits.",
-  "about": "DeepScribe listens to clinical encounters and drafts structured notes, freeing clinicians from manual typing.",
+  "tagline": "Ambient AI scribe built for specialty care, especially oncology, that writes notes and codes from visits.",
+  "about": "DeepScribe listens to clinical conversations and writes specialty-specific notes for oncology, urology, cardiology and more, with pre-visit preparation and coding support.",
   "pros": [
-    "Reduces admin burden.",
-    "Structured outputs for EHR.",
-    "Good specialty coverage."
+    "Notes tailored to each specialty.",
+    "Captures billing codes from the conversation.",
+    "Highly rated by the healthcare research firm KLAS."
   ],
   "cons": [
-    "Consent/PHI workflows required.",
-    "Quality varies by environment.",
-    "Review still needed."
+    "Patients must consent to recording.",
+    "Clinicians still need to review the notes."
   ],
   "capabilities": [
     "health-fitness",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,18 +2,16 @@
   "slug": "kimonix",
   "name": "Kimonix",
   "url": "https://www.kimonix.com/",
-  "tagline": "AI merchandising engine for optimized product placement",
-  "about": "Kimonix is an AI-driven merchandising engine that analyzes sales, inventory, and customer data to optimize product placement and dynamically adjust collections for maximum sales. It helps retailers make data-driven merchandising decisions.",
+  "tagline": "AI merchandising for Shopify stores: collection sorting, personalisation, search and a merchandising agent.",
+  "about": "Kimonix sorts collections using sales and inventory data, personalises product listings for each shopper, adds agentic search and offers Kim, an in-app agent for merchandising tasks.",
   "pros": [
-    "Automated product merchandising",
-    "Data-driven collection optimization",
-    "Inventory-aware recommendations",
-    "Performance analytics"
+    "Collections sorted automatically by performance and stock.",
+    "Personalised product discovery.",
+    "Built for Shopify."
   ],
   "cons": [
-    "Requires significant product catalog",
-    "Learning curve for merchandising strategy",
-    "Pricing scales with catalog size"
+    "Shopify stores only.",
+    "Works best with a large catalogue."
   ],
   "capabilities": [
     "ecommerce",
@@ -24,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

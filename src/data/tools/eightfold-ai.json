@@ -3,16 +3,15 @@
   "name": "Eightfold AI",
   "url": "https://eightfold.ai/",
   "tagline": "Talent intelligence for sourcing, matching, and internal mobility.",
-  "about": "Eightfold AI unifies candidate and employee data to power sourcing, matching, and skills‑based mobility across the talent lifecycle.",
+  "about": "Eightfold builds skills profiles of candidates and employees, matches them to roles, and adds AI agents for interviewing, recruiting and answering candidates. It connects to existing HR and applicant tracking systems.",
   "pros": [
-    "Strong candidate/job matching.",
-    "Skills graph and mobility.",
-    "Enterprise integrations."
+    "Strong candidate and job matching.",
+    "Skills profiles for internal mobility.",
+    "AI interviewer and recruiting agents."
   ],
   "cons": [
     "Complex implementation.",
-    "Best for larger orgs.",
-    "Change management required."
+    "Built for large organisations."
   ],
   "capabilities": [
     "hr-recruiting"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

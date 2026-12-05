@@ -3,7 +3,7 @@
   "name": "Headliner",
   "url": "https://www.headliner.app/",
   "tagline": "Turns podcast audio into shareable videos and audiograms with captions and waveforms.",
-  "about": "Headliner converts podcast audio into engaging videos, audiograms, and social media clips with automated transcription and waveforms.",
+  "about": "Headliner turns podcast audio and video into audiograms and short captioned clips, and can post them to social networks and YouTube automatically.",
   "pros": [
     "Automatic captions and waveform videos.",
     "Sized for each social network.",
@@ -21,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

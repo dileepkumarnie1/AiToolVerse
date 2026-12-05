@@ -2,17 +2,16 @@
   "slug": "landbot",
   "name": "Landbot",
   "url": "https://landbot.io/",
-  "tagline": "No-code chatbot builder for conversational landing pages and lead generation.",
-  "about": "Landbot helps create conversational experiences for websites and WhatsApp with a visual drag-and-drop builder.",
+  "tagline": "Builder for AI agents and chatbots on WhatsApp and websites that qualify leads and support customers.",
+  "about": "Landbot combines structured flows with AI agents in a visual builder and connects to your tools. Agents can also be built from Claude, ChatGPT and other AI tools, or by Landbot's own team.",
   "pros": [
-    "Beautiful UI",
-    "WhatsApp support",
-    "Lead generation focus"
+    "Visual builder for flows and AI agents.",
+    "Strong WhatsApp support.",
+    "Integrations with CRMs and other tools."
   ],
   "cons": [
-    "Limited AI depth",
-    "Pricing for features",
-    "Template dependent"
+    "Advanced features and WhatsApp need paid plans.",
+    "Complex agents still take time to design."
   ],
   "capabilities": [
     "customer-support",
@@ -21,8 +20,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

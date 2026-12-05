@@ -2,27 +2,27 @@
   "slug": "e2b",
   "name": "E2B",
   "url": "https://e2b.dev/",
-  "tagline": "Secure, sandboxed cloud environments for AI agents to run code.",
-  "about": "E2B (English-to-Bash) provides a crucial piece of infrastructure for AI agents: a secure, sandboxed cloud environment where they can safely execute code, browse the web, and interact with files. It allows developers to give agents powerful capabilities without compromising security.",
+  "tagline": "Cloud sandboxes that give each AI agent its own isolated machine to run code, browse and use tools.",
+  "about": "E2B starts an isolated machine for each agent, where it can run code, use a browser and tools, and be paused or forked. It runs in E2B's cloud or in your own AWS, GCP or Azure account, with open-source SDKs.",
   "pros": [
-    "Solves the critical security problem of letting AI agents run code.",
-    "Provides a simple API for creating and managing sandboxed environments.",
-    "Supports a wide range of programming languages and tools."
+    "An isolated environment for every agent.",
+    "Pause, resume and fork sandboxes.",
+    "Runs in E2B's cloud or your own."
   ],
   "cons": [
-    "Adds a layer of infrastructure complexity and cost to agent deployment.",
-    "The free tier has limits on concurrent sandboxes and duration.",
-    "Requires developers to manage the lifecycle of the sandboxed environments."
+    "Adds infrastructure cost to agent projects.",
+    "The free tier limits concurrent sandboxes and session length."
   ],
   "capabilities": [
     "agents",
     "code-assistant",
     "developer-api"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": true,
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

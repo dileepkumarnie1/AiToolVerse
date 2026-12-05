@@ -2,8 +2,8 @@
   "slug": "deer-flow",
   "name": "DeerFlow",
   "url": "https://deerflow.tech/",
-  "tagline": "Open-source agent framework from ByteDance for deep research and long multi-step tasks.",
-  "about": "DeerFlow is built on LangChain and LangGraph. It coordinates agents that search the web, run code and write reports, and you run it yourself with your own model keys.",
+  "tagline": "Open-source agent system from ByteDance for research, coding and long multi-step tasks.",
+  "about": "DeerFlow runs agents on LangGraph with web search, sandboxed code execution, memory, sub-agents and MCP tools, reachable from a web workspace, chat apps or an API. You run it yourself with your own model keys.",
   "pros": [
     "Research agents that cite sources and write reports.",
     "Free and open source."
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

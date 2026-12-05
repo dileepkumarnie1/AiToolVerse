@@ -2,17 +2,16 @@
   "slug": "kaedim",
   "name": "Kaedim",
   "url": "https://www.kaedim3d.com/",
-  "tagline": "Turn 2D concepts into usable 3D game assets.",
-  "about": "Accelerates concept‑to‑asset workflows with human QA options.",
+  "tagline": "3D asset production for studios and brands, turning sketches, references and product photos into production-ready models.",
+  "about": "Kaedim combines AI with expert artists to turn concept art, reference packs and product photos into 3D models your team can review, mark up and use in production.",
   "pros": [
-    "Production‑minded.",
-    "QA services.",
-    "Artist friendly."
+    "Production-ready models checked by artists.",
+    "Review and mark-up tools for your team.",
+    "Scales 3D output without hiring."
   ],
   "cons": [
-    "Paid service.",
-    "Turnaround times.",
-    "Manual tweaks needed."
+    "A paid service, not a free tool.",
+    "Slower than instant 3D generators."
   ],
   "capabilities": [
     "gaming-3d",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

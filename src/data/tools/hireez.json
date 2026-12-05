@@ -5,14 +5,13 @@
   "tagline": "AI recruiting agent that sources, screens and schedules candidates within your ATS.",
   "about": "hireEZ helps recruiters find, enrich, and engage candidates at scale with AI‑assisted search and campaigns.",
   "pros": [
-    "Large talent data coverage.",
-    "Sequencing and outreach.",
-    "Team collaboration."
+    "Sources candidates across 45+ platforms and the open web.",
+    "Works on top of your existing ATS.",
+    "Agents for screening and scheduling."
   ],
   "cons": [
-    "Email deliverability management needed.",
-    "Compliance varies by region.",
-    "License costs per seat."
+    "Priced per seat for teams.",
+    "Outreach must follow local privacy rules."
   ],
   "capabilities": [
     "hr-recruiting"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

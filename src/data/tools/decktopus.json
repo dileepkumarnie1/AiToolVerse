@@ -2,18 +2,16 @@
   "slug": "decktopus",
   "name": "Decktopus",
   "url": "https://www.decktopus.com/",
-  "tagline": "AI presentation tool that personalizes slides for different audiences with unique audio and form features.",
-  "about": "Decktopus personalizes presentations for different audiences using AI recommendations based on presentation goals. Its unique features include audio narration and embedded forms for audience interaction.",
+  "tagline": "AI presentation maker that drafts on-brand decks from a topic, with rehearsal coaching and view tracking.",
+  "about": "Decktopus builds a complete deck or social carousel from a short description. You can rehearse with an AI coach, share the deck, track who views it and collect leads through built-in forms.",
   "pros": [
-    "Audience-specific personalization",
-    "Unique audio narration features",
-    "Interactive forms for engagement",
-    "Goal-based recommendations"
+    "A complete deck from a short description.",
+    "AI coaching to rehearse your talk.",
+    "View tracking and lead forms on shared decks."
   ],
   "cons": [
-    "Limited customization options",
-    "Smaller template library",
-    "Some features feel experimental"
+    "Less design freedom than general design tools.",
+    "Most features need a paid plan."
   ],
   "capabilities": [
     "presentations",
@@ -24,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

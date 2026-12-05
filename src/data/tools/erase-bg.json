@@ -3,7 +3,7 @@
   "name": "Erase.bg",
   "url": "https://www.erase.bg/",
   "tagline": "Free background remover for photos of people, products and animals, with high-resolution downloads.",
-  "about": "Erase.bg provides free AI-powered background removal for images online.",
+  "about": "Erase.bg, from Pixelbin, removes backgrounds from photos of people, products and animals, and now from short videos, with an API for bulk work.",
   "pros": [
     "Free high-resolution downloads.",
     "No sign-up for basic use.",
@@ -15,10 +15,11 @@
   "capabilities": [
     "photo-editing"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

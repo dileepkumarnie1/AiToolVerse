@@ -1,7 +1,7 @@
 {
   "slug": "daytona",
   "name": "Daytona",
-  "url": "https://daytona.io/",
+  "url": "https://www.daytona.io/",
   "tagline": "Secure sandboxes for running AI-generated code, created in milliseconds through an API.",
   "about": "Daytona gives AI agents and apps isolated environments to run code they write. Sandboxes start in under a second, keep state between runs and are controlled through an SDK.",
   "pros": [
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

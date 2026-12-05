@@ -3,16 +3,15 @@
   "name": "LALAL.AI",
   "url": "https://www.lalal.ai/",
   "tagline": "Splits songs into stems such as vocals, drums, bass and instruments, and removes background noise.",
-  "about": "LALAL.AI is a stem separation service that uses AI to extract vocals, accompaniment, and individual instruments from any audio or video file. It's a powerful tool for music producers, DJs, and musicians who want to create remixes or practice with backing tracks.",
+  "about": "LALAL.AI splits songs and videos into stems such as vocals, drums, bass and guitar, and cleans voice recordings of noise, echo and background music. It also offers voice changing and cloning.",
   "pros": [
-    "High-quality separation of audio stems.",
-    "Fast and easy-to-use web interface.",
-    "Supports a wide range of file formats."
+    "High-quality stem separation.",
+    "Many stem types, including lead and backing vocals.",
+    "Voice cleaning tools."
   ],
   "cons": [
-    "The free version has very limited processing time.",
-    "Credit-based system can be costly for bulk processing.",
-    "The quality of separation can depend on the complexity of the source audio."
+    "The free plan processes only a few minutes of audio.",
+    "Bulk processing gets costly."
   ],
   "capabilities": [
     "music-generation"
@@ -22,5 +21,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

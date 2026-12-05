@@ -3,7 +3,7 @@
   "name": "Invariant Labs",
   "url": "https://invariantlabs.ai/",
   "tagline": "Security tools for AI agents: guardrails, trace analysis and scanning of MCP servers.",
-  "about": "We help agent builders create reliable, robust and secure products.",
+  "about": "Invariant Labs makes Explorer for inspecting agent traces, Guardrails for enforcing security rules on agents, and MCP Scan for checking MCP servers. The company has been acquired by Snyk.",
   "pros": [
     "Checks agent behaviour against rules you write.",
     "Scans MCP servers for risky tools."
@@ -21,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

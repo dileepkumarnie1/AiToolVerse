@@ -2,13 +2,14 @@
   "slug": "duix-avatar",
   "name": "Duix-Avatar",
   "url": "https://www.duix.com/",
-  "tagline": "Real-time AI video avatar you can talk to face to face.",
-  "about": "Duix is a visual AI companion: an avatar that holds a spoken conversation with you in real time.",
+  "tagline": "Real-time AI avatars that talk with people face to face, for companionship and customer service.",
+  "about": "Duix creates a conversational avatar with a customisable face, voice and language that talks in real time. People use it as a companion, and businesses connect it to knowledge bases for support or interviews.",
   "pros": [
-    "Speaks and reacts in real time."
+    "Speaks and reacts in real time.",
+    "Customisable appearance and voice."
   ],
   "cons": [
-    "A companion app, not a tool for making videos."
+    "Avatar conversations can still feel artificial."
   ],
   "capabilities": [
     "avatar-video",
@@ -19,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

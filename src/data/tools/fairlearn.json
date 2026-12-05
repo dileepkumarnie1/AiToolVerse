@@ -2,17 +2,16 @@
   "slug": "fairlearn",
   "name": "Fairlearn",
   "url": "https://fairlearn.org/",
-  "tagline": "Fairness metrics and mitigation for Python ML.",
-  "about": "Assess and improve model fairness with metrics, visualizations, and reducers.",
+  "tagline": "Open-source Python toolkit for assessing and improving the fairness of machine-learning models.",
+  "about": "Fairlearn provides fairness metrics, visualisations and mitigation algorithms for Python models, plus guides on the social side of fairness. It is a community-driven project.",
   "pros": [
-    "Easy Python integration.",
-    "Supports many classifiers.",
-    "Community backed."
+    "Works with common Python ML libraries.",
+    "Metrics and mitigation in one toolkit.",
+    "Guides on fairness beyond the code."
   ],
   "cons": [
-    "Focus on tabular.",
-    "Not an end‑to‑end platform.",
-    "Requires practitioner judgment."
+    "Mostly aimed at tabular models.",
+    "Needs practitioner judgement to use well."
   ],
   "capabilities": [
     "responsible-ai"
@@ -22,5 +21,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

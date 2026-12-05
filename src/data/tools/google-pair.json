@@ -2,25 +2,25 @@
   "slug": "google-pair",
   "name": "Google PAIR",
   "url": "https://pair.withgoogle.com/",
-  "tagline": "Google’s People + AI Research initiative for responsible AI.",
-  "about": "PAIR provides tools, guidelines, and research for building responsible, human-centered AI.",
+  "tagline": "Google's People + AI Research team, which publishes guides, interactive explainers and tools for human-centred AI.",
+  "about": "PAIR is a research team at Google that studies the human side of AI. It publishes the People + AI Guidebook, interactive explainers and open-source tools such as the What-If Tool.",
   "pros": [
-    "Open resources.",
-    "Design tools.",
-    "Focus on fairness and explainability."
+    "Free, practical design guidance.",
+    "Interactive explainers on how machine learning works.",
+    "Open-source tools."
   ],
   "cons": [
     "Not a single product.",
-    "Requires proactive use.",
-    "Best for developers/researchers."
+    "Aimed at designers, developers and researchers."
   ],
   "capabilities": [
     "responsible-ai"
   ],
-  "pricing": "freemium",
+  "pricing": "free",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,17 +2,16 @@
   "slug": "harvey",
   "name": "Harvey",
   "url": "https://www.harvey.ai/",
-  "tagline": "Legal AI for research, drafting, and contract workflows.",
-  "about": "Harvey partners with leading law firms and in‑house teams to accelerate legal research and drafting with guardrails and enterprise controls.",
+  "tagline": "AI platform for law firms and legal teams: research, drafting, contract review and legal agents.",
+  "about": "Harvey offers legal research, document analysis, drafting and contract review, plus agents that carry out multi-step legal work in secure shared workspaces.",
   "pros": [
-    "Built for legal workflows and teams.",
-    "Emphasis on accuracy and governance.",
-    "Enterprise security posture."
+    "Built specifically for legal work.",
+    "Research across legal, regulatory and tax sources.",
+    "Enterprise security controls."
   ],
   "cons": [
-    "Closed platform with limited public access.",
-    "Best value at firm/enterprise scale.",
-    "Specialized domain setup required."
+    "Sold to firms and companies, not individuals.",
+    "Pricing by quote."
   ],
   "capabilities": [
     "legal",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

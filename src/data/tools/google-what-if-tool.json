@@ -5,14 +5,13 @@
   "tagline": "Visual interface for inspecting machine learning models for fairness and performance.",
   "about": "The What-If Tool lets users visually analyze model performance, fairness, and feature importance without writing code.",
   "pros": [
-    "No-code interface.",
-    "Great for demos.",
-    "Integrates with TensorBoard."
+    "Probe models with little coding.",
+    "Compare models and fairness metrics side by side.",
+    "Works in notebooks and TensorBoard."
   ],
   "cons": [
-    "Limited to TensorFlow/TFX.",
-    "Not for production use.",
-    "Visualization-focused."
+    "Built mainly around TensorFlow workflows.",
+    "A visual analysis tool, not for production monitoring."
   ],
   "capabilities": [
     "responsible-ai",
@@ -23,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -2,26 +2,26 @@
   "slug": "flux",
   "name": "Flux",
   "url": "https://bfl.ai/",
-  "tagline": "High-quality text-to-image model from Black Forest Labs with excellent prompt following.",
-  "about": "Flux is a state-of-the-art text-to-image model known for excellent prompt adherence and high-quality outputs.",
+  "tagline": "Black Forest Labs' FLUX models for generating images, and now video with sound, through an API and partner apps.",
+  "about": "FLUX is a family of generative models from Black Forest Labs. FLUX 3 creates images, and video clips with native audio, from text, images or keyframes; some earlier models have open weights.",
   "pros": [
-    "Excellent quality",
-    "Good text rendering",
-    "Open weights available"
+    "High-quality images with accurate text.",
+    "Video with sound from the same model.",
+    "Some models have open weights."
   ],
   "cons": [
-    "Resource intensive",
-    "Newer model",
-    "Fewer integrations"
+    "Mostly used through an API or other apps.",
+    "Running open models locally needs a strong GPU."
   ],
   "capabilities": [
     "image-generation",
-    "prompt-tools"
+    "video-generation"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

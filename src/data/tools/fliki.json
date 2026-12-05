@@ -2,18 +2,16 @@
   "slug": "fliki",
   "name": "Fliki",
   "url": "https://fliki.ai/",
-  "tagline": "Text-to-video tool with AI voices, ideal for faceless content and social media",
-  "about": "Fliki converts text into engaging videos with AI-generated voices and visuals, perfect for creating faceless YouTube content, social media videos, and explainers.",
+  "tagline": "Turns text, scripts and blog posts into videos with 2,000+ AI voices in 80+ languages.",
+  "about": "Fliki creates videos from text, pairing lifelike voiceovers with AI video clips, stock media and avatars. It is used for explainers, training, short social videos and faceless channels.",
   "pros": [
-    "Easy text-to-video conversion",
-    "Large library of voices and media",
-    "Great for faceless content creation",
-    "Fast video generation"
+    "Large choice of voices and languages.",
+    "Quick videos from existing text.",
+    "Free plan available."
   ],
   "cons": [
-    "Limited customization on free tier",
-    "Watermark on free videos",
-    "Stock footage can feel generic"
+    "Free videos carry a watermark.",
+    "Stock footage can look generic."
   ],
   "capabilities": [
     "video-generation",
@@ -26,5 +24,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
