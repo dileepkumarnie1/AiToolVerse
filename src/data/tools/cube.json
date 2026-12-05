@@ -14,14 +14,13 @@
     "Aimed at data teams rather than casual users."
   ],
   "capabilities": [
-    "data-analysis",
-    "agents",
-    "developer-api"
+    "developer-api",
+    "data-analysis"
   ],
   "pricing": "freemium",
   "openSource": true,
   "skillLevel": "intermediate",
-  "popularity": 90,
+  "popularity": 56,
   "addedAt": "2026-01-01",
   "source": "legacy"
 }

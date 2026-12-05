@@ -2,28 +2,27 @@
   "slug": "jotform",
   "name": "Jotform",
   "url": "https://www.jotform.com/",
-  "tagline": "Powerful form builder with 10,000+ templates and AI form generation",
-  "about": "Jotform offers a comprehensive form building platform with 10,000+ templates, AI form generation, payment integration, and workflow automation.",
+  "tagline": "Online form builder that can create forms from a description, with templates, payments and AI agents.",
+  "about": "Jotform builds forms, surveys, e-signature documents and simple apps. You can start from a template or describe the form and let Jotform AI create it, then collect payments and send responses to tools such as Google Sheets, Slack or a CRM. It also offers AI agents for support, intake and booking.",
   "pros": [
-    "Massive template library (10,000+)",
-    "AI-powered form generation",
-    "Payment collection built-in",
-    "Generous free tier"
+    "Builds a form from a plain-language description.",
+    "Large template library for forms, sign documents and apps.",
+    "Payment collection and 200+ integrations."
   ],
   "cons": [
-    "Interface can feel overwhelming",
-    "Some advanced features require paid plans",
-    "Mobile editor less intuitive"
+    "So many products that the menus can feel crowded.",
+    "Free plan limits monthly submissions."
   ],
   "capabilities": [
     "forms-surveys",
-    "code-assistant",
-    "app-builder"
+    "automation",
+    "customer-support"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "advanced",
-  "popularity": 50,
+  "skillLevel": "beginner",
+  "popularity": 70,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

@@ -6,6 +6,10 @@ import { shortName } from '../../lib/labels';
 
 const headline = new Set(headlineComparisons.map((c) => c.slug));
 const rest = comparisons.filter((c) => !headline.has(c.slug));
+// Group the full list by market (the rivals group), keeping the groups' curated order.
+const groupOf = new Map<string, typeof rest>();
+for (const c of rest) groupOf.set(c.group, [...(groupOf.get(c.group) ?? []), c]);
+const groups = [...groupOf].map(([label, items]) => ({ label, items, id: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
 ---
 
 <Base title="Compare AI tools side by side" description={`${comparisons.length} side-by-side comparisons of popular AI tools: pricing, skill level, tasks, pros and cons.`}>
@@ -34,21 +38,26 @@ const rest = comparisons.filter((c) => !headline.has(c.slug));
     </div>
 
     <h2 class="section-title mt-16">All comparisons</h2>
-    <ul class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        rest.map((c) => (
-          <li>
-            <a href={`/compare/${c.slug}/`} class="card card-hover flex items-center gap-3 p-3">
-              <ToolAvatar slug={c.a.slug} name={c.a.name} logo={c.a.logo} size="sm" />
-              <ToolAvatar slug={c.b.slug} name={c.b.name} logo={c.b.logo} size="sm" />
-              <span class="min-w-0">
-                <span class="block truncate text-sm font-medium text-ink-900 dark:text-white">{shortName(c.a.name)} vs {shortName(c.b.name)}</span>
-                <span class="block truncate text-xs muted">{c.group}</span>
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <nav aria-label="Comparison groups" class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      {groups.map((g) => <a href={`#${g.id}`} class="try-link">{g.label} <span class="muted">({g.items.length})</span></a>)}
+    </nav>
+    {
+      groups.map((g) => (
+        <section aria-labelledby={g.id} class="mt-10 scroll-mt-24">
+          <h3 id={g.id} class="text-base font-semibold text-(--text-strong)">{g.label}</h3>
+          <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {g.items.map((c) => (
+              <li>
+                <a href={`/compare/${c.slug}/`} class="card card-hover flex items-center gap-3 p-3">
+                  <ToolAvatar slug={c.a.slug} name={c.a.name} logo={c.a.logo} size="sm" />
+                  <ToolAvatar slug={c.b.slug} name={c.b.name} logo={c.b.logo} size="sm" />
+                  <span class="min-w-0 truncate text-sm font-medium text-ink-900 dark:text-white">{shortName(c.a.name)} vs {shortName(c.b.name)}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
   </section>
 </Base>

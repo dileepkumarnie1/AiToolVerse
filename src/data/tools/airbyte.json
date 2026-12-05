@@ -14,14 +14,13 @@
     "Cloud pricing grows with data volume."
   ],
   "capabilities": [
-    "data-analysis",
     "developer-api",
     "automation"
   ],
   "pricing": "free",
   "openSource": true,
   "skillLevel": "advanced",
-  "popularity": 90,
+  "popularity": 58,
   "addedAt": "2026-01-01",
   "source": "legacy"
 }
