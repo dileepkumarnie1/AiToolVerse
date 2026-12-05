@@ -3,7 +3,7 @@
   "name": "AdCreative.ai",
   "url": "https://www.adcreative.ai/",
   "tagline": "Generates ad images and copy in the sizes each ad platform needs.",
-  "about": "AdCreative.ai uses AI to generate ad creatives and copy designed for high conversion rates across advertising platforms.",
+  "about": "AdCreative.ai generates ad images, videos and copy in the sizes each ad platform needs, and scores the creatives by their likely performance.",
   "pros": [
     "Built around ad performance.",
     "Many ad sizes at once.",
@@ -17,10 +17,11 @@
   "capabilities": [
     "marketing-seo"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

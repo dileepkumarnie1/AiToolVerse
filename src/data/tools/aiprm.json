@@ -2,17 +2,16 @@
   "slug": "aiprm",
   "name": "AIPRM",
   "url": "https://www.aiprm.com/",
-  "tagline": "A library of curated prompt templates for ChatGPT and other LLMs.",
-  "about": "AIPRM provides a large, community-driven catalog of high-quality prompt templates organized by use case (SEO, marketing, coding, and more).",
+  "tagline": "A browser extension with a library of prompt templates for ChatGPT, Claude and other AI models.",
+  "about": "AIPRM adds a library of community and curated prompt templates, organised by use case such as SEO, marketing and coding, inside ChatGPT and Claude.",
   "pros": [
-    "Huge template library.",
-    "Easy to discover and reuse.",
-    "Community-vetted content."
+    "Large template library organised by task.",
+    "Works inside ChatGPT and Claude.",
+    "Free to install."
   ],
   "cons": [
-    "Quality varies by template.",
-    "Best items may require Pro.",
-    "Templates can become outdated."
+    "Template quality differs a lot between authors.",
+    "Some templates and features need a paid plan."
   ],
   "capabilities": [
     "prompt-tools",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

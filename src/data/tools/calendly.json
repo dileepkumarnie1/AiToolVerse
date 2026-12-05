@@ -2,18 +2,16 @@
   "slug": "calendly",
   "name": "Calendly",
   "url": "https://calendly.com/",
-  "tagline": "Leading automated scheduling tool with AI Pro features for context-aware intelligent booking and integrations.",
-  "about": "Calendly remains a leader in automated scheduling. Its AI Pro features add context-aware intelligent booking, support for multiple event types, time buffers, and robust integrations with Zoom, Google Calendar, and more.",
+  "tagline": "Meeting scheduling software that also handles payments, meeting prep, notes and follow-up.",
+  "about": "Calendly lets people book time from your availability, and adds an AI assistant, a notetaker for recaps and action items, contact tools and payments around each meeting.",
   "pros": [
-    "Very easy to use",
-    "Excellent integrations",
-    "Multiple event type support",
-    "Widely recognized and trusted"
+    "Very easy for invitees to book.",
+    "Connects to the main calendars and video tools.",
+    "Notetaker and follow-up in the same tool."
   ],
   "cons": [
-    "AI features require Pro tier",
-    "Can seem impersonal",
-    "Limited customization on lower tiers"
+    "Team and AI features need paid plans.",
+    "Customisation is limited on the free plan."
   ],
   "capabilities": [
     "scheduling",
@@ -21,8 +19,9 @@
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "intermediate",
+  "skillLevel": "beginner",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

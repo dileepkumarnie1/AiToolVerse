@@ -1,7 +1,7 @@
 {
   "slug": "coderabbit",
   "name": "CodeRabbit",
-  "url": "https://coderabbit.ai/",
+  "url": "https://www.coderabbit.ai/",
   "tagline": "Reviews pull requests automatically, with line-by-line comments, summaries and fix suggestions.",
   "about": "CodeRabbit connects to GitHub, GitLab, Azure DevOps or Bitbucket and reviews every pull request: it summarises the change, comments on likely bugs and answers questions in the thread.",
   "pros": [
@@ -23,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

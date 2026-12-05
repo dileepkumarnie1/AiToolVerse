@@ -1,26 +1,26 @@
 {
   "slug": "arthur-ai",
-  "name": "Arthur AI",
-  "url": "https://arthur.ai/",
-  "tagline": "AI performance monitoring and model governance platform.",
-  "about": "Arthur AI provides model monitoring, explainability, and governance for production AI systems.",
+  "name": "Arthur",
+  "url": "https://www.arthur.ai/",
+  "tagline": "Platform for finding, securing and governing the AI agents and models running across a company.",
+  "about": "Arthur discovers AI agents running on endpoints, clouds and data centres, then lets security and AI teams monitor them and enforce policies. It also releases open-source tools.",
   "pros": [
-    "Production monitoring",
-    "Bias detection",
-    "Explainability"
+    "Finds unregistered agents across your systems.",
+    "Monitoring and policy enforcement in one place.",
+    "Open-source tools available."
   ],
   "cons": [
-    "Aimed at companies running ML in production.",
-    "Technical setup.",
-    "ML expertise needed."
+    "Built for enterprises.",
+    "Technical setup."
   ],
   "capabilities": [
     "responsible-ai"
   ],
   "pricing": "freemium",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

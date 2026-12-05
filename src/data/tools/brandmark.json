@@ -2,18 +2,16 @@
   "slug": "brandmark",
   "name": "Brandmark",
   "url": "https://brandmark.io/",
-  "tagline": "AI branding tool delivering unique logos, color schemes, fonts, and mockups for startups and small businesses.",
-  "about": "Brandmark focuses on full branding with AI-generated unique logo designs, color schemes, font suggestions, and mockups. It's designed for speed and ease, supporting small businesses and startups with professional results.",
+  "tagline": "Generates logos plus business cards, social graphics and other brand assets from your business name.",
+  "about": "Brandmark creates logo options in under a minute and builds a brand kit around the one you choose, with colours, fonts, business cards, social media graphics and animations.",
   "pros": [
-    "Unique AI-generated designs",
-    "Complete branding package",
-    "Mockup generation",
-    "Fast and easy"
+    "A full brand kit, not just a logo.",
+    "Quick to try without design skills.",
+    "Edit colours, fonts and layout."
   ],
   "cons": [
-    "Limited customization post-generation",
-    "Can be expensive for individual users",
-    "Designs may need refinement"
+    "Downloads need a paid package.",
+    "Designs can look like other generated logos."
   ],
   "capabilities": [
     "logo-branding",
@@ -24,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

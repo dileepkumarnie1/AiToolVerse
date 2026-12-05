@@ -3,7 +3,7 @@
   "name": "Amplitude",
   "url": "https://amplitude.com/",
   "tagline": "Product analytics that shows how people use your app, with AI predictions and insights.",
-  "about": "Amplitude provides AI-powered product analytics to understand user behavior, predict outcomes, and drive growth.",
+  "about": "Amplitude shows how people use your product, with analytics, session replay, experiments and surveys, and AI agents that surface insights.",
   "pros": [
     "Detailed behavioural analytics.",
     "Predictions about user behaviour.",
@@ -22,5 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

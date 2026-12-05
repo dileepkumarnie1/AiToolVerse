@@ -2,13 +2,12 @@
   "slug": "avoma",
   "name": "Avoma",
   "url": "https://www.avoma.com/",
-  "tagline": "Conversation intelligence platform focused on insights, analysis, and CRM workflow integration.",
-  "about": "Avoma is a comprehensive conversation intelligence platform that focuses on extracting insights from meetings and automating follow-ups. It offers deep business tool integrations and is designed for teams seeking continuous improvement through data-driven insights.",
+  "tagline": "AI meeting assistant for revenue teams: recording, notes, scheduling, coaching and CRM updates.",
+  "about": "Avoma records and transcribes calls, writes summaries and pushes the details to your CRM. It also handles scheduling and lead routing, and analyses conversations for coaching.",
   "pros": [
-    "Excellent conversation analysis and insights",
-    "Strong CRM and workflow integration",
-    "Accurate speaker recognition",
-    "Automated follow-up workflows"
+    "Notes, scheduling and coaching in one platform.",
+    "Updates the CRM from meetings automatically.",
+    "Pay only for the modules you need."
   ],
   "cons": [
     "Takes time to set up fully.",
@@ -25,5 +24,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

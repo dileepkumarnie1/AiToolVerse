@@ -2,25 +2,24 @@
   "slug": "anthropic-constitutional-ai",
   "name": "Anthropic Constitutional AI",
   "url": "https://www.anthropic.com/constitution",
-  "tagline": "Anthropic’s approach to aligning AI with human values.",
-  "about": "Constitutional AI is Anthropic’s method for training models to be helpful, harmless, and honest.",
+  "tagline": "Anthropic's published constitution describing the values and behaviour it trains Claude to have.",
+  "about": "Claude's constitution is Anthropic's detailed description of the values and character it wants Claude to have, and it is used in training. It is a document to read, not a tool to use.",
   "pros": [
-    "Innovative alignment method.",
-    "Transparency focus.",
-    "Research-backed."
+    "Openly published.",
+    "Explains how Anthropic shapes Claude's behaviour."
   ],
   "cons": [
-    "Not a user-facing tool.",
-    "Research-heavy.",
-    "Requires technical understanding."
+    "Not a tool you can use.",
+    "Claude's behaviour may not always match it."
   ],
   "capabilities": [
     "responsible-ai"
   ],
-  "pricing": "freemium",
+  "pricing": "free",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

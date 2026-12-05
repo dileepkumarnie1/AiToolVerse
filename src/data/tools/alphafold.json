@@ -2,26 +2,26 @@
   "slug": "alphafold",
   "name": "AlphaFold",
   "url": "https://alphafold.ebi.ac.uk/",
-  "tagline": "DeepMind's AI system for predicting protein structures with high accuracy.",
-  "about": "AlphaFold predicts 3D protein structures from amino acid sequences, revolutionizing structural biology research.",
+  "tagline": "A free database of protein structures predicted by AlphaFold, from Google DeepMind and EMBL-EBI.",
+  "about": "The AlphaFold Protein Structure Database lets researchers search and download predicted 3D structures for hundreds of millions of proteins, and offers an API.",
   "pros": [
     "Highly accurate structure predictions.",
     "Free database of over 200 million predicted structures.",
     "Transformed structural biology research."
   ],
   "cons": [
-    "Prediction not experimental",
-    "Limited to proteins",
-    "Requires interpretation"
+    "Predictions, not experimental structures.",
+    "Covers proteins only."
   ],
   "capabilities": [
     "science",
     "research-search"
   ],
-  "pricing": "freemium",
+  "pricing": "free",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

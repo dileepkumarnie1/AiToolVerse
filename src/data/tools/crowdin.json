@@ -2,18 +2,16 @@
   "slug": "crowdin",
   "name": "Crowdin",
   "url": "https://crowdin.com/",
-  "tagline": "Developer-centric translation platform with AI pre-translation, real-time collaboration, and 600+ integrations.",
-  "about": "Crowdin is ideal for software, app, and game developers needing continuous localization. It offers strong API support, real-time collaboration, and over 600 integrations with development tools and platforms.",
+  "tagline": "Localization platform for software, apps and content, with AI translation, translator tools and many integrations.",
+  "about": "Crowdin keeps your source text, translations, glossaries and quality checks in one place for human translators and AI. It connects to code repositories, design tools and content systems to sync text automatically.",
   "pros": [
-    "Excellent for software localization",
-    "600+ integrations",
-    "In-context editing for translators",
-    "Strong API and automation"
+    "Strong for continuous software localization.",
+    "Many integrations with developer and content tools.",
+    "In-context editing for translators."
   ],
   "cons": [
-    "Technical setup required",
-    "Can be complex for non-developers",
-    "Pricing scales with usage"
+    "Developer workflows take technical setup.",
+    "Costs grow with the number of words and projects."
   ],
   "capabilities": [
     "translation",
@@ -25,5 +23,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

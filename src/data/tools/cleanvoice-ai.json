@@ -3,16 +3,16 @@
   "name": "Cleanvoice AI",
   "url": "https://cleanvoice.ai/",
   "tagline": "Specialized audio cleanup removing background noise, stutters, mouth clicks, and filler words automatically.",
-  "about": "Cleanvoice specializes in automated audio cleanup, removing background noise, stutters, mouth clicks, silences, and filler words. It ensures podcasts sound professional even when recorded in suboptimal environments with fast processing.",
+  "about": "Cleanvoice removes background noise, filler words, stutters, mouth sounds and long silences from audio and video uploads, and levels the volume. You can try it without signing up.",
   "pros": [
     "Removes filler words, stutters and mouth clicks automatically.",
     "Fast processing.",
     "Volume levelling included."
   ],
   "cons": [
-    "Limited manual editing",
-    "Focused only on cleanup",
-    "Subscription required for regular use"
+    "Few manual editing controls.",
+    "Focused on clean-up, not full editing.",
+    "Regular use needs a subscription or credits."
   ],
   "capabilities": [
     "podcast",
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

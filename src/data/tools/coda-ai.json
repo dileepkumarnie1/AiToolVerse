@@ -3,7 +3,7 @@
   "name": "Coda AI",
   "url": "https://coda.io/product/ai",
   "tagline": "AI assistant inside Coda docs that writes, summarises, fills tables and takes actions for your team.",
-  "about": "Coda AI adds intelligent features to Coda docs including writing assistance, summarization, and data analysis.",
+  "about": "Coda AI writes, summarises and fills tables inside Coda docs, and can take actions across your team's tools. Coda is now part of Superhuman and is becoming Superhuman Docs.",
   "pros": [
     "Works on your docs and tables in place.",
     "Can fill columns and run actions across rows.",
@@ -23,5 +23,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

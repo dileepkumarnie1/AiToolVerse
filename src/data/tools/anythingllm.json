@@ -2,8 +2,8 @@
   "slug": "anythingllm",
   "name": "AnythingLLM",
   "url": "https://anythingllm.com/",
-  "tagline": "All-in-one app for chatting with your documents using local or hosted LLMs.",
-  "about": "AnythingLLM helps teams and individuals build document-aware chat experiences with flexible model and vector store choices.",
+  "tagline": "A private AI assistant that runs on your device, for chatting with documents, taking meeting notes and running agents.",
+  "about": "AnythingLLM is a free desktop app that runs models locally, with no account or API key. You can chat with your documents, take meeting notes and run background agents; there are also mobile and cloud versions.",
   "pros": [
     "Desktop app runs fully local with built-in models.",
     "Works with many model providers and vector databases.",
@@ -20,8 +20,9 @@
   ],
   "pricing": "free",
   "openSource": true,
-  "skillLevel": "advanced",
+  "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

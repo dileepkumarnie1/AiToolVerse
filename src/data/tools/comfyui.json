@@ -1,7 +1,7 @@
 {
   "slug": "comfyui",
   "name": "ComfyUI",
-  "url": "https://www.comfy.org/",
+  "url": "https://comfy.org/",
   "tagline": "Node-based app for building image, video and audio generation workflows with open diffusion models.",
   "about": "ComfyUI lets you wire models, prompts and processing steps together as a graph of nodes, then save and share the workflow. It runs locally on your own GPU or through Comfy Cloud, and is popular with artists and developers who want fine control.",
   "pros": [
@@ -22,5 +22,6 @@
   "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

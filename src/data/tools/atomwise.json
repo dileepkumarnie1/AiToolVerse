@@ -2,12 +2,11 @@
   "slug": "atomwise",
   "name": "Atomwise",
   "url": "https://numerionlabs.ai/",
-  "tagline": "AI platform for predicting small molecule binding for drug discovery.",
-  "about": "Atomwise uses deep learning to predict which small molecules might bind to protein targets for drug development.",
+  "tagline": "Drug discovery company that uses machine learning to find new small-molecule drugs.",
+  "about": "Atomwise uses its AI platform to search chemical space for new drug-like molecules, and develops its own drug programmes, mainly in immune and inflammatory diseases.",
   "pros": [
-    "Fast virtual screening",
-    "Research partnerships",
-    "Multiple disease areas"
+    "Searches very large chemical spaces for new molecules.",
+    "Runs its own drug programmes, not only software."
   ],
   "cons": [
     "Pharma focus.",
@@ -18,10 +17,11 @@
     "science",
     "research-search"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

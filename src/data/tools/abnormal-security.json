@@ -1,26 +1,27 @@
 {
   "slug": "abnormal-security",
-  "name": "Abnormal Security",
+  "name": "Abnormal AI",
   "url": "https://abnormal.ai/",
-  "tagline": "Email security that detects phishing and business email compromise by learning normal behaviour.",
-  "about": "Abnormal Security uses AI to detect and prevent business email compromise and sophisticated email attacks.",
+  "tagline": "Behavioural AI security for email, identity and AI tools, catching phishing and account takeover.",
+  "about": "Abnormal learns how people and vendors normally communicate and flags messages and logins that don't fit, such as phishing, business email compromise and account takeover. It also covers insider threats and staff use of AI tools.",
   "pros": [
     "Detects business email compromise.",
     "Learns normal behaviour for each sender.",
     "Cloud-native, connects by API."
   ],
   "cons": [
-    "Focused on email only.",
-    "Priced for businesses."
+    "Sold to organisations, not individuals.",
+    "Pricing is by quote."
   ],
   "capabilities": [
     "cybersecurity",
     "email"
   ],
-  "pricing": "freemium",
+  "pricing": "paid",
   "openSource": false,
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

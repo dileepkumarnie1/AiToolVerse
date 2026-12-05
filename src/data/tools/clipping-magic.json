@@ -2,18 +2,16 @@
   "slug": "clipping-magic",
   "name": "Clipping Magic",
   "url": "https://clippingmagic.com/",
-  "tagline": "AI background removal with manual editing tools for precise control",
-  "about": "Clipping Magic offers AI-powered background removal with advanced manual editing tools, allowing users to fine-tune results for professional-quality output.",
+  "tagline": "Background removal for product and portrait photos, with an editor for fine-tuning the cut-out.",
+  "about": "Clipping Magic removes backgrounds automatically, then lets you refine edges, crop, fix colours and add shadows or reflections. It suits e-commerce product photos.",
   "pros": [
-    "Combination of AI automation and manual control",
-    "High-quality results for complex images",
-    "Professional editing tools",
-    "Good for hair and fine details"
+    "Automatic cut-outs you can correct by hand.",
+    "Handles hair and fine detail well.",
+    "Shadows, reflections and colour fixes built in."
   ],
   "cons": [
-    "No free tier available",
-    "Requires subscription",
-    "Steeper learning curve than fully automated tools"
+    "Downloads need a subscription.",
+    "More steps than one-click tools."
   ],
   "capabilities": [
     "photo-editing",
@@ -24,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

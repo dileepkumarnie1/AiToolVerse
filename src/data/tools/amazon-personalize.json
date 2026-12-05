@@ -2,24 +2,22 @@
   "slug": "amazon-personalize",
   "name": "Amazon Personalize",
   "url": "https://aws.amazon.com/personalize/",
-  "tagline": "Managed personalization service for recommendations and ranking.",
-  "about": "Personalize brings Amazon.com‑grade recommendation tech to your apps for product, content, and promotions.",
+  "tagline": "AWS service for building product and content recommendations from your own data.",
+  "about": "Amazon Personalize trains recommendation models on your users' activity and serves real-time recommendations and user segments through an API.",
   "pros": [
-    "Managed service with SDKs.",
-    "Good for cold‑start.",
-    "A/B evaluation tools."
+    "Managed service: no models to build yourself.",
+    "Real-time recommendations and user segments."
   ],
   "cons": [
-    "Requires data pipelines.",
-    "AWS ecosystem knowledge.",
-    "Costs scale with traffic."
+    "Needs your activity data in AWS.",
+    "Costs grow with traffic."
   ],
   "capabilities": [
     "ecommerce"
   ],
   "pricing": "paid",
   "openSource": false,
-  "skillLevel": "beginner",
+  "skillLevel": "advanced",
   "popularity": 50,
   "addedAt": "2026-01-01",
   "source": "legacy"

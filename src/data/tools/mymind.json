@@ -2,13 +2,12 @@
   "slug": "mymind",
   "name": "MyMind",
   "url": "https://mymind.com/",
-  "tagline": "Visual memory tool with AI organization for notes, images, quotes, and highlights perfect for creative work.",
-  "about": "MyMind offers a visually-oriented, privately organized digital space enhanced by AI. It's designed for designers, writers, and researchers who favor a visual approach to knowledge management with automatic tagging and organization.",
+  "tagline": "A private place to save notes, images, articles and bookmarks, organised automatically by AI.",
+  "about": "mymind saves anything you add from its browser extension or apps and tags it automatically, so you can find it later without folders. It has no social features and no ads.",
   "pros": [
-    "Beautiful visual interface",
-    "Privacy-focused design",
-    "Automatic visual organization",
-    "Great for creative professionals"
+    "No folders or manual tagging.",
+    "Private, with no social features.",
+    "Apps for iPhone, Android and browsers."
   ],
   "cons": [
     "Less suited to text-heavy knowledge.",
@@ -23,5 +22,6 @@
   "skillLevel": "beginner",
   "popularity": 53,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }

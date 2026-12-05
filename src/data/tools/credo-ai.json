@@ -3,7 +3,7 @@
   "name": "Credo AI",
   "url": "https://www.credo.ai/",
   "tagline": "AI governance platform: inventory AI systems, apply policies, assess risk and prove compliance.",
-  "about": "Credo AI helps organizations implement responsible AI practices with governance and risk management tools.",
+  "about": "Credo AI keeps an inventory of the AI models, agents and applications an organisation uses, applies policies such as EU AI Act requirements, assesses risk and produces evidence of compliance.",
   "pros": [
     "Keeps an inventory of models and agents in use.",
     "Policy packs for laws such as the EU AI Act."
@@ -20,5 +20,6 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
+  "reviewedAt": "2026-12-05",
   "source": "legacy"
 }
