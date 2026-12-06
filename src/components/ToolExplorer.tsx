@@ -58,7 +58,7 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
       list = [...all].sort((a, b) => b.addedAt.localeCompare(a.addedAt) || b.popularity - a.popularity);
     }
     return list.filter(
-      (t) => (!category || t.category === category) && (!pricing || t.pricing === pricing) && (!skill || t.skillLevel === skill),
+      (t) => (!category || t.category === category) && (!pricing || t.pricing === pricing || (pricing === 'free-start' && t.pricing !== 'paid')) && (!skill || t.skillLevel === skill),
     );
   }, [all, search, query, category, pricing, skill, sort]);
 
@@ -90,7 +90,8 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
           </select>
           <select aria-label="Pricing" className={select} value={pricing} onChange={(e) => setPricing(e.target.value)}>
             <option value="">Any price</option>
-            <option value="free">Free</option>
+            <option value="free-start">Free or free plan</option>
+            <option value="free">Free only</option>
             <option value="freemium">Free plan</option>
             <option value="paid">Paid</option>
           </select>
