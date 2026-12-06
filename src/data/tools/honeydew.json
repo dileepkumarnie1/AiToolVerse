@@ -1,0 +1,26 @@
+{
+  "slug": "honeydew",
+  "name": "Honeydew",
+  "url": "https://honeydewcook.com/",
+  "tagline": "Recipe app that captures recipes from cooking videos, screenshots and websites and plans the week's meals.",
+  "about": "Honeydew saves recipes from Reels, TikToks, screenshots, cookbook photos and websites into one cookbook, writing the steps out from a video's transcript. Its built-in AI plans meals and updates the grocery list, and it also works inside ChatGPT and Claude. The app is free; capturing from photos and social posts needs Honeydew Plus.",
+  "pros": [
+    "Writes a recipe out from a cooking video.",
+    "Ask its AI to plan the week's meals.",
+    "Works inside ChatGPT and Claude."
+  ],
+  "cons": [
+    "Importing from photos and social posts needs Honeydew Plus.",
+    "Fewer reviews so far than the big recipe apps."
+  ],
+  "capabilities": [
+    "cooking"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 50,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

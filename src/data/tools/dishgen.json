@@ -1,0 +1,26 @@
+{
+  "slug": "dishgen",
+  "name": "DishGen",
+  "url": "https://www.dishgen.com/",
+  "tagline": "Recipe generator: describe your ingredients, diet or an idea and get a new recipe or a meal plan.",
+  "about": "DishGen writes recipes and meal plans in a chat, from the ingredients you have, your dietary needs or a dish idea, and can swap ingredients or change the cuisine. It is free to try without an account; Premium gives near-unlimited use and fuller meal planning.",
+  "pros": [
+    "Free to try with no account.",
+    "Turns leftovers and pantry items into recipes.",
+    "Builds meal plans around dietary goals."
+  ],
+  "cons": [
+    "Recipes are AI-written and untested; check cooking times and allergens.",
+    "Heavy use needs Premium."
+  ],
+  "capabilities": [
+    "cooking"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 55,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

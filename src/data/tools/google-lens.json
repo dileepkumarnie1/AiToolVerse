@@ -1,0 +1,28 @@
+{
+  "slug": "google-lens",
+  "name": "Google Lens",
+  "url": "https://lens.google/",
+  "tagline": "Search what you see: point your camera at a plant, product, sign or homework problem to identify, translate or shop for it.",
+  "about": "Google Lens searches with your camera, a photo or a screenshot. It identifies plants, animals, artwork and landmarks, finds where to buy a product, translates text in over 100 languages, and finds explanations for homework problems. It is in the Google app and in Chrome on desktop.",
+  "pros": [
+    "Free, inside the Google app and Chrome.",
+    "Translates signs, menus and handwriting in over 100 languages.",
+    "Finds where to buy something from a photo."
+  ],
+  "cons": [
+    "Identifications are suggestions; never eat or touch an unknown plant on its word.",
+    "Photos you search with are sent to Google."
+  ],
+  "capabilities": [
+    "identify",
+    "translation",
+    "research-search"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 85,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

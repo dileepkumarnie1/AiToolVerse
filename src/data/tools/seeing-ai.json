@@ -1,0 +1,26 @@
+{
+  "slug": "seeing-ai",
+  "name": "Seeing AI",
+  "url": "https://www.seeingai.com/",
+  "tagline": "Free Microsoft app that reads text aloud and describes photos, scenes and products for blind and low-vision people.",
+  "about": "Seeing AI is a free talking-camera app from Microsoft, designed with and for the blind and low-vision community. It reads text, describes photos and scenes, and identifies products, and it continues as an ongoing research project.",
+  "pros": [
+    "Free, with no account needed for everyday use.",
+    "Reads printed text and describes scenes and products.",
+    "Built with the blind and low-vision community."
+  ],
+  "cons": [
+    "Descriptions can be wrong; check medicine labels and dates another way.",
+    "A research project, so features change as it evolves."
+  ],
+  "capabilities": [
+    "accessibility"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

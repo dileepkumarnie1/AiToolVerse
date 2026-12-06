@@ -1,0 +1,26 @@
+{
+  "slug": "be-my-eyes",
+  "name": "Be My Eyes",
+  "url": "https://www.bemyeyes.com/",
+  "tagline": "Free app that connects blind and low-vision people with sighted volunteers on live video, and with AI that describes images.",
+  "about": "Be My Eyes connects blind and low-vision people with volunteers and companies through live video, and with Be My AI, which describes what the camera sees. It is used in more than 150 countries and 180 languages, on phones, desktop and smart glasses.",
+  "pros": [
+    "Free for blind and low-vision users.",
+    "Human volunteers as well as AI descriptions.",
+    "Available in more than 180 languages."
+  ],
+  "cons": [
+    "AI descriptions can miss or invent details; ask a volunteer when it matters.",
+    "Volunteers see whatever your camera shows, so keep private papers out of view."
+  ],
+  "capabilities": [
+    "accessibility"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 70,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

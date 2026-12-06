@@ -14,6 +14,7 @@
     "Recipes lean on US ingredients."
   ],
   "capabilities": [
+    "cooking",
     "health-fitness"
   ],
   "pricing": "freemium",

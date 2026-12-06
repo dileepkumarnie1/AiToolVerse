@@ -172,6 +172,15 @@
     { "id": "fashion", "label": "Fashion & styling", "category": "lifestyle", "keywords": ["fashion", "styling", "outfit", "wardrobe", "try-on"],
       "howTo": ["Upload photos of items you own.", "Ask for outfits by occasion and weather.", "Save looks and note what you actually wear."],
       "samplePrompt": "Suggest 5 outfits for [occasion] using these items, for [weather]." },
+    { "id": "cooking", "label": "Cooking & meal planning", "category": "lifestyle", "keywords": ["cooking", "meal plan", "meal prep", "grocery list", "what to cook", "recipe app", "recipe generator"],
+      "howTo": ["Tell it what is in your fridge, your diet and how much time you have.", "Plan a few days of meals and turn them into one grocery list.", "Check allergens and cooking times yourself: AI recipes are not kitchen-tested."],
+      "samplePrompt": "Plan 3 weeknight dinners for 2 using chicken, spinach and rice, under 30 minutes each, with one grocery list." },
+    { "id": "identify", "label": "Plant & object identification", "category": "lifestyle", "keywords": ["plant identif", "identify plant", "bird identif", "visual search", "search what you see"],
+      "howTo": ["Photograph one plant, animal or object so it fills the frame, in good light.", "Add close-ups of leaves, flowers or labels if the first answer is unsure.", "Treat the answer as a suggestion: never eat a wild plant or mushroom on an app's say-so."],
+      "samplePrompt": "What plant is this, is it toxic to cats, and how much light and water does it need?" },
+    { "id": "accessibility", "label": "Accessibility", "category": "lifestyle", "keywords": ["blind", "low vision", "low-vision", "screen reader", "deaf", "hard of hearing", "hard-of-hearing", "assistive"],
+      "howTo": ["Start with one job: reading text, describing a scene, or captioning speech.", "Practise at home with the free option before relying on it out and about.", "Double-check anything safety-critical, such as medicine labels or dates, with a second source or a person."],
+      "samplePrompt": "Describe this photo in detail: the people, any text, the colours, and anything I might trip over." },
     { "id": "gaming-3d", "label": "Gaming & 3D", "category": "lifestyle", "keywords": ["3d", "game", "gaming", "texture"],
       "howTo": ["Start from a reference image or sketch.", "Generate the base asset, then refine in a 3D tool.", "Check polygon count and license for your engine."],
       "samplePrompt": "A low-poly [object] game asset, stylized, clean topology, PBR textures." },
@@ -214,7 +223,7 @@
     { "id": "market", "label": "Marketing & social media", "capabilities": ["marketing-seo", "social-media", "sales-crm"] },
     { "id": "data", "label": "Analyze data", "capabilities": ["data-analysis"] },
     { "id": "organize", "label": "Meetings, notes & slides", "capabilities": ["meeting-notes", "notes-knowledge", "presentations", "scheduling"] },
-    { "id": "life", "label": "Personal life & money", "capabilities": ["finance", "health-fitness", "travel"] }
+    { "id": "life", "label": "Personal life & money", "capabilities": ["finance", "health-fitness", "travel", "cooking", "accessibility"] }
   ],
   "interests": [
     { "id": "youtube", "label": "YouTube & short video", "capabilities": ["video-editing", "video-generation", "voice-tts"] },
@@ -226,7 +235,7 @@
     { "id": "fitness", "label": "Fitness & wellbeing", "capabilities": ["health-fitness"] },
     { "id": "travel", "label": "Travel", "capabilities": ["travel"] },
     { "id": "fashion", "label": "Fashion & style", "capabilities": ["fashion"] },
-    { "id": "home", "label": "Home & interiors", "capabilities": ["interior-design"] },
+    { "id": "home", "label": "Home & interiors", "capabilities": ["interior-design", "identify", "cooking"] },
     { "id": "investing", "label": "Personal finance & investing", "capabilities": ["finance"] },
     { "id": "languages", "label": "Learning languages", "capabilities": ["language-learning", "translation"] }
   ]

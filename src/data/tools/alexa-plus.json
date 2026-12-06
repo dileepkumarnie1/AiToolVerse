@@ -1,0 +1,26 @@
+{
+  "slug": "alexa-plus",
+  "name": "Alexa+",
+  "url": "https://www.alexa.com/",
+  "tagline": "Amazon's new AI assistant on Echo devices, the Alexa app and the web, for questions, planning and smart-home control.",
+  "about": "Alexa+ is the generative-AI version of Alexa. You talk naturally, it remembers your preferences, and it can plan events, make checklists, book services, order groceries and control smart-home devices. It works on Echo and Fire TV, in the Alexa app and in a browser, and is free with Amazon Prime or a monthly fee otherwise.",
+  "pros": [
+    "Free with Amazon Prime.",
+    "Keeps the conversation across Echo, the app and the browser.",
+    "Can act for you, such as booking services or ordering groceries."
+  ],
+  "cons": [
+    "Fully available only in the U.S. and Canada so far.",
+    "Works best with Amazon's own devices and services."
+  ],
+  "capabilities": [
+    "chat-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 80,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

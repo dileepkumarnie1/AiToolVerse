@@ -1,0 +1,27 @@
+{
+  "slug": "ava",
+  "name": "Ava",
+  "url": "https://www.ava.me/",
+  "tagline": "Live captions for Deaf and hard-of-hearing people, in person, in video calls and in lectures.",
+  "about": "Ava captions conversations in real time on phone, web and desktop, shows who is speaking in colour, and can speak your typed replies aloud. AI captions are free for short sessions; paid plans add more accurate captions, and professional human captioners are available for important events.",
+  "pros": [
+    "Free AI captions on phone, web and desktop.",
+    "Shows who is speaking in different colours.",
+    "Type a reply and have it spoken aloud."
+  ],
+  "cons": [
+    "Free sessions are short; longer high-accuracy captions need a paid plan.",
+    "AI captions can miss names and jargon; use human captioners when it matters."
+  ],
+  "capabilities": [
+    "accessibility",
+    "transcription"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

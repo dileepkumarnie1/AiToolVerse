@@ -109,8 +109,9 @@ export const rank = (mini: MiniSearch<Doc>, query: string, candidates: Map<strin
     .map((c) => {
       const name = normalize(c.name);
       const compact = name.replaceAll(' ', '');
-      // "gpt" finds ChatGPT: the query is part of a name written as one word.
-      const inName = joined.length >= 3 && compact.includes(joined);
+      // "gpt" finds ChatGPT: a short query (3-4 letters) that is part of a name written as one word.
+      // Longer words are left to the text search, so "plant" does not favour Plantix.
+      const inName = joined.length >= 3 && joined.length <= 4 && compact.includes(joined);
       const text = scores.get(c.id) ?? (inName ? 0.5 * top : 0);
       const capIndex = wanted.size ? c.capabilities.findIndex((id) => wanted.has(id)) : -1;
       // A tool for the task asked about counts even if its description words it differently.
