@@ -1,0 +1,27 @@
+{
+  "slug": "originality-ai",
+  "name": "Originality.ai",
+  "url": "https://originality.ai/",
+  "tagline": "AI detector and plagiarism checker for publishers, with fact checking and readability scores.",
+  "about": "Originality.ai scans text for AI writing and plagiarism in one pass, and adds a fact checker, readability score and grammar check. It is aimed at publishers, agencies and schools, with browser extensions, a Moodle plugin and an API.",
+  "pros": [
+    "AI detection and plagiarism checks in one scan.",
+    "Fact checker and readability score for web content.",
+    "Browser extensions, a Moodle plugin and an API."
+  ],
+  "cons": [
+    "Free use is limited; regular checking needs a plan.",
+    "Priced by word credits, so long documents use them up quickly."
+  ],
+  "capabilities": [
+    "ai-detection",
+    "marketing-seo"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 68,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

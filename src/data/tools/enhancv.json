@@ -1,0 +1,27 @@
+{
+  "slug": "enhancv",
+  "name": "Enhancv",
+  "url": "https://enhancv.com/",
+  "tagline": "Resume builder with an AI resume writer, ATS check and one-click tailoring to a job post.",
+  "about": "Enhancv builds resumes and cover letters from designed templates, with an AI writer, a resume checker that scores your resume and one-click tailoring to a job. It also has a job board, an application tracker and a Chrome extension.",
+  "pros": [
+    "One-click tailoring of a resume to a job post.",
+    "Free resume checker with a score.",
+    "Job board and application tracker included."
+  ],
+  "cons": [
+    "The free plan lasts seven days.",
+    "Many templates and most AI features are on paid plans."
+  ],
+  "capabilities": [
+    "resume-career",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 67,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

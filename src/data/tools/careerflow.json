@@ -1,0 +1,27 @@
+{
+  "slug": "careerflow",
+  "name": "Careerflow",
+  "url": "https://www.careerflow.ai/",
+  "tagline": "Job search toolkit with an AI resume builder, LinkedIn profile optimizer, job tracker and mock interviews.",
+  "about": "Careerflow brings job search tools together: an AI resume builder and optimizer, cover letters, a LinkedIn profile review, job and networking trackers, form autofill through a Chrome extension, and AI mock interviews. Expert resume reviews are sold separately.",
+  "pros": [
+    "LinkedIn profile optimizer alongside the resume tools.",
+    "Job and networking trackers with a Chrome extension.",
+    "AI mock interviews with feedback."
+  ],
+  "cons": [
+    "The free plan gives only basic resume analysis.",
+    "Expert resume and LinkedIn reviews are a separate paid service."
+  ],
+  "capabilities": [
+    "resume-career",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

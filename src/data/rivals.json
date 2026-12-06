@@ -28,7 +28,10 @@
     {"label":"AI customer support agents","tools":["intercom-fin","zendesk-ai","decagon","sierra","tidio","siena-ai"]},
     {"label":"AI voice agent platforms","tools":["vapi","retell-ai"]},
     {"label":"AI model platforms","tools":["hugging-face","openrouter","groq","together-ai","replicate","fireworks-ai","cerebras","amazon-bedrock","fal"]},
-    {"label":"Language learning apps","tools":["duolingo-max","speak","elsa-speak","praktika"]}
+    {"label":"Language learning apps","tools":["duolingo-max","speak","elsa-speak","praktika"]},
+    {"label":"AI resume builders","tools":["kickresume","rezi","enhancv","novoresume","huntr","careerflow","resume-worded"]},
+    {"label":"AI text detectors","tools":["gptzero","originality-ai","winston-ai","pangram"]},
+    {"label":"AI headshot generators","tools":["aragon-ai","headshotpro","betterpic","secta-labs","dreamwave","photoai"]}
   ],
   "headline": [
     ["chatgpt","claude"],

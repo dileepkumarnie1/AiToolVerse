@@ -1,0 +1,27 @@
+{
+  "slug": "huntr",
+  "name": "Huntr",
+  "url": "https://huntr.co/",
+  "tagline": "Job search tracker with an AI resume builder, tailored resumes, cover letters and application autofill.",
+  "about": "Huntr organises a job search on a board: save jobs from other sites with its Chrome extension, track applications, contacts and interviews, and see your progress. It also builds and tailors resumes and cover letters with AI and fills in application forms.",
+  "pros": [
+    "Job tracker with a Chrome extension that saves jobs from many sites.",
+    "Free plan includes unlimited base resumes and PDF export.",
+    "Fills in job application forms for you."
+  ],
+  "cons": [
+    "Only two job-tailored resumes on the free plan.",
+    "Pro costs more than most resume-only builders."
+  ],
+  "capabilities": [
+    "resume-career",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

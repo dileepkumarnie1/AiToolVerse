@@ -1,0 +1,27 @@
+{
+  "slug": "aragon-ai",
+  "name": "Aragon",
+  "url": "https://www.aragon.ai/",
+  "tagline": "Turns a few selfies into professional headshots in about 30 minutes, for people and teams.",
+  "about": "Aragon generates studio-style headshots from selfies you upload, in outfits and backgrounds you pick, for individuals and whole teams. The same site also offers AI photo editing, image and video tools.",
+  "pros": [
+    "Headshots in about 30 minutes from a few selfies.",
+    "Team plans for consistent company photos.",
+    "You can delete your account and photos at any time."
+  ],
+  "cons": [
+    "Paid only, with no free headshot pack.",
+    "Refunds only if you have not downloaded the photos."
+  ],
+  "capabilities": [
+    "headshots",
+    "photo-editing"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

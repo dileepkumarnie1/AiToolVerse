@@ -1,0 +1,26 @@
+{
+  "slug": "dreamwave",
+  "name": "Dreamwave",
+  "url": "https://www.dreamwave.ai/",
+  "tagline": "AI headshots for people and companies, plus AI photo booths for events.",
+  "about": "Dreamwave generates professional headshots for individuals and teams, and runs AI photo booths at conferences, trade shows and weddings. It says it never sells your data or trains on it, and you can delete your photos and models.",
+  "pros": [
+    "Team headshots with free redos.",
+    "AI photo booths for events.",
+    "Does not use your photos for AI training."
+  ],
+  "cons": [
+    "Paid only.",
+    "Much of the site is aimed at companies and events."
+  ],
+  "capabilities": [
+    "headshots"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 55,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}
