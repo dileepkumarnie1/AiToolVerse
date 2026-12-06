@@ -5,6 +5,7 @@ import PipelineTile from '../../components/PipelineTile';
 import { capabilities, categoryById, pipelinesForCapability, toolsWithCapability, toPipelineIndexEntry } from '../../lib/catalog';
 import type { Capability } from '../../lib/types';
 import { midSentence } from '../../lib/labels';
+import { pickTitle } from '../../lib/seo';
 
 export function getStaticPaths() {
   return capabilities.filter((c) => toolsWithCapability(c.id).length > 0).map((capability) => ({ params: { capability: capability.id }, props: { capability } }));
@@ -22,8 +23,21 @@ const year = new Date().getFullYear();
 <Base
   ogImage={`/og/best/${capability.id}.png`}
   ogImageAlt={`Best AI tools for ${midSentence(capability.label)}`}
-  title={`Best AI tools for ${midSentence(capability.label)} (${year})`}
+  title={pickTitle(`Best AI tools for ${midSentence(capability.label)} (${year})`, `Best AI tools for ${midSentence(capability.label)}`)}
   description={`Compare ${list.length} AI tools for ${midSentence(capability.label)}, with a quick-start guide, starter prompt and step-by-step pipelines.`}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Best AI tools for ${midSentence(capability.label)}`,
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    numberOfItems: list.length,
+    itemListElement: list.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://aitoolverse.ai/tools/${t.slug}/` })),
+  }}
+  breadcrumbs={[
+    { name: 'Categories', path: '/categories/' },
+    ...(category ? [{ name: category.label, path: `/categories/${category.id}/` }] : []),
+    { name: capability.label, path: `/best/${capability.id}/` },
+  ]}
 >
   <section class="container-page pt-14">
     <nav aria-label="Breadcrumb" class="text-sm muted">

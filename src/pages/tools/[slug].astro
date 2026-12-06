@@ -16,6 +16,12 @@ export function getStaticPaths() {
 
 const { tool } = Astro.props as { tool: Tool };
 const primary = capabilityById.get(tool.capabilities[0])!;
+// schema.org's application types, by site category; the capability label goes in applicationSubCategory.
+const APPLICATION_CATEGORY: Record<string, string> = {
+  image: 'MultimediaApplication', video: 'MultimediaApplication', audio: 'MultimediaApplication',
+  coding: 'DeveloperApplication', education: 'EducationalApplication', lifestyle: 'LifestyleApplication',
+  'finance-legal': 'FinanceApplication',
+};
 const category = categoryById.get(categoryOf(tool));
 const usedIn = pipelinesUsingTool(tool.slug);
 const related = usedIn.length ? usedIn : pipelinesForCapability(primary.id).slice(0, 3);
@@ -60,9 +66,18 @@ const title = pickTitle(
     name: tool.name,
     url: tool.url,
     description: tool.tagline,
-    applicationCategory: primary.label,
+    applicationCategory: APPLICATION_CATEGORY[categoryOf(tool)] ?? 'BusinessApplication',
+    applicationSubCategory: primary.label,
+    isAccessibleForFree: tool.pricing !== 'paid',
     offers: tool.pricing === 'paid' ? undefined : { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    subjectOf: { '@type': 'WebPage', url: new URL(`/tools/${tool.slug}/`, Astro.site).href, ...(tool.reviewedAt ? { dateModified: tool.reviewedAt } : {}) },
   }}
+  breadcrumbs={[
+    { name: 'Tools', path: '/tools/' },
+    ...(category ? [{ name: category.label, path: `/categories/${category.id}/` }] : []),
+    { name: tool.name, path: `/tools/${tool.slug}/` },
+  ]}
+  alternateJson={`/data/tool/${tool.slug}.json`}
 >
   <article class="container-page pt-12">
     <nav aria-label="Breadcrumb" class="text-sm muted">

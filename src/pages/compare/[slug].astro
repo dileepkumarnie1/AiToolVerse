@@ -59,6 +59,10 @@ const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug
   ogImageAlt={`${nameA} vs ${nameB} compared`}
   title={pickTitle(`${nameA} vs ${nameB}: price, level and what each does best`, `${nameA} vs ${nameB}: pricing and best uses`, `${nameA} vs ${nameB} compared`, `${nameA} vs ${nameB}`)}
   description={pickDescription(`${nameA} or ${nameB}? Two ${midSentence(group)} compared on pricing, skill level, tasks, pros and cons.`, `${nameA} or ${nameB}? Compared on pricing, skill level, tasks, pros and cons.`)}
+  breadcrumbs={[
+    { name: 'Compare', path: '/compare/' },
+    { name: `${nameA} vs ${nameB}`, path: `/compare/${comparison.slug}/` },
+  ]}
 >
   <article class="container-page pt-10">
     <div class="flex items-center justify-between gap-4">

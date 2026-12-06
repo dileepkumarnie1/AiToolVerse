@@ -1,0 +1,46 @@
+import type { APIRoute } from 'astro';
+import { capabilities, categories, pipelines, tools, toolsWithCapability } from '../lib/catalog';
+
+// A plain-text guide for AI agents and LLM crawlers (https://llmstxt.org/): what the site is, where
+// the pages live, and the JSON files that hold the same data without HTML. Built from the catalog,
+// so it never goes stale.
+const SITE = 'https://aitoolverse.ai';
+
+export const GET: APIRoute = () => {
+  const sections = categories.map((category) => {
+    const lines = capabilities
+      .filter((c) => c.category === category.id && toolsWithCapability(c.id).length > 0)
+      .map((c) => `- [${c.label}](${SITE}/best/${c.id}/): ${toolsWithCapability(c.id).length} tools, ranked, with a quick-start guide`);
+    return lines.length ? `### ${category.label}\n\n${lines.join('\n')}` : '';
+  });
+
+  const text = `# AIToolVerse
+
+> An independent guide to ${tools.length} AI tools and ${pipelines.length} step-by-step pipelines that chain tools toward a goal. Entries are written by hand and checked against each tool's own site wherever it can be read; there are no paid rankings.
+
+Every page is static HTML and readable without JavaScript. Tool pages show the date an entry was last checked, when it has been. Pricing is one of: free, freemium (a free plan or a free trial), paid.
+
+## Data (JSON, no HTML)
+
+- [All tools](${SITE}/data/tools.json): slug, name, tagline, capabilities, category, pricing, skill level, popularity, date added
+- [One tool](${SITE}/data/tool/chatgpt.json): the above plus the tool's own URL, pros, cons and open-source status; replace \`chatgpt\` with any slug
+- [All pipelines](${SITE}/data/pipelines.json): goal, difficulty, time to result, capabilities and the first tool for each step
+- [Taxonomy and search index](${SITE}/data/search.json): capability ids with their keywords
+
+## Pages
+
+- [Tool page](${SITE}/tools/chatgpt/): \`/tools/<slug>/\`: what the tool does, strengths, what to watch out for, pricing and alternatives
+- [All tools](${SITE}/tools/), [categories](${SITE}/categories/), [comparisons](${SITE}/compare/) (\`/compare/<a>-vs-<b>/\`, slugs in alphabetical order), [alternatives](${SITE}/alternatives/chatgpt/) (\`/alternatives/<slug>/\`)
+- [Pipelines](${SITE}/pipelines/): step-by-step paths, e.g. [start a YouTube channel](${SITE}/pipelines/start-a-youtube-channel/)
+- [Trending](${SITE}/trending/): tools ranked by Hacker News activity over the last 30 days
+- [This week in AI](${SITE}/weekly/): a weekly round-up, also as [RSS](${SITE}/weekly/rss.xml)
+- [About and methodology](${SITE}/about/): how tools are found, checked and ranked
+
+Search (\`/tools/?q=\`) and the personal assessment (\`/start/\`) run in the browser; agents should use the JSON files above instead.
+
+## Best tools by task
+
+${sections.filter(Boolean).join('\n\n')}
+`;
+  return new Response(text, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+};

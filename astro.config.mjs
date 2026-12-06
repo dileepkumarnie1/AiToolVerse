@@ -4,7 +4,16 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { loadEnv } from 'vite';
 import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
 import { THEME_SCRIPT } from './src/lib/theme.mjs';
+
+// Sitemap "last modified" dates, only where the site knows one: a tool page's last check (or the day it
+// was added) and a weekly issue's date. Other pages carry none rather than a made-up date.
+const readJsonDir = (dir) => readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')));
+const lastmodByPath = new Map([
+  ...readJsonDir('./src/data/tools').map((t) => [`/tools/${t.slug}/`, t.reviewedAt ?? t.addedAt]),
+  ...readJsonDir('./src/data/weekly').map((w) => [`/weekly/${w.slug}/`, w.date]),
+]);
 
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'PUBLIC_');
 const authDomain = env.PUBLIC_FIREBASE_AUTH_DOMAIN || '';
@@ -28,7 +37,13 @@ export default defineConfig({
   markdown: { syntaxHighlight: false },
   // Render pages in parallel; the social preview images (src/pages/og/) make the build CPU-bound.
   build: { concurrency: 4 },
-  integrations: [react(), sitemap({ filter: (page) => !/\/(dashboard|suggest|plan)\//.test(page) })],
+  integrations: [react(), sitemap({
+      filter: (page) => !/\/(dashboard|suggest|plan)\//.test(page),
+      serialize: (item) => {
+        const lastmod = lastmodByPath.get(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod: new Date(`${lastmod}T00:00:00Z`).toISOString() } : item;
+      },
+    })],
   vite: { plugins: [tailwindcss()] },
   security: {
     csp: {

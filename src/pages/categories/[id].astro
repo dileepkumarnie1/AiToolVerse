@@ -15,7 +15,20 @@ const sections = capabilities
   .filter((s) => s.tools.length > 0);
 ---
 
-<Base title={`${category.label} AI tools`} description={`${category.description} Compare the best AI tools by task.`}>
+<Base
+  title={`${category.label} AI tools`}
+  description={`${category.description} Compare the best AI tools by task.`}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `${category.label} AI tools by task`,
+    itemListElement: sections.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.capability.label, url: `https://aitoolverse.ai/best/${s.capability.id}/` })),
+  }}
+  breadcrumbs={[
+    { name: 'Categories', path: '/categories/' },
+    { name: category.label, path: `/categories/${category.id}/` },
+  ]}
+>
   <section class="container-page pt-14">
     <nav aria-label="Breadcrumb" class="text-sm muted"><a href="/categories/" class="hover:text-ink-900 dark:hover:text-white">Categories</a></nav>
     <h1 class="heading-lg mt-4">{category.label}</h1>

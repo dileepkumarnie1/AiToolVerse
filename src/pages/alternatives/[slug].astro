@@ -26,6 +26,11 @@ const sharedTasks = (t: Tool) => t.capabilities.filter((c) => tool.capabilities.
     name: `${name} alternatives`,
     itemListElement: rivals.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://aitoolverse.ai/tools/${t.slug}/` })),
   }}
+  breadcrumbs={[
+    { name: 'Tools', path: '/tools/' },
+    { name, path: `/tools/${tool.slug}/` },
+    { name: `${name} alternatives`, path: `/alternatives/${tool.slug}/` },
+  ]}
 >
   <article class="container-page pt-10">
     <nav aria-label="Breadcrumb" class="text-sm muted">
