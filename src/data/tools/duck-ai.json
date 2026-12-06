@@ -1,0 +1,27 @@
+{
+  "slug": "duck-ai",
+  "name": "Duck.ai",
+  "url": "https://duck.ai/",
+  "tagline": "Private AI chat from DuckDuckGo: use models from OpenAI, Anthropic, Mistral and others without an account.",
+  "about": "Duck.ai lets you chat with several third-party AI models anonymously: DuckDuckGo does not store your prompts or train on them, and recent chats are saved only on your device. The free version has daily limits; a DuckDuckGo subscription adds more advanced models.",
+  "pros": [
+    "Free, with no account needed.",
+    "Chats are stored only on your device, not on DuckDuckGo's servers.",
+    "Switch between models from several AI companies."
+  ],
+  "cons": [
+    "Free use has daily message limits.",
+    "The most capable models need a DuckDuckGo subscription."
+  ],
+  "capabilities": [
+    "private-ai",
+    "chat-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 72,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

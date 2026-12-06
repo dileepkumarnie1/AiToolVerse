@@ -13,7 +13,8 @@
     "Local models need a capable computer."
   ],
   "capabilities": [
-    "chat-assistant"
+    "chat-assistant",
+    "private-ai"
   ],
   "pricing": "free",
   "openSource": true,

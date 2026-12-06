@@ -14,6 +14,7 @@
   ],
   "capabilities": [
     "education-tutor",
+    "study-tools",
     "summarization",
     "notes-knowledge"
   ],

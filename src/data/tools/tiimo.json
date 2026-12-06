@@ -1,0 +1,27 @@
+{
+  "slug": "tiimo",
+  "name": "Tiimo",
+  "url": "https://www.tiimoapp.com/",
+  "tagline": "Visual daily planner, designed for ADHD and autistic people, whose AI turns a to-do list into a timed plan.",
+  "about": "Tiimo shows your day as a colourful visual timeline with focus timers, and its AI breaks tasks into steps, estimates how long each will take and fits them into a realistic schedule. It is designed with neurodivergent people in mind and won iPhone App of the Year at the 2025 App Store Awards.",
+  "pros": [
+    "Visual timeline that is easy to follow.",
+    "AI breaks tasks into steps with time estimates.",
+    "Apple's iPhone App of the Year 2025."
+  ],
+  "cons": [
+    "The web app and many features need Tiimo Pro; the free version is mobile only.",
+    "Built for personal planning, not team scheduling."
+  ],
+  "capabilities": [
+    "scheduling",
+    "accessibility"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

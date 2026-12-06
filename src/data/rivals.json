@@ -19,7 +19,7 @@
     {"label":"Automation platforms","tools":["zapier","n8n","make","gumloop","ifttt","pipedream","activepieces","bardeen","lindy"]},
     {"label":"AI agents","tools":["manus","genspark","openclaw"]},
     {"label":"AI research tools","tools":["perplexity-ai","consensus","elicit","notebook-llm","chatpdf","scite","scispace","paperpal","semantic-scholar","kagi","undermind","liner"]},
-    {"label":"AI note-taking tools","tools":["notion-ai","obsidian","reflect","tana","capacities","coda-ai","heptabase"]},
+    {"label":"AI note-taking tools","tools":["notion-ai","obsidian","reflect","tana","capacities","coda-ai","heptabase","goodnotes"]},
     {"label":"AI presentation makers","tools":["gamma","beautiful-ai","canva-presentations","pitch","decktopus","napkin-ai","plusai","magicslides"]},
     {"label":"AI video editors","tools":["capcut","descript","veed-io","opus-clip","kapwing","filmora","submagic","pictory","clipchamp","vizard","gling"]},
     {"label":"AI design tools","tools":["canva-ai","figma-ai","adobe-express","picsart","uizard","google-stitch","looka","designs-ai","visily"]},
@@ -28,12 +28,14 @@
     {"label":"AI customer support agents","tools":["intercom-fin","zendesk-ai","decagon","sierra","tidio","siena-ai"]},
     {"label":"AI voice agent platforms","tools":["vapi","retell-ai"]},
     {"label":"AI model platforms","tools":["hugging-face","openrouter","groq","together-ai","replicate","fireworks-ai","cerebras","amazon-bedrock","fal"]},
-    {"label":"Language learning apps","tools":["duolingo-max","speak","elsa-speak","praktika"]},
+    {"label":"Language learning apps","tools":["duolingo-max","speak","elsa-speak","praktika","talkpal"]},
     {"label":"AI resume builders","tools":["kickresume","rezi","enhancv","novoresume","huntr","careerflow","resume-worded"]},
     {"label":"AI text detectors","tools":["gptzero","originality-ai","winston-ai","pangram"]},
     {"label":"AI headshot generators","tools":["aragon-ai","headshotpro","betterpic","secta-labs","dreamwave","photoai"]},
     {"label":"AI plant identification apps","tools":["picturethis","plantnet","google-lens"]},
-    {"label":"AI recipe and meal planning apps","tools":["recime","dishgen","honeydew","eat-this-much"]}
+    {"label":"AI recipe and meal planning apps","tools":["recime","dishgen","honeydew","eat-this-much"]},
+    {"label":"Private AI chat apps","tools":["duck-ai","lumo","jan","gpt4all","lm-studio"]},
+    {"label":"AI PDF tools","tools":["acrobat-ai-assistant","chatpdf","pdfgear","smallpdf"]}
   ],
   "headline": [
     ["chatgpt","claude"],

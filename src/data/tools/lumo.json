@@ -1,0 +1,27 @@
+{
+  "slug": "lumo",
+  "name": "Lumo",
+  "url": "https://lumo.proton.me/",
+  "tagline": "Privacy-first AI assistant from Proton that keeps no logs and encrypts saved chats so only you can read them.",
+  "about": "Lumo is an AI assistant from Proton, the maker of Proton Mail. It keeps no logs of your chats, stores saved conversations with zero-access encryption, does not train on your data, and its code is open source. It works on the web and in desktop and mobile apps; Lumo Plus adds unlimited chats.",
+  "pros": [
+    "No chat logs, and saved chats are encrypted so Proton cannot read them.",
+    "Open-source code and a European, GDPR-covered service.",
+    "Can be used without creating an account."
+  ],
+  "cons": [
+    "The free plan limits messages and chat history.",
+    "Fewer features than the big assistants, such as integrations."
+  ],
+  "capabilities": [
+    "private-ai",
+    "chat-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": true,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

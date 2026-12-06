@@ -1,0 +1,26 @@
+{
+  "slug": "mimo",
+  "name": "Mimo",
+  "url": "https://mimo.org/",
+  "tagline": "Learn to code in short lessons on your phone or the web, with AI hints and feedback as you practise.",
+  "about": "Mimo teaches Python, JavaScript, HTML, CSS, SQL and more through short interactive lessons and projects, with AI guidance that gives hints and feedback on your code. It has career paths such as full-stack development and courses on how AI works.",
+  "pros": [
+    "Beginner-friendly lessons on phone and web.",
+    "AI hints and feedback as you code.",
+    "Courses from first steps to full-stack projects."
+  ],
+  "cons": [
+    "The free plan covers course intros and a limited AI tutor; full courses need Pro or Max.",
+    "Short lessons are a start; real projects need a computer."
+  ],
+  "capabilities": [
+    "education-tutor"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

@@ -14,7 +14,8 @@
     "Larger models need plenty of memory."
   ],
   "capabilities": [
-    "chat-assistant"
+    "chat-assistant",
+    "private-ai"
   ],
   "pricing": "free",
   "openSource": true,

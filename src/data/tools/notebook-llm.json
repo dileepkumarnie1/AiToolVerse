@@ -16,7 +16,8 @@
   "capabilities": [
     "notes-knowledge",
     "research-search",
-    "summarization"
+    "summarization",
+    "study-tools"
   ],
   "pricing": "free",
   "openSource": false,

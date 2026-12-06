@@ -14,7 +14,8 @@
     "Only available in the Brave browser."
   ],
   "capabilities": [
-    "browser"
+    "browser",
+    "private-ai"
   ],
   "pricing": "freemium",
   "openSource": false,

@@ -1,0 +1,28 @@
+{
+  "slug": "goblin-tools",
+  "name": "Goblin Tools",
+  "url": "https://goblin.tools/",
+  "tagline": "Small free AI tools for when tasks feel too big: break down to-dos, estimate time, and check the tone of a message.",
+  "about": "Goblin Tools is a set of simple helpers, popular with neurodivergent people: Magic ToDo breaks a task into steps, Estimator guesses how long something will take, Formalizer changes the tone of text, Judge reads the emotion in a message, and Compiler turns a brain dump into actions. It is kept free by sponsors; an optional account keeps your history.",
+  "pros": [
+    "Free, with no sign-up needed.",
+    "Breaks overwhelming tasks into small steps.",
+    "Checks how a message might come across before you send it."
+  ],
+  "cons": [
+    "Simple tools, with no calendar or reminders.",
+    "Copycat apps use the name; use goblin.tools."
+  ],
+  "capabilities": [
+    "scheduling",
+    "writing",
+    "accessibility"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}
