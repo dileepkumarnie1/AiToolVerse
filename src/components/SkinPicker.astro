@@ -1,0 +1,18 @@
+---
+// Theme preview picker (comparison branch only). Plain links: ?skin=<name> is read by THEME_SCRIPT
+// before first paint and remembered, so the choice follows you from page to page. No JavaScript needed.
+const path = Astro.url.pathname;
+const options = [
+  { id: 'current', label: 'Current' },
+  { id: 'midnight', label: 'Midnight' },
+  { id: 'vantage', label: 'Vantage' },
+  { id: 'werkstatt', label: 'Werkstatt' },
+];
+---
+
+<details class="skin-picker">
+  <summary class="skin-picker-toggle">Theme preview</summary>
+  <nav aria-label="Theme preview" class="skin-picker-list">
+    {options.map((o) => <a href={`${path}?skin=${o.id}`} class="skin-picker-link" data-skin-opt={o.id}>{o.label}</a>)}
+  </nav>
+</details>

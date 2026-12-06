@@ -4,4 +4,9 @@
 export const THEME_KEY = 'atv_theme';
 export const THEME_COLORS = { light: '#f5f5ef', dark: '#11120e' };
 
-export const THEME_SCRIPT = `(()=>{var t;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')localStorage.setItem('${THEME_KEY}',t);else t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='light')t='dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'${THEME_COLORS.dark}':'${THEME_COLORS.light}'})()`;
+// Theme preview (comparison branch only): ?skin=midnight|vantage|werkstatt picks a Hallmark theme and
+// remembers it; ?skin=current clears it. Each skin has one native look, which it sets.
+export const SKIN_KEY = 'atv_skin';
+export const SKINS = { midnight: { look: 'dark', color: '#070c1f' }, vantage: { look: 'dark', color: '#0b1014' }, werkstatt: { look: 'light', color: '#d2c8b4' } };
+
+export const THEME_SCRIPT = `(()=>{var t,k,S=${JSON.stringify(SKINS)};try{var q=new URLSearchParams(location.search);t=q.get('theme');if(t==='light'||t==='dark')localStorage.setItem('${THEME_KEY}',t);else t=localStorage.getItem('${THEME_KEY}');k=q.get('skin');if(k==='current')localStorage.removeItem('${SKIN_KEY}');else if(S[k])localStorage.setItem('${SKIN_KEY}',k);k=localStorage.getItem('${SKIN_KEY}')}catch(e){}if(t!=='light')t='dark';var s=S[k];if(s){t=s.look;document.documentElement.dataset.scheme=k}document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=s?s.color:t==='dark'?'${THEME_COLORS.dark}':'${THEME_COLORS.light}'})()`;

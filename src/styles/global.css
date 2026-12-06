@@ -7,6 +7,11 @@
 @import '@fontsource/instrument-serif/400-italic.css';
 @import 'tailwindcss';
 @import './motion.css';
+@import '@fontsource-variable/mona-sans/wdth.css';
+@import '@fontsource-variable/geologica/shrp.css';
+@import '@fontsource-variable/jost';
+@import '@fontsource-variable/karla';
+@import './skins.css';
 
 /* The look is chosen by data-theme on <html> (set before first paint in Base.astro), not only by the device setting. */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
