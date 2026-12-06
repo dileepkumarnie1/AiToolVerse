@@ -1,0 +1,26 @@
+{
+  "slug": "resume-worded",
+  "name": "Resume Worded",
+  "url": "https://resumeworded.com/",
+  "tagline": "Scores your resume and LinkedIn profile and gives line-by-line feedback to fix them.",
+  "about": "Resume Worded checks an uploaded resume and gives it a score out of 100 with specific feedback, can tailor it to a job description, and reviews LinkedIn profiles. It offers Word and Google Docs templates rather than a builder.",
+  "pros": [
+    "Free resume score with line-by-line feedback.",
+    "Reviews LinkedIn profiles as well as resumes.",
+    "Uploaded resumes stay private and can be deleted."
+  ],
+  "cons": [
+    "Checks English resumes only, as PDF or DOCX.",
+    "No built-in resume builder, only templates."
+  ],
+  "capabilities": [
+    "resume-career"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 63,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

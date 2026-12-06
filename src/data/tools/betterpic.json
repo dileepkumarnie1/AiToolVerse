@@ -1,0 +1,27 @@
+{
+  "slug": "betterpic",
+  "name": "BetterPic",
+  "url": "https://www.betterpic.io/",
+  "tagline": "AI headshot generator with 150+ styles, 4K results in under an hour and optional human editing.",
+  "about": "BetterPic generates 4K headshots from selfies in more than 150 styles and backgrounds, ready in under an hour. Paid packs include AI edits and human retouching of chosen photos; uploads are deleted within 30 days of delivery.",
+  "pros": [
+    "Human editors can retouch chosen photos.",
+    "More than 150 styles and backgrounds.",
+    "Uploads deleted within 30 days of delivery."
+  ],
+  "cons": [
+    "Paid only.",
+    "Refund window is seven days, and terms apply."
+  ],
+  "capabilities": [
+    "headshots",
+    "photo-editing"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

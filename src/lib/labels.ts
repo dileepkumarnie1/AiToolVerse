@@ -6,8 +6,8 @@ export const SKILL_LABEL: Record<SkillLevel, string> = { beginner: 'Beginner-fri
 export const isNew = (addedAt: string, days = 14) => Date.now() - new Date(`${addedAt}T00:00:00Z`).getTime() < days * 86400_000;
 
 /** "ChatGPT (OpenAI)" -> "ChatGPT". */
-/** Lower-case a label for use mid-sentence, keeping acronyms such as "AI" or "SEO". */
-export const midSentence = (label: string) => label.replace(/\b([A-Z])([a-z])/g, (_, a: string, b: string) => a.toLowerCase() + b);
+/** Lower-case a label for use mid-sentence, keeping acronyms such as "AI" or "SEO" ("E-commerce" -> "e-commerce"). */
+export const midSentence = (label: string) => label.replace(/\b([A-Z])([a-z]|-(?=[a-z]))/g, (_, a: string, b: string) => a.toLowerCase() + b);
 
 export const shortName = (name: string) => name.replace(/\s*\(.*?\)/g, '').trim();
 

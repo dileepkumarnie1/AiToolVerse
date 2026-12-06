@@ -1,0 +1,27 @@
+{
+  "slug": "gptzero",
+  "name": "GPTZero",
+  "url": "https://gptzero.me/",
+  "tagline": "AI detector that estimates whether text was written by AI and highlights the sentences that look generated.",
+  "about": "GPTZero checks pasted or uploaded text for writing from ChatGPT, Claude, Gemini and other models, scoring the whole text and each sentence. It is widely used by teachers and has a Chrome extension and a Google Docs add-on.",
+  "pros": [
+    "Highlights which sentences read as AI-written.",
+    "Chrome extension and Google Docs add-on.",
+    "Checks several languages, including Spanish, French and German."
+  ],
+  "cons": [
+    "Longer texts and file uploads need a paid plan.",
+    "A score can still be wrong; use it to start a conversation, not as proof."
+  ],
+  "capabilities": [
+    "ai-detection",
+    "education-tutor"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 76,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

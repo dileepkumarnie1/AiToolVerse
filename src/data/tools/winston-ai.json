@@ -1,0 +1,26 @@
+{
+  "slug": "winston-ai",
+  "name": "Winston AI",
+  "url": "https://gowinston.ai/",
+  "tagline": "AI detector and plagiarism checker that also reads scanned pages and handwriting and checks images.",
+  "about": "Winston AI checks text for AI writing and plagiarism, can scan photos of printed or handwritten pages, and detects AI-generated images. It produces shareable PDF reports and is aimed at teachers, publishers and SEO writers.",
+  "pros": [
+    "Scans photos of handwriting and printed pages.",
+    "Also detects AI-generated images.",
+    "Shareable PDF reports."
+  ],
+  "cons": [
+    "Free use is a 14-day trial with limited credits."
+  ],
+  "capabilities": [
+    "ai-detection",
+    "education-tutor"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

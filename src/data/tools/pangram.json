@@ -1,0 +1,27 @@
+{
+  "slug": "pangram",
+  "name": "Pangram",
+  "url": "https://www.pangram.com/",
+  "tagline": "AI detector for text, images and video, with free daily checks and a very low false-positive rate.",
+  "about": "Pangram detects AI-generated text in more than 20 languages, and AI images and video. You get free credits each day; paid plans add file upload, Google Docs and Gmail integration and an API. It is used by professors, editors and researchers.",
+  "pros": [
+    "Checks text, images and video for AI.",
+    "Free daily credits without paying.",
+    "Works in more than 20 languages."
+  ],
+  "cons": [
+    "Free credits are limited each day.",
+    "Google Docs and Gmail integration need a paid plan."
+  ],
+  "capabilities": [
+    "ai-detection",
+    "education-tutor"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

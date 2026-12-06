@@ -1,0 +1,27 @@
+{
+  "slug": "rezi",
+  "name": "Rezi",
+  "url": "https://www.rezi.ai/",
+  "tagline": "Resume builder that scores your resume against a job post and rewrites it with an AI agent.",
+  "about": "Rezi builds and improves resumes with an AI resume agent, a resume checker and a keyword scanner that compares your resume with a job description. It also writes cover letters, runs AI interview practice and has a Chrome extension that fills in applications.",
+  "pros": [
+    "Keyword scanner checks a resume against a specific job post.",
+    "AI interview practice and a cover letter generator.",
+    "Works inside Claude and ChatGPT through its MCP connector."
+  ],
+  "cons": [
+    "The free plan allows one resume and a few PDF downloads.",
+    "Paid plans cost more than many rival builders."
+  ],
+  "capabilities": [
+    "resume-career",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 68,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

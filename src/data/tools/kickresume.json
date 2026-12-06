@@ -1,0 +1,27 @@
+{
+  "slug": "kickresume",
+  "name": "Kickresume",
+  "url": "https://www.kickresume.com/",
+  "tagline": "Resume and cover letter builder with AI writing help, recruiter-approved templates and an ATS check.",
+  "about": "Kickresume builds resumes and matching cover letters from templates, with AI to write and tailor the text to a job description. It can also turn a resume into a simple personal website, and has a mobile app.",
+  "pros": [
+    "Free plan with basic resume and cover letter templates.",
+    "Turns a resume into a personal website in one click.",
+    "Matching resume and cover letter designs."
+  ],
+  "cons": [
+    "The free plan has only four basic templates.",
+    "Unlimited AI and the ATS checker need a paid plan."
+  ],
+  "capabilities": [
+    "resume-career",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 70,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

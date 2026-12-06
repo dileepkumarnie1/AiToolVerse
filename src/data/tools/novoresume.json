@@ -1,0 +1,27 @@
+{
+  "slug": "novoresume",
+  "name": "Novoresume",
+  "url": "https://novoresume.com/",
+  "tagline": "Resume builder with ATS-friendly templates, AI wording suggestions and a free PDF download.",
+  "about": "Novoresume is a template-based resume builder. You pick a template or import an existing resume, and AI suggests stronger wording and checks it against ATS rules. Pro adds every template, a cover letter builder and more AI.",
+  "pros": [
+    "Free one-page resume with PDF download, no card needed.",
+    "Imports an existing resume into a new design.",
+    "Free ATS resume checker."
+  ],
+  "cons": [
+    "The free plan is one resume of one page.",
+    "The cover letter builder needs Pro."
+  ],
+  "capabilities": [
+    "resume-career",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

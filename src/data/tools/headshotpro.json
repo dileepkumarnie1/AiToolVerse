@@ -1,0 +1,26 @@
+{
+  "slug": "headshotpro",
+  "name": "HeadshotPro",
+  "url": "https://www.headshotpro.com/",
+  "tagline": "AI headshot generator that turns a few selfies into 30 to 70 professional headshots, one-time price.",
+  "about": "HeadshotPro makes professional headshots from a few selfies in under 30 minutes, for individuals and teams. It is a one-time purchase with a money-back guarantee; it says it never trains on your photos and deletes them after 30 days.",
+  "pros": [
+    "One-time price, no subscription.",
+    "Does not train AI on your photos and deletes uploads after 30 days.",
+    "Team plans with an admin dashboard."
+  ],
+  "cons": [
+    "Paid only, with no free trial.",
+    "Results depend on the quality of the selfies you upload."
+  ],
+  "capabilities": [
+    "headshots"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

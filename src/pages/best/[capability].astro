@@ -4,6 +4,7 @@ import ToolTile from '../../components/ToolTile';
 import PipelineTile from '../../components/PipelineTile';
 import { capabilities, categoryById, pipelinesForCapability, toolsWithCapability, toPipelineIndexEntry } from '../../lib/catalog';
 import type { Capability } from '../../lib/types';
+import { midSentence } from '../../lib/labels';
 
 export function getStaticPaths() {
   return capabilities.filter((c) => toolsWithCapability(c.id).length > 0).map((capability) => ({ params: { capability: capability.id }, props: { capability } }));
@@ -20,16 +21,16 @@ const year = new Date().getFullYear();
 
 <Base
   ogImage={`/og/best/${capability.id}.png`}
-  ogImageAlt={`Best AI tools for ${capability.label.toLowerCase()}`}
-  title={`Best AI tools for ${capability.label.toLowerCase()} (${year})`}
-  description={`Compare ${list.length} AI tools for ${capability.label.toLowerCase()}, with a quick-start guide, starter prompt and step-by-step pipelines.`}
+  ogImageAlt={`Best AI tools for ${midSentence(capability.label)}`}
+  title={`Best AI tools for ${midSentence(capability.label)} (${year})`}
+  description={`Compare ${list.length} AI tools for ${midSentence(capability.label)}, with a quick-start guide, starter prompt and step-by-step pipelines.`}
 >
   <section class="container-page pt-14">
     <nav aria-label="Breadcrumb" class="text-sm muted">
       <a href="/categories/" class="hover:text-ink-900 dark:hover:text-white">Categories</a>
       {category && <> / <a href={`/categories/${category.id}/`} class="hover:text-ink-900 dark:hover:text-white">{category.label}</a></>}
     </nav>
-    <h1 class="heading-lg mt-4">Best AI tools for {capability.label.toLowerCase()}</h1>
+    <h1 class="heading-lg mt-4">Best AI tools for {midSentence(capability.label)}</h1>
     <p class="mt-2 max-w-2xl muted">{list.length} tools, ranked by popularity and fit for most people. <a href="/start/" class="font-semibold text-brand-700 hover:underline dark:text-brand-300">Get picks tailored to you</a></p>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-3">
@@ -51,7 +52,7 @@ const year = new Date().getFullYear();
     {
       flows.length > 0 && (
         <section class="mt-16">
-          <h2 class="section-title">Pipelines that include {capability.label.toLowerCase()}</h2>
+          <h2 class="section-title">Pipelines that include {midSentence(capability.label)}</h2>
           <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{flows.slice(0, 6).map((p) => <PipelineTile pipeline={p} />)}</div>
         </section>
       )
@@ -60,7 +61,7 @@ const year = new Date().getFullYear();
     {
       rest.length > 0 && (
         <section class="mt-16">
-          <h2 class="section-title">More {capability.label.toLowerCase()} tools</h2>
+          <h2 class="section-title">More {midSentence(capability.label)} tools</h2>
           <ul class="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((t) => <li><a href={`/tools/${t.slug}/`} class="try-link">{t.name}</a></li>)}
           </ul>

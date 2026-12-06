@@ -14,6 +14,7 @@
   ],
   "capabilities": [
     "image-generation",
+    "headshots",
     "social-media"
   ],
   "pricing": "freemium",
