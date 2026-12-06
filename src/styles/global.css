@@ -112,6 +112,11 @@
   h3 {
     text-wrap: balance;
   }
+  /* A one-column grid (phones, before the sm:/md:/lg: columns start) must be allowed to shrink below its
+     content, or a long tagline pushes cards past the screen edge. The responsive grid-cols utilities still win. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   p {
     text-wrap: pretty;
   }
