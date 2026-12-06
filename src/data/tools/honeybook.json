@@ -1,0 +1,29 @@
+{
+  "slug": "honeybook",
+  "name": "HoneyBook",
+  "url": "https://www.honeybook.com/",
+  "tagline": "Client management for freelancers and small service businesses: proposals, contracts, invoices and payments, with AI help.",
+  "about": "HoneyBook keeps client enquiries, proposals, contracts, invoices, payments and scheduling in one place for photographers, designers, venues and other service businesses. Its AI drafts email replies in your tone, recaps projects before meetings and takes meeting notes.",
+  "pros": [
+    "Proposal, contract and invoice in one flow for the client.",
+    "AI drafts email replies and recaps projects.",
+    "Scheduler, lead forms and automations built in.",
+    "Free trial on every plan."
+  ],
+  "cons": [
+    "Only available to businesses in a few countries, including the U.S. and Canada.",
+    "No free plan once the trial ends."
+  ],
+  "capabilities": [
+    "sales-crm",
+    "email",
+    "scheduling"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 68,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "vidiq",
+  "name": "vidIQ",
+  "url": "https://vidiq.com/",
+  "tagline": "YouTube growth tool that suggests video ideas, keywords, titles and thumbnails, with an AI coach for your channel.",
+  "about": "vidIQ studies your channel and niche to suggest video ideas, keywords, titles, descriptions and tags. It also has an AI coach, a thumbnail maker and a clipper that turns long videos into Shorts, plus a browser extension that shows stats on any YouTube video. Instagram Reels support is newer.",
+  "pros": [
+    "Daily video ideas and keyword research tuned to your channel.",
+    "Browser extension shows view speed, tags and SEO scores on any YouTube video.",
+    "Free plan with a monthly allowance of AI credits.",
+    "Works inside Claude or ChatGPT through its MCP connector, on every plan."
+  ],
+  "cons": [
+    "The free plan's AI credits are a small monthly allowance.",
+    "Unlimited trend research and the thumbnail tools need a paid plan.",
+    "Built mainly for YouTube; Instagram support is newer."
+  ],
+  "capabilities": [
+    "social-media",
+    "marketing-seo",
+    "video-editing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 74,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

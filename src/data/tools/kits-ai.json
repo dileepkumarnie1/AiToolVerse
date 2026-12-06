@@ -14,7 +14,8 @@
   ],
   "capabilities": [
     "music-generation",
-    "voice-tts"
+    "voice-tts",
+    "music-production"
   ],
   "pricing": "freemium",
   "openSource": false,

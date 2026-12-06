@@ -1,0 +1,26 @@
+{
+  "slug": "landr",
+  "name": "LANDR",
+  "url": "https://www.landr.com/",
+  "tagline": "Platform for musicians with AI mastering, release distribution, samples and plugins in one subscription.",
+  "about": "LANDR's AI mastering engine finishes tracks in the browser, in a plugin inside your music software or in its mobile app. The LANDR Studio subscription adds unlimited distribution to over 150 streaming platforms, royalty-free samples, 70+ plugins including a stem separator, collaboration tools and online courses.",
+  "pros": [
+    "AI mastering in the browser or as a plugin in your music software.",
+    "Releases music to over 150 streaming platforms, and you keep your royalties.",
+    "Samples, plugins and courses in the same subscription.",
+    "Free account with free tools such as a key and BPM finder."
+  ],
+  "cons": [
+    "Unlimited mastering and distribution need the LANDR Studio subscription."
+  ],
+  "capabilities": [
+    "music-production"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

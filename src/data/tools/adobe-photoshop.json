@@ -1,0 +1,30 @@
+{
+  "slug": "adobe-photoshop",
+  "name": "Adobe Photoshop",
+  "url": "https://www.adobe.com/products/photoshop.html",
+  "tagline": "Adobe's image editor, with AI tools that add, remove or extend parts of a photo from a short text prompt.",
+  "about": "Photoshop is Adobe's photo and design editor for desktop, web and mobile. Its AI tools include Generative Fill, Generative Expand and Generative Upscale, built on Adobe's Firefly models, with partner models such as Gemini and FLUX also available in Generative Fill. AI features use the generative credits that come with a plan.",
+  "pros": [
+    "Describe an edit and Generative Fill adds, removes or changes that part of the photo.",
+    "Generative Expand extends a picture beyond its edges.",
+    "Full manual editing tools sit next to the AI ones.",
+    "A free Photoshop mobile app is available."
+  ],
+  "cons": [
+    "No free version on the web or desktop beyond the free trial.",
+    "AI features use generative credits from your plan.",
+    "Much more to learn than one-tap photo editors."
+  ],
+  "capabilities": [
+    "photo-editing",
+    "image-generation",
+    "graphic-design"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 94,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

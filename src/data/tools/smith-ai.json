@@ -1,0 +1,29 @@
+{
+  "slug": "smith-ai",
+  "name": "Smith.ai",
+  "url": "https://smith.ai/",
+  "tagline": "Call answering for small businesses that combines AI receptionists with live North America-based agents.",
+  "about": "Smith.ai answers calls, screens and qualifies leads, takes intake details and books appointments for small businesses, and has done so since 2015. You choose AI-first, hybrid or human-first answering, and call details can go straight to CRMs such as HubSpot, Salesforce and Clio.",
+  "pros": [
+    "Live receptionists as well as AI, so tricky calls can reach a person.",
+    "Screens leads, takes intake details and books during the call.",
+    "Sends call details to CRMs such as HubSpot, Salesforce and Clio.",
+    "30-day money-back guarantee."
+  ],
+  "cons": [
+    "Billed per call, so costs rise with call volume.",
+    "Human-answered plans cost much more than AI-only answering services."
+  ],
+  "capabilities": [
+    "phone-answering",
+    "customer-support",
+    "sales-crm"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}
