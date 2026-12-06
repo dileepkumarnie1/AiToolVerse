@@ -37,6 +37,18 @@ Rules:
 - A heading set `font-semibold`/`font-bold` is a small label (card title, sidebar head) and renders in Inter automatically.
 - Eyebrows (`eyebrow`) are plain sentence case: no capitals, no letter-spacing.
 - Headings `text-wrap: balance`, paragraphs `pretty`, reading width about 65ch.
+- **A short type scale.** Body and UI text use only `text-xs` (0.75rem), `text-sm` (0.875rem), `text-base` (1rem), `text-lg` and `text-xl`; in `motion.css` write those rem values, not in-between ones like 0.8rem. Serif display sizes live only in the heading utilities above and in named classes (`.hero-title`, `.section-title`, `.pipe-num`, `.vs`, `.wordmark`, `.goal-name`). Need another size? Reuse one of these.
+- **Weights:** body 400; serif headings 400 (never bold); small Inter labels (card titles, sidebar heads, step numbers) 500–600.
+- **No italic headings.** The italic cut is only for the "vs" between two tools.
+- **Letter spacing tightens as type grows:** headings -0.005em, the largest (`heading-display`, `heading-xl`, `.hero-title`) -0.012em, body text normal. Line height about 1.0–1.08 on display headings.
+- **Card titles stay smaller than section headings**, and in Inter, so a page reads in one clear order.
+
+## Restraint (what keeps pages from looking generated)
+
+- **No decorative badges, pills or extra buttons.** A small label is fine only when it tells the reader something true (New, pricing, Last checked). One primary action per section.
+- **No stock or AI-generated photos.** The real images here are tool logos, the site's own screenshots and diagrams. A monogram beats a wrong picture.
+- **Generous space between sections** (`.rule-top` hairlines and roomy padding), rather than boxes, shadows or backgrounds to separate them.
+- No gradients, glows, emoji in UI or coloured words in headings (see Colour).
 
 ## Utilities and components
 

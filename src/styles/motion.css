@@ -119,7 +119,7 @@ kbd {
   border: 1px solid var(--rule-strong);
   padding: 0.05rem 0.4rem;
   font-family: inherit;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 500;
   white-space: nowrap;
   color: var(--muted);
@@ -153,6 +153,7 @@ kbd {
 .hero-title {
   font-size: clamp(2.75rem, 7.2vw, 5.25rem);
   line-height: 1;
+  letter-spacing: -0.012em;
   color: var(--text-strong);
 }
 .hero-search {
@@ -166,7 +167,7 @@ kbd {
   border: 1px solid var(--rule-strong);
   background: var(--paper-2);
   padding: 0 1rem 0 1.15rem;
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--muted);
   transition: border-color 0.15s ease;
 }
@@ -203,7 +204,7 @@ kbd {
   content: counter(step, decimal-leading-zero);
   grid-row: span 2;
   padding-top: 0.1rem;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--accent-ink);
@@ -282,7 +283,7 @@ kbd {
   margin-left: -0.45rem;
   border-radius: 0.5rem;
   outline: 2px solid var(--paper);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 
 /* Tools joined by a hairline. */
@@ -380,7 +381,7 @@ kbd {
 .matchup-name {
   max-width: 100%;
   overflow: hidden;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -417,7 +418,7 @@ kbd {
   transition: color 0.15s ease;
 }
 .cat-link span {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
@@ -486,7 +487,7 @@ kbd {
   flex: 1;
   background: transparent;
   padding: 0.75rem 0;
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--text-strong);
   outline: none;
 }
@@ -497,13 +498,13 @@ kbd {
   border-radius: 0.35rem;
   border: 1px solid var(--rule-strong);
   padding: 0.1rem 0.45rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--muted);
 }
 .palette-status {
   padding: 0.8rem 1.1rem 0.2rem;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 .palette-status:empty {
@@ -546,7 +547,7 @@ kbd {
   place-items: center;
   border: 1px solid var(--rule-strong);
   background: var(--paper-3);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -562,18 +563,18 @@ kbd {
   white-space: nowrap;
 }
 .palette-title {
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-strong);
 }
 .palette-detail {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .palette-foot {
   border-top: 1px solid var(--rule);
   padding: 0.55rem 1.1rem;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -621,7 +622,7 @@ kbd {
   }
 }
 .fact-row dt {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 .fact-row dd {
