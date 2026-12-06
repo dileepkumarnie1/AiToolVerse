@@ -32,6 +32,10 @@ const steps = pipeline.steps.map((s) => ({
     description: pipeline.summary,
     step: pipeline.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.description })),
   }}
+  breadcrumbs={[
+    { name: 'Pipelines', path: '/pipelines/' },
+    { name: pipeline.title, path: `/pipelines/${pipeline.slug}/` },
+  ]}
 >
   <article class="container-page max-w-4xl pt-14">
     <div class="flex items-center justify-between gap-4">

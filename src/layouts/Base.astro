@@ -9,17 +9,29 @@ interface Props {
   title: string;
   description: string;
   noindex?: boolean;
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** The visible breadcrumb trail, ending with this page; also emitted as BreadcrumbList structured data. */
+  breadcrumbs?: { name: string; path: string }[];
+  /** Machine-readable version of this page (e.g. /data/tool/<slug>.json), linked for agents. */
+  alternateJson?: string;
   /** Social preview image path (1200×630), from src/pages/og/. Defaults to the site-wide one. */
   ogImage?: string;
   ogImageAlt?: string;
 }
 
-const { title, description, noindex = false, jsonLd, ogImage = '/og.png', ogImageAlt = 'AIToolVerse: find the right AI tool, and the steps to use it.' } = Astro.props;
+const { title, description, noindex = false, jsonLd, breadcrumbs, alternateJson, ogImage = '/og.png', ogImageAlt = 'AIToolVerse: find the right AI tool, and the steps to use it.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Cloudflare Web Analytics: counts page views without cookies. Off unless the site key is set (see .env.example).
 const analyticsSite = import.meta.env.PUBLIC_CF_ANALYTICS_SITE;
 const fullTitle = withBrand(title);
+const crumbList = breadcrumbs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, Astro.site).href })),
+    }
+  : undefined;
+const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []), ...(crumbList ? [crumbList] : [])];
 ---
 
 <!doctype html>
@@ -36,6 +48,7 @@ const fullTitle = withBrand(title);
     <script is:inline set:html={THEME_SCRIPT} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="This week in AI" href="/weekly/rss.xml" />
+    {alternateJson && <link rel="alternate" type="application/json" href={alternateJson} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AIToolVerse" />
     <meta property="og:title" content={fullTitle} />
@@ -46,7 +59,7 @@ const fullTitle = withBrand(title);
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+    {structured.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
   </head>
   <body class="min-h-screen font-sans">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>

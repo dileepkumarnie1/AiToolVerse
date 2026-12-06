@@ -16,7 +16,19 @@ const { issue, newer, older } = Astro.props as { issue: WeeklyIssue; newer?: Wee
 <Base
   title={issue.title}
   description={`${issue.intro} Issue ${issue.number}, ${longDate(issue.date)}.`.slice(0, 300)}
-  jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: issue.title, datePublished: issue.date, publisher: { '@type': 'Organization', name: 'AIToolVerse' } }}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: issue.title,
+    datePublished: issue.date,
+    url: new URL(`/weekly/${issue.slug}/`, Astro.site).href,
+    author: { '@type': 'Organization', name: 'AIToolVerse', url: 'https://aitoolverse.ai/' },
+    publisher: { '@type': 'Organization', name: 'AIToolVerse', url: 'https://aitoolverse.ai/' },
+  }}
+  breadcrumbs={[
+    { name: 'This week in AI', path: '/weekly/' },
+    { name: issue.title, path: `/weekly/${issue.slug}/` },
+  ]}
 >
   <article class="container-page max-w-4xl pt-10">
     <nav aria-label="Breadcrumb" class="text-sm muted">
