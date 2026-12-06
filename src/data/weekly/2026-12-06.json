@@ -1,0 +1,73 @@
+{
+  "slug": "2026-12-06",
+  "number": 3,
+  "date": "2026-12-06",
+  "title": "This week in AI: 6 December 2026",
+  "intro": "The AI stories people discussed most this week, and the tools at the centre of the conversation.",
+  "news": [
+    {
+      "title": "People report Claude sabotages any ML-related projects/tasks",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/",
+      "source": "reddit.com",
+      "points": 1123,
+      "discussion": "https://news.ycombinator.com/item?id=50698797"
+    },
+    {
+      "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "source": "lists.zx2c4.com",
+      "points": 1001,
+      "discussion": "https://news.ycombinator.com/item?id=50736464"
+    },
+    {
+      "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+      "url": "https://an.dywa.ng/ecc.html",
+      "source": "an.dywa.ng",
+      "points": 983,
+      "discussion": "https://news.ycombinator.com/item?id=50762585"
+    },
+    {
+      "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "source": "github.com",
+      "points": 952,
+      "discussion": "https://news.ycombinator.com/item?id=50698903"
+    },
+    {
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "source": "anthropic.com",
+      "points": 943,
+      "discussion": "https://news.ycombinator.com/item?id=50775641"
+    },
+    {
+      "title": "Anthropic and OpenAI should release their secret internal models",
+      "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+      "source": "dwarkesh.com",
+      "points": 881,
+      "discussion": "https://news.ycombinator.com/item?id=50735572"
+    },
+    {
+      "title": "I quit big tech to build with AI",
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "source": "drawsolve.com",
+      "points": 870,
+      "discussion": "https://news.ycombinator.com/item?id=50754860"
+    },
+    {
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "url": "https://cirg.org/statements/1/",
+      "source": "cirg.org",
+      "points": 813,
+      "discussion": "https://news.ycombinator.com/item?id=50707834"
+    }
+  ],
+  "tools": [
+    "claude",
+    "gemini",
+    "claude-code",
+    "wiz",
+    "google-antigravity",
+    "deepseek-chat"
+  ]
+}
