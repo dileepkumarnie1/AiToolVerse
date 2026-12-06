@@ -1,0 +1,27 @@
+{
+  "slug": "fadr",
+  "name": "Fadr",
+  "url": "https://fadr.com/",
+  "tagline": "Music tool that splits songs into stems, detects key, tempo and chords, and helps you remix, mash up and DJ.",
+  "about": "Fadr separates a song into vocals, drums, bass and melodies, detects key, tempo, chords and MIDI, and includes a remix maker and a DJ tool. Its Siren and DrumGPT tools make playable instruments and drum kits from a text description. The free plan covers most of it with MP3 downloads.",
+  "pros": [
+    "Unlimited stems, remixes and DJ sets on the free plan.",
+    "Detects key, tempo, chords and MIDI.",
+    "Fadr Plus splits drums and vocals into their individual parts."
+  ],
+  "cons": [
+    "Free downloads are MP3 only; WAV needs Fadr Plus.",
+    "The stems plugin for music software is paid."
+  ],
+  "capabilities": [
+    "music-production",
+    "music-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 55,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

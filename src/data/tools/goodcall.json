@@ -1,0 +1,29 @@
+{
+  "slug": "goodcall",
+  "name": "Goodcall",
+  "url": "https://www.goodcall.com/",
+  "tagline": "AI phone agent for small businesses that answers every call, books jobs and sends you each new lead.",
+  "about": "Goodcall's AI phone agent works as a virtual receptionist: it answers calls 24/7, asks callers the questions you choose, books appointments in your calendar and sends you the details by text and email. You set it up by talking to Gabi, an assistant that writes and tests the agent's greeting, questions and steps. Billing is per caller each month, not per minute.",
+  "pros": [
+    "Set up and change the agent by describing what you want in plain English.",
+    "Billed per caller, not per minute, so long calls cost no more.",
+    "Free demo agent to try before you connect a number.",
+    "Keep your number by forwarding calls to it."
+  ],
+  "cons": [
+    "Answering real calls needs a paid plan.",
+    "The Starter plan connects only one outside tool."
+  ],
+  "capabilities": [
+    "phone-answering",
+    "customer-support",
+    "scheduling"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 52,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

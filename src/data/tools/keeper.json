@@ -1,0 +1,27 @@
+{
+  "slug": "keeper",
+  "name": "Keeper",
+  "url": "https://www.keepertax.com/",
+  "tagline": "Bookkeeping and tax filing for freelancers and the self-employed that finds write-offs in your bank and card spending.",
+  "about": "Keeper scans your bank and card accounts to sort expenses and spot tax write-offs, keeps a running estimate of what to set aside for taxes, and builds your return from your books. A tax pro reviews the return before it is filed, and you can book a call with one.",
+  "pros": [
+    "Spots possible write-offs as you spend.",
+    "A tax pro reviews your return before it is filed.",
+    "Federal and state returns included.",
+    "14-day free trial on every plan."
+  ],
+  "cons": [
+    "For U.S. taxes only.",
+    "Needs read-only access to your bank and card accounts."
+  ],
+  "capabilities": [
+    "finance"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

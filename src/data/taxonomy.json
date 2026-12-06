@@ -76,6 +76,9 @@
     { "id": "music-generation", "label": "Music generation", "category": "audio", "keywords": ["music", "song", "soundtrack", "beats"],
       "howTo": ["Describe genre, mood, tempo and instruments.", "Generate several takes and extend the best one.", "Check usage rights for your platform."],
       "samplePrompt": "Upbeat lo-fi track, 90 BPM, warm piano and soft drums, no vocals, 2 minutes." },
+    { "id": "music-production", "label": "Mixing, mastering & stems", "category": "audio", "keywords": ["mastering", "mixing", "stem separation", "stem splitter", "split stems", "vocal remover", "remove vocals", "isolate vocals", "separate vocals", "acapella", "remix", "karaoke"],
+      "howTo": ["Upload the best-quality file you have: a WAV gives cleaner stems and masters than an MP3.", "Split the song into stems or run a master, then listen on headphones and on a phone speaker.", "Only release or post tracks you have the rights to, including remixes of other people's songs."],
+      "samplePrompt": "Split this song into vocals, drums, bass and other, and tell me its key and tempo." },
     { "id": "transcription", "label": "Transcription & captions", "category": "audio", "keywords": ["transcri", "caption", "subtitle", "speech to text", "speech-to-text"],
       "howTo": ["Upload clean audio or video.", "Set the language and speaker names.", "Proofread names and numbers before sharing."],
       "samplePrompt": "Transcribe with speaker labels and timestamps every 30 seconds." },
@@ -143,6 +146,9 @@
     { "id": "customer-support", "label": "Customer support & chatbots", "category": "business", "keywords": ["customer support", "chatbot builder", "help desk", "helpdesk", "customer service"],
       "howTo": ["Feed it your FAQs and help articles.", "Start with AI-suggested replies reviewed by humans.", "Automate only the questions it answers reliably."],
       "samplePrompt": "Answer customer questions using only our help center. If unsure, hand off to a human." },
+    { "id": "phone-answering", "label": "Phone answering & receptionists", "category": "business", "keywords": ["receptionist", "answering service", "call answering", "phone answering", "answer phone", "answer calls", "answer the phone", "answer my phone", "missed call"],
+      "howTo": ["Give it your hours, services, prices and the questions callers ask most.", "Decide when it should book, take a message or pass the call to a person.", "Tell callers they are talking to an AI, and check the rules on recording calls where you work."],
+      "samplePrompt": "Answer calls for a plumbing business: get the caller's name, address and problem, book an estimate, and text me a summary." },
 
     { "id": "data-analysis", "label": "Data analysis", "category": "data", "keywords": ["data analysis", "analytics", "data science", "spreadsheet", "excel", "visualization", "dashboard", "business intelligence"],
       "howTo": ["Upload a clean CSV or connect your sheet.", "Ask questions in plain language.", "Check the formulas or code it used."],
@@ -218,14 +224,14 @@
     { "id": "study", "label": "Study & learn faster", "description": "Understand topics, revise smarter and research with sources.", "capabilities": ["education-tutor", "research-search", "summarization", "notes-knowledge", "science", "chat-assistant"] },
     { "id": "create", "label": "Create content", "description": "Make videos, images, posts, podcasts and music.", "capabilities": ["video-generation", "video-editing", "image-generation", "social-media", "voice-tts", "writing", "music-generation", "podcast"] },
     { "id": "build", "label": "Build software & products", "description": "Code faster, ship apps and automate with agents.", "capabilities": ["code-assistant", "app-builder", "developer-api", "agents", "automation", "diagrams"] },
-    { "id": "business", "label": "Grow a business", "description": "Marketing, sales, support and operations.", "capabilities": ["marketing-seo", "social-media", "sales-crm", "customer-support", "ecommerce", "logo-branding", "data-analysis"] },
+    { "id": "business", "label": "Grow a business", "description": "Marketing, sales, support and operations.", "capabilities": ["marketing-seo", "social-media", "sales-crm", "customer-support", "phone-answering", "ecommerce", "logo-branding", "data-analysis"] },
     { "id": "hobby", "label": "Pursue a hobby or passion", "description": "Music, art, travel, fitness, games and more.", "capabilities": ["image-generation", "music-generation", "photo-editing", "travel", "health-fitness", "gaming-3d", "fashion"] }
   ],
   "tasks": [
     { "id": "write", "label": "Write & communicate", "capabilities": ["writing", "chat-assistant", "email", "translation"] },
     { "id": "design", "label": "Images & design", "capabilities": ["image-generation", "graphic-design", "photo-editing", "logo-branding", "headshots"] },
     { "id": "video", "label": "Make videos", "capabilities": ["video-generation", "video-editing", "avatar-video", "screen-recording"] },
-    { "id": "audio", "label": "Voice, audio & music", "capabilities": ["voice-tts", "music-generation", "podcast", "transcription"] },
+    { "id": "audio", "label": "Voice, audio & music", "capabilities": ["voice-tts", "music-generation", "music-production", "podcast", "transcription"] },
     { "id": "code", "label": "Code & build apps", "capabilities": ["code-assistant", "app-builder", "developer-api"] },
     { "id": "research", "label": "Research & learn", "capabilities": ["research-search", "education-tutor", "summarization", "science"] },
     { "id": "automate", "label": "Automate repetitive work", "capabilities": ["automation", "agents"] },
@@ -235,9 +241,9 @@
     { "id": "life", "label": "Personal life & money", "capabilities": ["finance", "health-fitness", "travel", "cooking", "accessibility"] }
   ],
   "interests": [
-    { "id": "youtube", "label": "YouTube & short video", "capabilities": ["video-editing", "video-generation", "voice-tts"] },
+    { "id": "youtube", "label": "YouTube & short video", "capabilities": ["video-editing", "video-generation", "voice-tts", "social-media"] },
     { "id": "photography", "label": "Photography", "capabilities": ["photo-editing", "image-generation"] },
-    { "id": "music", "label": "Making music", "capabilities": ["music-generation", "voice-tts"] },
+    { "id": "music", "label": "Making music", "capabilities": ["music-generation", "music-production", "voice-tts"] },
     { "id": "writing-stories", "label": "Writing stories or a blog", "capabilities": ["writing", "image-generation"] },
     { "id": "podcasting", "label": "Podcasting", "capabilities": ["podcast", "transcription"] },
     { "id": "gaming", "label": "Games & 3D", "capabilities": ["gaming-3d"] },

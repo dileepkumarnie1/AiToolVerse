@@ -1,0 +1,28 @@
+{
+  "slug": "vectorizer-ai",
+  "name": "Vectorizer.AI",
+  "url": "https://vectorizer.ai/",
+  "tagline": "Turns PNG, JPG and other pixel images into clean SVG, PDF, EPS or DXF vectors you can scale and edit.",
+  "about": "Vectorizer.AI traces pixel images into vector shapes, fitting real curves and corners. You can upload, preview and adjust the result for free, and subscribe when you want to download it. Export presets cover editing, cutting machines such as Cricut, and laser engraving, and there is an API for developers.",
+  "pros": [
+    "Free interactive preview before you pay.",
+    "Exports SVG, PDF, EPS and DXF, with presets for cutting and engraving.",
+    "Rebuilds pixelated logos and old scans as scalable files.",
+    "API for automating conversions."
+  ],
+  "cons": [
+    "Downloading results needs a subscription.",
+    "No drawing tools of its own: edit the result in a vector app."
+  ],
+  "capabilities": [
+    "graphic-design",
+    "logo-branding"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

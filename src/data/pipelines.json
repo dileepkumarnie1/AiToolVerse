@@ -288,7 +288,7 @@
       { "title": "Write lyrics", "description": "Describe the story and mood; iterate on verses and chorus until they feel like yours.", "capability": "writing", "tools": ["chatgpt", "claude"] },
       { "title": "Generate the song", "description": "Choose genre, tempo and vocal style; generate takes and extend the best one.", "capability": "music-generation", "tools": ["suno-ai", "udio"] },
       { "title": "Create instrumentals", "description": "Make royalty-free background tracks for videos or practice.", "capability": "music-generation", "tools": ["soundraw", "aiva", "stable-audio"] },
-      { "title": "Split stems to remix", "description": "Separate vocals, drums and bass to remix or practice along.", "capability": "music-generation", "tools": ["lalal-ai"] },
+      { "title": "Split stems to remix", "description": "Separate vocals, drums and bass to remix or practice along.", "capability": "music-production", "tools": ["lalal-ai", "moises", "fadr"] },
       { "title": "Design cover art", "description": "Create square artwork that reads well as a small thumbnail.", "capability": "image-generation", "tools": ["midjourney", "ideogram"] }
     ]
   },

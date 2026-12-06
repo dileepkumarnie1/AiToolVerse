@@ -1,0 +1,29 @@
+{
+  "slug": "rosie",
+  "name": "Rosie",
+  "url": "https://heyrosie.com/",
+  "tagline": "AI phone answering service for small businesses that answers calls 24/7, books appointments and texts you the details.",
+  "about": "Rosie is trained on your business information and answers your phone around the clock. It answers common questions, takes messages, books appointments and transfers callers to a person when needed, then sends you a summary, transcript and recording of each call.",
+  "pros": [
+    "Answers in English and Spanish on every call.",
+    "Books appointments, takes messages and transfers calls.",
+    "Call summaries, transcripts and recordings after each call.",
+    "7-day free trial."
+  ],
+  "cons": [
+    "Each plan has a monthly limit on call minutes.",
+    "Booking straight onto your calendar needs a higher plan."
+  ],
+  "capabilities": [
+    "phone-answering",
+    "customer-support",
+    "scheduling"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 55,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

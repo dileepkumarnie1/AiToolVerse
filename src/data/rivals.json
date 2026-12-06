@@ -35,7 +35,10 @@
     {"label":"AI plant identification apps","tools":["picturethis","plantnet","google-lens"]},
     {"label":"AI recipe and meal planning apps","tools":["recime","dishgen","honeydew","eat-this-much"]},
     {"label":"Private AI chat apps","tools":["duck-ai","lumo","jan","gpt4all","lm-studio"]},
-    {"label":"AI PDF tools","tools":["acrobat-ai-assistant","chatpdf","pdfgear","smallpdf"]}
+    {"label":"AI PDF tools","tools":["acrobat-ai-assistant","chatpdf","pdfgear","smallpdf"]},
+    {"label":"AI photo editors","tools":["adobe-photoshop","luminar-neo","picsart","fotor"]},
+    {"label":"AI stem splitters","tools":["moises","lalal-ai","fadr","vocal-remover"]},
+    {"label":"AI phone answering services","tools":["smith-ai","rosie","goodcall"]}
   ],
   "headline": [
     ["chatgpt","claude"],
