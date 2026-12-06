@@ -80,6 +80,19 @@ export interface ToolIndexEntry {
   trend?: number;
 }
 
+/** A tool's entry for the custom comparison: the index entry plus the details the comparison table shows. */
+export interface ToolCompareEntry extends ToolIndexEntry {
+  url: string;
+  pros: string[];
+  cons: string[];
+  openSource: boolean;
+  /** Number of pipelines that use the tool. */
+  pipelines: number;
+  trendPoints?: number;
+  /** True when /alternatives/<slug>/ exists. */
+  alternatives: boolean;
+}
+
 export interface PipelineIndexEntry {
   slug: string;
   title: string;

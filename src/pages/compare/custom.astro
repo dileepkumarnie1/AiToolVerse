@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import CompareBuilder from '../../components/CompareBuilder';
+import { capabilities, comparisons, rivalGroups, trends } from '../../lib/catalog';
+
+const capabilityLabels = Object.fromEntries(capabilities.map((c) => [c.id, c.label]));
+// Starting points: the best-known tools of a few popular markets.
+const examples = rivalGroups.slice(0, 6).map((g) => ({ label: g.label.replace(/^AI /, ''), slugs: g.tools.slice(0, 3).map((t) => t.slug) }));
+---
+
+<Base title="Compare any AI tools side by side" description="Pick two to four AI tools from our catalog and compare their pricing, skill level, tasks, pros and cons on one page.">
+  <section class="container-page pt-10">
+    <nav aria-label="Breadcrumb" class="text-sm muted">
+      <a href="/compare/" class="hover:text-ink-900 dark:hover:text-white">Compare</a> / Your comparison
+    </nav>
+    <h1 class="heading-lg mt-6">Compare any tools</h1>
+    <p class="mt-2 max-w-2xl muted">Pick two to four tools from the catalog. The link updates as you go, so you can share or bookmark the comparison.</p>
+    <div class="mt-8">
+      <CompareBuilder
+        client:load
+        capabilityLabels={capabilityLabels}
+        capabilityKeywords={capabilities.map((c) => ({ id: c.id, keywords: c.keywords }))}
+        curated={comparisons.map((c) => c.slug)}
+        trendLabel={`${trends.source}, last ${trends.windowDays} days`}
+        examples={examples}
+      />
+    </div>
+    <noscript><p class="mt-6 muted">This page needs JavaScript. Our <a href="/compare/" class="try-link">ready-made comparisons</a> work without it.</p></noscript>
+  </section>
+</Base>

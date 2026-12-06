@@ -180,6 +180,9 @@ const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug
           ))
         }
       </div>
+      <p class="mt-8">
+        <a href={`/compare/custom/?tools=${a.slug},${b.slug}`} class="btn-secondary">Add more tools to this comparison</a>
+      </p>
       <p class="mt-4 text-xs muted">Based on our catalog listing. Tools change; check each site for current pricing and features. We are not affiliated with either.</p>
     </section>
 

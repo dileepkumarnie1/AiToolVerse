@@ -165,7 +165,7 @@ const HEADLINE_MATCHUPS = rivals.headline as [string, string][];
 
 export const compareSlug = (a: Pick<Tool, 'slug'>, b: Pick<Tool, 'slug'>) => [a.slug, b.slug].sort().join('-vs-');
 
-const rivalGroups = RIVAL_GROUPS.map((group) => ({ label: group.label, tools: onePerSite(group.tools.map((slug) => toolBySlug.get(slug)).filter((t) => t !== undefined)) }));
+export const rivalGroups = RIVAL_GROUPS.map((group) => ({ label: group.label, tools: onePerSite(group.tools.map((slug) => toolBySlug.get(slug)).filter((t) => t !== undefined)) }));
 const comparisonBySlug = new Map<string, Comparison>();
 for (const group of rivalGroups) {
   const compared = group.tools.slice(0, COMPARED_PER_GROUP);

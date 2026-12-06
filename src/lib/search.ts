@@ -6,7 +6,8 @@
 //   - words are reduced to a simple stem, so "transcribing", "transcribes" and "transcribe" match each other;
 //   - every remaining word must match, and only if that finds little are tools matching any word added;
 //   - the taxonomy's capability keywords turn a task ("transcribe", "logo", "slides") into the tools for it;
-//   - a tool whose name is exactly the query comes first ("claude" finds Claude before Claude Code).
+//   - a tool whose name is exactly the query comes first ("claude" finds Claude before Claude Code);
+//   - near-spellings (fuzzy matches) rank below real word matches, and part of a name counts ("gpt" finds ChatGPT).
 import MiniSearch, { type SearchResult } from 'minisearch';
 
 const STOP_WORDS = new Set(
@@ -90,22 +91,34 @@ export const rank = (mini: MiniSearch<Doc>, query: string, candidates: Map<strin
   const add = (hits: SearchResult[], factor: number) => {
     for (const hit of hits) if (!scores.has(hit.id)) scores.set(hit.id, hit.score * factor);
   };
-  add(mini.search(q, { combineWith: 'AND' }), 1);
-  if (scores.size < 12 && words.length > 1) add(mini.search(q, { combineWith: 'OR' }), 0.4);
+  // Exact word matches first; near-spellings only count for a fraction, so "resume" does not rank
+  // Relume as if it were the word asked for.
+  add(mini.search(q, { combineWith: 'AND', fuzzy: false }), 1);
+  add(mini.search(q, { combineWith: 'AND' }), 0.35);
+  if (scores.size < 12 && words.length > 1) {
+    add(mini.search(q, { combineWith: 'OR', fuzzy: false }), 0.4);
+    add(mini.search(q, { combineWith: 'OR' }), 0.15);
+  }
 
   const wanted = capabilitiesInQuery(query, capabilities);
   const top = Math.max(1, ...scores.values());
   const exact = normalize(query);
+  // The meaningful words run together: "chat with pdf" -> "chatpdf", to match names written as one word.
+  const joined = words.join('');
   return [...candidates.values()]
     .map((c) => {
-      const text = scores.get(c.id) ?? 0;
+      const name = normalize(c.name);
+      const compact = name.replaceAll(' ', '');
+      // "gpt" finds ChatGPT: the query is part of a name written as one word.
+      const inName = joined.length >= 3 && compact.includes(joined);
+      const text = scores.get(c.id) ?? (inName ? 0.5 * top : 0);
       const capIndex = wanted.size ? c.capabilities.findIndex((id) => wanted.has(id)) : -1;
       // A tool for the task asked about counts even if its description words it differently.
       const task = capIndex === 0 ? 0.6 * top : capIndex > 0 ? 0.3 * top : 0;
       if (!text && !task) return null;
-      const name = normalize(c.name);
-      // "chat gpt" is the name ChatGPT typed with a space.
-      const nameBonus = name === exact || name.replaceAll(' ', '') === exact.replaceAll(' ', '') ? 4 : name.startsWith(`${exact} `) ? 1.5 : 1;
+      // "chat gpt" is the name ChatGPT typed with a space; "chat with pdf" is ChatPDF.
+      const nameBonus =
+        name === exact || compact === exact.replaceAll(' ', '') || compact === joined ? 4 : name.startsWith(`${exact} `) ? 1.5 : inName ? 1.5 : 1;
       return { id: c.id, score: (text + task) * c.weight * nameBonus };
     })
     .filter((x) => x !== null)

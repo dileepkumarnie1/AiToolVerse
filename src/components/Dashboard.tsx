@@ -84,7 +84,17 @@ export default function Dashboard() {
   }, [tools, pipelines, profile]);
 
   const trending = useMemo(
-    () => (tools ? [...tools].sort((a, b) => (b.trend ?? 0) - (a.trend ?? 0) || b.popularity - a.popularity).slice(0, 4) : []),
+    () => {
+      if (!tools) return [];
+      // Tools someone new can try today: not developer-only, not pay-to-start, and one per task so
+      // the list is not three chat assistants from one maker.
+      const seen = new Set<string>();
+      return [...tools]
+        .filter((t) => t.skillLevel !== 'advanced' && t.pricing !== 'paid')
+        .sort((a, b) => (b.trend ?? 0) - (a.trend ?? 0) || b.popularity - a.popularity)
+        .filter((t) => !seen.has(t.capabilities[0]) && seen.add(t.capabilities[0]))
+        .slice(0, 4);
+    },
     [tools],
   );
   // Pipelines started but not finished, most complete first.
