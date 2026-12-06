@@ -16,7 +16,8 @@
   "capabilities": [
     "chat-assistant",
     "developer-api",
-    "agents"
+    "agents",
+    "private-ai"
   ],
   "pricing": "free",
   "openSource": false,

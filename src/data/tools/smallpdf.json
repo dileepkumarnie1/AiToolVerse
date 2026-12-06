@@ -13,6 +13,7 @@
     "Free plan limits daily tasks."
   ],
   "capabilities": [
+    "pdf-documents",
     "notes-knowledge",
     "summarization"
   ],

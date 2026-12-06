@@ -1,0 +1,27 @@
+{
+  "slug": "acrobat-ai-assistant",
+  "name": "Acrobat AI Assistant",
+  "url": "https://www.adobe.com/acrobat/generative-ai-pdf.html",
+  "tagline": "Adobe's AI assistant for PDFs: ask questions, get summaries with citations, and turn documents into audio overviews.",
+  "about": "Acrobat AI Assistant works inside Adobe Acrobat and Acrobat Reader. It summarizes documents with citations that link back to the source, answers questions about them, and can turn several files into a podcast-style audio overview, a visual report or a presentation. Adobe says your documents are not used to train its models.",
+  "pros": [
+    "Summaries and answers cite the page they come from.",
+    "Works in the Acrobat and Reader apps many people already have.",
+    "Adobe says documents are not used to train its AI."
+  ],
+  "cons": [
+    "Needs a paid Acrobat plan; Reader users can try it.",
+    "Mostly useful if you work in Acrobat already."
+  ],
+  "capabilities": [
+    "pdf-documents",
+    "summarization"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 78,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

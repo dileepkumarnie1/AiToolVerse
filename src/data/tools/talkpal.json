@@ -1,0 +1,26 @@
+{
+  "slug": "talkpal",
+  "name": "Talkpal",
+  "url": "https://talkpal.ai/",
+  "tagline": "AI language tutor for speaking practice in more than 130 languages, with natural voice conversations.",
+  "about": "Talkpal is an AI language coach: you practise speaking, listening, writing and pronunciation through conversations, role-plays and debates in more than 130 languages. It is free for 14 days, then paid.",
+  "pros": [
+    "Speaking practice in more than 130 languages.",
+    "Role-plays and debates, not just drills.",
+    "Feedback on pronunciation."
+  ],
+  "cons": [
+    "Paid after a 14-day free trial.",
+    "No human teacher to correct deeper mistakes."
+  ],
+  "capabilities": [
+    "language-learning"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

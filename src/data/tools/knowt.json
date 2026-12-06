@@ -1,0 +1,28 @@
+{
+  "slug": "knowt",
+  "name": "Knowt",
+  "url": "https://knowt.com/",
+  "tagline": "Free study app for flashcards and practice tests, with AI that turns notes, PDFs and lectures into study material.",
+  "about": "Knowt is a free flashcard and study app with an unlimited learn mode, plus AP, SAT and ACT prep material. Its paid Ultra plan adds AI that summarizes PDFs, slides, videos and lecture recordings into notes and flashcards, and an AI voice tutor.",
+  "pros": [
+    "Unlimited flashcards, learn mode and storage for free.",
+    "AP, SAT and ACT practice and revision material.",
+    "AI turns PDFs, slides and lecture recordings into notes and flashcards."
+  ],
+  "cons": [
+    "The AI summarizers and lecture recording need the paid Ultra plan.",
+    "Check AI-made notes and cards against your class material."
+  ],
+  "capabilities": [
+    "study-tools",
+    "education-tutor",
+    "summarization"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 70,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

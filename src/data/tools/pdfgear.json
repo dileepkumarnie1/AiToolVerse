@@ -13,6 +13,7 @@
     "AI chat needs an internet connection."
   ],
   "capabilities": [
+    "pdf-documents",
     "notes-knowledge",
     "chat-assistant",
     "summarization"

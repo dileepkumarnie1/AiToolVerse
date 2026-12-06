@@ -1,0 +1,27 @@
+{
+  "slug": "plaud",
+  "name": "Plaud",
+  "url": "https://www.plaud.ai/",
+  "tagline": "Pocket AI voice recorders that transcribe and summarize in-person meetings, phone calls and online calls.",
+  "about": "Plaud sells small recorders, such as the card-sized Plaud Note and the wearable NotePin, that pair with an app to transcribe and summarize what they record. Each device comes with a free plan of 300 transcription minutes a month; paid plans add more minutes.",
+  "pros": [
+    "Records in-person conversations, not just video calls.",
+    "Card-sized and wearable recorders.",
+    "Free plan of 300 transcription minutes a month with a device."
+  ],
+  "cons": [
+    "You must buy a device first.",
+    "Tell people when you record them: recording without consent is illegal in many places."
+  ],
+  "capabilities": [
+    "meeting-notes",
+    "transcription"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 70,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

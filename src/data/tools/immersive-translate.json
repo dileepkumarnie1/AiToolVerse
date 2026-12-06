@@ -1,0 +1,27 @@
+{
+  "slug": "immersive-translate",
+  "name": "Immersive Translate",
+  "url": "https://immersivetranslate.com/",
+  "tagline": "Bilingual translator that shows web pages, PDFs, e-books and video subtitles side by side in your language.",
+  "about": "Immersive Translate places a translation next to the original text on web pages, and translates PDFs, EPUB e-books, images and video subtitles on sites such as YouTube and Netflix. You can pick from more than 20 translation engines, including DeepL and OpenAI models. It runs as a browser extension and on mobile and desktop.",
+  "pros": [
+    "Original and translation side by side, so you learn as you read.",
+    "Translates PDFs while keeping their layout.",
+    "Says translations are not stored or used for training."
+  ],
+  "cons": [
+    "Engines such as DeepL, OpenAI and Claude need Pro.",
+    "A browser extension that reads the pages you translate."
+  ],
+  "capabilities": [
+    "translation",
+    "pdf-documents"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 68,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

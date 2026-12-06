@@ -14,6 +14,7 @@
     "Can miss details in tables and scanned pages."
   ],
   "capabilities": [
+    "pdf-documents",
     "summarization",
     "research-search",
     "education-tutor"

@@ -1,0 +1,26 @@
+{
+  "slug": "ello",
+  "name": "Ello",
+  "url": "https://www.ello.com/",
+  "tagline": "AI reading and math teacher for children aged 5 to 9 that listens to them read aloud and adapts lessons.",
+  "about": "Ello teaches reading and math one-on-one to children aged 5 to 9 on a phone or tablet. It follows a Science of Reading curriculum, adapts daily activities to the child, lets children invent their own stories, and sends parents progress reports. What children say passes through safety filters.",
+  "pros": [
+    "Built for ages 5 to 9, with safety filters on what children say.",
+    "Follows a Science of Reading curriculum.",
+    "Progress reports for parents."
+  ],
+  "cons": [
+    "Free use covers daily activities; the full programme is a subscription.",
+    "Phone and tablet only."
+  ],
+  "capabilities": [
+    "education-tutor"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

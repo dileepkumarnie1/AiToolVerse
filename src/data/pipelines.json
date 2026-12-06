@@ -223,7 +223,7 @@
     "steps": [
       { "title": "Learn with a tutor", "description": "Ask for explanations at your level, then have the tutor quiz you instead of giving answers.", "capability": "education-tutor", "tools": ["khanmigo", "chatgpt"] },
       { "title": "Study your own material", "description": "Upload lecture notes and readings; ask for summaries, study guides and practice questions.", "capability": "notes-knowledge", "tools": ["notebook-llm"] },
-      { "title": "Practice with flashcards", "description": "Turn weak areas into spaced-repetition flashcards.", "capability": "education-tutor", "tools": ["quizlet-q-chat"] },
+      { "title": "Practice with flashcards", "description": "Turn weak areas into spaced-repetition flashcards.", "capability": "study-tools", "tools": ["knowt", "quizlet-q-chat"] },
       { "title": "Solve math step by step", "description": "Check your working and understand each step, not just the answer.", "capability": "education-tutor", "tools": ["photomath", "wolfram-alpha"] }
     ]
   },

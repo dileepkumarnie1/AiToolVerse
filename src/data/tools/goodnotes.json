@@ -1,0 +1,27 @@
+{
+  "slug": "goodnotes",
+  "name": "Goodnotes",
+  "url": "https://www.goodnotes.com/",
+  "tagline": "Handwritten notes, PDF markup and whiteboards on tablets and computers, with AI summaries and search.",
+  "about": "Goodnotes is a note-taking app built for handwriting with a stylus, also used for marking up PDFs, typed documents and shared whiteboards. Its AI summarizes and searches your notes, including handwriting, and it can record and transcribe audio.",
+  "pros": [
+    "Natural handwriting on a tablet.",
+    "Mark up any PDF by hand.",
+    "AI summaries and search across notes."
+  ],
+  "cons": [
+    "The free plan has limited AI; the full AI features are a paid add-on.",
+    "Best with a stylus and tablet."
+  ],
+  "capabilities": [
+    "notes-knowledge",
+    "pdf-documents"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 72,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}
