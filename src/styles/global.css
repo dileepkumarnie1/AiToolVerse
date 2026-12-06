@@ -160,7 +160,8 @@
 }
 
 @utility heading-xl {
-  @apply font-display text-5xl leading-[1.04] font-normal text-(--text-strong) sm:text-6xl md:text-7xl;
+  /* The largest type sits a little tighter than other headings (-0.005em). */
+  @apply tracking-[-0.012em] font-display text-5xl leading-[1.04] font-normal text-(--text-strong) sm:text-6xl md:text-7xl;
 }
 
 @utility heading-lg {
@@ -181,7 +182,8 @@
 }
 
 @utility heading-display {
-  @apply font-display text-[2.75rem] leading-[1.02] font-normal text-(--text-strong) sm:text-6xl lg:text-[5rem];
+  /* The largest type sits a little tighter than other headings (-0.005em). */
+  @apply tracking-[-0.012em] font-display text-[2.75rem] leading-[1.02] font-normal text-(--text-strong) sm:text-6xl lg:text-[5rem];
 }
 
 @utility icon-btn {
