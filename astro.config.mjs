@@ -44,7 +44,11 @@ export default defineConfig({
         return lastmod ? { ...item, lastmod: new Date(`${lastmod}T00:00:00Z`).toISOString() } : item;
       },
     })],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Never inline a font as a data: URL: the CSP only allows fonts from 'self'.
+    build: { assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/.test(file) ? false : undefined) },
+  },
   security: {
     csp: {
       directives: [
