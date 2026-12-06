@@ -1,0 +1,26 @@
+{
+  "slug": "rocket-lawyer",
+  "name": "Rocket Lawyer",
+  "url": "https://www.rocketlawyer.com/",
+  "tagline": "Online legal help for people and small businesses: legal documents, e-signatures, an AI legal assistant and attorney advice.",
+  "about": "Rocket Lawyer lets you create and sign legal documents, ask its AI legal assistant questions and have contracts reviewed. Memberships add written answers and calls with attorneys, and business filings such as forming a company. It is focused on the U.S.",
+  "pros": [
+    "Unlimited AI legal questions and contract reviews on every membership.",
+    "Real attorneys for written answers and calls.",
+    "Documents and e-signatures in one place."
+  ],
+  "cons": [
+    "U.S.-focused documents and attorneys.",
+    "A membership is needed after the 7-day free trial."
+  ],
+  "capabilities": [
+    "legal"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

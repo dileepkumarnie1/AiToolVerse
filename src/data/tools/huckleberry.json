@@ -1,0 +1,26 @@
+{
+  "slug": "huckleberry",
+  "name": "Huckleberry",
+  "url": "https://huckleberrycare.com/",
+  "tagline": "Baby and toddler tracker that predicts nap times, with expert sleep plans and an AI chat for parents.",
+  "about": "Huckleberry tracks sleep, feeds and development for children up to five, and its SweetSpot feature predicts the best time for the next nap. Paid plans add sleep plans designed by pediatric sleep experts and Berry, an AI chat for parenting questions at any hour.",
+  "pros": [
+    "SweetSpot nap and bedtime predictions.",
+    "Free tracking of sleep, feeds and more.",
+    "Sleep plans from pediatric sleep experts."
+  ],
+  "cons": [
+    "Nap predictions need Plus, and the AI chat needs Premium.",
+    "Not medical advice; ask a doctor about health worries."
+  ],
+  "capabilities": [
+    "health-fitness"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

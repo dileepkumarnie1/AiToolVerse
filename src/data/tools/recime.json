@@ -1,0 +1,26 @@
+{
+  "slug": "recime",
+  "name": "ReciMe",
+  "url": "https://www.recime.app/",
+  "tagline": "Recipe organizer that imports recipes from social media and websites, then plans meals and writes grocery lists.",
+  "about": "ReciMe uses its importing AI to save recipes from Instagram, TikTok, Pinterest, YouTube and websites into one cookbook on your phone. It plans meals and builds grocery lists sorted by supermarket aisle. The free version imports five recipes a week.",
+  "pros": [
+    "Imports recipes from social posts and websites.",
+    "Grocery lists sorted by supermarket aisle.",
+    "Meal planner and grocery list stay free."
+  ],
+  "cons": [
+    "The free plan imports only five recipes a week.",
+    "Mainly a phone app."
+  ],
+  "capabilities": [
+    "cooking"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

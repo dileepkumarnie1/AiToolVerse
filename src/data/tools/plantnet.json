@@ -1,0 +1,27 @@
+{
+  "slug": "plantnet",
+  "name": "Pl@ntNet",
+  "url": "https://plantnet.org/en/",
+  "tagline": "Free plant identification app from a citizen-science project: photograph a plant and see which species it is likely to be.",
+  "about": "Pl@ntNet identifies plants from your photos, and your observations feed a citizen-science project on plant biodiversity run by a research consortium. The app is free and funded by donations and partners; its data and an API are open to researchers and developers.",
+  "pros": [
+    "Free, with no subscription.",
+    "Your photos help plant biodiversity research.",
+    "Open data and an API for researchers."
+  ],
+  "cons": [
+    "Plants only: no animals or objects.",
+    "Works best with a clear photo of a flower or leaf; treat IDs as suggestions."
+  ],
+  "capabilities": [
+    "identify",
+    "science"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

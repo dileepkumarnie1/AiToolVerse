@@ -1,0 +1,25 @@
+{
+  "slug": "picturethis",
+  "name": "PictureThis",
+  "url": "https://www.picturethisai.com/",
+  "tagline": "Plant identifier app: snap a photo to name a plant and get care, toxicity and disease advice.",
+  "about": "PictureThis identifies flowers, trees, weeds and houseplants from a photo, then gives care guides and help with diseases, and flags plants that are toxic. The app is free to download, with a Premium subscription for full features.",
+  "pros": [
+    "Care guides and disease help as well as names.",
+    "Large plant encyclopedia, including toxic plants and weeds."
+  ],
+  "cons": [
+    "Full features need a Premium subscription.",
+    "IDs are suggestions; never eat a plant on an app's say-so."
+  ],
+  "capabilities": [
+    "identify"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-06",
+  "reviewedAt": "2026-12-06",
+  "source": "manual"
+}

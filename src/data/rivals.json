@@ -1,7 +1,7 @@
 {
   "comparedPerGroup": 5,
   "groups": [
-    {"label":"AI chat assistants","tools":["chatgpt","claude","gemini","perplexity-ai","microsoft-copilot","grok","deepseek-chat","mistral-le-chat","meta-ai","kimi","poe","doubao"]},
+    {"label":"AI chat assistants","tools":["chatgpt","claude","gemini","perplexity-ai","microsoft-copilot","grok","deepseek-chat","mistral-le-chat","meta-ai","kimi","poe","doubao","alexa-plus"]},
     {"label":"AI coding assistants","tools":["cursor","github-copilot","claude-code","windsurf","openai-codex","cline","google-antigravity","zed","kiro","amp","aider","amazon-q-developer","jetbrains-ai-assistant","opencode","factory","jules"]},
     {"label":"AI code review tools","tools":["coderabbit","greptile","graphite"]},
     {"label":"AI app builders","tools":["lovable","bolt-new","v0","replit-agent","base44","bubble","builder-io","rork","anything","emergent"]},
@@ -31,7 +31,9 @@
     {"label":"Language learning apps","tools":["duolingo-max","speak","elsa-speak","praktika"]},
     {"label":"AI resume builders","tools":["kickresume","rezi","enhancv","novoresume","huntr","careerflow","resume-worded"]},
     {"label":"AI text detectors","tools":["gptzero","originality-ai","winston-ai","pangram"]},
-    {"label":"AI headshot generators","tools":["aragon-ai","headshotpro","betterpic","secta-labs","dreamwave","photoai"]}
+    {"label":"AI headshot generators","tools":["aragon-ai","headshotpro","betterpic","secta-labs","dreamwave","photoai"]},
+    {"label":"AI plant identification apps","tools":["picturethis","plantnet","google-lens"]},
+    {"label":"AI recipe and meal planning apps","tools":["recime","dishgen","honeydew","eat-this-much"]}
   ],
   "headline": [
     ["chatgpt","claude"],

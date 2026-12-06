@@ -14,6 +14,7 @@
   ],
   "capabilities": [
     "industry-ops",
+    "identify",
     "science"
   ],
   "pricing": "free",
