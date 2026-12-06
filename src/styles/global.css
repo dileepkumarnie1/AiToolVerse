@@ -11,10 +11,6 @@
 @import '@fontsource-variable/funnel-sans';
 @import '@fontsource-variable/wix-madefor-display';
 @import '@fontsource-variable/wix-madefor-text';
-@import '@fontsource-variable/familjen-grotesk';
-@import '@fontsource-variable/ibm-plex-sans';
-@import '@fontsource-variable/outfit';
-@import '@fontsource-variable/onest';
 @import './skins.css';
 
 /* The look is chosen by data-theme on <html> (set before first paint in Base.astro), not only by the device setting. */

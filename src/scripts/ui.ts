@@ -1,6 +1,6 @@
 // Enhancements shared by every page: the dark/light switch, the header menu, search and row carousels.
 // Pages work without this script; it only adds convenience. Nothing is hidden waiting for it.
-import { THEME_COLORS, THEME_KEY } from '../lib/theme.mjs';
+import { SKIN_COLORS, SKINS, THEME_COLORS, THEME_KEY } from '../lib/theme.mjs';
 import { shareLink } from '../lib/share';
 
 const root = document.documentElement;
@@ -18,7 +18,12 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((but
     } catch {
       // Storage can be blocked; the choice then lasts for this page only.
     }
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[next]);
+    // Theme preview branch: a chosen pairing swaps its light and dark looks with the switch.
+    const pair = SKINS[root.dataset.mode as keyof typeof SKINS];
+    if (pair) root.dataset.scheme = pair[next];
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', pair ? SKIN_COLORS[pair[next] as keyof typeof SKIN_COLORS] : THEME_COLORS[next]);
     sync();
   });
 });

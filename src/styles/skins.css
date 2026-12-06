@@ -1,85 +1,8 @@
-/* Hallmark · theme preview, round 2 (comparison branch) · redesign: restyle · layout, content and wiring kept · skins: hum (by request, playful), refract (atmospheric), dusk (modern-minimal), cobalt (modern-minimal), ultraviolet (modern-minimal), each taken from its theme file · seed independent-directory-000-tools-16bd·a6deedb0·2026-12-06·r1
+/* Hallmark · theme preview, round 3 (comparison branch) · redesign: restyle · layout, content and wiring kept · light: refract (atmospheric), dark: dusk (modern-minimal), chosen by the user; four pairings to compare: as chosen, shared type, more light, noon + apricot · seed independent-directory-000-tools-16bd·a6deedb0·2026-12-06·r2
  * Each skin re-points the site's own tokens (--paper…, --text…, the Tailwind ink-/brand- scales, --radius-*, --font-*), so every page restyles at once.
- * Additions the user asked for: glass on the floating chrome (header, search palette, this picker) and on Dusk's cards over its sky; motion on every skin: a hero settle, a scroll reveal, a card lift. All of it is off under prefers-reduced-motion. */
-/* Hallmark · waive 37 · nine families across five skins, at most two per skin · only one skin is ever active, so a page loads two families at most */
+ * Additions the user asked for: glass on the floating chrome (header, search palette, this picker) and on Dusk's cards over its sky; motion in both looks: a hero settle, a scroll reveal, a card lift. All of it is off under prefers-reduced-motion. */
+/* Hallmark · waive 37 · four families across the two looks, two per look · only one look is ever on screen, so a page draws on two families at a time */
 /* Hallmark · waive 29 · backdrop blur on the header, search palette and picker, and Dusk's smoked-glass cards that its theme names · the user asked for glassmorphism to compare */
-
-/* Chillax (Hum) is a Fontshare face, served from this site (ITF Free Font License), never from a CDN. */
-@font-face {
-  font-family: 'Chillax';
-  src: url('/fonts/chillax/chillax-500.woff2') format('woff2');
-  font-weight: 400 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Chillax';
-  src: url('/fonts/chillax/chillax-600.woff2') format('woff2');
-  font-weight: 600 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* ---------- Hum: cream paper, blue-black ink, Chillax throughout, rounded card stock that presses down, pear for the action, blue for links ---------- */
-:root[data-scheme='hum'] {
-  --font-sans: 'Chillax', ui-rounded, ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Chillax', ui-rounded, ui-sans-serif, system-ui, sans-serif;
-  --skin-display-weight: 600;
-  --skin-display-tracking: -0.03em;
-  --skin-body-weight: 500;
-  --paper: oklch(97% 0.012 95);
-  --paper-2: oklch(98.8% 0.007 95);
-  --paper-3: oklch(94% 0.02 95);
-  --rule: oklch(87% 0.016 95);
-  --rule-strong: oklch(78% 0.03 90);
-  --text: oklch(29% 0.014 255);
-  --text-strong: oklch(20% 0.014 255);
-  --muted: oklch(46% 0.014 255);
-  --accent: oklch(87% 0.175 96);
-  --accent-ink: oklch(48% 0.17 250);
-  --focus: oklch(50% 0.17 250);
-  --scrim: oklch(20% 0.014 255 / 0.45);
-  --color-ink-50: oklch(97.5% 0.014 255);
-  --color-ink-100: oklch(94% 0.014 255);
-  --color-ink-200: oklch(88% 0.014 255);
-  --color-ink-300: oklch(80% 0.014 255);
-  --color-ink-400: oklch(66% 0.014 255);
-  --color-ink-500: oklch(50% 0.014 255);
-  --color-ink-600: oklch(40% 0.014 255);
-  --color-ink-700: oklch(33% 0.014 255);
-  --color-ink-800: oklch(27% 0.014 255);
-  --color-ink-900: oklch(23% 0.014 255);
-  --color-ink-950: oklch(20% 0.014 255);
-  --color-brand-50: oklch(97% 0.043 96);
-  --color-brand-100: oklch(94% 0.043 96);
-  --color-brand-200: oklch(90% 0.085 96);
-  --color-brand-300: oklch(87% 0.175 96);
-  --color-brand-400: oklch(70% 0.17 96);
-  --color-brand-500: oklch(62% 0.17 96);
-  --color-brand-600: oklch(54% 0.17 96);
-  --color-brand-700: oklch(48% 0.17 250);
-  --color-brand-800: oklch(40% 0.17 96);
-  --color-brand-900: oklch(32% 0.17 96);
-  --color-white: oklch(98.8% 0.007 95);
-  --color-black: oklch(20% 0.014 255);
-  --radius-sm: 10px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-2xl: 24px;
-  --radius-3xl: 28px;
-  --skin-radius: 16px;
-  --skin-control-radius: 16px;
-  --skin-btn: oklch(87% 0.175 96);
-  --skin-btn-ink: oklch(20% 0.014 255);
-  --skin-btn-hover: oklch(84% 0.175 96);
-  --skin-btn-edge: oklch(72% 0.16 92);
-  --skin-glass: oklch(97% 0.012 95 / 0.78);
-  --skin-glass-strong: oklch(98.8% 0.007 95 / 0.86);
-  --skin-card-shadow: 0 1px 2px oklch(20% 0.014 255 / 0.06), 0 12px 28px -14px oklch(20% 0.014 255 / 0.22);
-  --skin-lift: 0 2px 4px oklch(20% 0.014 255 / 0.06), 0 22px 40px -18px oklch(20% 0.014 255 / 0.3);
-  --skin-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
 
 /* ---------- Refract: sunlit white plaster, pool-blue ink, Funnel Display light over Funnel Sans, clear white panels with water-tinted shadows, one water signal ---------- */
 :root[data-scheme='refract'] {
@@ -205,128 +128,6 @@
   --skin-sky-3: oklch(77% 0.1 274 / 0.14);
 }
 
-/* ---------- Cobalt: cool near-white paper, blue-grey ink and hairlines, Familjen Grotesk over IBM Plex Sans, cut-corner panels, keycap buttons, one electric cobalt signal ---------- */
-:root[data-scheme='cobalt'] {
-  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Familjen Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
-  --skin-display-weight: 600;
-  --skin-display-tracking: -0.028em;
-  --skin-body-weight: 400;
-  --paper: oklch(98.6% 0.005 250);
-  --paper-2: oklch(99.6% 0.003 250);
-  --paper-3: oklch(95% 0.012 252);
-  --rule: oklch(90% 0.009 252);
-  --rule-strong: oklch(83% 0.012 252);
-  --text: oklch(36% 0.022 260);
-  --text-strong: oklch(21% 0.028 262);
-  --muted: oklch(50% 0.018 258);
-  --accent: oklch(52% 0.19 258);
-  --accent-ink: oklch(50% 0.19 258);
-  --focus: oklch(52% 0.19 258);
-  --scrim: oklch(21% 0.028 262 / 0.45);
-  --color-ink-50: oklch(98.6% 0.022 258);
-  --color-ink-100: oklch(96% 0.022 258);
-  --color-ink-200: oklch(90% 0.022 258);
-  --color-ink-300: oklch(83% 0.022 258);
-  --color-ink-400: oklch(69% 0.022 258);
-  --color-ink-500: oklch(52% 0.022 258);
-  --color-ink-600: oklch(40% 0.022 258);
-  --color-ink-700: oklch(33% 0.022 258);
-  --color-ink-800: oklch(26.5% 0.022 258);
-  --color-ink-900: oklch(23% 0.022 258);
-  --color-ink-950: oklch(21% 0.022 258);
-  --color-brand-50: oklch(97% 0.033 256);
-  --color-brand-100: oklch(94% 0.033 256);
-  --color-brand-200: oklch(90% 0.065 256);
-  --color-brand-300: oklch(76% 0.13 254);
-  --color-brand-400: oklch(70% 0.13 256);
-  --color-brand-500: oklch(62% 0.13 256);
-  --color-brand-600: oklch(54% 0.13 256);
-  --color-brand-700: oklch(50% 0.19 258);
-  --color-brand-800: oklch(40% 0.13 256);
-  --color-brand-900: oklch(32% 0.13 256);
-  --color-white: oklch(99.6% 0.003 250);
-  --color-black: oklch(21% 0.028 262);
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 6px;
-  --radius-xl: 8px;
-  --radius-2xl: 8px;
-  --radius-3xl: 12px;
-  --skin-radius: 6px;
-  --skin-control-radius: 6px;
-  --skin-btn: oklch(52% 0.19 258);
-  --skin-btn-ink: oklch(98.6% 0.005 250);
-  --skin-btn-hover: oklch(47% 0.2 260);
-  --skin-btn-edge: oklch(39% 0.16 260);
-  --skin-glass: oklch(98.6% 0.005 250 / 0.76);
-  --skin-glass-strong: oklch(99.6% 0.003 250 / 0.86);
-  --skin-card-shadow: 0 1px 2px oklch(21% 0.028 262 / 0.06);
-  --skin-lift: 0 18px 36px -20px oklch(30% 0.12 260 / 0.3);
-  --skin-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --skin-dot: oklch(81% 0.045 255);
-  --skin-btn-shadow-2: oklch(30% 0.12 260 / 0.45);
-}
-
-/* ---------- Ultraviolet: lavender paper, Outfit set lowercase over Onest, borderless surfaces a step darker, hairline pills, one saturated violet ---------- */
-:root[data-scheme='ultraviolet'] {
-  --font-sans: 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Outfit Variable', ui-sans-serif, system-ui, sans-serif;
-  --skin-display-weight: 500;
-  --skin-display-tracking: -0.03em;
-  --skin-body-weight: 400;
-  --paper: oklch(95% 0.02 300);
-  --paper-2: oklch(92% 0.03 300);
-  --paper-3: oklch(89% 0.035 300);
-  --rule: oklch(86% 0.04 300);
-  --rule-strong: oklch(70% 0.08 295);
-  --text: oklch(28% 0.03 300);
-  --text-strong: oklch(18% 0.02 300);
-  --muted: oklch(44% 0.05 300);
-  --accent: oklch(50% 0.25 290);
-  --accent-ink: oklch(46% 0.24 290);
-  --focus: oklch(50% 0.25 290);
-  --scrim: oklch(18% 0.02 300 / 0.45);
-  --color-ink-50: oklch(97% 0.03 300);
-  --color-ink-100: oklch(92% 0.03 300);
-  --color-ink-200: oklch(86% 0.03 300);
-  --color-ink-300: oklch(78% 0.03 300);
-  --color-ink-400: oklch(66% 0.03 300);
-  --color-ink-500: oklch(50% 0.03 300);
-  --color-ink-600: oklch(40% 0.03 300);
-  --color-ink-700: oklch(32% 0.03 300);
-  --color-ink-800: oklch(26% 0.03 300);
-  --color-ink-900: oklch(21% 0.03 300);
-  --color-ink-950: oklch(18% 0.03 300);
-  --color-brand-50: oklch(97% 0.05 292);
-  --color-brand-100: oklch(94% 0.05 292);
-  --color-brand-200: oklch(90% 0.1 292);
-  --color-brand-300: oklch(84% 0.1 295);
-  --color-brand-400: oklch(70% 0.2 292);
-  --color-brand-500: oklch(62% 0.2 292);
-  --color-brand-600: oklch(54% 0.2 292);
-  --color-brand-700: oklch(46% 0.24 290);
-  --color-brand-800: oklch(40% 0.2 292);
-  --color-brand-900: oklch(32% 0.2 292);
-  --color-white: oklch(97% 0.01 300);
-  --color-black: oklch(18% 0.02 300);
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 999px;
-  --radius-xl: 16px;
-  --radius-2xl: 16px;
-  --radius-3xl: 20px;
-  --skin-radius: 16px;
-  --skin-control-radius: 999px;
-  --skin-btn: oklch(50% 0.25 290);
-  --skin-btn-ink: oklch(97% 0.01 300);
-  --skin-btn-hover: oklch(43% 0.22 290);
-  --skin-glass: oklch(95% 0.02 300 / 0.74);
-  --skin-glass-strong: oklch(97% 0.012 300 / 0.86);
-  --skin-card-shadow: none;
-  --skin-lift: 0 18px 34px -22px oklch(43% 0.22 290 / 0.35);
-  --skin-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
 
 /* ---------- Shared by every skin ---------- */
 [data-scheme] body {
@@ -363,18 +164,6 @@
   background: var(--skin-btn-hover);
 }
 
-/* ---------- Hum: card stock that presses down ---------- */
-[data-scheme='hum'] .btn-primary {
-  box-shadow: 0 3px 0 0 var(--skin-btn-edge);
-}
-[data-scheme='hum'] .btn-primary:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 var(--skin-btn-edge);
-}
-[data-scheme='hum'] .card {
-  border-color: transparent;
-}
-
 /* ---------- Refract: clear panels, no hard edges ---------- */
 [data-scheme='refract'] .card {
   border-color: var(--rule);
@@ -397,47 +186,85 @@
   }
 }
 
-/* ---------- Cobalt: cut corners, keycap buttons, a dot field behind the hero ---------- */
-[data-scheme='cobalt'] .card {
-  border-radius: 16px 4px;
+/* ---------- Pairing: same type in both looks (Dusk takes Refract's Funnel faces) ---------- */
+:root[data-mode='rd-type'][data-scheme='dusk'] {
+  --font-sans: 'Funnel Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Funnel Display Variable', ui-sans-serif, system-ui, sans-serif;
+  --skin-display-weight: 400;
+  --skin-display-tracking: -0.032em;
 }
-@supports (corner-shape: bevel) {
-  [data-scheme='cobalt'] .card {
-    corner-shape: bevel round bevel round;
-  }
+
+/* ---------- Pairing: more light. Refract's glass dial (a prism's fan across the hero, away from the head); a deeper dusk sky ---------- */
+:root[data-mode='rd-lit'][data-scheme='refract'] {
+  --skin-spec-1: oklch(78% 0.15 32 / 0.36);
+  --skin-spec-2: oklch(90% 0.15 105 / 0.4);
+  --skin-spec-3: oklch(82% 0.13 175 / 0.36);
+  --skin-shade: oklch(86% 0.05 212 / 0.55);
 }
-[data-scheme='cobalt'] .btn-primary {
-  box-shadow: 0 3px 0 0 var(--skin-btn-edge), 0 6px 8px -4px var(--skin-btn-shadow-2);
+:root[data-mode='rd-lit'][data-scheme='dusk'] {
+  --skin-sky-1: oklch(70% 0.12 330 / 0.3);
+  --skin-sky-2: oklch(83% 0.095 62 / 0.24);
+  --skin-sky-3: oklch(77% 0.1 274 / 0.26);
+  --skin-card-fill: oklch(24% 0.02 268 / 0.5);
 }
-[data-scheme='cobalt'] .btn-primary:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 0 var(--skin-btn-edge);
-}
-[data-scheme='cobalt'] main > section:first-child {
+[data-mode='rd-lit'][data-scheme='refract'] main > section:first-child {
   position: relative;
   isolation: isolate;
 }
-[data-scheme='cobalt'] main > section:first-child::before {
+[data-mode='rd-lit'][data-scheme='refract'] main > section:first-child::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -4rem 0 0 35%;
   z-index: -1;
-  background-image: radial-gradient(var(--skin-dot) 1px, transparent 1.2px);
-  background-size: 16px 16px;
-  mask-image: linear-gradient(to bottom, black 40%, transparent);
+  background:
+    linear-gradient(104deg, transparent 18%, var(--skin-spec-1) 26%, var(--skin-spec-2) 31%, var(--skin-spec-3) 38%, transparent 50%),
+    radial-gradient(70% 60% at 70% 30%, var(--skin-shade), transparent 70%);
+  filter: blur(22px);
+  mask-image: linear-gradient(to right, transparent, black 30%, black 75%, transparent), linear-gradient(to bottom, black 55%, transparent);
+  mask-composite: intersect;
   pointer-events: none;
 }
+@media (max-width: 1023px) {
+  [data-mode='rd-lit'][data-scheme='refract'] main > section:first-child::before {
+    inset: auto -1rem 0 30%;
+    height: 34rem;
+  }
+}
 
-/* ---------- Ultraviolet: lowercase display, borderless surfaces a step darker ---------- */
-[data-scheme='ultraviolet'] :is(.hero-title, .section-title, .btn-primary, .btn-secondary, .site-header nav a) {
-  text-transform: lowercase;
+/* ---------- Pairing: noon + apricot. Refract's noon colourway (near-black ink and action, the spectrum the only colour); Dusk's apricot leads ---------- */
+:root[data-mode='rd-noon'][data-scheme='refract'] {
+  --text: oklch(33% 0.01 260);
+  --text-strong: oklch(20% 0.01 260);
+  --muted: oklch(48% 0.01 260);
+  --accent: oklch(20% 0.01 260);
+  --accent-ink: oklch(20% 0.01 260);
+  --focus: oklch(56% 0.14 234);
+  --rule: oklch(90% 0.004 260);
+  --rule-strong: oklch(80% 0.006 260);
+  --paper-3: oklch(95% 0.004 260);
+  --color-ink-950: oklch(20% 0.01 260);
+  --color-ink-700: oklch(33% 0.01 260);
+  --color-brand-50: oklch(96% 0.03 175);
+  --color-brand-200: oklch(88% 0.08 175);
+  --color-brand-300: oklch(82% 0.13 175);
+  --color-brand-700: oklch(20% 0.01 260);
+  --skin-btn: oklch(20% 0.01 260);
+  --skin-btn-ink: oklch(99% 0.003 95);
+  --skin-btn-hover: oklch(33% 0.01 260);
+  --skin-card-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.9), 14px 22px 40px -26px oklch(20% 0.01 260 / 0.22);
+  --skin-lift: inset 0 1px 0 oklch(100% 0 0 / 0.9), 22px 34px 60px -30px oklch(20% 0.01 260 / 0.3);
 }
-[data-scheme='ultraviolet'] .card {
-  border-color: transparent;
-}
-[data-scheme='ultraviolet'] :is(.btn-secondary, .chip) {
-  border-width: 1.5px;
-  border-color: var(--rule-strong);
+:root[data-mode='rd-noon'][data-scheme='dusk'] {
+  --accent: oklch(83% 0.095 62);
+  --accent-ink: oklch(83% 0.095 62);
+  --focus: oklch(83% 0.095 62);
+  --color-brand-50: oklch(97% 0.02 62);
+  --color-brand-200: oklch(90% 0.05 62);
+  --color-brand-300: oklch(83% 0.095 62);
+  --color-brand-700: oklch(58% 0.11 55);
+  --skin-btn: oklch(83% 0.095 62);
+  --skin-btn-ink: oklch(22% 0.03 62);
+  --skin-btn-hover: oklch(88% 0.08 62);
 }
 
 /* ---------- Glass on the floating chrome ---------- */
@@ -490,6 +317,16 @@
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-mode='rd-lit'][data-scheme='refract'] main > section:first-child::before {
+    animation: skin-drift 18s ease-in-out infinite alternate;
+  }
+}
+@keyframes skin-drift {
+  to {
+    transform: translateX(-4%) rotate(-2deg);
   }
 }
 @keyframes skin-settle {
@@ -568,12 +405,11 @@
 .skin-picker-toggle:active {
   transform: translateY(1px);
 }
-html:not([data-scheme]) .skin-picker-link[data-skin-opt='current'],
-[data-scheme='hum'] .skin-picker-link[data-skin-opt='hum'],
-[data-scheme='refract'] .skin-picker-link[data-skin-opt='refract'],
-[data-scheme='dusk'] .skin-picker-link[data-skin-opt='dusk'],
-[data-scheme='cobalt'] .skin-picker-link[data-skin-opt='cobalt'],
-[data-scheme='ultraviolet'] .skin-picker-link[data-skin-opt='ultraviolet'] {
+html:not([data-mode]) .skin-picker-link[data-skin-opt='current'],
+[data-mode='rd'] .skin-picker-link[data-skin-opt='rd'],
+[data-mode='rd-type'] .skin-picker-link[data-skin-opt='rd-type'],
+[data-mode='rd-lit'] .skin-picker-link[data-skin-opt='rd-lit'],
+[data-mode='rd-noon'] .skin-picker-link[data-skin-opt='rd-noon'] {
   background: var(--paper-3);
   color: var(--text-strong);
   font-weight: 600;
