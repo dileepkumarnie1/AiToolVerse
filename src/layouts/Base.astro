@@ -63,6 +63,7 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
   </head>
   <body class="min-h-screen font-sans">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>
+    <canvas class="bg-water" aria-hidden="true"></canvas>
     <Header />
     <main id="main">
       <slot />
@@ -70,6 +71,13 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
     <Footer />
     <script>
       import '../scripts/ui.ts';
+      // The water background is drawn once, after the page has loaded and the browser is idle.
+      const water = document.querySelector<HTMLCanvasElement>('.bg-water');
+      if (water) {
+        const paint = () => import('../scripts/water.ts').then(({ drawWater }) => drawWater(water));
+        if ('requestIdleCallback' in window) requestIdleCallback(paint, { timeout: 1500 });
+        else setTimeout(paint, 200);
+      }
     </script>
     {analyticsSite && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsSite })} />}
   </body>

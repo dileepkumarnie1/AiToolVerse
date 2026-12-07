@@ -1,0 +1,40 @@
+/* Hallmark · sunlit-water background · genre: atmospheric · one still picture of light through water at the top of every page, both looks (owner's pick from PR #83) */
+/* Sunlit water background: one still picture of light through water behind the top of every page, drawn once by
+   src/scripts/water.ts into .bg-water (Base.astro). No animation, no image download. Strongest top right, soft
+   behind the headline, gone before the fold. Without WebGL or JavaScript the page keeps its plain background. */
+
+/* Colours for each look, as plain rgb so WebGL can read them. */
+:root {
+  --water-shade: rgb(160 217 229 / 0.45);
+  --water-light: rgb(254 252 244 / 0.95);
+  --mask-half: rgb(0 0 0 / 0.5); /* mask strength only, never painted */
+}
+[data-theme='dark'] {
+  --water-shade: rgb(58 68 115 / 0.16);
+  --water-light: rgb(176 192 255 / 0.42);
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+.bg-water {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  display: block;
+  width: 100%;
+  height: min(110vh, 70rem);
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 45%, transparent), linear-gradient(to right, var(--mask-half), black 55%);
+  mask-composite: intersect;
+}
+/* A short fade the first time it is drawn, so it doesn't pop in; none for visitors who ask for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-water]) .bg-water {
+    opacity: 0;
+  }
+  .bg-water {
+    transition: opacity 600ms ease-out;
+  }
+}
