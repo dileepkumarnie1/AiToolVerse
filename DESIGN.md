@@ -6,7 +6,7 @@ The source of truth is [`src/styles/global.css`](src/styles/global.css) (tokens 
 
 ## Colour
 
-**Which look:** the visitor's own choice from the light/dark switch (remembered), or `?theme=light|dark`; otherwise their device setting (`prefers-color-scheme`), followed live until they choose. Without JavaScript the page renders light. The logic is `THEME_SCRIPT` in `src/lib/theme.mjs` (before first paint) and the switch in `src/scripts/ui.ts`.
+**Which look:** the visitor's own choice from the light/dark switch (remembered), or `?theme=light|dark`; otherwise dark (Dusk), the default. The device's light/dark setting is not used. Without JavaScript the page renders dark. The logic is `THEME_SCRIPT` in `src/lib/theme.mjs` (before first paint) and the switch in `src/scripts/ui.ts`.
 
 Use the role variables in components, not raw scale values, so both looks work. Values are in `global.css` (`:root` is Refract, `[data-theme='dark']` is Dusk):
 
@@ -30,6 +30,7 @@ Scales for Tailwind classes: `ink-50…950` (neutrals) and `brand-50…900` (the
 Rules:
 - **One signal per look.** Pool blue by day, periwinkle at dusk. No second accent, no coloured words in headings.
 - **Gradients only where they mean light:** the button's sheen, the mark's shading, Dusk's sky. Never on text or as decoration.
+- **Sunlit water** behind the top of every page: one still picture of light through water, drawn once by a small WebGL shader (`src/scripts/water.ts`, colours `--water-shade` / `--water-light` in [`backgrounds.css`](src/styles/backgrounds.css)). It never moves, fades out before the fold and is faint behind the headline. No image file; without WebGL or JavaScript the page keeps its plain paper.
 - Contrast must pass WCAG AA in both looks (checked on every visible text element when this palette was set; lowest is muted text on `--paper-3` at 5.1:1). Check both looks whenever you put `--muted` or `--accent-ink` on a new surface.
 
 ## Type
