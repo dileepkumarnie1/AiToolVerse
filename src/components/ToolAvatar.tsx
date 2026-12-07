@@ -6,7 +6,7 @@ interface Props {
   logo?: boolean;
 }
 
-/** The tool's logo from our own /logos folder, or a plain serif monogram when there is none. No third-party requests. */
+/** The tool's logo from our own /logos folder, or a plain monogram in the display face when there is none. No third-party requests. */
 export default function ToolAvatar({ slug, name, size = 'md', logo = false }: Props) {
   const sizes = { sm: 'h-8 w-8 text-sm rounded-lg', md: 'h-11 w-11 text-base rounded-xl', lg: 'h-16 w-16 text-2xl rounded-2xl' };
   if (logo) {
