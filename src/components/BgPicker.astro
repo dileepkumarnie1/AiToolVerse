@@ -15,5 +15,6 @@ const options = [
   <summary class="bg-picker-toggle">Background preview</summary>
   <nav aria-label="Background preview" class="bg-picker-list">
     {options.map((o) => <a href={`${path}?bg=${o.id}`} class="bg-picker-link" data-bg-opt={o.id}>{o.label}</a>)}
+    <p class="bg-picker-note" aria-live="polite"></p>
   </nav>
 </details>

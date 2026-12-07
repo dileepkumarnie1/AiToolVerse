@@ -31,10 +31,20 @@ if (canvas && load) {
 }
 
 function run(canvas: HTMLCanvasElement, effect: Effect) {
-  let still =
-    effect.still === true ||
-    matchMedia('(prefers-reduced-motion: reduce)').matches ||
-    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  // Why the background is still, if it is (shown in the preview panel so a reviewer can tell).
+  const reason = effect.still
+    ? 'Still picture: this browser has no graphics acceleration (check the browser settings).'
+    : matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'Still picture: this device asks for reduced motion.'
+      : (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true
+        ? 'Still picture: Data Saver is on.'
+        : '';
+  let still = reason !== '';
+  const note = document.querySelector('.bg-picker-note');
+  const setState = (text: string) => {
+    root.dataset.bgRunning = still ? 'still' : 'moving';
+    if (note) note.textContent = text;
+  };
   const css = getComputedStyle(root);
   const readColors = () => effect.colors((name) => css.getPropertyValue(name).trim());
   let onScreen = true;
@@ -43,14 +53,18 @@ function run(canvas: HTMLCanvasElement, effect: Effect) {
   const start = performance.now();
 
   const draw = (now: number) => effect.frame((now - start) / 1000);
-  // Trial: over the first two seconds of motion, a device that draws under two-thirds of the frame cap, or spends more
-  // than 8ms per frame, gets the still frame instead.
+  // Trial: over the first two seconds of motion, a browser that can't refresh the page 20 times a second, or an
+  // effect that takes more than 8ms a frame, gets the still frame instead.
   let trialStart = 0;
+  let ticks = 0;
   let drawn = 0;
   let cost = 0;
+  // A few ms of slack so a 60 Hz screen (frames 16.7ms apart) draws every 2nd frame for 30fps, not every 3rd.
+  const gap = 1000 / (effect.fps ?? 30) - 4;
   const tick = (now: number) => {
     raf = requestAnimationFrame(tick);
-    if (now - last < 1000 / (effect.fps ?? 30)) return;
+    if (trialStart >= 0) ticks++;
+    if (now - last < gap) return;
     last = now;
     const t0 = performance.now();
     draw(now);
@@ -59,11 +73,11 @@ function run(canvas: HTMLCanvasElement, effect: Effect) {
       drawn++;
       cost += performance.now() - t0;
       if (now - trialStart > 2000) {
-        const tooSlow = drawn < (effect.fps ?? 30) * 1.3 || cost / drawn > 8;
+        const tooSlow = ticks < 40 || cost / drawn > 8;
         trialStart = -1;
         if (tooSlow) {
           still = true;
-          root.dataset.bgRunning = 'still';
+          setState('Still picture: this device was too slow to animate it smoothly.');
           update();
         }
       }
@@ -72,7 +86,7 @@ function run(canvas: HTMLCanvasElement, effect: Effect) {
   const update = () => {
     cancelAnimationFrame(raf);
     raf = 0;
-    if (trialStart > 0) trialStart = drawn = cost = 0; // a pause (off screen, hidden tab) restarts the trial
+    if (trialStart > 0) trialStart = ticks = drawn = cost = 0; // a pause (off screen, hidden tab) restarts the trial
     if (still) draw(start + 12000);
     else if (onScreen && document.visibilityState === 'visible') raf = requestAnimationFrame(tick);
   };
@@ -95,5 +109,5 @@ function run(canvas: HTMLCanvasElement, effect: Effect) {
   document.addEventListener('visibilitychange', update);
   readColors();
   update();
-  root.dataset.bgRunning = still ? 'still' : 'moving';
+  setState(reason || 'Moving.');
 }
