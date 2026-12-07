@@ -7,6 +7,7 @@
 @import '@fontsource-variable/funnel-sans';
 @import 'tailwindcss';
 @import './motion.css';
+@import './backgrounds.css';
 
 /* The look is chosen by data-theme on <html>, set before first paint by THEME_SCRIPT (src/lib/theme.mjs): the visitor's
    own choice if they made one, otherwise their device's light/dark setting. */

@@ -6,4 +6,9 @@
 export const THEME_KEY = 'atv_theme';
 export const THEME_COLORS = { light: '#faf9f5', dark: '#0e1017' };
 
-export const THEME_SCRIPT = `(()=>{var t;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')localStorage.setItem('${THEME_KEY}',t);else t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'${THEME_COLORS.dark}':'${THEME_COLORS.light}'})()`;
+// Background preview (comparison branch only): ?bg=drift|stars|both|grain picks a background and remembers it;
+// ?bg=current clears it. Read here so the choice is on <html> before first paint.
+export const BG_KEY = 'atv_bg';
+export const BGS = ['drift', 'stars', 'both', 'grain'];
+
+export const THEME_SCRIPT = `(()=>{var t,g,G=${JSON.stringify(BGS)};try{g=new URLSearchParams(location.search).get('bg');if(g==='current')localStorage.removeItem('${BG_KEY}');else if(G.indexOf(g)>-1)localStorage.setItem('${BG_KEY}',g);g=localStorage.getItem('${BG_KEY}');if(G.indexOf(g)>-1)document.documentElement.dataset.bg=g}catch(e){}try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')localStorage.setItem('${THEME_KEY}',t);else t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'${THEME_COLORS.dark}':'${THEME_COLORS.light}'})()`;

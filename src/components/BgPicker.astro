@@ -1,0 +1,19 @@
+---
+// Background preview picker (comparison branch only). Plain links: ?bg=<name> is read by THEME_SCRIPT before
+// first paint and remembered, so the choice follows you from page to page. No JavaScript needed.
+const path = Astro.url.pathname;
+const options = [
+  { id: 'current', label: 'None (current)' },
+  { id: 'drift', label: '1. Drifting light' },
+  { id: 'stars', label: '2. Constellation' },
+  { id: 'both', label: '3. Light + constellation' },
+  { id: 'grain', label: '4. Paper grain' },
+];
+---
+
+<details class="bg-picker">
+  <summary class="bg-picker-toggle">Background preview</summary>
+  <nav aria-label="Background preview" class="bg-picker-list">
+    {options.map((o) => <a href={`${path}?bg=${o.id}`} class="bg-picker-link" data-bg-opt={o.id}>{o.label}</a>)}
+  </nav>
+</details>
