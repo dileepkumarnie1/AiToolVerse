@@ -64,7 +64,7 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
   </head>
   <body class="min-h-screen font-sans">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>
-    <div class="bg-layer" aria-hidden="true"><span class="bg-glow bg-glow-1"></span><span class="bg-glow bg-glow-2"></span><span class="bg-glow bg-glow-3"></span><span class="bg-stars"></span><span class="bg-constellation"></span></div>
+    <div class="bg-layer" aria-hidden="true"><canvas class="bg-canvas"></canvas><span class="bg-beams"></span></div>
     <Header />
     <main id="main">
       <slot />
@@ -73,6 +73,7 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
     <BgPicker />
     <script>
       import '../scripts/ui.ts';
+      import '../scripts/backdrop.ts';
     </script>
     {analyticsSite && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsSite })} />}
   </body>

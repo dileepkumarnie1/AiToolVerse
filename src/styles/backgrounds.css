@@ -1,25 +1,36 @@
-/* Hallmark · background preview (comparison branch) · four backgrounds behind the existing Refract / Dusk looks, chosen with ?bg=: drift (soft lights drifting at the top of the page), stars (a faint dot field with a constellation and twinkling stars), both, grain (a still paper texture over the whole page)
- * Everything is CSS: gradients, plus two tiny inline SVG masks (the constellation and the grain). No requests, no script. Motion is transform and opacity only, slow, and off under prefers-reduced-motion. */
+/* Hallmark · background preview, round 2 (comparison branch) · four backgrounds behind the Refract / Dusk looks, chosen with ?bg=: caustics (sunlit water, WebGL), network (a drifting constellation, canvas), contours (map lines, canvas), prism (sunbeams through glass, CSS only)
+ * Canvas effects are small chunks loaded only when chosen (src/scripts/backdrop.ts and src/scripts/bg/*); they draw at most 30 frames a second, stop off screen and in background tabs, and draw one still frame under prefers-reduced-motion or Save-Data, on devices too slow to keep up, and (water) without a graphics chip. */
 /* Hallmark · waive 29 · the header and search box blur whatever background sits behind them · glass was chosen with the theme (PR #79) and this preview only adds what it blurs */
 
-/* ---------- Colours for each look ---------- */
+/* ---------- Colours for each look (plain rgb so canvas and WebGL can read them) ---------- */
 :root {
-  --bg-glow-1: oklch(86% 0.07 212 / 0.55);
-  --bg-glow-2: oklch(93% 0.07 85 / 0.6);
-  --bg-glow-3: oklch(88% 0.05 250 / 0.45);
-  --bg-dot: oklch(70% 0.03 240 / 0.35);
-  --bg-star: oklch(55% 0.11 234 / 0.75);
-  --bg-line: oklch(60% 0.08 234 / 0.28);
-  --bg-grain: oklch(30% 0.03 240 / 0.09);
+  --caustic-shade: rgb(160 217 229 / 0.45);
+  --caustic-net: rgb(254 252 244 / 0.95);
+  --net-dot: rgb(38 122 163 / 0.55);
+  --net-line: rgb(51 122 158 / 0.22);
+  --net-hi: rgb(0 108 156 / 0.85);
+  --topo-line: rgb(98 141 165 / 0.3);
+  --topo-hi: rgb(0 114 163 / 0.5);
+  --beam: rgb(255 255 255 / 0.85);
+  --beam-shade: rgb(186 226 236 / 0.45);
+  --spec-1: rgb(255 170 140 / 0.55);
+  --spec-2: rgb(250 230 120 / 0.55);
+  --spec-3: rgb(140 225 200 / 0.55);
+  --mask-half: rgb(0 0 0 / 0.5); /* mask strength only, never painted */
 }
 [data-theme='dark'] {
-  --bg-glow-1: oklch(55% 0.13 274 / 0.24);
-  --bg-glow-2: oklch(62% 0.12 330 / 0.16);
-  --bg-glow-3: oklch(72% 0.09 62 / 0.12);
-  --bg-dot: oklch(80% 0.03 274 / 0.16);
-  --bg-star: oklch(92% 0.06 274 / 0.9);
-  --bg-line: oklch(80% 0.08 274 / 0.22);
-  --bg-grain: oklch(96% 0.01 75 / 0.07);
+  --caustic-shade: rgb(58 68 115 / 0.16);
+  --caustic-net: rgb(176 192 255 / 0.42);
+  --net-dot: rgb(191 203 252 / 0.55);
+  --net-line: rgb(173 187 242 / 0.16);
+  --net-hi: rgb(221 230 255 / 0.95);
+  --topo-line: rgb(171 181 223 / 0.13);
+  --topo-hi: rgb(160 176 244 / 0.38);
+  --beam: rgb(176 192 255 / 0.09);
+  --beam-shade: rgb(58 68 115 / 0.18);
+  --spec-1: rgb(255 150 140 / 0.16);
+  --spec-2: rgb(250 220 140 / 0.14);
+  --spec-3: rgb(140 220 210 / 0.14);
 }
 
 /* ---------- The layer: behind everything, only at the top of the page ---------- */
@@ -32,147 +43,57 @@ body {
   position: absolute;
   inset: 0 0 auto;
   z-index: -1;
-  height: min(115vh, 72rem);
+  height: min(110vh, 70rem);
   overflow: hidden;
   pointer-events: none;
-  mask-image: linear-gradient(to bottom, black 55%, transparent);
+  /* Strongest top right, softer behind the headline on the left, gone by the fold. */
+  mask-image: linear-gradient(to bottom, black 45%, transparent), linear-gradient(to right, var(--mask-half), black 55%);
+  mask-composite: intersect;
 }
-:is([data-bg='drift'], [data-bg='stars'], [data-bg='both']) .bg-layer {
+[data-bg] .bg-layer {
   display: block;
 }
-.bg-layer > span {
-  position: absolute;
+.bg-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-bg='prism'] .bg-canvas {
+  display: none;
+}
+.bg-beams {
   display: none;
 }
 
-/* ---------- 1. Drifting light: three soft glows, each on its own slow path ---------- */
-:is([data-bg='drift'], [data-bg='both']) .bg-glow {
+/* ---------- Prism: sunbeams through a window, a spectrum along one edge, swaying slowly (CSS only) ---------- */
+[data-bg='prism'] .bg-beams {
   display: block;
-  border-radius: 50%;
-  will-change: transform;
-}
-.bg-glow-1 {
-  top: -18rem;
-  right: -10rem;
-  width: 52rem;
-  height: 40rem;
-  background: radial-gradient(closest-side, var(--bg-glow-1), transparent);
-}
-.bg-glow-2 {
-  top: -14rem;
-  left: -14rem;
-  width: 46rem;
-  height: 36rem;
-  background: radial-gradient(closest-side, var(--bg-glow-2), transparent);
-}
-.bg-glow-3 {
-  top: 12rem;
-  left: 35%;
-  width: 40rem;
-  height: 30rem;
-  background: radial-gradient(closest-side, var(--bg-glow-3), transparent);
-}
-/* With both on, the lights step back so the stars read. */
-[data-bg='both'] .bg-glow {
-  opacity: 0.7;
-}
-
-/* ---------- 2. Constellation: a dot field, a few brighter stars that twinkle, and lines like the mark's ---------- */
-:is([data-bg='stars'], [data-bg='both']) :is(.bg-stars, .bg-constellation) {
-  display: block;
-}
-.bg-stars {
-  inset: 0;
-  background-image: radial-gradient(var(--bg-dot) 1px, transparent 1.4px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 75% 70% at 70% 20%, black, transparent);
-}
-/* Two sparse layers of brighter stars on co-prime grids, so they never line up into a pattern. */
-.bg-stars::before,
-.bg-stars::after {
-  content: '';
   position: absolute;
-  inset: 0;
-}
-.bg-stars::before {
-  background-image: radial-gradient(var(--bg-star) 1.3px, transparent 2px);
-  background-size: 154px 132px;
-  background-position: 37px 21px;
-}
-.bg-stars::after {
-  background-image: radial-gradient(var(--bg-star) 1px, transparent 1.6px);
-  background-size: 198px 176px;
-  background-position: 101px 87px;
-}
-.bg-constellation {
-  /* Phones and tablets: a small cluster beside the headline's first line. */
-  top: 4.5rem;
-  right: 0.5rem;
-  width: min(16rem, 55vw);
-  aspect-ratio: 3 / 2;
-  opacity: 0.7;
-  background: var(--bg-line);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 200' fill='none' stroke='black' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M30 150 80 95 140 120 175 55 240 70 275 25M140 120 205 160 240 70M80 95 110 40 175 55'/%3E%3Cg fill='black' stroke='none'%3E%3Ccircle cx='30' cy='150' r='3.2'/%3E%3Ccircle cx='80' cy='95' r='3.6'/%3E%3Ccircle cx='140' cy='120' r='3'/%3E%3Ccircle cx='175' cy='55' r='4.2'/%3E%3Ccircle cx='240' cy='70' r='3.4'/%3E%3Ccircle cx='275' cy='25' r='2.8'/%3E%3Ccircle cx='205' cy='160' r='2.8'/%3E%3Ccircle cx='110' cy='40' r='2.6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-}
-@media (min-width: 1024px) {
-  /* Laptops: a long, low strip in the empty band between the header and the content, never behind text. */
-  .bg-constellation {
-    top: 4.6rem;
-    right: max(1.5rem, calc((100vw - 72rem) / 2 + 2rem));
-    width: min(38rem, 50vw);
-    aspect-ratio: 6 / 1;
-    opacity: 1;
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 100' fill='none' stroke='black' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M12 72 88 38 168 70 246 26 322 58 404 18 486 52 588 22 M246 26 282 88 322 58 M404 18 444 84 486 52'/%3E%3Cg fill='black' stroke='none'%3E%3Ccircle cx='12' cy='72' r='3'/%3E%3Ccircle cx='88' cy='38' r='3.4'/%3E%3Ccircle cx='168' cy='70' r='2.8'/%3E%3Ccircle cx='246' cy='26' r='4'/%3E%3Ccircle cx='322' cy='58' r='3'/%3E%3Ccircle cx='404' cy='18' r='3.6'/%3E%3Ccircle cx='486' cy='52' r='3'/%3E%3Ccircle cx='588' cy='22' r='2.8'/%3E%3Ccircle cx='282' cy='88' r='2.6'/%3E%3Ccircle cx='444' cy='84' r='2.6'/%3E%3C/g%3E%3C/svg%3E");
-  }
-}
-
-/* ---------- 4. Paper grain: a still texture over the whole page, behind the content ---------- */
-[data-bg='grain'] body::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--bg-grain);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px repeat;
+  top: -20%;
+  right: -10%;
+  width: 85%;
+  height: 140%;
+  transform-origin: 100% 0;
+  background:
+    linear-gradient(104deg, transparent 50%, var(--spec-1) 53%, var(--spec-2) 55%, var(--spec-3) 57%, transparent 60%),
+    linear-gradient(104deg, transparent 12%, var(--beam) 20%, transparent 30%),
+    linear-gradient(104deg, transparent 34%, var(--beam) 40%, transparent 47%),
+    linear-gradient(104deg, transparent 63%, var(--beam) 70%, transparent 80%),
+    radial-gradient(70% 60% at 70% 30%, var(--beam-shade), transparent 75%);
 }
 
 /* ---------- Motion: slow, and only for visitors who have not asked for less ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .bg-glow-1 {
-    animation: bg-drift-1 46s ease-in-out infinite alternate;
-  }
-  .bg-glow-2 {
-    animation: bg-drift-2 58s ease-in-out infinite alternate;
-  }
-  .bg-glow-3 {
-    animation: bg-drift-3 70s ease-in-out infinite alternate;
-  }
-  .bg-stars::before {
-    animation: bg-twinkle 4.5s ease-in-out infinite alternate;
-  }
-  .bg-stars::after {
-    animation: bg-twinkle 6.5s ease-in-out -3s infinite alternate;
+  [data-bg='prism'] .bg-beams {
+    animation: bg-sway 26s ease-in-out infinite alternate;
   }
 }
-@keyframes bg-drift-1 {
-  to {
-    transform: translate3d(-14rem, 6rem, 0) scale(1.12);
-  }
-}
-@keyframes bg-drift-2 {
-  to {
-    transform: translate3d(16rem, 4rem, 0) scale(0.92);
-  }
-}
-@keyframes bg-drift-3 {
-  to {
-    transform: translate3d(-10rem, -6rem, 0) scale(1.15);
-  }
-}
-@keyframes bg-twinkle {
+@keyframes bg-sway {
   from {
-    opacity: 0.25;
+    transform: rotate(-3deg) translateX(2%);
+  }
+  to {
+    transform: rotate(2.5deg) translateX(-3%);
   }
 }
 
@@ -242,10 +163,10 @@ body {
   transform: translateY(1px);
 }
 html:not([data-bg]) .bg-picker-link[data-bg-opt='current'],
-[data-bg='drift'] .bg-picker-link[data-bg-opt='drift'],
-[data-bg='stars'] .bg-picker-link[data-bg-opt='stars'],
-[data-bg='both'] .bg-picker-link[data-bg-opt='both'],
-[data-bg='grain'] .bg-picker-link[data-bg-opt='grain'] {
+[data-bg='caustics'] .bg-picker-link[data-bg-opt='caustics'],
+[data-bg='network'] .bg-picker-link[data-bg-opt='network'],
+[data-bg='contours'] .bg-picker-link[data-bg-opt='contours'],
+[data-bg='prism'] .bg-picker-link[data-bg-opt='prism'] {
   background: var(--paper-3);
   color: var(--text-strong);
   font-weight: 600;
