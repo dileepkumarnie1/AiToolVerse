@@ -41,7 +41,7 @@ New tools arrive via the **Discover new tools** workflow every 2 days as a pull 
 
 The design system (colours, type, components, motion, the Hallmark audit) is documented in [`DESIGN.md`](DESIGN.md).
 
-- Two looks: Refract (light) and Dusk (dark). The first visit follows the device's light/dark setting; the header button switches and the choice is saved in the browser. `?theme=light` or `?theme=dark` in a link sets it.
+- Two looks: Refract (light) and Dusk (dark). Dark is the default on a first visit; the header button switches and the choice is saved in the browser. `?theme=light` or `?theme=dark` in a link sets it.
 - Motion and component styles live in `src/styles/motion.css`; behaviour in `src/scripts/ui.ts`. Pages work without the script, and all movement is switched off for visitors whose device asks for reduced motion.
 - The security policy blocks inline `style` attributes, so positions, delays and bar widths are set with classes in the stylesheet.
 - The logo is `src/components/Logo.astro` (and `public/favicon.svg`): an "A" drawn as a constellation, each star a tool and each line a path between tools.

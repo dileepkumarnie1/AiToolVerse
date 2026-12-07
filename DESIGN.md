@@ -6,7 +6,7 @@ The source of truth is [`src/styles/global.css`](src/styles/global.css) (tokens 
 
 ## Colour
 
-**Which look:** the visitor's own choice from the light/dark switch (remembered), or `?theme=light|dark`; otherwise their device setting (`prefers-color-scheme`), followed live until they choose. Without JavaScript the page renders light. The logic is `THEME_SCRIPT` in `src/lib/theme.mjs` (before first paint) and the switch in `src/scripts/ui.ts`.
+**Which look:** the visitor's own choice from the light/dark switch (remembered), or `?theme=light|dark`; otherwise dark (Dusk), the default. The device's light/dark setting is not used. Without JavaScript the page renders dark. The logic is `THEME_SCRIPT` in `src/lib/theme.mjs` (before first paint) and the switch in `src/scripts/ui.ts`.
 
 Use the role variables in components, not raw scale values, so both looks work. Values are in `global.css` (`:root` is Refract, `[data-theme='dark']` is Dusk):
 

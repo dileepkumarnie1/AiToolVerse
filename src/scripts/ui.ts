@@ -7,25 +7,12 @@ const root = document.documentElement;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- Dark / light switch ---------- */
-// THEME_SCRIPT picked the first look before paint. Until the visitor uses the switch, the page follows their
-// device: if it changes between light and dark (an evening schedule, say), so does the open page.
+// THEME_SCRIPT picked the look before paint: the visitor's saved choice, otherwise dark. The switch saves the choice.
 const applyTheme = (next: 'light' | 'dark') => {
   root.dataset.theme = next;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[next]);
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(next === 'dark')));
 };
-const savedTheme = () => {
-  try {
-    return localStorage.getItem(THEME_KEY);
-  } catch {
-    return null;
-  }
-};
-const deviceDark = matchMedia('(prefers-color-scheme: dark)');
-deviceDark.addEventListener('change', (event) => {
-  const saved = savedTheme();
-  if (saved !== 'light' && saved !== 'dark') applyTheme(event.matches ? 'dark' : 'light');
-});
 document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
   button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
   button.addEventListener('click', () => {
