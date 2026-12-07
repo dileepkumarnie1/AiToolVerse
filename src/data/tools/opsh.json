@@ -1,0 +1,18 @@
+{
+  "slug": "opsh",
+  "name": "Opsh",
+  "url": "https://opsh.dev/",
+  "tagline": "A terminal AI assistant for Linux servers.",
+  "pros": [],
+  "cons": [],
+  "capabilities": [
+    "chat-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 55,
+  "addedAt": "2026-12-07",
+  "source": "hackernews",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50785564"
+}
