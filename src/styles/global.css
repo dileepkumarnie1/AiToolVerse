@@ -1,14 +1,15 @@
-/* Hallmark · shape: catalog + guide · genre: editorial · theme: custom · redesign: full · job: help someone pick an AI tool for a goal and see the steps · idea: "A field guide: a plain promise, real paths, no hype" · vibe: "quiet, exact, field notebook, one bright signal"
- * paper: oklch(17.9% 0.008 119) dark / oklch(96.8% 0.008 107) light · accent: oklch(93.8% 0.211 122) · display: Instrument Serif · body: Inter · hero: left-aligned promise + search, real pipeline beside it · nav: solid bar, hairline · footer: four-column index · imagery: tool logos only · signature: numbered pipeline steps with real tool logos
- * axes: tinted-neutral/serif-display/single-lime · posture: calm reference · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S (signature), the pipeline preview carries it; inner pages follow in phase 2 */
-@import '@fontsource-variable/inter';
-@import '@fontsource/instrument-serif/400.css';
-@import '@fontsource/instrument-serif/400-italic.css';
+/* Hallmark · shape: catalog + guide · genre: atmospheric · theme: refract (light, default) + dusk (dark), user's pick · redesign: restyle · job: help someone pick an AI tool for a goal and see the steps · idea: "A field guide: a plain promise, real paths, no hype" · vibe: "clear, sunlit, calm by day; slate and glass at dusk"
+ * paper: oklch(98.2% 0.006 95) light / oklch(17.5% 0.014 268) dark · accent: pool blue oklch(50% 0.12 234) light / periwinkle oklch(77% 0.1 274) dark · display: Funnel Display · body: Funnel Sans (one family in both looks) · hero: left-aligned promise + search, real pipeline beside it · nav: glass bar, hairline · footer: four-column index · imagery: tool logos only · signature: numbered pipeline steps with real tool logos
+ * axes: warm-white-and-slate/grotesk-display/one-signal-per-look · posture: calm reference · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S (signature), the pipeline preview carries it */
+/* Hallmark · waive 29 · backdrop blur on the header, search box and Dusk's cards over its sky · glassmorphism requested by the owner (PR #79 comparison) */
+@import '@fontsource-variable/funnel-display';
+@import '@fontsource-variable/funnel-sans';
 @import 'tailwindcss';
 @import './motion.css';
 
-/* The look is chosen by data-theme on <html> (set before first paint in Base.astro), not only by the device setting. */
+/* The look is chosen by data-theme on <html>, set before first paint by THEME_SCRIPT (src/lib/theme.mjs): the visitor's
+   own choice if they made one, otherwise their device's light/dark setting. */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 /* Short cross-fade between pages in browsers that support it. */
@@ -17,65 +18,148 @@
 }
 
 @theme {
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-sans: 'Funnel Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Funnel Display Variable', ui-sans-serif, system-ui, sans-serif;
 
-  /* Neutral paper with a faint olive tint; no blue or purple. */
-  --color-ink-50: #f6f6f0;
-  --color-ink-100: #ecede4;
-  --color-ink-200: #dcddd2;
-  --color-ink-300: #c4c6ba;
-  --color-ink-400: #8f9284;
-  --color-ink-500: #6b6e60;
-  --color-ink-600: #4f5246;
-  --color-ink-700: #383a30;
-  --color-ink-800: #24261e;
-  --color-ink-900: #181a14;
-  --color-ink-950: #11120e;
+  /* Refract (light): cool neutrals pulled toward pool blue. The dark look re-points these below. */
+  --color-ink-50: oklch(98% 0.03 240);
+  --color-ink-100: oklch(95% 0.03 240);
+  --color-ink-200: oklch(90% 0.03 240);
+  --color-ink-300: oklch(83% 0.03 240);
+  --color-ink-400: oklch(70% 0.03 240);
+  --color-ink-500: oklch(55% 0.03 240);
+  --color-ink-600: oklch(44% 0.03 240);
+  --color-ink-700: oklch(36% 0.03 240);
+  --color-ink-800: oklch(30% 0.03 240);
+  --color-ink-900: oklch(26% 0.03 240);
+  --color-ink-950: oklch(23% 0.03 240);
 
-  /* One accent: signal lime. 300 is the lime itself (dark look); 600 to 900 are readable on light paper. */
-  --color-brand-50: #f7ffe0;
-  --color-brand-100: #edffb8;
-  --color-brand-200: #e2ff85;
-  --color-brand-300: #d4ff3a;
-  --color-brand-400: #b9e62e;
-  --color-brand-500: #95bd1f;
-  --color-brand-600: #55700f;
-  --color-brand-700: #4a6310;
-  --color-brand-800: #3b4f10;
-  --color-brand-900: #2f3f0e;
+  /* One signal per look. 300 is the light tint (a fill under dark ink, or text on it); 700 is text on paper. */
+  --color-brand-50: oklch(97% 0.025 222);
+  --color-brand-100: oklch(94% 0.025 222);
+  --color-brand-200: oklch(90% 0.05 222);
+  --color-brand-300: oklch(84% 0.09 212);
+  --color-brand-400: oklch(70% 0.1 222);
+  --color-brand-500: oklch(62% 0.1 222);
+  --color-brand-600: oklch(54% 0.1 222);
+  --color-brand-700: oklch(44% 0.12 236);
+  --color-brand-800: oklch(40% 0.1 222);
+  --color-brand-900: oklch(32% 0.1 222);
 
   /* No pure white or black anywhere, including Tailwind's text-white / bg-white. */
-  --color-white: #fcfcf8;
-  --color-black: #0b0c09;
+  --color-white: oklch(99.7% 0.004 95);
+  --color-black: oklch(23% 0.035 245);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.375rem;
+  --radius-2xl: 1.375rem;
+  --radius-3xl: 1.625rem;
 }
 
-/* Surfaces and text by role. Elevation in the dark look is a lighter surface, not a shadow. */
+/* Surfaces and text by role. Refract: sunlit white plaster, pool-blue ink, clear panels with water-tinted shadows. */
 :root {
-  --paper: #f5f5ef;
-  --paper-2: #fcfcf8;
-  --paper-3: #ecede4;
-  --rule: #dcddd2;
-  --rule-strong: #c4c6ba;
-  --text: #24261e;
-  --text-strong: #11120e;
-  --muted: #66695b;
-  --accent: #d4ff3a;
-  --accent-ink: #4a6310;
-  --focus: #4a6310;
-  --scrim: rgb(11 12 9 / 0.6);
+  --paper: oklch(98.2% 0.006 95);
+  --paper-2: oklch(99.7% 0.004 95);
+  --paper-3: oklch(94.5% 0.012 215);
+  --rule: oklch(90% 0.01 230);
+  --rule-strong: oklch(82% 0.02 228);
+  --text: oklch(36% 0.035 245);
+  --text-strong: oklch(23% 0.035 245);
+  --muted: oklch(50% 0.025 240);
+  --accent: oklch(50% 0.12 234);
+  --accent-ink: oklch(44% 0.12 236);
+  --focus: oklch(56% 0.14 234);
+  --scrim: oklch(23% 0.035 245 / 0.4);
+
+  /* The primary button: a raised key with a lit top edge and a darker base it presses into. */
+  --btn: oklch(50% 0.12 234);
+  --btn-hover: oklch(46% 0.12 236);
+  --btn-ink: oklch(99% 0.003 95);
+  --btn-sheen: oklch(100% 0 0 / 0.16);
+  --btn-hi: oklch(100% 0 0 / 0.3);
+  --btn-edge: oklch(36% 0.1 240);
+  --btn-glow: oklch(50% 0.12 234 / 0.35);
+
+  /* The mark: lit from the top left, with a short extrusion under it. */
+  --logo-hi: oklch(78% 0.1 215);
+  --logo-mid: oklch(52% 0.12 234);
+  --logo-base: oklch(36% 0.1 240);
+  --logo-edge: oklch(30% 0.08 242 / 0.55);
+  --logo-shadow: oklch(40% 0.08 230 / 0.3);
+
+  --glass: oklch(98.2% 0.006 95 / 0.72);
+  --glass-strong: oklch(99.7% 0.004 95 / 0.86);
+  --card-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.9), 18px 28px 48px -26px oklch(52% 0.09 220 / 0.38), 2px 3px 6px -2px oklch(40% 0.05 230 / 0.12);
+  --card-lift: inset 0 1px 0 oklch(100% 0 0 / 0.9), 28px 40px 70px -30px oklch(60% 0.11 212 / 0.45), 2px 3px 6px -2px oklch(40% 0.05 230 / 0.12);
+  --card-fill: var(--paper-2);
+  --sky-1: transparent;
+  --sky-2: transparent;
+  --sky-3: transparent;
 }
+
+/* Dusk: slate at the turn of the light, warm bone ink, smoked glass with a lit top edge, one periwinkle signal. */
 [data-theme='dark'] {
-  --paper: #11120e;
-  --paper-2: #181a14;
-  --paper-3: #1f2119;
-  --rule: #2c2f26;
-  --rule-strong: #3d4035;
-  --text: #ecede4;
-  --text-strong: #f6f6f0;
-  --muted: #8f9284;
-  --accent-ink: #d4ff3a;
-  --focus: #d4ff3a;
+  --paper: oklch(17.5% 0.014 268);
+  --paper-2: oklch(21% 0.016 268);
+  --paper-3: oklch(25% 0.017 268);
+  --rule: oklch(30% 0.016 266);
+  --rule-strong: oklch(38% 0.02 266);
+  --text: oklch(85% 0.01 262);
+  --text-strong: oklch(96% 0.006 75);
+  --muted: oklch(70% 0.016 262);
+  --accent: oklch(77% 0.1 274);
+  --accent-ink: oklch(80% 0.1 274);
+  --focus: oklch(80% 0.1 274);
+  --scrim: oklch(10% 0.022 268 / 0.6);
+
+  --color-ink-50: oklch(96% 0.016 266);
+  --color-ink-100: oklch(92% 0.016 266);
+  --color-ink-200: oklch(85% 0.016 266);
+  --color-ink-300: oklch(78% 0.016 266);
+  --color-ink-400: oklch(70% 0.016 266);
+  --color-ink-500: oklch(55% 0.016 266);
+  --color-ink-600: oklch(42% 0.016 266);
+  --color-ink-700: oklch(34% 0.016 266);
+  --color-ink-800: oklch(25% 0.016 266);
+  --color-ink-900: oklch(21% 0.016 266);
+  --color-ink-950: oklch(19% 0.016 266);
+  --color-brand-50: oklch(97% 0.025 274);
+  --color-brand-100: oklch(94% 0.025 274);
+  --color-brand-200: oklch(90% 0.05 274);
+  --color-brand-300: oklch(77% 0.1 274);
+  --color-brand-400: oklch(70% 0.1 274);
+  --color-brand-500: oklch(62% 0.1 274);
+  --color-brand-600: oklch(54% 0.1 274);
+  --color-brand-700: oklch(48% 0.13 274);
+  --color-brand-800: oklch(40% 0.1 274);
+  --color-brand-900: oklch(32% 0.1 274);
+  --color-white: oklch(96% 0.006 75);
+  --color-black: oklch(10% 0.022 268);
+
+  --btn: oklch(77% 0.1 274);
+  --btn-hover: oklch(82% 0.09 274);
+  --btn-ink: oklch(19% 0.035 274);
+  --btn-sheen: oklch(100% 0 0 / 0.22);
+  --btn-hi: oklch(100% 0 0 / 0.4);
+  --btn-edge: oklch(52% 0.12 274);
+  --btn-glow: oklch(77% 0.1 274 / 0.28);
+
+  --logo-hi: oklch(93% 0.05 274);
+  --logo-mid: oklch(78% 0.1 274);
+  --logo-base: oklch(55% 0.13 274);
+  --logo-edge: oklch(8% 0.02 268 / 0.8);
+  --logo-shadow: oklch(77% 0.1 274 / 0.3);
+
+  --glass: oklch(17.5% 0.014 268 / 0.6);
+  --glass-strong: oklch(22% 0.018 268 / 0.78);
+  --card-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.07), 0 30px 60px -36px oklch(8% 0.02 268 / 0.8);
+  --card-lift: inset 0 1px 0 oklch(100% 0 0 / 0.1), 0 40px 80px -32px oklch(8% 0.02 268 / 0.9);
+  --card-fill: oklch(22% 0.018 268 / 0.58);
+  --sky-1: oklch(70% 0.12 330 / 0.16);
+  --sky-2: oklch(83% 0.095 62 / 0.12);
+  --sky-3: oklch(77% 0.1 274 / 0.14);
 }
 
 @layer base {
@@ -99,7 +183,7 @@
     font-family: var(--font-display);
     font-weight: 400;
     font-synthesis: none;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.02em;
     overflow-wrap: break-word;
     min-width: 0;
     text-wrap: balance;
@@ -121,8 +205,8 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: color-mix(in oklab, var(--color-brand-300) 55%, transparent);
-    color: var(--color-ink-950);
+    background: color-mix(in oklab, var(--accent) 30%, transparent);
+    color: var(--text-strong);
   }
   :focus-visible {
     outline: 2px solid var(--focus);
@@ -135,28 +219,28 @@
 }
 
 @utility card {
-  @apply rounded-xl border border-(--rule) bg-(--paper-2);
+  @apply rounded-xl border border-(--rule) bg-(--paper-2) shadow-(--card-shadow);
 }
 
 @utility card-hover {
-  @apply transition-colors duration-200 hover:border-ink-500 dark:hover:border-brand-300/50;
+  @apply hover:border-ink-400 dark:hover:border-brand-300/50;
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
 }
 
-/* Lime on light paper is unreadable (1.06:1), so the light look inverts: dark button, lime label. */
+/* The one action per section. Its raised, pressable look (sheen, lit edge, base) lives in motion.css (.btn-primary). */
 @utility btn-primary {
-  @apply btn bg-ink-950 text-brand-300 hover:bg-ink-700 dark:bg-brand-300 dark:text-ink-950 dark:hover:bg-brand-200;
+  @apply btn bg-(--btn) text-(--btn-ink) hover:bg-(--btn-hover);
 }
 
 @utility btn-secondary {
-  @apply btn border border-(--rule-strong) bg-transparent text-(--text) hover:border-ink-500 hover:bg-(--paper-2) dark:hover:border-ink-400;
+  @apply btn border border-(--rule-strong) bg-(--paper-2) text-(--text) hover:border-ink-400 hover:text-(--text-strong) dark:bg-transparent dark:hover:bg-(--paper-2);
 }
 
 @utility chip {
-  @apply inline-flex items-center rounded-md border border-(--rule) px-2 py-0.5 text-xs font-medium text-(--muted);
+  @apply inline-flex items-center rounded-full border border-(--rule) px-2.5 py-0.5 text-xs font-medium text-(--muted);
 }
 
 /* A small label above a heading. Kept plain: no capitals, no tracking. */
@@ -165,8 +249,8 @@
 }
 
 @utility heading-xl {
-  /* The largest type sits a little tighter than other headings (-0.005em). */
-  @apply tracking-[-0.012em] font-display text-5xl leading-[1.04] font-normal text-(--text-strong) sm:text-6xl md:text-7xl;
+  /* The largest type sits a little tighter than other headings (-0.02em). */
+  @apply tracking-[-0.032em] font-display text-5xl leading-[1.04] font-normal text-(--text-strong) sm:text-6xl md:text-7xl;
 }
 
 @utility heading-lg {
@@ -187,10 +271,10 @@
 }
 
 @utility heading-display {
-  /* The largest type sits a little tighter than other headings (-0.005em). */
-  @apply tracking-[-0.012em] font-display text-[2.75rem] leading-[1.02] font-normal text-(--text-strong) sm:text-6xl lg:text-[5rem];
+  /* The largest type sits a little tighter than other headings (-0.02em). */
+  @apply tracking-[-0.032em] font-display text-[2.75rem] leading-[1.02] font-normal text-(--text-strong) sm:text-6xl lg:text-[5rem];
 }
 
 @utility icon-btn {
-  @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-(--rule) bg-transparent text-(--text) transition-colors duration-150 hover:border-ink-500 hover:text-(--text-strong) active:translate-y-px disabled:opacity-40 dark:hover:border-ink-400;
+  @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-(--rule) bg-transparent text-(--text) transition-colors duration-150 hover:border-ink-500 hover:text-(--text-strong) active:translate-y-px disabled:opacity-40 dark:hover:border-ink-400;
 }

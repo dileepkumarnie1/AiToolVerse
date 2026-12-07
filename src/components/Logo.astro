@@ -1,19 +1,35 @@
 ---
 // The AIToolVerse mark: an "A" drawn as a constellation. Each star is a tool; the lines are the
-// paths that connect tools into a pipeline. One colour: near-black on light paper, signal lime on dark.
-// `id` is kept for compatibility with existing callers; the mark no longer needs a gradient id.
+// paths that connect tools into a pipeline. Drawn with depth: the stars are shaded as spheres lit
+// from the top left, the strokes are lit from above, and .logo-mark (motion.css) adds a short
+// extrusion. Colours come from the --logo-* tokens, so it follows the light and dark looks.
+// `id` must be unique on the page: it prefixes the gradient ids (Header and Footer pass their own).
 interface Props {
   id?: string;
   class?: string;
 }
-const { class: className = 'h-7 w-7' } = Astro.props;
+const { id = 'logo', class: className = 'h-7 w-7' } = Astro.props;
+const line = `${id}-line`;
+const star = `${id}-star`;
 ---
 
-<svg class:list={[className, 'text-ink-950 dark:text-brand-300']} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-  <path d="M16 5.5 6.2 26M16 5.5 25.8 26M10.4 17.2h11.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"></path>
-  <circle cx="16" cy="5.5" r="3.2" fill="currentColor"></circle>
-  <circle cx="6.2" cy="26" r="2.6" fill="currentColor"></circle>
-  <circle cx="25.8" cy="26" r="2.6" fill="currentColor"></circle>
-  <circle cx="10.4" cy="17.2" r="1.9" fill="currentColor"></circle>
-  <circle cx="21.6" cy="17.2" r="1.9" fill="currentColor"></circle>
+<svg class:list={[className, 'logo-mark']} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id={line} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="logo-stop-hi"></stop>
+      <stop offset="0.45" class="logo-stop-mid"></stop>
+      <stop offset="1" class="logo-stop-base"></stop>
+    </linearGradient>
+    <radialGradient id={star} cx="0.36" cy="0.32" r="0.72">
+      <stop offset="0" class="logo-stop-hi"></stop>
+      <stop offset="0.55" class="logo-stop-mid"></stop>
+      <stop offset="1" class="logo-stop-base"></stop>
+    </radialGradient>
+  </defs>
+  <path d="M16 5.5 6.2 26M16 5.5 25.8 26M10.4 17.2h11.2" stroke={`url(#${line})`} stroke-width="2.1" stroke-linecap="round"></path>
+  <circle cx="16" cy="5.5" r="3.2" fill={`url(#${star})`}></circle>
+  <circle cx="6.2" cy="26" r="2.6" fill={`url(#${star})`}></circle>
+  <circle cx="25.8" cy="26" r="2.6" fill={`url(#${star})`}></circle>
+  <circle cx="10.4" cy="17.2" r="1.9" fill={`url(#${star})`}></circle>
+  <circle cx="21.6" cy="17.2" r="1.9" fill={`url(#${star})`}></circle>
 </svg>
