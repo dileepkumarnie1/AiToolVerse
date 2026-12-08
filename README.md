@@ -27,6 +27,8 @@ npm run build      # validates the catalog, then builds to dist/
 | `npm run trends` | Rebuilds `trends.json`. The Trending page, the home page and the dashboard read it |
 | `npm run weekly` | Drafts this week's issue from the most-discussed AI stories. Edit the file before committing |
 
+The **Catalog health check** workflow (`npm run health`) visits every tool's site each Monday and emails a report of tools that look gone, have moved to another site or changed their home page. It changes nothing; it only records last week's visit in `data/site-health.json`. Sites that refuse scripts are listed as "can't be checked", never worked around.
+
 New tools arrive via the **Discover new tools** workflow every 2 days as a pull request. The **Weekly issue and trending refresh** workflow opens a pull request every Monday with a drafted issue and fresh trending data. Nothing is published until you merge. To reject a tool or a story, delete it in the pull request. Each discovered tool comes with a review checklist; the rules for a good entry (name, tagline, pros and cons, logo, comparisons, pipelines) are in [`.claude/skills/add-tool/SKILL.md`](.claude/skills/add-tool/SKILL.md), and the same file is the guide for adding a tool by hand.
 
 ## Features

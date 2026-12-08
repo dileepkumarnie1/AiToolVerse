@@ -16,7 +16,8 @@
     "discover": "node scripts/discover.mjs",
     "logos": "node scripts/fetch-logos.mjs",
     "trends": "node scripts/trends.mjs",
-    "weekly": "node scripts/weekly.mjs"
+    "weekly": "node scripts/weekly.mjs",
+    "health": "node --max-http-header-size=81920 scripts/health-check.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
