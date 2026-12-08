@@ -36,7 +36,7 @@ export const toolSchema = z
     addedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     // Date someone last checked the entry against the tool's own site. Set it only after checking.
     reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
-    source: z.enum(['legacy', 'hackernews', 'producthunt', 'suggestion', 'manual']),
+    source: z.enum(['legacy', 'hackernews', 'producthunt', 'suggestion', 'manual', 'research']),
     sourceUrl: httpsUrl.optional(),
   })
   .strict();
