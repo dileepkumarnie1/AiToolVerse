@@ -1,8 +1,12 @@
-name: Discover new tools
+name: Discover new tools (API)
 
+# The API-based discovery: finds new AI tools, has Claude research the best few through the Claude API
+# (scripts/discover.mjs, needs the ANTHROPIC_API_KEY secret, billed per use) and opens a pull request.
+# Not scheduled for now: discovery runs as a scheduled Claude agent on the owner's Claude subscription
+# (docs/discovery-agent.md, discovery-pr.yml). Run this by hand, or add a schedule back, once the API is in use.
+# You decide by commenting on the pull request (approve all / approve 1 3 / reject 2 / reject all),
+# handled by discovery-decision.yml. While a batch waits for you, later runs only send a reminder.
 on:
-  schedule:
-    - cron: '17 4 */2 * *'
   workflow_dispatch:
 
 permissions:
@@ -19,15 +23,33 @@ env:
 jobs:
   discover:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - name: Skip while the previous batch awaits review
         id: pending
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          count=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number --jq 'length')
-          echo "open=$count" >> "$GITHUB_OUTPUT"
-          if [ "$count" != "0" ]; then echo "::notice::A discovery PR is still open. Review it first."; fi
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state open --json number,url,createdAt --jq '.[0] // empty')
+          if [ -z "$pr" ]; then echo "open=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "open=1" >> "$GITHUB_OUTPUT"
+          echo "number=$(jq -r .number <<<"$pr")" >> "$GITHUB_OUTPUT"
+          echo "url=$(jq -r .url <<<"$pr")" >> "$GITHUB_OUTPUT"
+          echo "::notice::A discovery pull request is still waiting for a decision; sending a reminder instead."
+
+      - name: Remind about the waiting batch
+        if: steps.pending.outputs.open == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+        run: |
+          gh pr view "${{ steps.pending.outputs.number }}" --repo "$GITHUB_REPOSITORY" --json body --jq .body \
+            | sed -e '/<!-- discovery-batch/d' -e 's#</\?details>##; s#<summary>\(.*\)</summary>#\1#' > "$RUNNER_TEMP/body.md"
+          git clone --quiet --depth 1 "https://github.com/$GITHUB_REPOSITORY" repo
+          repo/scripts/notify-review.sh "AIToolVerse: reminder, new AI tools still waiting (#${{ steps.pending.outputs.number }})" "$RUNNER_TEMP/body.md" "${{ steps.pending.outputs.url }}"
 
       - uses: actions/checkout@v7
         if: steps.pending.outputs.open == '0'
@@ -41,26 +63,49 @@ jobs:
       - if: steps.pending.outputs.open == '0'
         run: npm ci
 
-      - name: Find candidates
+      # The API key is used only in this step. Claude's tools here are read-only web fetch and search.
+      - name: Find and research candidates
+        id: find
         if: steps.pending.outputs.open == '0'
         env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           PRODUCTHUNT_TOKEN: ${{ secrets.PRODUCTHUNT_TOKEN }}
           DISCOVERY_SUMMARY_FILE: ${{ runner.temp }}/summary.md
           DISCOVERY_SLUGS_FILE: ${{ runner.temp }}/new-slugs.txt
+          DISCOVERY_REPORT_FILE: ${{ runner.temp }}/report.md
         run: |
-          npm run discover
-          # Logos for the tools added in this run, stored locally like all others.
-          if [ -s "$DISCOVERY_SLUGS_FILE" ]; then node scripts/fetch-logos.mjs --only="$(cat "$DISCOVERY_SLUGS_FILE")"; fi
-          npm run validate -- --drafts
+          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "::warning::ANTHROPIC_API_KEY is not set: listing candidates only, no research."; fi
+          node --max-http-header-size=81920 scripts/discover.mjs
+          if [ -f "$DISCOVERY_REPORT_FILE" ]; then cat "$DISCOVERY_REPORT_FILE" >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -s "$DISCOVERY_SLUGS_FILE" ]; then
+            echo "found=1" >> "$GITHUB_OUTPUT"
+            # Logos for the new tools, stored locally like all others.
+            node scripts/fetch-logos.mjs --only="$(cat "$DISCOVERY_SLUGS_FILE")"
+            npm run validate
+          else
+            echo "found=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Nothing good enough this time: keep the memory of what was researched (so it isn't paid for again)
+      # without opening an empty pull request.
+      - name: Remember researched sites
+        if: steps.pending.outputs.open == '0' && steps.find.outputs.found == '0'
+        run: |
+          git add src/data/discovery-state.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Discovery: remember researched sites [skip ci]"
+          for attempt in 1 2 3; do git pull --rebase --quiet && git push --quiet && exit 0; sleep 10; done
 
       - name: Open pull request for review
         id: pr
-        if: steps.pending.outputs.open == '0'
+        if: steps.pending.outputs.open == '0' && steps.find.outputs.found == '1'
         uses: peter-evans/create-pull-request@v8
         with:
           branch: ${{ env.BRANCH }}
           delete-branch: true
-          commit-message: 'Discovery: new AI tool candidates'
+          commit-message: 'Discovery: new AI tools for review'
           title: 'New AI tools for review'
           body-path: ${{ runner.temp }}/summary.md
           labels: discovery
@@ -69,6 +114,8 @@ jobs:
             src/data/tools/*.json
             src/data/discovery-state.json
             src/data/logos.json
+            src/data/rivals.json
+            src/data/pipelines.json
             public/logos/*.webp
 
       # GitHub does not reliably notify anyone about pull requests opened by Actions (see scripts/notify-review.sh).
@@ -80,4 +127,5 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
         run: |
-          scripts/notify-review.sh "AIToolVerse: New AI tools ready for review (#${{ steps.pr.outputs.pull-request-number }})" "$RUNNER_TEMP/summary.md" "${{ steps.pr.outputs.pull-request-url }}"
+          sed -e '/<!-- discovery-batch/d' -e 's#</\?details>##; s#<summary>\(.*\)</summary>#\1#' "$RUNNER_TEMP/summary.md" > "$RUNNER_TEMP/email.md"
+          scripts/notify-review.sh "AIToolVerse: new AI tools ready for review (#${{ steps.pr.outputs.pull-request-number }})" "$RUNNER_TEMP/email.md" "${{ steps.pr.outputs.pull-request-url }}"
