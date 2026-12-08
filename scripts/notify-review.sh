@@ -4,6 +4,7 @@
 # workflows send this themselves.
 #
 #   scripts/notify-review.sh <subject> <body.md> <pull-request-url>
+#   NOTIFY_KIND=report scripts/notify-review.sh <subject> <body.md> <run-url>   (a report, nothing to approve)
 #
 # Reads SMTP_USERNAME (the Gmail address that sends), SMTP_PASSWORD (a Gmail app password) and
 # NOTIFY_EMAIL (who receives it) from the environment, set from repository secrets. Without them it
@@ -29,8 +30,12 @@ mail=$(mktemp)
   printf 'Content-Type: text/plain; charset=UTF-8\r\n'
   printf 'Content-Transfer-Encoding: 8bit\r\n'
   printf '\r\n'
-  printf 'Review and approve: %s\r\n' "$url"
-  printf 'Approve in one tap: %s/files#submit-review\r\n\r\n' "$url"
+  if [ "${NOTIFY_KIND:-review}" = "report" ]; then
+    printf 'Details: %s\r\n\r\n' "$url"
+  else
+    printf 'Review and approve: %s\r\n' "$url"
+    printf 'Approve in one tap: %s/files#submit-review\r\n\r\n' "$url"
+  fi
   sed 's/$/\r/' "$body_file"
 } > "$mail"
 
