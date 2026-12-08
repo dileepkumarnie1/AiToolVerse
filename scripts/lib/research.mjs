@@ -134,11 +134,16 @@ export async function research(client, candidate, ctx) {
 /** Rough cost in US dollars, from the published per-token prices of the default model. */
 export const estimateCost = (u) => (u.input * 4 + u.cacheWrite * 5 + u.cacheRead * 0.2 + u.output * 20) / 1e6 + u.searches * 0.01;
 
+export const answersFile = process.env.DISCOVERY_ANSWERS || '';
+/** Sites that have a written answer (answers mode researches only these). */
+export const answeredSites = () => (answersFile ? Object.keys(JSON.parse(readFileSync(answersFile, 'utf8')).research ?? {}) : null);
+
 export const makeClient = () => {
-  // DISCOVERY_FIXTURE=file.json replays canned answers instead of calling the API, to test the pipeline for free:
-  // { "scout": {...answer...}, "research": { "<site>": {...answer...} } }
-  if (process.env.DISCOVERY_FIXTURE) {
-    const fixture = JSON.parse(readFileSync(process.env.DISCOVERY_FIXTURE, 'utf8'));
+  // DISCOVERY_ANSWERS=file.json uses research answers written by someone else instead of calling the API: the
+  // scheduled Claude agent (docs/discovery-agent.md), which runs on a Claude subscription, or a test fixture.
+  // { "scout": { "tools": [...] }, "research": { "<site>": {...answer in researchSchema...} } }
+  if (answersFile) {
+    const fixture = JSON.parse(readFileSync(answersFile, 'utf8'));
     const create = async (req) => {
       const scouting = !req.tools.some((t) => t.name === 'web_fetch');
       const answer = scouting ? fixture.scout : fixture.research?.[req.tools[0].allowed_domains[0]];

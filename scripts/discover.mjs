@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PIPELINES_FILE, RIVALS_FILE, ROOT, TAXONOMY, TOOLS_DIR, hostOf, inferCapabilities, readTools, slugify, toolSchema } from './lib/catalog.mjs';
 import { reviewFlags, tidyName } from './lib/copy-rules.mjs';
-import { MODEL, estimateCost, makeClient, research, scout } from './lib/research.mjs';
+import { MODEL, answeredSites, estimateCost, makeClient, research, researchSchema, scout } from './lib/research.mjs';
 import { brandOf, readSite, siteOf } from './lib/site.mjs';
 import { addToPipelineStep, addToRivalGroup } from './lib/data-edit.mjs';
 
@@ -145,10 +145,14 @@ const main = async () => {
   const thin = [...perCategory.entries()].sort((a, b) => a[1] - b[1]).slice(0, 4).map(([id]) => catName.get(id));
 
   // Read each remaining site once (honest user agent); drop dead, blocked or non-product pages.
-  const pool = [...byHost.values()].sort((a, b) => b.score - a.score).slice(0, 25);
+  const pool = [...byHost.values()].sort((a, b) => b.score - a.score).slice(0, 30);
+  const answered = answeredSites();
   const shortlist = [];
   const consider = async (c) => {
     const site = await readSite(c.url, { timeout: 12000 });
+    // In answers mode the agent has already read the site with its own web tools; a sandbox that can't reach
+    // the site from here (network error, not an HTTP answer from the site) shouldn't discard that research.
+    if (answered && site.status === 'down' && !site.http) Object.assign(site, { status: 'ok', finalHost: c.host });
     if (site.status !== 'ok') return;
     const finalUrl = new URL(c.url);
     finalUrl.host = site.finalHost || finalUrl.host;
@@ -183,7 +187,7 @@ const main = async () => {
 
   // ---------- 3b. Scout the thin categories when launches don't give enough ----------
   const good = shortlist.filter((c) => c.points > 4);
-  if (client && good.length < MAX_RESEARCH) {
+  if (client && (answered || good.length < MAX_RESEARCH)) {
     try {
       const found = await scout(client, { thin, listed: existing.map((t) => t.name), count: MAX_RESEARCH - good.length + 1 });
       add(found.usage);
@@ -206,7 +210,21 @@ const main = async () => {
   }
 
   shortlist.sort((a, b) => b.points - a.points);
-  const toResearch = shortlist.slice(0, MAX_RESEARCH);
+  // --shortlist=file: write the shortlist for the scheduled agent to research, then stop.
+  const shortlistFile = process.argv.find((a) => a.startsWith('--shortlist='))?.split('=')[1];
+  if (shortlistFile) {
+    const rivalsData = JSON.parse(readFileSync(RIVALS_FILE, 'utf8'));
+    const pipelinesData = JSON.parse(readFileSync(PIPELINES_FILE, 'utf8'));
+    const ctx = { rivalLabels: rivalsData.groups.map((g) => g.label), pipelineSteps: pipelinesData.flatMap((p) => p.steps.map((s, i) => `${p.slug}#${i + 1}: ${s.title}`)) };
+    writeFileSync(
+      shortlistFile,
+      `${JSON.stringify({ today, thinCategories: thin, candidates: shortlist.slice(0, MAX_RESEARCH).map(({ name, url, site, hint, sources, points, category, similar }) => ({ name, url, site, hint, sources, points, category, similar })), answerSchema: researchSchema(ctx) }, null, 1)}\n`,
+    );
+    console.log(`Shortlist of ${Math.min(shortlist.length, MAX_RESEARCH)} written to ${shortlistFile}.`);
+    return;
+  }
+  // In answers mode, research exactly the candidates the agent wrote answers for.
+  const toResearch = answered ? shortlist.filter((c) => answered.includes(c.site)) : shortlist.slice(0, MAX_RESEARCH);
   console.log('Shortlist:');
   toResearch.forEach((c, i) => console.log(`  ${i + 1}. ${c.name} (${c.url}) ${c.points} points, ${c.sources.map((s) => `${s.source} ${s.score}`).join(' + ')}`));
   if (!client) {
@@ -337,14 +355,18 @@ const main = async () => {
     passed.forEach((r) => md.push(`- ${r.candidate.name} (${r.candidate.url}): ${r.problems.slice(0, 2).join('; ')}`));
     md.push('', '</details>', '');
   }
-  md.push(`Research used ${MODEL}: ${researched.length} candidates, about $${cost.toFixed(2)}.`);
+  md.push(
+    answered
+      ? `Researched by the scheduled Claude agent (Claude subscription, no API cost): ${researched.length} candidates.`
+      : `Research used ${MODEL}: ${researched.length} candidates, about $${cost.toFixed(2)}.`,
+  );
   md.push(`<!-- discovery-batch: ${JSON.stringify(batch)} -->`);
   writeFileSync(SUMMARY_FILE, `${md.join('\n')}\n`);
 
   // A short run report for the workflow log, written even when nothing is chosen.
   writeFileSync(
     REPORT_FILE,
-    [`Discovery ${today}: ${chosen.length} chosen from ${researched.length} researched (${shortlist.length} on the shortlist), about $${cost.toFixed(2)}.`, '', ...researched.map((r) => `- ${r.ok ? (chosen.includes(r) ? 'chosen' : 'good, not needed') : 'left out'}: ${r.candidate.name} (${r.candidate.url}) ${r.problems.slice(0, 2).join('; ')}`)].join('\n'),
+    [`Discovery ${today}: ${chosen.length} chosen from ${researched.length} researched (${shortlist.length} on the shortlist)${answered ? '' : `, about $${cost.toFixed(2)}`}.`, '', ...researched.map((r) => `- ${r.ok ? (chosen.includes(r) ? 'chosen' : 'good, not needed') : 'left out'}: ${r.candidate.name} (${r.candidate.url}) ${r.problems.slice(0, 2).join('; ')}`)].join('\n'),
   );
   console.log(readFileSync(REPORT_FILE, 'utf8'));
 };

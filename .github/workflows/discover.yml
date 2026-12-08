@@ -1,12 +1,12 @@
-name: Discover new tools
+name: Discover new tools (API)
 
-# Every 3 days: finds new AI tools, has Claude research the best few on their own sites (scripts/discover.mjs),
-# and opens a pull request with at most 3 finished entries. You decide by commenting on it
-# (approve all / approve 1 3 / reject 2 / reject all), handled by discovery-decision.yml.
-# While a batch waits for you, later runs only send a reminder.
+# The API-based discovery: finds new AI tools, has Claude research the best few through the Claude API
+# (scripts/discover.mjs, needs the ANTHROPIC_API_KEY secret, billed per use) and opens a pull request.
+# Not scheduled for now: discovery runs as a scheduled Claude agent on the owner's Claude subscription
+# (docs/discovery-agent.md, discovery-pr.yml). Run this by hand, or add a schedule back, once the API is in use.
+# You decide by commenting on the pull request (approve all / approve 1 3 / reject 2 / reject all),
+# handled by discovery-decision.yml. While a batch waits for you, later runs only send a reminder.
 on:
-  schedule:
-    - cron: '17 4 */3 * *'
   workflow_dispatch:
 
 permissions:

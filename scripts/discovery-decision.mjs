@@ -39,8 +39,8 @@ const approving = !m[1].startsWith('reject');
 const rest = m[2].replace(/[.!]+$/, '').trim();
 const numbers = [...rest.matchAll(/\d+/g)].map((x) => Number(x[0]));
 const unknown = numbers.filter((n) => !batch.some((b) => b.n === n));
-if (!batch.length || unknown.length || (rest && !/^all$/.test(rest) && !numbers.length)) {
-  const why = !batch.length ? 'this pull request has no list of tools' : unknown.length ? `there is no tool ${unknown.join(', ')}` : `"${rest}" is not a list of numbers`;
+if (unknown.length || (rest && !/^all$/.test(rest) && !numbers.length)) {
+  const why = unknown.length && !batch.length ? 'this pull request has no tools to choose from' : unknown.length ? `there is no tool ${unknown.join(', ')}` : `"${rest}" is not a list of numbers`;
   writeFileSync(resultFile, `Nothing changed: ${why}. Comment \`approve all\`, \`approve 1 3\`, \`reject 2\` or \`reject all\`.\n`);
   output({ decision: 'invalid' });
   process.exit(0);
