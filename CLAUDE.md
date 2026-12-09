@@ -1,0 +1,64 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+AIToolVerse (aitoolverse.ai) is a fully static Astro 7 site: a catalog of AI tools plus step-by-step "pipelines" that chain tools toward a goal. React islands handle the interactive parts; Firebase (Auth + Firestore) is optional and only used for signed-in profile syncing. Served as static assets from Cloudflare (`wrangler.jsonc`, `public/_headers`, `public/_redirects`).
+
+## Commands
+
+```bash
+npm run dev        # http://localhost:4321
+npm run validate   # validate all catalog data (tools, pipelines, weekly issues, firestore.rules ids)
+npm run check      # astro check (TypeScript + .astro type checking)
+npm run build      # validate, then astro build to dist/
+npm run preview    # serve dist/
+```
+
+CI (`.github/workflows/ci.yml`) runs `npm run validate`, `npx astro check`, `npx astro build`. There is no test suite; validation + type check + build is the bar. Node 24 (`.node-version`).
+
+Data-refresh scripts (network access, write into `src/data/` / `public/logos/`):
+- `npm run discover` — tool discovery. Twice a month a scheduled Claude agent (subscription) follows `docs/discovery-agent.md`: `--shortlist=` writes candidates, the agent researches them, `DISCOVERY_ANSWERS=` turns its answers into at most 8 validated entries, it pushes `claude/discovery-<date>`, and `discovery-pr.yml` opens the PR. With `ANTHROPIC_API_KEY` the script researches by itself through the API (`discover.yml`, manual only). The owner decides by PR comment (`discovery-decision.yml`).
+- `npm run health` — weekly site check of every tool (`health.yml`, Mondays); writes `data/site-health.json` and `data/health-flagged.json`. A scheduled Claude agent then follows `docs/health-agent.md` and pushes only `data/health-review.json` to `claude/health-<date>`; `health-pr.yml` applies it with `scripts/health-apply.mjs` (updates, removals with replacements, redirects, `src/data/removed-tools.json`) and opens the PR; the owner decides by comment (`health-decision.yml`).
+- Automation state, decisions and next steps: `docs/HANDOFF.md`.
+- `npm run trends` — rebuilds `src/data/trends.json` (HN points per tool, 30-day window).
+- `npm run weekly` — drafts `src/data/weekly/<date>.json` (`--force` replaces today's). Run `trends` first. Weekly CI opens a PR on Mondays.
+- `npm run logos` — fetches tool icons into `public/logos/<slug>.webp` and updates `src/data/logos.json` (`--all`, `--only=a,b`).
+- `npm run migrate` — one-time legacy import; not part of normal work.
+
+## Architecture
+
+**Content is JSON, validated by zod.** `scripts/lib/catalog.mjs` is the single source of schema truth (`toolSchema`, `pipelineSchema`, `weeklySchema`) and is shared by all scripts. `src/lib/types.ts` mirrors those shapes for the site — keep both in sync when changing a field.
+- `src/data/tools/<slug>.json` — one file per tool; file name must equal `slug`. Schema is `.strict()` (no extra keys), text fields reject `<`/`>`, URLs must be public https. `capabilities` (1–5) must be ids from `taxonomy.json`; the **first** capability determines the tool's category.
+- `src/data/pipelines.json` — steps reference tools by slug; unknown slugs fail validation.
+- `src/data/taxonomy.json` — categories, capabilities (with keywords used by `inferCapabilities` for discovery, how-to steps, sample prompts), and assessment goals/tasks/interests.
+- **Cross-file coupling:** every goal/task/interest id in `taxonomy.json` must also appear in `validProfile()` in `firestore.rules`; `validate-catalog.mjs` enforces this. Adding a taxonomy id means editing the rules too.
+
+**Site data layer.** `src/lib/catalog.ts` loads all tool JSON via `import.meta.glob`, sorts by popularity, attaches `logo` from `logos.json`, and exposes the derived views pages use (category/capability lookups, alternatives, trending with de-duplication of products listed twice, compare pairs from the hand-curated `RIVAL_GROUPS`). Pages under `src/pages/` are statically generated from these helpers via `getStaticPaths`. `src/pages/data/*.json.ts` emit compact JSON indexes (`toIndexEntry`) fetched by client code — e.g. the Ctrl/⌘K search palette (`src/scripts/palette.ts`, minisearch) and `ToolExplorer`.
+
+**Client code.** React islands in `src/components/*.tsx` (Assessment, Dashboard, ToolExplorer, AuthButton, SaveToolButton, SuggestForm). `src/lib/match.ts` scores tools/pipelines for the assessment. `src/lib/firebase.ts` lazy-loads Firebase in two tiers: `getFirebaseAuth()` (every page, sign-in state only) and `getFirebase()` (adds App Check + Firestore, only for signed-in features). Everything no-ops when `PUBLIC_FIREBASE_*` env vars are absent. `src/lib/userData.ts` reads/writes the user's Firestore document.
+
+## Constraints to respect
+
+- **Strict CSP** is configured in `astro.config.mjs` (hash-based). Consequences:
+  - No inline `style` attributes — set positions, delays, bar widths via classes in `src/styles/`.
+  - The only hand-written inline script is `THEME_SCRIPT` in `src/lib/theme.mjs`; its hash is computed into the CSP, so it must stay self-contained.
+  - No third-party requests: logos are stored locally; any new external origin must be added to the CSP directives (and `connect-src` etc.) deliberately.
+- **Env vars:** only `PUBLIC_*` values reach the browser; the build throws if a `PUBLIC_` name looks like a secret (SECRET/PRIVATE/TOKEN/GEMINI/OPENAI/ANTHROPIC…). See `.env.example`.
+- `trailingSlash: 'always'` — internal links end in `/`.
+- Light (Refract) and dark (Dusk) looks; default is dark (Dusk) for everyone; the switch saves the visitor's choice; `?theme=light|dark` overrides. Without JS the page is dark. Motion lives in `src/styles/motion.css` / `src/scripts/ui.ts`, must degrade without JS and respect `prefers-reduced-motion`.
+- `/dashboard/` and `/suggest/` are excluded from the sitemap.
+- Firebase must stay on the free Spark plan; don't add features that need Gemini/Generative Language APIs, Cloud Functions, or billing. Firestore access is per-user-document only; suggestions are create-only and rate-limited in `firestore.rules`.
+- Automated discovery/weekly output lands as PRs for human review — scripts should write reviewable data files, not publish directly.
+
+## Shipping a change (required)
+
+`main` deploys straight to aitoolverse.ai, so the owner checks every site change on a Cloudflare preview first.
+
+1. Work on a branch, never on `main`. Use a short `feat/…` or `fix/…` name.
+2. Run `npm run validate`, `npx astro check` and `npx astro build` before pushing.
+3. Push the branch and open a PR.
+4. Give the owner the **PR number and link** and the **preview URL** together, in the reply and in the PR description: `https://<branch-slug>-aitoolverse.dileepkumarnie1.workers.dev/`. The slug is the branch name in lower case with `/` and other symbols turned into `-` (for example `feat/polish-analytics` becomes `https://feat-polish-analytics-aitoolverse.dileepkumarnie1.workers.dev/`). Link the exact pages the change touches.
+5. Say what to check on the preview, including phone width for anything visual.
+6. Merge only after the owner has checked the preview and says to merge.
+
+The scheduled discovery and health agents are the exception: they follow `docs/discovery-agent.md` and `docs/health-agent.md`, and their PRs are approved by comment.

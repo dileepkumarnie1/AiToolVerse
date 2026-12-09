@@ -1,15 +1,15 @@
 import { requestSignIn } from '../lib/auth';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import taxonomy from '../data/taxonomy.json';
-import ToolTile from './ToolTile';
+import ToolAvatar from './ToolAvatar';
 import SignInOptions from './SignInOptions';
 import ConfirmEmailNotice from './ConfirmEmailNotice';
-import PipelineTile from './PipelineTile';
 import ShareButton from './ShareButton';
 import { planPath } from '../lib/planLink';
 import { recommendPipelines, recommendTools, toolkitByCapability } from '../lib/match';
 import { cachedUserData, deleteMyData, loadUserData, onUserDataChange, toggleSavedTool, useAuthUser } from '../lib/userData';
 import removedTools from '../data/removed-tools.json';
+import { shortName } from '../lib/labels';
 import type { PipelineIndexEntry, Profile, ToolIndexEntry } from '../lib/types';
 
 const capLabel = new Map(taxonomy.capabilities.map((c) => [c.id, c.label]));
@@ -32,6 +32,59 @@ const previousVisit = (): string | null => {
     return null;
   }
 };
+
+type ToolLite = Pick<ToolIndexEntry, 'slug' | 'name' | 'logo' | 'capabilities'>;
+
+/** A small tile: logo and name, with what it is for underneath. The tool page has the details. */
+function ToolChip({ tool }: { tool: ToolLite }) {
+  return (
+    <a href={`/tools/${tool.slug}/`} className="card card-hover group flex items-center gap-3 p-3">
+      <ToolAvatar slug={tool.slug} name={tool.name} logo={tool.logo} />
+      <span className="min-w-0">
+        <span className="block truncate text-sm font-semibold text-(--text-strong) group-hover:underline">{shortName(tool.name)}</span>
+        <span className="block truncate text-xs muted">{label(tool.capabilities[0])}</span>
+      </span>
+    </a>
+  );
+}
+
+/** A proven path in one glance: the tools in order as logos, the title, and how long it takes. */
+function PathCard({ pipeline }: { pipeline: PipelineIndexEntry }) {
+  return (
+    <a href={`/pipelines/${pipeline.slug}/`} className="card card-hover group flex h-full flex-col gap-3 p-4">
+      <span className="flow" aria-hidden="true">
+        {pipeline.flow.map((t, i) => (
+          <span key={`${t.slug}-${i}`} className="contents">
+            {i > 0 && <span className="flow-link" />}
+            <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />
+          </span>
+        ))}
+      </span>
+      <span className="font-semibold leading-snug text-(--text-strong) group-hover:underline">{pipeline.title}</span>
+      <span className="mt-auto text-xs muted">
+        {pipeline.stepCount} steps · {pipeline.timeToResult}
+      </span>
+    </a>
+  );
+}
+
+function Section({ id, title, more, children }: { id: string; title: string; more?: { href: string; text: string }; children: ReactNode }) {
+  return (
+    <section className="mt-10" aria-labelledby={id}>
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 id={id} className="text-lg font-semibold tracking-tight text-(--text-strong)">{title}</h2>
+        {more && (
+          <a href={more.href} className="shrink-0 text-sm font-semibold text-(--accent-ink) hover:underline">
+            {more.text}
+          </a>
+        )}
+      </div>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+const chipGrid = 'grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 lg:grid-cols-3';
 
 export default function Dashboard() {
   const { ready, user, signInAvailable } = useAuthUser();
@@ -80,11 +133,15 @@ export default function Dashboard() {
 
   const plan = useMemo(() => {
     if (!tools || !profile) return null;
-    // Kept short on purpose: three picks and two pipelines first, the rest one click away.
+    // Logos, not paragraphs: six picks, three proven paths, then a short row per task without repeating the picks.
+    const picks = recommendTools(tools, profile, 6);
+    const shown = new Set(picks.map((t) => t.slug));
     return {
-      picks: recommendTools(tools, profile, 3),
-      pipelines: recommendPipelines(pipelines, profile, 2),
-      toolkit: toolkitByCapability(tools, profile, 4, 3),
+      picks,
+      pipelines: recommendPipelines(pipelines, profile, 3),
+      toolkit: toolkitByCapability(tools, profile, 4, 6)
+        .map((s) => ({ ...s, tools: s.tools.filter((t) => !shown.has(t.slug)).slice(0, 3) }))
+        .filter((s) => s.tools.length > 0),
     };
   }, [tools, pipelines, profile]);
 
@@ -98,7 +155,7 @@ export default function Dashboard() {
         .filter((t) => t.skillLevel !== 'advanced' && t.pricing !== 'paid')
         .sort((a, b) => (b.trend ?? 0) - (a.trend ?? 0) || b.popularity - a.popularity)
         .filter((t) => !seen.has(t.capabilities[0]) && seen.add(t.capabilities[0]))
-        .slice(0, 4);
+        .slice(0, 6);
     },
     [tools],
   );
@@ -122,7 +179,7 @@ export default function Dashboard() {
     return recommendTools(
       tools.filter((t) => t.addedAt > since),
       profile,
-      3,
+      4,
     );
   }, [tools, profile, since]);
 
@@ -143,29 +200,28 @@ export default function Dashboard() {
   const name = user?.displayName?.split(' ')[0];
 
   const savedSection = (
-    <section className="mt-14" aria-labelledby="saved">
-      <h2 id="saved" className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Saved tools</h2>
-      {savedTools.length === 0 && goneSaved.length === 0 && <p className="mt-3 text-sm muted">Tap “Save” on any tool page to keep it here.</p>}
+    <Section id="saved" title="Saved tools">
+      {savedTools.length === 0 && goneSaved.length === 0 && <p className="text-sm muted">Tap “Save” on any tool page to keep it here.</p>}
       {savedTools.length > 0 && (
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={chipGrid}>
           {savedTools.map((t) => (
-            <ToolTile key={t.slug} tool={t} capabilityLabel={label(t.capabilities[0])} />
+            <ToolChip key={t.slug} tool={t} />
           ))}
         </div>
       )}
       {goneSaved.length > 0 && (
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {goneSaved.map((g) => (
             <li key={g.slug} className="card flex flex-wrap items-center gap-x-4 gap-y-2 p-4 text-sm">
               <p className="min-w-0 flex-1">
-                <span className="font-semibold text-ink-900 dark:text-white">{g.name}</span> <span className="muted">is no longer listed.</span>
+                <span className="font-semibold text-(--text-strong)">{g.name}</span> <span className="muted">is no longer listed.</span>
               </p>
               {g.instead ? (
-                <a href={`/tools/${g.instead.slug}/`} className="font-semibold text-brand-700 hover:underline dark:text-brand-300">
+                <a href={`/tools/${g.instead.slug}/`} className="font-semibold text-(--accent-ink) hover:underline">
                   Try {g.instead.name}
                 </a>
               ) : (
-                <a href={`/best/${g.capability}/`} className="font-semibold text-brand-700 hover:underline dark:text-brand-300">
+                <a href={`/best/${g.capability}/`} className="font-semibold text-(--accent-ink) hover:underline">
                   See alternatives
                 </a>
               )}
@@ -184,13 +240,16 @@ export default function Dashboard() {
           ))}
         </ul>
       )}
-    </section>
+    </Section>
   );
 
+  // Account settings are needed rarely, so they stay folded away at the bottom.
   const dataSection = (
-    <section className="mt-16 border-t border-ink-200 pt-8 dark:border-white/10">
-      <h2 className="text-sm font-semibold text-ink-900 dark:text-white">Your data</h2>
-      <p className="mt-1 text-sm muted">We store only your answers, saved tools and pipeline progress{user ? ' in your account' : ' in this browser'}.</p>
+    <details className="group mt-14 border-t border-(--rule) pt-6">
+      <summary className="cursor-pointer list-none text-sm font-semibold text-(--text-strong) [&::-webkit-details-marker]:hidden">
+        Account and data <span className="font-normal muted group-open:hidden">(show)</span>
+      </summary>
+      <p className="mt-3 text-sm muted">We store only your answers, saved tools and pipeline progress{user ? ' in your account' : ' in this browser'}.</p>
       {user && <SignInOptions user={user} />}
       <button
         type="button"
@@ -207,67 +266,73 @@ export default function Dashboard() {
       >
         Delete my data{user ? ' and account' : ''}
       </button>
-    </section>
+    </details>
   );
 
   const progressSection = inProgress.length > 0 && (
-    <section className="mt-12" aria-labelledby="continue">
-      <h2 id="continue" className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Continue where you left off</h2>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <Section id="continue" title="Continue where you left off">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {inProgress.map(({ pipeline, done }) => (
           <li key={pipeline.slug}>
-            <a href={`/pipelines/${pipeline.slug}/`} className="card card-hover block p-5">
+            <a href={`/pipelines/${pipeline.slug}/`} className="card card-hover block p-4">
               <span className="block font-semibold text-(--text-strong)">{pipeline.title}</span>
               <span className="mt-3 flex gap-1" aria-hidden="true">
                 {Array.from({ length: pipeline.stepCount }, (_, i) => (
                   <span key={i} className={`h-1.5 flex-1 rounded-full ${i < done ? 'bg-ink-950 dark:bg-brand-300' : 'bg-(--rule-strong)'}`} />
                 ))}
               </span>
-              <span className="mt-2 block text-sm muted">
+              <span className="mt-2 block text-xs muted">
                 {done} of {pipeline.stepCount} steps done
               </span>
             </a>
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 
   if (!profile) {
     return (
       <div>
         {user && <ConfirmEmailNotice user={user} className="mb-6" />}
-        <div className="card p-8 sm:p-10">
+        <div className="card p-6 sm:p-8">
           <p className="eyebrow">Welcome{name ? `, ${name}` : ''}</p>
-          <h1 className="heading-lg mt-2">Let's build your personal AI toolkit</h1>
-          <p className="mt-2 max-w-xl muted">Answer five quick questions and we will recommend the tools and pipelines that fit your goals, skills and budget.</p>
+          <h1 className="heading-lg mt-2">Let's build your AI toolkit</h1>
+          <p className="mt-2 max-w-xl muted">Five quick questions, then the tools and step-by-step paths that fit you.</p>
           <a href="/start/" className="btn-primary mt-6">Start the assessment</a>
         </div>
         {progressSection}
         {(savedTools.length > 0 || goneSaved.length > 0) && savedSection}
-        <h2 className="mt-14 text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Popular right now</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {trending.map((t) => (
-            <ToolTile key={t.slug} tool={t} capabilityLabel={label(t.capabilities[0])} />
-          ))}
-        </div>
+        <Section id="popular" title="Popular right now" more={{ href: '/trending/', text: 'Trending →' }}>
+          <div className={chipGrid}>
+            {trending.map((t) => (
+              <ToolChip key={t.slug} tool={t} />
+            ))}
+          </div>
+        </Section>
         {(user || savedTools.length > 0) && dataSection}
       </div>
     );
   }
 
+  const taskLabels = profile.tasks.map((t) => taxonomy.tasks.find((x) => x.id === t)?.label).filter(Boolean);
+
   return (
     <div>
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
+        <div className="min-w-0">
           <p className="eyebrow">Your plan</p>
-          <h1 className="heading-lg mt-2">{name ? `${name}, here` : 'Here'} is your AI toolkit</h1>
-          <p className="mt-2 muted">
-            Based on: {profile.tasks.map((t) => taxonomy.tasks.find((x) => x.id === t)?.label).filter(Boolean).join(', ')}
-          </p>
+          <h1 className="heading-lg mt-2">{name ? `Hi ${name}, here's your toolkit` : 'Your AI toolkit'}</h1>
+          {taskLabels.length > 0 && (
+            <ul className="mt-3 flex flex-wrap gap-2" aria-label="Based on your tasks">
+              {taskLabels.map((t) => (
+                <li key={t} className="chip">{t}</li>
+              ))}
+            </ul>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
-          <ShareButton url={planPath(profile)} title="My AI toolkit on AIToolVerse" label="Share my plan" />
+          <ShareButton url={planPath(profile)} title="My AI toolkit on AIToolVerse" label="Share" />
           <a href="/start/" className="btn-secondary">Edit answers</a>
         </div>
       </div>
@@ -275,71 +340,64 @@ export default function Dashboard() {
       {user && <ConfirmEmailNotice user={user} className="mt-6" />}
 
       {signInAvailable && !user && (
-        <div className="card mt-6 flex flex-col items-start justify-between gap-3 border-brand-200 bg-brand-50/60 p-5 sm:flex-row sm:items-center dark:bg-brand-500/5">
-          <p className="text-sm text-ink-700 dark:text-ink-200">Your plan is saved in this browser only. Sign in to keep it across devices.</p>
+        <div className="card mt-6 flex flex-col items-start justify-between gap-3 p-4 sm:flex-row sm:items-center">
+          <p className="text-sm text-(--text)">Your plan is saved in this browser only. Sign in to keep it across devices.</p>
           <button type="button" className="btn-primary" onClick={() => requestSignIn().catch(() => {})}>Sign in</button>
         </div>
       )}
 
       {progressSection}
 
-      {newForYou.length > 0 && (
-        <section className="mt-12" aria-labelledby="new-for-you">
-          <h2 id="new-for-you" className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">New for your tasks</h2>
-          <p className="mt-1 text-sm muted">Added since your last visit.</p>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {newForYou.map((t) => (
-              <ToolTile key={t.slug} tool={t} capabilityLabel={label(t.capabilities[0])} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section className="mt-12" aria-labelledby="picks">
-        <h2 id="picks" className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Your top picks</h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <Section id="picks" title="Your top tools">
+        <div className={chipGrid}>
           {plan?.picks.map((t) => (
-            <ToolTile key={t.slug} tool={t} capabilityLabel={label(t.capabilities[0])} reason={`Matches: ${t.capabilities.slice(0, 2).map(label).join(' · ')}`} />
+            <ToolChip key={t.slug} tool={t} />
           ))}
         </div>
-      </section>
+      </Section>
 
       {plan && plan.pipelines.length > 0 && (
-        <section className="mt-14" aria-labelledby="paths">
-          <h2 id="paths" className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Pipelines for you</h2>
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <Section id="paths" title="Proven paths for you" more={{ href: '/pipelines/', text: 'All paths →' }}>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {plan.pipelines.map((p) => (
-              <PipelineTile key={p.slug} pipeline={p} />
+              <PathCard key={p.slug} pipeline={p} />
             ))}
           </div>
-        </section>
+        </Section>
       )}
 
-      <details className="group mt-14">
-        <summary className="cursor-pointer list-none text-xl font-semibold tracking-tight text-ink-900 dark:text-white [&::-webkit-details-marker]:hidden">
-          More tools for each of your tasks <span className="text-sm font-normal muted group-open:hidden">(show)</span>
-        </summary>
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {plan?.toolkit.map((s) => (
-            <div key={s.capability} className="card p-5">
-              <div className="flex items-baseline justify-between">
-                <h3 className="font-semibold text-ink-900 dark:text-white">{label(s.capability)}</h3>
-                <a href={`/best/${s.capability}/`} className="text-xs font-semibold text-brand-700 hover:underline dark:text-brand-300">More →</a>
-              </div>
-              <ul className="mt-3 divide-y divide-ink-100 dark:divide-white/5">
-                {s.tools.map((t) => (
-                  <li key={t.slug}>
-                    <a href={`/tools/${t.slug}/`} className="flex items-center justify-between gap-3 py-2.5 text-sm hover:text-brand-700 dark:hover:text-brand-300">
-                      <span className="font-medium">{t.name}</span>
-                      <span className="truncate text-xs muted">{t.tagline.slice(0, 60)}</span>
+      {newForYou.length > 0 && (
+        <Section id="new-for-you" title="New since your last visit">
+          <div className={chipGrid}>
+            {newForYou.map((t) => (
+              <ToolChip key={t.slug} tool={t} />
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {plan && plan.toolkit.length > 0 && (
+        <Section id="by-task" title="More for each task">
+          <ul className="card divide-y divide-(--rule)">
+            {plan.toolkit.map((s) => (
+              <li key={s.capability} className="flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
+                <span className="w-full text-sm font-semibold text-(--text-strong) sm:w-44 sm:shrink-0">{label(s.capability)}</span>
+                <span className="flex min-w-0 flex-1 flex-wrap gap-x-4 gap-y-2">
+                  {s.tools.map((t) => (
+                    <a key={t.slug} href={`/tools/${t.slug}/`} className="flex items-center gap-2 text-sm text-(--text) hover:text-(--text-strong) hover:underline">
+                      <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />
+                      {shortName(t.name)}
                     </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </details>
+                  ))}
+                </span>
+                <a href={`/best/${s.capability}/`} className="text-sm font-semibold text-(--accent-ink) hover:underline">
+                  See all
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
 
       {savedSection}
       {dataSection}
