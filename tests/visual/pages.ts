@@ -45,8 +45,9 @@ export const test = base.extend<{ problems: string[] }>({
     page.on('console', (msg) => {
       if (msg.type() !== 'error') return;
       const where = msg.location().url;
-      // Blocked outside requests (Google sign-in, Firebase) are expected here, not a site fault.
-      if ((where && !isLocal(where)) || /ERR_BLOCKED_BY_CLIENT|blockedbyclient|net::ERR_FAILED/i.test(msg.text())) return;
+      // Blocked outside requests (Google sign-in, Firebase) are expected here, not a site fault. "Failed to load
+      // resource" is skipped too: failed local files are caught below with their address (and a 404 page's own 404 is fine).
+      if ((where && !isLocal(where)) || /ERR_BLOCKED_BY_CLIENT|blockedbyclient|net::ERR_FAILED|^Failed to load resource/i.test(msg.text())) return;
       problems.push(`Console error: ${msg.text()}`);
     });
     page.on('requestfailed', (req) => {
