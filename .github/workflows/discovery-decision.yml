@@ -65,6 +65,11 @@ jobs:
           node-version: 24
           cache: npm
 
+      # The decision script reads the catalog schema (zod), so install before it runs.
+      - name: Install
+        if: steps.pr.outputs.ok == 'true'
+        run: npm ci
+
       - name: Read the decision
         id: decision
         if: steps.pr.outputs.ok == 'true'
@@ -82,7 +87,6 @@ jobs:
       - name: Check the data builds
         if: steps.decision.outputs.decision == 'apply'
         run: |
-          npm ci
           npm run validate
           npx astro build
 
