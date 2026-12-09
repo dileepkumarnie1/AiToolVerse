@@ -1,6 +1,160 @@
 {
  "checkedAt": "2026-12-09",
  "gone": [],
- "moved": [],
- "changed": []
+ "moved": [
+  {
+   "slug": "google-lens",
+   "name": "Google Lens",
+   "url": "https://lens.google/",
+   "popularity": 85,
+   "status": "moved",
+   "error": "",
+   "finalHost": "search.google",
+   "strikes": 2,
+   "lastOk": "2026-12-09",
+   "snippet": ""
+  },
+  {
+   "slug": "alexa-plus",
+   "name": "Alexa+",
+   "url": "https://www.alexa.com/",
+   "popularity": 80,
+   "status": "moved",
+   "error": "",
+   "finalHost": "alexa.amazon.com",
+   "strikes": 2,
+   "lastOk": "2026-12-09",
+   "snippet": ""
+  },
+  {
+   "slug": "fellou",
+   "name": "Fellou",
+   "url": "https://fellou.ai/",
+   "popularity": 56,
+   "status": "moved",
+   "error": "",
+   "finalHost": "eazo.ai",
+   "strikes": 2,
+   "lastOk": "2026-12-09",
+   "snippet": ""
+  },
+  {
+   "slug": "layla-ai",
+   "name": "Layla AI",
+   "url": "https://justasklayla.com/",
+   "popularity": 50,
+   "status": "moved",
+   "error": "",
+   "finalHost": "layla.ai",
+   "strikes": 2,
+   "lastOk": "2026-12-09",
+   "snippet": ""
+  },
+  {
+   "slug": "playground-v2",
+   "name": "Playground v2",
+   "url": "https://playground.com/",
+   "popularity": 50,
+   "status": "moved",
+   "error": "",
+   "finalHost": "playgroundai.com",
+   "strikes": 2,
+   "lastOk": "2026-12-09",
+   "snippet": ""
+  },
+  {
+   "slug": "transifex",
+   "name": "Transifex",
+   "url": "https://www.transifex.com/",
+   "popularity": 50,
+   "status": "moved",
+   "error": "",
+   "finalHost": "xtm.ai",
+   "strikes": 2,
+   "lastOk": "2026-12-09",
+   "snippet": ""
+  }
+ ],
+ "changed": [
+  {
+   "slug": "lunarcrush",
+   "name": "LunarCrush",
+   "url": "https://lunarcrush.com/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "lunarcrush.com",
+   "strikes": 0,
+   "lastOk": "2026-12-09",
+   "snippet": "",
+   "before": {
+    "title": "LunarCrush · Live Crypto Prices and Social Data",
+    "description": "Cryptocurrencies social sentiment: top coins by market cap, social conversation led by Bitcoin (BTC) at 43.24% in the last 24h."
+   },
+   "after": {
+    "title": "LunarCrush · Live Crypto Prices and Social Data",
+    "description": "Cryptocurrencies social sentiment: top coins by market cap, social conversation led by Bitcoin (BTC) at 43.28% in the last 24h."
+   }
+  },
+  {
+   "slug": "photoai",
+   "name": "Photo AI",
+   "url": "https://photoai.com/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "photoai.com",
+   "strikes": 0,
+   "lastOk": "2026-12-09",
+   "snippet": "",
+   "before": {
+    "title": "AI Video Generator & Image Generator by Photo AI",
+    "description": "Generate photorealistic images and videos of people with AI. Take stunning photos of people with the first AI Photographer! Generate photo and video content ..."
+   },
+   "after": {
+    "title": "Photo AI: AI photos and videos of you, every top model in one place",
+    "description": "Upload a few selfies and create AI photos and videos of yourself with Seedance 2.5, GPT Image 2.6, Nano Banana 2 and 170+ photo packs."
+   }
+  },
+  {
+   "slug": "photoroom",
+   "name": "Photoroom",
+   "url": "https://www.photoroom.com/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.photoroom.com",
+   "strikes": 0,
+   "lastOk": "2026-12-09",
+   "snippet": "",
+   "before": {
+    "title": "The Full AI Visual Editor for E‑commerce | Photoroom",
+    "description": "Photoroom turns your product photos into listing images and videos that help you sell, from product page videos to video ads."
+   },
+   "after": {
+    "title": "The AI Photo and Video Editor for E‑commerce | Photoroom",
+    "description": "Photoroom turns your product photos into listing images and videos that help you sell, from product page videos to video ads."
+   }
+  },
+  {
+   "slug": "viggle-ai",
+   "name": "Viggle AI",
+   "url": "https://viggle.ai/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "viggle.ai",
+   "strikes": 0,
+   "lastOk": "2026-12-09",
+   "snippet": "",
+   "before": {
+    "title": "Viggle | Turn your imagination into 3D motion",
+    "description": "The Spatial GenAI platform behind PINOC, Meme Maker, Viggle Games and the Viggle API — create and control motion in any scene."
+   },
+   "after": {
+    "title": "Viggle | Star in Iconic Moments. Get Attention.",
+    "description": "Put yourself or your characters into any video. Remix 10,000+ iconic moments or your own clips with Viggle Mix and Viggle Remake."
+   }
+  }
+ ]
 }

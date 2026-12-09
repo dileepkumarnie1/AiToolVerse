@@ -471,7 +471,7 @@
   },
   "google-lens": {
    "status": "moved",
-   "strikes": 1,
+   "strikes": 2,
    "finalHost": "search.google",
    "title": "Lens",
    "description": "Explore new ways to search. Download the Google app to experience Lens, AR, Search Labs, voice search, and more.",
@@ -597,7 +597,7 @@
   },
   "alexa-plus": {
    "status": "moved",
-   "strikes": 1,
+   "strikes": 2,
    "finalHost": "alexa.amazon.com",
    "title": "Alexa",
    "description": "Dive deep into topics, draft messages, create images, build travel itineraries, and plan meals for the week.",
@@ -2739,7 +2739,7 @@
   },
   "fellou": {
    "status": "moved",
-   "strikes": 1,
+   "strikes": 2,
    "finalHost": "eazo.ai",
    "title": "Make Your Ideas Playable with AI | Eazo",
    "description": "Turn any idea into something people can play, use, and share. Create games, tools, stories, and interactive experiences with AI—no coding required.",
@@ -5898,7 +5898,7 @@
   },
   "layla-ai": {
    "status": "moved",
-   "strikes": 1,
+   "strikes": 2,
    "finalHost": "layla.ai",
    "title": "Meet Layla: AI Trip Planner 2026 | Trusted by Millions",
    "description": "The world's best AI travel planner 4.9★ . Get tailored itineraries & epic road trips. From chat to checkout.",
@@ -6144,8 +6144,8 @@
    "strikes": 0,
    "finalHost": "lunarcrush.com",
    "title": "LunarCrush · Live Crypto Prices and Social Data",
-   "description": "Cryptocurrencies social sentiment: top coins by market cap, social conversation led by Bitcoin (BTC) at 43.24% in the last 24h.",
-   "fp": "ba8e443cb987",
+   "description": "Cryptocurrencies social sentiment: top coins by market cap, social conversation led by Bitcoin (BTC) at 43.28% in the last 24h.",
+   "fp": "05d7a1643dce",
    "lastOk": "2026-12-09"
   },
   "maestra": {
@@ -6890,9 +6890,9 @@
    "status": "ok",
    "strikes": 0,
    "finalHost": "photoai.com",
-   "title": "AI Video Generator & Image Generator by Photo AI",
-   "description": "Generate photorealistic images and videos of people with AI. Take stunning photos of people with the first AI Photographer! Generate photo and video content ...",
-   "fp": "fe29acfef48c",
+   "title": "Photo AI: AI photos and videos of you, every top model in one place",
+   "description": "Upload a few selfies and create AI photos and videos of yourself with Seedance 2.5, GPT Image 2.6, Nano Banana 2 and 170+ photo packs.",
+   "fp": "4c1a56b925a4",
    "lastOk": "2026-12-09"
   },
   "photoprism": {
@@ -6908,9 +6908,9 @@
    "status": "ok",
    "strikes": 0,
    "finalHost": "www.photoroom.com",
-   "title": "The Full AI Visual Editor for E‑commerce | Photoroom",
+   "title": "The AI Photo and Video Editor for E‑commerce | Photoroom",
    "description": "Photoroom turns your product photos into listing images and videos that help you sell, from product page videos to video ads.",
-   "fp": "fde1fbcb0258",
+   "fp": "b258c1423c67",
    "lastOk": "2026-12-09"
   },
   "phrase": {
@@ -7068,7 +7068,7 @@
   },
   "playground-v2": {
    "status": "moved",
-   "strikes": 1,
+   "strikes": 2,
    "finalHost": "playgroundai.com",
    "title": "Free AI Design Tool: Logos, T-Shirts, Social Media - Playground",
    "description": "Create custom designs and graphics with Playground",
@@ -8508,7 +8508,7 @@
   },
   "transifex": {
    "status": "moved",
-   "strikes": 1,
+   "strikes": 2,
    "finalHost": "xtm.ai",
    "title": "XTM Transifex | AI-Powered TMS for Software and Website Localization",
    "description": "XTM Transifex is XTM’s AI-powered TMS for continuous software and website localization: repository sync, AI translation scored with TQI, live previews and over-the-air delivery.",
@@ -8753,9 +8753,9 @@
    "status": "ok",
    "strikes": 0,
    "finalHost": "viggle.ai",
-   "title": "Viggle | Turn your imagination into 3D motion",
-   "description": "The Spatial GenAI platform behind PINOC, Meme Maker, Viggle Games and the Viggle API — create and control motion in any scene.",
-   "fp": "685fda8f452b",
+   "title": "Viggle | Star in Iconic Moments. Get Attention.",
+   "description": "Put yourself or your characters into any video. Remix 10,000+ iconic moments or your own clips with Viggle Mix and Viggle Remake.",
+   "fp": "031d593033b9",
    "lastOk": "2026-12-09"
   },
   "vimcal": {
