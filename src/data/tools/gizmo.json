@@ -1,0 +1,27 @@
+{
+  "slug": "gizmo",
+  "name": "Gizmo",
+  "url": "https://gizmo.ai/",
+  "tagline": "A study app that turns notes, PDFs, slides and YouTube videos into flashcards and quizzes with spaced repetition.",
+  "about": "Gizmo makes flashcards and quizzes from your own material, including PDFs, PowerPoint files, YouTube videos and notes, and can import Quizlet sets. It schedules reviews with spaced repetition on the web and in its mobile app.",
+  "pros": [
+    "Makes flashcards from PDFs, slides and YouTube videos.",
+    "Imports existing Quizlet sets.",
+    "Spaced repetition brings back the cards you miss."
+  ],
+  "cons": [
+    "Unlimited use needs the paid plan.",
+    "Limited offline use, per reviews."
+  ],
+  "capabilities": [
+    "study-tools",
+    "education-tutor"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-09",
+  "reviewedAt": "2026-12-09",
+  "source": "research"
+}

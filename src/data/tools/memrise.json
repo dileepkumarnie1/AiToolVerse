@@ -1,0 +1,27 @@
+{
+  "slug": "memrise",
+  "name": "Memrise",
+  "url": "https://www.memrise.com/",
+  "tagline": "A language-learning app built on short videos of native speakers, with an AI chat partner for practice.",
+  "about": "Memrise teaches words and phrases through clips of native speakers, then has you recall and repeat them, recording yourself to compare pronunciation. It also offers practice conversations with an AI partner, with full courses for around 30 major languages.",
+  "pros": [
+    "Thousands of short clips of real native speakers.",
+    "Record yourself and compare with the native speaker.",
+    "AI chat partner for low-pressure conversation practice."
+  ],
+  "cons": [
+    "AI conversation practice is limited on the free plan.",
+    "Less open conversation than dedicated speaking apps like Speak or Praktika."
+  ],
+  "capabilities": [
+    "language-learning",
+    "education-tutor"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-09",
+  "reviewedAt": "2026-12-09",
+  "source": "research"
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "audiopen",
+  "name": "AudioPen",
+  "url": "https://audiopen.ai/",
+  "tagline": "A voice-note app that turns what you say into clear, rewritten text in the style and length you choose.",
+  "about": "AudioPen transcribes your voice notes and rewrites them to a chosen level, length and writing style, keeping the original transcript alongside. You can speak in one language and get text in another, and use it as voice typing on phone and desktop.",
+  "pros": [
+    "Rewrites rambling speech into tidy text, with custom styles from a writing sample.",
+    "Apps for iPhone, Android, Mac, Windows, web and Chrome.",
+    "Speak in one language and write in another.",
+    "Audio is deleted from its servers within 48 hours."
+  ],
+  "cons": [
+    "Free recordings are capped at three minutes.",
+    "Not for meetings: it does not join calls or tell speakers apart.",
+    "Rewritten output can change details, so check important facts."
+  ],
+  "capabilities": [
+    "transcription",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-09",
+  "reviewedAt": "2026-12-09",
+  "source": "research"
+}
