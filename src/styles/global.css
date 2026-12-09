@@ -220,7 +220,7 @@
 }
 
 @utility card {
-  @apply rounded-none border-4 border-(--rule) bg-(--paper-2) shadow-(--card-shadow);
+  @apply rounded-xl border border-(--rule) bg-(--paper-2) shadow-(--card-shadow);
 }
 
 @utility card-hover {
