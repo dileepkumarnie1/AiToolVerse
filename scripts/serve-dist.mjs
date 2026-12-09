@@ -47,5 +47,5 @@ createServer(async (req, res) => {
   const file = await fileFor(path);
   const status = file ? 200 : 404;
   const body = await readFile(file ?? join(root, '404.html')).catch(() => 'Not found');
-  res.writeHead(status, { 'content-type': types[extname(file ?? '.html')] ?? 'application/octet-stream' }).end(body);
+  res.writeHead(status, { 'content-type': types[file ? extname(file) : '.html'] ?? 'application/octet-stream' }).end(body);
 }).listen(port, '127.0.0.1', () => console.log(`Serving ${root} on http://127.0.0.1:${port}`));
