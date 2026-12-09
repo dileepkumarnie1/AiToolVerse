@@ -143,7 +143,9 @@ for (const it of chosen.filter((i) => i.action === 'update')) {
     continue;
   }
   changes.set(it.slug, Object.keys(it.patch).filter((k) => JSON.stringify(before[k]) !== JSON.stringify(it.patch[k])).map((k) => ({ field: k, from: before[k], to: next.data[k] })));
-  if (hostOf(next.data.url) !== hostOf(before.url)) refreshLogos.push(it.slug);
+  // Fetch the logo again only for a renamed product. A product that moved to its owner's site keeps its own
+  // icon: fetching from the new address would bring the owner's logo (Transifex at xtm.ai, Lens at search.google).
+  if (next.data.name !== before.name && hostOf(next.data.url) !== hostOf(before.url)) refreshLogos.push(it.slug);
   updated.push(next.data);
 }
 // Nothing is written until every update has passed, so a failed run leaves the files as they were.
