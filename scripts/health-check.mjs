@@ -45,7 +45,18 @@ const ignored = existsSync(IGNORE_FILE) ? JSON.parse(readFileSync(IGNORE_FILE, '
 const fingerprint = (r) => createHash('sha1').update(`${r.title}\n${r.description}`.toLowerCase()).digest('hex').slice(0, 12);
 // Moved = lands on a different brand. The same name on another ending (kayak.com -> kayak.co.in for a
 // visitor abroad, factory.ai -> factory.com) is not a move.
-const moved = (tool, r) => r.finalHost && brandOf(r.finalHost) !== brandOf(new URL(tool.url).host);
+// Not moves either: a product page moving under its parent's site keeps its name in the address
+// (alexa.com -> alexa.amazon.com), and companies that own their ending move between their own sites
+// (lens.google -> search.google).
+const OWN_ENDINGS = new Set(['google', 'amazon', 'apple', 'microsoft', 'youtube', 'meta', 'aws', 'azure']);
+const ending = (host) => host.toLowerCase().split('.').at(-1);
+const moved = (tool, r) => {
+  if (!r.finalHost) return false;
+  const from = new URL(tool.url).host;
+  const brand = brandOf(from);
+  if (brandOf(r.finalHost) === brand || r.finalHost.toLowerCase().split('.').includes(brand)) return false;
+  return !(OWN_ENDINGS.has(ending(from)) && ending(from) === ending(r.finalHost));
+};
 
 console.log(`Checking ${tools.length} tools...`);
 let results = await pool(tools, 10, (t) => readSite(t.url));
