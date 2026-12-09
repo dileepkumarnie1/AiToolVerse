@@ -29,9 +29,13 @@ const PRODUCTHUNT_TOKEN = process.env.PRODUCTHUNT_TOKEN || '';
 const SUMMARY_FILE = process.env.DISCOVERY_SUMMARY_FILE || join(tmpdir(), 'discovery-summary.md');
 const SLUGS_FILE = process.env.DISCOVERY_SLUGS_FILE || join(tmpdir(), 'discovery-slugs.txt');
 const REPORT_FILE = process.env.DISCOVERY_REPORT_FILE || join(tmpdir(), 'discovery-report.md');
-// Where the Cloudflare preview of the discovery branch serves pages (branch discovery/new-tools).
-const PREVIEW = process.env.DISCOVERY_PREVIEW_URL || 'https://discovery-new-tools-aitoolverse.dileepkumarnie1.workers.dev';
 const today = new Date().toISOString().slice(0, 10);
+// Where the Cloudflare preview of the discovery branch serves pages. Cloudflare names a preview after
+// its branch with every character other than a-z and 0-9 turned into "-": the API workflow pushes
+// discovery/new-tools, the scheduled agent pushes claude/discovery-<date>.
+const BRANCH = process.env.DISCOVERY_BRANCH || (process.env.DISCOVERY_ANSWERS ? `claude/discovery-${today}` : 'discovery/new-tools');
+const PREVIEW = process.env.DISCOVERY_PREVIEW_URL
+  || `https://${BRANCH.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-aitoolverse.dileepkumarnie1.workers.dev`;
 
 const SKIP_HOSTS = [
   'github.com', 'gitlab.com', 'youtube.com', 'youtu.be', 'x.com', 'twitter.com', 'medium.com', 'substack.com',
