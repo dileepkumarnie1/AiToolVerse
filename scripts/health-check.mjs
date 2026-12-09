@@ -3,9 +3,11 @@
  * Weekly catalog health check (layer 1: plain code, no AI). Visits every listed tool's own site and compares it
  * with last week's visit, to find tools that have gone, moved or changed.
  *
- *   node scripts/health-check.mjs [--only=slug-a,slug-b] [--report=report.md] [--flagged=flagged.json]
+ *   node scripts/health-check.mjs [--only=slug-a,slug-b] [--report=report.md] [--flagged=data/health-flagged.json]
  *
- * State lives in data/site-health.json (committed by the weekly workflow, not part of the site build).
+ * State lives in data/site-health.json and the flagged list in data/health-flagged.json, both committed by the
+ * weekly workflow (not part of the site build). The scheduled Claude agent reviews the flagged list
+ * (docs/health-agent.md) and scripts/health-apply.mjs turns its review into a pull request.
  *
  * Findings:
  * - gone:     parked or "for sale" page, a shutdown notice, or down two weeks running
@@ -24,8 +26,11 @@ import { brandOf, pool, readSite } from './lib/site.mjs';
 const arg = (name, fallback) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=').slice(1).join('=') ?? fallback;
 const only = new Set(arg('only', '').split(',').filter(Boolean));
 const reportFile = arg('report', process.env.HEALTH_REPORT_FILE || 'health-report.md');
-const flaggedFile = arg('flagged', process.env.HEALTH_FLAGGED_FILE || 'health-flagged.json');
+const flaggedFile = arg('flagged', process.env.HEALTH_FLAGGED_FILE || 'data/health-flagged.json');
 const STATE_FILE = 'data/site-health.json';
+// Tools the owner or the review kept despite a flag (scripts/health-apply.mjs): not reported as gone or moved
+// again until the date given, so a site that redirects to its parent company isn't raised every week.
+const IGNORE_FILE = 'data/health-ignore.json';
 const today = new Date().toISOString().slice(0, 10);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -36,6 +41,7 @@ const tools = readdirSync('src/data/tools')
 
 const previous = existsSync(STATE_FILE) ? JSON.parse(readFileSync(STATE_FILE, 'utf8')) : { checkedAt: null, tools: {} };
 const firstRun = !previous.checkedAt;
+const ignored = existsSync(IGNORE_FILE) ? JSON.parse(readFileSync(IGNORE_FILE, 'utf8')) : {};
 const fingerprint = (r) => createHash('sha1').update(`${r.title}\n${r.description}`.toLowerCase()).digest('hex').slice(0, 12);
 // Moved = lands on a different brand. The same name on another ending (kayak.com -> kayak.co.in for a
 // visitor abroad, factory.ai -> factory.com) is not a move.
@@ -81,6 +87,7 @@ tools.forEach((t, i) => {
   const snippet = r.status === 'ok' ? '' : r.text.slice(0, 220);
   const item = { slug: t.slug, name: t.name, url: t.url, popularity: t.popularity, status: entry.status, error: r.error, finalHost: r.finalHost, strikes, lastOk: entry.lastOk, snippet };
   if (r.status === 'blocked') found.blocked.push(item);
+  else if (problem && ignored[t.slug] >= today) return;
   else if (r.status === 'parked' || r.status === 'shutdown' || (r.status === 'down' && strikes >= 2)) found.gone.push(item);
   else if (isMoved && strikes >= 2) found.moved.push(item);
   else if (problem) found.watching.push(item);

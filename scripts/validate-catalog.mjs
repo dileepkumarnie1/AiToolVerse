@@ -88,6 +88,20 @@ for (const p of pipelines) {
   }
 }
 
+// src/data/removed-tools.json: tools taken off the catalog by the weekly health check (scripts/health-apply.mjs).
+// Dashboards use it to explain saved tools that are gone, so a replacement must still be listed.
+const REMOVED_FILE = join(ROOT, 'src/data/removed-tools.json');
+const removed = existsSync(REMOVED_FILE) ? JSON.parse(readFileSync(REMOVED_FILE, 'utf8')) : {};
+const capabilityIds = new Set(TAXONOMY.capabilities.map((c) => c.id));
+for (const [slug, note] of Object.entries(removed)) {
+  const where = `removed-tools.json "${slug}"`;
+  if (slugs.has(slug)) errors.push(`${where}: still listed in src/data/tools`);
+  if (typeof note.name !== 'string' || !note.name || /[<>]/.test(note.name)) errors.push(`${where}: needs a plain "name"`);
+  if (note.replacement !== null && !slugs.has(note.replacement)) errors.push(`${where}: replacement "${note.replacement}" is not a listed tool`);
+  if (!capabilityIds.has(note.capability)) errors.push(`${where}: unknown capability "${note.capability}"`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(note.removedAt ?? '')) errors.push(`${where}: "removedAt" must be a date`);
+}
+
 const issues = existsSync(WEEKLY_DIR) ? readdirSync(WEEKLY_DIR).filter((f) => f.endsWith('.json')) : [];
 for (const file of issues) {
   const parsed = weeklySchema.safeParse(JSON.parse(readFileSync(join(WEEKLY_DIR, file), 'utf8')));
@@ -96,7 +110,8 @@ for (const file of issues) {
     continue;
   }
   if (`${parsed.data.slug}.json` !== file) errors.push(`weekly ${file}: slug must match file name`);
-  for (const t of parsed.data.tools) if (!slugs.has(t)) errors.push(`weekly ${file}: unknown tool "${t}"`);
+  // Past issues keep naming tools that were removed later; the issue page simply leaves them out.
+  for (const t of parsed.data.tools) if (!slugs.has(t) && !removed[t]) errors.push(`weekly ${file}: unknown tool "${t}"`);
 }
 
 const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');

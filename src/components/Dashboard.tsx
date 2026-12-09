@@ -8,11 +8,16 @@ import PipelineTile from './PipelineTile';
 import ShareButton from './ShareButton';
 import { planPath } from '../lib/planLink';
 import { recommendPipelines, recommendTools, toolkitByCapability } from '../lib/match';
-import { cachedUserData, deleteMyData, loadUserData, onUserDataChange, useAuthUser } from '../lib/userData';
+import { cachedUserData, deleteMyData, loadUserData, onUserDataChange, toggleSavedTool, useAuthUser } from '../lib/userData';
+import removedTools from '../data/removed-tools.json';
 import type { PipelineIndexEntry, Profile, ToolIndexEntry } from '../lib/types';
 
 const capLabel = new Map(taxonomy.capabilities.map((c) => [c.id, c.label]));
 const label = (id: string) => capLabel.get(id) ?? id;
+
+// Tools taken off the catalog by the weekly health check, so a saved copy can say where to go instead.
+type RemovedNote = { name: string; replacement: string | null; capability: string };
+const removedNotes = removedTools as Record<string, RemovedNote>;
 
 // "New for your tasks" lists tools added since the visit before today. The dates live in this browser only.
 const SEEN_KEY = 'atv_dashboard_seen_v1';
@@ -122,6 +127,15 @@ export default function Dashboard() {
   }, [tools, profile, since]);
 
   const savedTools = useMemo(() => (tools ? saved.map((s) => tools.find((t) => t.slug === s)).filter((t) => t !== undefined) : []), [tools, saved]);
+  const goneSaved = useMemo(
+    () =>
+      tools
+        ? saved
+            .filter((s) => removedNotes[s] && !tools.some((t) => t.slug === s))
+            .map((s) => ({ slug: s, ...removedNotes[s], instead: tools.find((t) => t.slug === removedNotes[s].replacement) }))
+        : [],
+    [tools, saved],
+  );
 
   if (error) return <p className="card p-6 text-rose-600">{error}</p>;
   if (!loaded || !tools) return <div className="h-64 animate-pulse rounded-2xl bg-ink-100 dark:bg-white/5" aria-label="Loading" />;
@@ -131,14 +145,44 @@ export default function Dashboard() {
   const savedSection = (
     <section className="mt-14" aria-labelledby="saved">
       <h2 id="saved" className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Saved tools</h2>
-      {savedTools.length === 0 ? (
-        <p className="mt-3 text-sm muted">Tap “Save” on any tool page to keep it here.</p>
-      ) : (
+      {savedTools.length === 0 && goneSaved.length === 0 && <p className="mt-3 text-sm muted">Tap “Save” on any tool page to keep it here.</p>}
+      {savedTools.length > 0 && (
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {savedTools.map((t) => (
             <ToolTile key={t.slug} tool={t} capabilityLabel={label(t.capabilities[0])} />
           ))}
         </div>
+      )}
+      {goneSaved.length > 0 && (
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+          {goneSaved.map((g) => (
+            <li key={g.slug} className="card flex flex-wrap items-center gap-x-4 gap-y-2 p-4 text-sm">
+              <p className="min-w-0 flex-1">
+                <span className="font-semibold text-ink-900 dark:text-white">{g.name}</span> <span className="muted">is no longer listed.</span>
+              </p>
+              {g.instead ? (
+                <a href={`/tools/${g.instead.slug}/`} className="font-semibold text-brand-700 hover:underline dark:text-brand-300">
+                  Try {g.instead.name}
+                </a>
+              ) : (
+                <a href={`/best/${g.capability}/`} className="font-semibold text-brand-700 hover:underline dark:text-brand-300">
+                  See alternatives
+                </a>
+              )}
+              <button
+                type="button"
+                className="muted hover:underline"
+                onClick={() =>
+                  toggleSavedTool(g.slug)
+                    .then(() => setSaved((list) => list.filter((s) => s !== g.slug)))
+                    .catch(() => setError('Could not update your saved tools. Please try again.'))
+                }
+              >
+                Remove
+              </button>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );
@@ -200,7 +244,7 @@ export default function Dashboard() {
           <a href="/start/" className="btn-primary mt-6">Start the assessment</a>
         </div>
         {progressSection}
-        {savedTools.length > 0 && savedSection}
+        {(savedTools.length > 0 || goneSaved.length > 0) && savedSection}
         <h2 className="mt-14 text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Popular right now</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {trending.map((t) => (

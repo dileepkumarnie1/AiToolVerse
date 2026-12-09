@@ -1,0 +1,127 @@
+name: Health review pull request
+
+# On Mondays the scheduled Claude agent (docs/health-agent.md) checks the tools the weekly health check flagged and
+# pushes its findings to a claude/health-<date> branch as one file, data/health-review.json. This workflow makes
+# the catalog changes from that file itself (scripts/health-apply.mjs, on the latest main), so the agent edits
+# nothing in the catalog directly, then opens the pull request and emails the owner. Decisions on the pull
+# request are handled by health-decision.yml. When every flag was a false alarm there is nothing to decide:
+# the kept tools are recorded on main (data/health-ignore.json) and the branch is deleted.
+on:
+  push:
+    branches:
+      - 'claude/health-*'
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: health-pr-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  open:
+    # Runs for the agent's push only; this workflow's own push (made with the workflow token) doesn't trigger it.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - name: Check the branch name
+        run: |
+          if ! [[ "$BRANCH" =~ ^claude/health-[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo "::error::Unexpected branch name $BRANCH"; exit 1; fi
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check it changes only the review file
+        run: |
+          git fetch --quiet origin main
+          others=$(git diff --name-only origin/main...HEAD | grep -Fxv 'data/health-review.json' || true)
+          if [ -n "$others" ]; then echo "::error::The agent may only change data/health-review.json; the branch also changes: $others"; exit 1; fi
+          cp data/health-review.json "$RUNNER_TEMP/review.json"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      # Start again from the latest main and let the script make every change from the review file.
+      - name: Apply the review
+        id: apply
+        run: |
+          git checkout -q -B work origin/main
+          mkdir -p data
+          cp "$RUNNER_TEMP/review.json" data/health-review.json
+          node scripts/health-apply.mjs data/health-review.json --summary="$RUNNER_TEMP/body.md" --logos="$RUNNER_TEMP/logos.txt"
+          if [ -s "$RUNNER_TEMP/logos.txt" ]; then node scripts/fetch-logos.mjs --only="$(cat "$RUNNER_TEMP/logos.txt")" || true; fi
+          npm run validate
+
+      - name: Nothing to decide, so record the kept tools on main
+        if: steps.apply.outputs.actionable == '0'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [ -f data/health-ignore.json ]; then
+            git add data/health-ignore.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Catalog health: record false alarms from the ${BRANCH#claude/health-} review [skip ci]"
+              for attempt in 1 2 3; do git pull --rebase --quiet origin main && git push --quiet origin HEAD:main && break; sleep 10; done
+            fi
+          fi
+          git push --quiet origin --delete "$BRANCH"
+
+      - name: Open the pull request
+        id: pr
+        if: steps.apply.outputs.actionable != '0'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A src/data public data/health-review.json
+          [ -f data/health-ignore.json ] && git add data/health-ignore.json
+          git commit -q -m "Catalog health review ${BRANCH#claude/health-}" -m "Made by scripts/health-apply.mjs from data/health-review.json."
+          git push --quiet --force origin "HEAD:$BRANCH"
+          gh label create health --color 0e8a16 --description 'Weekly catalog health review' 2>/dev/null || true
+          existing=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url // empty')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --body-file "$RUNNER_TEMP/body.md" >/dev/null
+            url=$existing
+          else
+            url=$(gh pr create --head "$BRANCH" --base main --title 'Catalog health: changes for review' --body-file "$RUNNER_TEMP/body.md" --label health)
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          echo "number=${url##*/}" >> "$GITHUB_OUTPUT"
+
+      - name: Email the reviewer
+        continue-on-error: true
+        env:
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          ACTIONABLE: ${{ steps.apply.outputs.actionable }}
+        run: |
+          sed -e 's#</\?details>##; s#<summary>\(.*\)</summary>#\1#' "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/email.md"
+          if [ "$ACTIONABLE" = "0" ]; then
+            NOTIFY_KIND=report scripts/notify-review.sh "AIToolVerse: catalog health review, nothing to change" "$RUNNER_TEMP/email.md" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          else
+            scripts/notify-review.sh "AIToolVerse: catalog changes ready for review (#${{ steps.pr.outputs.number }})" "$RUNNER_TEMP/email.md" "${{ steps.pr.outputs.url }}"
+          fi
+
+      - name: Email if the review couldn't be applied
+        if: failure()
+        continue-on-error: true
+        env:
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          NOTIFY_KIND: report
+        run: |
+          printf 'The scheduled health agent pushed %s, but its review could not be applied, so no pull request was opened.\n' "$BRANCH" > "$RUNNER_TEMP/fail.md"
+          scripts/notify-review.sh "AIToolVerse: health review needs attention" "$RUNNER_TEMP/fail.md" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
