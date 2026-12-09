@@ -85,6 +85,7 @@ jobs:
         run: gh pr comment "$PR" --body-file "$RUNNER_TEMP/result.md"
 
       - name: Check the data builds
+        id: build
         if: steps.decision.outputs.decision == 'apply'
         run: |
           npm run validate
@@ -100,10 +101,19 @@ jobs:
             git commit -m "Discovery: apply the owner's decision"
             git push origin "HEAD:${{ steps.pr.outputs.branch }}"
           fi
-          gh pr merge "$PR" --squash --delete-branch
+          # Merge on GitHub only: --delete-branch would also try to switch this shallow checkout to main.
+          gh pr merge "$PR" --squash
+          gh api -X DELETE "repos/$GH_REPO/git/refs/heads/${{ steps.pr.outputs.branch }}" || true
           gh pr comment "$PR" --body "$(cat "$RUNNER_TEMP/result.md") Merged; Cloudflare deploys the site from \`main\` in a few minutes."
 
       - name: Report a failed check
         if: failure() && steps.decision.outputs.decision == 'apply'
+        env:
+          BUILD: ${{ steps.build.outcome }}
         run: |
-          gh pr comment "$PR" --body "Not published: the data failed validation or the site did not build. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "$BUILD" = "failure" ]; then why='the data failed validation or the site did not build'; else why='publishing failed'; fi
+          if [ "$(gh pr view "$PR" --json state -q .state)" = "MERGED" ]; then
+            gh pr comment "$PR" --body "Published and merged, but a clean-up step failed afterwards. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          else
+            gh pr comment "$PR" --body "Not published: $why. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
