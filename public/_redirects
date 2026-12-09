@@ -344,8 +344,8 @@
 /tools/pika-labs/                       /tools/pika/                                  301
 /tools/play-ht                          /best/music-generation/                       301
 /tools/play-ht/                         /best/music-generation/                       301
-/tools/playground-v2-5                  /tools/playground-v2/                         301
-/tools/playground-v2-5/                 /tools/playground-v2/                         301
+/tools/playground-v2-5                  /tools/playground-ai/                         301
+/tools/playground-v2-5/                 /tools/playground-ai/                         301
 /tools/poe-by-quora                     /tools/poe/                                   301
 /tools/poe-by-quora/                    /tools/poe/                                   301
 /tools/polymer-search                   /tools/polymer/                               301
@@ -697,6 +697,25 @@
 # Removed in the batch 6 re-check (shutting down)
 /tools/zappy                            /best/screen-recording/                       301
 /tools/zappy/                           /best/screen-recording/                       301
+
+# Removed by the weekly health check (details in src/data/removed-tools.json)
+# 2026-12-09: playground-v2, fellou
+/tools/playground-v2                    /tools/playground-ai/                         301
+/tools/playground-v2/                   /tools/playground-ai/                         301
+/alternatives/playground-v2             /tools/playground-ai/                         301
+/alternatives/playground-v2/            /tools/playground-ai/                         301
+/compare/fellou-vs-perplexity-comet     /tools/perplexity-comet/                      301
+/compare/fellou-vs-perplexity-comet/    /tools/perplexity-comet/                      301
+/compare/chatgpt-atlas-vs-fellou        /tools/chatgpt-atlas/                         301
+/compare/chatgpt-atlas-vs-fellou/       /tools/chatgpt-atlas/                         301
+/compare/dia-vs-fellou                  /tools/dia/                                   301
+/compare/dia-vs-fellou/                 /tools/dia/                                   301
+/compare/fellou-vs-opera-neon           /tools/opera-neon/                            301
+/compare/fellou-vs-opera-neon/          /tools/opera-neon/                            301
+/tools/fellou                           /tools/perplexity-comet/                      301
+/tools/fellou/                          /tools/perplexity-comet/                      301
+/alternatives/fellou                    /tools/perplexity-comet/                      301
+/alternatives/fellou/                   /tools/perplexity-comet/                      301
 
 # Wildcard rules stay at the very end. Cloudflare counts every rule after the first wildcard as
 # "dynamic" and allows only 100 of those, so new redirects go above this block.

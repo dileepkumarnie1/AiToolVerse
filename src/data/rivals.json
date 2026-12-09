@@ -24,7 +24,7 @@
     {"label":"AI video editors","tools":["capcut","descript","veed-io","opus-clip","kapwing","filmora","submagic","pictory","clipchamp","vizard","gling"]},
     {"label":"AI design tools","tools":["canva-ai","figma-ai","adobe-express","picsart","uizard","google-stitch","looka","designs-ai","visily"]},
     {"label":"AI translation tools","tools":["deepl","google-translate","unbabel","lokalise","lara-translate"]},
-    {"label":"AI browsers","tools":["perplexity-comet","chatgpt-atlas","dia","opera-neon","fellou"]},
+    {"label":"AI browsers","tools":["perplexity-comet","chatgpt-atlas","dia","opera-neon"]},
     {"label":"AI customer support agents","tools":["intercom-fin","zendesk-ai","decagon","sierra","tidio","siena-ai"]},
     {"label":"AI voice agent platforms","tools":["vapi","retell-ai"]},
     {"label":"AI model platforms","tools":["hugging-face","openrouter","groq","together-ai","replicate","fireworks-ai","cerebras","amazon-bedrock","fal"]},
