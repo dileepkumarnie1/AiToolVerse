@@ -12,9 +12,13 @@ npm run validate   # validate all catalog data (tools, pipelines, weekly issues,
 npm run check      # astro check (TypeScript + .astro type checking)
 npm run build      # validate, then astro build to dist/
 npm run preview    # serve dist/
+npm run test:visual           # smoke tests + screenshot comparison against dist/ (Playwright; run after a build)
+npm run test:visual:baseline  # record screenshots of the current dist/ as the baseline
 ```
 
-CI (`.github/workflows/ci.yml`) runs `npm run validate`, `npx astro check`, `npx astro build`. There is no test suite; validation + type check + build is the bar. Node 24 (`.node-version`).
+CI (`.github/workflows/ci.yml`) runs `npm run validate`, `npx astro check`, `npx astro build`. Node 24 (`.node-version`).
+
+**Visual check** (`.github/workflows/visual.yml`, every PR to `main` that touches the site): builds `main` and the PR, screenshots the key pages of both (desktop 1280px and Pixel 7 phone, dark theme, plus light home) and compares them, then runs smoke tests on the PR build. It posts one comment on the PR, updated on every push. A smoke failure (page doesn't load, console error, failed request, broken image, sideways scrolling, search/menu/dashboard broken) **fails the check: fix it before merging.** Screenshot differences don't fail it; they are listed for the owner, with a downloadable report showing main, the PR and the difference. Pages checked: `tests/visual/pages.ts` (add new kinds of page there). Baselines are never committed; they come from `main` in the same run. Outside requests are blocked in tests, and a saved guest plan is seeded so the dashboard has content.
 
 Data-refresh scripts (network access, write into `src/data/` / `public/logos/`):
 - `npm run discover` — tool discovery. Twice a month a scheduled Claude agent (subscription) follows `docs/discovery-agent.md`: `--shortlist=` writes candidates, the agent researches them, `DISCOVERY_ANSWERS=` turns its answers into at most 8 validated entries, it pushes `claude/discovery-<date>`, and `discovery-pr.yml` opens the PR. With `ANTHROPIC_API_KEY` the script researches by itself through the API (`discover.yml`, manual only). The owner decides by PR comment (`discovery-decision.yml`).
@@ -57,8 +61,9 @@ Data-refresh scripts (network access, write into `src/data/` / `public/logos/`):
 1. Work on a branch, never on `main`. Use a short `feat/…` or `fix/…` name.
 2. Run `npm run validate`, `npx astro check` and `npx astro build` before pushing.
 3. Push the branch and open a PR.
-4. Give the owner the **PR number and link** and the **preview URL** together, in the reply and in the PR description: `https://<branch-slug>-aitoolverse.dileepkumarnie1.workers.dev/`. The slug is the branch name in lower case with `/` and other symbols turned into `-` (for example `feat/polish-analytics` becomes `https://feat-polish-analytics-aitoolverse.dileepkumarnie1.workers.dev/`). Link the exact pages the change touches.
-5. Say what to check on the preview, including phone width for anything visual.
-6. Merge only after the owner has checked the preview and says to merge.
+4. Wait for the **Visual check** comment on the PR. Fix any smoke failure. For each screenshot difference, say whether it is the intended change or a regression.
+5. Give the owner the **PR number and link** and the **preview URL** together, plus the visual check result, in the reply and in the PR description: `https://<branch-slug>-aitoolverse.dileepkumarnie1.workers.dev/`. The slug is the branch name in lower case with `/` and other symbols turned into `-` (for example `feat/polish-analytics` becomes `https://feat-polish-analytics-aitoolverse.dileepkumarnie1.workers.dev/`). Link the exact pages the change touches.
+6. Say what to check on the preview, including phone width for anything visual.
+7. Merge only after the owner has checked the preview and says to merge.
 
 The scheduled discovery and health agents are the exception: they follow `docs/discovery-agent.md` and `docs/health-agent.md`, and their PRs are approved by comment.

@@ -1,0 +1,105 @@
+name: Visual check
+
+# Before a merge: builds main and this PR, screenshots the key pages of both and compares them, and runs
+# smoke tests on the PR build. Posts one summary comment on the PR. Smoke failures fail the check;
+# screenshot differences are reported for the owner to look at (they are often the change itself).
+
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'data/**'
+      - 'reports/**'
+      - 'research_notes/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: visual-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build this PR
+        run: npx astro build && mv dist dist-pr
+
+      - name: Restore main's build
+        id: base-cache
+        uses: actions/cache@v5
+        with:
+          path: dist-base
+          key: visual-base-${{ github.event.pull_request.base.sha }}
+
+      - name: Build main
+        if: steps.base-cache.outputs.cache-hit != 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add ../base "$BASE_SHA"
+          cd ../base
+          npm ci
+          npx astro build
+          mv dist "$GITHUB_WORKSPACE/dist-base"
+
+      - name: Install the browser
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Screenshots of main (the baseline)
+        run: npx playwright test tests/visual/visual.spec.ts --update-snapshots=all --reporter=line
+        continue-on-error: true
+        env:
+          SITE_DIR: dist-base
+
+      - name: Smoke test and compare this PR
+        run: npx playwright test
+        continue-on-error: true
+        env:
+          SITE_DIR: dist-pr
+
+      - name: Upload the report
+        id: report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: playwright-report
+          retention-days: 14
+
+      - name: Comment on the PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPORT_URL: ${{ steps.report.outputs.artifact-url }}
+        run: |
+          set +e
+          node scripts/visual-summary.mjs "$REPORT_URL" > comment.md
+          status=$?
+          set -e
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- visual-check -->")) | .id' | head -1)
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F body=@comment.md > /dev/null
+          else
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+          fi
+          exit $status

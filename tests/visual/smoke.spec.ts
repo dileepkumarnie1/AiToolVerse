@@ -1,0 +1,61 @@
+import { PAGES, expect, openSettled, test } from './pages';
+
+// Blocking checks: a page that fails one of these is broken, whatever it looks like.
+
+for (const p of PAGES) {
+  test(`${p.name} loads cleanly`, async ({ page, problems }) => {
+    const response = await openSettled(page, p.path);
+    expect(response?.status(), 'HTTP status').toBe('status' in p ? p.status : 200);
+    await expect(page.locator('h1').first(), 'page has a visible heading').toBeVisible();
+    await expect(page.locator('header').first(), 'site header').toBeVisible();
+    await expect(page.locator('footer').first(), 'site footer').toBeAttached();
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, 'page scrolls sideways (something is wider than the screen)').toBeLessThanOrEqual(1);
+
+    const brokenImages = await page.evaluate(() =>
+      [...document.images].filter((img) => img.complete && img.naturalWidth === 0 && img.src.startsWith(location.origin)).map((img) => img.src),
+    );
+    expect(brokenImages, 'broken images').toEqual([]);
+    expect(problems, 'errors on the page').toEqual([]);
+  });
+}
+
+test('search palette finds tools', async ({ page, problems }, info) => {
+  test.skip(info.project.name === 'mobile', 'keyboard shortcut is a desktop feature');
+  await openSettled(page, '/');
+  await page.keyboard.press('Control+k');
+  const palette = page.locator('dialog.palette');
+  await expect(palette).toBeVisible();
+  await page.keyboard.type('chat');
+  await expect(palette.getByRole('option').first()).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test('mobile menu opens', async ({ page, problems }, info) => {
+  test.skip(info.project.name !== 'mobile', 'the menu button only shows on small screens');
+  await openSettled(page, '/');
+  await page.locator('[data-site-menu] > summary').click();
+  await expect(page.locator('.site-menu-panel')).toBeVisible();
+  await expect(page.locator('.site-menu-panel a').first()).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test('dashboard shows a saved plan', async ({ page, problems }) => {
+  await openSettled(page, '/dashboard/');
+  await expect(page.locator('section[aria-labelledby="picks"] a').first()).toBeVisible();
+  await expect(page.locator('section[aria-labelledby="paths"] a').first()).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test('tool explorer lists tools', async ({ page, problems }) => {
+  await openSettled(page, '/tools/');
+  expect(await page.locator('main a[href^="/tools/"]').count()).toBeGreaterThan(10);
+  expect(problems).toEqual([]);
+});
+
+test('pipeline page shows its steps', async ({ page, problems }) => {
+  await openSettled(page, '/pipelines/start-a-youtube-channel/');
+  expect(await page.locator('main a[href^="/tools/"]').count()).toBeGreaterThan(1);
+  expect(problems).toEqual([]);
+});
