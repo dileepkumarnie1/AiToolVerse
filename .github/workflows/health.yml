@@ -2,8 +2,10 @@ name: Catalog health check
 
 # Every Monday: visits every listed tool's site and emails a report of tools that look gone, have moved
 # to another site, or changed their home page since last week (scripts/health-check.mjs). It changes
-# nothing in the catalog. The only commit is its own memory of last week's visit, data/site-health.json,
-# which is not part of the site.
+# nothing in the catalog. It commits only its own files, which are not part of the site: the memory of
+# this visit (data/site-health.json) and the flagged list (data/health-flagged.json). Later on Monday the
+# scheduled Claude agent reviews that list (docs/health-agent.md) and proposes fixes as a pull request
+# (health-pr.yml, health-decision.yml).
 on:
   schedule:
     - cron: '41 5 * * 1'
@@ -32,7 +34,7 @@ jobs:
         id: check
         env:
           HEALTH_REPORT_FILE: ${{ runner.temp }}/health-report.md
-          HEALTH_FLAGGED_FILE: ${{ runner.temp }}/health-flagged.json
+          HEALTH_FLAGGED_FILE: data/health-flagged.json
         run: |
           npm run -s health
           cat "$HEALTH_REPORT_FILE" >> "$GITHUB_STEP_SUMMARY"
@@ -41,7 +43,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/site-health.json
+          git add data/site-health.json data/health-flagged.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Catalog health: record this week's site check [skip ci]"
           for attempt in 1 2 3; do
@@ -49,13 +51,6 @@ jobs:
             sleep 10
           done
           echo "::warning::Could not save this week's state; next week compares with the last saved one."
-
-      - name: Keep the flagged list for the review step
-        uses: actions/upload-artifact@v7
-        with:
-          name: health-flagged
-          path: ${{ runner.temp }}/health-flagged.json
-          retention-days: 30
 
       # GitHub doesn't email about Actions runs on its own; scripts/notify-review.sh sends the report.
       - name: Email the report
