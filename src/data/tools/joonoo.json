@@ -1,0 +1,28 @@
+{
+  "slug": "joonoo",
+  "name": "Joonoo",
+  "url": "https://joonoo.art/",
+  "tagline": "Turns one family photo into a personalised comic or illustrated picture book, as a PDF or printed book.",
+  "about": "You upload a photo showing everyone's faces, see a painted cover within a minute, then order the full comic or read-aloud picture book as a PDF, softcover or hardcover. Books feature up to four people and two pets, with stories in 11 languages.",
+  "pros": [
+    "Free cover preview before paying.",
+    "Comic and picture-book formats with four art styles for picture books.",
+    "Printed softcover and hardcover options as well as a PDF."
+  ],
+  "cons": [
+    "Printed books ship only to a handful of countries.",
+    "Pages are fully AI-made and not checked by a person.",
+    "Limited to four people per book."
+  ],
+  "capabilities": [
+    "image-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 54,
+  "addedAt": "2026-12-09",
+  "reviewedAt": "2026-12-09",
+  "source": "hackernews",
+  "sourceUrl": "https://news.ycombinator.com/item?id=50631791"
+}

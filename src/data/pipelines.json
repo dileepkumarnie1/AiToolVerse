@@ -206,7 +206,7 @@
     "timeToResult": "1–2 hours",
     "steps": [
       { "title": "Clean and explore", "description": "Upload a CSV or connect a sheet; ask the tool to spot missing values and outliers.", "capability": "data-analysis", "tools": ["julius-ai", "rows-ai"] },
-      { "title": "Ask questions", "description": "Ask for trends, comparisons and charts in plain English, and check the formulas it used.", "capability": "data-analysis", "tools": ["julius-ai", "chatgpt"] },
+      { "title": "Ask questions", "description": "Ask for trends, comparisons and charts in plain English, and check the formulas it used.", "capability": "data-analysis", "tools": ["julius-ai", "chatgpt", "better-analyst"] },
       { "title": "Build a dashboard", "description": "Create a dashboard your team can refresh.", "capability": "data-analysis", "tools": ["power-bi-copilot"] },
       { "title": "Present the findings", "description": "Turn the three most important insights into a short deck.", "capability": "presentations", "tools": ["gamma"] }
     ]
@@ -223,7 +223,7 @@
     "steps": [
       { "title": "Learn with a tutor", "description": "Ask for explanations at your level, then have the tutor quiz you instead of giving answers.", "capability": "education-tutor", "tools": ["khanmigo", "chatgpt"] },
       { "title": "Study your own material", "description": "Upload lecture notes and readings; ask for summaries, study guides and practice questions.", "capability": "notes-knowledge", "tools": ["notebook-llm"] },
-      { "title": "Practice with flashcards", "description": "Turn weak areas into spaced-repetition flashcards.", "capability": "study-tools", "tools": ["knowt", "quizlet-q-chat"] },
+      { "title": "Practice with flashcards", "description": "Turn weak areas into spaced-repetition flashcards.", "capability": "study-tools", "tools": ["knowt", "quizlet-q-chat", "gizmo"] },
       { "title": "Solve math step by step", "description": "Check your working and understand each step, not just the answer.", "capability": "education-tutor", "tools": ["photomath", "wolfram-alpha"] }
     ]
   },
@@ -253,7 +253,7 @@
     "difficulty": "beginner",
     "timeToResult": "15 minutes a day",
     "steps": [
-      { "title": "Daily lessons", "description": "Build a streak with short structured lessons and AI explanations of mistakes.", "capability": "language-learning", "tools": ["duolingo-max"] },
+      { "title": "Daily lessons", "description": "Build a streak with short structured lessons and AI explanations of mistakes.", "capability": "language-learning", "tools": ["duolingo-max", "memrise"] },
       { "title": "Conversation practice", "description": "Role-play real situations (ordering food, small talk) and ask for corrections.", "capability": "chat-assistant", "tools": ["chatgpt", "pi"] },
       { "title": "Translate and check", "description": "Check natural phrasing for things you want to say.", "capability": "translation", "tools": ["deepl"] },
       { "title": "Train your ear", "description": "Listen to articles read aloud in your target language.", "capability": "voice-tts", "tools": ["speechify"] }

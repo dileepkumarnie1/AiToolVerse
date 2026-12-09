@@ -1,0 +1,29 @@
+{
+  "slug": "better-analyst",
+  "name": "Better Analyst",
+  "url": "https://betteranalyst.com/",
+  "tagline": "Analyses spreadsheets and business data from plain-English questions, with charts, dashboards and Excel or Sheets formulas.",
+  "about": "Better Analyst is the renamed Formula Bot. You upload Excel, CSV or PDF files or connect sources such as Google Sheets, Google Analytics or a database, ask questions in chat and get charts, tables or summaries that show the SQL or Python behind them, then turn them into dashboards, alerts and scheduled reports.",
+  "pros": [
+    "Shows the SQL or Python behind every answer so you can check it.",
+    "Connects to Google Sheets, ad platforms and databases, not just uploaded files.",
+    "Still includes the formula generator for Excel and Google Sheets.",
+    "Alerts and scheduled reports by email."
+  ],
+  "cons": [
+    "Free plan allows only a handful of chat messages a month.",
+    "Bulk jobs like PDF conversion and data enrichment use up monthly credits.",
+    "Hourly data refresh and Slack delivery need the team plan."
+  ],
+  "capabilities": [
+    "data-analysis",
+    "automation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-09",
+  "reviewedAt": "2026-12-09",
+  "source": "research"
+}

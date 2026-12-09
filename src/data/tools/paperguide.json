@@ -1,0 +1,30 @@
+{
+  "slug": "paperguide",
+  "name": "Paperguide",
+  "url": "https://paperguide.ai/",
+  "tagline": "A research workspace for finding papers, extracting data, managing references and writing cited literature reviews.",
+  "about": "Paperguide searches over 200 million papers from sources such as PubMed, arXiv and Semantic Scholar, and combines a reference manager, a data-extraction table and a research agent that drafts literature reviews with citations. It also supports systematic reviews with dual-reviewer screening and PRISMA diagrams.",
+  "pros": [
+    "Imports libraries from Zotero and Mendeley.",
+    "Extracted values link back to the sentence in the source paper.",
+    "Systematic review screening with PRISMA diagrams.",
+    "Supports over 1,000 citation styles."
+  ],
+  "cons": [
+    "Deep research reports can be shallow, per user reviews.",
+    "Research agent reviews are capped at 50 papers.",
+    "Security certifications are listed as coming soon."
+  ],
+  "capabilities": [
+    "research-search",
+    "science",
+    "summarization"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-09",
+  "reviewedAt": "2026-12-09",
+  "source": "research"
+}
