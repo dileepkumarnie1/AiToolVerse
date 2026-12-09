@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-12-09",
+  "items": [
+    {
+      "slug": "google-lens",
+      "finding": "moved",
+      "action": "update",
+      "patch": {
+        "url": "https://search.google/ways-to-search/lens/"
+      },
+      "reason": "Google moved the Lens page from lens.google to its own search.google site. The product is unchanged, so only the address needs updating.",
+      "evidence": [
+        "https://search.google/ways-to-search/lens/"
+      ]
+    },
+    {
+      "slug": "alexa-plus",
+      "finding": "moved",
+      "action": "update",
+      "patch": {
+        "url": "https://alexa.amazon.com/"
+      },
+      "reason": "alexa.com now redirects to alexa.amazon.com, Amazon's own Alexa+ site. The product is unchanged, so only the address needs updating.",
+      "evidence": [
+        "https://alexa.amazon.com/about"
+      ]
+    },
+    {
+      "slug": "layla-ai",
+      "finding": "moved",
+      "action": "update",
+      "patch": {
+        "url": "https://layla.ai/"
+      },
+      "reason": "justasklayla.com redirects to layla.ai, which is the same Layla AI travel planner that plans and books trips by chat.",
+      "evidence": [
+        "https://layla.ai/"
+      ]
+    },
+    {
+      "slug": "transifex",
+      "finding": "moved",
+      "action": "update",
+      "patch": {
+        "url": "https://xtm.ai/transifex"
+      },
+      "reason": "XTM International bought Transifex in January 2025, and transifex.com now redirects to the XTM Transifex page. The same localisation platform is still offered there.",
+      "evidence": [
+        "https://xtm.ai/transifex",
+        "https://xtm.cloud/blog/xtm-international-acquires-transifex"
+      ]
+    },
+    {
+      "slug": "playground-v2",
+      "finding": "moved",
+      "action": "remove",
+      "replacement": "playground-ai",
+      "reason": "playground.com now redirects to playgroundai.com, the Playground AI design tool that the catalog already lists as Playground AI. The Playground v2 entry is now a duplicate of it.",
+      "evidence": [
+        "https://playgroundai.com/"
+      ]
+    },
+    {
+      "slug": "fellou",
+      "finding": "moved",
+      "action": "remove",
+      "replacement": "perplexity-comet",
+      "reason": "Every fellou.ai page, including download and pricing, now redirects to Eazo, a no-code app and game maker from the same company, ASI X Inc. The Fellou browser is no longer offered on its site.",
+      "evidence": [
+        "https://eazo.ai/",
+        "https://eazo.ai/about",
+        "https://play.google.com/store/apps/details?id=ai.eazo.portal&hl=en_SG"
+      ]
+    }
+  ]
+}

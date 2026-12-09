@@ -1,7 +1,7 @@
 {
   "slug": "transifex",
   "name": "Transifex",
-  "url": "https://www.transifex.com/",
+  "url": "https://xtm.ai/transifex",
   "tagline": "Localisation platform for software and websites, with AI translation and continuous delivery.",
   "about": "Transifex keeps apps and websites translated as they change, plugging into code repositories and CI/CD pipelines, translating with AI and giving translators tools for review and collaboration.",
   "pros": [
@@ -22,6 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
-  "reviewedAt": "2026-12-05",
+  "reviewedAt": "2026-12-09",
   "source": "legacy"
 }

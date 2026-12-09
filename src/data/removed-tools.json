@@ -1,1 +1,16 @@
-{}
+{
+  "fellou": {
+    "name": "Fellou",
+    "replacement": "perplexity-comet",
+    "capability": "browser",
+    "removedAt": "2026-12-09",
+    "reason": "Every fellou.ai page, including download and pricing, now redirects to Eazo, a no-code app and game maker from the same company, ASI X Inc. The Fellou browser is no longer offered on its site."
+  },
+  "playground-v2": {
+    "name": "Playground v2",
+    "replacement": "playground-ai",
+    "capability": "image-generation",
+    "removedAt": "2026-12-09",
+    "reason": "playground.com now redirects to playgroundai.com, the Playground AI design tool that the catalog already lists as Playground AI. The Playground v2 entry is now a duplicate of it."
+  }
+}
