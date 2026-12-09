@@ -96,6 +96,45 @@ main {
 [data-theme='dark'] .site-menu-panel {
   background: var(--paper-3);
 }
+/* The account menu sits inside the glass header. A second blur nested in the header's blur doesn't render, so a
+   glass card here showed the page straight through it. It gets the same solid panel as the site menu. */
+.account-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 50;
+  width: min(15rem, calc(100vw - 2rem));
+  border-radius: 0.875rem;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper-2);
+  padding: 0.5rem;
+  color: var(--text);
+  box-shadow: 0 24px 48px -20px oklch(8% 0.02 268 / 0.55);
+}
+[data-theme='dark'] .account-menu {
+  background: var(--paper-3);
+}
+.account-menu-item {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+.account-menu-item:hover,
+.account-menu-item:focus-visible {
+  background: var(--paper);
+}
+.account-menu-name {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0.25rem;
+  padding: 0.5rem 0.9rem 0.7rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
 .site-menu-link {
   display: block;
   border-radius: 0.5rem;

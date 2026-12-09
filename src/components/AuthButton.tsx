@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { requestSignIn, signOutUser, startOneTap } from '../lib/auth';
 import { useAuthUser } from '../lib/userData';
 import SignInDialog from './SignInDialog';
@@ -17,6 +17,21 @@ function AccountButton() {
   const { ready, user, signInAvailable } = useAuthUser();
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  // Close the account menu on a tap outside it or on Escape.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!menuRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('pointerdown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
 
   // Offer Google One Tap once the page has settled, only to visitors who are not signed in.
   useEffect(() => {
@@ -61,7 +76,7 @@ function AccountButton() {
 
   const initial = (user.displayName || user.email || '?').charAt(0).toUpperCase();
   return (
-    <div className="relative">
+    <div className="relative" ref={menuRef}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
@@ -73,20 +88,15 @@ function AccountButton() {
         {user.photoURL ? <img src={user.photoURL} alt="" className="h-full w-full object-cover" referrerPolicy="no-referrer" /> : initial}
       </button>
       {open && (
-        <div role="menu" className="card absolute right-0 mt-2 w-52 p-1.5 text-sm shadow-xl">
-          <p className="truncate px-3 py-2 text-xs muted">{user.displayName || user.email}</p>
-          <a role="menuitem" href="/dashboard/" className="block rounded-lg px-3 py-2 hover:bg-ink-100 dark:hover:bg-white/5">
+        <div role="menu" className="account-menu">
+          <p className="account-menu-name truncate">{user.displayName || user.email}</p>
+          <a role="menuitem" href="/dashboard/" className="account-menu-item">
             My dashboard
           </a>
-          <a role="menuitem" href="/start/" className="block rounded-lg px-3 py-2 hover:bg-ink-100 dark:hover:bg-white/5">
+          <a role="menuitem" href="/start/" className="account-menu-item">
             Retake assessment
           </a>
-          <button
-            role="menuitem"
-            type="button"
-            className="block w-full rounded-lg px-3 py-2 text-left hover:bg-ink-100 dark:hover:bg-white/5"
-            onClick={() => signOutUser().then(() => setOpen(false))}
-          >
+          <button role="menuitem" type="button" className="account-menu-item" onClick={() => signOutUser().then(() => setOpen(false))}>
             Sign out
           </button>
         </div>
