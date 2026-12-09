@@ -16,3 +16,4 @@ test-results/
 playwright-report/
 dist-base/
 dist-pr/
+site-diff.json

@@ -1,12 +1,17 @@
 name: Visual check
 
-# Before a merge: builds main and this PR, screenshots the key pages of both and compares them, and runs
-# smoke tests on the PR build. Posts one summary comment on the PR. Smoke failures fail the check;
-# screenshot differences are reported for the owner to look at (they are often the change itself).
+# Before a merge: builds main and this PR and checks that nothing that worked on main stopped working.
+#   1. Every page, link and data file (scripts/site-diff.mjs, all ~1,700 pages, no browser).
+#   2. Smoke tests of the key pages and features in a browser (tests/visual/smoke.spec.ts).
+#   3. Screenshots of the key pages compared with main's (tests/visual/visual.spec.ts).
+# Posts one summary comment on the PR. 1 and 2 fail the check; screenshot differences are reported for the
+# owner to look at (they are often the change itself). The label "content-removal-ok" marks an intended removal
+# of pages or content, which then shows as a warning instead (broken links still fail).
 
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
     paths-ignore:
       - 'docs/**'
       - '**/*.md'
@@ -59,6 +64,12 @@ jobs:
           npm ci
           npx astro build
           mv dist "$GITHUB_WORKSPACE/dist-base"
+
+      - name: Every page, link and data file still there
+        run: node scripts/site-diff.mjs dist-base dist-pr
+        continue-on-error: true
+        env:
+          ALLOW_CONTENT_LOSS: ${{ contains(github.event.pull_request.labels.*.name, 'content-removal-ok') && '1' || '0' }}
 
       - name: Install the browser
         run: npx playwright install --with-deps --only-shell chromium
