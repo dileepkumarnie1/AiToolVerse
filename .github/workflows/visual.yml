@@ -1,0 +1,116 @@
+name: Visual check
+
+# Before a merge: builds main and this PR and checks that nothing that worked on main stopped working.
+#   1. Every page, link and data file (scripts/site-diff.mjs, all ~1,700 pages, no browser).
+#   2. Smoke tests of the key pages and features in a browser (tests/visual/smoke.spec.ts).
+#   3. Screenshots of the key pages compared with main's (tests/visual/visual.spec.ts).
+# Posts one summary comment on the PR. 1 and 2 fail the check; screenshot differences are reported for the
+# owner to look at (they are often the change itself). The label "content-removal-ok" marks an intended removal
+# of pages or content, which then shows as a warning instead (broken links still fail).
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'data/**'
+      - 'reports/**'
+      - 'research_notes/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: visual-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build this PR
+        run: npx astro build && mv dist dist-pr
+
+      - name: Restore main's build
+        id: base-cache
+        uses: actions/cache@v5
+        with:
+          path: dist-base
+          key: visual-base-${{ github.event.pull_request.base.sha }}
+
+      - name: Build main
+        if: steps.base-cache.outputs.cache-hit != 'true'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git worktree add ../base "$BASE_SHA"
+          cd ../base
+          npm ci
+          npx astro build
+          mv dist "$GITHUB_WORKSPACE/dist-base"
+
+      - name: Every page, link and data file still there
+        run: node scripts/site-diff.mjs dist-base dist-pr
+        continue-on-error: true
+        env:
+          ALLOW_CONTENT_LOSS: ${{ contains(github.event.pull_request.labels.*.name, 'content-removal-ok') && '1' || '0' }}
+
+      - name: Install the browser
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Screenshots of main (the baseline)
+        run: npx playwright test tests/visual/visual.spec.ts --update-snapshots=all --reporter=line
+        continue-on-error: true
+        env:
+          SITE_DIR: dist-base
+
+      - name: Smoke test and compare this PR
+        run: npx playwright test
+        continue-on-error: true
+        env:
+          SITE_DIR: dist-pr
+
+      - name: Upload the report
+        id: report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: playwright-report
+          retention-days: 14
+
+      - name: Comment on the PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPORT_URL: ${{ steps.report.outputs.artifact-url }}
+        run: |
+          set +e
+          node scripts/visual-summary.mjs "$REPORT_URL" > comment.md
+          status=$?
+          set -e
+          cat comment.md >> "$GITHUB_STEP_SUMMARY"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- visual-check -->")) | .id' | head -1)
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$existing" -F body=@comment.md > /dev/null
+          else
+            gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+          fi
+          exit $status

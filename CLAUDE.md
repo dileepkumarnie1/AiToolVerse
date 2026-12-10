@@ -12,9 +12,22 @@ npm run validate   # validate all catalog data (tools, pipelines, weekly issues,
 npm run check      # astro check (TypeScript + .astro type checking)
 npm run build      # validate, then astro build to dist/
 npm run preview    # serve dist/
+npm run test:visual           # smoke tests + screenshot comparison against dist/ (Playwright; run after a build)
+npm run test:visual:baseline  # record screenshots of the current dist/ as the baseline
 ```
 
-CI (`.github/workflows/ci.yml`) runs `npm run validate`, `npx astro check`, `npx astro build`. There is no test suite; validation + type check + build is the bar. Node 24 (`.node-version`).
+CI (`.github/workflows/ci.yml`) runs `npm run validate`, `npx astro check`, `npx astro build`. Node 24 (`.node-version`).
+
+**Visual check** (`.github/workflows/visual.yml`, every PR to `main` that touches the site) builds `main` and the PR and makes sure nothing that worked on `main` stopped working:
+1. **Every page, link and data file** (`scripts/site-diff.mjs`, all ~1,700 pages, ~3 s, no browser). Fails when a page of `main` is gone without a redirect, any internal link/image/file leads nowhere, a page lost its heading, title, half its text or half its links, or a `/data/*.json` file the search and explorers load is missing or 20% smaller. Changed pages are listed, not failed. The PR label `content-removal-ok` turns an intended removal into a warning (broken links still fail). Run locally: `node scripts/site-diff.mjs <main-dist> <pr-dist>`.
+2. **Smoke tests in a browser** (`tests/visual/smoke.spec.ts`) on 18 key pages, desktop and phone: page loads, no console errors, failed requests, broken images or sideways scrolling; search, phone menu, dashboard, tool list and pipeline steps work. Failures fail the check.
+3. **Screenshots** of the same pages compared with `main`'s (`tests/visual/visual.spec.ts`). Differences are listed for the owner, with a downloadable side-by-side report; they don't fail the check.
+
+It posts one comment on the PR, updated on every push. Key pages: `tests/visual/pages.ts` (add new kinds of page there). Baselines are never committed; they come from `main` in the same run. Outside requests are blocked in browser tests, and a saved guest plan is seeded so the dashboard has content.
+
+**Automated merges are guarded too.** PRs opened by workflows (discovery, health, trending, weekly) don't start the visual check, so their merge workflows (`discovery-decision.yml`, `health-decision.yml`, `auto-merge.yml`) run `scripts/site-guard.sh` before merging: it builds the matching `main` commit and runs `site-diff.mjs` against the approved build. A failure stops the merge, comments on the PR and emails the owner.
+
+**Live site check** (`.github/workflows/live-check.yml`): after every deploy of `main` (it waits for Cloudflare's build check) and daily at 06:17 UTC, it loads every page in the live sitemap plus the data files (`scripts/live-pages.mjs`, ~90 s, honest user agent) and runs the smoke tests against https://aitoolverse.ai (`BASE_URL`). A problem emails the owner and opens one issue labelled `live-site` (later failures comment on it); the next healthy run comments, closes it and emails the all-clear. On the live site the known Cloudflare bot-detection CSP noise is ignored. When an alert comes in: roll back in Cloudflare (Workers → aitoolverse → Deployments) or revert the offending merge, then fix through a normal PR.
 
 Data-refresh scripts (network access, write into `src/data/` / `public/logos/`):
 - `npm run discover` — tool discovery. Twice a month a scheduled Claude agent (subscription) follows `docs/discovery-agent.md`: `--shortlist=` writes candidates, the agent researches them, `DISCOVERY_ANSWERS=` turns its answers into at most 8 validated entries, it pushes `claude/discovery-<date>`, and `discovery-pr.yml` opens the PR. With `ANTHROPIC_API_KEY` the script researches by itself through the API (`discover.yml`, manual only). The owner decides by PR comment (`discovery-decision.yml`).
@@ -57,8 +70,9 @@ Data-refresh scripts (network access, write into `src/data/` / `public/logos/`):
 1. Work on a branch, never on `main`. Use a short `feat/…` or `fix/…` name.
 2. Run `npm run validate`, `npx astro check` and `npx astro build` before pushing.
 3. Push the branch and open a PR.
-4. Give the owner the **PR number and link** and the **preview URL** together, in the reply and in the PR description: `https://<branch-slug>-aitoolverse.dileepkumarnie1.workers.dev/`. The slug is the branch name in lower case with `/` and other symbols turned into `-` (for example `feat/polish-analytics` becomes `https://feat-polish-analytics-aitoolverse.dileepkumarnie1.workers.dev/`). Link the exact pages the change touches.
-5. Say what to check on the preview, including phone width for anything visual.
-6. Merge only after the owner has checked the preview and says to merge.
+4. Wait for the **Visual check** comment on the PR. Fix any site-check or smoke failure. For each screenshot difference, say whether it is the intended change or a regression.
+5. Give the owner the **PR number and link** and the **preview URL** together, plus the visual check result, in the reply and in the PR description: `https://<branch-slug>-aitoolverse.dileepkumarnie1.workers.dev/`. The slug is the branch name in lower case with `/` and other symbols turned into `-` (for example `feat/polish-analytics` becomes `https://feat-polish-analytics-aitoolverse.dileepkumarnie1.workers.dev/`). Link the exact pages the change touches.
+6. Say what to check on the preview, including phone width for anything visual.
+7. Merge only after the owner has checked the preview and says to merge.
 
 The scheduled discovery and health agents are the exception: they follow `docs/discovery-agent.md` and `docs/health-agent.md`, and their PRs are approved by comment.

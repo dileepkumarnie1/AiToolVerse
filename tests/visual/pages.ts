@@ -1,0 +1,94 @@
+import { test as base, expect, type Page } from '@playwright/test';
+
+/** The pages every change is checked on. Add a page here when a new kind of page ships. */
+export const PAGES = [
+  { name: 'home', path: '/' },
+  { name: 'tools', path: '/tools/' },
+  { name: 'tool', path: '/tools/chatgpt/' },
+  { name: 'alternatives', path: '/alternatives/chatgpt/' },
+  { name: 'best', path: '/best/video-editing/' },
+  { name: 'categories', path: '/categories/' },
+  { name: 'compare', path: '/compare/' },
+  { name: 'compare-pair', path: '/compare/chatgpt-vs-claude/' },
+  { name: 'compare-custom', path: '/compare/custom/' },
+  { name: 'pipelines', path: '/pipelines/' },
+  { name: 'pipeline', path: '/pipelines/start-a-youtube-channel/' },
+  { name: 'trending', path: '/trending/' },
+  { name: 'weekly', path: '/weekly/' },
+  { name: 'weekly-archive', path: '/weekly/archive/' },
+  { name: 'assessment', path: '/start/' },
+  { name: 'dashboard', path: '/dashboard/' },
+  { name: 'about', path: '/about/' },
+  { name: 'not-found', path: '/no-such-page/', status: 404 },
+] as const;
+
+/** A saved plan, so the dashboard shows top tools and proven paths without signing in. */
+const GUEST_PROFILE = { goals: ['create', 'work'], tasks: ['video', 'audio', 'code'], interests: ['youtube', 'music'], skill: 'beginner', budget: 'freemium' };
+
+// The site under test: the local server, or the live site when BASE_URL is set (the live check).
+const SITE = process.env.BASE_URL ? new URL(process.env.BASE_URL).origin : null;
+const isLocal = (url: string) =>
+  (SITE !== null && url.startsWith(SITE + '/')) || /^(https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/|data:|blob:|about:)/.test(url);
+// On the live site Cloudflare injects its own bot-detection script, which the site's strict CSP refuses
+// (a known console message, see docs/HANDOFF.md). It is not the site's code, so the live check ignores it.
+const cloudflareNoise = (text: string) =>
+  SITE !== null && /Content Security Policy|cdn-cgi\/challenge-platform/i.test(text) && /inline|cdn-cgi/i.test(text);
+
+/**
+ * Every test gets a page that never leaves the local server (no Google sign-in, no analytics), with a saved plan,
+ * and that records its own errors: uncaught exceptions, console errors and failed local requests.
+ */
+export const test = base.extend<{ problems: string[] }>({
+  problems: async ({ page }, use) => {
+    const problems: string[] = [];
+    await page.route('**/*', (route) => (isLocal(route.request().url()) ? route.continue() : route.abort('blockedbyclient')));
+    await page.addInitScript((profile) => {
+      try {
+        localStorage.setItem('atv_guest_profile_v2', JSON.stringify(profile));
+        localStorage.setItem('atv_guest_saved_v2', JSON.stringify(['chatgpt', 'canva']));
+      } catch {}
+    }, GUEST_PROFILE);
+    page.on('pageerror', (err) => problems.push(`Uncaught error: ${err.message}`));
+    page.on('console', (msg) => {
+      if (msg.type() !== 'error') return;
+      const where = msg.location().url;
+      // Blocked outside requests (Google sign-in, Firebase) are expected here, not a site fault. "Failed to load
+      // resource" is skipped too: failed local files are caught below with their address (and a 404 page's own 404 is fine).
+      if ((where && !isLocal(where)) || /ERR_BLOCKED_BY_CLIENT|blockedbyclient|net::ERR_FAILED|^Failed to load resource/i.test(msg.text())) return;
+      if (cloudflareNoise(msg.text()) || (SITE !== null && where.includes('/cdn-cgi/'))) return;
+      problems.push(`Console error: ${msg.text()}`);
+    });
+    page.on('requestfailed', (req) => {
+      if (isLocal(req.url()) && !req.url().includes('/cdn-cgi/')) problems.push(`Request failed: ${req.url()} (${req.failure()?.errorText})`);
+    });
+    page.on('response', (res) => {
+      const url = res.url();
+      if (isLocal(url) && !url.includes('/cdn-cgi/') && res.status() >= 400 && res.request().resourceType() !== 'document') problems.push(`HTTP ${res.status()}: ${url}`);
+    });
+    await use(problems);
+  },
+});
+
+/** Open a page and wait until it has settled: scripts loaded, islands rendered, fonts in, lazy images loaded. */
+export const openSettled = async (page: Page, path: string) => {
+  const response = await page.goto(path, { waitUntil: 'load' });
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => document.fonts.ready);
+  return response;
+};
+
+/** Scroll through the page so lazy images load, then return to the top. */
+export const loadLazyImages = async (page: Page) => {
+  await page.evaluate(async () => {
+    const step = window.innerHeight;
+    const end = Math.min(document.documentElement.scrollHeight, 6000);
+    for (let y = 0; y < end; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForLoadState('networkidle');
+};
+
+export { expect };

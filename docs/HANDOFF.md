@@ -23,6 +23,12 @@ State as of 9 December 2026. This covers the automation built from #87 to #97: t
 
 Kept or skipped tools aren't flagged as gone or moved again for 8 weeks (`data/health-ignore.json`).
 
+## Safety checks (added 10 December 2026, #100)
+
+- **Every PR to main:** the Visual check (`visual.yml`) compares every page, link and data file with main (`scripts/site-diff.mjs`), runs browser smoke tests on 18 key pages and compares their screenshots. One PR comment with the result.
+- **Automated merges** (discovery, health, trending, weekly): `scripts/site-guard.sh` runs the same page-and-link comparison before the merge; a failure stops it and emails the owner.
+- **The live site:** `live-check.yml` checks every sitemap page and runs the smoke tests on aitoolverse.ai after each deploy and daily; problems email the owner and open a `live-site` issue, which closes itself when the site is healthy again.
+
 ## Key decisions
 
 - **The scheduled agents run on the owner's Claude subscription, not the API.** The owner will move to the API once the site earns money. The API mode for discovery stays in the code: `discover.yml`, run by hand only, and it needs an `ANTHROPIC_API_KEY` secret.

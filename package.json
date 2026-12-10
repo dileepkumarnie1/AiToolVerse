@@ -17,7 +17,9 @@
     "logos": "node scripts/fetch-logos.mjs",
     "trends": "node scripts/trends.mjs",
     "weekly": "node scripts/weekly.mjs",
-    "health": "node --max-http-header-size=81920 scripts/health-check.mjs"
+    "health": "node --max-http-header-size=81920 scripts/health-check.mjs",
+    "test:visual": "playwright test",
+    "test:visual:baseline": "playwright test tests/visual/visual.spec.ts --update-snapshots=all"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",
@@ -37,6 +39,7 @@
     "@astrojs/check": "^0.9.12",
     "@fontsource/funnel-display": "^5.3.1",
     "@fontsource/funnel-sans": "^5.3.1",
+    "@playwright/test": "^1.65.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "satori": "^0.64.3",

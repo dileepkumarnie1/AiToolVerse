@@ -9,3 +9,12 @@ dist/
 .DS_Store
 *.log
 .wrangler/
+
+# Visual check (playwright)
+.visual-baseline/
+test-results/
+playwright-report/
+dist-base/
+dist-pr/
+site-diff.json
+live-pages.json
