@@ -9,6 +9,9 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = 4400;
 // BASE_URL points the tests at a running site instead (the live check: .github/workflows/live-check.yml).
 const LIVE = process.env.BASE_URL;
+// On the live site, our browsers say who they are, like the page crawler (scripts/live-pages.mjs), so our own checks
+// can be filtered out of Cloudflare's traffic analytics with one filter: user agent does not contain "AIToolVerse".
+const tagged = (userAgent: string) => (LIVE ? { userAgent: `${userAgent} AIToolVerse-catalog-check/1.0 (+https://aitoolverse.ai/about/)` } : {});
 
 export default defineConfig({
   testDir: 'tests/visual',
@@ -32,8 +35,8 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 }, ...tagged(devices['Desktop Chrome'].userAgent) } },
+    { name: 'mobile', use: { ...devices['Pixel 7'], ...tagged(devices['Pixel 7'].userAgent) } },
   ],
   webServer: LIVE
     ? undefined

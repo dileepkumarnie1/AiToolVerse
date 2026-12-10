@@ -7,7 +7,10 @@ name: Live site check
 #   - runs the browser smoke tests against the live site (tests/visual/smoke.spec.ts with BASE_URL).
 # On a problem it emails the owner and opens (or updates) one issue labelled "live-site". When the site is
 # healthy again it says so on that issue and closes it.
-# A pull request that edits this check runs it as a dry run: no email, no issue.
+# A pull request that edits this check or the smoke tests runs it as a dry run: no email, no issue.
+# All its traffic carries "AIToolVerse-catalog-check" in the user agent, so it can be filtered out of Cloudflare's
+# traffic analytics; Cloudflare Web Analytics doesn't count it at all (no scripts run in the crawl, and the browser
+# tests block the analytics beacon).
 on:
   push:
     branches: [main]
@@ -25,6 +28,9 @@ on:
     paths:
       - '.github/workflows/live-check.yml'
       - 'scripts/live-pages.mjs'
+      - 'scripts/live-summary.mjs'
+      - 'playwright.config.ts'
+      - 'tests/visual/**'
 
 permissions:
   contents: read
