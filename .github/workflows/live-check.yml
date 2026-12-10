@@ -1,0 +1,138 @@
+name: Live site check
+
+# Watches the real site, aitoolverse.ai, so a problem after a merge doesn't go unnoticed:
+#   - after every deploy of main (it waits for Cloudflare's build to finish), and once a day;
+#   - checks every page in the live sitemap loads with its heading, and the data files are there
+#     (scripts/live-pages.mjs, honest user agent);
+#   - runs the browser smoke tests against the live site (tests/visual/smoke.spec.ts with BASE_URL).
+# On a problem it emails the owner and opens (or updates) one issue labelled "live-site". When the site is
+# healthy again it says so on that issue and closes it.
+# A pull request that edits this check runs it as a dry run: no email, no issue.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'data/**'
+      - 'reports/**'
+      - 'research_notes/**'
+  schedule:
+    - cron: '17 6 * * *' # daily, 06:17 UTC = 11:47 IST
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/live-check.yml'
+      - 'scripts/live-pages.mjs'
+
+permissions:
+  contents: read
+  issues: write
+  checks: read
+
+concurrency:
+  group: live-check
+  cancel-in-progress: false
+
+env:
+  SITE: https://aitoolverse.ai
+  DRY_RUN: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Wait for Cloudflare to deploy this commit
+        id: deploy
+        if: github.event_name == 'push'
+        run: |
+          # Cloudflare reports its build as a check on the commit. Wait up to 20 minutes for it.
+          for i in $(seq 1 80); do
+            run=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA/check-runs" --jq '[.check_runs[] | select(.name | startswith("Workers Builds"))][0] | "\(.status) \(.conclusion)"')
+            case "$run" in
+              "completed success") echo "Deployed."; sleep 30; exit 0 ;;
+              completed*) echo "result=failed" >> "$GITHUB_OUTPUT"; echo "Cloudflare build: $run"; exit 0 ;;
+            esac
+            sleep 15
+          done
+          echo "result=timeout" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Every live page and data file
+        id: pages
+        continue-on-error: true
+        run: node scripts/live-pages.mjs "$SITE"
+
+      - name: Install the browser
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: Smoke tests on the live site
+        id: smoke
+        continue-on-error: true
+        env:
+          BASE_URL: ${{ env.SITE }}
+        # Writes test-results/results.json and playwright-report/ (playwright.config.ts).
+        run: npx playwright test tests/visual/smoke.spec.ts
+
+      - name: Upload the report
+        id: report
+        if: steps.smoke.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-check-report
+          path: playwright-report
+          retention-days: 14
+
+      - name: Report
+        env:
+          DEPLOY: ${{ steps.deploy.outputs.result }}
+          PAGES: ${{ steps.pages.outcome }}
+          SMOKE: ${{ steps.smoke.outcome }}
+          EVENT: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+        run: |
+          node scripts/live-summary.mjs > report.md
+          healthy=$(head -1 report.md | grep -q '^✅' && echo yes || echo no)
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run (pull request): no email or issue."
+            [ "$healthy" = yes ] && exit 0 || exit 1
+          fi
+          issue=$(gh issue list --label live-site --state open --json number --jq '.[0].number // empty')
+          if [ "$healthy" = yes ]; then
+            if [ -n "$issue" ]; then
+              gh issue comment "$issue" --body-file report.md
+              gh issue close "$issue" --reason completed
+              printf 'The live site is healthy again; issue #%s is closed.\n\n' "$issue" | cat - report.md > mail.md
+              NOTIFY_KIND=report scripts/notify-review.sh "AIToolVerse: live site healthy again" mail.md "$RUN_URL" || true
+            fi
+            exit 0
+          fi
+          if [ -n "$issue" ]; then
+            gh issue comment "$issue" --body-file report.md
+            # One email per problem, not one per check: only mail again when the issue is new.
+          else
+            gh label create live-site --color D73A4A --description "Live site check found a problem" 2>/dev/null || true
+            url=$(gh issue create --title "Live site problem found $(date -u +%Y-%m-%d)" --label live-site --body-file report.md)
+            printf 'Issue: %s\n\n' "$url" | cat - report.md > mail.md
+            NOTIFY_KIND=report scripts/notify-review.sh "AIToolVerse: live site problem" mail.md "$RUN_URL" || true
+          fi
+          exit 1

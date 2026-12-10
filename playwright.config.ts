@@ -7,6 +7,8 @@ import { defineConfig, devices } from '@playwright/test';
  * SITE_DIR picks the built folder to serve (default dist).
  */
 const PORT = 4400;
+// BASE_URL points the tests at a running site instead (the live check: .github/workflows/live-check.yml).
+const LIVE = process.env.BASE_URL;
 
 export default defineConfig({
   testDir: 'tests/visual',
@@ -22,7 +24,7 @@ export default defineConfig({
     toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: 'disabled', caret: 'hide', scale: 'css' },
   },
   use: {
-    baseURL: `http://127.0.0.1:${PORT}`,
+    baseURL: LIVE || `http://127.0.0.1:${PORT}`,
     reducedMotion: 'reduce',
     colorScheme: 'dark',
     locale: 'en-GB',
@@ -33,10 +35,12 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
-  webServer: {
-    command: 'node scripts/serve-dist.mjs',
-    url: `http://127.0.0.1:${PORT}/`,
-    env: { PORT: String(PORT), SITE_DIR: process.env.SITE_DIR || 'dist' },
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: LIVE
+    ? undefined
+    : {
+        command: 'node scripts/serve-dist.mjs',
+        url: `http://127.0.0.1:${PORT}/`,
+        env: { PORT: String(PORT), SITE_DIR: process.env.SITE_DIR || 'dist' },
+        reuseExistingServer: !process.env.CI,
+      },
 });

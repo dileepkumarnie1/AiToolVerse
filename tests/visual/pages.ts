@@ -25,7 +25,14 @@ export const PAGES = [
 /** A saved plan, so the dashboard shows top tools and proven paths without signing in. */
 const GUEST_PROFILE = { goals: ['create', 'work'], tasks: ['video', 'audio', 'code'], interests: ['youtube', 'music'], skill: 'beginner', budget: 'freemium' };
 
-const isLocal = (url: string) => /^(https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/|data:|blob:|about:)/.test(url);
+// The site under test: the local server, or the live site when BASE_URL is set (the live check).
+const SITE = process.env.BASE_URL ? new URL(process.env.BASE_URL).origin : null;
+const isLocal = (url: string) =>
+  (SITE !== null && url.startsWith(SITE + '/')) || /^(https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?\/|data:|blob:|about:)/.test(url);
+// On the live site Cloudflare injects its own bot-detection script, which the site's strict CSP refuses
+// (a known console message, see docs/HANDOFF.md). It is not the site's code, so the live check ignores it.
+const cloudflareNoise = (text: string) =>
+  SITE !== null && /Content Security Policy|cdn-cgi\/challenge-platform/i.test(text) && /inline|cdn-cgi/i.test(text);
 
 /**
  * Every test gets a page that never leaves the local server (no Google sign-in, no analytics), with a saved plan,
@@ -48,14 +55,15 @@ export const test = base.extend<{ problems: string[] }>({
       // Blocked outside requests (Google sign-in, Firebase) are expected here, not a site fault. "Failed to load
       // resource" is skipped too: failed local files are caught below with their address (and a 404 page's own 404 is fine).
       if ((where && !isLocal(where)) || /ERR_BLOCKED_BY_CLIENT|blockedbyclient|net::ERR_FAILED|^Failed to load resource/i.test(msg.text())) return;
+      if (cloudflareNoise(msg.text()) || (SITE !== null && where.includes('/cdn-cgi/'))) return;
       problems.push(`Console error: ${msg.text()}`);
     });
     page.on('requestfailed', (req) => {
-      if (isLocal(req.url())) problems.push(`Request failed: ${req.url()} (${req.failure()?.errorText})`);
+      if (isLocal(req.url()) && !req.url().includes('/cdn-cgi/')) problems.push(`Request failed: ${req.url()} (${req.failure()?.errorText})`);
     });
     page.on('response', (res) => {
       const url = res.url();
-      if (isLocal(url) && res.status() >= 400 && res.request().resourceType() !== 'document') problems.push(`HTTP ${res.status()}: ${url}`);
+      if (isLocal(url) && !url.includes('/cdn-cgi/') && res.status() >= 400 && res.request().resourceType() !== 'document') problems.push(`HTTP ${res.status()}: ${url}`);
     });
     await use(problems);
   },

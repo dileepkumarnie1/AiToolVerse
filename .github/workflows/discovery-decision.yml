@@ -91,6 +91,18 @@ jobs:
           npm run validate
           npx astro build
 
+      # Nothing that works on the live site may be lost: every page, link, heading and data file of main is
+      # compared with this build (scripts/site-diff.mjs). A failure stops the merge and emails the owner.
+      - name: Every page and link still works
+        id: guard
+        if: steps.decision.outputs.decision == 'apply'
+        env:
+          BRANCH: ${{ steps.pr.outputs.branch }}
+        run: |
+          # Compare with the main this branch started from, so tools added to main since aren't counted as lost.
+          BASE=$(gh api "repos/$GH_REPO/compare/main...$BRANCH" --jq .merge_base_commit.sha)
+          scripts/site-guard.sh "$BASE"
+
       - name: Publish
         if: steps.decision.outputs.decision == 'apply'
         run: |
@@ -110,10 +122,20 @@ jobs:
         if: failure() && steps.decision.outputs.decision == 'apply'
         env:
           BUILD: ${{ steps.build.outcome }}
+          GUARD: ${{ steps.guard.outcome }}
+          SMTP_USERNAME: ${{ secrets.SMTP_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
         run: |
           if [ "$BUILD" = "failure" ]; then why='the data failed validation or the site did not build'; else why='publishing failed'; fi
-          if [ "$(gh pr view "$PR" --json state -q .state)" = "MERGED" ]; then
+          if [ "$GUARD" = "failure" ]; then
+            { echo "Not published."; echo; cat "$RUNNER_TEMP/site-guard.md"; } > "$RUNNER_TEMP/comment.md"
+            gh pr comment "$PR" --body-file "$RUNNER_TEMP/comment.md"
+          elif [ "$(gh pr view "$PR" --json state -q .state)" = "MERGED" ]; then
             gh pr comment "$PR" --body "Published and merged, but a clean-up step failed afterwards. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           else
             gh pr comment "$PR" --body "Not published: $why. See ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          fi
+          if [ "$GUARD" = "failure" ]; then
+            NOTIFY_KIND=report scripts/notify-review.sh "AIToolVerse: merge stopped, it would break the site (#$PR)" "$RUNNER_TEMP/site-guard.md" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/$PR" || true
           fi
