@@ -12,9 +12,10 @@
  * For each numbered item (every "update" and "remove"):
  * - update: changes the named fields of the entry, checked against the strict schema and house rules.
  * - remove: deletes the entry, its logo and logo listing; puts the replacement in its place in comparison
- *   groups and in pipeline steps the replacement fits (or just drops it); redirects its tool, alternatives and
- *   comparison pages (above the wildcard block in public/_redirects); records it in src/data/removed-tools.json
- *   (dashboards show "no longer listed, try X" for saved copies) and keeps its site out of discovery.
+ *   groups and in pipeline steps the replacement fits (or just drops it); redirects its alternatives and
+ *   comparison pages (above the wildcard block in public/_redirects); records it in src/data/removed-tools.json,
+ *   which turns its tool page into a "no longer available, use X instead" page (src/pages/tools/[...removed].astro)
+ *   and makes dashboards show "no longer listed, try X" for saved copies; and keeps its site out of discovery.
  * "keep" items (false alarms) and rejected items are not flagged again as gone or moved for 8 weeks
  * (data/health-ignore.json, read by scripts/health-check.mjs).
  */
@@ -177,7 +178,8 @@ for (const r of removals) {
     if (!compared.includes(r.slug)) continue;
     for (const other of compared.filter((s) => s !== r.slug)) redirects.push([`/compare/${[r.slug, other].sort().join('-vs-')}/`, toolPage(other)]);
   }
-  redirects.push([`/tools/${r.slug}/`, dest], [`/alternatives/${r.slug}/`, dest]);
+  // The tool page itself stays, as a status page built from removed-tools.json: people still search for the name.
+  redirects.push([`/alternatives/${r.slug}/`, dest]);
 
   rmSync(join(TOOLS_DIR, `${r.slug}.json`), { force: true });
   rmSync(join(ROOT, 'public/logos', `${r.slug}.webp`), { force: true });
@@ -264,10 +266,10 @@ if (summaryFile) {
     } else {
       const fx = effects.get(a.slug);
       md.push(`### ${a.n}. Remove ${name(a.slug)}`, '', `- **Why:** ${a.reason}`, `- **Page:** https://aitoolverse.ai/tools/${a.slug}/`);
-      md.push(`- **Visitors go to:** ${a.replacement ? `${name(a.replacement)} (https://aitoolverse.ai/tools/${a.replacement}/)` : `the best-of list for its main use (https://aitoolverse.ai${destOf.get(a.slug) ?? `/best/${tools.get(a.slug).capabilities[0]}/`})`}`);
+      md.push(`- **Its page says it is gone and points to:** ${a.replacement ? `${name(a.replacement)} (https://aitoolverse.ai/tools/${a.replacement}/)` : `the best-of list for its main use (https://aitoolverse.ai${destOf.get(a.slug) ?? `/best/${tools.get(a.slug).capabilities[0]}/`})`}`);
       if (fx?.groups.length) md.push(`- **Comparison groups:** ${fx.groups.map((g) => `${g.label} (${g.swapped ? `replaced by ${name(a.replacement)}` : 'dropped'})`).join('; ')}`);
       if (fx?.steps.length) md.push(`- **Pipeline steps:** ${fx.steps.map((s) => `${s.label} (${s.swapped ? `replaced by ${name(a.replacement)}` : 'dropped'})`).join('; ')}`);
-      md.push(`- Its tool, alternatives and comparison pages redirect; anyone who saved it sees "no longer listed" on their dashboard${a.replacement ? `, pointing to ${name(a.replacement)}` : ''}.`);
+      md.push(`- Its alternatives and comparison pages redirect; anyone who saved it sees "no longer listed" on their dashboard${a.replacement ? `, pointing to ${name(a.replacement)}` : ''}.`);
     }
     if (a.evidence.length) md.push(`- **Evidence:** ${a.evidence.join(' ; ')}`);
     md.push('');

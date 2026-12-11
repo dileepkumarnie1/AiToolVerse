@@ -406,8 +406,6 @@
 /tools/writesonic-paraphraser/          /tools/writesonic/                            301
 /tools/you-com-ai                       /tools/you-com/                               301
 /tools/you-com-ai/                      /tools/you-com/                               301
-/tools/zeekit                           /best/fashion/                                301
-/tools/zeekit/                          /best/fashion/                                301
 /alternatives/ai21-wordtune             /alternatives/wordtune/                       301
 /alternatives/ai21-wordtune/            /alternatives/wordtune/                       301
 /alternatives/codeium                   /alternatives/windsurf/                       301
@@ -700,8 +698,6 @@
 
 # Removed by the weekly health check (details in src/data/removed-tools.json)
 # 2026-12-09: playground-v2, fellou
-/tools/playground-v2                    /tools/playground-ai/                         301
-/tools/playground-v2/                   /tools/playground-ai/                         301
 /alternatives/playground-v2             /tools/playground-ai/                         301
 /alternatives/playground-v2/            /tools/playground-ai/                         301
 /compare/fellou-vs-perplexity-comet     /tools/perplexity-comet/                      301
@@ -712,8 +708,6 @@
 /compare/dia-vs-fellou/                 /tools/dia/                                   301
 /compare/fellou-vs-opera-neon           /tools/opera-neon/                            301
 /compare/fellou-vs-opera-neon/          /tools/opera-neon/                            301
-/tools/fellou                           /tools/perplexity-comet/                      301
-/tools/fellou/                          /tools/perplexity-comet/                      301
 /alternatives/fellou                    /tools/perplexity-comet/                      301
 /alternatives/fellou/                   /tools/perplexity-comet/                      301
 
