@@ -52,11 +52,12 @@ Kept or skipped tools aren't flagged as gone or moved again for 8 weeks (`data/h
   - Every page type and the redirects.
   - The dashboard, with normal saved tools and with removed ones.
   - The Save button.
-- **No open PRs.**
+- **Since then:** removed tools get a status page instead of a redirect, starting with Zeekit (#104, 11 December). The trending refresh #103 was waiting for review on 12 December.
+- **Decisions and lessons from earlier sessions:** `docs/PROJECT-NOTES.md`.
 
 ## Known issues and gotchas
 
-- **Two kinds of console error on the live site:** "inline script" and "inline style" CSP violations. They come from Cloudflare's injected bot-detection script ("Cloudflare JSD") and from Google One Tap, not from the site's own code. Turning off JavaScript Detections in Cloudflare's bot settings would clear the first.
+- **Two kinds of console error on the live site:** "inline script" and "inline style" CSP violations. They come from Cloudflare's injected bot-detection script ("Cloudflare JSD") and from Google One Tap, not from the site's own code. JavaScript Detections can't be turned off on the owner's plan, so leave it.
 - **The local `gh` token can't start workflows** (`workflow_dispatch` returns 403), so the owner starts `health.yml` by hand when needed. Running the health check twice in one day counts as two weeks, so moves and outages are confirmed at once.
 - **PRs opened by the workflows don't trigger `ci.yml`**, because events from `GITHUB_TOKEN` don't start other workflows. `discovery-pr.yml` and `health-pr.yml` validate before opening the PR, and both decision workflows validate and build before merging.
 - **When commenting from the GitHub app, use the plain Comment button.** On #90 the owner's account closed the PR in the same second as the comment, most likely "Close with comment".
@@ -67,6 +68,6 @@ Kept or skipped tools aren't flagged as gone or moved again for 8 weeks (`data/h
 
 1. **Watch the first scheduled runs:** the health review on 14 December and discovery on 15 December. If no PR appears, check the run with `RemoteTrigger list_runs` and `get_run_log`. A run that only found false alarms emails a note instead of opening a PR.
 2. **Manual check of 128 blocked tools** (`docs/manual-check-list.md`): nothing else keeps these entries current. Suggested approach: batches the owner checks in a browser, with fixes made from their notes.
-3. **Turn off Cloudflare JavaScript Detections** to clear the console noise. This is a setting in the Cloudflare dashboard, not a code change.
+3. **Growth plan:** `docs/research/Features for repeat visits and revenue.md`. Start with the analytics key, then step one of Save & watch.
 4. **Earlier work still open:** the analytics key, richer copy for the most-visited tool pages, and Microsoft sign-in.
 5. **Later:** one-tap approve and reject links in the emails (a Cloudflare endpoint with signed links and a confirm page). Moving both agents to the API once there's revenue.
