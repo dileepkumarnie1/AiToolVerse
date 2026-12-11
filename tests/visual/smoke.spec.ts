@@ -59,3 +59,12 @@ test('pipeline page shows its steps', async ({ page, problems }) => {
   expect(await page.locator('main a[href^="/tools/"]').count()).toBeGreaterThan(1);
   expect(problems).toEqual([]);
 });
+
+test('live check identifies itself', async ({ page }) => {
+  test.skip(!process.env.BASE_URL, 'only on the live site');
+  // Our own traffic must be easy to filter out of Cloudflare's analytics (see playwright.config.ts).
+  const request = page.waitForRequest((r) => r.isNavigationRequest());
+  await page.goto('/');
+  // The user agent the site actually received with the page request.
+  expect((await request).headers()['user-agent']).toContain('AIToolVerse-catalog-check');
+});
