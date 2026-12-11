@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /dashboard/
 Disallow: /suggest/
+# Custom comparisons with ?tools= are endless combinations of the same builder page.
+Disallow: /compare/custom/?
 
 Sitemap: https://aitoolverse.ai/sitemap-index.xml
