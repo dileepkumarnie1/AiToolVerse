@@ -81,3 +81,10 @@ Kept or skipped tools aren't flagged as gone or moved again for 8 weeks (`data/h
      3. "Follow a proven path" stays a sideways row, restyled as larger cards with linked logo flows.
      4. Trending as a ranked list with big 01–07 numerals and bars, beside head-to-head cards; then a full-width periwinkle weekly band, categories and the closing call to action.
      5. New colours and sizes go in home-page classes, not global tokens. Update the Hallmark stamp, run sloplint, re-record the visual baseline (`npm run test:visual:baseline`), work on a branch, and show the owner the result before anything merges.
+7. **Gemini Neon audit fixes for the agent check** (recorded 12 Dec 2026; not started). From an outside review of the stripe.com/in report, checked against the code and live scans:
+   1. **Hosting is wrong for every site (most important).** Every report says "Served by Cloudflare" (Stripe, Wikipedia, GitHub, Apple), because the checker runs on Cloudflare and Cloudflare adds `cf-ray` to every fetched page. `hostingFrom()` in `worker/analyze.ts` must trust only `server: cloudflare`, not `cf-ray`. This also stops Cloudflare-only fixes (`_headers`, "Cloudflare Pro") showing on other hosts.
+   2. **Cleaner draft llms.txt:** leave legal, privacy, terms, cookie and policy pages out of "More pages" (`src/lib/agentFixes.ts`); prefer product, pricing and docs pages. Stripe's 20 were all `/legal/...`.
+   3. **Plurals:** "30 button or links" should read "30 buttons or links"; check the other counts too.
+   4. **Emerging checks:** label WebMCP, API catalog and llms-full.txt "Emerging"; give credit when present, take no points when missing, so marketing pages are not pulled down to ~50–63 on "Use".
+   5. **Hidden controls:** skip buttons and links marked `aria-hidden="true"` in the unnamed-controls count (Stripe's 30 were real, so its count stays).
+   6. **Docs subdomain tip:** when llms.txt or the menu points to a `docs.` subdomain, show "Check docs.example.com too" as a one-click re-check. Do not scan other hosts automatically.
