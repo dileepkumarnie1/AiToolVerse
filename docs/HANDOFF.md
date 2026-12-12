@@ -71,3 +71,20 @@ Kept or skipped tools aren't flagged as gone or moved again for 8 weeks (`data/h
 3. **Growth plan:** `docs/research/Features for repeat visits and revenue.md`. Start with the analytics key, then step one of Save & watch.
 4. **Earlier work still open:** the analytics key, richer copy for the most-visited tool pages, and Microsoft sign-in.
 5. **Later:** one-tap approve and reject links in the emails (a Cloudflare endpoint with signed links and a confirm page). Moving both agents to the API once there's revenue.
+6. **Home page redesign, "Spotlight" direction** (recorded 12 Dec 2026; not started).
+   - Mockup (private to the owner): https://claude.ai/artifact/7PAuBBiZP3vRnV2xFvFtp9, artboard "1 Spotlight · Home (chosen)".
+   - Scope: the home page only (`src/pages/index.astro`). Tool pages and every other page stay as they are.
+   - Keep: Astro, Tailwind, the Funnel fonts, the Dusk palette, the CSP rules (no inline style attributes, no new inline scripts, local fonts and logos), the sunlit-water background (`backgrounds.css`, `water.ts`) and the "Follow a proven path" row.
+   - Plan:
+     1. The hero keeps the headline, search and example chips, and adds a stage on the right: a tilted mosaic of tool logos, a floating glass pipeline card with tabs, and a "#1 trending" chip, with the water background showing through.
+     2. A stats row (1,012 tools, 30 pipelines, 14 categories, 0 paid rankings), then bento goal tiles.
+     3. "Follow a proven path" stays a sideways row, restyled as larger cards with linked logo flows.
+     4. Trending as a ranked list with big 01–07 numerals and bars, beside head-to-head cards; then a full-width periwinkle weekly band, categories and the closing call to action.
+     5. New colours and sizes go in home-page classes, not global tokens. Update the Hallmark stamp, run sloplint, re-record the visual baseline (`npm run test:visual:baseline`), work on a branch, and show the owner the result before anything merges.
+7. **Gemini Neon audit fixes for the agent check** (recorded 12 Dec 2026; not started). From an outside review of the stripe.com/in report, checked against the code and live scans:
+   1. **Hosting is wrong for every site (most important).** Every report says "Served by Cloudflare" (Stripe, Wikipedia, GitHub, Apple), because the checker runs on Cloudflare and Cloudflare adds `cf-ray` to every fetched page. `hostingFrom()` in `worker/analyze.ts` must trust only `server: cloudflare`, not `cf-ray`. This also stops Cloudflare-only fixes (`_headers`, "Cloudflare Pro") showing on other hosts.
+   2. **Cleaner draft llms.txt:** leave legal, privacy, terms, cookie and policy pages out of "More pages" (`src/lib/agentFixes.ts`); prefer product, pricing and docs pages. Stripe's 20 were all `/legal/...`.
+   3. **Plurals:** "30 button or links" should read "30 buttons or links"; check the other counts too.
+   4. **Emerging checks:** label WebMCP, API catalog and llms-full.txt "Emerging"; give credit when present, take no points when missing, so marketing pages are not pulled down to ~50–63 on "Use".
+   5. **Hidden controls:** skip buttons and links marked `aria-hidden="true"` in the unnamed-controls count (Stripe's 30 were real, so its count stays).
+   6. **Docs subdomain tip:** when llms.txt or the menu points to a `docs.` subdomain, show "Check docs.example.com too" as a one-click re-check. Do not scan other hosts automatically.
