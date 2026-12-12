@@ -1,5 +1,5 @@
 # How to report a security problem on aitoolverse.ai (RFC 9116).
-Contact: dileepkumarnie1@gmail.com
+Contact: mailto:dileepkumarnie1@gmail.com
 Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://aitoolverse.ai/.well-known/security.txt
