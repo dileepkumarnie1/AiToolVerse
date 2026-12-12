@@ -1,7 +1,7 @@
 // Fetches what the agent-ready checker needs from one website, carefully: public addresses only, redirects
 // followed by hand and re-checked, a timeout and a size cap on every request, and our honest user agent.
 // robots.txt is read first; if it forbids the page for us, the page is not fetched.
-import { buildReport, isPublicHostname, parseRobots, robotsAllowsUs, USER_AGENT, type Fetched, type RawScan } from './analyze.ts';
+import { buildReport, isChallenge, isPublicHostname, parseRobots, robotsAllowsUs, USER_AGENT, type Fetched, type RawScan } from './analyze.ts';
 import type { ScanReport } from './types.ts';
 
 /** fetch, or a stand-in (the Worker uses its own static files when the site checks itself). */
@@ -52,6 +52,9 @@ export async function safeFetch(fetcher: Fetcher, start: string, options: Option
   return failed(url, 'it redirected too many times');
 }
 
+/** The page itself could not be loaded, so there is nothing fair to score. */
+export class UnreachableError extends Error {}
+
 const failed = (url: string, error: string): Fetched => ({ url, status: 0, headers: {}, setCookies: [], body: '', error });
 
 async function readCapped(response: Response, maxBytes: number): Promise<string> {
@@ -101,6 +104,16 @@ export async function scanSite(fetcher: Fetcher, target: URL, now = new Date()):
     safeFetch(fetcher, `${origin}/.well-known/security.txt`, { accept: 'text/plain,*/*;q=0.5', maxBytes: 8_000 }),
     target.protocol === 'https:' ? safeFetch(fetcher, `http://${target.host}/`, { maxBytes: 1_000, noFollow: true }) : Promise.resolve(undefined),
   ]);
+
+  if (page && !isChallenge(page) && (page.status === 0 || page.status === 404 || page.status === 410 || page.status >= 500)) {
+    throw new UnreachableError(
+      page.status === 0
+        ? `We could not load ${target.hostname}: ${page.error ?? 'no answer'}. Check the address and try again.`
+        : page.status === 404 || page.status === 410
+          ? `${target.href} was not found (HTTP ${page.status}). Check the address.`
+          : `${target.hostname} answered with a server error (HTTP ${page.status}). Try again later.`,
+    );
+  }
 
   // A sitemap index lists other sitemaps: read the first one on the same site for page addresses.
   let sitemapPages: Fetched | undefined;

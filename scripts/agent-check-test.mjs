@@ -3,7 +3,7 @@
 // scan real sites with the honest user agent and print a summary.
 import assert from 'node:assert/strict';
 import { htmlFacts, isAllowed, normalizeTarget, parseRobots } from '../worker/analyze.ts';
-import { safeFetch, scanSite } from '../worker/scan.ts';
+import { safeFetch, scanSite, UnreachableError } from '../worker/scan.ts';
 
 let passed = 0;
 const test = async (name, fn) => {
@@ -122,6 +122,17 @@ await test('robots forbidding us skips the page', async () => {
   const shy = async (url) => (url.endsWith('/robots.txt') ? new Response('User-agent: AIToolVerse-catalog-check\nDisallow: /', { headers: { 'content-type': 'text/plain' } }) : fakeFetch(url));
   const r = await scanSite(shy, new URL('https://acme-bakery.com/'));
   assert.equal(r.checks.find((c) => c.id === 'reachable').status, 'warn');
+});
+await test('an unreachable page gives a clear error, not a score', async () => {
+  const down = async (url) => (url.endsWith('/robots.txt') ? new Response('', { status: 404 }) : new Response('bad gateway', { status: 522 }));
+  await assert.rejects(scanSite(down, new URL('https://acme-bakery.com/')), (err) => err instanceof UnreachableError && /server error \(HTTP 522\)/.test(err.message));
+  const missing = async () => new Response('nope', { status: 404 });
+  await assert.rejects(scanSite(missing, new URL('https://acme-bakery.com/nope')), /was not found/);
+});
+await test('a bot wall is scored, not treated as unreachable', async () => {
+  const wall = async (url) => (url.endsWith('/robots.txt') ? new Response('', { status: 404 }) : new Response('<html><title>Just a moment...</title></html>', { status: 403, headers: { 'content-type': 'text/html' } }));
+  const r = await scanSite(wall, new URL('https://acme-bakery.com/'));
+  assert.equal(r.checks.find((c) => c.id === 'reachable').status, 'fail');
 });
 await test('redirects to private addresses are refused', async () => {
   const sneaky = async () => new Response(null, { status: 302, headers: { location: 'http://169.254.169.254/latest/meta-data/' } });

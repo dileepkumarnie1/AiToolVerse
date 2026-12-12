@@ -3,7 +3,7 @@
 //
 // GET /api/agent-check?url=<address>: the agent-ready checker (docs/research/Agent-ready checker.md).
 import { normalizeTarget } from './analyze.ts';
-import { scanSite, type Fetcher } from './scan.ts';
+import { scanSite, UnreachableError, type Fetcher } from './scan.ts';
 import type { ScanError } from './types.ts';
 
 interface Env {
@@ -37,7 +37,7 @@ async function agentCheck(request: Request, env: Env, ctx: Context): Promise<Res
 
   // Same address within the hour: answer from the cache, so repeated checks don't load the other site.
   const cache = (globalThis.caches as unknown as { default?: Cache } | undefined)?.default;
-  const cacheKey = new Request(`https://agent-check.cache/v1?u=${encodeURIComponent(target.href)}`);
+  const cacheKey = new Request(`https://agent-check.cache/v2?u=${encodeURIComponent(target.href)}`);
   const cached = await cache?.match(cacheKey).catch(() => undefined);
   if (cached) return json(await cached.json(), 200, { 'x-agent-check-cache': 'hit' });
 
@@ -47,15 +47,23 @@ async function agentCheck(request: Request, env: Env, ctx: Context): Promise<Res
     if (!success) return fail('rate-limited', 'Too many checks in a minute. Please wait a moment and try again.', 429);
   }
 
-  // When the site checks itself, read its own static files: a Worker cannot fetch its own address.
-  const self = new URL(request.url).hostname;
-  const fetcher: Fetcher = (url, init) => (new URL(url).hostname === self ? env.ASSETS.fetch(url, init) : fetch(url, init));
+  // When the site checks itself, read its own static files: a Worker cannot fetch an address it serves
+  // (Cloudflare answers 522). Previews run on workers.dev, so aitoolverse.ai counts as itself there too.
+  const self = new Set([new URL(request.url).hostname, 'aitoolverse.ai']);
+  // Cloudflare's edge redirects http:// to https:// before the static files are reached, so answer that here.
+  const fetcher: Fetcher = async (url, init) => {
+    const u = new URL(url);
+    if (!self.has(u.hostname)) return fetch(url, init);
+    if (u.protocol === 'http:') return new Response(null, { status: 301, headers: { location: `https://${u.host}${u.pathname}${u.search}` } });
+    return env.ASSETS.fetch(url, init);
+  };
 
   try {
     const report = await scanSite(fetcher, target);
     if (cache) ctx.waitUntil(cache.put(cacheKey, new Response(JSON.stringify(report), { headers: { 'cache-control': `public, max-age=${CACHE_SECONDS}` } })).catch(() => {}));
     return json(report);
-  } catch {
+  } catch (err) {
+    if (err instanceof UnreachableError) return fail('unreachable', err.message, 502);
     return fail('internal', 'The check failed unexpectedly. Please try again.', 500);
   }
 }
