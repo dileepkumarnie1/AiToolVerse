@@ -107,8 +107,8 @@ export async function scanSite(fetcher: Fetcher, target: URL, now = new Date()):
 
   if (page && !isChallenge(page) && (page.status === 0 || page.status === 404 || page.status === 410 || page.status >= 500)) {
     throw new UnreachableError(
-      page.status === 0
-        ? `We could not load ${target.hostname}: ${page.error ?? 'no answer'}. Check the address and try again.`
+      page.status === 0 || page.status === 530 // 530: Cloudflare could not find or reach the host
+        ? `We could not load ${target.hostname}: ${page.error ?? 'the address could not be found or reached'}. Check the address and try again.`
         : page.status === 404 || page.status === 410
           ? `${target.href} was not found (HTTP ${page.status}). Check the address.`
           : `${target.hostname} answered with a server error (HTTP ${page.status}). Try again later.`,

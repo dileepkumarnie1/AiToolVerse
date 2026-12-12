@@ -126,6 +126,8 @@ await test('robots forbidding us skips the page', async () => {
 await test('an unreachable page gives a clear error, not a score', async () => {
   const down = async (url) => (url.endsWith('/robots.txt') ? new Response('', { status: 404 }) : new Response('bad gateway', { status: 522 }));
   await assert.rejects(scanSite(down, new URL('https://acme-bakery.com/')), (err) => err instanceof UnreachableError && /server error \(HTTP 522\)/.test(err.message));
+  const noHost = async () => new Response('', { status: 530 });
+  await assert.rejects(scanSite(noHost, new URL('https://acme-bakery.com/')), /could not be found or reached/);
   const missing = async () => new Response('nope', { status: 404 });
   await assert.rejects(scanSite(missing, new URL('https://acme-bakery.com/nope')), /was not found/);
 });
