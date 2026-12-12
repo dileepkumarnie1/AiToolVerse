@@ -1,0 +1,16 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://aitoolverse.ai/.well-known/api-catalog",
+      "item": [
+        { "href": "https://aitoolverse.ai/data/tools.json", "title": "All tools: slug, name, tagline, capabilities, category, pricing, skill level, popularity", "type": "application/json" },
+        { "href": "https://aitoolverse.ai/data/tool/chatgpt.json", "title": "One tool, with its website, pros, cons and open-source status: /data/tool/<slug>.json", "type": "application/json" },
+        { "href": "https://aitoolverse.ai/data/pipelines.json", "title": "All step-by-step pipelines", "type": "application/json" },
+        { "href": "https://aitoolverse.ai/data/search.json", "title": "Search index: capabilities with keywords, tools, pipelines and comparisons", "type": "application/json" }
+      ],
+      "service-doc": [
+        { "href": "https://aitoolverse.ai/llms.txt", "type": "text/plain" }
+      ]
+    }
+  ]
+}
