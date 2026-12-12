@@ -12,13 +12,14 @@ Owner's goal: a free page on aitoolverse.ai where anyone enters a website and le
 
 1. The visitor enters an address on `/agent-ready/`.
 2. The page calls `/api/agent-check?url=…`, a Cloudflare Worker in the same project (`worker/`). Only `/api/*` runs the Worker; every other request is served as static files, as before.
-3. The Worker fetches a few public files from that site, at most 12 requests:
+3. The Worker fetches a few public files from that site, at most about 15 requests:
    - `robots.txt` first;
    - the page itself (twice: once as HTML, once asking for Markdown);
    - `llms.txt` and `llms-full.txt`;
    - the sitemap;
    - `/.well-known/api-catalog` and `/.well-known/security.txt`;
-   - the `http://` address, to check that it redirects to `https://`.
+   - the `http://` address, to check that it redirects to `https://`;
+   - up to 3 of the page's own script files (same site, allowed by robots.txt), only when the HTML shows no WebMCP tools: tools are often registered from a script.
 4. It returns facts and check results. The page turns them into a score, fixes and the `llms.txt` draft, in the browser.
 
 ## Checks
@@ -52,7 +53,7 @@ The checker fetches addresses chosen by strangers, so it is guarded:
 
 ## Cloudflare free-plan fit
 
-- 100,000 requests a day, 10 ms of CPU per request and 50 outgoing requests per scan; a scan uses about 12.
+- 100,000 requests a day, 10 ms of CPU per request and 50 outgoing requests per scan; a scan uses about 15.
 - Parsing is light text matching on at most 250 KB.
 - The rate-limit binding needs Wrangler 4.36 or later. If it is not available on the plan, the Worker still runs, with only the cache as a brake.
 
