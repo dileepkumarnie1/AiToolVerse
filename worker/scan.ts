@@ -1,7 +1,7 @@
 // Fetches what the agent-ready checker needs from one website, carefully: public addresses only, redirects
 // followed by hand and re-checked, a timeout and a size cap on every request, and our honest user agent.
 // robots.txt is read first; if it forbids the page for us, the page is not fetched.
-import { buildReport, isChallenge, isPublicHostname, parseRobots, robotsAllowsUs, USER_AGENT, type Fetched, type RawScan } from './analyze.ts';
+import { buildReport, isChallenge, isPublicHostname, parseRobots, robotsAllowsUs, scriptSources, USER_AGENT, type Fetched, type RawScan } from './analyze.ts';
 import type { ScanReport } from './types.ts';
 
 /** fetch, or a stand-in (the Worker uses its own static files when the site checks itself). */
@@ -123,7 +123,14 @@ export async function scanSite(fetcher: Fetcher, target: URL, now = new Date()):
     if (childUrl && new URL(childUrl).hostname === target.hostname) sitemapPages = await safeFetch(fetcher, childUrl, { accept: 'application/xml,text/xml,*/*;q=0.5', maxBytes: 200_000 });
   }
 
-  const raw: RawScan = { target, checkedAt: now.toISOString(), robots, page, markdown, llms, llmsFull, sitemap, sitemapPages, apiCatalog, securityTxt, httpProbe };
+  // WebMCP tools are often registered from a script file: read up to 3 of the page's own, if robots.txt allows.
+  let scripts: Fetched[] | undefined;
+  if (page && page.status >= 200 && page.status < 300 && !/<form\b[^>]*\btoolname\s*=|modelContext\s*\.\s*registerTool/i.test(page.body)) {
+    const sources = scriptSources(page.body, new URL(page.url)).filter((src) => !rules || robotsAllowsUs(rules, new URL(src).pathname));
+    scripts = await Promise.all(sources.map((src) => safeFetch(fetcher, src, { accept: 'text/javascript,application/javascript,*/*;q=0.5', maxBytes: 200_000 })));
+  }
+
+  const raw: RawScan = { target, checkedAt: now.toISOString(), robots, page, markdown, llms, llmsFull, sitemap, sitemapPages, apiCatalog, securityTxt, httpProbe, scripts };
   return buildReport(raw);
 }
 

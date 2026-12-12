@@ -37,7 +37,7 @@ async function agentCheck(request: Request, env: Env, ctx: Context): Promise<Res
 
   // Same address within the hour: answer from the cache, so repeated checks don't load the other site.
   const cache = (globalThis.caches as unknown as { default?: Cache } | undefined)?.default;
-  const cacheKey = new Request(`https://agent-check.cache/v2?u=${encodeURIComponent(target.href)}`);
+  const cacheKey = new Request(`https://agent-check.cache/v3?u=${encodeURIComponent(target.href)}`);
   const cached = await cache?.match(cacheKey).catch(() => undefined);
   if (cached) return json(await cached.json(), 200, { 'x-agent-check-cache': 'hit' });
 

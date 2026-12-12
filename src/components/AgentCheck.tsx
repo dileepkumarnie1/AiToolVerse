@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CheckResult, ScanError, ScanReport, ScoredSection, Section, Status } from '../../worker/types';
-import { draftLlmsTxt, fixFor } from '../lib/agentFixes';
+import { draftLlmsTxt, fixFor, reportMarkdown, shareText, shareUrl, verdict } from '../lib/agentFixes';
 
 // The agent-ready checker on /agent-ready/. Calls the Worker at /api/agent-check only when the visitor asks;
 // everything from the scanned site is shown as text, never as HTML.
@@ -18,8 +18,6 @@ const ORDER: Record<Status, number> = { fail: 0, warn: 1, info: 2, pass: 3 };
 const STEP_MS = 900;
 const PREVIEW_LINES = 9;
 
-const verdict = (score: number) =>
-  score >= 85 ? 'Agent-ready' : score >= 70 ? 'Mostly ready' : score >= 50 ? 'Partly ready' : 'Not ready yet';
 const tone = (score: number): Status => (score >= 85 ? 'pass' : score >= 50 ? 'warn' : 'fail');
 const longDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 /** 0–100 as one of the 5% width classes (.heat-1…20): no inline styles under the CSP. */
@@ -87,7 +85,7 @@ function ScoreRing({ score }: { score: number }) {
         <circle className="ar-ring-track" cx="60" cy="60" r="52" pathLength={100} />
         <circle className={`ar-ring-fill ar-${tone(score)}`} cx="60" cy="60" r="52" pathLength={100} strokeDasharray={`${score} 100`} />
       </svg>
-      <p className="ar-ring-value">
+      <p className={score >= 100 ? 'ar-ring-value is-full' : 'ar-ring-value'}>
         <span className="sr-only">Score: {score} out of 100</span>
         <span aria-hidden="true">{shown}</span>
         <span className="ar-ring-of" aria-hidden="true">
@@ -167,6 +165,51 @@ function FixTile({ check, report, index }: { check: CheckResult; report: ScanRep
   );
 }
 
+function saveFile(name: string, text: string, type: string) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Share the result (a link that re-runs the check; nothing is stored) or save it as a PDF or Markdown file. */
+function ReportActions({ report }: { report: ScanReport }) {
+  const text = shareText(report);
+  const link = shareUrl(report);
+  const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  const day = report.checkedAt.slice(0, 10);
+  return (
+    <div className="ar-actions ar-noprint">
+      <div className="ar-action-group">
+        <span className="ar-action-label">Share</span>
+        <a className="btn-secondary px-3 py-1 text-xs" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+        <a className="btn-secondary px-3 py-1 text-xs" href={`mailto:?subject=${encodeURIComponent(`Agent check: ${report.host} scored ${report.score}/100`)}&body=${encodeURIComponent(text)}`}>
+          Email
+        </a>
+        <CopyButton text={link} label="Copy link" />
+        {canShare && (
+          <button type="button" className="btn-secondary px-3 py-1 text-xs" onClick={() => navigator.share({ title: `Agent check: ${report.host}`, text, url: link }).catch(() => {})}>
+            More…
+          </button>
+        )}
+      </div>
+      <div className="ar-action-group">
+        <span className="ar-action-label">Save</span>
+        <button type="button" className="btn-secondary px-3 py-1 text-xs" onClick={() => window.print()}>
+          PDF
+        </button>
+        <button type="button" className="btn-secondary px-3 py-1 text-xs" onClick={() => saveFile(`agent-check-${report.host}-${day}.md`, reportMarkdown(report), 'text/markdown')} title="Best for code: every fix keeps its exact formatting">
+          Markdown
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function Chip({ check }: { check: CheckResult }) {
   return (
     <li className="ar-chip" title={check.detail}>
@@ -195,6 +238,47 @@ export default function AgentCheck() {
     if (state.kind === 'done') results.current?.focus({ preventScroll: true });
   }, [state.kind]);
 
+  // Printing (the PDF button, or the browser's own print): open every fix and use the light look, so the
+  // page prints dark text on white with all steps and code; put things back afterwards.
+  useEffect(() => {
+    if (state.kind !== 'done') return;
+    const root = document.documentElement;
+    let theme: string | undefined;
+    let closed: HTMLDetailsElement[] = [];
+    let printing = false; // a print can fire these events more than once
+    const before = () => {
+      if (printing) return;
+      printing = true;
+      theme = root.dataset.theme;
+      root.dataset.theme = 'light';
+      closed = [...(results.current?.querySelectorAll<HTMLDetailsElement>('details:not([open])') ?? [])];
+      closed.forEach((d) => (d.open = true));
+    };
+    const after = () => {
+      if (!printing) return;
+      printing = false;
+      if (theme === undefined) delete root.dataset.theme;
+      else root.dataset.theme = theme;
+      closed.forEach((d) => (d.open = false));
+    };
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    return () => {
+      window.removeEventListener('beforeprint', before);
+      window.removeEventListener('afterprint', after);
+    };
+  }, [state.kind]);
+
+  // A shared link (?url=site) runs that check when the page opens.
+  useEffect(() => {
+    const shared = new URLSearchParams(window.location.search).get('url');
+    if (shared && input.current) {
+      input.current.value = shared.slice(0, 500);
+      void check();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const check = async () => {
     const site = input.current?.value.trim() ?? '';
     if (!site) return;
@@ -204,7 +288,11 @@ export default function AgentCheck() {
       const response = await fetch(`/api/agent-check?url=${encodeURIComponent(site)}`);
       const body = (await response.json().catch(() => null)) as ScanReport | ScanError | null;
       if (!response.ok || !body || 'error' in body) setState({ kind: 'error', message: body && 'error' in body ? body.error : 'The check is not available right now. Please try again later.' });
-      else setState({ kind: 'done', report: body });
+      else {
+        setState({ kind: 'done', report: body });
+        // Keep the address bar shareable: it now re-runs this check.
+        history.replaceState(null, '', `${location.pathname}?url=${encodeURIComponent(site)}`);
+      }
     } catch {
       setState({ kind: 'error', message: 'The check could not be reached. Check your connection and try again.' });
     }
@@ -222,14 +310,7 @@ export default function AgentCheck() {
   const llmsLines = llms.split('\n');
   const phase = state.kind === 'loading' ? 'loading' : report ? 'done' : 'idle';
 
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([llms], { type: 'text/plain' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'llms.txt';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
+  const hasLlms = report?.checks.some((c) => c.id === 'llms-txt' && c.status === 'pass') ?? false;
 
   return (
     <div className="space-y-8">
@@ -238,7 +319,7 @@ export default function AgentCheck() {
           event.preventDefault();
           void check();
         }}
-        className="card p-5 sm:p-6">
+        className="card ar-noprint p-5 sm:p-6">
         <label htmlFor="agent-url" className="text-sm font-medium text-ink-800 dark:text-ink-100">
           Website address
         </label>
@@ -251,6 +332,12 @@ export default function AgentCheck() {
         <p className="mt-3 text-xs muted">Public pages only. No logins, nothing stored.</p>
       </form>
 
+      {report && (
+        <p className="ar-print-only text-sm">
+          AIToolVerse Agent check · run it again: {shareUrl(report)}
+        </p>
+      )}
+
       <AgentPath phase={phase} step={step} report={report} />
 
       <div aria-live="polite">
@@ -259,7 +346,7 @@ export default function AgentCheck() {
       </div>
 
       {report && (
-        <div ref={results} tabIndex={-1} className="space-y-12 outline-none">
+        <div ref={results} tabIndex={-1} className="ar-report space-y-12 outline-none">
           <section className="card ar-score ar-in" aria-label="Result">
             <ScoreRing score={report.score} />
             <div className="min-w-0">
@@ -282,13 +369,14 @@ export default function AgentCheck() {
               <p className="mt-3 text-xs muted">
                 {[report.site.platform && `Built with ${report.site.platform}`, report.site.hosting && `served by ${report.site.hosting}`, `checked ${longDate(report.checkedAt)}`].filter(Boolean).join(' · ')}
               </p>
+              <ReportActions report={report} />
             </div>
           </section>
 
           {toFix.length > 0 && (
             <section>
               <h2 className="ar-h2">What to fix first</h2>
-              <p className="mt-1 text-sm muted">Open a tile for steps and code to copy.</p>
+              <p className="ar-noprint mt-1 text-sm muted">Open a tile for steps and code to copy.</p>
               <ul className="ar-grid mt-4">
                 {toFix.map((c, i) => (
                   <FixTile key={c.id} check={c} report={report} index={i} />
@@ -298,19 +386,23 @@ export default function AgentCheck() {
           )}
 
           <section>
-            <h2 className="ar-h2">Your llms.txt, ready to copy</h2>
+            <h2 className="ar-h2">{hasLlms ? 'You already have an llms.txt' : 'Your llms.txt, ready to copy'}</h2>
+            {hasLlms && <p className="mt-1 text-sm muted">Here is one built from your pages, to compare with yours.</p>}
             <div className="ar-file mt-4">
               <div className="ar-file-head">
                 <span className="ar-file-name">llms.txt</span>
                 <span className="ml-auto flex gap-2">
                   <CopyButton text={llms} />
-                  <button type="button" className="btn-secondary px-3 py-1 text-xs" onClick={download}>
+                  <button type="button" className="btn-secondary px-3 py-1 text-xs" onClick={() => saveFile('llms.txt', llms, 'text/plain')}>
                     Download
                   </button>
                 </span>
               </div>
               <pre className={fullDraft ? 'ar-file-body' : 'ar-file-body is-short'}>
                 <code>{fullDraft ? llms : llmsLines.slice(0, PREVIEW_LINES).join('\n')}</code>
+              </pre>
+              <pre className="ar-file-body ar-print-only">
+                <code>{llms}</code>
               </pre>
               <div className="ar-file-foot">
                 <span className="text-xs muted">Made from your pages. Check it, then publish it at {new URL(report.finalUrl).origin}/llms.txt</span>

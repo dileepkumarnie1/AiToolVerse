@@ -314,6 +314,24 @@ export interface Fetched {
   error?: string;
 }
 
+/** The page's own script files (same site), at most `limit`: WebMCP tools are often registered from one. */
+export function scriptSources(html: string, pageUrl: URL, limit = 3): string[] {
+  const urls: string[] = [];
+  for (const m of html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)) {
+    try {
+      const url = new URL(decodeEntities(m[1]), pageUrl);
+      if (url.hostname === pageUrl.hostname && /^https?:$/.test(url.protocol) && !urls.includes(url.href)) urls.push(url.href);
+    } catch {
+      /* not an address */
+    }
+    if (urls.length >= limit) break;
+  }
+  return urls;
+}
+
+/** A script that registers WebMCP tools (minified code keeps these names). */
+export const scriptHasWebmcp = (js: string) => /modelContext/.test(js) && /registerTool/.test(js);
+
 export interface RawScan {
   target: URL;
   checkedAt: string;
@@ -329,6 +347,8 @@ export interface RawScan {
   apiCatalog: Fetched;
   securityTxt: Fetched;
   httpProbe?: Fetched;
+  /** The page's own script files, read only when the HTML itself shows no WebMCP tools. */
+  scripts?: Fetched[];
 }
 
 const ok = (f?: Fetched) => !!f && f.status >= 200 && f.status < 300;
@@ -431,8 +451,10 @@ export function buildReport(raw: RawScan): ScanReport {
   else add('usable', 'api-catalog', 'warn', 'No API catalog or Link header', 'Agents get no pointer to your data or API from your responses.', 1);
 
   if (facts) {
-    if (facts.webmcp) add('usable', 'webmcp', 'pass', 'WebMCP tools found', 'The page offers actions that browser agents can call directly.', 2);
-    else add('usable', 'webmcp', 'warn', 'No WebMCP tools found', 'Browser agents must click through your pages. WebMCP lets you offer actions directly. (Tools set up in a separate script file cannot be seen by this check.)', 2);
+    const inScript = !facts.webmcp && !!raw.scripts?.some((f) => ok(f) && scriptHasWebmcp(f.body));
+    if (facts.webmcp || inScript)
+      add('usable', 'webmcp', 'pass', 'WebMCP tools found', inScript ? "Your page's own script offers actions that browser agents can call directly." : 'The page offers actions that browser agents can call directly.', 2);
+    else add('usable', 'webmcp', 'warn', 'No WebMCP tools found', 'Browser agents must click through your pages. WebMCP lets you offer actions directly.', 2);
 
     if (!facts.fields) add('usable', 'labelled-fields', 'pass', 'No form fields to label', 'This page has no form fields.', 1);
     else if (!facts.unlabelledFields) add('usable', 'labelled-fields', 'pass', 'Form fields are labelled', `All ${plural(facts.fields, 'field')} have a label.`, 2);
