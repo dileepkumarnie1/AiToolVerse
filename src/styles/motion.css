@@ -1175,6 +1175,10 @@ a:hover > .logo-mark {
   letter-spacing: -0.032em;
   color: var(--text-strong);
 }
+.ar-ring-value.is-full {
+  font-size: 2.25rem;
+  padding-top: 3rem;
+}
 .ar-ring-of {
   margin-left: 0.15rem;
   font-family: var(--font-sans);
@@ -1474,4 +1478,74 @@ details[open] .ar-chevron {
     opacity: 0;
     transform: translateY(10px);
   }
+}
+
+/* Agent check: share and save the result. */
+.ar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.ar-action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 0.5rem;
+}
+/* Share and save: the raised blue key (.btn-primary), sized down to sit in a row. */
+.ar-action-btn {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.8125rem;
+}
+.ar-action-label {
+  margin-right: 0.15rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Printing the result (the PDF button saves through the browser's print): only the report, dark text on
+   white (the component switches to the light look while printing), every fix open, code wrapped. */
+@media screen {
+  .ar-print-only {
+    display: none;
+  }
+}
+@media print {
+  body:has(.ar-report) :is(.site-header, footer, .bg-water, .ar-noprint, .ar-report button, .ar-file-body.is-short, .ar-chevron) {
+    display: none !important;
+  }
+  .ar-report pre {
+    overflow: visible;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ar-report :is(.ar-tile, .ar-code, .ar-score, .ar-file-head, .ar-chip),
+  .ar-stage {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  .ar-report h2 {
+    break-after: avoid;
+  }
+  :is(.ar-in, .ar-ring-fill, .ar-bar) {
+    animation: none !important;
+  }
+  :is(.ar-mark, .heat, .ar-ring, .ar-stage-num, .ar-steps li) {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+/* Agent check: why a result is partial (the page itself could not be read). */
+.ar-partial {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--status-warn);
+  border-radius: 0.4rem;
+  background: var(--paper-3);
+  font-size: 0.875rem;
+  color: var(--text);
 }

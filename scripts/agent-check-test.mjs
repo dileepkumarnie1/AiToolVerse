@@ -142,6 +142,33 @@ await test('redirects to private addresses are refused', async () => {
   assert.equal(f.status, 0);
   assert.match(f.error, /do not visit/);
 });
+await test('WebMCP tools in the page\'s own script are found', async () => {
+  const withScript = async (url) => {
+    if (url === 'https://acme-bakery.com/') return new Response('<html><head><title>A</title><script type="module" src="/_astro/app.js"></script><script src="https://cdn.other.com/x.js"></script></head><body>Hi</body></html>', { headers: { 'content-type': 'text/html' } });
+    if (url === 'https://acme-bakery.com/_astro/app.js') return new Response('var d=document;d.modelContext&&d.modelContext.registerTool({name:"s"})', { headers: { 'content-type': 'text/javascript' } });
+    if (url.startsWith('https://cdn.other.com/')) throw new Error('fetched another site');
+    return fakeFetch(url);
+  };
+  const r = await scanSite(withScript, new URL('https://acme-bakery.com/'));
+  assert.equal(r.checks.find((c) => c.id === 'webmcp').status, 'pass');
+  assert.equal(report.checks.find((c) => c.id === 'webmcp').status, 'pass'); // the canned page has a toolname form
+});
+await test('a blocked page gives a partial result with the reason, and no host guess', async () => {
+  const limited = async (url) => (url === 'https://acme-bakery.com/' ? new Response('slow down', { status: 429, headers: { 'content-type': 'text/html', 'cf-ray': 'x' } }) : fakeFetch(url));
+  const r = await scanSite(limited, new URL('https://acme-bakery.com/'));
+  assert.match(r.partial, /HTTP 429 \(too many requests\)/);
+  assert.equal(r.site.hosting, undefined);
+  assert.equal(r.security.total, 0);
+  assert.equal(report.partial, undefined);
+});
+await test('a page cut at the size cap does not report a missing heading', async () => {
+  const huge = async (url) =>
+    url === 'https://acme-bakery.com/' ? new Response('<html><head><title>Big</title></head><body>' + 'x'.repeat(300_000) + '<h1>Late</h1></body></html>', { headers: { 'content-type': 'text/html' } }) : fakeFetch(url);
+  const r = await scanSite(huge, new URL('https://acme-bakery.com/'));
+  const h = r.checks.find((c) => c.id === 'heading');
+  assert.equal(h.status, 'info');
+  assert.equal(r.checks.find((c) => c.id === 'structured-data').status, 'info');
+});
 await test('bodies are capped', async () => {
   const big = async () => new Response('x'.repeat(50_000), { headers: { 'content-type': 'text/plain' } });
   assert.equal((await safeFetch(big, 'https://acme-bakery.com/', { maxBytes: 1000 })).body.length, 1000);

@@ -1,0 +1,14 @@
+# graphify: graph the code only. Catalog data, logos, images and docs are not architecture.
+src/data/
+public/
+data/
+docs/
+tests/visual/__screenshots__/
+*.md
+*.webp
+*.jpg
+*.png
+*.svg
+.env*
+.claude/
+*.html

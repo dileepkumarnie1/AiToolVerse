@@ -282,3 +282,75 @@ export function draftLlmsTxt(r: Report): string {
   if (others.length) lines.push('', '## More pages', '', ...others.map((u) => `- [${titleOf(u)}](${u})`));
   return `${lines.join('\n')}\n`;
 }
+
+export const verdict = (score: number) =>
+  score >= 85 ? 'Agent-ready' : score >= 70 ? 'Mostly ready' : score >= 50 ? 'Partly ready' : 'Not ready yet';
+
+/** The address that re-runs this check: shared links and the report point to it. */
+export function shareUrl(r: Pick<ScanReport, 'finalUrl'>): string {
+  const u = new URL(r.finalUrl);
+  return `https://aitoolverse.ai/agent-ready/?url=${encodeURIComponent(u.host + (u.pathname === '/' ? '' : u.pathname))}`;
+}
+
+/** A short summary for WhatsApp and email. */
+export function shareText(r: ScanReport): string {
+  const toFix = r.checks.filter((c) => c.section !== 'security' && (c.status === 'fail' || c.status === 'warn'));
+  return [
+    r.partial ? `${r.host}: partial result (${r.score}/100) on the AIToolVerse Agent check. The page itself could not be read.` : `${r.host} scored ${r.score}/100 on the AIToolVerse Agent check (${verdict(r.score)}).`,
+    `Find ${r.sections.access} · Read ${r.sections.readable} · Use ${r.sections.usable} · Security headers ${r.security.total ? `${r.security.passed}/${r.security.total}` : 'not checked'}`,
+    ...(toFix.length ? ['', 'To fix first:', ...toFix.slice(0, 5).map((c) => `- ${c.title}`)] : []),
+    '',
+    `Full results and fixes: ${shareUrl(r)}`,
+  ].join('\n');
+}
+
+/** A fenced code block that survives code containing backticks. */
+const fence = (text: string, lang = '') => {
+  const longest = Math.max(2, ...[...text.matchAll(/`+/g)].map((m) => m[0].length));
+  const ticks = '`'.repeat(longest + 1);
+  return `${ticks}${lang}\n${text.replace(/\n$/, '')}\n${ticks}`;
+};
+const langOf = (label: string) => (/html/i.test(label) ? 'html' : /javascript|next\.config/i.test(label) ? 'js' : /vercel\.json|json/i.test(label) ? 'json' : /nginx/i.test(label) ? 'nginx' : /apache|htaccess/i.test(label) ? 'apache' : '');
+
+/**
+ * The whole result as a Markdown file: scores, every fix with its steps and code (fenced, so it pastes
+ * into an editor unchanged), what already works, and the draft llms.txt.
+ */
+export function reportMarkdown(r: ScanReport): string {
+  const date = new Date(r.checkedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const order = { fail: 0, warn: 1, info: 2, pass: 3 } as const;
+  const sorted = [...r.checks].sort((a, b) => order[a.status] - order[b.status] || b.weight - a.weight);
+  const mark = { pass: '✓', warn: '!', fail: '✗', info: 'i' } as const;
+  const out: string[] = [
+    `# Agent check: ${r.host}`,
+    '',
+    `**${r.score}/100 · ${r.partial ? 'Partial check' : verdict(r.score)}** · checked ${date} by the AIToolVerse Agent check (${shareUrl(r)})`,
+    '',
+    ...(r.partial ? [`> **Partial result.** ${r.partial}`, ''] : []),
+    '| Find | Read | Use | Security headers |',
+    '|---|---|---|---|',
+    `| ${r.sections.access} | ${r.sections.readable} | ${r.sections.usable} | ${r.security.total ? `${r.security.passed} of ${r.security.total}` : 'not checked'} |`,
+    '',
+    [r.site.platform && `Built with ${r.site.platform}`, r.site.hosting && `served by ${r.site.hosting}`].filter(Boolean).join(', ') || '',
+  ];
+  const fixSection = (title: string, checks: CheckResult[]) => {
+    if (!checks.length) return;
+    out.push('', `## ${title}`);
+    for (const c of checks) {
+      out.push('', `### ${mark[c.status]} ${c.title}`, '', c.detail);
+      const fix = fixFor(c, r);
+      if (!fix) continue;
+      if (fix.steps.length) out.push('', ...fix.steps.map((s, i) => `${i + 1}. ${s}`));
+      for (const block of fix.code ?? []) out.push('', `**${block.label}**`, '', fence(block.text, langOf(block.label)));
+    }
+  };
+  fixSection('What to fix first', sorted.filter((c) => c.section !== 'security' && (c.status === 'fail' || c.status === 'warn')));
+  fixSection('Security headers to add', sorted.filter((c) => c.section === 'security' && c.status !== 'pass'));
+  const notes = sorted.filter((c) => c.status === 'info');
+  if (notes.length) out.push('', '## Good to know', '', ...notes.map((c) => `- **${c.title}:** ${c.detail}`));
+  const passed = sorted.filter((c) => c.status === 'pass');
+  if (passed.length) out.push('', '## Already working', '', ...passed.map((c) => `- ✓ ${c.title}`));
+  out.push('', '## Draft llms.txt', '', `Check the wording, then publish it at ${origin(r)}/llms.txt.`, '', fence(draftLlmsTxt(r), 'markdown'));
+  out.push('', '---', '', 'One page, checked once from a cloud server: a guide, not a guarantee. Real agents and visitors may be treated differently. A quick look at public pages and headers, not a security audit; no scan can prove a site cannot be hacked.', '');
+  return out.join('\n');
+}

@@ -42,6 +42,8 @@ export interface ScanReport {
   security: { passed: number; total: number };
   checks: CheckResult[];
   site: SiteFacts;
+  /** Set when the page itself could not be read: why, in plain words. The score then rests on site files only. */
+  partial?: string;
 }
 
 export interface ScanError {
