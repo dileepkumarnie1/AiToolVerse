@@ -77,13 +77,13 @@ function useCountUp(target: number) {
   return value;
 }
 
-function ScoreRing({ score }: { score: number }) {
+function ScoreRing({ score, partial = false }: { score: number; partial?: boolean }) {
   const shown = useCountUp(score);
   return (
     <div className="ar-ring">
       <svg viewBox="0 0 120 120" aria-hidden="true">
         <circle className="ar-ring-track" cx="60" cy="60" r="52" pathLength={100} />
-        <circle className={`ar-ring-fill ar-${tone(score)}`} cx="60" cy="60" r="52" pathLength={100} strokeDasharray={`${score} 100`} />
+        <circle className={`ar-ring-fill ar-${partial ? 'info' : tone(score)}`} cx="60" cy="60" r="52" pathLength={100} strokeDasharray={`${score} 100`} />
       </svg>
       <p className={score >= 100 ? 'ar-ring-value is-full' : 'ar-ring-value'}>
         <span className="sr-only">Score: {score} out of 100</span>
@@ -112,10 +112,19 @@ function AgentPath({ phase, step, report }: { phase: 'idle' | 'loading' | 'done'
             <span className="ar-stage-name">{s.name}</span>
             {report ? (
               <>
-                <span className={`ar-stage-score ar-${tone(value)}`}>{isSecurity ? `${report.security.passed}/${report.security.total}` : value}</span>
-                <span className="heat ar-stage-bar" aria-hidden="true">
-                  <span className={`heat-fill ar-bar ar-${tone(value)} ${heat(value)}`} />
-                </span>
+                {isSecurity && !report.security.total ? (
+                  <>
+                    <span className="ar-stage-score ar-info">–</span>
+                    <span className="ar-stage-hint">Not checked</span>
+                  </>
+                ) : (
+                  <>
+                    <span className={`ar-stage-score ar-${tone(value)}`}>{isSecurity ? `${report.security.passed}/${report.security.total}` : value}</span>
+                    <span className="heat ar-stage-bar" aria-hidden="true">
+                      <span className={`heat-fill ar-bar ar-${tone(value)} ${heat(value)}`} />
+                    </span>
+                  </>
+                )}
               </>
             ) : (
               <span className="ar-stage-hint">{state === 'active' ? 'Checking…' : state === 'passed' ? 'Done' : s.hint}</span>
@@ -348,10 +357,11 @@ export default function AgentCheck() {
       {report && (
         <div ref={results} tabIndex={-1} className="ar-report space-y-12 outline-none">
           <section className="card ar-score ar-in" aria-label="Result">
-            <ScoreRing score={report.score} />
+            <ScoreRing score={report.score} partial={!!report.partial} />
             <div className="min-w-0">
               <p className="eyebrow break-all">{report.host}</p>
-              <p className="heading-lg mt-1">{verdict(report.score)}</p>
+              <p className="heading-lg mt-1">{report.partial ? 'Partial check' : verdict(report.score)}</p>
+              {report.partial && <p className="ar-partial">{report.partial}</p>}
               <ul className="ar-tally">
                 <li>
                   <strong>{toFix.length}</strong> to fix
@@ -360,15 +370,22 @@ export default function AgentCheck() {
                   <strong>{working.length}</strong> working
                 </li>
                 <li>
-                  <strong>
-                    {report.security.passed}/{report.security.total}
-                  </strong>{' '}
-                  security headers
+                  {report.security.total ? (
+                    <>
+                      <strong>
+                        {report.security.passed}/{report.security.total}
+                      </strong>{' '}
+                      security headers
+                    </>
+                  ) : (
+                    'Security headers not checked'
+                  )}
                 </li>
               </ul>
               <p className="mt-3 text-xs muted">
                 {[report.site.platform && `Built with ${report.site.platform}`, report.site.hosting && `served by ${report.site.hosting}`, `checked ${longDate(report.checkedAt)}`].filter(Boolean).join(' · ')}
               </p>
+              <p className="mt-1 text-xs muted">One page, checked once from a cloud server. A guide, not a guarantee: real agents and visitors may be treated differently.</p>
               <ReportActions report={report} />
             </div>
           </section>
@@ -418,7 +435,7 @@ export default function AgentCheck() {
           <section>
             <h2 className="ar-h2">Security headers</h2>
             <p className="mt-1 text-sm muted">
-              {report.security.passed} of {report.security.total} passed. A quick look at public headers, not a security audit.
+              {report.security.total ? `${report.security.passed} of ${report.security.total} passed. A quick look at public headers, not a security audit.` : 'Not checked: the page itself did not load for our checker.'}
             </p>
             {securityToFix.length > 0 && (
               <ul className="ar-grid mt-4">

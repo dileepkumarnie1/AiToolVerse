@@ -305,12 +305,18 @@ export function hostingFrom(headers: Record<string, string>): string | undefined
 
 // ---------------------------------------------------------------- checks
 
+/** How much of a page's HTML is read (bytes): parsing stays well inside the free plan's CPU limit. */
+export const PAGE_CAP = 250_000;
+const CAP_KB = PAGE_CAP / 1000;
+
 export interface Fetched {
   url: string;
   status: number;
   headers: Record<string, string>;
   setCookies: string[];
   body: string;
+  /** The body was cut at the size cap: something missing may simply be further down. */
+  truncated?: boolean;
   error?: string;
 }
 
@@ -424,10 +430,12 @@ export function buildReport(raw: RawScan): ScanReport {
     add('readable', 'lang', facts.lang ? 'pass' : 'warn', facts.lang ? 'Language declared' : 'No language declared', facts.lang ? `The page says it is in "${facts.lang}".` : 'The <html> tag has no lang attribute.', 1);
 
     if (facts.h1Count === 1) add('readable', 'heading', 'pass', 'One main heading', 'Agents can tell what the page is about.', 1);
+    else if (!facts.h1Count && page?.truncated) add('readable', 'heading', 'info', 'Main heading not checked', `The page is larger than ${CAP_KB} KB; no h1 heading was in the part we read.`, 0);
     else add('readable', 'heading', 'warn', facts.h1Count ? 'Several main headings' : 'No main heading', `Found ${plural(facts.h1Count, 'h1 heading')}; one is clearest.`, 1);
 
     if (facts.jsonLdTypes.length || facts.microdata)
       add('readable', 'structured-data', 'pass', 'Structured data found', facts.jsonLdTypes.length ? `Types: ${facts.jsonLdTypes.join(', ')}.` : 'Microdata is used.', 2);
+    else if (page?.truncated) add('readable', 'structured-data', 'info', 'Structured data not checked', `The page is larger than ${CAP_KB} KB; none was in the part we read.`, 0);
     else add('readable', 'structured-data', 'warn', 'No structured data', 'Facts such as your business, products or prices are not marked up for machines (schema.org).', 2);
 
     const mdServed = raw.markdown && ok(raw.markdown) && /text\/markdown/i.test(raw.markdown.headers['content-type'] ?? '');
@@ -508,8 +516,17 @@ export function buildReport(raw: RawScan): ScanReport {
     sitemapUrls: sitemapOk ? sitemapUrls((ok(raw.sitemapPages) ? raw.sitemapPages! : raw.sitemap!).body, finalUrl.hostname) : [],
     blockedAgents: blocked.map((a) => a.label),
     platform: facts?.platform,
-    hosting: page ? hostingFrom(page.headers) : undefined,
+    hosting: page && ok(page) ? hostingFrom(page.headers) : undefined, // a block page's headers say who blocked, not who hosts
   };
+
+  // When the page itself could not be read, the score rests on a few site files only: say so.
+  const partial = !page
+    ? 'Your robots.txt asks our checker not to read this page, so the score uses only robots.txt, llms.txt and the sitemap.'
+    : isChallenge(page)
+      ? `${finalUrl.hostname} showed our checker a bot wall (HTTP ${page.status}), so we could not read the page. Many AI agents will be stopped the same way. The score uses only robots.txt, llms.txt and the sitemap.`
+      : !ok(page)
+        ? `${finalUrl.hostname} answered HTTP ${page.status}${page.status === 429 ? ' (too many requests)' : ''} to our checker, so we could not read the page. Large sites often limit automated visits from cloud servers; AI agents may get the same answer, or may be let through. The score uses only robots.txt, llms.txt and the sitemap.`
+        : undefined;
 
   return {
     url: raw.target.href,
@@ -521,6 +538,7 @@ export function buildReport(raw: RawScan): ScanReport {
     security: { passed: security.filter((c) => c.status === 'pass').length, total: security.length },
     checks,
     site,
+    ...(partial ? { partial } : {}),
   };
 }
 

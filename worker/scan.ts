@@ -1,7 +1,7 @@
 // Fetches what the agent-ready checker needs from one website, carefully: public addresses only, redirects
 // followed by hand and re-checked, a timeout and a size cap on every request, and our honest user agent.
 // robots.txt is read first; if it forbids the page for us, the page is not fetched.
-import { buildReport, isChallenge, isPublicHostname, parseRobots, robotsAllowsUs, scriptSources, USER_AGENT, type Fetched, type RawScan } from './analyze.ts';
+import { buildReport, isChallenge, isPublicHostname, PAGE_CAP, parseRobots, robotsAllowsUs, scriptSources, USER_AGENT, type Fetched, type RawScan } from './analyze.ts';
 import type { ScanReport } from './types.ts';
 
 /** fetch, or a stand-in (the Worker uses its own static files when the site checks itself). */
@@ -46,7 +46,7 @@ export async function safeFetch(fetcher: Fetcher, start: string, options: Option
       status: response.status,
       headers: Object.fromEntries([...response.headers].map(([k, v]) => [k.toLowerCase(), v])),
       setCookies: typeof response.headers.getSetCookie === 'function' ? response.headers.getSetCookie() : [],
-      body: await readCapped(response, options.maxBytes),
+      ...(await readCapped(response, options.maxBytes)),
     };
   }
   return failed(url, 'it redirected too many times');
@@ -57,8 +57,8 @@ export class UnreachableError extends Error {}
 
 const failed = (url: string, error: string): Fetched => ({ url, status: 0, headers: {}, setCookies: [], body: '', error });
 
-async function readCapped(response: Response, maxBytes: number): Promise<string> {
-  if (!response.body) return '';
+async function readCapped(response: Response, maxBytes: number): Promise<{ body: string; truncated?: boolean }> {
+  if (!response.body) return { body: '' };
   const reader = response.body.getReader();
   const chunks: Uint8Array[] = [];
   let size = 0;
@@ -82,7 +82,7 @@ async function readCapped(response: Response, maxBytes: number): Promise<string>
     offset += part.byteLength;
     if (offset >= bytes.byteLength) break;
   }
-  return new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+  return { body: new TextDecoder('utf-8', { fatal: false }).decode(bytes), ...(size >= maxBytes ? { truncated: true } : {}) };
 }
 
 /** Scans one public page and its site's agent files. The address must already be checked by normalizeTarget. */
@@ -95,7 +95,7 @@ export async function scanSite(fetcher: Fetcher, target: URL, now = new Date()):
   const text = 'text/plain,text/markdown,*/*;q=0.5';
 
   const [page, markdown, llms, llmsFull, sitemap, apiCatalog, securityTxt, httpProbe] = await Promise.all([
-    pageAllowed ? safeFetch(fetcher, target.href, { maxBytes: 250_000 }) : Promise.resolve(undefined),
+    pageAllowed ? safeFetch(fetcher, target.href, { maxBytes: PAGE_CAP }) : Promise.resolve(undefined),
     pageAllowed ? safeFetch(fetcher, target.href, { accept: 'text/markdown', maxBytes: 4_000 }) : Promise.resolve(undefined),
     safeFetch(fetcher, `${origin}/llms.txt`, { accept: text, maxBytes: 8_000 }),
     safeFetch(fetcher, `${origin}/llms-full.txt`, { accept: text, maxBytes: 2_000 }),

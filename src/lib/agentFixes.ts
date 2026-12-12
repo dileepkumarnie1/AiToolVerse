@@ -296,8 +296,8 @@ export function shareUrl(r: Pick<ScanReport, 'finalUrl'>): string {
 export function shareText(r: ScanReport): string {
   const toFix = r.checks.filter((c) => c.section !== 'security' && (c.status === 'fail' || c.status === 'warn'));
   return [
-    `${r.host} scored ${r.score}/100 on the AIToolVerse Agent check (${verdict(r.score)}).`,
-    `Find ${r.sections.access} · Read ${r.sections.readable} · Use ${r.sections.usable} · Security headers ${r.security.passed}/${r.security.total}`,
+    r.partial ? `${r.host}: partial result (${r.score}/100) on the AIToolVerse Agent check. The page itself could not be read.` : `${r.host} scored ${r.score}/100 on the AIToolVerse Agent check (${verdict(r.score)}).`,
+    `Find ${r.sections.access} · Read ${r.sections.readable} · Use ${r.sections.usable} · Security headers ${r.security.total ? `${r.security.passed}/${r.security.total}` : 'not checked'}`,
     ...(toFix.length ? ['', 'To fix first:', ...toFix.slice(0, 5).map((c) => `- ${c.title}`)] : []),
     '',
     `Full results and fixes: ${shareUrl(r)}`,
@@ -324,11 +324,12 @@ export function reportMarkdown(r: ScanReport): string {
   const out: string[] = [
     `# Agent check: ${r.host}`,
     '',
-    `**${r.score}/100 · ${verdict(r.score)}** · checked ${date} by the AIToolVerse Agent check (${shareUrl(r)})`,
+    `**${r.score}/100 · ${r.partial ? 'Partial check' : verdict(r.score)}** · checked ${date} by the AIToolVerse Agent check (${shareUrl(r)})`,
     '',
+    ...(r.partial ? [`> **Partial result.** ${r.partial}`, ''] : []),
     '| Find | Read | Use | Security headers |',
     '|---|---|---|---|',
-    `| ${r.sections.access} | ${r.sections.readable} | ${r.sections.usable} | ${r.security.passed} of ${r.security.total} |`,
+    `| ${r.sections.access} | ${r.sections.readable} | ${r.sections.usable} | ${r.security.total ? `${r.security.passed} of ${r.security.total}` : 'not checked'} |`,
     '',
     [r.site.platform && `Built with ${r.site.platform}`, r.site.hosting && `served by ${r.site.hosting}`].filter(Boolean).join(', ') || '',
   ];
@@ -350,6 +351,6 @@ export function reportMarkdown(r: ScanReport): string {
   const passed = sorted.filter((c) => c.status === 'pass');
   if (passed.length) out.push('', '## Already working', '', ...passed.map((c) => `- ✓ ${c.title}`));
   out.push('', '## Draft llms.txt', '', `Check the wording, then publish it at ${origin(r)}/llms.txt.`, '', fence(draftLlmsTxt(r), 'markdown'));
-  out.push('', '---', '', 'A quick look at public pages and headers, not a security audit. No scan can prove a site cannot be hacked.', '');
+  out.push('', '---', '', 'One page, checked once from a cloud server: a guide, not a guarantee. Real agents and visitors may be treated differently. A quick look at public pages and headers, not a security audit; no scan can prove a site cannot be hacked.', '');
   return out.join('\n');
 }

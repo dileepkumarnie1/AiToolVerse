@@ -1533,3 +1533,14 @@ details[open] .ar-chevron {
     -webkit-print-color-adjust: exact;
   }
 }
+
+/* Agent check: why a result is partial (the page itself could not be read). */
+.ar-partial {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-left: 3px solid var(--status-warn);
+  border-radius: 0.4rem;
+  background: var(--paper-3);
+  font-size: 0.875rem;
+  color: var(--text);
+}
