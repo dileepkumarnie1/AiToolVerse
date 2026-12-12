@@ -21,6 +21,7 @@ const steps = pipeline.steps.map((s) => ({
 ---
 
 <Base
+  alternateMarkdown={`/pipelines/${pipeline.slug}.md`}
   ogImage={`/og/pipelines/${pipeline.slug}.png`}
   ogImageAlt={`${pipeline.title}: ${pipeline.outcome}`}
   title={pickTitle(`${pipeline.title}: AI tools step by step`, `${pipeline.title}, step by step`, pipeline.title)}

@@ -6,6 +6,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </.well-known/api-catalog>; rel="api-catalog"
 
 # Firebase's sign-in helper pages (scripts/auth-helper.mjs). The site loads /__/auth/iframe in a
 # hidden frame, so these pages must not carry the site-wide "never frame" headers. Firebase serves
@@ -17,6 +18,11 @@
   ! Content-Security-Policy
   ! Cross-Origin-Opener-Policy
   Cache-Control: public, max-age=1800
+
+# The API catalog for agents (RFC 9727). Its file has no extension, so name its type here.
+/.well-known/api-catalog
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+  Cache-Control: public, max-age=3600
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

@@ -14,15 +14,19 @@ interface Props {
   breadcrumbs?: { name: string; path: string }[];
   /** Machine-readable version of this page (e.g. /data/tool/<slug>.json), linked for agents. */
   alternateJson?: string;
+  /** Plain Markdown version of this page (e.g. /tools/<slug>.md), linked for agents. */
+  alternateMarkdown?: string;
   /** Social preview image path (1200×630), from src/pages/og/. Defaults to the site-wide one. */
   ogImage?: string;
   ogImageAlt?: string;
 }
 
-const { title, description, noindex = false, jsonLd, breadcrumbs, alternateJson, ogImage = '/og.png', ogImageAlt = 'AIToolVerse: find the right AI tool, and the steps to use it.' } = Astro.props;
+const { title, description, noindex = false, jsonLd, breadcrumbs, alternateJson, alternateMarkdown, ogImage = '/og.png', ogImageAlt = 'AIToolVerse: find the right AI tool, and the steps to use it.' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Cloudflare Web Analytics: counts page views without cookies. Off unless the site key is set (see .env.example).
 const analyticsSite = import.meta.env.PUBLIC_CF_ANALYTICS_SITE;
+// Chrome origin-trial token for WebMCP (see src/scripts/webmcp.ts). Off unless set (see .env.example).
+const webmcpToken = import.meta.env.PUBLIC_WEBMCP_ORIGIN_TRIAL;
 const fullTitle = withBrand(title);
 const crumbList = breadcrumbs?.length
   ? {
@@ -49,6 +53,8 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="This week in AI" href="/weekly/rss.xml" />
     {alternateJson && <link rel="alternate" type="application/json" href={alternateJson} />}
+    {alternateMarkdown && <link rel="alternate" type="text/markdown" href={alternateMarkdown} />}
+    {webmcpToken && <meta http-equiv="origin-trial" content={webmcpToken} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AIToolVerse" />
     <meta property="og:title" content={fullTitle} />
@@ -71,6 +77,8 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
     <Footer />
     <script>
       import '../scripts/ui.ts';
+      import { registerAgentTools } from '../scripts/webmcp.ts';
+      registerAgentTools();
       // The water background is drawn once, after the page has loaded and the browser is idle.
       const water = document.querySelector<HTMLCanvasElement>('.bg-water');
       if (water) {
