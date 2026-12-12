@@ -39,7 +39,7 @@ function Mark({ status }: { status: Status }) {
   );
 }
 
-function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
+function CopyButton({ text, label = 'Copy', className = 'btn-secondary px-3 py-1 text-xs' }: { text: string; label?: string; className?: string }) {
   const [done, setDone] = useState(false);
   const copy = () =>
     navigator.clipboard
@@ -50,7 +50,7 @@ function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) 
       })
       .catch(() => {});
   return (
-    <button type="button" className="btn-secondary px-3 py-1 text-xs" onClick={copy}>
+    <button type="button" className={className} onClick={copy}>
       {done ? 'Copied' : label}
     </button>
   );
@@ -193,25 +193,25 @@ function ReportActions({ report }: { report: ScanReport }) {
     <div className="ar-actions ar-noprint">
       <div className="ar-action-group">
         <span className="ar-action-label">Share</span>
-        <a className="btn-secondary px-3 py-1 text-xs" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener">
+        <a className="btn-primary ar-action-btn" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener">
           WhatsApp
         </a>
-        <a className="btn-secondary px-3 py-1 text-xs" href={`mailto:?subject=${encodeURIComponent(`Agent check: ${report.host} scored ${report.score}/100`)}&body=${encodeURIComponent(text)}`}>
+        <a className="btn-primary ar-action-btn" href={`mailto:?subject=${encodeURIComponent(`Agent check: ${report.host} scored ${report.score}/100`)}&body=${encodeURIComponent(text)}`}>
           Email
         </a>
-        <CopyButton text={link} label="Copy link" />
+        <CopyButton text={link} label="Copy link" className="btn-primary ar-action-btn" />
         {canShare && (
-          <button type="button" className="btn-secondary px-3 py-1 text-xs" onClick={() => navigator.share({ title: `Agent check: ${report.host}`, text, url: link }).catch(() => {})}>
+          <button type="button" className="btn-primary ar-action-btn" onClick={() => navigator.share({ title: `Agent check: ${report.host}`, text, url: link }).catch(() => {})}>
             More…
           </button>
         )}
       </div>
       <div className="ar-action-group">
         <span className="ar-action-label">Save</span>
-        <button type="button" className="btn-secondary px-3 py-1 text-xs" onClick={() => window.print()}>
+        <button type="button" className="btn-primary ar-action-btn" onClick={() => window.print()}>
           PDF
         </button>
-        <button type="button" className="btn-secondary px-3 py-1 text-xs" onClick={() => saveFile(`agent-check-${report.host}-${day}.md`, reportMarkdown(report), 'text/markdown')} title="Best for code: every fix keeps its exact formatting">
+        <button type="button" className="btn-primary ar-action-btn" onClick={() => saveFile(`agent-check-${report.host}-${day}.md`, reportMarkdown(report), 'text/markdown')} title="Best for code: every fix keeps its exact formatting">
           Markdown
         </button>
       </div>
