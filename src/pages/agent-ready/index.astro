@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import AgentCheck from '../../components/AgentCheck';
+
+const link = 'text-brand-700 underline dark:text-brand-300';
+
+// Line icons for the tiles (24×24, stroked; colour from .ar-icon).
+const icons = {
+  files: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4',
+  robots: 'M12 3v3M7 8h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM9.5 13v.5M14.5 13v.5M3 13h2M19 13h2',
+  nothing: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
+  key: 'M14.5 9.5a4 4 0 1 1-1.2 2.8L5 20.5H3v-2l8.2-8.2M17 7h.01',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  steps: 'M4 18h4v-4h4v-4h4V6h4',
+};
+
+const how = [
+  { icon: icons.files, title: 'About 12 public files', text: 'Your page, robots.txt, sitemap and llms.txt.' },
+  { icon: icons.robots, title: 'Honest and polite', text: 'We say who we are and follow your robots.txt.' },
+  { icon: icons.nothing, title: 'Nothing stored', text: 'No logins, no forms sent, no weakness testing.' },
+];
+const safely = [
+  { icon: icons.key, title: 'Never share passwords', text: 'No passwords or one-time codes for agents, and no help past a CAPTCHA. Give verified agents their own door.' },
+  { icon: icons.clock, title: 'Ask, limit, cancel', text: 'People approve an agent for set actions and a set time, and can cancel. Payments always need a yes.' },
+  { icon: icons.steps, title: 'Read-only first', text: 'Start with search, prices and opening hours. Add actions one at a time, with limits and a log.' },
+];
+---
+
+<Base
+  title="Is your website ready for AI agents? Free check"
+  description="Check how well AI agents and assistants can find, read and use your website. Get fixes for your platform, a ready-made llms.txt and a quick security-header check."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Agent-ready check', path: '/agent-ready/' }]}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Agent-ready check',
+    url: 'https://aitoolverse.ai/agent-ready/',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Checks how well AI agents can find, read and use a website, with fixes and a draft llms.txt.',
+  }}
+>
+  <section class="container-page max-w-4xl pt-14">
+    <p class="eyebrow">Agent-ready check</p>
+    <h1 class="heading-lg mt-2">Can AI agents use your website?</h1>
+    <p class="mt-3 max-w-2xl muted">See your site the way an assistant does. Get a score, fixes you can copy, and your own llms.txt.</p>
+    <div class="mt-8">
+      <AgentCheck client:load />
+    </div>
+  </section>
+
+  <section class="container-page max-w-4xl pt-20">
+    <h2 class="ar-h2">How we check</h2>
+    <ul class="ar-feature-grid mt-5">
+      {
+        how.map((t) => (
+          <li class="card ar-feature">
+            <span class="ar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={t.icon} />
+              </svg>
+            </span>
+            <p class="font-semibold text-ink-950 dark:text-white">{t.title}</p>
+            <p class="mt-1 text-sm muted">{t.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container-page max-w-4xl pt-16">
+    <h2 class="ar-h2">Letting agents in safely</h2>
+    <ul class="ar-feature-grid mt-5">
+      {
+        safely.map((t) => (
+          <li class="card ar-feature">
+            <span class="ar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={t.icon} />
+              </svg>
+            </span>
+            <p class="font-semibold text-ink-950 dark:text-white">{t.title}</p>
+            <p class="mt-1 text-sm muted">{t.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container-page max-w-4xl pt-16">
+    <h2 class="ar-h2">Go further</h2>
+    <ul class="ar-feature-grid is-two mt-5">
+      <li class="card ar-feature">
+        <p class="font-semibold text-ink-950 dark:text-white">Cloudflare</p>
+        <p class="mt-1 text-sm muted">
+          Its <a class={link} href="https://developers.cloudflare.com/changelog/post/2026-05-12-url-scanner-report-agent-readiness/" rel="noopener">URL Scanner</a> scores agent readiness.{' '}
+          <a class={link} href="https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/" rel="noopener">Markdown for Agents</a> serves Markdown to agents (Pro plan and above).
+        </p>
+      </li>
+      <li class="card ar-feature">
+        <p class="font-semibold text-ink-950 dark:text-white">Vercel</p>
+        <p class="mt-1 text-sm muted">
+          <a class={link} href="https://is-agentic.com/" rel="noopener">Is Agentic</a> runs over 100 checks and can watch a live agent try your site.
+        </p>
+      </li>
+    </ul>
+    <p class="mt-4 text-xs muted">Scores from different checkers are not comparable.</p>
+  </section>
+</Base>

@@ -21,5 +21,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run validate
+      - run: npm run test:agent-check
       - run: npx astro check
       - run: npx astro build

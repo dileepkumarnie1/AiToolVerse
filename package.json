@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "validate": "node scripts/validate-catalog.mjs",
+    "test:agent-check": "node scripts/agent-check-test.mjs",
     "migrate": "node scripts/migrate-catalog.mjs",
     "discover": "node scripts/discover.mjs",
     "logos": "node scripts/fetch-logos.mjs",
