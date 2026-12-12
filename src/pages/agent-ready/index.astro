@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import AgentCheck from '../../components/AgentCheck';
+
+const link = 'text-brand-700 underline dark:text-brand-300';
+---
+
+<Base
+  title="Is your website ready for AI agents? Free check"
+  description="Check how well AI agents and assistants can find, read and use your website. Get fixes for your platform, a ready-made llms.txt and a quick security-header check."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Agent-ready check', path: '/agent-ready/' }]}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Agent-ready check',
+    url: 'https://aitoolverse.ai/agent-ready/',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Checks how well AI agents can find, read and use a website, with fixes and a draft llms.txt.',
+  }}
+>
+  <section class="container-page max-w-3xl pt-14">
+    <p class="eyebrow">Agent-ready check</p>
+    <h1 class="heading-lg mt-2">Can AI agents use your website?</h1>
+    <p class="mt-3 muted">
+      More people ask an assistant to find, compare and book things for them. If agents can't read your site, or a bot wall stops them, you are left out. Enter your address to see what agents see, what to fix first, and code you can copy.
+    </p>
+    <div class="mt-8">
+      <AgentCheck client:load />
+    </div>
+  </section>
+
+  <article
+    class="container-page max-w-3xl space-y-4 pt-14 leading-relaxed text-ink-700 dark:text-ink-200 [&_h2]:mt-10 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-ink-950 dark:[&_h2]:text-white"
+  >
+    <h2>What we check</h2>
+    <ul class="list-disc space-y-1.5 pl-5">
+      <li><strong>Access:</strong> whether robots.txt lets AI agents in, whether a bot wall or CAPTCHA stops them, and whether you say how AI may use your pages.</li>
+      <li><strong>Readable:</strong> llms.txt, a sitemap, real text without JavaScript, titles, structured data, a Markdown version, and names for images, buttons and links.</li>
+      <li><strong>Usable:</strong> labelled forms, pointers to your data or API, WebMCP tools that browser agents can call, and how sign-in works for agents.</li>
+      <li><strong>Security headers:</strong> HTTPS, HSTS, content security policy, framing protection and more. It is a quick look at public headers, not a security audit.</li>
+    </ul>
+
+    <h2>How we check</h2>
+    <p>
+      We read a few public files from the site you enter, at most about a dozen, with an honest user agent (<code>AIToolVerse-catalog-check</code>). If your robots.txt asks us not to fetch a page, we don't. We never sign in, send forms or test for weaknesses, and we don't store the addresses you check or the results.
+    </p>
+
+    <h2>Letting agents in safely</h2>
+    <ul class="list-disc space-y-1.5 pl-5">
+      <li>Don't help agents get past a CAPTCHA, and never give an agent a password or one-time code. Give verified agents their own door instead.</li>
+      <li>Let people approve an agent for specific actions, for a set time, with a way to cancel it. Ask them to confirm anything that can't be undone, such as payments.</li>
+      <li>Start with read-only access (search, prices, opening hours), then add actions one at a time, with limits and a log.</li>
+    </ul>
+
+    <h2>Next steps with Cloudflare or Vercel</h2>
+    <ul class="list-disc space-y-1.5 pl-5">
+      <li>
+        <strong>Cloudflare:</strong> its <a class={link} href="https://developers.cloudflare.com/changelog/post/2026-05-12-url-scanner-report-agent-readiness/" rel="noopener">URL Scanner gives an Agent Readiness score</a>.
+        <a class={link} href="https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/" rel="noopener">Markdown for Agents</a> serves Markdown to agents (Pro plan and above), and bot settings can let verified, signed agents through.
+      </li>
+      <li><strong>Vercel:</strong> <a class={link} href="https://is-agentic.com/" rel="noopener">Is Agentic</a>, run with Ora, scores sites against over 100 checks and can watch a live agent try your site.</li>
+    </ul>
+    <p class="text-sm muted">Scores from different checkers are not comparable: each uses its own checks.</p>
+  </article>
+</Base>

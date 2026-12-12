@@ -1,0 +1,50 @@
+// Shapes shared by the agent-ready checker Worker (worker/) and its page (src/components/AgentCheck.tsx).
+
+export type Status = 'pass' | 'warn' | 'fail' | 'info';
+export type Section = 'access' | 'readable' | 'usable' | 'security';
+export type ScoredSection = Exclude<Section, 'security'>;
+
+export interface CheckResult {
+  id: string;
+  section: Section;
+  status: Status;
+  title: string;
+  /** What was found, in plain words. Text only: the page shows it as text, never as HTML. */
+  detail: string;
+  /** How much the check counts in its section. Info results count for nothing. */
+  weight: number;
+}
+
+export interface SiteFacts {
+  name: string;
+  description: string;
+  lang?: string;
+  /** Main pages found in the page's navigation, same site only. */
+  navLinks: { text: string; url: string }[];
+  /** Page addresses from the sitemap, same site only. */
+  sitemapUrls: string[];
+  /** AI agents that robots.txt blocks from the home page. */
+  blockedAgents: string[];
+  /** What the site is built with, when it can be told from the page. */
+  platform?: string;
+  /** Who serves the site, from response headers. */
+  hosting?: string;
+}
+
+export interface ScanReport {
+  url: string;
+  finalUrl: string;
+  host: string;
+  checkedAt: string;
+  /** Agent-readiness score, 0 to 100, from the access, readable and usable sections. */
+  score: number;
+  sections: Record<ScoredSection, number>;
+  security: { passed: number; total: number };
+  checks: CheckResult[];
+  site: SiteFacts;
+}
+
+export interface ScanError {
+  error: string;
+  code: 'invalid-url' | 'rate-limited' | 'unreachable' | 'bad-request' | 'internal';
+}

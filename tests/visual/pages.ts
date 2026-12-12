@@ -19,6 +19,7 @@ export const PAGES = [
   { name: 'assessment', path: '/start/' },
   { name: 'dashboard', path: '/dashboard/' },
   { name: 'about', path: '/about/' },
+  { name: 'agent-ready', path: '/agent-ready/' },
   { name: 'not-found', path: '/no-such-page/', status: 404 },
 ] as const;
 
