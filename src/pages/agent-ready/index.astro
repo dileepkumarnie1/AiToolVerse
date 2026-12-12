@@ -3,6 +3,27 @@ import Base from '../../layouts/Base.astro';
 import AgentCheck from '../../components/AgentCheck';
 
 const link = 'text-brand-700 underline dark:text-brand-300';
+
+// Line icons for the tiles (24×24, stroked; colour from .ar-icon).
+const icons = {
+  files: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4',
+  robots: 'M12 3v3M7 8h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM9.5 13v.5M14.5 13v.5M3 13h2M19 13h2',
+  nothing: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6',
+  key: 'M14.5 9.5a4 4 0 1 1-1.2 2.8L5 20.5H3v-2l8.2-8.2M17 7h.01',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  steps: 'M4 18h4v-4h4v-4h4V6h4',
+};
+
+const how = [
+  { icon: icons.files, title: 'About 12 public files', text: 'Your page, robots.txt, sitemap and llms.txt.' },
+  { icon: icons.robots, title: 'Honest and polite', text: 'We say who we are and follow your robots.txt.' },
+  { icon: icons.nothing, title: 'Nothing stored', text: 'No logins, no forms sent, no weakness testing.' },
+];
+const safely = [
+  { icon: icons.key, title: 'Never share passwords', text: 'No passwords or one-time codes for agents, and no help past a CAPTCHA. Give verified agents their own door.' },
+  { icon: icons.clock, title: 'Ask, limit, cancel', text: 'People approve an agent for set actions and a set time, and can cancel. Payments always need a yes.' },
+  { icon: icons.steps, title: 'Read-only first', text: 'Start with search, prices and opening hours. Add actions one at a time, with limits and a log.' },
+];
 ---
 
 <Base
@@ -20,48 +41,70 @@ const link = 'text-brand-700 underline dark:text-brand-300';
     description: 'Checks how well AI agents can find, read and use a website, with fixes and a draft llms.txt.',
   }}
 >
-  <section class="container-page max-w-3xl pt-14">
+  <section class="container-page max-w-4xl pt-14">
     <p class="eyebrow">Agent-ready check</p>
     <h1 class="heading-lg mt-2">Can AI agents use your website?</h1>
-    <p class="mt-3 muted">
-      More people ask an assistant to find, compare and book things for them. If agents can't read your site, or a bot wall stops them, you are left out. Enter your address to see what agents see, what to fix first, and code you can copy.
-    </p>
+    <p class="mt-3 max-w-2xl muted">See your site the way an assistant does. Get a score, fixes you can copy, and your own llms.txt.</p>
     <div class="mt-8">
       <AgentCheck client:load />
     </div>
   </section>
 
-  <article
-    class="container-page max-w-3xl space-y-4 pt-14 leading-relaxed text-ink-700 dark:text-ink-200 [&_h2]:mt-10 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-ink-950 dark:[&_h2]:text-white"
-  >
-    <h2>What we check</h2>
-    <ul class="list-disc space-y-1.5 pl-5">
-      <li><strong>Access:</strong> whether robots.txt lets AI agents in, whether a bot wall or CAPTCHA stops them, and whether you say how AI may use your pages.</li>
-      <li><strong>Readable:</strong> llms.txt, a sitemap, real text without JavaScript, titles, structured data, a Markdown version, and names for images, buttons and links.</li>
-      <li><strong>Usable:</strong> labelled forms, pointers to your data or API, WebMCP tools that browser agents can call, and how sign-in works for agents.</li>
-      <li><strong>Security headers:</strong> HTTPS, HSTS, content security policy, framing protection and more. It is a quick look at public headers, not a security audit.</li>
+  <section class="container-page max-w-4xl pt-20">
+    <h2 class="ar-h2">How we check</h2>
+    <ul class="ar-feature-grid mt-5">
+      {
+        how.map((t) => (
+          <li class="card ar-feature">
+            <span class="ar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={t.icon} />
+              </svg>
+            </span>
+            <p class="font-semibold text-ink-950 dark:text-white">{t.title}</p>
+            <p class="mt-1 text-sm muted">{t.text}</p>
+          </li>
+        ))
+      }
     </ul>
+  </section>
 
-    <h2>How we check</h2>
-    <p>
-      We read a few public files from the site you enter, at most about a dozen, with an honest user agent (<code>AIToolVerse-catalog-check</code>). If your robots.txt asks us not to fetch a page, we don't. We never sign in, send forms or test for weaknesses, and we don't store the addresses you check or the results.
-    </p>
-
-    <h2>Letting agents in safely</h2>
-    <ul class="list-disc space-y-1.5 pl-5">
-      <li>Don't help agents get past a CAPTCHA, and never give an agent a password or one-time code. Give verified agents their own door instead.</li>
-      <li>Let people approve an agent for specific actions, for a set time, with a way to cancel it. Ask them to confirm anything that can't be undone, such as payments.</li>
-      <li>Start with read-only access (search, prices, opening hours), then add actions one at a time, with limits and a log.</li>
+  <section class="container-page max-w-4xl pt-16">
+    <h2 class="ar-h2">Letting agents in safely</h2>
+    <ul class="ar-feature-grid mt-5">
+      {
+        safely.map((t) => (
+          <li class="card ar-feature">
+            <span class="ar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d={t.icon} />
+              </svg>
+            </span>
+            <p class="font-semibold text-ink-950 dark:text-white">{t.title}</p>
+            <p class="mt-1 text-sm muted">{t.text}</p>
+          </li>
+        ))
+      }
     </ul>
+  </section>
 
-    <h2>Next steps with Cloudflare or Vercel</h2>
-    <ul class="list-disc space-y-1.5 pl-5">
-      <li>
-        <strong>Cloudflare:</strong> its <a class={link} href="https://developers.cloudflare.com/changelog/post/2026-05-12-url-scanner-report-agent-readiness/" rel="noopener">URL Scanner gives an Agent Readiness score</a>.
-        <a class={link} href="https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/" rel="noopener">Markdown for Agents</a> serves Markdown to agents (Pro plan and above), and bot settings can let verified, signed agents through.
+  <section class="container-page max-w-4xl pt-16">
+    <h2 class="ar-h2">Go further</h2>
+    <ul class="ar-feature-grid is-two mt-5">
+      <li class="card ar-feature">
+        <p class="font-semibold text-ink-950 dark:text-white">Cloudflare</p>
+        <p class="mt-1 text-sm muted">
+          Its <a class={link} href="https://developers.cloudflare.com/changelog/post/2026-05-12-url-scanner-report-agent-readiness/" rel="noopener">URL Scanner</a> scores agent readiness.{' '}
+          <a class={link} href="https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/" rel="noopener">Markdown for Agents</a> serves Markdown to agents (Pro plan and above).
+        </p>
       </li>
-      <li><strong>Vercel:</strong> <a class={link} href="https://is-agentic.com/" rel="noopener">Is Agentic</a>, run with Ora, scores sites against over 100 checks and can watch a live agent try your site.</li>
+      <li class="card ar-feature">
+        <p class="font-semibold text-ink-950 dark:text-white">Vercel</p>
+        <p class="mt-1 text-sm muted">
+          <a class={link} href="https://is-agentic.com/" rel="noopener">Is Agentic</a> runs over 100 checks and can watch a live agent try your site.
+        </p>
+      </li>
     </ul>
-    <p class="text-sm muted">Scores from different checkers are not comparable: each uses its own checks.</p>
-  </article>
+    <p class="mt-4 text-xs muted">Scores from different checkers are not comparable.</p>
+  </section>
 </Base>

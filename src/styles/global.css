@@ -98,6 +98,10 @@
   --sky-1: transparent;
   --sky-2: transparent;
   --sky-3: transparent;
+  /* Check results only (agent-ready check): passed, could be better, needs fixing. */
+  --status-pass: oklch(50% 0.12 155);
+  --status-warn: oklch(55% 0.13 65);
+  --status-fail: oklch(53% 0.18 25);
 }
 
 /* Dusk: slate at the turn of the light, warm bone ink, smoked glass with a lit top edge, one periwinkle signal. */
@@ -161,6 +165,9 @@
   --sky-1: oklch(70% 0.12 330 / 0.16);
   --sky-2: oklch(83% 0.095 62 / 0.12);
   --sky-3: oklch(77% 0.1 274 / 0.14);
+  --status-pass: oklch(80% 0.12 155);
+  --status-warn: oklch(83% 0.12 80);
+  --status-fail: oklch(76% 0.13 25);
 }
 
 @layer base {

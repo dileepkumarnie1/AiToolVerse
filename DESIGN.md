@@ -66,6 +66,7 @@ Defined in `motion.css`:
 - Compare: `.matchup`, `.vs`, `.vs-divider`.
 - Carousels: `.snap-row` / `.snap-item` with `.row-progress` (edge fade, progress bar, drag and arrow keys from `src/scripts/ui.ts`).
 - Search palette: `.palette*`.
+- Agent-ready check (`/agent-ready/`): `.ar-path` / `.ar-stage` (the agent's four steps, in the pipeline style), `.ar-ring` (score ring), `.ar-grid` / `.ar-tile` (fix tiles; an open tile takes the whole row), `.ar-chip` (passed checks), `.ar-file` (a copyable file), `.ar-feature` (icon tiles). Status colours `--status-pass/warn/fail` mark a check's result and nothing else. Its motion answers the visitor's own check: the steps light up in turn while it runs, then the ring and bars fill once.
 
 Components: `ToolAvatar` (logo or monogram), `ToolTile`, `PipelineTile`, `PipelineLink`, `Header`, `Footer`, `Logo`.
 
