@@ -18,7 +18,7 @@ export const GET: APIRoute = () => {
 
 > An independent guide to ${tools.length} AI tools and ${pipelines.length} step-by-step pipelines that chain tools toward a goal. Entries are written by hand and checked against each tool's own site wherever it can be read; there are no paid rankings.
 
-Every page is static HTML and readable without JavaScript. Tool pages show the date an entry was last checked, when it has been. Pricing is one of: free, freemium (a free plan or a free trial), paid.
+Every page is static HTML and readable without JavaScript. The whole catalog is also in one file: [llms-full.txt](${SITE}/llms-full.txt). Tool pages show the date an entry was last checked, when it has been. Pricing is one of: free, freemium (a free plan or a free trial), paid.
 
 ## Data (JSON, no HTML)
 
@@ -26,6 +26,11 @@ Every page is static HTML and readable without JavaScript. Tool pages show the d
 - [One tool](${SITE}/data/tool/chatgpt.json): the above plus the tool's own URL, pros, cons and open-source status; replace \`chatgpt\` with any slug
 - [All pipelines](${SITE}/data/pipelines.json): goal, difficulty, time to result, capabilities and the first tool for each step
 - [Taxonomy and search index](${SITE}/data/search.json): capability ids with their keywords
+
+## Markdown versions
+
+- [Tool as Markdown](${SITE}/tools/chatgpt.md): \`/tools/<slug>.md\`, the tool page without HTML
+- [Pipeline as Markdown](${SITE}/pipelines/start-a-youtube-channel.md): \`/pipelines/<slug>.md\`, every step with its tools
 
 ## Pages
 
@@ -37,6 +42,10 @@ Every page is static HTML and readable without JavaScript. Tool pages show the d
 - [About and methodology](${SITE}/about/): how tools are found, checked and ranked
 
 Search (\`/tools/?q=\`) and the personal assessment (\`/start/\`) run in the browser; agents should use the JSON files above instead.
+
+## Tools for browser agents (WebMCP)
+
+Pages register three read-only WebMCP tools where the browser supports it: \`search_ai_tools\` (query, optional pricing), \`get_ai_tool\` (slug) and \`find_ai_pipelines\` (goal). They read the JSON files above and change nothing. An API catalog (RFC 9727) is at [/.well-known/api-catalog](${SITE}/.well-known/api-catalog).
 
 ## Best tools by task
 
