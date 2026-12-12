@@ -39,6 +39,8 @@ Data-refresh scripts (network access, write into `src/data/` / `public/logos/`):
 - `npm run logos` — fetches tool icons into `public/logos/<slug>.webp` and updates `src/data/logos.json` (`--all`, `--only=a,b`).
 - `npm run migrate` — one-time legacy import; not part of normal work.
 
+**Code graph.** `graphify-out/` holds a graphify graph of the code only (`.graphifyignore` leaves out catalog data, logos and docs). For "where is X / what calls Y" questions, try `graphify def|callers|callees|importers NAME` or `graphify query "…"` before reading many files. After larger code changes, refresh it with `graphify update .` and commit `graph.json`, `GRAPH_REPORT.md` and `manifest.json`.
+
 ## Architecture
 
 **Content is JSON, validated by zod.** `scripts/lib/catalog.mjs` is the single source of schema truth (`toolSchema`, `pipelineSchema`, `weeklySchema`) and is shared by all scripts. `src/lib/types.ts` mirrors those shapes for the site — keep both in sync when changing a field.
