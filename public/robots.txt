@@ -1,8 +1,8 @@
 # AI agents and assistants are welcome: see /llms.txt for a guide and /llms-full.txt for the whole catalog.
 # Content signals (https://contentsignals.org/): search=yes allows search indexes; ai-input=yes allows
-# AI answers to use these pages, with a link back.
+# AI answers to use these pages, with a link back; ai-train=yes allows AI model training on them.
 User-agent: *
-Content-Signal: search=yes, ai-input=yes
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /dashboard/
 Disallow: /suggest/
