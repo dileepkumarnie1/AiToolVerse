@@ -2,6 +2,8 @@
 
 Find the right AI tools and the step-by-step pipeline to reach your goal. Static Astro site on Cloudflare Pages; optional Firebase sign-in for syncing profiles.
 
+**Continuing the redesign or product work?** Open the [cross-agent build plan](docs/BUILD-PLAN.md) for the next task, model assignment, acceptance tests and Cloudflare preview process.
+
 ## Develop
 
 ```bash

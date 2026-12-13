@@ -1,0 +1,292 @@
+# AIToolVerse: discover, compare, build, track
+
+Implementation playbook for VS Code / Copilot, Claude Code and Codex. The product goal is a short, trustworthy path from **"I need to do X"** to **"these are my options, this is the trade-off, and here is my first step."** Make that path memorable, not the decoration around it.
+
+## Start here
+
+**Initial state, 13 December 2026:** plan only. No redesign ticket is shipped by publishing this file. First UI ticket: **U01 Spotlight**. First independent logic ticket: **D01 evidence and pricing**. The status table below, current GitHub PRs and production checks supersede this initial note. Do not rely on a chat transcript, a local task list or a model remembering a previous session.
+
+| Lane | Who implements | Boundary |
+|---|---|---|
+| **U** | **GPT-6.2 Astra only**, selected explicitly in the active client | Art direction, mockups, copy, visual decisions, all HTML/Astro/JSX, CSS, responsive behavior, client interactions, accessibility, print and email presentation, visible error states, UI tests and visual fixes. Also owns final integration of data into any UI. |
+| **D** | A lower-cost coding model by default, e.g. Sonnet or a smaller available coding model | Schemas, reviewed catalog data, pure functions, indexing, persistence, feeds, nonvisual tests, documentation and automation. No layout, styles, UI strings, DOM or rendered component changes. |
+| **H** | Owner / human reviewer | Preview decisions, editorial verification, provider choices, account settings and release approval. Not an automatic agent action. |
+
+Claude Code with Opus 5.5 can resume non-UI work or coordinate a handoff when Copilot runs out. Client and model are separate choices: opening Codex does not select Astra. Check the actual model in the host. If Astra is unavailable or uncertain, preserve any UI work, leave an exact next step and take only a ready D ticket. Do not silently substitute an available model for Astra, even for a visual regression. The owner can explicitly change this assignment. No agent needs access to another agent's account.
+
+### Resume in a new session
+
+Copy this into any coding client:
+
+> Read AGENTS.md, CLAUDE.md and docs/BUILD-PLAN.md. Check GitHub for an active roadmap PR and its latest handoff. State your selected model, ticket, dependencies and first unfinished step. Resume only your lane. Work through one reviewable ticket, run its acceptance tests and repository gates, update the ledger and PR handoff, provide the Cloudflare links and stop for owner approval. Do not deploy or merge.
+
+1. Read [shipping rules](../CLAUDE.md), [design system](../DESIGN.md), [owner decisions](PROJECT-NOTES.md) and the relevant [handoff notes](HANDOFF.md). This plan expands the old homepage-only brief **in later PRs**, not in U01. Treat the [growth research](research/Features%20for%20repeat%20visits%20and%20revenue.md) as background, not deployed features. Cloudflare Web Analytics is already live. Scheduled catalog agents keep their own workflows.
+2. Inspect the working tree and remote **before editing**. Preserve unrelated work. If the checkout contains unfinished, conflicting changes, stop and coordinate; never reset it. If another agent is active, do not take over without a handoff.
+
+   ```sh
+   git status --short --branch
+   git fetch origin main
+   git log -1 --oneline origin/main
+   gh pr list --state open --json number,title,headRefName,url
+   # For a matching PR:
+   gh pr view NUMBER --comments
+   gh pr checks NUMBER
+   ```
+
+3. Look for `[U01]`-style titles and `feat/u01-spotlight`-style branches. For an interrupted PR, use `gh pr checkout NUMBER` in a clean checkout, verify `git rev-parse HEAD` against the PR head and read `git diff --stat origin/main...HEAD`. Check the latest comment, actual diff and failed checks before doing the next numbered step. No PR? Check `git branch -a` and the previous workspace for unpushed work. Local-only edits do not travel between clients. If GitHub is unavailable, record the limitation, never infer approval.
+4. Otherwise pick the first pending row in your lane whose dependencies have merged and passed deployment checks. `H` gates require actual decisions. Prefer one active build at a time; independent lanes may use separate branches, never the same checkout or overlapping edits. Use `git switch --no-track -c feat/u01-spotlight origin/main` with the correct ticket slug. Use Node 24, follow the existing lockfile, and use `npm ci` for a fresh checkout without dependencies.
+5. One row is a review boundary, not an instruction to build all rows at once. Split large rows into `U07a`, `U07b`, etc. **before** starting if needed; add subrows, explicit dependencies and tests. Parent completes only when all children ship. Keep current behavior usable between merges. No unconnected controls or mock data in production. If a D change cannot ship alone, land a backward-compatible helper with tests, then wire it in its U ticket.
+
+### Build ledger
+
+Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `review`, `shipped`, `deferred`. In the last column record branch/PR, latest step and next action or blocker. The PR's latest handoff is authoritative while open. On merge, use the GitHub merge and successful live check as proof; reconcile `review` to `shipped` with that PR link in the next roadmap PR. Never commit a prediction of approval, a self-referential commit hash, or a second independent backlog.
+
+| ID | Deliverable | Requires | State | PR / next step |
+|---|---|---|---|---|
+| U01 | Spotlight homepage | - | pending | Capture current home first |
+| D01 | Evidence, price and access contract | - | pending | Audit existing consumers |
+| U02 | Shared shell and design system | U01 | pending | Apply approved vocabulary |
+| D02 | Verified pilot and change history | D01 | pending | Verify first comparison cohort |
+| D03 | Intent search and URL state | D01 | pending | Add query fixtures |
+| D04 | Shortlist and history state | - | pending | Define slug-list operations |
+| U03 | Search, filters and discovery | U02, D02, D03, D04 | pending | Connect shared search |
+| U04 | Tool cards and comparison tray | U03, D04 | pending | Add selection actions |
+| U05 | Tool pages, sources and alternatives | U04, D02 | pending | Put decision facts first |
+| D05 | Comparison engine | D02 | pending | Normalize facts and differences |
+| U06 | Comparison hub, pair and custom views | U05, D05 | pending | Render one decision experience |
+| D06 | Cost, stack and workflow logic | D02 | pending | Compute reliable totals |
+| U07 | Interactive pipelines | U06, D06 | pending | Implement tool swaps |
+| D07 | Private collections and sync | D04, D06, H01 | pending | Start with local records |
+| U08 | Dashboard, plans and personal stack | U07, D07 | pending | Connect private collections |
+| D08 | Editorial tests, updates and SEO data | D02 | pending | Prepare one evidence-led guide |
+| U09 | Guides, trends, changes and remaining pages | U06, D08 | pending | Reuse approved components |
+| D09 | Opt-in notification delivery | D07, D08, H02 | blocked | No provider or sending approval yet |
+| U10 | Watch preferences, notifications and digest | U08, U09, D09 | blocked | Wait for delivery proof |
+| D10 | Measurement and release review | U08, U09 | pending | Compare with pre-U01 baseline |
+| H01 | Persistence scope | - | pending | Owner confirms local-only or staged account sync before D07 |
+| H02 | Email scope | - | pending | Owner confirms provider, privacy, costs, unsubscribe and sending path |
+| D11 | Maker and collection publishing | H03 | deferred | Moderation and evidence policy first |
+| U11 | Optional community and install features | U09, H03 | deferred | D11 also required for publishing features |
+| H03 | Optional scope | - | deferred | Owner selects experiments after evidence from D10 |
+
+### Handoff that survives a token limit
+
+After each coherent step, before a client switch, or when blocked, update the row and leave a handoff. Commit only scoped files on the feature branch. Run the pre-push gates below before pushing. For incomplete but passing work use a **draft** PR; otherwise keep the branch local and tell the owner exactly which checkout has unpushed work. Do not assume a remote client can see it. Never put credentials, personal data or private mockups into notes. Update the PR body or add a dated comment, without making a new commit just to record a SHA. Include:
+
+```text
+[ID] Status / date UTC / model / lane / available for takeover: yes or no
+Branch / PR URL / tested head SHA / base SHA:
+Done: step numbers, changed paths, decisions and contract version:
+Next: one exact action, file/function, expected output and test:
+Still missing or blocked: owner decision, dependency PR, failing check:
+Commands run, outcomes, tests not run and reason:
+Preview origin + exact routes / desktop and phone results / visual report:
+Approval: awaiting owner | explicit approval on SHA ... | merged + live run URL
+```
+
+If the token expires abruptly, recover from the branch, PR, tests and ledger in that order. An incoming agent can reproduce a checkpoint without the original chat. Do not reuse an old approval after changing the build.
+
+## Release gate for every roadmap PR
+
+1. **Before coding:** record current behavior at the affected routes, including empty/loading/error states. For UI capture desktop and mobile references from the current base. For a changed algorithm write a failing example first. Keep changes scoped. Do not mix unrelated scheduled catalog refreshes into a build.
+2. **Before every push** run the ticket checks and the repository commands below. Stop at failure, correct it and rerun. Use `npm run test:agent-check` without live targets. For larger code changes follow the graph refresh instructions in `CLAUDE.md`. Update directly related docs, including `DESIGN.md` when approving new shared patterns.
+
+   ```sh
+   npm run validate
+   npm run test:agent-check
+   npx astro check
+   npx astro build
+   # For site changes, against the fresh dist/:
+   npx playwright test tests/visual/smoke.spec.ts
+   ```
+
+3. Add changed journeys to `tests/visual/smoke.spec.ts`; register new page types in `tests/visual/pages.ts`. Use existing Playwright fixtures; outside requests are blocked and the guest plan is seeded. Test a fresh guest separately. For pure data changes extend validation or add focused tests using existing tooling. Compare **base vs PR**, not PR vs itself. For local screenshots use `SITE_DIR` pointing at the matching base build with `npm run test:visual:baseline`, then `npm run test:visual` against the branch build. Never commit baselines. Do not weaken checks or drop pages to pass them.
+4. Stage only intended files, check `git diff --cached --stat`, commit, `git push -u origin HEAD`, open a PR to `main` titled `[ID] Verb + deliverable`. Include the problem, scope, test evidence, rollback, preview and exact paths. Add its number and link to the description after creation. No direct push to `main`, direct production deploy, auto-merge or merging other tickets along the way.
+5. **Cloudflare Workers & Pages:** use the actual branch build in Cloudflare for the tested SHA. This repo uses Workers previews, not an assumed separate `pages.dev` project. For `feat/u01-spotlight`, the expected link is `https://feat-u01-spotlight-aitoolverse.dileepkumarnie1.workers.dev/`. Lowercase the branch and replace `/` and other symbols with `-`. Check the build status and open the relevant routes; a guessed URL or HTTP 200 alone is not verification. Include any additional Pages link only if Cloudflare actually provides it. If missing, stale or failed, mark **blocked** and ask the owner to check the Cloudflare build; never substitute production.
+6. Watch `gh pr checks NUMBER` and read the latest **Visual check** PR comment. Site diff and smoke must pass. Inspect the report and label **each** changed page/viewport intentional (what changed and why) or regression (fix and rerun). Markdown-only PRs are excluded by `.github/workflows/visual.yml`: record **not triggered, docs only**, not a fabricated pass. A missing comment for a site change is not approval.
+7. In **both** the PR description and owner message give: `PR # + link | SHA | verified preview + deep links | CI / site diff / smoke / screenshots | desktop and phone actions | limitations | awaiting approval`. For a docs PR also link the Markdown on the branch; repository docs are not public site routes. Test the actual review links, including query strings. Ask the owner to test signed-in behavior in a real browser where applicable.
+8. **Stop.** Only merge when the owner has reviewed that preview and explicitly says to merge that revision. Any push means repeat the gates. Owner publishes approved Firestore rules before merging dependent code. After merge, `main` deploys automatically to `https://aitoolverse.ai/`; verify Cloudflare deployment, touched routes and the `live-check.yml` run. If unhealthy, notify the owner, coordinate rollback to the previous Cloudflare deployment or a revert PR, then repair through a fresh preview. Do not mark shipped until healthy.
+
+## Quality bar for every UI ticket
+
+**Design intent:** a quiet, fast field guide, not a wall of identical cards. Use one memorable motif: a connected path of real tool marks that progresses from search to shortlist to a finished workflow. Other surfaces should be calmer than the hero. Make the first screen useful even with motion disabled.
+
+- **Art direction:** retain the constellation mark, Funnel Display/Sans, dark Dusk by default, light Refract by choice, one accent per look and existing static water light. Use local logos or intentional monograms. No stock imagery, decorative gradients, autoplay, neon glows, fake ratings, promotional badges or repetitive glass panels. Keep status colors for real statuses. Do not replace the design system with a component framework.
+- **Layout targets:** reuse `container-page`, existing heading sizes and spacing utilities. Start with a 12-column desktop grid, 7/5 hero split, 3/2/1 card grid, 16–24 px gutters and 16–24 px card padding. Compact vertical spacing on phones. Keep text around 65 characters wide. Use rules and whitespace between sections, not nested cards. One raised primary action per section; subordinate actions are quiet links or flat controls. Adjust by visual comparison, not by shrinking text to fit.
+- **Interaction:** cover resting, hover, focus, pressed, selected, loading, empty, partial, error/retry, success and unavailable states as applicable. Feedback 150–250 ms, opacity or transform, no movement required to understand state. No hover-only features. Keep icons labeled, visible keyboard focus, logical tab order, native controls and escape/return focus for dialogs. Announce changed results and saves without interrupting typing.
+- **Acceptance:** inspect 320, 390×844, 768, 1280×800 and 1440 px widths, both themes via `?theme=dark` / `?theme=light`, 200% zoom, keyboard only, touch and reduced motion. Target 44 px touch areas, WCAG AA text contrast (4.5:1 normal, 3:1 large), 3:1 meaningful control boundaries. No clipped copy, sideways document scroll, hidden focus or overlays covering final content. Verify usable static links and content with JS disabled. Check motion manually: CI uses reduced motion.
+- **Performance:** record before/after transferred JS, images and JSON per changed route. No new framework, remote fonts, global catalog preload or per-card Firebase subscriptions. Reserve logo dimensions; lazy-load offscreen content. Aim for field p75 LCP ≤2.5 s, INP ≤200 ms, CLS ≤0.1 when real data exists; label lab observations separately. Investigate regressions before approval.
+- **Implementation:** classes in `src/styles/`, behavior in existing `src/scripts/` or React islands. No inline styles, new inline scripts or unapproved third-party origins. Preserve CSP, slash-terminated HTML links, existing redirects and dark no-JS behavior. Reuse `ToolAvatar`, `Logo`, `ShareButton`, `ShareLink`, `PipelineProgress` and existing theme, storage and search code. Static content first, enhance only interactions.
+
+## Build instructions
+
+Paths below are repo-relative. Each ticket inherits the release and quality gates. **Check** means verify the behavior, not just that the page loads. For U tickets the named routes are minimum Cloudflare deep links; include every additional touched page type. D tickets must show representative outputs on the preview or point to the tested contract if not yet visible.
+
+### U01 — Spotlight home, isolated first preview
+
+1. Read the Spotlight brief in `docs/HANDOFF.md` item 6. Capture `/` on phone and desktop. Record the position of search, first comparison entry and first useful tool example. Capture baseline Cloudflare page metrics if available; otherwise record unavailable. Do not depend on a private mockup or claim to have seen it. Keep this PR home-only; no global token, shell or other route redesign.
+2. In `src/pages/index.astro`, keep one clear H1 and the existing promise about tools and steps. Make search the visual anchor. Shorten the mobile placeholder to fit a line; retain `data-search-open`, keyboard shortcut, `/tools/` fallback and real example query links. Put **Compare tools** and **Get my plan** immediately beneath search with clear hierarchy. Keep "No paid rankings" near the decision.
+3. Right side: build a restrained tilted mosaic from a small set of local logos behind **one** readable pipeline stage. Use named home classes, not computed inline positions. Keep decorative duplicates out of the accessibility tree. Show selected workflow, outcome, linked steps and one clear "See every step". Replace timed rotation in `src/scripts/hero-rotator.ts` with manual labeled choices, accessible selected state and first-example fallback. Keep the background still. Show a real top trend only when data exists and identify its source.
+4. On phones collapse the mosaic, not the useful example. Keep search and Compare inside the first 390×844 viewport. Follow with live tool/pipeline/category counts, independent ranking note, goal tiles with real links, the existing **Follow a proven path** horizontal row with linked logo flows, ranked trends alongside head-to-head pairs, weekly band, category index and closing CTA. Use existing data helpers and empty conditions, never hard-code counts. Keep Agent Check reachable.
+5. Use home-scoped selectors in `src/styles/motion.css` and existing background utilities. Do not make global selectors leak. Preserve row keyboard arrows, swipe, visible focus and all existing destinations. Record design choices for U02; follow the existing design audit procedure where available.
+
+**Check:** `/`, `/?theme=light`, `/tools/?q=meeting%20notes`, `/compare/`, `/start/`, `/pipelines/start-a-youtube-channel/`. Verify one tap from home to Compare, no rotating while reading, no offscreen content stealing focus, no movement with reduced motion, and unchanged inner pages. Present a desktop/phone before-and-after for explicit visual sign-off.
+
+### D01 — Evidence and pricing contract
+
+1. Inventory `scripts/lib/catalog.mjs`, `scripts/validate-catalog.mjs`, `src/lib/{types,catalog,labels,match,markdown}.ts`, discovery/health writers and all pricing readers. Keep the existing `Pricing` enum and saved `Profile.budget` compatible. Add optional validated product facts; **do not** reinterpret every `freemium` tool as permanently free.
+2. Use a strict optional `offer` object: `access` = `free | free-plan | trial | credits | paid | unknown`; `billing` = `subscription | usage | once | quote | none | unknown`; optional `plans[]` with plan name, integer amount in currency minor units, ISO currency, billing period, unit (person/team/usage), optional region and annual commitment. Include trial days, card requirement, free limits and renewal behavior where evidenced. Keep trial eligibility separate from paid terms. Require official public HTTPS source and real `checkedAt` date for published facts. Keep `reviewedAt` for actual overall reviews only.
+3. Add bounded optional evidence for platforms, offline mode, account requirement, API, integrations, collaboration, file support, commercial rights and vendor data policies. Model unknown separately from explicit no; qualify plan-dependent facts. Use controlled, typed category keys for D05; reuse text and URL validators. Reject impossible dates, duplicate plan identities, negative amounts, missing units and contradictory claims.
+4. Mirror schemas in `src/lib/types.ts`. Expose only compact discovery facets in `toIndexEntry` and `src/pages/data/search.json.ts`; full facts belong in `src/pages/data/tool/[slug].json.ts`. Preserve existing tuple positions; support older cached rows. Coordinate the palette reader in U03 and `src/scripts/webmcp.ts` here; keep WebMCP read-only. Ensure Markdown, `/llms-full.txt` and generated feeds retain existing content. New facts must survive refresh scripts and removals.
+
+**Check:** old records and profiles still validate; explicit free, trial, quota, quote, annual-only, unknown and invalid-source fixtures. Inspect `/data/tools.json`, `/data/search.json`, `/data/tool/chatgpt.json` and `/tools/chatgpt.md`. Measure index size growth. No visual changes.
+
+### U02 — Shared shell and components
+
+1. After home approval, translate only proven reusable choices into `DESIGN.md`, `src/styles/global.css` and `motion.css`. Document surfaces, typography, spacing, focus, buttons, inputs, feedback and dark/light states. Leave unique Spotlight styling scoped.
+2. In `src/layouts/Base.astro`, `Header.astro` and `Footer.astro` prioritize Tools, Compare and Pipelines. Group secondary destinations without deleting routes: Trending, Weekly, Agent Check, categories, methodology and settings. Keep sign-in, theme, search, dashboard and skip link. Collapse before wrapping, preserve no-JS navigation.
+3. Test a compact mobile header with direct Compare entry. Default to this, not simultaneous top and bottom navigation. If the owner requests a bottom bar after testing, prototype Home / Discover / Compare / Saved in a separate Astra PR. Account for safe areas, keyboard and U04 tray; never stack three fixed bars.
+
+**Check:** `/`, `/tools/`, `/compare/`, `/dashboard/`, `/weekly/`, `/agent-ready/`, `/404/` or a real missing URL. Verify keyboard menu, sign-in dialog, theme persistence and search on every layout. Explain every shared-shell screenshot delta.
+
+### D02 — Verified pilot and change history
+
+1. Start with ChatGPT, Claude, Gemini, Otter.ai, Fireflies.ai, Fathom and Sonix. Confirm canonical slugs. Read official pricing and documentation, capture dated sources and limitations, distinguish trial from ongoing access. If blocked or unclear, leave unknown and add to the manual queue. Never bulk-stamp verification or infer a feature from a competitor. Use the existing catalog editorial rules.
+2. Add reviewed facts in small, auditable batches. Next cover headline comparisons, pipeline picks, then search-demand categories. Track counts with and without current evidence. Keep source currency and region; use INR only if the vendor publishes it. Do not invent exchange rates. Preserve earlier facts as historical, not current, when superseded.
+3. Add validated dated change records keyed by stable ID, slug, fact, old/new values, event type and source. Include pricing, quota, material feature, status and replacement changes. A health-page diff is a candidate, not proof. Require review before publishing, deduplicate repeated runs and allow historical removed slugs. No alerts on first import, typo corrections or rechecks with no change.
+4. Define a freshness policy with the owner before labeling facts current. Until confirmed always show the check date, not a freshness guarantee. Exclude unverified or expired prices from hard budget claims and savings. Keep catalog changes in PRs; do not run a full network refresh as a test.
+
+**Check:** validate the pilot; compare source to JSON manually, include missing/blocked examples, repeat the same event without duplicates. Review `/data/tool/sonix.json` and the pilot's other JSON outputs. Publish coverage and remaining unknowns in the PR.
+
+### D03 — Intent and shareable search state
+
+1. Extend `src/lib/search.ts` with pure query parsing and a shared filter/sort function. Preserve existing MiniSearch ranking, exact-name priority, spelling, stems and taxonomy matching. Resolve normalized full names/aliases before treating words in a brand as constraints. Limit to existing input lengths. No remote LLM or external query logging.
+2. Detect `A vs B`, `compare A, B and C`, `alternatives to X` and task queries. Resolve only unambiguous catalog names. Rank an exact curated pair first in either order; otherwise return the existing `/compare/custom/?tools=a,b,c` for two to four unique valid picks. Use `/alternatives/x/` only if generated, else offer matching results. Never silently choose ambiguous tools or drop a fifth pick.
+3. Extract explicit constraints for permanent free access, trial, open source, beginner, offline, no signup, platform, watermark and currency/price limits. Match against verified relevant facts; no trial-only, paid or unknown entry in strict free results. Exclude mismatched units/regions. Never quietly broaden hard filters. Return reasons, unsupported constraints and separately labeled related results. Only show comparisons and pipelines relevant to the task.
+4. Implement URL parse/serialize round trips for `q`, `category`, `pricing`, `skill`, `sort` and new facets. Keep existing links, category defaults, theme and unrelated parameters. Validate allowlists, normalize duplicates, omit defaults and define conflict resolution: visible explicit filters win; removing an inferred filter removes its query constraint too. Preserve remaining words. Keep functions DOM-free for U03.
+
+**Check:** `chatgpt vs claude` and reverse rank the exact page first; `otter vs fireflies` resolves aliases; `free meeting notes` excludes paid/trial-only; `open source image generator` excludes closed products; `under ₹500` excludes 500, USD and unknowns. Test misspellings, punctuation, ambiguous names, no matches, invalid parameters, four picks and legacy links. No unrelated comparison suggestions.
+
+### D04 — Shortlist and history state
+
+1. Reuse the `userData.ts` and `planLink.ts` patterns. Implement a pure ordered unique slug list with add, remove, replace, move, clear, catalog reconciliation and limit four. Distinguish temporary Compare from Saved. Return explicit full/duplicate/removed outcomes. A shared comparison URL is authoritative for that page; do not overwrite someone's saved list on view.
+2. Add versioned browser storage for the temporary tray; scope guest and account data separately and clear account state on sign-out/deletion. Track up to ten recently viewed slugs and, only after opt-in, recent submitted searches. Never persist keystrokes. Provide clear/disable, invalid-record handling, cross-tab sync and explicit memory-only behavior if storage fails.
+3. Expose one shared snapshot/subscription for the page, not one listener or account read per card. Reuse existing save actions without changing Firestore shape. Treat removed tools as unavailable, not as permission to pick a replacement.
+
+**Check:** duplicate, fifth pick, reorder, reload, storage denied, stale slug, two tabs, guest to account, sign-out and account switch. Data from one account must not appear in another.
+
+### U03 — Intelligent search and directory
+
+1. In `src/scripts/palette.ts`, surface D03's direct comparison or alternative first, then grouped exact tools, relevant pipelines and "See all". Reuse current keyboard controls, focus return and search shortcuts. Add useful default recent items from D04, clear controls and suggested tasks. Do not expose saved data on a public share link.
+2. In `ToolExplorer.tsx` keep desktop search and compact filters; on phone show a single search row plus **Filters (n)** and sort. Use an accessible bottom sheet with applied count, Reset and Show results; cancel restores old filters. Show removable constraints and one clear-all action. Keep the closed sticky controls plus header below 160 px at 390×844.
+3. Hydrate URL state before writing it. Replace during typing; commit meaningful filter changes to history and restore Back/Forward, scroll and loaded result count. Preserve pagination and static first results. Clearly distinguish loading full index, partial results, unavailable catalog with Retry and true zero matches. Avoid silently advertising the full count when only the initial batch is available.
+4. Show a short match explanation, grid/compact list switch and neutral sorting labels. Preserve relevance order for queries. Explain popularity evidence or avoid calling legacy scores live popularity. Wire D03's examples into browser smoke tests, not just pure tests.
+
+**Check:** `/tools/`, `/tools/?q=meeting%20notes&skill=beginner`, `/categories/`, home palette. Test a copied filtered URL in a fresh tab, Back, failed index then retry, keyboard-only flow and touch dismissal. Enter on an exact versus query must open the comparison.
+
+### U04 — Actionable cards and comparison tray
+
+1. Refactor `ToolTile.tsx` from a whole-card anchor to semantic content with a title/detail link and **sibling** Save and Compare controls. Keep noninteractive versions usable on static pages. Use `ToolAvatar`, a short task line, verified access label, concise description and optional decision limitation. No nested interactive elements. Reuse the save state/actions in `SaveToolButton.tsx` without hydrating hundreds of isolated buttons.
+2. Connect D04 across directory, tool detail, alternatives, relevant search results and dashboard. Show a selected border plus text/icon. Introduce the tray after the first pick; show logos, names, remove, clear, count, and **Compare n** at two or more. At four offer explicit replacement, never silently evict. Use `?tools=` links and preserve selection across navigation. Animate only a short acknowledgement, not layout movement.
+3. On phone collapse to count and primary action, expand for edits. Reserve bottom space, handle safe areas and keyboard, hide while a modal owns focus. Show pending, saved, undo where supported and accurate errors. Do not block viewing or comparing on sign-in.
+
+**Check:** `/tools/`, `/tools/chatgpt/`, `/alternatives/chatgpt/`, `/compare/custom/?tools=chatgpt,claude`. Select across pages, remove, reload, replace the fourth, open and share, verify saved and compared are independent. Check grid/list and non-JS links.
+
+### U05 — Tool details and cheaper alternatives
+
+1. Reorder `src/pages/tools/[slug].astro`: name, concise best use and limitation, **Visit**, Save and Compare together, then verified cost/free limits and check date/source. Current custom comparison links must no longer require scrolling past the guide. Keep strengths, drawbacks, getting started, copyable prompt, pipeline links, alternatives and existing share actions.
+2. Replace ambiguous price labels in all user-facing consumers, including cards, palette, recommendations, pipeline picks and alternatives counts. Differentiate unknown, trial, limited credits and permanent free. Make price terms and region explicit. Align JSON-LD offers and Markdown; do not declare a zero-price permanent offer for a trial. Show "Report incorrect information" via the existing suggestion flow, with a prefilled slug and clear confirmation, not a new public write path.
+3. On `src/pages/alternatives/[slug].astro`, let a user choose must-have capabilities, platform and budget. Show shared strengths, losses and source dates; only call an option cheaper when comparable D01 prices prove it. Before D06, use strict like-for-like prices only. If no verified alternative exists, say so. Show real replacement links for discontinued tools and preserve redirects.
+
+**Check:** `/tools/sonix/`, `/tools/chatgpt/`, `/alternatives/chatgpt/`, `/suggest/`, one unverified and one removed listing. Verify labels across surfaces, pricing source, copy feedback, broken/unknown data and the exact outbound domain. Confirm no misleading structured offers.
+
+### D05 — One evidence-based comparison engine
+
+1. Extract a pure comparison view model shared by curated and custom routes. Inputs: ordered 2–4 `ToolCompareEntry` values, verified facts, selected priorities. Output: rows with stable key, unit, per-tool values, evidence, difference status, reasons, limitations and related links. Use the existing catalog pair helpers at build time, not the full catalog in browser JS.
+2. General rows first: use case, free access and caps, cost, platforms, limitations and required account. Add relevant category rows: video duration/resolution/watermark/credits/rights; coding IDEs, repository context, agent support, models and quotas; meetings recording limits, languages, speaker labels, meeting platforms and CRM; assistants file support, context, integrations and privacy terms. Cross-category comparisons use general rows. Normalize units only when equivalent.
+3. Compute a capability matrix across **all** tools, including facts shared by two out of three. Missing catalog tags are not proof of absence. Compare known values; keep unknown and plan-dependent explicit. Separate verified differences from incomplete facts. Highlight lowest comparable cost or highest comparable quota only with equivalent units, ties and complete evidence. Move pipeline counts and Hacker News attention out of the verdict.
+4. Generate reason codes and evidence references for "choose if", drawbacks and ties. Prefer verified editorial use cases. No universal winner, invented rankings or generic "strengths below" fallback. If evidence is insufficient, return that state. Reconcile assessment weights in `match.ts` with the published methodology; avoid allowing legacy popularity to override hard constraints.
+
+**Check:** pair/custom parity for identical picks; three meeting tools with a two-of-three capability; equivalent plans, tied values, missing data, unrelated tools, all identical rows, reordered columns and one failed detail load. Each decision must trace to a fact.
+
+### U06 — Decision-first comparison experience
+
+1. Split if needed: **U06a** hub and curated pairs, **U06b** custom builder and print. Reuse D05 and a shared presentation layer for `src/pages/compare/{index,[slug],custom}.astro` and `CompareBuilder.tsx`. Retain existing canonical routes and static pair content. Put the picker at the top of the hub with real popular pairs and searchable category groups.
+2. Lead with a concise use-case verdict and biggest trade-off. Show "Choose X if..." for each tool supported by evidence. Put price and limits before long summaries. Add **Differences only**, priority selection, sticky names, source dates, pros/cons, related workflows, alternatives and add/replace/reorder. Separate unknowns from ties and explain an empty differences view. Share exact order and optional public criteria; update URL parsing before writing, without losing theme.
+3. Desktop: accessible table with scoped headings and sticky tool identifiers. Phone: criterion heading then one labeled value per product, repeated with small logos. **No horizontal table scrolling required at 320 or 390 px**, even with four tools. Keep the first meaningful decision within the first 390×844 viewport after picks. Collapse the picker once populated, retain an obvious Edit action.
+4. Keep loading/error state per tool, removal notices and Retry; never build a misleading verdict from an incomplete selection. Offer print styles for browser Save as PDF, excluding controls, preserving sources and page breaks. Add saved comparisons only when D07 is ready via U08.
+
+**Check:** `/compare/`, `/compare/chatgpt-vs-claude/`, `/compare/custom/?tools=otter-ai,fireflies-ai,fathom` and one four-way URL. Test links pasted into a fresh browser, reorder, toggle, unavailable item, keyboard, print preview and no-JS pair. Read every recommendation as a first-time buyer.
+
+### D06 — Reliable costs and customizable workflow logic
+
+1. Create pure helpers for plan selection, quantities, monthly equivalents, upfront annual commitments, grouped currency totals and renewal dates. Use minor units, explicit rounding only for display and exact comparisons. Do not combine currencies, convert one-time or usage charges into subscriptions or treat unknown as free. Return missing-cost counts. Savings require equal region, unit, usage and feature coverage.
+2. Model a stack as unique tools with plan choice, optional private actual cost and renewal date. Find capability overlap, not proof that a subscription can be canceled. Suggest alternatives only when required capabilities and constraints match; list unknowns and losses. Keep billing inputs private and optional.
+3. Model workflow choices as pipeline slug plus stable step identifiers and selected slugs. Inspect `PipelineProgress.tsx` before altering step identity; preserve old progress mapping. Validate choices against `stepAlternatives` and capability membership. Deduplicate repeated subscriptions across steps. A free-only path fails visibly at an unsupported step; never substitute a paid pick. Encode only validated public selections in a versioned share URL and handle changed/removed steps.
+
+**Check:** annual vs monthly, repeated tools, usage-only, mixed currency, missing plan, month-end renewals, removed picks, changed steps, URL round-trip and an impossible free workflow. No private cost in public links.
+
+### U07 — Interactive workflows
+
+1. Turn `src/pages/pipelines/[slug].astro` into a connected, numbered path with one chosen tool per step and the current outcome/time/level. Use horizontal logo flows for overviews and a readable vertical timeline on phones. Preserve static step text, alternatives and `PipelineProgress`.
+2. Per step show why, one practical action, a copyable starter prompt when appropriate, Compare choices and Swap. Use D06 to update free-only availability, total and missing facts immediately. Let users reset and share a sanitized workflow without sharing personal progress. Connect durable saves in U08.
+3. Preserve the next unfinished step and focus after a change. No forced registration to try, compare or share. Update `PipelineTile.tsx`, `PipelineLink.astro` and the homepage flow only where necessary for consistency.
+
+**Check:** `/pipelines/`, `/pipelines/start-a-youtube-channel/`, `/pipelines/never-take-meeting-notes-again/`. Swap, repeat a tool, toggle free-only, mark done, reload and open the shared workflow as a new guest. Progress remains private.
+
+### D07 — Durable private collections
+
+1. **H01:** choose local-only first or approved account sync. Keep local-first records versioned, bounded and separate from `atv_guest_*` and per-account caches as appropriate. Add saved comparisons (ordered slugs and priorities), workflow choices, stack and watched slug preferences. Avoid storing unnecessary personal data. Provide clear/delete, import conflict handling and explicit quota/storage failures.
+2. For sync, split into compatibility and writer PRs. `src/lib/userData.ts` currently treats unfamiliar fields as legacy; teach readers to preserve optional future fields before any writer ships. Retain legacy migration, guest merge, caps, account switch, sign-out cleanup and `deleteMyData`. Do not let old clients overwrite new fields. If safe coexistence is uncertain, remain local only.
+3. For an approved extension, document the exact shape, caps, compatibility and rollback. Update `firestore.rules` and validation together, keep per-user access only and Spark limits. Owner publishes compatible rules and confirms before enabling writes. No new public collection, privileged browser access, billing, Cloud Functions or account-wide scans. Surface failed sync; do not report a stale cache as saved.
+
+**Check:** fresh and existing guest, legacy data, existing account without new fields, round-trip, interrupted sync, two accounts on one device, quota failure and data deletion. Use synthetic fixtures. Owner verifies signed-in flows in a real browser before enabling them. Keep new writes off until that gate passes.
+
+### U08 — Personal dashboard and stack
+
+1. In `Assessment.tsx`, `SharedPlan.tsx`, `Dashboard.tsx` and `/start/`, `/plan/`, `/dashboard/` shorten the path to a useful result. Show progress, editable constraints and "Why this fits". Preserve existing plan links. Keep guest and signed-in status understandable; no nagging.
+2. Put **Continue your workflow**, saved tools, comparisons and updates first. Add Save comparison and Save workflow to U06/U07, reopen, rename where supported, remove and confirm clearing. Handle empty, removed, offline and account-switch states. Provide direct links from Saved to the comparison builder.
+3. Add **My AI stack** with chosen plan, private editable cost, monthly/annual view, missing totals, overlapping use cases, cheaper alternatives and upcoming renewals. Use D06 and D07. Add a simple calculator for seats and billing frequency. Distinguish potential from guaranteed savings. Share only explicitly selected public tool slugs after a preview, never amounts, dates, account data or private notes.
+
+**Check:** `/start/`, `/plan/` with an actual generated link, `/dashboard/`, `/compare/custom/` and a saved pipeline. Verify empty and seeded guests, storage failures, account separation, switching devices only when sync enabled, renewal display and a public link in a clean profile.
+
+### D08 — Editorial evidence, discovery feeds and SEO
+
+1. Establish a reviewed test template: original or licensed input, task, same brief, model/plan/version, date, settings, rubric, time, cost, limitations and permission to display results. Pilot one category using the same task across competitors. Publish no fabricated scores, private samples or vendor claims presented as independent tests.
+2. Produce validated, bounded change and new-this-week feeds from D02, `recentlyAdded`, weekly issues and `removed-tools.json`. Keep HN attention distinct from editorial picks and independently measured popularity. Include event source, date and stable ID. Preserve RSS and tool/pipeline Markdown. Do not call crawler traffic user popularity.
+3. Select high-intent gaps from actual query demand. Start with one useful guide (e.g. meeting tools with permanent free plans); use existing `/best/`, alternatives and comparison routes before adding any. Require evidence, trade-offs and sufficient verified matches. Add rivals via `src/data/rivals.json`, not a combinatorial generator. Check canonical slugs, sitemap and redirects above wildcard rules. No indexable empty filters, private dashboards or personal URLs.
+
+**Check:** repeatable feed ordering, dates, attribution, deleted slug handling, no duplicate pair URLs, valid internal links and data consistency among search, Markdown and detail records. Include evidence and reviewer sign-off for original tests.
+
+### U09 — Trust, content and site-wide finish
+
+1. Split into reviewable surfaces: **U09a** `/changes/`, `/trending/`, `/weekly/` and archive; **U09b** category, best-of and editorial pages; **U09c** remaining utility, account and informational pages. Use D08. Show meaningful "New this week", verified updates, editorial picks with author rationale and labeled Hacker News source/window. Only show site popularity if D10 establishes reliable data.
+2. Add useful guide introductions, who each pick suits, methodology, source dates, actual test evidence, copyable prompts, FAQ where warranted, related workflows and comparisons. Use `src/lib/seo.ts`, meaningful unique headings/titles, accurate JSON-LD and share images. Keep canonical, sitemap, Markdown and read-only agent data consistent with visible facts.
+3. Review all routes including categories, About, privacy, terms, suggestion success/error, sign-in dialog, dashboard states, removed tool, 404 and Agent Check. Reuse approved patterns without hiding important copy or changing unrelated Worker behavior. Keep Agent Check input, report, share and save usable. Verify all main destinations remain reachable on phone.
+
+**Check:** `/changes/`, `/trending/`, `/weekly/`, `/weekly/archive/`, `/best/video-editing/`, `/categories/`, `/about/`, `/agent-ready/`, `/privacy/`, `/terms/`, `/suggest/` and missing route. Register new kinds of page, verify feeds, no-JS reading and links from search engines.
+
+### D09 and U10 — Save & Watch, only after H02
+
+1. **H02 before implementation:** owner selects approved provider, sender identity, sending path, cost ceiling, consent and deletion policy, delivery cadence, one-click unsubscribe and privacy wording. Monthly digest by default **only if opted in**; offer weekly instead only on approval. Do not assume the generic newsletter form is a personal alert service. If constraints cannot be met, keep public changes and dashboard updates only.
+2. **D09:** begin with a local deterministic matcher between watched slugs and reviewed D02/D08 changes, including replacements. Generate a digest of relevant differences, next unfinished step and verified cheaper options. Deduplicate per event and preference, no mail on initial import, no mail on no changes. Respect pauses, unsubscribe, deleted records and retries. Never place subscription lists or personal data in Git, browser indexes, analytics or public build artifacts.
+3. **D09:** separate a dry-run delivery adapter from an explicitly approved sending integration. Use synthetic recipients, send disabled by default, test suppression and duplicate prevention before any owner-only test. No browser mail secrets or unrestricted Firestore reads. Do not enable real recipients without owner approval, a compliant provider path, monitored limits and an immediate off switch. Record delivery failures without sensitive content.
+4. **U10 Astra:** add optional Watch after Save, per-tool and comparison preferences, a private "What changed" panel, clear delivery status, digest selection, unsubscribe and delete actions. No prechecked boxes, pop-ups or signup walls. Design a concise accessible email with before/after, dates, official source, manage and unsubscribe. Keep `NewsletterForm.astro` RSS fallback, privacy disclosures and approved CSP origins consistent.
+
+**Check:** `/dashboard/`, `/changes/`, saved details, comparison, `/weekly/` and `/privacy/`. Test opt-in/out, changed/unchanged, duplicate run, declined consent, missing provider, removed tool and account deletion. Provide sanitized sample output, never email real users during preview.
+
+### D10 — Outcomes and maintenance
+
+1. Compare matched periods before/after rollout using Cloudflare Web Analytics and Search Console where available. Report source, window, volume and limitations. Separate human traffic from automation where possible; page hits alone do not prove completed comparisons. Do not add trackers. If event measurement needs a new system or consent, seek owner approval separately.
+2. Track search-to-useful-result, zero results, compare starts reaching two picks, outbound visits, saves, pipeline completion and repeat visits **only where measurable**. State numerators and denominators; otherwise mark unavailable and run a small observed usability test. Never record raw queries, private stack contents or identities. Compare phone and desktop.
+3. Repeat three tasks with first-time testers: find a genuinely free meeting tool, compare three candidates and explain the trade-off, then save and resume a workflow. Record time, dead ends and whether they chose confidently. Target exact pair first, no paid leaks, no required horizontal scrolling and a reason grounded in evidence. File the highest-friction follow-up in the correct lane.
+4. Review evidence freshness, pricing coverage, missing reviews, index weight, accessibility, existing dependency-update checks, backups and owner-confirmed deployment settings. Keep account and privacy reviews human-supervised. Before adding payments or sensitive data, require a separate independent security assessment.
+
+**Check:** publish a dated summary without private metrics in public Git. Distinguish measured results from goals, list unresolved issues and next owner decisions. Do not call the project complete because it builds.
+
+### H03 / D11 / U11 — Deferred experiments, not launch requirements
+
+- **Maker corrections:** D11 defines evidence, ownership verification, expiry, conflict disclosure and a moderated review queue. U11 adds "Suggest a correction" follow-up and dated verified-maker attribution. Makers never edit production directly or purchase rank. Test rejected, expired and disputed claims.
+- **Community stacks:** D11 validates public slugs only and a review/removal process; U11 builds explicit publish preview, attribution and report/remove controls. Default private. No public free-text reviews or star ratings until the owner has sufficient participation and moderation capacity. Test a shared link without sign-in and removal after withdrawal.
+- **Installable experience:** if repeat use justifies it, Astra implements manifest, local icons and install affordance; D11 handles any separately approved cache policy. Start with static shell assets only. Never cache personal data, auth, changing price facts or API responses as authoritative offline results. Test offline fallback, upgrade and uninstall. Do not add push prompts or service workers by default.
+- **Owner checkpoint:** choose one experiment at a time, add its own ticket and prerequisites above, establish a success measure and rollback before coding. None authorizes a new vendor, billing plan, data collection or production deployment.

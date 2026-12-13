@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+**Directory redesign and product roadmap:** start at the [build queue and resume instructions](docs/BUILD-PLAN.md). Check for a handoff on an open PR first. GPT-6.2 Astra owns design and UI implementation; other models resume non-UI tickets. The shipping rules below still apply to every build.
+
 AIToolVerse (aitoolverse.ai) is a fully static Astro 7 site: a catalog of AI tools plus step-by-step "pipelines" that chain tools toward a goal. React islands handle the interactive parts; Firebase (Auth + Firestore) is optional and only used for signed-in profile syncing. Served as static assets from Cloudflare (`wrangler.jsonc`, `public/_headers`, `public/_redirects`).
 
 ## Commands
