@@ -47,7 +47,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 |---|---|---|---|---|
 | U01 | Original mobile-first homepage | - | shipped | [#117](https://github.com/dileepkumarnie1/AiToolVerse/pull/117) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49164383979) |
 | D01 | Evidence, price and access contract | - | pending | Audit existing consumers |
-| U02 | Shared shell and design system | U01 | review | `feat/u02-shell` · GPT-6.3 Astra: steps 1–3 implemented; review phone Compare, menus, controls and footer on the PR preview before merge |
+| U02 | Shared shell and design system | U01 | shipped | [#118](https://github.com/dileepkumarnie1/AiToolVerse/pull/118) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49171908527) |
 | D02 | Verified pilot and change history | D01 | pending | Verify first comparison cohort |
 | D03 | Intent search and URL state | D01 | pending | Add query fixtures |
 | D04 | Shortlist and history state | - | pending | Define slug-list operations |
