@@ -4,7 +4,7 @@
 const lines = Array.from({ length: 40 }, (_, i) =>
   `M-10 ${134 + i * 7} C195 ${90 + i * 10} 214 ${440 - i * 5} 502 ${349 + i * 2} S862 ${290 + i * 6} 1060 ${328 + i * 2} S1300 ${93 + i * 10} 1450 ${64 + i * 8}`
 );
-const stars = [[74, 74], [184, 118], [265, 53], [1180, 126], [1260, 75], [1384, 41], [1347, 248], [272, 307], [1164, 301]];
+const stars = [[74, 20], [184, 44], [265, 12], [1180, 46], [1260, 26], [1384, 10], [1347, 248], [272, 307], [1164, 301]];
 ---
 <svg class="home-sky" viewBox="0 0 1440 440" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
   <defs>
@@ -20,7 +20,7 @@ const stars = [[74, 74], [184, 118], [265, 53], [1180, 126], [1260, 75], [1384, 
   <rect width="100%" height="100%" fill="url(#dust)" opacity=".5" />
   <g stroke="currentColor" fill="none" stroke-width=".85">
     {lines.map((d, i) => <path d={d} opacity={0.74 - i * 0.015} />)}
-    <path opacity=".38" d="M-10 116 74 74 184 118 265 53M1180 126 1260 75 1384 41 1450 92" />
+    <path opacity=".38" d="M-10 62 74 20 184 44 265 12M1180 46 1260 26 1384 10 1450 61" />
   </g>
   {stars.map(([cx, cy], i) => i % 3 === 1
     ? <use href="#north-star" x={cx} y={cy} />
