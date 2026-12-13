@@ -1,10 +1,10 @@
 {
   "source": "Hacker News",
   "windowDays": 30,
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-13",
   "tools": {
     "claude": {
-      "points": 13346,
+      "points": 14518,
       "stories": 138,
       "top": {
         "id": "50698797",
@@ -13,8 +13,8 @@
       }
     },
     "gemini": {
-      "points": 6227,
-      "stories": 38,
+      "points": 4709,
+      "stories": 31,
       "top": {
         "id": "50552424",
         "title": "Gemini 4 Neon",
@@ -22,53 +22,44 @@
       }
     },
     "claude-code": {
-      "points": 2742,
-      "stories": 25,
+      "points": 2273,
+      "stories": 24,
       "top": {
         "id": "50676390",
         "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
         "points": 999
       }
     },
+    "deepseek-chat": {
+      "points": 1767,
+      "stories": 14,
+      "top": {
+        "id": "50836838",
+        "title": "DeepSeek weighs $250B IPO, filing by February",
+        "points": 477
+      }
+    },
+    "openrouter": {
+      "points": 1588,
+      "stories": 13,
+      "top": {
+        "id": "50810899",
+        "title": "State of AI, 2026",
+        "points": 636
+      }
+    },
     "wiz": {
-      "points": 1898,
-      "stories": 4,
+      "points": 1521,
+      "stories": 1,
       "top": {
         "id": "50547374",
         "title": "Unauthenticated remote code execution in Nginx",
         "points": 1521
       }
     },
-    "openrouter": {
-      "points": 1581,
-      "stories": 14,
-      "top": {
-        "id": "50810899",
-        "title": "State of AI, 2026",
-        "points": 627
-      }
-    },
-    "google-antigravity": {
-      "points": 1490,
-      "stories": 11,
-      "top": {
-        "id": "50686688",
-        "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-        "points": 667
-      }
-    },
-    "deepseek-chat": {
-      "points": 1293,
-      "stories": 15,
-      "top": {
-        "id": "50751970",
-        "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-        "points": 410
-      }
-    },
     "perplexity-ai": {
-      "points": 1134,
-      "stories": 21,
+      "points": 1128,
+      "stories": 18,
       "top": {
         "id": "50601525",
         "title": "Perplexity and Intelligence",
@@ -84,6 +75,15 @@
         "points": 1011
       }
     },
+    "google-antigravity": {
+      "points": 979,
+      "stories": 9,
+      "top": {
+        "id": "50686688",
+        "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+        "points": 667
+      }
+    },
     "qwen": {
       "points": 887,
       "stories": 2,
@@ -94,7 +94,7 @@
       }
     },
     "chatgpt": {
-      "points": 751,
+      "points": 753,
       "stories": 25,
       "top": {
         "id": "50736151",
@@ -103,8 +103,8 @@
       }
     },
     "kagi": {
-      "points": 740,
-      "stories": 5,
+      "points": 742,
+      "stories": 6,
       "top": {
         "id": "50615481",
         "title": "Kagi Mail (public beta)",
@@ -130,30 +130,21 @@
       }
     },
     "kimi": {
-      "points": 660,
+      "points": 672,
       "stories": 3,
       "top": {
         "id": "50826435",
         "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
-        "points": 451
+        "points": 463
       }
     },
     "grok": {
-      "points": 611,
-      "stories": 12,
+      "points": 582,
+      "stories": 9,
       "top": {
         "id": "50670855",
         "title": "States sue SpaceX to stop Grok from generating child sex images, revenge porn",
         "points": 467
-      }
-    },
-    "openai-codex": {
-      "points": 520,
-      "stories": 7,
-      "top": {
-        "id": "50463399",
-        "title": "Claude Code and Codex reverse engineered my 1994 Jeep's ECU over a $3 Arduino [video]",
-        "points": 458
       }
     },
     "cohere": {
@@ -166,8 +157,8 @@
       }
     },
     "hugging-face": {
-      "points": 395,
-      "stories": 7,
+      "points": 376,
+      "stories": 6,
       "top": {
         "id": "50676752",
         "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims",
@@ -193,12 +184,12 @@
       }
     },
     "zed": {
-      "points": 295,
+      "points": 297,
       "stories": 1,
       "top": {
         "id": "50827147",
         "title": "GPUI Has Its Own Repository",
-        "points": 295
+        "points": 297
       }
     },
     "flux": {
@@ -208,6 +199,15 @@
         "id": "50750293",
         "title": "Flux 3.1 Image",
         "points": 188
+      }
+    },
+    "cursor": {
+      "points": 162,
+      "stories": 9,
+      "top": {
+        "id": "50840629",
+        "title": "Tell HN: I Did Sales at Cursor, MongoDB, Rubrik – AMA",
+        "points": 60
       }
     },
     "devin-cognition": {
@@ -228,22 +228,13 @@
         "points": 109
       }
     },
-    "cursor": {
-      "points": 102,
-      "stories": 8,
-      "top": {
-        "id": "50703930",
-        "title": "Grok Build Instead of Cursor",
-        "points": 42
-      }
-    },
     "google-ai-studio": {
-      "points": 88,
+      "points": 92,
       "stories": 9,
       "top": {
-        "id": "50552067",
-        "title": "Gemini 4 Neon",
-        "points": 23
+        "id": "50858149",
+        "title": "Google raises Gemini 4 prices by 25%",
+        "points": 39
       }
     },
     "character-ai": {
@@ -262,6 +253,15 @@
         "id": "50731995",
         "title": "We moved 1.7 TB off pgvector to our own Rust search engine",
         "points": 71
+      }
+    },
+    "openai-codex": {
+      "points": 62,
+      "stories": 6,
+      "top": {
+        "id": "50722618",
+        "title": "Tell HN: It's not just Claude, Codex (6.2-Astra Ultra) is also sabotaging work",
+        "points": 18
       }
     },
     "greptile": {
@@ -363,6 +363,15 @@
         "points": 11
       }
     },
+    "midjourney": {
+      "points": 17,
+      "stories": 2,
+      "top": {
+        "id": "50633280",
+        "title": "Ask HN: What Happened to Midjourney?",
+        "points": 13
+      }
+    },
     "crowdstrike-falcon": {
       "points": 16,
       "stories": 2,
@@ -370,15 +379,6 @@
         "id": "50610097",
         "title": "CrowdStrike to Acquire Zscaler for $43.9B",
         "points": 12
-      }
-    },
-    "midjourney": {
-      "points": 16,
-      "stories": 2,
-      "top": {
-        "id": "50633280",
-        "title": "Ask HN: What Happened to Midjourney?",
-        "points": 13
       }
     },
     "pipedream": {
@@ -397,6 +397,15 @@
         "id": "50512233",
         "title": "The efficient frontier of LLM inference",
         "points": 13
+      }
+    },
+    "pinecone": {
+      "points": 13,
+      "stories": 5,
+      "top": {
+        "id": "50706840",
+        "title": "Migrating 77 managed Postgres databases to FoundationDB without stopping writes",
+        "points": 4
       }
     },
     "emergent": {
@@ -435,6 +444,15 @@
         "points": 10
       }
     },
+    "ramp": {
+      "points": 10,
+      "stories": 7,
+      "top": {
+        "id": "50723963",
+        "title": "No sign of autonomous AI in spending data",
+        "points": 2
+      }
+    },
     "supabase": {
       "points": 10,
       "stories": 1,
@@ -471,24 +489,6 @@
         "points": 9
       }
     },
-    "ramp": {
-      "points": 9,
-      "stories": 6,
-      "top": {
-        "id": "50723963",
-        "title": "No sign of autonomous AI in spending data",
-        "points": 2
-      }
-    },
-    "runway": {
-      "points": 9,
-      "stories": 5,
-      "top": {
-        "id": "50521011",
-        "title": "Introducing Solaris",
-        "points": 3
-      }
-    },
     "langfuse": {
       "points": 8,
       "stories": 4,
@@ -498,13 +498,22 @@
         "points": 3
       }
     },
-    "coderabbit": {
-      "points": 7,
-      "stories": 3,
+    "runway": {
+      "points": 8,
+      "stories": 4,
       "top": {
-        "id": "50472154",
-        "title": "CodeRabbit Tops $100M in ARR as Demand Surges for Governance of Agentic Software",
+        "id": "50521011",
+        "title": "Introducing Solaris",
         "points": 3
+      }
+    },
+    "be-my-eyes": {
+      "points": 7,
+      "stories": 1,
+      "top": {
+        "id": "50858727",
+        "title": "Be My Eyes",
+        "points": 7
       }
     },
     "magi-1": {
@@ -525,12 +534,12 @@
         "points": 4
       }
     },
-    "pinecone": {
+    "xbow": {
       "points": 7,
-      "stories": 3,
+      "stories": 2,
       "top": {
-        "id": "50706840",
-        "title": "Migrating 77 managed Postgres databases to FoundationDB without stopping writes",
+        "id": "50559957",
+        "title": "Java4Shell: CPU matrix and cloud instance mappings",
         "points": 4
       }
     },
@@ -543,15 +552,6 @@
         "points": 4
       }
     },
-    "nous-hermes": {
-      "points": 6,
-      "stories": 2,
-      "top": {
-        "id": "50472207",
-        "title": "Arete-27B: Qwen3.8-27B Post-Trained to Reinforce Western Values",
-        "points": 5
-      }
-    },
     "sierra": {
       "points": 6,
       "stories": 3,
@@ -559,15 +559,6 @@
         "id": "50528123",
         "title": "Releasing Personal Agent Protocol 1.0",
         "points": 3
-      }
-    },
-    "xbow": {
-      "points": 6,
-      "stories": 2,
-      "top": {
-        "id": "50559957",
-        "title": "Java4Shell: CPU matrix and cloud instance mappings",
-        "points": 4
       }
     },
     "anyscale": {
@@ -579,12 +570,12 @@
         "points": 4
       }
     },
-    "elevenlabs": {
+    "coderabbit": {
       "points": 4,
       "stories": 2,
       "top": {
-        "id": "50457165",
-        "title": "Scribe v3 and v3 Live",
+        "id": "50552635",
+        "title": "CodeRabbit Verify: Agentic application testing and QA",
         "points": 2
       }
     },
@@ -660,13 +651,13 @@
         "points": 4
       }
     },
-    "cloudflare-workers-ai": {
+    "ahrefs": {
       "points": 3,
-      "stories": 2,
+      "stories": 1,
       "top": {
-        "id": "50471737",
-        "title": "Clairic is a System One-style extraction model",
-        "points": 2
+        "id": "50871227",
+        "title": "How to Get Cited by ChatGPT (Based on Ahrefs Data)",
+        "points": 3
       }
     },
     "daytona": {
@@ -678,22 +669,13 @@
         "points": 2
       }
     },
-    "jules": {
+    "modal": {
       "points": 3,
-      "stories": 1,
+      "stories": 2,
       "top": {
-        "id": "50477257",
-        "title": "Jules Turndown",
-        "points": 3
-      }
-    },
-    "litellm": {
-      "points": 3,
-      "stories": 1,
-      "top": {
-        "id": "50459250",
-        "title": "LiteLLM rewrote its Router in Rust",
-        "points": 3
+        "id": "50850086",
+        "title": "Reprogramming Kernels for Rubin",
+        "points": 2
       }
     },
     "photoroom": {
@@ -712,6 +694,15 @@
         "id": "50516016",
         "title": "Rewriting a Million Lines of Code in Go: The RAGFlow 1.0 Rebuild",
         "points": 3
+      }
+    },
+    "check-point-infinity": {
+      "points": 2,
+      "stories": 2,
+      "top": {
+        "id": "50630661",
+        "title": "KuboShell: Weaponizing IPFS for Espionage",
+        "points": 1
       }
     },
     "dia": {
@@ -741,6 +732,15 @@
         "points": 2
       }
     },
+    "elevenlabs": {
+      "points": 2,
+      "stories": 1,
+      "top": {
+        "id": "50548362",
+        "title": "ElevenLabs Down",
+        "points": 2
+      }
+    },
     "harvey": {
       "points": 2,
       "stories": 1,
@@ -759,30 +759,12 @@
         "points": 2
       }
     },
-    "lara-translate": {
-      "points": 2,
-      "stories": 1,
-      "top": {
-        "id": "50468762",
-        "title": "Lara Translate",
-        "points": 2
-      }
-    },
     "llamaindex": {
       "points": 2,
       "stories": 1,
       "top": {
         "id": "50651970",
         "title": "OCRia-Nano-1",
-        "points": 2
-      }
-    },
-    "n8n": {
-      "points": 2,
-      "stories": 1,
-      "top": {
-        "id": "50453875",
-        "title": "Nod – open-source personal agent with its own computer",
         "points": 2
       }
     },
@@ -813,6 +795,15 @@
         "points": 2
       }
     },
+    "warp": {
+      "points": 2,
+      "stories": 1,
+      "top": {
+        "id": "50854230",
+        "title": "Open Factory Spec: an open specification for defining software factories as code",
+        "points": 2
+      }
+    },
     "wispr-flow": {
       "points": 2,
       "stories": 1,
@@ -831,6 +822,15 @@
         "points": 1
       }
     },
+    "amp": {
+      "points": 1,
+      "stories": 1,
+      "top": {
+        "id": "50849614",
+        "title": "Amp at Honeycomb",
+        "points": 1
+      }
+    },
     "browserbase": {
       "points": 1,
       "stories": 1,
@@ -840,30 +840,21 @@
         "points": 1
       }
     },
-    "check-point-infinity": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50630661",
-        "title": "KuboShell: Weaponizing IPFS for Espionage",
-        "points": 1
-      }
-    },
-    "comfyui": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50477506",
-        "title": "Doubling LLM token rates in ComfyUI",
-        "points": 1
-      }
-    },
     "decagon": {
       "points": 1,
       "stories": 1,
       "top": {
         "id": "50779276",
         "title": "Arcus, a new frontier model for customer conversations, and adherence-bench",
+        "points": 1
+      }
+    },
+    "fireworks-ai": {
+      "points": 1,
+      "stories": 1,
+      "top": {
+        "id": "50859598",
+        "title": "No-GPU: Train and serve your own models, pay per token",
         "points": 1
       }
     },
@@ -885,12 +876,12 @@
         "points": 1
       }
     },
-    "modal": {
+    "nous-hermes": {
       "points": 1,
       "stories": 1,
       "top": {
-        "id": "50827685",
-        "title": "Reprogramming Kernels for Rubin",
+        "id": "50711716",
+        "title": "Arete-27B: Qwen3.8-27B Post-Trained to Reinforce Western Values",
         "points": 1
       }
     },
@@ -941,22 +932,22 @@
     }
   },
   "previous": {
-    "updatedAt": "2026-12-09",
+    "updatedAt": "2026-12-11",
     "tools": {
       "claude": {
-        "points": 14580,
+        "points": 13346,
         "top": {
           "id": "50698797"
         }
       },
       "gemini": {
-        "points": 6850,
+        "points": 6227,
         "top": {
           "id": "50552424"
         }
       },
       "claude-code": {
-        "points": 2763,
+        "points": 2742,
         "top": {
           "id": "50676390"
         }
@@ -967,16 +958,22 @@
           "id": "50547374"
         }
       },
+      "openrouter": {
+        "points": 1581,
+        "top": {
+          "id": "50810899"
+        }
+      },
       "google-antigravity": {
-        "points": 1492,
+        "points": 1490,
         "top": {
           "id": "50686688"
         }
       },
-      "openrouter": {
-        "points": 1300,
+      "deepseek-chat": {
+        "points": 1293,
         "top": {
-          "id": "50810899"
+          "id": "50751970"
         }
       },
       "perplexity-ai": {
@@ -991,20 +988,14 @@
           "id": "50499017"
         }
       },
-      "deepseek-chat": {
-        "points": 942,
-        "top": {
-          "id": "50751970"
-        }
-      },
       "qwen": {
-        "points": 884,
+        "points": 887,
         "top": {
           "id": "50513215"
         }
       },
       "chatgpt": {
-        "points": 839,
+        "points": 751,
         "top": {
           "id": "50736151"
         }
@@ -1027,38 +1018,38 @@
           "id": "50774578"
         }
       },
+      "kimi": {
+        "points": 660,
+        "top": {
+          "id": "50826435"
+        }
+      },
       "grok": {
-        "points": 617,
+        "points": 611,
         "top": {
           "id": "50670855"
         }
       },
       "openai-codex": {
-        "points": 532,
+        "points": 520,
         "top": {
           "id": "50463399"
         }
       },
       "cohere": {
-        "points": 438,
+        "points": 445,
         "top": {
           "id": "50799662"
         }
       },
       "hugging-face": {
-        "points": 389,
+        "points": 395,
         "top": {
           "id": "50676752"
         }
       },
-      "meta-ai": {
-        "points": 385,
-        "top": {
-          "id": "50429024"
-        }
-      },
       "orca-security": {
-        "points": 359,
+        "points": 364,
         "top": {
           "id": "50800830"
         }
@@ -1069,14 +1060,14 @@
           "id": "50523459"
         }
       },
-      "kimi": {
-        "points": 203,
+      "zed": {
+        "points": 295,
         "top": {
-          "id": "50665920"
+          "id": "50827147"
         }
       },
       "flux": {
-        "points": 190,
+        "points": 192,
         "top": {
           "id": "50750293"
         }
@@ -1088,7 +1079,7 @@
         }
       },
       "cerebras": {
-        "points": 124,
+        "points": 122,
         "top": {
           "id": "50540472"
         }
@@ -1123,10 +1114,10 @@
           "id": "50615520"
         }
       },
-      "together-ai": {
-        "points": 54,
+      "meta-ai": {
+        "points": 59,
         "top": {
-          "id": "50595816"
+          "id": "50809981"
         }
       },
       "v0": {
@@ -1135,8 +1126,20 @@
           "id": "50548136"
         }
       },
+      "together-ai": {
+        "points": 51,
+        "top": {
+          "id": "50595816"
+        }
+      },
+      "llama-3": {
+        "points": 40,
+        "top": {
+          "id": "50585735"
+        }
+      },
       "offlaneai": {
-        "points": 39,
+        "points": 40,
         "top": {
           "id": "50766754"
         }
@@ -1153,16 +1156,16 @@
           "id": "50637995"
         }
       },
-      "llama-3": {
-        "points": 32,
-        "top": {
-          "id": "50585735"
-        }
-      },
       "zapier": {
         "points": 32,
         "top": {
           "id": "50643836"
+        }
+      },
+      "joonoo": {
+        "points": 23,
+        "top": {
+          "id": "50631791"
         }
       },
       "todoist": {
@@ -1171,16 +1174,16 @@
           "id": "50633882"
         }
       },
-      "notion-ai": {
-        "points": 19,
-        "top": {
-          "id": "50436636"
-        }
-      },
       "crowdstrike-falcon": {
         "points": 16,
         "top": {
           "id": "50610097"
+        }
+      },
+      "midjourney": {
+        "points": 16,
+        "top": {
+          "id": "50633280"
         }
       },
       "pipedream": {
@@ -1193,12 +1196,6 @@
         "points": 13,
         "top": {
           "id": "50512233"
-        }
-      },
-      "midjourney": {
-        "points": 13,
-        "top": {
-          "id": "50633280"
         }
       },
       "emergent": {
@@ -1219,10 +1216,10 @@
           "id": "50548764"
         }
       },
-      "fireworks-ai": {
+      "anything": {
         "points": 10,
         "top": {
-          "id": "50430799"
+          "id": "50791485"
         }
       },
       "supabase": {
@@ -1231,16 +1228,28 @@
           "id": "50526110"
         }
       },
-      "anything": {
+      "google-stitch": {
         "points": 9,
         "top": {
-          "id": "50791485"
+          "id": "50813080"
+        }
+      },
+      "ideogram": {
+        "points": 9,
+        "top": {
+          "id": "50836589"
         }
       },
       "langgraph": {
         "points": 9,
         "top": {
           "id": "50622623"
+        }
+      },
+      "ramp": {
+        "points": 9,
+        "top": {
+          "id": "50723963"
         }
       },
       "runway": {
@@ -1273,22 +1282,10 @@
           "id": "50659381"
         }
       },
-      "photoroom": {
-        "points": 7,
-        "top": {
-          "id": "50424525"
-        }
-      },
       "pinecone": {
         "points": 7,
         "top": {
           "id": "50706840"
-        }
-      },
-      "google-stitch": {
-        "points": 6,
-        "top": {
-          "id": "50813080"
         }
       },
       "mixpanel": {
@@ -1309,22 +1306,22 @@
           "id": "50528123"
         }
       },
-      "ramp": {
-        "points": 5,
+      "xbow": {
+        "points": 6,
         "top": {
-          "id": "50723963"
+          "id": "50559957"
+        }
+      },
+      "anyscale": {
+        "points": 4,
+        "top": {
+          "id": "50827603"
         }
       },
       "elevenlabs": {
         "points": 4,
         "top": {
           "id": "50457165"
-        }
-      },
-      "extend": {
-        "points": 4,
-        "top": {
-          "id": "50428829"
         }
       },
       "firecrawl": {
@@ -1375,12 +1372,6 @@
           "id": "50712981"
         }
       },
-      "xbow": {
-        "points": 4,
-        "top": {
-          "id": "50559957"
-        }
-      },
       "cloudflare-workers-ai": {
         "points": 3,
         "top": {
@@ -1405,6 +1396,12 @@
           "id": "50459250"
         }
       },
+      "photoroom": {
+        "points": 3,
+        "top": {
+          "id": "50728379"
+        }
+      },
       "ragflow": {
         "points": 3,
         "top": {
@@ -1423,10 +1420,22 @@
           "id": "50747503"
         }
       },
+      "e2b": {
+        "points": 2,
+        "top": {
+          "id": "50823970"
+        }
+      },
       "harvey": {
         "points": 2,
         "top": {
           "id": "50649630"
+        }
+      },
+      "krea": {
+        "points": 2,
+        "top": {
+          "id": "50821104"
         }
       },
       "lara-translate": {
@@ -1477,18 +1486,6 @@
           "id": "50653375"
         }
       },
-      "amp": {
-        "points": 1,
-        "top": {
-          "id": "50443150"
-        }
-      },
-      "bolt-new": {
-        "points": 1,
-        "top": {
-          "id": "50438262"
-        }
-      },
       "browserbase": {
         "points": 1,
         "top": {
@@ -1525,6 +1522,12 @@
           "id": "50712542"
         }
       },
+      "modal": {
+        "points": 1,
+        "top": {
+          "id": "50827685"
+        }
+      },
       "open-webui": {
         "points": 1,
         "top": {
@@ -1547,6 +1550,12 @@
         "points": 1,
         "top": {
           "id": "50732654"
+        }
+      },
+      "xero": {
+        "points": 1,
+        "top": {
+          "id": "50846858"
         }
       }
     }
