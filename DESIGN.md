@@ -72,6 +72,8 @@ Components: `ToolAvatar` (logo or monogram), `ToolTile`, `PipelineTile`, `Pipeli
 
 Reuse these before writing new styles. A new pattern goes into `motion.css` with a comment saying what it is for.
 
+The homepage has its own [stylesheet](src/styles/home.css). [HomeSky](src/components/HomeSky.astro) frames search with static contour lines and stars drawn at build time. [TaskPicks](src/components/TaskPicks.astro) uses native radio controls to switch a shortlist, its comparison and a related pipeline together, even without JavaScript. Keep the task choices visible on phones, not in a scrolling strip. The shortlist is editorial, not a popularity ranking.
+
 ## Tool logos
 
 - Stored locally in `public/logos/<slug>.webp` (96×96; a transparent icon is flattened onto white, or onto `#11120e` when the glyph itself is light) and listed in `src/data/logos.json`. Visitors never request a third-party image.
@@ -116,7 +118,7 @@ node .claude/skills/hallmark/scripts/sloplint.mjs src/styles/global.css src/styl
 Known findings to ignore:
 - Gate 29 (glass) is waived on purpose: header, search box and Dusk's cards.
 - Gate 41 "dark surface sets no text colour" on Dusk panels: they inherit `--text`, which is light in the dark look.
-- Pre-existing, working as intended: the hero carousel hides inactive slides (the first is visible without JavaScript), its dots animate width, and the search box width uses `min()` against the viewport.
+- Pre-existing, working as intended: the search palette width uses `min()` against the viewport.
 - "missing stamp", `overflow-x` and `:active`/`:disabled` warnings: these rules live in the compiled CSS, which the linter does not read.
 - En dashes in ranges such as "1–2 days": correct usage.
 
