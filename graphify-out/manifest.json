@@ -846,9 +846,9 @@
     "semantic_hash": "29d33517bebabcb08877993724d7e848"
   },
   "tests/visual/smoke.spec.ts": {
-    "mtime": 1797190305.570391,
-    "seen": 1797190394.327813,
-    "ast_hash": "17c165d17c2572dca5ff4e752e446258",
+    "mtime": 1797191268.0883536,
+    "seen": 1797191341.5541089,
+    "ast_hash": "b1671a07bae67526a04552b0801b440d",
     "semantic_hash": ""
   },
   "tests/visual/visual.spec.ts": {
@@ -903,6 +903,12 @@
     "mtime": 1797189160.4954352,
     "seen": 1797189704.1163251,
     "ast_hash": "f94a26d8d96eef50876a62981899bc4a",
+    "semantic_hash": ""
+  },
+  "tests/visual/home.smoke.spec.ts": {
+    "mtime": 1797191268.1223538,
+    "seen": 1797191341.5540981,
+    "ast_hash": "c66f037fb32d7f510cf1daac2e5e8231",
     "semantic_hash": ""
   },
   "package-lock.json": {
