@@ -66,11 +66,11 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
   const unfiltered = !query.trim() && !category && !pricing && !skill;
   const count = unfiltered ? Math.max(total, results.length) : results.length;
 
-  const select = 'input w-auto py-2 pr-8';
+  const select = 'input w-auto flex-auto px-2 py-2 text-sm';
 
   return (
     <div>
-      <div className="card sticky top-[4.5rem] z-30 flex flex-col gap-3 p-3 sm:flex-row sm:items-center">
+      <div className="card flex flex-col gap-3 p-3 lg:sticky lg:top-[4.5rem] lg:z-30 lg:flex-row lg:items-center">
         <label className="sr-only" htmlFor="tool-search">Search tools</label>
         <input
           id="tool-search"
@@ -78,8 +78,8 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
           value={query}
           maxLength={100}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search by name or task, e.g. “transcribe interviews”"
-          className="input flex-1 py-2"
+          placeholder="Search by tool or task"
+          className="input py-2 lg:flex-1"
         />
         <div className="flex flex-wrap gap-2">
           <select aria-label="Category" className={select} value={category} onChange={(e) => setCategory(e.target.value)}>

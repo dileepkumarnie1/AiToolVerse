@@ -32,12 +32,18 @@ test('search palette finds tools', async ({ page, problems }, info) => {
   expect(problems).toEqual([]);
 });
 
-test('mobile menu opens', async ({ page, problems }, info) => {
+test('mobile menu opens and Escape restores focus', async ({ page, problems }, info) => {
   test.skip(info.project.name !== 'mobile', 'the menu button only shows on small screens');
   await openSettled(page, '/');
-  await page.locator('[data-site-menu] > summary').click();
-  await expect(page.locator('.site-menu-panel')).toBeVisible();
-  await expect(page.locator('.site-menu-panel a').first()).toBeVisible();
+  const menu = page.locator('[data-site-menu] > summary');
+  const panel = page.locator('[data-site-menu] .site-menu-panel');
+  await menu.click();
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('a').first()).toBeVisible();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(menu).toBeFocused();
   expect(problems).toEqual([]);
 });
 

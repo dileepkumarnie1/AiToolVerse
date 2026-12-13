@@ -67,7 +67,7 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
     <meta name="twitter:card" content="summary_large_image" />
     {structured.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
   </head>
-  <body class="min-h-screen font-sans">
+  <body id="top" class="min-h-screen font-sans">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>
     <canvas class="bg-water" aria-hidden="true"></canvas>
     <Header />

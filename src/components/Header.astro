@@ -3,77 +3,86 @@ import AuthButton from './AuthButton';
 import Logo from './Logo.astro';
 
 const path = Astro.url.pathname;
-const links = [
-  { href: '/tools/', label: 'Tools' },
-  { href: '/pipelines/', label: 'Pipelines' },
-  { href: '/compare/', label: 'Compare' },
-  { href: '/trending/', label: 'Trending' },
-  { href: '/weekly/', label: 'Weekly' },
-  { href: '/agent-ready/', label: 'Agent check' },
+const compare = { href: '/compare/', label: 'Compare', icon: 'M3 7h17l-4-4m5 14H4l4 4' };
+const primary = [
+  { href: '/tools/', label: 'Tools', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
+  compare,
+  { href: '/pipelines/', label: 'Pipelines', icon: 'M7 5h10a3.5 3.5 0 0 1 0 7H7a3.5 3.5 0 0 0 0 7h10M3 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M17 19a2 2 0 1 0 4 0 2 2 0 1 0-4 0' },
 ];
-const current = (href: string) => path.startsWith(href);
+const more = [
+  { href: '/categories/', label: 'Categories', icon: 'M3 5h7l2 2h9v12H3z' },
+  { href: '/trending/', label: 'Trending', icon: 'm3 17 7-7 4 4 7-8m-6 0h6v6' },
+  { href: '/weekly/', label: 'This week in AI', icon: 'M5 4h16v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8h2zm0 4v10M9 9h8m-8 5h5' },
+  { href: '/agent-ready/', label: 'Agent check', icon: 'M9 3H4v5m11-5h5v5M4 16v5h5m11-5v5h-5M8 12l3 3 5-6' },
+  { href: '/about/', label: 'About & methodology', icon: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.5' },
+];
+const current = (href: string) => path === href ? 'page' : path.startsWith(href) ? 'location' : undefined;
 ---
 
-<!--
-  One bar at every width. Wide screens show the links in the bar; narrower ones move them, the
-  dark/light switch and "Get my plan" into a menu. The menu is a <details> element, so it opens
-  without JavaScript; src/scripts/ui.ts only adds closing it on Esc or a click elsewhere.
-  The bar is a size container: the wordmark hides when the bar is too narrow (small phones, or
-  large text settings), so the buttons never run off the screen.
--->
 <header class="site-header sticky top-0 z-40">
   <div class="container-page">
-    <div class="@container relative flex h-16 items-center justify-between gap-2">
-      <a href="/" class="flex min-w-0 items-center gap-2" aria-label="AIToolVerse home">
+    <div class="@container relative flex h-16 items-center justify-between">
+      <a href="/" class="site-brand" aria-label="AIToolVerse home">
         <Logo id="logo-header" class="h-7 w-7 shrink-0" />
-        <span class="wordmark hidden @[17rem]:inline">AI<span>ToolVerse</span></span>
+        <span class="wordmark hidden @[20.5rem]:inline">AI<span>ToolVerse</span></span>
       </a>
-      <nav aria-label="Main" class="hidden items-center gap-0.5 lg:flex">
-        {
-          links.map((l) => (
-            <a
-              href={l.href}
-              class="nav-link"
-              aria-current={current(l.href) ? 'page' : undefined}
-            >
-              {l.label}
-            </a>
-          ))
-        }
+      <nav aria-label="Main" class="hidden items-center @[59rem]:flex">
+        {primary.map(({ href, label }) => (
+          <a href={href} class="nav-link" aria-current={current(href)}>{label}</a>
+        ))}
+        <details class="site-menu relative" data-more-menu>
+          <summary class:list={['nav-link', more.some(({ href }) => current(href)) && 'is-current']}>
+            More
+            <svg aria-hidden="true" class="menu-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <div class="site-menu-panel">
+            {more.map(({ href, label, icon }) => (
+              <a href={href} class="site-menu-link" aria-current={current(href)}>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon} /></svg>
+                {label}
+              </a>
+            ))}
+          </div>
+        </details>
       </nav>
-      <div class="flex shrink-0 items-center gap-1.5">
-        <a href="/tools/" data-search-open class="search-trigger" aria-label="Search" title="Search">
-          <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-          <kbd class="hidden sm:inline" data-shortcut>Ctrl K</kbd>
+      <div class="flex shrink-0 items-center @xl:gap-2">
+        <a href={compare.href} class="header-compare inline-flex @[59rem]:hidden" aria-current={current(compare.href)}>
+          <svg aria-hidden="true" class="hidden @xl:block" viewBox="0 0 24 24"><path d={compare.icon} /></svg>
+          {compare.label}
         </a>
-        <button type="button" class="icon-btn hidden lg:inline-flex" data-theme-toggle aria-pressed="true" aria-label="Dark look" title="Switch between the dark and light look">
+        <a href="/tools/" data-search-open class="search-trigger" aria-label="Search" title="Search">
+          <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"></circle><path d="m16 16 5 5"></path></svg>
+          <span class="hidden @[44rem]:inline">Search</span>
+          <kbd class="hidden @[48rem]:inline" data-shortcut>Ctrl K</kbd>
+        </a>
+        <button type="button" class="header-icon hidden @[59rem]:inline-flex" data-theme-toggle aria-pressed="true" aria-label="Dark look" title="Switch between the dark and light look">
           <svg aria-hidden="true" class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
           <svg aria-hidden="true" class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
         </button>
-        <a href="/start/" class="btn-primary hidden py-2 md:inline-flex">Get my plan</a>
+        <a href="/start/" class="btn-primary hidden @[44rem]:inline-flex">Get my plan</a>
         <AuthButton client:idle />
-        <details class="site-menu lg:hidden" data-site-menu>
-          <summary class="icon-btn" aria-label="Menu" title="Menu">
-            <svg aria-hidden="true" class="site-menu-open h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-            <svg aria-hidden="true" class="site-menu-close h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        <details class="site-menu @[59rem]:hidden" data-site-menu>
+          <summary class="header-icon inline-flex" aria-label="Menu" title="Menu">
+            <svg aria-hidden="true" class="site-menu-open" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+            <svg aria-hidden="true" class="site-menu-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg>
           </summary>
           <div class="site-menu-panel">
             <nav aria-label="Main mobile">
-              <ul>
-                {
-                  links.map((l) => (
-                    <li>
-                      <a href={l.href} class:list={['site-menu-link', current(l.href) && 'is-current']} aria-current={current(l.href) ? 'page' : undefined}>
-                        {l.label}
-                      </a>
-                    </li>
-                  ))
-                }
-              </ul>
+              <div class="menu-primary">
+                {primary.map(({ href, label, icon }) => (
+                  <a href={href} class="site-menu-link" aria-current={current(href)}>
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon} /></svg>
+                    {label}
+                  </a>
+                ))}
+              </div>
+              {more.map(({ href, label }) => (
+                <a href={href} class="site-menu-link" aria-current={current(href)}>{label}</a>
+              ))}
             </nav>
             <div class="site-menu-foot">
-              <a href="/start/" class="btn-primary w-full md:hidden">Get my plan</a>
-              <button type="button" class="btn-secondary w-full" data-theme-toggle aria-pressed="true">
+              <a href="/start/" class="btn-primary @[44rem]:hidden">Get my plan</a>
+              <button type="button" class="btn-secondary" data-theme-toggle>
                 <svg aria-hidden="true" class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
                 <svg aria-hidden="true" class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
                 <span class="dark:hidden">Dark look</span><span class="hidden dark:inline">Light look</span>
