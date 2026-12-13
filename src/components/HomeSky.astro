@@ -1,0 +1,28 @@
+---
+// Draw the two banks of the star atlas at build time. Each line follows a slightly
+// different current; they converge below the search box, not behind the text.
+const lines = Array.from({ length: 40 }, (_, i) =>
+  `M-10 ${134 + i * 7} C195 ${90 + i * 10} 214 ${440 - i * 5} 502 ${349 + i * 2} S862 ${290 + i * 6} 1060 ${328 + i * 2} S1300 ${93 + i * 10} 1450 ${64 + i * 8}`
+);
+const stars = [[74, 74], [184, 118], [265, 53], [1180, 126], [1260, 75], [1384, 41], [1347, 248], [272, 307], [1164, 301]];
+---
+<svg class="home-sky" viewBox="0 0 1440 440" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+  <defs>
+    <pattern id="dust" width="213" height="137" patternUnits="userSpaceOnUse">
+      <circle cx="23" cy="41" r="1" />
+      <circle cx="169" cy="92" r="1.3" />
+      <circle cx="105" cy="76" r=".7" />
+      <circle cx="132" cy="12" r=".8" />
+      <circle cx="57" cy="121" r=".8" />
+    </pattern>
+    <path id="north-star" d="M0-10Q.6-.8 8 0Q.6.8 0 10Q-.6.8-8 0Q-.6-.8 0-10" />
+  </defs>
+  <rect width="100%" height="100%" fill="url(#dust)" opacity=".5" />
+  <g stroke="currentColor" fill="none" stroke-width=".85">
+    {lines.map((d, i) => <path d={d} opacity={0.74 - i * 0.015} />)}
+    <path opacity=".38" d="M-10 116 74 74 184 118 265 53M1180 126 1260 75 1384 41 1450 92" />
+  </g>
+  {stars.map(([cx, cy], i) => i % 3 === 1
+    ? <use href="#north-star" x={cx} y={cy} />
+    : <circle cx={cx} cy={cy} r="2.5" />)}
+</svg>

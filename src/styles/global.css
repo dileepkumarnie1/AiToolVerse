@@ -1,7 +1,7 @@
 /* Hallmark · shape: catalog + guide · genre: atmospheric · theme: refract (light, default) + dusk (dark), user's pick · redesign: restyle · job: help someone pick an AI tool for a goal and see the steps · idea: "A field guide: a plain promise, real paths, no hype" · vibe: "clear, sunlit, calm by day; slate and glass at dusk"
- * paper: oklch(98.2% 0.006 95) light / oklch(17.5% 0.014 268) dark · accent: pool blue oklch(50% 0.12 234) light / periwinkle oklch(77% 0.1 274) dark · display: Funnel Display · body: Funnel Sans (one family in both looks) · hero: left-aligned promise + search, real pipeline beside it · nav: glass bar, hairline · footer: four-column index · imagery: tool logos only · signature: numbered pipeline steps with real tool logos
+ * paper: oklch(98.2% 0.006 95) light / oklch(17.5% 0.014 268) dark · accent: pool blue oklch(50% 0.12 234) light / periwinkle oklch(77% 0.1 274) dark · display: Funnel Display · body: Funnel Sans (one family in both looks) · hero: centered search in a still star atlas · nav: glass bar, hairline · footer: four-column index · imagery: tool logos only · signature: task shortlists linked to comparisons and pipelines
  * axes: warm-white-and-slate/grotesk-display/one-signal-per-look · posture: calm reference · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V4 · weakest: S (signature), the pipeline preview carries it */
+/* Hallmark · pre-emit critique: the search and comparison actions must remain clear at phone width without the sky or motion. */
 /* Hallmark · waive 29 · backdrop blur on the header, search box and Dusk's cards over its sky · glassmorphism requested by the owner (PR #79 comparison) */
 @import '@fontsource-variable/funnel-display';
 @import '@fontsource-variable/funnel-sans';
