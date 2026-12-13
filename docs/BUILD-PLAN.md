@@ -47,7 +47,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 |---|---|---|---|---|
 | U01 | Original mobile-first homepage | - | shipped | [#117](https://github.com/dileepkumarnie1/AiToolVerse/pull/117) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49164383979) |
 | D01 | Evidence, price and access contract | - | pending | Audit existing consumers |
-| U02 | Shared shell and design system | U01 | review | `feat/u02-shell` · GPT-6.3 Astra: steps 1–3 implemented; review phone Compare, menus, controls and footer on the PR preview before merge |
+| U02 | Shared shell and design system | U01 | shipped | [#118](https://github.com/dileepkumarnie1/AiToolVerse/pull/118) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49171908527) |
 | D02 | Verified pilot and change history | D01 | pending | Verify first comparison cohort |
 | D03 | Intent search and URL state | D01 | pending | Add query fixtures |
 | D04 | Shortlist and history state | - | pending | Define slug-list operations |
@@ -70,6 +70,11 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D11 | Maker and collection publishing | H03 | deferred | Moderation and evidence policy first |
 | U11 | Optional community and install features | U09, H03 | deferred | D11 also required for publishing features |
 | H03 | Optional scope | - | deferred | Owner selects experiments after evidence from D10 |
+| U12 | One-line task cards on the homepage | U02 | pending | Owner request 2026-12-13: write one short line per pick |
+| U13 | Agent Check links and heading order | - | pending | Replace the dead Cloudflare link; move the sign-in dialog after the page H1 |
+| D12 | OpenAPI and problem-JSON API errors | - | pending | Publish `/openapi.json`; link it from the API catalog |
+| H04 | Worker on page routes | - | shipped | **A — Worker negotiation**, owner decision 2026-12-13 |
+| D13 | Markdown negotiation and Markdown 404s | H04 | pending | H04 = A; start with the Accept parser and tests |
 
 ### Handoff that survives a token limit
 
@@ -286,6 +291,70 @@ Paths below are repo-relative. Each ticket inherits the release and quality gate
 4. Review evidence freshness, pricing coverage, missing reviews, index weight, accessibility, existing dependency-update checks, backups and owner-confirmed deployment settings. Keep account and privacy reviews human-supervised. Before adding payments or sensitive data, require a separate independent security assessment.
 
 **Check:** publish a dated summary without private metrics in public Git. Distinguish measured results from goals, list unresolved issues and next owner decisions. Do not call the project complete because it builds.
+
+### Owner backlog added 2026-12-13
+
+Five tickets from the owner's review of the live site and an Is Agentic audit of https://aitoolverse.ai (54/100, Ora evidence). Findings below were re-checked against production on 2026-12-13. Before starting, re-run the curl commands in each **Check** in case the site changed.
+
+### U12 — One-line task cards on the homepage
+
+Owner: "Explore by task has a lot of text in each tool. Can it be reduced to one line on the front page?" Each card now shows the full catalog `tagline` (`src/components/TaskPicks.astro`, `<p>{tool.tagline}</p>`), which wraps to three lines on desktop. 954 of 1,012 taglines are longer than 70 characters (max 133), so truncating with an ellipsis would cut most of them mid-sentence. Do not use truncation as the main fix.
+
+1. Add a `line` to each pick in the `tasks` config of `TaskPicks.astro`, for example `picks: [{ slug: 'cursor', line: 'AI-first code editor' }, …]`. Write one plain, factual phrase per tool, at most about 40 characters, from the catalog's own facts. Use no marketing words and make no claims the tool page does not support. Keep the catalog schema and `tagline` unchanged; the full tagline stays on the tool page. If a pick has no `line` (for example after it is replaced), fall back to the tagline clamped to one line with CSS (`line-clamp-1`). Never produce an empty card.
+2. Tighten the card in `src/styles/home.css` around the shorter text: logo and name, then one line, then price, with equal heights. Keep the whole card as one link, the arrow, the `Compare these 3 tools` and pipeline links, the no-JS radio tabs and **Coding** as the default. Keep phone at one column. Measure the default Coding panel height at 390 and 1280px before and after; it must be shorter. Explore by task must not move.
+3. In `tests/visual/home.smoke.spec.ts`, check that every visible card description renders as one line (`getClientRects().length === 1`, or height under 1.5 × line height) at 320, 390 and 1280px, and that it does not overlap at 200% text.
+
+**Check:** home screenshots, dark and light, desktop and phone; no-JS tabs; the four homepage screenshot changes explained in the PR.
+
+### U13 — Agent Check outbound links and heading order
+
+1. **Dead link.** In `src/pages/agent-ready/index.astro`, "Go further" → Cloudflare card, the "URL Scanner" link (`developers.cloudflare.com/changelog/post/2026-05-12-url-scanner-report-agent-readiness/`) returns **404** (checked 2026-12-13). Owner request: point it at **https://isitagentready.com/** (Cloudflare's agent-readiness scanner, HTTP 200) with matching text, for example "Its <a>Is It Agent Ready?</a> scanner checks Markdown negotiation, robots.txt, MCP and more." Keep the Markdown for Agents link (HTTP 200) and `rel="noopener"`. Re-check the Vercel card's `https://is-agentic.com/` link at the same time.
+2. **Heading order.** Is Agentic reports "first content heading is H2, not H1" on the homepage. Cause: the closed sign-in dialog's `<h2 id="sign-in-title">` (`src/components/SignInDialog.tsx`, mounted by `AuthButton.tsx` in the header) comes before every page's H1 in the raw HTML. Mount one `SignInDialog` after `<main>` (for example near the end of `src/layouts/Base.astro`) instead of inside the header island. Keep `registerSignInDialog`, `aria-labelledby` and U02's focus return to the opener. Then audit the homepage and five inner pages for skipped heading levels. Pages that pass need no changes.
+3. Add a `.smoke.spec.ts` check with JavaScript disabled: on each page in `tests/visual/pages.ts`, the first `h1–h6` in the document is an `H1`. Extend the existing sign-in test so open, Escape and focus return still pass on desktop and phone.
+
+**Check:** `curl -sS https://<preview>/ | grep -oE '<h[1-6]' | head -1` prints `<h1`. Open the new link manually; browser tests block outside requests.
+
+### D12 — OpenAPI and problem-JSON API errors (lower-cost model)
+
+Current state (production, 2026-12-13): `/api/*` **already** returns JSON errors (`/api/nope` → 404 `{"code":"bad-request","error":"Not found."}`; a missing or local `url` → 400 `invalid-url`). `/openapi.json` returns 404. Is Agentic likely fails both checks because nothing advertises the API. Do not touch page UI.
+
+1. **OpenAPI 3.1.** Add a prerendered endpoint `src/pages/openapi.json.ts` (same pattern as `llms.txt.ts`) that emits `/openapi.json`. Build it from one module (for example `worker/openapi.ts`) that the tests import. Include `servers: [{ url: 'https://aitoolverse.ai' }]`. Document `GET /api/agent-check` with the required `url` query (same limits as `worker/index.ts`), the 200 `ScanReport` and every error status and code the Worker can return. Also document the read-only static files `/data/tools.json`, `/data/tool/{slug}.json`, `/data/pipelines.json` and `/data/search.json`, with schemas matching their real output. Describe nothing that does not exist. No auth, no write operations.
+2. **Discovery.** In `public/.well-known/api-catalog` (RFC 9727 linkset; keep the existing `item` entries), add a linkset entry anchored at `https://aitoolverse.ai/api/agent-check` with `service-desc` → `/openapi.json` (`type: application/openapi+json`) and `service-doc` → `/llms.txt`. Add one line to `src/pages/llms.txt.ts`. Worker responses do not go through `public/_headers`, so set `Link: </openapi.json>; rel="service-desc"` in the Worker's JSON helper.
+3. **Problem details (RFC 9457).** Change the Worker's `json`/`fail` helpers so errors use `Content-Type: application/problem+json` with `type`, `title`, `status`, `detail` and a `hint` saying how to fix the request. **Keep `code` and `error` unchanged**: `src/components/AgentCheck.tsx` (around line 298) reads them. Point `type` at a stable documented anchor, for example an "API errors" section in `/llms.txt` that lists every code, status and hint. Add 405 with `Allow: GET, HEAD` for other methods, `Retry-After` on 429, and a catch-all so an unexpected exception returns a 500 problem, never HTML. Success responses stay `application/json`.
+4. **Tests** in `scripts/agent-check-test.mjs` (already in CI): each error path returns problem JSON with all required members plus `code`/`error`; the OpenAPI document is 3.1.x, every `$ref` resolves, and its error-code enum equals the `ScanError['code']` union in `worker/types.ts`; the api-catalog is valid JSON with `service-desc`. Lint the built file once with `npx --yes @redocly/cli lint dist/openapi.json` (not a project dependency).
+
+**Check (preview):** `curl -sSi …/openapi.json` (200, JSON); `curl -sSi …/.well-known/api-catalog`; `curl -sSi …/api/nope`; `curl -sSi '…/api/agent-check?url=localhost'`; `curl -sSi -X POST …/api/agent-check` (405). Run one real scan on `/agent-ready/` to prove the page still shows errors and results.
+
+### H04 — Owner decision: let the Worker answer page requests?
+
+Markdown negotiation (D13) needs code to run on page URLs. Today the Worker runs only for `/api/*` (`wrangler.jsonc` → `assets.run_worker_first`). Static asset requests are free and do not count toward Worker limits; requests the Worker handles do (Workers Free: 100,000 per day). Before choosing, the owner checks daily requests in Cloudflare → Workers & Pages → aitoolverse → Metrics.
+
+- **A. Worker negotiation (recommended if daily page requests are well under the limit).** No new vendor or cost on the free plan; D13 builds it.
+- **B. Cloudflare Markdown for Agents.** No code, but needs Pro or higher (paid). Check that it adds `Vary: Accept` and Markdown 404s before relying on it.
+- **C. Neither.** Keep the `.md` URLs, `/llms.txt` and `rel="alternate"` links. Accept partial credit on those two checks.
+
+Record the choice in this row, with the date.
+
+**Decision (2026-12-13): A.** The owner chose Worker negotiation. D13 may start. Watch daily Worker requests in the first week after D13 ships. If they approach the free limit, raise it with the owner before changing plans.
+
+### D13 — Markdown negotiation and Markdown 404s (lower-cost model, after H04 = A)
+
+Production now: `Accept: text/markdown` on `/` returns `text/html` with no `Vary`; a missing page returns 404 `text/html`. `/tools/<slug>.md` and `/pipelines/<slug>.md` already return 200 `text/markdown`, and their HTML pages link them with `rel="alternate"`. Follow https://acceptmarkdown.com exactly: same URL, `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, 406 for unsupported types, q-values honored, and Markdown wins a tie at q=1. That tie rule matters because `text/markdown, text/html, */*` is what Claude Code, Copilot CLI and Microsoft Copilot send.
+
+1. **Homepage Markdown.** Add `src/pages/index.md.ts` emitting `/index.md`, built from the catalog with `src/lib/markdown.ts` helpers. It should contain an H1, a short purpose line, live counts, links to tools, compare, pipelines and categories, popular comparisons and pipelines, and links to `/llms.txt` and the sitemap. At least 500 characters, nothing private. Add `<link rel="alternate" type="text/markdown" href="/index.md">` to the home head only if a U ticket owns that markup change; otherwise send it as a `Link` response header from the Worker.
+2. **Pure negotiation** in a new `worker/negotiate.ts`: parse `Accept` per RFC 9110 §12.5.1 (media ranges, wildcards, parameters, `q`, `q=0` exclusion, malformed input). Choose between `text/markdown` and `text/html`. A missing `Accept` or a bare `*/*` gets HTML. If neither type is acceptable, return 406 with `Vary: Accept`. Handle GET and HEAD only; pass other methods through unchanged.
+3. **Routing.** Change `run_worker_first` to cover page routes while excluding static files (`/_astro/*`, `/logos/*`, `/data/*`, `/og/*`, fonts, `*.md`, `*.txt`, `*.json`, `*.xml`). Check the current Cloudflare pattern syntax, including `!` exclusions, before relying on it. Map `/` → `/index.md`, `/tools/<slug>/` → `/tools/<slug>.md`, `/pipelines/<slug>/` → `/pipelines/<slug>.md`; use an allowlisted slug pattern and fetch only through `env.ASSETS`, never by a path built from raw input. Other pages answer HTML with `Vary: Accept` until they get a Markdown version. Every response on a negotiated route, HTML included, gets `Vary: Accept` appended (do not overwrite an existing `Vary`).
+4. **Markdown 404.** When the asset lookup is 404 and Markdown wins, return status 404, `text/markdown`, a body of at least 20 characters explaining the page does not exist, and links to `/llms.txt`, `/sitemap-index.xml` and `/tools/`. Do not echo the requested path, so the body cannot be used for content injection. The HTML 404 page stays as it is.
+5. **Keep everything else.** Verify on the preview that HTML responses passed through the Worker still carry the full CSP and every other header from `public/_headers`. Also verify that `_redirects` rules (including removed-tool redirects) and `auto-trailing-slash` still work, `/api/*` behaves as in D12, and Markdown and HTML never get served from each other's cache. If headers are lost, stop and fix before review. This is a security gate.
+6. **Tests:** negotiation table tests in `scripts/agent-check-test.mjs` (or a new script added to CI) covering `text/markdown`; `text/html`; `text/markdown, text/html, */*`; `text/html, text/markdown`; `text/markdown;q=0.5, text/html`; `text/markdown;q=0`; `application/json` (406); missing; malformed. Add a Markdown probe to `scripts/live-pages.mjs` so the daily live check alerts if negotiation breaks.
+
+**Check (preview, then production after merge):**
+`curl -sS -L -i -H 'Accept: text/markdown' https://<preview>/` → 200 `text/markdown`, `Vary: Accept`, Markdown body;
+`curl -sS -L -i -H 'Accept: text/html' https://<preview>/` → HTML with CSP and `Vary: Accept`;
+`curl -sS -L -i -H 'Accept: text/markdown, text/html, */*' https://<preview>/` → Markdown;
+`curl -sS -L -i -H 'Accept: application/json' https://<preview>/` → 406;
+`curl -sS -L -i -H 'Accept: text/markdown' https://<preview>/no-such-page-xyz` → 404 `text/markdown` body with links;
+the same 404 with `Accept: text/html` → the normal HTML 404. Then run https://isitagentready.com/ and https://is-agentic.com/ on production and record both scores in the PR. Do not predict a score.
 
 ### H03 / D11 / U11 — Deferred experiments, not launch requirements
 
