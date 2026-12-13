@@ -68,8 +68,8 @@ Kept or skipped tools aren't flagged as gone or moved again for 8 weeks (`data/h
 
 1. **Watch the first scheduled runs:** the health review on 14 December and discovery on 15 December. If no PR appears, check the run with `RemoteTrigger list_runs` and `get_run_log`. A run that only found false alarms emails a note instead of opening a PR.
 2. **Manual check of 128 blocked tools** (`docs/manual-check-list.md`): nothing else keeps these entries current. Suggested approach: batches the owner checks in a browser, with fixes made from their notes.
-3. **Growth plan:** `docs/research/Features for repeat visits and revenue.md`. Start with the analytics key, then step one of Save & watch.
-4. **Earlier work still open:** the analytics key, richer copy for the most-visited tool pages, and Microsoft sign-in.
+3. **Growth plan:** `docs/research/Features for repeat visits and revenue.md`. Cloudflare Web Analytics is live (12 Dec 2026); start with step one of Save & watch.
+4. **Earlier work still open:** richer copy for the most-visited tool pages, and Microsoft sign-in.
 5. **Later:** one-tap approve and reject links in the emails (a Cloudflare endpoint with signed links and a confirm page). Moving both agents to the API once there's revenue.
 6. **Home page redesign, "Spotlight" direction** (recorded 12 Dec 2026; not started).
    - Mockup (private to the owner): https://claude.ai/artifact/7PAuBBiZP3vRnV2xFvFtp9, artboard "1 Spotlight · Home (chosen)".
@@ -88,3 +88,8 @@ Kept or skipped tools aren't flagged as gone or moved again for 8 weeks (`data/h
    4. **Emerging checks:** label WebMCP, API catalog and llms-full.txt "Emerging"; give credit when present, take no points when missing, so marketing pages are not pulled down to ~50–63 on "Use".
    5. **Hidden controls:** skip buttons and links marked `aria-hidden="true"` in the unnamed-controls count (Stripe's 30 were real, so its count stays).
    6. **Docs subdomain tip:** when llms.txt or the menu points to a `docs.` subdomain, show "Check docs.example.com too" as a one-click re-check. Do not scan other hosts automatically.
+8. **Member value: a helpful newsletter and personal insights for subscribed and signed-in users** (recorded 12 Dec 2026; planning only, not started). The owner wants it neat, useful and never pushy.
+   - Goal: show signed-in and subscribed people how aitoolverse helps them, using what they already chose (saved tools, assessment toolkit, pipeline progress), not marketing.
+   - Ideas to plan: an opt-in email only when something they follow changes (price, free plan, status, a replacement), plus an optional short monthly digest; a private "Your AI stack" view on the dashboard (saved tools, next pipeline step, cheaper or newer options, what changed); and simple usage insights for the owner from Cloudflare Web Analytics (now live) to see what members value.
+   - Rules: opt-in only, easy one-click unsubscribe, no pop-ups or nags, nothing sent when nothing changed, no third-party trackers, the strict CSP kept, Firebase stays on the free Spark plan (no Cloud Functions), the user's data stays in their own document.
+   - Builds on `docs/research/Features for repeat visits and revenue.md` (features 1 "Save & watch" and 3 "Personal weekly email") and the unused `NewsletterForm.astro` (needs a mail provider). Decide the provider and the sending path (for example a Cloudflare Worker on a schedule) before building.
