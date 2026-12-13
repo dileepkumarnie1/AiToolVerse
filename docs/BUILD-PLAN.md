@@ -73,8 +73,8 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U12 | One-line task cards on the homepage | U02 | pending | Owner request 2026-12-13: write one short line per pick |
 | U13 | Agent Check links and heading order | - | pending | Replace the dead Cloudflare link; move the sign-in dialog after the page H1 |
 | D12 | OpenAPI and problem-JSON API errors | - | pending | Publish `/openapi.json`; link it from the API catalog |
-| H04 | Worker on page routes | - | pending | Owner picks Worker negotiation, Cloudflare Markdown for Agents or neither |
-| D13 | Markdown negotiation and Markdown 404s | H04 | blocked | Waits for H04; then add the Accept parser with tests |
+| H04 | Worker on page routes | - | shipped | **A — Worker negotiation**, owner decision 2026-12-13 |
+| D13 | Markdown negotiation and Markdown 404s | H04 | pending | H04 = A; start with the Accept parser and tests |
 
 ### Handoff that survives a token limit
 
@@ -334,6 +334,8 @@ Markdown negotiation (D13) needs code to run on page URLs. Today the Worker runs
 - **C. Neither.** Keep the `.md` URLs, `/llms.txt` and `rel="alternate"` links. Accept partial credit on those two checks.
 
 Record the choice in this row, with the date.
+
+**Decision (2026-12-13): A.** The owner chose Worker negotiation. D13 may start. Watch daily Worker requests in the first week after D13 ships. If they approach the free limit, raise it with the owner before changing plans.
 
 ### D13 — Markdown negotiation and Markdown 404s (lower-cost model, after H04 = A)
 
