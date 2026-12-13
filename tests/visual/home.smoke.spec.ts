@@ -17,6 +17,8 @@ test('home search and compare are in reach on first load', async ({ page, proble
 
 test('a task changes the shortlist, comparison and workflow together', async ({ page, problems }) => {
   await openSettled(page, '/');
+  await expect(page.getByRole('radio', { name: 'Coding' })).toBeChecked();
+  await expect(page.getByRole('group', { name: 'Coding tools' })).toBeVisible();
   await page.locator('label', { hasText: 'Meetings' }).click();
   const picks = page.getByRole('group', { name: 'Meetings tools' });
   const tools = await picks.locator('a[href^="/tools/"]').evaluateAll((links) =>

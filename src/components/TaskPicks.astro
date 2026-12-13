@@ -34,6 +34,7 @@ const tasks = [
   picks: picks.map((slug) => toolBySlug.get(slug)).filter((t) => t !== undefined),
   pipeline: pipelineBySlug.get(pipeline),
 })).filter(({ picks }) => picks.length >= 2);
+const defaultTaskIndex = Math.max(0, tasks.findIndex(({ label }) => label === 'Coding'));
 ---
 {tasks.length > 0 && (
   <section class="container-page home-discover" aria-labelledby="task-title">
@@ -45,7 +46,7 @@ const tasks = [
       <legend class="sr-only">Choose a task to see tools and a pipeline</legend>
       {tasks.map(({ label, icon, picks, pipeline }, i) => (
         <>
-          <input class="sr-only" type="radio" id={`task-${i}`} name="task" checked={i === 0} aria-controls={`picks-${i}`} />
+          <input class="sr-only" type="radio" id={`task-${i}`} name="task" checked={i === defaultTaskIndex} aria-controls={`picks-${i}`} />
           <label for={`task-${i}`}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon} /></svg>{label}</label>
           <div class="home-picks" id={`picks-${i}`} role="group" aria-label={`${label} tools`}>
             <div class="grid gap-3 md:grid-cols-3 md:gap-5">
