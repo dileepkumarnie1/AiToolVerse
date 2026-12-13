@@ -1,7 +1,7 @@
 /* Hallmark · shape: catalog + guide · genre: atmospheric · theme: refract (light, default) + dusk (dark), user's pick · redesign: restyle · job: help someone pick an AI tool for a goal and see the steps · idea: "A field guide: a plain promise, real paths, no hype" · vibe: "clear, sunlit, calm by day; slate and glass at dusk"
- * paper: oklch(98.2% 0.006 95) light / oklch(17.5% 0.014 268) dark · accent: pool blue oklch(50% 0.12 234) light / periwinkle oklch(77% 0.1 274) dark · display: Funnel Display · body: Funnel Sans (one family in both looks) · hero: centered search in a still star atlas · nav: glass bar, hairline · footer: four-column index · imagery: tool logos only · signature: task shortlists linked to comparisons and pipelines
+ * paper: oklch(98.2% 0.006 95) light / oklch(17.5% 0.014 268) dark · accent: pool blue oklch(50% 0.12 234) light / periwinkle oklch(77% 0.1 274) dark · display: Funnel Display · body: Funnel Sans (one family in both looks) · hero: centered search in a still star atlas · nav: three paths, direct Compare on phones · footer: grouped index · imagery: tool logos only · signature: task shortlists linked to comparisons and pipelines
  * axes: warm-white-and-slate/grotesk-display/one-signal-per-look · posture: calm reference · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: the search and comparison actions must remain clear at phone width without the sky or motion. */
+/* Hallmark · pre-emit critique: keep Compare visible alongside search and account at 320px without a second sticky bar. */
 /* Hallmark · waive 29 · backdrop blur on the header, search box and Dusk's cards over its sky · glassmorphism requested by the owner (PR #79 comparison) */
 @import '@fontsource-variable/funnel-display';
 @import '@fontsource-variable/funnel-sans';
@@ -66,6 +66,7 @@
   --paper-3: oklch(94.5% 0.012 215);
   --rule: oklch(90% 0.01 230);
   --rule-strong: oklch(82% 0.02 228);
+  --control-line: oklch(62% 0.025 235);
   --text: oklch(36% 0.035 245);
   --text-strong: oklch(23% 0.035 245);
   --muted: oklch(50% 0.025 240);
@@ -111,6 +112,7 @@
   --paper-3: oklch(25% 0.017 268);
   --rule: oklch(30% 0.016 266);
   --rule-strong: oklch(38% 0.02 266);
+  --control-line: oklch(58% 0.02 266);
   --text: oklch(85% 0.01 262);
   --text-strong: oklch(96% 0.006 75);
   --muted: oklch(70% 0.016 262);
@@ -173,6 +175,7 @@
 @layer base {
   html {
     color-scheme: light;
+    scroll-padding-top: 4.75rem;
     -webkit-font-smoothing: antialiased;
   }
   html[data-theme='dark'] {
@@ -235,7 +238,7 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 /* The one action per section. Its raised, pressable look (sheen, lit edge, base) lives in motion.css (.btn-primary). */
@@ -244,7 +247,7 @@
 }
 
 @utility btn-secondary {
-  @apply btn border border-(--rule-strong) bg-(--paper-2) text-(--text) hover:border-ink-400 hover:text-(--text-strong) dark:bg-transparent dark:hover:bg-(--paper-2);
+  @apply btn border border-(--control-line) bg-(--paper-2) text-(--text) hover:border-(--accent-ink) hover:text-(--text-strong) dark:bg-transparent dark:hover:bg-(--paper-2);
 }
 
 @utility chip {
@@ -270,7 +273,7 @@
 }
 
 @utility input {
-  @apply w-full rounded-lg border border-(--rule-strong) bg-(--paper-2) px-4 py-3 text-sm text-(--text-strong) placeholder:text-(--muted) focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20 dark:focus:border-brand-300 dark:focus:ring-brand-300/20;
+  @apply min-h-11 w-full rounded-lg border border-(--control-line) bg-(--paper-2) px-4 py-3 text-base text-(--text-strong) placeholder:text-(--muted) focus:border-(--focus) focus:outline-2 focus:outline-offset-2 focus:outline-(--focus);
 }
 
 /* Formerly a gradient; now the solid accent. Prefer not to colour single words in headings at all. */

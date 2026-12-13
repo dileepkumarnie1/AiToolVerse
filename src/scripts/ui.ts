@@ -11,10 +11,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const applyTheme = (next: 'light' | 'dark') => {
   root.dataset.theme = next;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[next]);
-  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(next === 'dark')));
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle][aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', String(next === 'dark')));
 };
 document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
-  button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  if (button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
   button.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try {
@@ -26,28 +26,36 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((but
   });
 });
 
-/* ---------- Header menu (narrower screens): close on Esc, a click elsewhere, or opening search ---------- */
-const siteMenu = document.querySelector<HTMLDetailsElement>('[data-site-menu]');
-if (siteMenu) {
+/* ---------- Header disclosures: keep the active link reachable when the layout changes ---------- */
+document.querySelectorAll<HTMLDetailsElement>('[data-site-menu], [data-more-menu]').forEach((siteMenu) => {
+  const trigger = siteMenu.querySelector('summary');
   const close = () => {
     if (siteMenu.open) siteMenu.open = false;
   };
+  siteMenu.addEventListener('focusout', (event) => {
+    if (event.relatedTarget instanceof Node && !siteMenu.contains(event.relatedTarget)) close();
+  });
   document.addEventListener('click', (event) => {
-    if (!siteMenu.contains(event.target as Node) || (event.target as Element).closest('a')) close();
+    if (event.target instanceof Element && (!siteMenu.contains(event.target) || event.target.closest('a'))) close();
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && siteMenu.open) {
       close();
-      siteMenu.querySelector('summary')?.focus();
+      trigger?.focus();
     }
+  });
+  addEventListener('resize', () => {
+    if (siteMenu.open && !trigger?.getClientRects().length) close();
   });
   // Back/forward cache restores the page as it was left; start with the menu closed.
   addEventListener('pageshow', close);
-}
+});
 
 /* ---------- Search: Ctrl/⌘ K, "/" or any element marked data-search-open ---------- */
 let palette: Promise<typeof import('./palette')> | null = null;
 const openSearch = () => {
+  // A shortcut from a menu must return focus to a control that will still be visible.
+  document.querySelector<HTMLElement>('.site-menu[open] > summary')?.focus();
   palette ??= import('./palette');
   palette.then((module) => module.openPalette()).catch(() => location.assign('/tools/'));
 };

@@ -4,14 +4,11 @@ import { useAuthUser } from '../lib/userData';
 import SignInDialog from './SignInDialog';
 
 const PersonIcon = () => (
-  <svg aria-hidden="true" className="h-4 w-4 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+  <svg aria-hidden="true" className="size-5 @xl:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
     <circle cx="12" cy="8" r="4"></circle>
     <path d="M4 21a8 8 0 0 1 16 0"></path>
   </svg>
 );
-// On phones the label is hidden and the button becomes a round icon, so the header fits.
-const compact = 'btn-secondary max-sm:h-9 max-sm:w-9 max-sm:px-0';
-
 /** The header's sign-in button, or the account menu once signed in. */
 function AccountButton() {
   const { ready, user, signInAvailable } = useAuthUser();
@@ -24,7 +21,11 @@ function AccountButton() {
     const onDown = (e: PointerEvent) => {
       if (!menuRef.current?.contains(e.target as Node)) setOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(false);
+      menuRef.current?.querySelector('button')?.focus();
+    };
     document.addEventListener('pointerdown', onDown);
     document.addEventListener('keydown', onKey);
     return () => {
@@ -38,26 +39,28 @@ function AccountButton() {
     if (ready && signInAvailable && !user) startOneTap().catch((e) => console.warn('One Tap unavailable', e));
   }, [ready, signInAvailable, user]);
 
-  if (!ready) return <span className="inline-block h-9 w-9 sm:w-20" aria-hidden="true" />;
+  if (!ready) return <span className="header-account invisible" aria-hidden="true" />;
 
   if (!signInAvailable) {
     return (
-      <a href="/dashboard/" className={compact} aria-label="My tools" title="My tools">
+      <a href="/dashboard/" className="header-account" aria-label="My tools" title="My tools">
         <PersonIcon />
-        <span className="max-sm:hidden">My tools</span>
+        <span className="hidden @xl:inline">My tools</span>
       </a>
     );
   }
 
   if (!user) {
+    // Keep the opener focusable so the native dialog can restore focus on dismissal.
     return (
       <button
         type="button"
-        className={compact}
+        className="header-account"
         aria-label="Sign in"
         title="Sign in"
-        disabled={busy}
+        aria-disabled={busy}
         onClick={async () => {
+          if (busy) return;
           setBusy(true);
           try {
             await requestSignIn();
@@ -69,20 +72,22 @@ function AccountButton() {
         }}
       >
         <PersonIcon />
-        <span className="max-sm:hidden">Sign in</span>
+        <span className="hidden @xl:inline">Sign in</span>
       </button>
     );
   }
 
   const initial = (user.displayName || user.email || '?').charAt(0).toUpperCase();
   return (
-    <div className="relative" ref={menuRef}>
+    <div ref={menuRef} onBlur={(event) => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}>
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-ink-200 bg-white text-sm font-semibold dark:border-white/10 dark:bg-ink-800"
+        className="flex size-11 items-center justify-center overflow-hidden rounded-full border border-(--rule-strong) bg-(--paper-2) text-sm font-semibold"
         aria-label="Account menu"
       >
         {user.photoURL ? <img src={user.photoURL} alt="" className="h-full w-full object-cover" referrerPolicy="no-referrer" /> : initial}

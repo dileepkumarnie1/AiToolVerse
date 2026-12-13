@@ -1,0 +1,57 @@
+import { expect, openSettled, test } from './pages';
+
+test('Compare stays one tap away and the menu returns focus after search', async ({ page, problems }) => {
+  await openSettled(page, '/compare/chatgpt-vs-claude/');
+  const header = page.getByRole('banner');
+  const compare = header.getByRole('link', { name: 'Compare', exact: true });
+  await expect(compare).toBeInViewport({ ratio: 1 });
+  await expect(compare).toHaveAttribute('href', '/compare/');
+  await expect(compare).toHaveAttribute('aria-current', 'location');
+  const menu = header.locator('summary:visible');
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  const categories = header.getByRole('link', { name: 'Categories' });
+  await categories.focus();
+  await page.keyboard.press('Control+k');
+  await expect(page.getByRole('combobox', { name: 'Search' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  await expect(categories).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
+test('the directory search field keeps room for a query at tablet width', async ({ page, problems }) => {
+  await page.setViewportSize({ width: 768, height: 720 });
+  await openSettled(page, '/tools/');
+  const search = page.getByRole('searchbox', { name: 'Search tools' });
+  expect(await search.evaluate((el) => el.clientWidth)).toBeGreaterThan(180);
+  await search.fill('ChatGPT');
+  await expect(search).toBeInViewport({ ratio: 1 });
+  expect(problems).toEqual([]);
+});
+
+test('dismissing sign-in returns to the header button', async ({ page, problems }) => {
+  await openSettled(page, '/');
+  const header = page.getByRole('banner');
+  test.skip(await header.getByRole('link', { name: 'My tools' }).isVisible(), 'sign-in is not configured');
+  const signIn = header.getByRole('button', { name: 'Sign in' });
+  await signIn.click();
+  await expect(page.getByRole('dialog', { name: 'Sign in' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(signIn).toBeFocused();
+  expect(problems).toEqual([]);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('secondary links and the directory fallback remain available', async ({ page, problems }) => {
+    await page.goto('/weekly/');
+    const header = page.getByRole('banner');
+    await header.locator('summary:visible').click();
+    await expect(header.getByRole('link', { name: 'This week in AI' })).toHaveAttribute('aria-current', 'page');
+    await expect(header.getByRole('link', { name: 'Agent check' })).toHaveAttribute('href', '/agent-ready/');
+    await expect(header.getByRole('link', { name: 'Search' })).toHaveAttribute('href', '/tools/');
+    expect(problems).toEqual([]);
+  });
+});

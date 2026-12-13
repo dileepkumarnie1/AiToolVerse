@@ -16,6 +16,7 @@ Use the role variables in components, not raw scale values, so both looks work. 
 | `--paper-2` | white | slate +1 step | cards, inputs, raised surfaces |
 | `--paper-3` | pale water `oklch(94.5% 0.012 215)` | slate +2 steps | monogram tiles, wells |
 | `--rule` / `--rule-strong` | cool grey hairlines | slate hairlines | borders |
+| `--control-line` | cool slate `62%` | pale slate `58%` | input and secondary button outlines, distinct from decorative dividers |
 | `--text` / `--text-strong` | blue-black ink | bone `oklch(96% 0.006 75)` | body / headings |
 | `--muted` | `oklch(50% 0.025 240)` | `oklch(70% 0.016 262)` | secondary text |
 | `--accent` / `--accent-ink` | pool blue `oklch(50% 0.12 234)` / `44%` for text | periwinkle `oklch(77% 0.1 274)` / `80%` for text | the one signal; links, step numbers, active state |
@@ -71,6 +72,14 @@ Defined in `motion.css`:
 Components: `ToolAvatar` (logo or monogram), `ToolTile`, `PipelineTile`, `PipelineLink`, `Header`, `Footer`, `Logo`.
 
 Reuse these before writing new styles. A new pattern goes into `motion.css` with a comment saying what it is for.
+
+### Shared navigation and controls
+
+- Keep the sticky bar one row high (4rem plus a hairline). Tools, Compare and Pipelines are primary. **More** groups categories, trending, weekly, Agent check and methodology. With less than 59rem inside the bar, keep Compare, search, account and Menu visible. The wordmark yields to the constellation mark before controls collide. Never stack another fixed bar under it.
+- Use native `details` disclosures with an opaque, height-limited panel. Mark the exact page with `aria-current="page"` and descendants with `location`. An accent underline or inset edge identifies the current section without relying on colour alone. Escape returns to the trigger; Tab out, an outside click or opening search dismisses the menu. Keep the directory link and menus usable without scripting.
+- Align brand and footer to the page grid. Group exploration, categories and account/site links above a separate legal row and Back to top link. On phones keep two index columns and give the last group a full row. Keep the star atlas and task panel exclusive to home.
+- Use 2.75rem minimum targets in the bar, navigation panels and footer. Shared action buttons and form fields use the same minimum height and `--radius-lg` corners. Keep primary actions raised and secondary actions flat. Use `--control-line` for fields, `--focus` for the 2px keyboard outline with a 2px gap. Disabled actions retain their label and do not lift. Reserve the account slot while loading.
+- Use 1rem for editable fields and 0.875rem for compact labels and selects. If filters cannot share a row with a readable query, give the input its own row and let the filters scroll with the page. Search and sign-in dialogs must keep a reachable close control on a short viewport.
 
 The homepage has its own [stylesheet](src/styles/home.css). [HomeSky](src/components/HomeSky.astro) frames search with static contour lines and stars drawn at build time. [TaskPicks](src/components/TaskPicks.astro) uses native radio controls to switch a shortlist, its comparison and a related pipeline together, even without JavaScript. Keep the task choices visible on phones, not in a scrolling strip. The shortlist is editorial, not a popularity ranking.
 
