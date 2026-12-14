@@ -146,3 +146,16 @@ Sorted by popularity, highest first, since those pages get the most visitors.
 | 50 | WebPurify | `webpurify` | https://www.webpurify.com/ |
 | 50 | WeClone | `weclone` | https://weclone.love/ |
 | 50 | Whoop | `whoop` | https://www.whoop.com/ |
+
+## Verified facts still unknown
+
+Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that could not be confirmed on an official page. A missing fact means "not checked", so these show nothing rather than a guess. When you confirm one, add it with its `source` and `checkedAt`, then remove its line here.
+
+| Tool | Unknown | Why |
+|---|---|---|
+| ChatGPT | Go and Pro prices in USD | The pricing page draws prices with JavaScript and shows visitors their local currency. The Indian prices (₹399, ₹1,999, ₹10,699) are recorded; US Plus ($20) comes from the help centre. |
+| ChatGPT, Claude, Otter.ai, Fireflies.ai | Full platform list | The official pages name some platforms but not all (for example "desktop" or "mobile" without the operating system). A partial list would wrongly drop the tool from platform filters. |
+| Fathom | Trial length | "Start free trial" with no number of days. |
+| Otter.ai, Fireflies.ai | Enterprise-only facts (API, SSO) | Plan-limited facts must name a priced plan, and Enterprise is priced on request. |
+| Claude | Whether user data trains models by default | The pricing comparison table shows "Opt-out" but its row labels don't render in text. Confirm on the privacy page. |
+| Claude, Otter.ai, Fireflies.ai, Fathom, Sonix | Indian prices | Their pages showed only USD, so only USD is recorded. Gemini and ChatGPT have both. |

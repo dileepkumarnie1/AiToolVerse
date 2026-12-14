@@ -44,7 +44,7 @@ function offerSection(tool: Tool): string[] {
     lines.push(`Access: ${ACCESS_LABEL[offer.access]}`);
     if (offer.trial) lines.push(`Trial: ${offer.trial.days} days${offer.trial.cardRequired === undefined ? '' : offer.trial.cardRequired ? ', card required' : ', no card required'}`);
     if (offer.freeLimits) lines.push(`Free limits: ${offer.freeLimits}`);
-    for (const plan of offer.plans ?? []) lines.push(describePlan(plan));
+    for (const plan of offer.plans ?? []) lines.push(`${describePlan(plan)}${plan.source ? ` (source: ${plan.source})` : ''}`);
     if (offer.billing === 'quote') lines.push('Some plans are priced on request');
     if (offer.renewal) lines.push(`Renewal: ${offer.renewal}`);
     lines.push(`Source: ${offer.source} (checked ${offer.checkedAt})`);

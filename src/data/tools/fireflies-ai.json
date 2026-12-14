@@ -26,5 +26,73 @@
   "popularity": 99,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 1800,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (annual)",
+        "amount": 1000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Business",
+        "amount": 2900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Business (annual)",
+        "amount": 1900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Enterprise",
+        "amount": 3900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "Unlimited transcription, limited AI summaries, 400 minutes of storage per team and 20 AI credits",
+    "source": "https://fireflies.ai/pricing",
+    "checkedAt": "2026-12-14"
+  },
+  "facts": {
+    "api": {
+      "value": "yes",
+      "note": "API access is listed on every plan, with rate limits by plan.",
+      "source": "https://fireflies.ai/pricing",
+      "checkedAt": "2026-12-14"
+    },
+    "accountRequired": {
+      "value": "yes",
+      "note": "Sign-in is only with a Google or Microsoft (Outlook) account.",
+      "source": "https://fireflies.ai/pricing",
+      "checkedAt": "2026-12-14"
+    }
+  }
 }

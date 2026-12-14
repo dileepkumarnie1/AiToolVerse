@@ -16,6 +16,8 @@ export interface Plan {
   usageUnit?: string;
   region?: string;
   annualCommitment?: boolean;
+  /** Set when the price comes from a different official page than offer.source. */
+  source?: string;
 }
 
 /** Where a fact came from and when it was read there. */

@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { PIPELINES_FILE, RIVALS_FILE, ROOT, TAXONOMY, WEEKLY_DIR, pipelineSchema, readTools, toolSchema, weeklySchema, hostOf } from './lib/catalog.mjs';
 import { reviewFlags } from './lib/copy-rules.mjs';
+import { changeSchema } from './lib/changes.mjs';
 
 // Tools added on or after this date must meet the house copy rules (scripts/lib/copy-rules.mjs),
 // including a check against the tool's own site (reviewedAt). A tool that breaks them fails the
@@ -102,6 +103,22 @@ for (const [slug, note] of Object.entries(removed)) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(note.removedAt ?? '')) errors.push(`${where}: "removedAt" must be a date`);
 }
 
+// src/data/changes.json: dated changes to verified facts (scripts/fact-changes.mjs). Every record must be
+// reviewed, unique and about a tool that is listed or was removed.
+const CHANGES_FILE = join(ROOT, 'src/data/changes.json');
+const changes = existsSync(CHANGES_FILE) ? JSON.parse(readFileSync(CHANGES_FILE, 'utf8')) : [];
+const changeIds = new Set();
+changes.forEach((c, i) => {
+  const parsed = changeSchema.safeParse(c);
+  const where = `changes.json #${i + 1} (${c?.id ?? 'no id'})`;
+  if (!parsed.success) return errors.push(`${where}: ${parsed.error.issues.map((x) => `${x.path.join('.')} ${x.message}`).join('; ')}`);
+  if (changeIds.has(c.id)) errors.push(`${where}: duplicate id`);
+  changeIds.add(c.id);
+  if (!slugs.has(c.slug) && !removed[c.slug]) errors.push(`${where}: unknown tool "${c.slug}"`);
+  if (c.replacement && !slugs.has(c.replacement)) errors.push(`${where}: replacement "${c.replacement}" is not a listed tool`);
+  if (!c.reviewed) errors.push(`${where}: not reviewed yet. Check it against its source, then set "reviewed": true`);
+});
+
 const issues = existsSync(WEEKLY_DIR) ? readdirSync(WEEKLY_DIR).filter((f) => f.endsWith('.json')) : [];
 for (const file of issues) {
   const parsed = weeklySchema.safeParse(JSON.parse(readFileSync(join(WEEKLY_DIR, file), 'utf8')));
@@ -126,3 +143,9 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`Catalog OK: ${slugs.size} tools, ${pipelineSlugs.size} pipelines, ${issues.length} weekly issues`);
+// Coverage of verified facts: how much of the catalog has checked evidence (D02 tracks this).
+const all = readTools().map((t) => t.data);
+const withOffer = all.filter((t) => t.offer).length;
+const withPrices = all.filter((t) => t.offer?.plans?.some((p) => p.amount > 0)).length;
+const withFacts = all.filter((t) => t.facts && Object.keys(t.facts).length).length;
+console.log(`Verified facts: ${withOffer} tools with a checked offer (${withPrices} with prices), ${withFacts} with checked facts, ${changes.length} change records`);

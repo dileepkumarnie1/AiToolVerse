@@ -26,5 +26,77 @@
   "skillLevel": "beginner",
   "popularity": 93,
   "addedAt": "2026-01-01",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Google AI Plus",
+        "amount": 499,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Google AI Pro",
+        "amount": 1999,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Google AI Ultra",
+        "amount": 9999,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Google AI Plus",
+        "amount": 39900,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN",
+        "source": "https://gemini.google/in/subscriptions/?hl=en-IN"
+      },
+      {
+        "name": "Google AI Pro",
+        "amount": 195000,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN",
+        "source": "https://gemini.google/in/subscriptions/?hl=en-IN"
+      },
+      {
+        "name": "Google AI Ultra (from)",
+        "amount": 650000,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN",
+        "source": "https://gemini.google/in/subscriptions/?hl=en-IN"
+      }
+    ],
+    "freeLimits": "Everyday use of the Gemini app with a Google Account, plus 15 GB of Google storage",
+    "source": "https://gemini.google/us/subscriptions/?hl=en",
+    "checkedAt": "2026-12-14"
+  },
+  "facts": {
+    "accountRequired": {
+      "value": "yes",
+      "note": "The free plan needs a Google Account.",
+      "source": "https://gemini.google/us/subscriptions/?hl=en",
+      "checkedAt": "2026-12-14"
+    }
+  }
 }
