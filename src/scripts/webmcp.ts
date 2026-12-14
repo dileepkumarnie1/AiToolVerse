@@ -19,10 +19,11 @@ type AgentTool = {
 };
 type ModelContext = { registerTool: (tool: AgentTool) => unknown };
 
-// Field order of /data/search.json rows (see src/pages/data/search.json.ts).
+// Field order of /data/search.json rows (see src/pages/data/search.json.ts). The ninth tool element, verified
+// facets, is present only for tools with checked facts.
 type SearchIndex = {
   capabilities: [string, string[]][];
-  tools: [string, string, string, string, string, number, number, number[]][];
+  tools: [string, string, string, string, string, number, number, number[], { access?: string }?][];
   pipelines: [string, string, string][];
 };
 
@@ -67,6 +68,7 @@ async function searchTools(input: Json) {
       tagline: t[2],
       category: t[3],
       pricing: t[4],
+      ...(t[8]?.access ? { access: t[8].access } : {}),
       page: `${SITE}/tools/${t[0]}/`,
       markdown: `${SITE}/tools/${t[0]}.md`,
     })),
@@ -100,7 +102,7 @@ const agentTools: AgentTool[] = [
   {
     name: 'search_ai_tools',
     description:
-      'Search the AIToolVerse catalog of AI tools by task or name. Returns up to 10 tools with tagline, category, pricing and links to the page and a Markdown version.',
+      'Search the AIToolVerse catalog of AI tools by task or name. Returns up to 10 tools with tagline, category, pricing, verified access (free, free-plan, trial, credits or paid) where it has been checked, and links to the page and a Markdown version.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -115,7 +117,7 @@ const agentTools: AgentTool[] = [
   },
   {
     name: 'get_ai_tool',
-    description: "Get one AI tool's details from AIToolVerse: website, pricing, strengths, cons, open-source status and related pipelines.",
+    description: "Get one AI tool's details from AIToolVerse: website, pricing, strengths, cons, open-source status and related pipelines, plus verified plans, prices and product facts with their official source and check date where they have been checked.",
     inputSchema: {
       type: 'object',
       properties: { slug: { type: 'string', description: 'The tool slug from search_ai_tools, e.g. "chatgpt".' } },

@@ -1,10 +1,12 @@
 // The search box that opens from any page: Ctrl/⌘ K, "/" or any element marked data-search-open.
 // Loaded on first use, so pages that never search do not download it.
 import { createIndex, rank, type Candidate, type Doc } from '../lib/search';
+import type { ToolFacets } from '../lib/types';
 
 // Row layouts match src/pages/data/search.json.ts.
 // capabilities holds indexes into SearchIndex.capabilities.
-type ToolRow = [slug: string, name: string, tagline: string, capability: string, pricing: string, logo: 0 | 1, popularity: number, capabilities: number[]];
+// A ninth element, the tool's verified facets (ToolFacets), is present only for tools with checked facts.
+type ToolRow = [slug: string, name: string, tagline: string, capability: string, pricing: string, logo: 0 | 1, popularity: number, capabilities: number[], facets?: ToolFacets];
 type PipelineRow = [slug: string, title: string, outcome: string];
 type CompareRow = [slug: string, a: string, b: string];
 interface SearchIndex {

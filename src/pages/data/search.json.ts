@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro';
 import { capabilities, capabilityById, comparisons, pipelines, tools } from '../../lib/catalog';
+import { facetsOf } from '../../lib/offer';
 
 const shortName = (name: string) => name.replace(/\s*\(.*?\)/g, '').trim();
 
 // Compact index for the search box that opens from any page (src/scripts/palette.ts).
-// Rows are arrays to keep the file small: the field order is documented in palette.ts.
+// Rows are arrays to keep the file small: the field order is documented in palette.ts. A tool row gets a ninth
+// element, its verified facets, only when it has any; readers must accept rows of 8 or 9.
 export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({
@@ -18,6 +20,7 @@ export const GET: APIRoute = () =>
         t.logo ? 1 : 0,
         t.popularity,
         t.capabilities.map((id) => capabilities.findIndex((c) => c.id === id)),
+        ...(facetsOf(t) ? [facetsOf(t)] : []),
       ]),
       pipelines: pipelines.map((p) => [p.slug, p.title, p.outcome]),
       comparisons: comparisons.map((c) => [c.slug, shortName(c.a.name), shortName(c.b.name)]),

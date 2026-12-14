@@ -19,6 +19,139 @@ export const httpsUrl = z
     return protocol === 'https:' && hostname.includes('.') && !/^[\d.]+$/.test(hostname) && hostname !== 'localhost';
   }, 'must be a public https URL');
 
+// ---------- Verified product facts (optional) ----------
+// What a tool costs and does, each fact with the official page it came from and the day it was read there.
+// A missing fact means "not checked", never "no". Only add a fact after reading its source; reviewedAt stays
+// the date of a whole-entry review. Shapes are mirrored in src/lib/types.ts.
+
+const isRealDate = (s) => {
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+};
+/** A real calendar date, not in the future: the day a fact was read on its source. */
+export const checkedDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine(isRealDate, 'must be a real date')
+  .refine((s) => s <= new Date().toISOString().slice(0, 10), 'must not be in the future');
+
+const CURRENCIES = new Set(Intl.supportedValuesOf('currency'));
+
+export const ACCESS = ['free', 'free-plan', 'trial', 'credits', 'paid', 'unknown'];
+export const BILLING = ['subscription', 'usage', 'once', 'quote', 'none', 'unknown'];
+// Which `access` values each existing `pricing` label allows. `freemium` means "a free plan or a free trial".
+export const ACCESS_FOR_PRICING = {
+  free: ['free', 'unknown'],
+  freemium: ['free-plan', 'trial', 'credits', 'unknown'],
+  paid: ['paid', 'unknown'],
+};
+
+const planSchema = z
+  .object({
+    name: plainText(1, 60),
+    /** Price in the currency's minor units (cents for USD, yen for JPY), so no floating-point rounding. */
+    amount: z.number().int().min(0).max(100_000_000),
+    currency: z.string().regex(/^[A-Z]{3}$/).refine((c) => CURRENCIES.has(c), 'must be an ISO 4217 currency code'),
+    period: z.enum(['month', 'year', 'once', 'usage']),
+    unit: z.enum(['person', 'team', 'usage']),
+    /** What one unit of usage is, e.g. "1M input tokens". Required when unit is "usage". */
+    usageUnit: plainText(2, 40).optional(),
+    /** ISO 3166 country code when the price applies to one region only. */
+    region: z.string().regex(/^[A-Z]{2}$/).optional(),
+    /** True when this price needs a yearly commitment, even if billed monthly. */
+    annualCommitment: z.boolean().optional(),
+  })
+  .strict();
+
+export const offerSchema = z
+  .object({
+    access: z.enum(ACCESS),
+    billing: z.enum(BILLING),
+    plans: z.array(planSchema).min(1).max(8).optional(),
+    // Trial terms are kept apart from paid terms: who can try it, for how long, with or without a card.
+    trial: z
+      .object({ days: z.number().int().min(1).max(365), cardRequired: z.boolean().optional() })
+      .strict()
+      .optional(),
+    /** What the free plan, credits or trial include, in plain words, as the source states it. */
+    freeLimits: plainText(3, 200).optional(),
+    renewal: z.enum(['automatic', 'manual']).optional(),
+    source: httpsUrl,
+    checkedAt: checkedDate,
+  })
+  .strict();
+
+// Typed fact keys, so the comparison engine (D05) can line facts up across tools.
+export const PLATFORMS = ['web', 'windows', 'macos', 'linux', 'ios', 'android', 'browser-extension', 'cli', 'api'];
+const fact = (value) =>
+  z
+    .object({
+      value,
+      /** Plan names (from offer.plans) the fact applies to, when it does not hold on every plan. */
+      plans: z.array(plainText(1, 60)).min(1).max(8).optional(),
+      note: plainText(3, 200).optional(),
+      source: httpsUrl,
+      checkedAt: checkedDate,
+    })
+    .strict();
+const yesNo = fact(z.enum(['yes', 'no']));
+
+export const factsSchema = z
+  .object({
+    platforms: fact(z.array(z.enum(PLATFORMS)).min(1).max(PLATFORMS.length)).optional(),
+    offline: yesNo.optional(),
+    accountRequired: yesNo.optional(),
+    api: yesNo.optional(),
+    integrations: fact(z.array(plainText(2, 40)).min(1).max(12)).optional(),
+    collaboration: yesNo.optional(),
+    /** File extensions it can open or produce, lower case without the dot. */
+    fileTypes: fact(z.array(z.string().regex(/^[a-z0-9]{1,10}$/)).min(1).max(20)).optional(),
+    commercialUse: yesNo.optional(),
+    /** Whether the vendor trains its models on what users put in by default. */
+    trainsOnUserData: yesNo.optional(),
+  })
+  .strict();
+export const FACT_KEYS = Object.keys(factsSchema.shape);
+
+const duplicates = (items) => items.filter((item, i) => items.indexOf(item) !== i);
+
+/** Cross-field checks: facts that contradict each other or the entry's own pricing label. */
+function checkOfferAndFacts(tool, ctx) {
+  const { offer, facts, pricing } = tool;
+  const issue = (path, message) => ctx.addIssue({ code: 'custom', path, message });
+  if (offer) {
+    if (!ACCESS_FOR_PRICING[pricing].includes(offer.access)) issue(['offer', 'access'], `"${offer.access}" contradicts pricing "${pricing}"`);
+    if (offer.access === 'trial' && !offer.trial) issue(['offer', 'trial'], 'access "trial" needs the trial terms');
+    if (offer.trial && !['trial', 'free-plan', 'credits', 'unknown'].includes(offer.access)) issue(['offer', 'trial'], `a trial contradicts access "${offer.access}"`);
+    if (offer.access === 'free' && !['none', 'unknown'].includes(offer.billing)) issue(['offer', 'billing'], 'a free tool has no billing');
+    if (offer.access !== 'free' && offer.billing === 'none' && offer.access !== 'unknown') issue(['offer', 'billing'], `"none" contradicts access "${offer.access}"`);
+    if (offer.freeLimits && ['paid', 'free'].includes(offer.access)) issue(['offer', 'freeLimits'], `free limits contradict access "${offer.access}"`);
+    const plans = offer.plans ?? [];
+    plans.forEach((p, i) => {
+      if (p.unit === 'usage' && !p.usageUnit) issue(['offer', 'plans', i, 'usageUnit'], 'a usage price needs its unit');
+      if (p.unit !== 'usage' && p.usageUnit) issue(['offer', 'plans', i, 'usageUnit'], 'only usage prices have a usage unit');
+      if ((p.period === 'usage') !== (p.unit === 'usage')) issue(['offer', 'plans', i, 'period'], 'period "usage" and unit "usage" go together');
+      if (p.annualCommitment && p.period === 'once') issue(['offer', 'plans', i, 'annualCommitment'], 'a one-time price has no annual commitment');
+      if (p.amount > 0 && offer.billing === 'none') issue(['offer', 'plans', i, 'amount'], 'a paid plan contradicts billing "none"');
+    });
+    for (const d of duplicates(plans.map((p) => [p.name, p.period, p.unit, p.region ?? '', p.currency].join('|'))))
+      issue(['offer', 'plans'], `duplicate plan "${d.split('|')[0]}" (same name, period, unit, region and currency)`);
+  }
+  if (facts) {
+    const planNames = new Set((offer?.plans ?? []).map((p) => p.name));
+    for (const [key, f] of Object.entries(facts))
+      for (const name of f.plans ?? []) if (!planNames.has(name)) issue(['facts', key, 'plans'], `"${name}" is not one of offer.plans`);
+    const platforms = facts.platforms?.value ?? [];
+    if (facts.api?.value === 'no' && !facts.api.plans && platforms.includes('api')) issue(['facts', 'api'], 'contradicts platforms, which list "api"');
+    if (facts.offline?.value === 'yes' && platforms.length && platforms.every((p) => p === 'web' || p === 'browser-extension' || p === 'api'))
+      issue(['facts', 'offline'], 'offline use contradicts web-only platforms');
+    for (const key of ['integrations', 'fileTypes', 'platforms']) {
+      const dup = duplicates(facts[key]?.value ?? []);
+      if (dup.length) issue(['facts', key], `listed twice: ${[...new Set(dup)].join(', ')}`);
+    }
+  }
+}
+
 export const toolSchema = z
   .object({
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(60),
@@ -38,8 +171,11 @@ export const toolSchema = z
     reviewedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
     source: z.enum(['legacy', 'hackernews', 'producthunt', 'suggestion', 'manual', 'research']),
     sourceUrl: httpsUrl.optional(),
+    offer: offerSchema.optional(),
+    facts: factsSchema.optional(),
   })
-  .strict();
+  .strict()
+  .superRefine(checkOfferAndFacts);
 
 export const pipelineSchema = z
   .object({
