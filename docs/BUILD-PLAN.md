@@ -72,7 +72,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | H03 | Optional scope | - | deferred | Owner selects experiments after evidence from D10 |
 | U12 | One-line task cards on the homepage | U02 | pending | Owner request 2026-12-13: write one short line per pick |
 | U13 | Agent Check links and heading order | - | pending | Replace the dead Cloudflare link; move the sign-in dialog after the page H1 |
-| D12 | OpenAPI and problem-JSON API errors | - | pending | Publish `/openapi.json`; link it from the API catalog |
+| D12 | OpenAPI and problem-JSON API errors | - | review | `feat/d12-openapi` · steps 1–4 implemented; owner preview, then run Is Agentic on production after merge |
 | H04 | Worker on page routes | - | shipped | **A — Worker negotiation**, owner decision 2026-12-13 |
 | D13 | Markdown negotiation and Markdown 404s | H04 | pending | H04 = A; start with the Accept parser and tests |
 

@@ -10,6 +10,19 @@
       ],
       "service-doc": [
         { "href": "https://aitoolverse.ai/llms.txt", "type": "text/plain" }
+      ],
+      "service-desc": [
+        { "href": "https://aitoolverse.ai/openapi.json", "type": "application/vnd.oai.openapi+json" }
+      ]
+    },
+    {
+      "anchor": "https://aitoolverse.ai/api/agent-check",
+      "service-desc": [
+        { "href": "https://aitoolverse.ai/openapi.json", "type": "application/vnd.oai.openapi+json" }
+      ],
+      "service-doc": [
+        { "href": "https://aitoolverse.ai/llms.txt", "type": "text/plain" },
+        { "href": "https://aitoolverse.ai/agent-ready/", "type": "text/html" }
       ]
     }
   ]

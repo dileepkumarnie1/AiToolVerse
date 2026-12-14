@@ -1,4 +1,5 @@
 // Shapes shared by the agent-ready checker Worker (worker/) and its page (src/components/AgentCheck.tsx).
+import type { ApiErrorCode } from './errors.ts';
 
 export type Status = 'pass' | 'warn' | 'fail' | 'info';
 export type Section = 'access' | 'readable' | 'usable' | 'security';
@@ -46,7 +47,15 @@ export interface ScanReport {
   partial?: string;
 }
 
+/** An API error: an RFC 9457 problem document. `code` and `error` stay for the page and older clients. */
 export interface ScanError {
+  type: string;
+  title: string;
+  status: number;
+  /** The same text as `error`. */
+  detail: string;
+  /** How to fix the request, in plain words. */
+  hint: string;
+  code: ApiErrorCode;
   error: string;
-  code: 'invalid-url' | 'rate-limited' | 'unreachable' | 'bad-request' | 'internal';
 }
