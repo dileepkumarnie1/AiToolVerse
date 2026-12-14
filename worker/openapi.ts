@@ -16,6 +16,17 @@ const strings = { type: 'array', items: { type: 'string' } };
 const pricing = { type: 'string', enum: ['free', 'freemium', 'paid'], description: 'free; freemium (a free plan or a free trial); paid.' };
 const skill = { type: 'string', enum: ['beginner', 'intermediate', 'advanced'] };
 const slug = { type: 'string', pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' };
+const access = { type: 'string', enum: ['free', 'free-plan', 'trial', 'credits', 'paid', 'unknown'] };
+const platform = { type: 'string', enum: ['web', 'windows', 'macos', 'linux', 'ios', 'android', 'browser-extension', 'cli', 'api'] };
+const date = { type: 'string', format: 'date' };
+const evidence = { source: { type: 'string', format: 'uri', description: 'The official page the fact was read on.' }, checkedAt: { ...date, description: 'The day it was read there.' } };
+const fact = (value: Record<string, unknown>, description: string) => ({
+  type: 'object',
+  description,
+  required: ['value', 'source', 'checkedAt'],
+  properties: { value, plans: { ...strings, description: 'Plan names it applies to, when it does not hold on every plan.' }, note: { type: 'string' }, ...evidence },
+});
+const yesNo = { type: 'string', enum: ['yes', 'no'] };
 
 export const openApiDocument = {
   openapi: '3.1.0',
@@ -195,6 +206,72 @@ export const openApiDocument = {
           addedAt: { type: 'string', format: 'date' },
           logo: { type: 'boolean', const: true, description: `Present when ${SITE}/logos/{slug}.webp exists.` },
           trend: { type: 'integer', minimum: 0, description: 'Hacker News points in the last 30 days, when the tool was discussed.' },
+          facets: ref('ToolFacets'),
+        },
+      },
+      ToolFacets: {
+        type: 'object',
+        description: 'Verified facets for search, present only for tools with checked facts. Each key appears only when it holds for the whole product.',
+        properties: {
+          access: { ...access, not: { const: 'unknown' } },
+          trialDays: { type: 'integer', minimum: 1 },
+          from: {
+            type: 'array',
+            description: 'Lowest regular price: [amount in currency minor units, ISO 4217 currency, period].',
+            prefixItems: [{ type: 'integer', minimum: 0 }, { type: 'string', pattern: '^[A-Z]{3}$' }, { type: 'string', enum: ['month', 'year'] }],
+            minItems: 3,
+            maxItems: 3,
+          },
+          platforms: { type: 'array', items: platform },
+          offline: { type: 'boolean', const: true },
+          noAccount: { type: 'boolean', const: true, description: 'Usable without an account.' },
+        },
+      },
+      Offer: {
+        type: 'object',
+        description: 'What the tool costs, from its official pricing page. Trial terms are kept apart from paid plans.',
+        required: ['access', 'billing', 'source', 'checkedAt'],
+        properties: {
+          access,
+          billing: { type: 'string', enum: ['subscription', 'usage', 'once', 'quote', 'none', 'unknown'] },
+          plans: { type: 'array', items: ref('Plan') },
+          trial: {
+            type: 'object',
+            required: ['days'],
+            properties: { days: { type: 'integer', minimum: 1, maximum: 365 }, cardRequired: { type: 'boolean' } },
+          },
+          freeLimits: { type: 'string' },
+          renewal: { type: 'string', enum: ['automatic', 'manual'] },
+          ...evidence,
+        },
+      },
+      Plan: {
+        type: 'object',
+        required: ['name', 'amount', 'currency', 'period', 'unit'],
+        properties: {
+          name: { type: 'string' },
+          amount: { type: 'integer', minimum: 0, description: 'In the currency\'s minor units (cents for USD).' },
+          currency: { type: 'string', pattern: '^[A-Z]{3}$' },
+          period: { type: 'string', enum: ['month', 'year', 'once', 'usage'] },
+          unit: { type: 'string', enum: ['person', 'team', 'usage'] },
+          usageUnit: { type: 'string', description: 'What one unit of usage is, when unit is usage.' },
+          region: { type: 'string', pattern: '^[A-Z]{2}$' },
+          annualCommitment: { type: 'boolean' },
+        },
+      },
+      ToolFacts: {
+        type: 'object',
+        description: 'Checked product facts, each with its source. A missing fact has not been checked; it does not mean "no".',
+        properties: {
+          platforms: fact({ type: 'array', items: platform }, 'Where it runs.'),
+          offline: fact(yesNo, 'Works without an internet connection.'),
+          accountRequired: fact(yesNo, 'Needs an account to use.'),
+          api: fact(yesNo, 'Has a public API.'),
+          integrations: fact(strings, 'Named integrations.'),
+          collaboration: fact(yesNo, 'Supports working together in a team.'),
+          fileTypes: fact(strings, 'File extensions it opens or produces.'),
+          commercialUse: fact(yesNo, 'Output may be used commercially.'),
+          trainsOnUserData: fact(yesNo, 'The vendor trains on user input by default.'),
         },
       },
       ToolCompareEntry: {
@@ -211,6 +288,8 @@ export const openApiDocument = {
               pipelines: { type: 'integer', minimum: 0, description: 'Number of pipelines that use the tool.' },
               trendPoints: { type: 'integer', minimum: 0 },
               alternatives: { type: 'boolean', description: `True when ${SITE}/alternatives/{slug}/ exists.` },
+              offer: ref('Offer'),
+              facts: ref('ToolFacts'),
             },
           },
         ],
@@ -246,12 +325,12 @@ export const openApiDocument = {
           },
           tools: {
             type: 'array',
-            description: '[slug, name, tagline, category label of the first capability, pricing, has logo (1 or 0), popularity, capability positions in `capabilities`]',
+            description: '[slug, name, tagline, category label of the first capability, pricing, has logo (1 or 0), popularity, capability positions in `capabilities`, verified facets (only for tools with checked facts)]',
             items: {
               type: 'array',
-              prefixItems: [slug, { type: 'string' }, { type: 'string' }, { type: 'string' }, pricing, { type: 'integer', enum: [0, 1] }, { type: 'integer' }, { type: 'array', items: { type: 'integer', minimum: 0 } }],
+              prefixItems: [slug, { type: 'string' }, { type: 'string' }, { type: 'string' }, pricing, { type: 'integer', enum: [0, 1] }, { type: 'integer' }, { type: 'array', items: { type: 'integer', minimum: 0 } }, ref('ToolFacets')],
               minItems: 8,
-              maxItems: 8,
+              maxItems: 9,
             },
           },
           pipelines: {

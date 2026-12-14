@@ -18,6 +18,8 @@ export const GET: APIRoute = ({ props }) => {
     pipelines: pipelinesUsingTool(tool.slug).length,
     trendPoints: trendOf(tool)?.points,
     alternatives: hasAlternativesPage(tool),
+    ...(tool.offer ? { offer: tool.offer } : {}),
+    ...(tool.facts ? { facts: tool.facts } : {}),
   };
   return new Response(JSON.stringify(entry), { headers: { 'content-type': 'application/json' } });
 };

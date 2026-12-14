@@ -46,7 +46,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | ID | Deliverable | Requires | State | PR / next step |
 |---|---|---|---|---|
 | U01 | Original mobile-first homepage | - | shipped | [#117](https://github.com/dileepkumarnie1/AiToolVerse/pull/117) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49164383979) |
-| D01 | Evidence, price and access contract | - | pending | Audit existing consumers |
+| D01 | Evidence, price and access contract | - | review | `feat/d01-offer` · steps 1–4 implemented, contract only (no catalog facts yet; D02 adds verified ones); owner preview |
 | U02 | Shared shell and design system | U01 | shipped | [#118](https://github.com/dileepkumarnie1/AiToolVerse/pull/118) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49171908527) |
 | D02 | Verified pilot and change history | D01 | pending | Verify first comparison cohort |
 | D03 | Intent search and URL state | D01 | pending | Add query fixtures |
@@ -74,7 +74,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U13 | Agent Check links and heading order | - | pending | Replace the dead Cloudflare link; move the sign-in dialog after the page H1 |
 | D12 | OpenAPI and problem-JSON API errors | - | shipped | [#120](https://github.com/dileepkumarnie1/AiToolVerse/pull/120) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49242861122) |
 | H04 | Worker on page routes | - | shipped | **A — Worker negotiation**, owner decision 2026-12-13 |
-| D13 | Markdown negotiation and Markdown 404s | H04 | review | `feat/d13-markdown` · steps 1–6 implemented, routing narrowed to `/` and 404s (see step 3); owner preview, then run both checkers on production |
+| D13 | Markdown negotiation and Markdown 404s | H04 | shipped | [#121](https://github.com/dileepkumarnie1/AiToolVerse/pull/121) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49252047221) |
 
 ### Handoff that survives a token limit
 

@@ -15,12 +15,48 @@ import {
   tools,
   toolsInCategory,
 } from './catalog';
-import { PRICING_LABEL, SKILL_LABEL, shortName } from './labels';
+import { ACCESS_LABEL, PRICING_LABEL, SKILL_LABEL, shortName } from './labels';
+import { describePlan } from './offer';
 import type { Pipeline, Tool } from './types';
 
 export const SITE = 'https://aitoolverse.ai';
 
 const list = (items: string[]) => items.map((item) => `- ${item}`).join('\n');
+
+const FACT_LABEL: Record<keyof NonNullable<Tool['facts']>, string> = {
+  platforms: 'Platforms',
+  offline: 'Works offline',
+  accountRequired: 'Account required',
+  api: 'API',
+  integrations: 'Integrations',
+  collaboration: 'Team collaboration',
+  fileTypes: 'File types',
+  commercialUse: 'Commercial use allowed',
+  trainsOnUserData: 'Trains on user data by default',
+};
+
+// Verified plans and facts, each with its source and check date. Nothing when none have been checked.
+function offerSection(tool: Tool): string[] {
+  const { offer, facts } = tool;
+  if (!offer && !facts) return [];
+  const lines: string[] = [];
+  if (offer) {
+    lines.push(`Access: ${ACCESS_LABEL[offer.access]}`);
+    if (offer.trial) lines.push(`Trial: ${offer.trial.days} days${offer.trial.cardRequired === undefined ? '' : offer.trial.cardRequired ? ', card required' : ', no card required'}`);
+    if (offer.freeLimits) lines.push(`Free limits: ${offer.freeLimits}`);
+    for (const plan of offer.plans ?? []) lines.push(describePlan(plan));
+    if (offer.billing === 'quote') lines.push('Some plans are priced on request');
+    if (offer.renewal) lines.push(`Renewal: ${offer.renewal}`);
+    lines.push(`Source: ${offer.source} (checked ${offer.checkedAt})`);
+  }
+  for (const [key, f] of Object.entries(facts ?? {}) as [keyof typeof FACT_LABEL, NonNullable<Tool['facts']>[keyof typeof FACT_LABEL]][]) {
+    if (!f) continue;
+    const value = Array.isArray(f.value) ? f.value.join(', ') : f.value;
+    const scope = f.plans ? ` (on ${f.plans.join(', ')})` : '';
+    lines.push(`${FACT_LABEL[key]}: ${value}${scope}${f.note ? `. ${f.note}` : ''} (source: ${f.source}, checked ${f.checkedAt})`);
+  }
+  return ['## Pricing and facts (checked)', list(lines)];
+}
 
 export function toolMarkdown(tool: Tool): string {
   const category = categoryById.get(categoryOf(tool))?.label;
@@ -41,6 +77,7 @@ export function toolMarkdown(tool: Tool): string {
       `Data (JSON): ${SITE}/data/tool/${tool.slug}.json`,
     ]),
     ...(tool.about ? ['## About', tool.about] : []),
+    ...offerSection(tool),
     '## Strengths',
     list(tool.pros),
     '## Watch out for',

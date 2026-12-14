@@ -3,6 +3,7 @@ import pipelinesData from '../data/pipelines.json';
 import logoSlugs from '../data/logos.json';
 import trendsData from '../data/trends.json';
 import rivals from '../data/rivals.json';
+import { facetsOf } from './offer';
 import type { Capability, Category, Choice, Comparison, Pipeline, PipelineIndexEntry, Tool, ToolIndexEntry, TrendData, WeeklyIssue } from './types';
 
 const toolModules = import.meta.glob<Tool>('../data/tools/*.json', { eager: true, import: 'default' });
@@ -135,7 +136,13 @@ export const toIndexEntry = (t: Tool): ToolIndexEntry => ({
   addedAt: t.addedAt,
   ...(t.logo ? { logo: true } : {}),
   ...(trends.tools[t.slug] ? { trend: trends.tools[t.slug].points } : {}),
+  ...withFacets(t),
 });
+
+const withFacets = (t: Tool) => {
+  const facets = facetsOf(t);
+  return facets ? { facets } : {};
+};
 
 export const toPipelineIndexEntry = (p: Pipeline): PipelineIndexEntry => ({
   slug: p.slug,

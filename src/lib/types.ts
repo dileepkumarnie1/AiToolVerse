@@ -1,6 +1,71 @@
 export type Pricing = 'free' | 'freemium' | 'paid';
 export type SkillLevel = 'beginner' | 'intermediate' | 'advanced';
 
+// Verified product facts. Mirrors offerSchema and factsSchema in scripts/lib/catalog.mjs; keep both in sync.
+export type Access = 'free' | 'free-plan' | 'trial' | 'credits' | 'paid' | 'unknown';
+export type Billing = 'subscription' | 'usage' | 'once' | 'quote' | 'none' | 'unknown';
+export type Platform = 'web' | 'windows' | 'macos' | 'linux' | 'ios' | 'android' | 'browser-extension' | 'cli' | 'api';
+
+export interface Plan {
+  name: string;
+  /** In the currency's minor units (cents for USD). */
+  amount: number;
+  currency: string;
+  period: 'month' | 'year' | 'once' | 'usage';
+  unit: 'person' | 'team' | 'usage';
+  usageUnit?: string;
+  region?: string;
+  annualCommitment?: boolean;
+}
+
+/** Where a fact came from and when it was read there. */
+export interface Evidence {
+  source: string;
+  checkedAt: string;
+}
+
+export interface Offer extends Evidence {
+  access: Access;
+  billing: Billing;
+  plans?: Plan[];
+  trial?: { days: number; cardRequired?: boolean };
+  freeLimits?: string;
+  renewal?: 'automatic' | 'manual';
+}
+
+export interface Fact<T> extends Evidence {
+  value: T;
+  /** Plan names the fact applies to, when it does not hold on every plan. */
+  plans?: string[];
+  note?: string;
+}
+
+/** A missing fact means it has not been checked, never "no". */
+export interface ToolFacts {
+  platforms?: Fact<Platform[]>;
+  offline?: Fact<'yes' | 'no'>;
+  accountRequired?: Fact<'yes' | 'no'>;
+  api?: Fact<'yes' | 'no'>;
+  integrations?: Fact<string[]>;
+  collaboration?: Fact<'yes' | 'no'>;
+  fileTypes?: Fact<string[]>;
+  commercialUse?: Fact<'yes' | 'no'>;
+  trainsOnUserData?: Fact<'yes' | 'no'>;
+}
+
+/** Compact, verified facets for search and filters (src/lib/offer.ts). Each key is present only when known. */
+export interface ToolFacets {
+  access?: Exclude<Access, 'unknown'>;
+  trialDays?: number;
+  /** Lowest listed price: [amount in minor units, currency, period]. */
+  from?: [number, string, Plan['period']];
+  platforms?: Platform[];
+  /** True when every plan works offline. */
+  offline?: true;
+  /** True when it can be used without an account. */
+  noAccount?: true;
+}
+
 export interface Tool {
   slug: string;
   name: string;
@@ -18,6 +83,9 @@ export interface Tool {
   reviewedAt?: string;
   source: 'legacy' | 'hackernews' | 'producthunt' | 'suggestion' | 'manual' | 'research';
   sourceUrl?: string;
+  /** What it costs, from its official pricing page. Absent when not checked. */
+  offer?: Offer;
+  facts?: ToolFacts;
   /** Set at build time when public/logos/<slug>.webp exists. */
   logo?: boolean;
 }
@@ -78,6 +146,8 @@ export interface ToolIndexEntry {
   logo?: boolean;
   /** Hacker News points in the last 30 days, when the tool was discussed. */
   trend?: number;
+  /** Verified facets, present only for tools with checked facts. */
+  facets?: ToolFacets;
 }
 
 /** A tool's entry for the custom comparison: the index entry plus the details the comparison table shows. */
@@ -91,6 +161,8 @@ export interface ToolCompareEntry extends ToolIndexEntry {
   trendPoints?: number;
   /** True when /alternatives/<slug>/ exists. */
   alternatives: boolean;
+  offer?: Offer;
+  facts?: ToolFacts;
 }
 
 export interface PipelineIndexEntry {
