@@ -26,6 +26,7 @@ What earlier Claude sessions learned while working with the owner, carried into 
 
 ## Cloudflare
 
+- **Worker routes cost availability, not just requests:** on the free plan, once the daily Worker limit (100,000) is used up, every `run_worker_first` route answers 429 instead of falling back to the static files (Cloudflare's static-assets billing docs). Unmatched addresses then 429 too. So the Worker runs first only where it must (`/api/*`, `/`); don't widen it to every page without the owner weighing that (D13, December 2026).
 - **Redirect limit:** every `_redirects` rule after the first wildcard counts as dynamic, and Cloudflare allows 100. New rules go **above** the "Wildcard rules stay at the very end" block; `validate-catalog.mjs` enforces it (#64). If a Workers build fails while CI passes, ask the owner for the Cloudflare build log early: GitHub shows only "failure".
 - The live site's "inline script" CSP console errors come from Cloudflare's bot JavaScript Detections. On the owner's plan this can't be turned off (Bot Fight Mode is already off), so don't raise it again. Google One Tap adds one blocked inline style, also harmless.
 - **Analytics:** Cloudflare Web Analytics is wired in but off until the owner sends the 32-character site token for `PUBLIC_CF_ANALYTICS_SITE` (manual JavaScript snippet option). Our own checks carry `AIToolVerse-catalog-check` in their user agent so they can be filtered out of the traffic charts (#102).

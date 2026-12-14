@@ -11,14 +11,17 @@
   // Required by `wrangler preview`, which Workers Builds runs for branch builds. Previews inherit
   // the settings above; nothing needs overriding.
   "previews": {},
-  // The Worker runs only for /api/* (the agent-ready checker); everything else is served as static files.
+  // The Worker runs first only for /api/* (the agent-ready checker) and / (served as HTML or Markdown by the
+  // Accept header), plus any address with no static file: with no not_found_handling, Cloudflare hands those to
+  // the Worker, which answers with 404.html or a Markdown 404 (worker/pages.ts). Every other page is a static
+  // file, served free without the Worker. Keep this list short: on the free plan, once the daily Worker limit
+  // is used up, these routes answer 429 instead of falling back to the static files.
   "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"],
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "run_worker_first": ["/api/*", "/"],
+    "html_handling": "auto-trailing-slash"
   },
   // About 5 agent checks a minute per visitor (worker/index.ts). Needs Wrangler 4.36 or later.
   "ratelimits": [{ "name": "SCAN_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]

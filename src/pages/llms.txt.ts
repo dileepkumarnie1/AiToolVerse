@@ -30,6 +30,9 @@ Every page is static HTML and readable without JavaScript. The whole catalog is 
 
 ## Markdown versions
 
+The home page and any missing page answer in Markdown when the request prefers it (\`Accept: text/markdown\`), with \`Vary: Accept\`; browsers still get HTML.
+
+- [Home page as Markdown](${SITE}/index.md): the same content as \`${SITE}/\` with \`Accept: text/markdown\`
 - [Tool as Markdown](${SITE}/tools/chatgpt.md): \`/tools/<slug>.md\`, the tool page without HTML
 - [Pipeline as Markdown](${SITE}/pipelines/start-a-youtube-channel.md): \`/pipelines/<slug>.md\`, every step with its tools
 

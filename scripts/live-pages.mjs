@@ -53,6 +53,31 @@ const worker = async () => {
 };
 await Promise.all(Array.from({ length: CONCURRENCY }, worker));
 
+// Markdown for agents (worker/pages.ts): once /index.md is published, the home page and a missing page must
+// answer an agent that asks for Markdown in Markdown, and a browser in HTML. /index.md is a static file, so it
+// stays up even when the Worker's routing breaks, which is exactly what this catches.
+const probe = async (url, accept) => {
+  try {
+    const res = await fetch(url, { headers: { ...headers, accept }, redirect: 'follow', signal: AbortSignal.timeout(20_000) });
+    return { status: res.status, type: res.headers.get('content-type') ?? '', vary: res.headers.get('vary') ?? '', body: await res.text() };
+  } catch (err) {
+    return { status: 0, type: '', vary: '', body: '', error: String(err?.cause?.code || err?.message || err) };
+  }
+};
+if ((await probe(`${site}/index.md`, 'text/markdown')).status === 200) {
+  const agent = 'text/markdown, text/html, */*';
+  const expect = (url, r, status, type, test) => {
+    const ok = r.status === status && r.type.startsWith(type) && /\baccept\b/i.test(r.vary) && test(r.body);
+    if (!ok) failures.push({ url, problem: `expected ${status} ${type} with Vary: Accept, got ${r.status || r.error} ${r.type} (Vary: ${r.vary || 'none'})` });
+  };
+  expect(`${site}/ (Accept: ${agent})`, await probe(`${site}/`, agent), 200, 'text/markdown', (b) => b.startsWith('# '));
+  expect(`${site}/ (Accept: text/html)`, await probe(`${site}/`, 'text/html'), 200, 'text/html', (b) => /<h1\b/i.test(b));
+  const missing = `${site}/__live-check-missing-page__/`;
+  expect(`${missing} (Accept: text/markdown)`, await probe(missing, 'text/markdown'), 404, 'text/markdown', (b) => b.includes('/llms.txt'));
+  expect(`${missing} (Accept: text/html)`, await probe(missing, 'text/html'), 404, 'text/html', (b) => /<h1\b/i.test(b));
+  console.log('Markdown negotiation: 4 probes run.');
+}
+
 writeFileSync('live-pages.json', JSON.stringify({ site, pages: urls.length, failures }, null, 2));
 console.log(`${urls.length} live pages and data files checked, ${failures.length} failed.`);
 for (const f of failures.slice(0, 50)) console.log(`FAIL ${f.url}: ${f.problem}`);

@@ -1,7 +1,21 @@
-// Plain Markdown versions of tool and pipeline pages, for AI agents and LLM tools that read text better
-// than HTML. Served at /tools/<slug>.md and /pipelines/<slug>.md and linked from each page's <head>.
-import { alternativesFor, capabilityById, categoryById, categoryOf, pipelinesUsingTool, toolBySlug } from './catalog';
-import { PRICING_LABEL, SKILL_LABEL } from './labels';
+// Plain Markdown versions of the home, tool and pipeline pages, for AI agents and LLM tools that read text
+// better than HTML. Served at /index.md, /tools/<slug>.md and /pipelines/<slug>.md. Tool and pipeline pages
+// link theirs from <head>; the Worker serves /index.md at / to agents that ask for text/markdown.
+import {
+  alternativesFor,
+  capabilityById,
+  categories,
+  categoryById,
+  categoryOf,
+  comparisons,
+  headlineComparisons,
+  pipelines,
+  pipelinesUsingTool,
+  toolBySlug,
+  tools,
+  toolsInCategory,
+} from './catalog';
+import { PRICING_LABEL, SKILL_LABEL, shortName } from './labels';
 import type { Pipeline, Tool } from './types';
 
 export const SITE = 'https://aitoolverse.ai';
@@ -66,3 +80,42 @@ export function pipelineMarkdown(pipeline: Pipeline): string {
 
 export const markdownResponse = (text: string) =>
   new Response(text, { headers: { 'content-type': 'text/markdown; charset=utf-8' } });
+
+export function homeMarkdown(): string {
+  const popular = [...tools].sort((a, b) => b.popularity - a.popularity).slice(0, 12);
+  const parts = [
+    '# AIToolVerse: the right AI tool, and the steps to use it',
+    `> An independent guide to ${tools.length} AI tools and ${pipelines.length} step-by-step pipelines that chain tools toward a goal. Entries are written by hand and checked against each tool's own site; there are no paid rankings.`,
+    `This is the Markdown version of ${SITE}/ for AI agents. Every page below is also plain HTML that reads without JavaScript.`,
+    '## Start here',
+    list([
+      `[All AI tools](${SITE}/tools/): search and filter ${tools.length} tools by task, price and skill level`,
+      `[Compare tools](${SITE}/compare/): ${comparisons.length} side-by-side comparisons, or build your own`,
+      `[Pipelines](${SITE}/pipelines/): ${pipelines.length} step-by-step paths from goal to result`,
+      `[Categories](${SITE}/categories/): ${categories.length} categories`,
+      `[Trending](${SITE}/trending/): tools ranked by Hacker News activity over the last 30 days`,
+      `[This week in AI](${SITE}/weekly/): a weekly round-up`,
+      `[Agent check](${SITE}/agent-ready/): a free check of how ready a website is for AI agents`,
+      `[About and methodology](${SITE}/about/): how tools are found, checked and ranked`,
+    ]),
+    '## Popular tools',
+    list(popular.map((t) => `[${t.name}](${SITE}/tools/${t.slug}.md): ${t.tagline} (${PRICING_LABEL[t.pricing]})`)),
+    '## Popular comparisons',
+    list(headlineComparisons.map((c) => `[${shortName(c.a.name)} vs ${shortName(c.b.name)}](${SITE}/compare/${c.slug}/)`)),
+    '## Pipelines',
+    list(pipelines.map((p) => `[${p.title}](${SITE}/pipelines/${p.slug}.md): ${p.outcome}`)),
+    '## Categories',
+    list(categories.map((c) => `[${c.label}](${SITE}/categories/${c.id}/): ${toolsInCategory(c.id).length} tools. ${c.description}`)),
+    '## For agents',
+    list([
+      `[llms.txt](${SITE}/llms.txt): a guide to the site and its data`,
+      `[llms-full.txt](${SITE}/llms-full.txt): the whole catalog in one file`,
+      `[OpenAPI description](${SITE}/openapi.json) of the API and the JSON data files`,
+      `[API catalog](${SITE}/.well-known/api-catalog) (RFC 9727)`,
+      `[Sitemap](${SITE}/sitemap-index.xml)`,
+      `Every tool and pipeline page has a Markdown version: \`/tools/<slug>.md\`, \`/pipelines/<slug>.md\``,
+    ]),
+    `Source: AIToolVerse (${SITE}), an independent AI tool directory with no paid rankings.`,
+  ];
+  return `${parts.join('\n\n')}\n`;
+}
