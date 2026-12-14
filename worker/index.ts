@@ -1,9 +1,11 @@
-// The site's Worker. It runs only for /api/* (wrangler.jsonc: assets.run_worker_first); every other request
-// is served straight from the static files in dist/, with public/_headers and public/_redirects applied.
+// The site's Worker (see wrangler.jsonc for when it runs). Every other request is served straight from the
+// static files in dist/, with public/_headers and public/_redirects applied.
 //
 // GET /api/agent-check?url=<address>: the agent-ready checker (docs/research/Agent-ready checker.md).
+// GET / and addresses with no static file: HTML or Markdown by the Accept header (worker/pages.ts).
 import { normalizeTarget } from './analyze.ts';
 import { API_ERRORS, problemType, RATE_LIMIT_PERIOD_SECONDS, type ApiErrorCode } from './errors.ts';
+import { homePage, missingPage } from './pages.ts';
 import { scanSite, UnreachableError, type Fetcher } from './scan.ts';
 import type { ScanError } from './types.ts';
 
@@ -77,7 +79,14 @@ async function agentCheck(request: Request, env: Env, ctx: Context): Promise<Res
 export default {
   async fetch(request: Request, env: Env, ctx: Context): Promise<Response> {
     const { pathname } = new URL(request.url);
-    if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (!pathname.startsWith('/api/')) {
+      // Fail open: if negotiation itself breaks, the page is still served as before.
+      try {
+        return pathname === '/' ? await homePage(request, env.ASSETS) : await missingPage(request, env.ASSETS);
+      } catch {
+        return env.ASSETS.fetch(request);
+      }
+    }
     // Every /api/ answer is JSON, even an unexpected failure: agents cannot read an HTML error page.
     try {
       if (pathname === '/api/agent-check' || pathname === '/api/agent-check/') return await agentCheck(request, env, ctx);

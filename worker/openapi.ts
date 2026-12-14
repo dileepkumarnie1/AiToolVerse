@@ -86,7 +86,7 @@ export const openApiDocument = {
         parameters: [{ name: 'slug', in: 'path', required: true, description: 'The tool\'s slug, as in /data/tools.json.', schema: slug, example: 'chatgpt' }],
         responses: {
           '200': json('The tool.', ref('ToolCompareEntry')),
-          '404': { description: 'No tool has that slug. The body is the site\'s HTML "page not found" page.' },
+          '404': { description: 'No tool has that slug. The body is the site\'s "page not found" page: HTML, or Markdown when the request prefers text/markdown.' },
         },
       },
     },

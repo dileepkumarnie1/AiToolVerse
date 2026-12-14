@@ -1,5 +1,5 @@
-// Tests for the agent-ready checker (worker/analyze.ts, worker/scan.ts), the Worker's API answers (worker/index.ts) and
-// the OpenAPI description (worker/openapi.ts). Needs Node 22.18+ (runs
+// Tests for the agent-ready checker (worker/analyze.ts, worker/scan.ts), the Worker's API answers (worker/index.ts),
+// the OpenAPI description (worker/openapi.ts) and Markdown negotiation (worker/negotiate.ts, worker/pages.ts). Needs Node 22.18+ (runs
 // TypeScript directly). `npm run test:agent-check` runs the offline tests; add `-- --live <site> ...` to also
 // scan real sites with the honest user agent and print a summary.
 import assert from 'node:assert/strict';
@@ -7,7 +7,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { htmlFacts, isAllowed, normalizeTarget, parseRobots } from '../worker/analyze.ts';
 import { API_ERRORS, problemType } from '../worker/errors.ts';
 import worker from '../worker/index.ts';
+import { chooseVariant } from '../worker/negotiate.ts';
 import { openApiDocument } from '../worker/openapi.ts';
+import { NOT_FOUND_MARKDOWN, SITE_HEADERS } from '../worker/pages.ts';
 import { safeFetch, scanSite, UnreachableError } from '../worker/scan.ts';
 
 let passed = 0;
@@ -314,6 +316,125 @@ await test('pages outside /api/ go straight to the static files', async () => {
   const res = await call('/tools/', undefined, { ASSETS: { fetch: async () => new Response('<html>', { headers: { 'content-type': 'text/html' } }) } });
   assert.equal(res.headers.get('content-type'), 'text/html');
 });
+
+// Markdown negotiation (worker/negotiate.ts): which variant each Accept header gets.
+for (const [accept, expected] of [
+  ['text/markdown', 'markdown'],
+  ['text/html', 'html'],
+  ['text/markdown, text/html, */*', 'markdown'], // Claude Code, Copilot CLI, Microsoft Copilot
+  ['text/html, text/markdown', 'markdown'], // a tie, with Markdown named: Markdown wins
+  ['text/markdown;q=0.5, text/html', 'html'],
+  ['text/markdown;q=0.9, text/html;q=0.8', 'markdown'],
+  ['TEXT/Markdown; charset=utf-8', 'markdown'],
+  ['text/markdown;q=0', null],
+  ['text/markdown;q=0, */*', 'html'],
+  ['text/html;q=0, */*', 'markdown'],
+  ['application/json', null],
+  ['text/plain', null],
+  ['image/*', null],
+  [null, 'html'], // no header
+  ['', 'html'],
+  ['*/*', 'html'],
+  ['text/*', 'html'],
+  ['text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8', 'html'], // a browser
+  ['nonsense', 'html'], // malformed: no valid ranges, treated as no header
+  ['text/markdown;q=2', 'html'], // invalid q: that range is skipped
+  ['text/markdown;q=abc, text/html', 'html'],
+  ['*/markdown', 'html'],
+  ['text/markdown;format="a,b", text/html;q=0.1', 'markdown'], // a comma inside quotes does not split
+  [`text/html, ${'x/y;q=0.1, '.repeat(400)}text/markdown`, 'html'], // ranges past the cap are ignored
+]) {
+  await test(`Accept ${JSON.stringify(accept)?.slice(0, 60)} → ${expected}`, () => assert.equal(chooseVariant(accept), expected));
+}
+
+// The pages the Worker answers (worker/pages.ts), with fake static files.
+const files = {
+  '/': ['<!doctype html><h1>Home</h1>', 'text/html', { etag: '"h"', link: SITE_HEADERS.link }],
+  '/index.md': ['# Home', 'text/markdown', { etag: '"m"' }],
+  '/404.html': ['<!doctype html><h1>Not found</h1>', 'text/html', { vary: 'Accept-Encoding' }],
+};
+const staticFiles = {
+  fetch: async (req) => {
+    const r = req instanceof Request ? req : new Request(req);
+    const file = files[new URL(r.url).pathname];
+    if (!file) return new Response(null, { status: 404 });
+    const [body, type, extra] = file;
+    if (r.headers.get('if-none-match') === extra.etag) return new Response(null, { status: 304, headers: { etag: extra.etag } });
+    if (r.method === 'POST') return new Response(null, { status: 405 });
+    return new Response(r.method === 'HEAD' ? null : body, { headers: { 'content-type': type, ...extra } });
+  },
+};
+const page = (path, accept, init = {}) =>
+  call(path, { ...init, headers: { ...(accept === undefined ? {} : { accept }), ...init.headers } }, { ASSETS: staticFiles });
+const hasSiteHeaders = (res) => {
+  for (const name of Object.keys(SITE_HEADERS)) assert.ok(res.headers.get(name), `missing ${name}`);
+  assert.match(res.headers.get('vary'), /\bAccept\b/);
+};
+await test('the site headers match the "/*" block of public/_headers', () => {
+  const block = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8').split(/\n(?=\S)/)[0];
+  const fromFile = Object.fromEntries(block.split('\n').slice(1).filter((l) => l.trim()).map((l) => l.trim().split(/:\s(.*)/s).slice(0, 2)).map(([k, v]) => [k.toLowerCase(), v]));
+  assert.deepEqual(fromFile, SITE_HEADERS);
+});
+await test('/ for Markdown: the Markdown file, text/markdown; charset=utf-8, Vary: Accept, site headers', async () => {
+  const res = await page('/', 'text/markdown');
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'text/markdown; charset=utf-8');
+  assert.equal(await res.text(), '# Home');
+  hasSiteHeaders(res);
+});
+await test('/ for a browser: the HTML page, Vary: Accept and a Link to the Markdown version', async () => {
+  const res = await page('/', 'text/html,*/*;q=0.8');
+  assert.equal(res.headers.get('content-type'), 'text/html');
+  assert.match(await res.text(), /<h1>Home/);
+  hasSiteHeaders(res);
+  assert.match(res.headers.get('link'), /rel="describedby".*<\/index\.md>; rel="alternate"; type="text\/markdown"$/);
+  assert.equal(res.headers.get('link').match(/llms\.txt/g).length, 1);
+});
+await test('/ with no Accept header is HTML', async () => assert.equal((await page('/')).headers.get('content-type'), 'text/html'));
+await test('/ with an unacceptable type is 406 with Vary: Accept', async () => {
+  const res = await page('/', 'application/json');
+  assert.equal(res.status, 406);
+  hasSiteHeaders(res);
+});
+await test('/ keeps conditional requests and HEAD working', async () => {
+  assert.equal((await page('/', 'text/markdown', { headers: { 'if-none-match': '"m"' } })).status, 304);
+  const head = await page('/', 'text/markdown', { method: 'HEAD' });
+  assert.equal(head.headers.get('content-type'), 'text/markdown; charset=utf-8');
+  assert.equal(await head.text(), '');
+});
+await test('/ passes other methods through untouched', async () => assert.equal((await page('/', 'text/markdown', { method: 'POST' })).status, 405));
+await test('a missing page for Markdown: 404 text/markdown with links, never the requested address', async () => {
+  const res = await page('/zz-echo-marker/<b>', 'text/markdown, text/html, */*');
+  assert.equal(res.status, 404);
+  assert.equal(res.headers.get('content-type'), 'text/markdown; charset=utf-8');
+  const body = await res.text();
+  assert.equal(body, NOT_FOUND_MARKDOWN);
+  assert.ok(body.length >= 20 && /llms\.txt/.test(body) && /sitemap-index\.xml/.test(body) && /\/tools\//.test(body));
+  assert.ok(!body.includes('zz-echo-marker'));
+  hasSiteHeaders(res);
+});
+await test('a missing page for a browser: the site\'s 404 page, status 404, Vary added to the existing Vary', async () => {
+  const res = await page('/no-such-page/', 'text/html');
+  assert.equal(res.status, 404);
+  assert.match(await res.text(), /Not found/);
+  assert.equal(res.headers.get('vary'), 'Accept-Encoding, Accept');
+  hasSiteHeaders(res);
+});
+await test('wrangler.jsonc runs the Worker first only for /api/* and /, and leaves 404s to it', () => {
+  const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+  assert.deepEqual(config.assets.run_worker_first, ['/api/*', '/']);
+  assert.equal(config.assets.not_found_handling, undefined);
+  assert.equal(config.assets.html_handling, 'auto-trailing-slash');
+});
+if (existsSync(new URL('index.md', dist))) {
+  await test('the built /index.md is a real Markdown home page', () => {
+    const md = readFileSync(new URL('index.md', dist), 'utf8');
+    assert.match(md, /^# AIToolVerse/);
+    assert.ok(md.length >= 500);
+    for (const link of ['/llms.txt', '/sitemap-index.xml', '/tools/', '/compare/', '/pipelines/', '/categories/']) assert.ok(md.includes(`https://aitoolverse.ai${link}`), link);
+    assert.ok(!/<[a-z]/i.test(md.replace(/`[^`]*`/g, '')), 'no HTML');
+  });
+}
 globalThis.fetch = realFetch;
 
 console.log(`${passed} tests passed${process.exitCode ? ', some failed' : ''}.`);
