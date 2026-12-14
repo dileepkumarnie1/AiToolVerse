@@ -49,7 +49,7 @@ jobs:
 
       - name: Restore main's build
         id: base-cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: dist-base
           key: visual-base-${{ github.event.pull_request.base.sha }}
