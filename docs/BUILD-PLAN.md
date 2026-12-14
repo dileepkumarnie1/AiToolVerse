@@ -46,7 +46,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | ID | Deliverable | Requires | State | PR / next step |
 |---|---|---|---|---|
 | U01 | Original mobile-first homepage | - | shipped | [#117](https://github.com/dileepkumarnie1/AiToolVerse/pull/117) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49164383979) |
-| D01 | Evidence, price and access contract | - | review | `feat/d01-offer` · steps 1–4 implemented, contract only (no catalog facts yet; D02 adds verified ones); owner preview |
+| D01 | Evidence, price and access contract | - | shipped | [#124](https://github.com/dileepkumarnie1/AiToolVerse/pull/124) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49269211555) |
 | U02 | Shared shell and design system | U01 | shipped | [#118](https://github.com/dileepkumarnie1/AiToolVerse/pull/118) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49171908527) |
 | D02 | Verified pilot and change history | D01 | pending | Verify first comparison cohort |
 | D03 | Intent search and URL state | D01 | pending | Add query fixtures |
@@ -74,6 +74,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U13 | Agent Check links and heading order | - | pending | Replace the dead Cloudflare link; move the sign-in dialog after the page H1 |
 | D12 | OpenAPI and problem-JSON API errors | - | shipped | [#120](https://github.com/dileepkumarnie1/AiToolVerse/pull/120) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49242861122) |
 | H04 | Worker on page routes | - | shipped | **A — Worker negotiation**, owner decision 2026-12-13 |
+| D14 | Health corrections from the 14 Dec 2026 check | - | pending | Push the ready review below through the health flow; owner approves by comment |
 | D13 | Markdown negotiation and Markdown 404s | H04 | shipped | [#121](https://github.com/dileepkumarnie1/AiToolVerse/pull/121) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49252047221) |
 
 ### Handoff that survives a token limit
@@ -355,6 +356,71 @@ Production now: `Accept: text/markdown` on `/` returns `text/html` with no `Vary
 `curl -sS -L -i -H 'Accept: application/json' https://<preview>/` → 406;
 `curl -sS -L -i -H 'Accept: text/markdown' https://<preview>/no-such-page-xyz` → 404 `text/markdown` body with links;
 the same 404 with `Accept: text/html` → the normal HTML 404. Then run https://isitagentready.com/ and https://is-agentic.com/ on production and record both scores in the PR. Do not predict a score.
+
+### D14 — Health corrections from the 14 Dec 2026 check (lower-cost model)
+
+The weekly check (`data/health-flagged.json`, `checkedAt` 2026-12-14) flagged no tool as gone or moved and 33 as changed. No health review was pushed for it (no `claude/health-2026-12-14` branch). An owner-requested review on 14 Dec read the changed entries against each tool's own site:
+
+- **Two entries are now wrong** (below).
+- **The other 31 stay as they are.** The changes are new marketing copy, a price or rate in the description (Wealthfront APY, LunarCrush share, Poe model list) or a broader pitch that the entry still describes correctly. Checked on their sites: Carry still saves chats and continues them in another AI (14-day trial, then a $79 licence). Frase is still an SEO and AI-search content tool, now also building sites. Docsumo's free start moved from 1,000 pages to 5,000 credits, which the entry doesn't state. Shortcut's earlier security-incident page is replaced by its normal home page.
+- **DeepBI** was down once (strike 1). It answered HTTP 200 on 14 Dec, so nothing to do; the next check flags it again if it stays down.
+- **75 tools block the checker** (Claude, Midjourney, Canva…). That's normal and only gets them listed for a manual check, never worked around.
+
+**Corrections:**
+1. **Elicit** (`pricing` free → freemium, and copy). The [pricing page](https://elicit.com/pricing) has a free Basic plan plus Pro ($49 a month per user, billed yearly), Scale ($229) and Enterprise. The entry said free and claimed summaries "may miss nuance from the full text", but full-text chat is now on the free plan. Effect: Elicit leaves strict "free" results and shows "Free plan" on its page, its comparisons and the *Research any topic* pipeline step.
+2. **Cogram** (tagline, about, pros). The [home page](https://cogram.com/) now leads with agents that review drawing sets and answer RFIs; the entry only described email filing and minutes.
+
+**How to apply:** use the normal health flow, so the owner approves by comment and the site guard runs. Save the review below as `data/health-review.json` and dry-run it (`node scripts/health-apply.mjs data/health-review.json --summary=/tmp/summary.md && npm run validate`; it applied 2 of 2 on 14 Dec). Undo the dry run, then push the file alone on `claude/health-2026-12-14` (see `docs/health-agent.md` §4). `health-pr.yml` makes the catalog changes and opens the PR. If the 21 Dec check has run first, set `checkedAt` to that run and re-read both sites before pushing.
+
+```json
+{
+  "checkedAt": "2026-12-14",
+  "items": [
+    {
+      "slug": "elicit",
+      "finding": "changed",
+      "action": "update",
+      "patch": {
+        "pricing": "freemium",
+        "about": "Elicit finds papers for a research question, summarises them and pulls key details into a table. The free Basic plan includes unlimited search across more than 138 million papers, unlimited summaries and chat with full-text papers; paid plans add systematic reviews, research reports, more data sources and API access.",
+        "pros": [
+          "Finds papers without exact keyword matches.",
+          "Unlimited search, summaries and chat with papers on the free plan.",
+          "Systematic review workflow that screens thousands of papers on paid plans."
+        ],
+        "cons": [
+          "Mainly covers academic papers.",
+          "Research Agent and reports are limited on the free plan.",
+          "Paid plans are billed per user and cost more for teams."
+        ]
+      },
+      "reason": "Listed as free, but Elicit sells Pro ($49 a month per user, billed yearly) and Scale plans next to a free Basic plan. Full-text chat now on the free plan.",
+      "evidence": [
+        "https://elicit.com/pricing",
+        "https://elicit.com/"
+      ]
+    },
+    {
+      "slug": "cogram",
+      "finding": "changed",
+      "action": "update",
+      "patch": {
+        "tagline": "AI agents for architecture and engineering firms that review drawings, answer RFIs and write meeting minutes.",
+        "about": "Cogram works on project tasks for architecture, engineering and construction teams. Its agents review drawing sets against the model and open RFIs, answer RFIs and track submittals, file project email and write meeting minutes and field reports. It connects to Outlook, Teams, Procore, Revit, Bluebeam and common file stores.",
+        "pros": [
+          "Reviews drawing sets and marks up errors before they are built.",
+          "Meeting minutes and field reports in your template.",
+          "Files project email and tracks RFIs and submittals."
+        ]
+      },
+      "reason": "Cogram now leads with agents that review drawing sets against the model and answer RFIs; the entry only described email filing and minutes.",
+      "evidence": [
+        "https://cogram.com/"
+      ]
+    }
+  ]
+}
+```
 
 ### H03 / D11 / U11 — Deferred experiments, not launch requirements
 
