@@ -1,81 +1,488 @@
 {
- "checkedAt": "2026-12-09",
+ "checkedAt": "2026-12-14",
  "gone": [],
- "moved": [
-  {
-   "slug": "google-lens",
-   "name": "Google Lens",
-   "url": "https://lens.google/",
-   "popularity": 85,
-   "status": "moved",
-   "error": "",
-   "finalHost": "search.google",
-   "strikes": 2,
-   "lastOk": "2026-12-09",
-   "snippet": ""
-  },
-  {
-   "slug": "alexa-plus",
-   "name": "Alexa+",
-   "url": "https://www.alexa.com/",
-   "popularity": 80,
-   "status": "moved",
-   "error": "",
-   "finalHost": "alexa.amazon.com",
-   "strikes": 2,
-   "lastOk": "2026-12-09",
-   "snippet": ""
-  },
-  {
-   "slug": "fellou",
-   "name": "Fellou",
-   "url": "https://fellou.ai/",
-   "popularity": 56,
-   "status": "moved",
-   "error": "",
-   "finalHost": "eazo.ai",
-   "strikes": 2,
-   "lastOk": "2026-12-09",
-   "snippet": ""
-  },
-  {
-   "slug": "layla-ai",
-   "name": "Layla AI",
-   "url": "https://justasklayla.com/",
-   "popularity": 50,
-   "status": "moved",
-   "error": "",
-   "finalHost": "layla.ai",
-   "strikes": 2,
-   "lastOk": "2026-12-09",
-   "snippet": ""
-  },
-  {
-   "slug": "playground-v2",
-   "name": "Playground v2",
-   "url": "https://playground.com/",
-   "popularity": 50,
-   "status": "moved",
-   "error": "",
-   "finalHost": "playgroundai.com",
-   "strikes": 2,
-   "lastOk": "2026-12-09",
-   "snippet": ""
-  },
-  {
-   "slug": "transifex",
-   "name": "Transifex",
-   "url": "https://www.transifex.com/",
-   "popularity": 50,
-   "status": "moved",
-   "error": "",
-   "finalHost": "xtm.ai",
-   "strikes": 2,
-   "lastOk": "2026-12-09",
-   "snippet": ""
-  }
- ],
+ "moved": [],
  "changed": [
+  {
+   "slug": "ifttt",
+   "name": "IFTTT",
+   "url": "https://ifttt.ai/",
+   "popularity": 90,
+   "status": "ok",
+   "error": "",
+   "finalHost": "ifttt.ai",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "The easiest way to automate anything - IFTTT",
+    "description": "IFTTT connects 1,000+ apps and automates them for free — no code needed. Connect Google, Webhooks, Discord, Telegram, Slack and more in minutes."
+   },
+   "after": {
+    "title": "The easiest way to automate anything - IFTTT",
+    "description": "Tell IFTTT what to automate and AI builds it for you. Connect Google, Slack, Discord and 1,000+ more apps — no code needed. Start free."
+   }
+  },
+  {
+   "slug": "google-antigravity",
+   "name": "Google Antigravity",
+   "url": "https://antigravity.google/",
+   "popularity": 85,
+   "status": "ok",
+   "error": "",
+   "finalHost": "antigravity.google",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Google Antigravity — Gemini AI Agent Platform for Coding, IDE, CLI & Work",
+    "description": "Build, verify, and run Gemini-powered AI agents with Google Antigravity. Available free on macOS, Windows, and Linux as a Desktop App, IDE, CLI, and Python SDK."
+   },
+   "after": {
+    "title": "Google Antigravity — AI Agent Platform for Coding & Work",
+    "description": "Build, verify, and run Gemini-powered AI agents with Google Antigravity. Available free on macOS, Windows, and Linux as a Desktop App, IDE, CLI, and Python SDK."
+   }
+  },
+  {
+   "slug": "poe",
+   "name": "Poe",
+   "url": "https://poe.com/",
+   "popularity": 85,
+   "status": "ok",
+   "error": "",
+   "finalHost": "poe.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Poe - Fast, Helpful AI Chat",
+    "description": "Chat with the best AI, privately or in a group chat. Explore GPT-6.2-Astra, Claude-Opus-5.5, Claude-Fable-5.2, Gemini-4-Neon, Gemini-4-Hydrogen, and thousands of others, all on Poe."
+   },
+   "after": {
+    "title": "Poe - Fast, Helpful AI Chat",
+    "description": "Chat with the best AI, privately or in a group chat. Explore GPT-6.3-Astra, Claude-Opus-5.5, Claude-Fable-5.2, Gemini-4-Neon, Gemini-4-Hydrogen, and thousands of others, all on Poe."
+   }
+  },
+  {
+   "slug": "pixverse",
+   "name": "PixVerse",
+   "url": "https://pixverse.ai/",
+   "popularity": 78,
+   "status": "ok",
+   "error": "",
+   "finalHost": "pixverse.ai",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "The Generative Core Behind Digital Worlds and Experiences | PixVerse",
+    "description": "Proprietary AI research in video generation and production, extended into real-time worlds and interactive entertainment."
+   },
+   "after": {
+    "title": "The Generative Core for AI Video & Interactive Worlds | PixVerse AI",
+    "description": "Proprietary AI research in video generation and production, extended into real-time worlds. Create with PixVerse Web, Canvas, CLI and Plugin."
+   }
+  },
+  {
+   "slug": "retell-ai",
+   "name": "Retell AI",
+   "url": "https://www.retellai.com/",
+   "popularity": 75,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.retellai.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "AI Voice Agent Platform for Inbound & Outbound Calls | Retell AI",
+    "description": "Build, test, and deploy AI voice agents for inbound and outbound calls. Book appointments, qualify leads, and hand off to a human with full context."
+   },
+   "after": {
+    "title": "AI Voice Agent Platform for Inbound & Outbound Calls | Retell AI",
+    "description": "Build and test AI voice agents for inbound and outbound calls. Book appointments, update Salesforce or HubSpot during calls, and transfer callers to your team."
+   }
+  },
+  {
+   "slug": "elicit",
+   "name": "Elicit",
+   "url": "https://elicit.com/",
+   "popularity": 72,
+   "status": "ok",
+   "error": "",
+   "finalHost": "elicit.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Elicit: AI for research & decision-making",
+    "description": "Elicit helps you synthesize evidence, understand the landscape, design programs and experiments, draft proposals, and weigh tradeoffs. Trusted by over 7 million researchers and 8 of the top 20 pharmaceutical companies"
+   },
+   "after": {
+    "title": "Elicit — AI for research & strategy",
+    "description": "Where humans and agents collaborate on scientific breakthroughs"
+   }
+  },
+  {
+   "slug": "hume-ai",
+   "name": "Hume AI",
+   "url": "https://www.hume.ai/",
+   "popularity": 70,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.hume.ai",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Measure and improve real-world voice AI performance | Hume AI",
+    "description": "Hume helps frontier labs and enterprises build more emotionally intelligent voice AI through voice-native evaluation, human judgment, and evidence that guides improvement."
+   },
+   "after": {
+    "title": "Measure and improve real-world voice AI performance | Hume AI",
+    "description": "Hume AI helps frontier labs and enterprises build more emotionally intelligent voice AI through voice-native evaluation, human judgment, and evidence that guides improvement."
+   }
+  },
+  {
+   "slug": "wealthfront",
+   "name": "Wealthfront",
+   "url": "https://www.wealthfront.com/",
+   "popularity": 66,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.wealthfront.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Money works better here | Wealthfront",
+    "description": "Wealthfront makes building wealth easy. Earn 3.55% APY on your uninvested cash and invest in expert-built, automated portfolios of stocks, bonds, and ETFs."
+   },
+   "after": {
+    "title": "Money works better here | Wealthfront",
+    "description": "Wealthfront makes building wealth easy. Earn 3.80% APY on your uninvested cash and invest in expert-built, automated portfolios of stocks, bonds, and ETFs."
+   }
+  },
+  {
+   "slug": "carry",
+   "name": "Carry",
+   "url": "https://carry.md/",
+   "popularity": 65,
+   "status": "ok",
+   "error": "",
+   "finalHost": "carry.md",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Carry — AI Chat Backup, Search & Continuation",
+    "description": "Automatically back up ChatGPT, Claude, Gemini and Grok conversations as Markdown in a folder you own. Search saved chats and continue in another AI."
+   },
+   "after": {
+    "title": "AI chat exporter for ChatGPT, Claude, Gemini, Grok | Carry",
+    "description": "AI chat exporter for Chrome that automatically saves your ChatGPT, Claude, Gemini and Grok chats, projects and files as Markdown in a folder you pick."
+   }
+  },
+  {
+   "slug": "rork",
+   "name": "Rork",
+   "url": "https://rork.com/",
+   "popularity": 64,
+   "status": "ok",
+   "error": "",
+   "finalHost": "rork.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Rork: AI App Builder for iOS, Android & Web Apps",
+    "description": "Rork is an AI app builder for native iOS apps in Swift, Android apps in Kotlin, and web apps. Publish to the App Store & Google Play in hours, no code needed."
+   },
+   "after": {
+    "title": "Rork: AI App Builder & App Maker for iOS, Android & Web",
+    "description": "Rork is an AI app maker and app generator: turn a text prompt into a native iPhone, Android or web app and publish it. Design free, build from $20 a month."
+   }
+  },
+  {
+   "slug": "shortcut",
+   "name": "Shortcut",
+   "url": "https://shortcut.ai/",
+   "popularity": 62,
+   "status": "ok",
+   "error": "",
+   "finalHost": "shortcut.ai",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Security incident update · Shortcut",
+    "description": "An update on the security incident Fundamental Research Labs identified on December 4, 2026."
+   },
+   "after": {
+    "title": "Shortcut | Excel AI | The Best Way to Build and Edit Excel with AI",
+    "description": "Shortcut is the superhuman AI agent for Excel. Automate spreadsheet tasks, generate formulas instantly, and build LBOs, DCFs, and 3-statement models in minutes. Save 10-15 hours per week on finance and spreadsheet work with AI-powered Excel automation."
+   }
+  },
+  {
+   "slug": "eraser",
+   "name": "Eraser",
+   "url": "https://www.eraser.io/",
+   "popularity": 58,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.eraser.io",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Eraser – AI-native architecture platform",
+    "description": "Eraser is the AI-native architecture platform: models, maps, diagrams, harnesses and agents grounded in your cloud, code, network, CMDB and docs."
+   },
+   "after": {
+    "title": "Eraser – AI-native IT architecture governance platform",
+    "description": "Eraser is the AI-native IT architecture governance platform: models, maps, diagrams, reviews and agents grounded in your cloud, code, network, CMDB and docs."
+   }
+  },
+  {
+   "slug": "hebbia",
+   "name": "Hebbia",
+   "url": "https://www.hebbia.com/",
+   "popularity": 55,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.hebbia.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Hebbia | AI built for the rigor of finance",
+    "description": "The leading AI platform for finance, used by the world's leading asset managers, investment banks, law firms and Fortune 500 companies."
+   },
+   "after": {
+    "title": "Hebbia | AI for finance",
+    "description": "The leading AI platform for finance, used by the world's leading asset managers, investment banks, law firms and Fortune 500 companies."
+   }
+  },
+  {
+   "slug": "sim",
+   "name": "Sim",
+   "url": "https://www.sim.ai/",
+   "popularity": 55,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.sim.ai",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Sim | Open-source AI workspace for background agents",
+    "description": "Sim is the open-source AI workspace that translates company workflows into background AI agents, with 280+ integrations, every major model and self-hosting."
+   },
+   "after": {
+    "title": "Sim | Open-source AI workspace for background agents",
+    "description": "Sim translates company workflows into background agents, with 280+ integrations, every major model, and cloud or self-hosted deployment."
+   }
+  },
+  {
+   "slug": "predis-ai",
+   "name": "Predis.ai",
+   "url": "https://predis.ai/",
+   "popularity": 53,
+   "status": "ok",
+   "error": "",
+   "finalHost": "predis.ai",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Free AI Ad Generator - Create High-Converting Ads & Videos in Seconds",
+    "description": "Create AI ads, video ads with our free AI ad generator. Use AI and turn text prompts into AI video ads."
+   },
+   "after": {
+    "title": "Free AI Ad Generator - Create High-Converting Ads & Videos in Seconds",
+    "description": "Predis.ai is the AI marketing assistant for your business. It generates your ads, videos and posts, publishes them, and shows what earned the click. Try for free."
+   }
+  },
+  {
+   "slug": "coefficient",
+   "name": "Coefficient",
+   "url": "https://coefficient.io/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "coefficient.io",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Coefficient: Sheets & Excel Data Connectors + SuperAgent",
+    "description": "Connect Google Sheets and Excel to Salesforce, NetSuite, Snowflake and 150+ more systems. Meet SuperAgent, the data agent your whole team shares."
+   },
+   "after": {
+    "title": "Coefficient: AI Data Agent, Spreadsheet Connectors & Dashboards",
+    "description": "The data harness your teams and agents can trust, with every answer traceable to the source system. Plus live data sync from 150+ systems in Sheets and Excel."
+   }
+  },
+  {
+   "slug": "cogram",
+   "name": "Cogram",
+   "url": "https://cogram.com/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "cogram.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Cogram | AI agents for architects and engineers",
+    "description": "Cogram files project email, writes meeting minutes and field reports, and tracks RFIs and submittals for architecture and engineering firms."
+   },
+   "after": {
+    "title": "Cogram | AI for Architects and Engineers",
+    "description": "Cogram's agents review drawings, answer RFIs and write the minutes for architecture and engineering firms. They catch errors before they're built and let your team take on more client work."
+   }
+  },
+  {
+   "slug": "crowdin",
+   "name": "Crowdin",
+   "url": "https://crowdin.com/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "crowdin.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Crowdin: Localization Platform to Manage Your Translation",
+    "description": "Crowdin is an all-in-one localization and translation management platform with all the software, tools and integrations you need to localize your content."
+   },
+   "after": {
+    "title": "Enterprise localization platform for your context | Crowdin",
+    "description": "Crowdin is a localization platform that holds all your company context. Use Crowdin Enterprise or build your own on our infrastructure and components."
+   }
+  },
+  {
+   "slug": "docsumo",
+   "name": "Docsumo",
+   "url": "https://www.docsumo.com/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.docsumo.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Document AI Software | Docsumo",
+    "description": "AI agents that extract and cross-check bank statements, settlement letters, ACORD forms and Medicaid packets. 95%+ AI Approved. Try 1,000 pages free."
+   },
+   "after": {
+    "title": "Document AI Software | Docsumo",
+    "description": "AI agents that extract and cross-check bank statements, settlement letters, ACORD forms and Medicaid packets. 95%+ AI Approved. Try 5,000 credits free."
+   }
+  },
+  {
+   "slug": "dune-ai",
+   "name": "Dune",
+   "url": "https://dune.com/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "dune.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Discover | Dune",
+    "description": "The industry standard for onchain data. Structured, institutional-grade blockchain datasets across RWAs, stablecoins, tokens, lending, and more. 100+ chains."
+   },
+   "after": {
+    "title": "The industry standard for onchain data | Dune",
+    "description": "Dune is the industry standard for onchain data: normalized datasets for stablecoins, RWAs, payments, trading and lending, via SQL, API and warehouse."
+   }
+  },
+  {
+   "slug": "flux",
+   "name": "Flux",
+   "url": "https://bfl.ai/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "bfl.ai",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Black Forest Labs - Frontier AI Lab",
+    "description": "Black Forest Labs is building visual intelligence: models that understand, reason, and act in the world. Use FLUX models via our API."
+   },
+   "after": {
+    "title": "Black Forest Labs: Unified intelligence for the creative and physical world",
+    "description": "One foundation that understands how the world works, applied to creative tools and the robots we deploy in factories. FLUX models for image and video generation and editing, by API, in FLUX Studio or licensed to self-host."
+   }
+  },
+  {
+   "slug": "frase",
+   "name": "Frase",
+   "url": "https://www.frase.io/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.frase.io",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Frase — SEO & GEO Content Platform for AI Search",
+    "description": "The content operating system for AI search. Frase writes and optimizes content that ranks on Google and gets cited by AI — SEO, GEO, and AEO in one loop."
+   },
+   "after": {
+    "title": "Frase — The Agentic CMS & AI Website Platform for Google and AI Search",
+    "description": "Build complete websites, interactive tools, and search-ready content with AI — researched before you build, optimized as you write, and monitored daily across Google and AI search."
+   }
+  },
+  {
+   "slug": "intercom-fin",
+   "name": "Intercom Fin",
+   "url": "https://www.intercom.com/ai-agent",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.intercom.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "AI Chatbot for Customer Service, Sales, & Support",
+    "description": "Deliver instant customer support with an AI chatbot powered by your knowledge base. Resolve more conversations automatically with multilingual support, AI search, and seamless human handoff."
+   },
+   "after": {
+    "title": "AI Chatbot for Customer Service & Support | Intercom",
+    "description": "Deliver instant customer support with an AI chatbot powered by your knowledge base. Resolve more conversations automatically with multilingual support, AI search, and seamless human handoff."
+   }
+  },
+  {
+   "slug": "landbot",
+   "name": "Landbot",
+   "url": "https://landbot.io/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "landbot.io",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "AI Agent & Chatbot Builder for WhatsApp + Website | Landbot",
+    "description": "Build AI Agents in minutes that qualify leads, support customers and connect with your stack. Combine structured flows, AI flexibility, and branded UIs that convert."
+   },
+   "after": {
+    "title": "AI Agent & Chatbot Builder for WhatsApp + Website | Landbot",
+    "description": "Build AI Agents in minutes that qualify leads, support customers and connect to your stack. Structured flows, AI flexibility and branded UIs that convert."
+   }
+  },
   {
    "slug": "lunarcrush",
    "name": "LunarCrush",
@@ -85,75 +492,175 @@
    "error": "",
    "finalHost": "lunarcrush.com",
    "strikes": 0,
-   "lastOk": "2026-12-09",
+   "lastOk": "2026-12-14",
    "snippet": "",
    "before": {
-    "title": "LunarCrush · Live Crypto Prices and Social Data",
-    "description": "Cryptocurrencies social sentiment: top coins by market cap, social conversation led by Bitcoin (BTC) at 43.24% in the last 24h."
-   },
-   "after": {
     "title": "LunarCrush · Live Crypto Prices and Social Data",
     "description": "Cryptocurrencies social sentiment: top coins by market cap, social conversation led by Bitcoin (BTC) at 43.28% in the last 24h."
+   },
+   "after": {
+    "title": "LunarCrush · Live Crypto Prices and Social Data",
+    "description": "Cryptocurrencies social sentiment: top coins by market cap, social conversation led by Bitcoin (BTC) at 37.27% in the last 24h."
    }
   },
   {
-   "slug": "photoai",
-   "name": "Photo AI",
-   "url": "https://photoai.com/",
+   "slug": "pitch",
+   "name": "Pitch",
+   "url": "https://pitch.com/",
    "popularity": 50,
    "status": "ok",
    "error": "",
-   "finalHost": "photoai.com",
+   "finalHost": "pitch.com",
    "strikes": 0,
-   "lastOk": "2026-12-09",
+   "lastOk": "2026-12-14",
    "snippet": "",
    "before": {
-    "title": "AI Video Generator & Image Generator by Photo AI",
-    "description": "Generate photorealistic images and videos of people with AI. Take stunning photos of people with the first AI Photographer! Generate photo and video content ..."
+    "title": "The AI presentation workspace",
+    "description": "Pitch is the collaborative presentation platform for teams that want to create, share, and deliver better work."
    },
    "after": {
-    "title": "Photo AI: AI photos and videos of you, every top model in one place",
-    "description": "Upload a few selfies and create AI photos and videos of yourself with Seedance 2.5, GPT Image 2.6, Nano Banana 2 and 170+ photo packs."
+    "title": "The agentic presentation platform | Pitch",
+    "description": "Pitch is the agentic presentation platform where teams create and deliver winning slide decks — all while staying on brand."
    }
   },
   {
-   "slug": "photoroom",
-   "name": "Photoroom",
-   "url": "https://www.photoroom.com/",
+   "slug": "seamless-ai",
+   "name": "Seamless.AI",
+   "url": "https://seamless.ai/",
    "popularity": 50,
    "status": "ok",
    "error": "",
-   "finalHost": "www.photoroom.com",
+   "finalHost": "seamless.ai",
    "strikes": 0,
-   "lastOk": "2026-12-09",
+   "lastOk": "2026-12-14",
    "snippet": "",
    "before": {
-    "title": "The Full AI Visual Editor for E‑commerce | Photoroom",
-    "description": "Photoroom turns your product photos into listing images and videos that help you sell, from product page videos to video ads."
+    "title": "Seamless.AI - Best AI Sales Software & Business Leads Platform",
+    "description": "AI-powered lead generation software that helps businesses find verified B2B contacts, direct dials, and emails. Start generating more qualified leads today."
    },
    "after": {
-    "title": "The AI Photo and Video Editor for E‑commerce | Photoroom",
-    "description": "Photoroom turns your product photos into listing images and videos that help you sell, from product page videos to video ads."
+    "title": "The World’s Best Go-To-Market Data | Seamless.AI",
+    "description": "AI-powered lead generation software that helps businesses find verified B2B contacts, direct dials, and emails. Start generating more qualified leads today."
    }
   },
   {
-   "slug": "viggle-ai",
-   "name": "Viggle AI",
-   "url": "https://viggle.ai/",
+   "slug": "sloyd",
+   "name": "Sloyd",
+   "url": "https://sloyd.ai/",
    "popularity": 50,
    "status": "ok",
    "error": "",
-   "finalHost": "viggle.ai",
+   "finalHost": "www.sloyd.ai",
    "strikes": 0,
-   "lastOk": "2026-12-09",
+   "lastOk": "2026-12-14",
    "snippet": "",
    "before": {
-    "title": "Viggle | Turn your imagination into 3D motion",
-    "description": "The Spatial GenAI platform behind PINOC, Meme Maker, Viggle Games and the Viggle API — create and control motion in any scene."
+    "title": "Unlimited AI 3D Model Generator: Text and Image to 3D | Sloyd",
+    "description": "Create 3D models from text or images with AI. Refine, texture, rig and export for games and 3D printing. Try free, go unlimited with Sloyd Plus."
    },
    "after": {
-    "title": "Viggle | Star in Iconic Moments. Get Attention.",
-    "description": "Put yourself or your characters into any video. Remix 10,000+ iconic moments or your own clips with Viggle Mix and Viggle Remake."
+    "title": "Unlimited AI 3D Model Generator: Text and Image to 3D | Sloyd",
+    "description": "Create 3D models from text or images with AI. Refine, texture, rig and export for games and 3D printing. Try free; unlimited 3D generations on paid plans."
+   }
+  },
+  {
+   "slug": "stable-audio",
+   "name": "Stable Audio",
+   "url": "https://www.stableaudio.com/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "stableaudio.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Stable Audio",
+    "description": "Stable Audio is the audio toolkit built for the iterative process of creating music and sound, with customizable, commercially-safe models and applications designed for professional control."
+   },
+   "after": {
+    "title": "Stable Audio",
+    "description": "Stable Audio is a toolkit for making music and sound, one take at a time. It has customizable, commercially safe models and apps that give professionals detailed control."
+   }
+  },
+  {
+   "slug": "sunsama",
+   "name": "Sunsama",
+   "url": "https://www.sunsama.com/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.sunsama.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Sunsama - Make work-life balance a reality.",
+    "description": "The digital daily planner that helps you feel calm and stay focused."
+   },
+   "after": {
+    "title": "Sunsama — Orchestrate your entire day from a single app",
+    "description": "A complete system for navigating the work you and your agents do in a day: a realistic daily plan, your agents in the tasks they serve, and weekly objectives that keep it all pointed somewhere."
+   }
+  },
+  {
+   "slug": "tavily",
+   "name": "Tavily",
+   "url": "https://tavily.com/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.tavily.com",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Tavily",
+    "description": "Tavily is the real‑time search engine for AI agents — Fast and secure APIs for web search and content extraction."
+   },
+   "after": {
+    "title": "Tavily",
+    "description": "Tavily is the real‑time search engine built for AI agents scaling from prototype to production. Get high-quality, fresh, structured web context from one API."
+   }
+  },
+  {
+   "slug": "verifywise",
+   "name": "VerifyWise",
+   "url": "https://verifywise.ai/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "verifywise.ai",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "OpenAI",
+    "description": "AI governance software covering 30+ frameworks: EU AI Act, ISO 42001, NIST AI RMF, GDPR. Inventory, risk, policy, evidence, LLM evaluation. SaaS or self-hosted."
+   },
+   "after": {
+    "title": "VerifyWise: AI governance for EU AI Act, ISO 42001 & NIST AI RMF",
+    "description": "AI governance software covering 30+ frameworks: EU AI Act, ISO 42001, NIST AI RMF, GDPR. Inventory, risk, policy, evidence, LLM evaluation. SaaS or self-hosted."
+   }
+  },
+  {
+   "slug": "viz-ai",
+   "name": "Viz.ai",
+   "url": "https://www.viz.ai/",
+   "popularity": 50,
+   "status": "ok",
+   "error": "",
+   "finalHost": "www.viz.ai",
+   "strikes": 0,
+   "lastOk": "2026-12-14",
+   "snippet": "",
+   "before": {
+    "title": "Viz.ai, the proven AI-powered care coordination platform",
+    "description": "Viz.ai is the leading AI care coordination platform for disease detection and workflow optimization. Trusted by over 2,000 hospitals."
+   },
+   "after": {
+    "title": "The leading healthcare AI platform | Viz.ai",
+    "description": "Deploy AI in healthcare for team coordination and clinical support across every service line. See why 2,000 hospitals trust Viz.ai. Book a demo."
    }
   }
  ]
