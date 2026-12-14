@@ -48,7 +48,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U01 | Original mobile-first homepage | - | shipped | [#117](https://github.com/dileepkumarnie1/AiToolVerse/pull/117) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49164383979) |
 | D01 | Evidence, price and access contract | - | shipped | [#124](https://github.com/dileepkumarnie1/AiToolVerse/pull/124) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49269211555) |
 | U02 | Shared shell and design system | U01 | shipped | [#118](https://github.com/dileepkumarnie1/AiToolVerse/pull/118) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49171908527) |
-| D02 | Verified pilot and change history | D01 | pending | Verify first comparison cohort |
+| D02 | Verified pilot and change history | D01 | review | `feat/d02-pilot` · steps 1–3 done for the 7 pilot tools; step 4 waits for H05. Next batch: headline comparisons |
 | D03 | Intent search and URL state | D01 | pending | Add query fixtures |
 | D04 | Shortlist and history state | - | pending | Define slug-list operations |
 | U03 | Search, filters and discovery | U02, D02, D03, D04 | pending | Connect shared search |
@@ -73,6 +73,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U12 | One-line task cards on the homepage | U02 | pending | Owner request 2026-12-13: write one short line per pick |
 | U13 | Agent Check links and heading order | - | pending | Replace the dead Cloudflare link; move the sign-in dialog after the page H1 |
 | D12 | OpenAPI and problem-JSON API errors | - | shipped | [#120](https://github.com/dileepkumarnie1/AiToolVerse/pull/120) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49242861122) |
+| H05 | Freshness policy for verified facts | - | pending | Owner picks how long a checked price counts as current (D02 step 4) |
 | H04 | Worker on page routes | - | shipped | **A — Worker negotiation**, owner decision 2026-12-13 |
 | D14 | Health corrections from the 14 Dec 2026 check | - | pending | Push the ready review below through the health flow; owner approves by comment |
 | D13 | Markdown negotiation and Markdown 404s | H04 | shipped | [#121](https://github.com/dileepkumarnie1/AiToolVerse/pull/121) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49252047221) |

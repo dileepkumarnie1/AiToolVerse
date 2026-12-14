@@ -21,6 +21,8 @@ export function describePlan(p: Plan): string {
 }
 
 const monthly = (p: Plan) => (p.period === 'year' ? p.amount / 12 : p.amount);
+// A monthly price that needs a yearly commitment is really a yearly price: say so, so "from" never hides it.
+const asBilled = (p: Plan): [number, Plan['period']] => (p.period === 'month' && p.annualCommitment ? [p.amount * 12, 'year'] : [p.amount, p.period]);
 
 /**
  * The compact facets search and filters use. Only facts that hold for the whole product are included:
@@ -35,7 +37,8 @@ export function facetsOf(tool: Pick<Tool, 'offer' | 'facts'>): ToolFacets | unde
   const priced = (offer?.plans ?? []).filter((p) => p.amount > 0 && !p.region && (p.period === 'month' || p.period === 'year'));
   if (priced.length && priced.every((p) => p.currency === priced[0].currency)) {
     const low = priced.reduce((a, b) => (monthly(b) < monthly(a) ? b : a));
-    facets.from = [low.amount, low.currency, low.period];
+    const [amount, period] = asBilled(low);
+    facets.from = [amount, low.currency, period];
   }
   if (facts?.platforms && !facts.platforms.plans) facets.platforms = facts.platforms.value;
   if (facts?.offline?.value === 'yes' && !facts.offline.plans) facets.offline = true;

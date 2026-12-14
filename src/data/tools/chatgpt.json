@@ -26,5 +26,53 @@
   "popularity": 93,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Plus",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "source": "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"
+      },
+      {
+        "name": "Go",
+        "amount": 39900,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN"
+      },
+      {
+        "name": "Plus",
+        "amount": 199900,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN"
+      },
+      {
+        "name": "Pro (lowest of 3 tiers)",
+        "amount": 1069900,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN"
+      }
+    ],
+    "freeLimits": "Unlimited text chats; limited uploads, image creation, voice chats and deep research",
+    "source": "https://chatgpt.com/pricing/",
+    "checkedAt": "2026-12-14"
+  }
 }

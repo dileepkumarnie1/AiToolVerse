@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { FACT_KEYS, toolSchema } from './lib/catalog.mjs';
+import { changeSchema, diffTool, mergeChanges } from './lib/changes.mjs';
 import { describePlan, facetsOf, formatPrice } from '../src/lib/offer.ts';
 
 let passed = 0;
@@ -17,7 +18,8 @@ const test = (name, fn) => {
   }
 };
 
-const base = JSON.parse(readFileSync(new URL('../src/data/tools/chatgpt.json', import.meta.url), 'utf8'));
+// A real entry without its own verified facts, so each test starts from a known state.
+const { offer: _offer, facts: _facts, ...base } = JSON.parse(readFileSync(new URL('../src/data/tools/chatgpt.json', import.meta.url), 'utf8'));
 const SRC = 'https://example.com/pricing';
 const DAY = '2026-12-01';
 const tool = (fields) => ({ ...base, ...fields });
@@ -93,6 +95,8 @@ test('access, trial and lowest monthly-equivalent price', () =>
     facetsOf({ offer: offer({ access: 'trial', trial: { days: 7 }, plans: [plan({ amount: 2000 }), plan({ name: 'Annual', amount: 18000, period: 'year' }), plan({ name: 'Free', amount: 0 })] }) }),
     { access: 'trial', trialDays: 7, from: [18000, 'USD', 'year'] },
   ));
+test('a monthly price with an annual commitment is shown as a yearly price', () =>
+  assert.deepEqual(facetsOf({ offer: offer({ plans: [plan({ amount: 1699 }), plan({ name: 'Pro (annual)', amount: 833, annualCommitment: true })] }) }).from, [9996, 'USD', 'year']));
 test('mixed currencies give no price, never a converted one', () =>
   assert.equal(facetsOf({ offer: offer({ plans: [plan(), plan({ name: 'EU', currency: 'EUR' })] }) }).from, undefined));
 test('regional and usage prices are not the "from" price', () =>
@@ -113,5 +117,50 @@ test('plans as text', () => {
   assert.equal(describePlan(plan({ name: 'API', amount: 300, period: 'usage', unit: 'usage', usageUnit: '1M input tokens' })), 'API: $3 per 1M input tokens');
   assert.equal(describePlan(plan({ name: 'Free', amount: 0 })), 'Free: free');
 });
+
+// Change records (scripts/lib/changes.mjs).
+const withOffer = (o) => tool({ offer: offer(o) });
+const v1 = withOffer({ plans: [plan({ name: 'Free', amount: 0 }), plan()], freeLimits: '10 a day' });
+test('a first import is not a change', () => assert.deepEqual(diffTool(tool({}), v1), []));
+test('a recheck that only moves the date or source is not a change', () =>
+  assert.deepEqual(diffTool(v1, withOffer({ plans: v1.offer.plans, freeLimits: '10 a day', checkedAt: '2026-12-10', source: 'https://example.com/plans' })), []));
+const v2 = withOffer({ plans: [plan({ name: 'Free', amount: 0 }), plan({ amount: 2500 }), plan({ name: 'Team', amount: 3000 })], freeLimits: '5 a day', checkedAt: '2026-12-10' });
+const changes = diffTool(v1, v2);
+test('a price rise, a new plan and a smaller quota are recorded', () => {
+  assert.deepEqual(
+    changes.map((c) => [c.type, c.field, c.from, c.to]),
+    [
+      ['quota', 'offer.freeLimits', '10 a day', '5 a day'],
+      ['price', 'offer.plans[Pro|month|USD].amount', 2000, 2500],
+      ['plan', 'offer.plans[Team|month|USD]', null, 3000],
+    ],
+  );
+  for (const c of changes) assert.ok(changeSchema.safeParse({ ...c, reviewed: true }).success, c.id);
+});
+test('records start unreviewed and dated by the new check', () => assert.ok(changes.every((c) => !c.reviewed && c.notify && c.date === '2026-12-10')));
+test('running the comparison twice adds nothing the second time', () => {
+  const first = mergeChanges([], changes);
+  const second = mergeChanges(first.all, diffTool(v1, v2));
+  assert.equal(first.added.length, 3);
+  assert.equal(second.added.length, 0);
+});
+test('a pricing label change on a tool with a checked offer is recorded', () =>
+  assert.deepEqual(diffTool({ ...v1, pricing: 'freemium' }, { ...v2, pricing: 'paid', offer: { ...v2.offer, access: 'paid', freeLimits: undefined } }).filter((c) => c.type === 'access').map((c) => c.field), ['pricing', 'offer.access']));
+test('a removal is a status change with its replacement', () => {
+  const [c] = diffTool(v1, undefined, { removed: { removedAt: '2026-12-07', replacement: 'claude' } });
+  assert.deepEqual([c.type, c.from, c.to, c.replacement, c.date], ['status', 'listed', 'removed', 'claude', '2026-12-07']);
+  assert.ok(changeSchema.safeParse({ ...c, reviewed: true }).success);
+});
+test('a fact that changes value is recorded; a new fact is not', () => {
+  const a = tool({ facts: { api: fact('no') } });
+  assert.deepEqual(diffTool(a, tool({ facts: { api: fact('yes'), offline: fact('yes') } })).map((c) => [c.field, c.from, c.to]), [['facts.api', 'no', 'yes']]);
+});
+test('the record schema refuses a no-change record and an undated one', () => {
+  const [c] = changes;
+  assert.equal(changeSchema.safeParse({ ...c, to: c.from }).success, false);
+  assert.equal(changeSchema.safeParse({ ...c, date: '2026-13-01' }).success, false);
+});
+accepts('a plan priced on its own page', { offer: offer({ plans: [plan({ source: 'https://help.example.com/plus' })] }) });
+rejects('a plan source that is not https', { offer: offer({ plans: [plan({ source: 'http://help.example.com/plus' })] }) }, /plans\.0\.source/);
 
 console.log(`${passed} tests passed${process.exitCode ? ', some failed' : ''}.`);

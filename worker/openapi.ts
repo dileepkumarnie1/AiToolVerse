@@ -257,6 +257,7 @@ export const openApiDocument = {
           usageUnit: { type: 'string', description: 'What one unit of usage is, when unit is usage.' },
           region: { type: 'string', pattern: '^[A-Z]{2}$' },
           annualCommitment: { type: 'boolean' },
+          source: { type: 'string', format: 'uri', description: 'The official page this price was read on, when it differs from the offer source.' },
         },
       },
       ToolFacts: {

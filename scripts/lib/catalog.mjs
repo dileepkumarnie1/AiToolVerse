@@ -60,6 +60,8 @@ const planSchema = z
     region: z.string().regex(/^[A-Z]{2}$/).optional(),
     /** True when this price needs a yearly commitment, even if billed monthly. */
     annualCommitment: z.boolean().optional(),
+    /** The official page this price was read on, when it is not offer.source (a help article, a country page). */
+    source: httpsUrl.optional(),
   })
   .strict();
 
