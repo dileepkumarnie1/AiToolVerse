@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { capabilities, categories, pipelines, tools, toolsWithCapability } from '../lib/catalog';
+import { API_ERRORS, problemType, type ApiErrorCode } from '../../worker/errors';
 
 // A plain-text guide for AI agents and LLM crawlers (https://llmstxt.org/): what the site is, where
 // the pages live, and the JSON files that hold the same data without HTML. Built from the catalog,
@@ -46,6 +47,19 @@ Search (\`/tools/?q=\`) and the personal assessment (\`/start/\`) run in the bro
 ## Tools for browser agents (WebMCP)
 
 Pages register three read-only WebMCP tools where the browser supports it: \`search_ai_tools\` (query, optional pricing), \`get_ai_tool\` (slug) and \`find_ai_pipelines\` (goal). They read the JSON files above and change nothing. An API catalog (RFC 9727) is at [/.well-known/api-catalog](${SITE}/.well-known/api-catalog).
+
+## API
+
+- [OpenAPI description](${SITE}/openapi.json): the agent-ready checker and the JSON files above, OpenAPI 3.1
+- \`GET ${SITE}/api/agent-check?url=example.com\`: scores how ready a website is for AI agents (the [Agent check](${SITE}/agent-ready/) page uses it). No key; 5 checks a minute per visitor.
+
+### API errors
+
+Errors are JSON problem documents (RFC 9457, \`application/problem+json\`) with \`type\`, \`title\`, \`status\`, \`detail\`, \`hint\` and a stable \`code\`:
+
+${Object.entries(API_ERRORS)
+  .map(([code, e]) => `- \`${code}\` (HTTP ${e.status}, type \`${problemType(code as ApiErrorCode)}\`): ${e.title}. ${e.hint}`)
+  .join('\n')}
 
 ## Best tools by task
 

@@ -1,8 +1,13 @@
-// Tests for the agent-ready checker's logic (worker/analyze.ts, worker/scan.ts). Needs Node 22.18+ (runs
+// Tests for the agent-ready checker (worker/analyze.ts, worker/scan.ts), the Worker's API answers (worker/index.ts) and
+// the OpenAPI description (worker/openapi.ts). Needs Node 22.18+ (runs
 // TypeScript directly). `npm run test:agent-check` runs the offline tests; add `-- --live <site> ...` to also
 // scan real sites with the honest user agent and print a summary.
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { htmlFacts, isAllowed, normalizeTarget, parseRobots } from '../worker/analyze.ts';
+import { API_ERRORS, problemType } from '../worker/errors.ts';
+import worker from '../worker/index.ts';
+import { openApiDocument } from '../worker/openapi.ts';
 import { safeFetch, scanSite, UnreachableError } from '../worker/scan.ts';
 
 let passed = 0;
@@ -173,6 +178,143 @@ await test('bodies are capped', async () => {
   const big = async () => new Response('x'.repeat(50_000), { headers: { 'content-type': 'text/plain' } });
   assert.equal((await safeFetch(big, 'https://acme-bakery.com/', { maxBytes: 1000 })).body.length, 1000);
 });
+
+// The OpenAPI description (/openapi.json) and the API catalog that links it.
+const schemas = openApiDocument.components.schemas;
+const resolve = (s) => (s.$ref ? schemas[s.$ref.replace('#/components/schemas/', '')] : s);
+// A small JSON Schema check for the keywords openapi.ts uses. Strict: a key the schema does not describe fails too,
+// so the description cannot fall behind the real output.
+const conforms = (value, schema, where = '$') => {
+  const s = resolve(schema);
+  assert.ok(s, `${where}: unknown $ref ${schema.$ref}`);
+  if (s.allOf) {
+    const merged = { type: 'object', required: [], properties: {} };
+    for (const part of s.allOf.map(resolve)) merged.required.push(...(part.required ?? [])), Object.assign(merged.properties, part.properties);
+    return conforms(value, merged, where);
+  }
+  const kind = Array.isArray(value) ? 'array' : Number.isInteger(value) ? 'integer' : typeof value;
+  if (s.type) assert.ok(s.type === kind || (s.type === 'number' && kind === 'integer'), `${where}: expected ${s.type}, got ${kind}`);
+  if (s.enum) assert.ok(s.enum.includes(value), `${where}: ${JSON.stringify(value)} not in enum`);
+  if ('const' in s) assert.equal(value, s.const, `${where}: expected const`);
+  if (s.minimum !== undefined) assert.ok(value >= s.minimum, `${where}: below minimum`);
+  if (s.maximum !== undefined) assert.ok(value <= s.maximum, `${where}: above maximum`);
+  if (s.pattern) assert.match(value, new RegExp(s.pattern), `${where}: pattern`);
+  if (s.format === 'date') assert.match(value, /^\d{4}-\d{2}-\d{2}$/, `${where}: date`);
+  if (s.format === 'uri') assert.doesNotThrow(() => new URL(value), `${where}: uri`);
+  if (kind === 'object') {
+    for (const key of s.required ?? []) assert.ok(key in value, `${where}.${key}: required`);
+    for (const [key, v] of Object.entries(value)) {
+      assert.ok(s.properties?.[key], `${where}.${key}: not in the schema`);
+      conforms(v, s.properties[key], `${where}.${key}`);
+    }
+  }
+  if (kind === 'array') {
+    if (s.minItems !== undefined) assert.ok(value.length >= s.minItems, `${where}: too few items`);
+    if (s.maxItems !== undefined) assert.ok(value.length <= s.maxItems, `${where}: too many items`);
+    value.forEach((v, i) => {
+      const item = s.prefixItems?.[i] ?? s.items;
+      if (item) conforms(v, item, `${where}[${i}]`);
+    });
+  }
+};
+
+await test('OpenAPI is 3.1 with a server and every $ref resolves', () => {
+  assert.match(openApiDocument.openapi, /^3\.1\.\d+$/);
+  assert.equal(openApiDocument.servers[0].url, 'https://aitoolverse.ai');
+  const refs = JSON.stringify(openApiDocument).match(/"\$ref":"[^"]+"/g) ?? [];
+  assert.ok(refs.length > 5);
+  for (const r of refs) assert.ok(schemas[r.slice(8, -1).replace('#/components/schemas/', '')], `${r} does not resolve`);
+});
+await test('OpenAPI documents every error code and status the checker returns', () => {
+  assert.deepEqual(schemas.Problem.properties.code.enum, Object.keys(API_ERRORS));
+  const responses = openApiDocument.paths['/api/agent-check'].get.responses;
+  for (const [code, { status }] of Object.entries(API_ERRORS)) {
+    if (code === 'not-found') continue; // other /api/ paths, not this operation
+    assert.ok(responses[status]?.content?.['application/problem+json'], `no ${status} problem response for ${code}`);
+  }
+  assert.ok(responses[429].headers['Retry-After'] && responses[405].headers.Allow);
+});
+await test('the scan report matches its published schema', () => conforms(JSON.parse(JSON.stringify(report)), schemas.ScanReport));
+await test('the API catalog links the OpenAPI description', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../public/.well-known/api-catalog', import.meta.url), 'utf8'));
+  const api = catalog.linkset.find((l) => l.anchor === 'https://aitoolverse.ai/api/agent-check');
+  assert.equal(api['service-desc'][0].href, 'https://aitoolverse.ai/openapi.json');
+  for (const l of catalog.linkset) for (const rel of ['item', 'service-desc', 'service-doc']) for (const link of l[rel] ?? []) assert.match(link.href, /^https:\/\/aitoolverse\.ai\//);
+});
+// The built JSON files, when dist/ exists (after npm run build).
+const dist = new URL('../dist/', import.meta.url);
+if (existsSync(new URL('data/tools.json', dist))) {
+  const read = (path) => JSON.parse(readFileSync(new URL(path, dist), 'utf8'));
+  await test('built data files match the published schemas', () => {
+    for (const t of read('data/tools.json')) conforms(t, schemas.ToolIndexEntry, `tools.json/${t.slug}`);
+    for (const p of read('data/pipelines.json')) conforms(p, schemas.PipelineIndexEntry, `pipelines.json/${p.slug}`);
+    conforms(read('data/search.json'), schemas.SearchIndex, 'search.json');
+    for (const slug of ['chatgpt', 'claude', 'cursor']) conforms(read(`data/tool/${slug}.json`), schemas.ToolCompareEntry, `tool/${slug}.json`);
+    assert.deepEqual(read('openapi.json'), JSON.parse(JSON.stringify(openApiDocument)));
+  });
+}
+
+// The Worker's answers under /api/: always JSON, errors as RFC 9457 problem documents.
+const realFetch = globalThis.fetch;
+globalThis.fetch = async () => {
+  throw new Error('the Worker tests must not reach the network');
+};
+const assets = { fetch: async (url) => fakeFetch(String(url).replace('https://aitoolverse.ai/', 'https://acme-bakery.com/')) };
+const call = (path, init, env = { ASSETS: assets }) => worker.fetch(new Request(`https://aitoolverse.ai${path}`, init), env, { waitUntil() {} });
+const isProblem = async (res, status, code) => {
+  assert.equal(res.status, status);
+  assert.equal(res.headers.get('content-type'), 'application/problem+json');
+  assert.match(res.headers.get('link'), /<\/openapi\.json>; rel="service-desc"/);
+  const body = await res.json();
+  conforms(body, schemas.Problem);
+  assert.equal(body.status, status);
+  assert.equal(body.code, code);
+  assert.equal(body.detail, body.error);
+  assert.equal(body.type, problemType(code));
+  return body;
+};
+await test('an unknown API path is a 404 problem that does not echo the path', async () => {
+  const body = await isProblem(await call('/api/zz-echo-marker'), 404, 'not-found');
+  assert.ok(!JSON.stringify(body).includes('zz-echo-marker'));
+});
+await test('other methods get 405 with Allow', async () => {
+  for (const method of ['POST', 'HEAD', 'DELETE']) {
+    const res = await call('/api/agent-check?url=example.com', { method });
+    assert.equal(res.headers.get('allow'), 'GET');
+    if (method !== 'HEAD') await isProblem(res, 405, 'method-not-allowed');
+    else assert.equal(res.status, 405);
+  }
+});
+await test('a missing or private address is a 400 problem', async () => {
+  await isProblem(await call('/api/agent-check'), 400, 'invalid-url');
+  const body = await isProblem(await call('/api/agent-check?url=localhost'), 400, 'invalid-url');
+  assert.match(body.error, /public websites/);
+});
+await test('rate limiting is a 429 problem with Retry-After', async () => {
+  const res = await call('/api/agent-check?url=example.com', undefined, { ASSETS: assets, SCAN_LIMIT: { limit: async () => ({ success: false }) } });
+  await isProblem(res, 429, 'rate-limited');
+  assert.equal(res.headers.get('retry-after'), '60');
+});
+await test('an unexpected failure is a 500 problem, not an HTML page', async () => {
+  const broken = { ASSETS: assets, get SCAN_LIMIT() { throw new Error('boom'); } };
+  await isProblem(await call('/api/agent-check?url=example.com', undefined, broken), 500, 'internal');
+});
+await test('an unreachable site is a 502 problem', async () => {
+  const down = { fetch: async () => new Response('bad gateway', { status: 522 }) };
+  await isProblem(await call('/api/agent-check?url=aitoolverse.ai', undefined, { ASSETS: down }), 502, 'unreachable');
+});
+await test('a successful check is plain JSON that matches the schema', async () => {
+  const res = await call('/api/agent-check?url=aitoolverse.ai');
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('content-type'), 'application/json; charset=utf-8');
+  assert.match(res.headers.get('link'), /service-desc/);
+  conforms(await res.json(), schemas.ScanReport);
+});
+await test('pages outside /api/ go straight to the static files', async () => {
+  const res = await call('/tools/', undefined, { ASSETS: { fetch: async () => new Response('<html>', { headers: { 'content-type': 'text/html' } }) } });
+  assert.equal(res.headers.get('content-type'), 'text/html');
+});
+globalThis.fetch = realFetch;
 
 console.log(`${passed} tests passed${process.exitCode ? ', some failed' : ''}.`);
 

@@ -3,6 +3,7 @@
 //
 // GET /api/agent-check?url=<address>: the agent-ready checker (docs/research/Agent-ready checker.md).
 import { normalizeTarget } from './analyze.ts';
+import { API_ERRORS, problemType, RATE_LIMIT_PERIOD_SECONDS, type ApiErrorCode } from './errors.ts';
 import { scanSite, UnreachableError, type Fetcher } from './scan.ts';
 import type { ScanError } from './types.ts';
 
@@ -17,23 +18,28 @@ interface Context {
 
 const CACHE_SECONDS = 3600;
 
+const headers = (type: string, extra: Record<string, string>) => ({
+  'content-type': type,
+  'cache-control': 'no-store',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+  // public/_headers does not reach Worker responses, so point agents at the API description here.
+  link: '</openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json", </llms.txt>; rel="service-doc"; type="text/plain"',
+  ...extra,
+});
 const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-      'x-content-type-options': 'nosniff',
-      'referrer-policy': 'no-referrer',
-      ...extra,
-    },
-  });
-const fail = (code: ScanError['code'], error: string, status: number) => json({ code, error } satisfies ScanError, status);
+  new Response(JSON.stringify(body), { status, headers: headers('application/json; charset=utf-8', extra) });
+// RFC 9457 problem details, plus `code` and `error`, which the agent-ready page reads.
+const fail = (code: ApiErrorCode, error: string, extra: Record<string, string> = {}) => {
+  const { status, title, hint } = API_ERRORS[code];
+  const body: ScanError = { type: problemType(code), title, status, detail: error, hint, code, error };
+  return new Response(JSON.stringify(body), { status, headers: headers('application/problem+json', extra) });
+};
 
 async function agentCheck(request: Request, env: Env, ctx: Context): Promise<Response> {
-  if (request.method !== 'GET') return fail('bad-request', 'Use GET.', 405);
+  if (request.method !== 'GET') return fail('method-not-allowed', 'This endpoint only answers GET requests.', { allow: 'GET' });
   const target = normalizeTarget(new URL(request.url).searchParams.get('url') ?? '');
-  if ('error' in target) return fail('invalid-url', target.error, 400);
+  if ('error' in target) return fail('invalid-url', target.error);
 
   // Same address within the hour: answer from the cache, so repeated checks don't load the other site.
   const cache = (globalThis.caches as unknown as { default?: Cache } | undefined)?.default;
@@ -44,7 +50,7 @@ async function agentCheck(request: Request, env: Env, ctx: Context): Promise<Res
   if (env.SCAN_LIMIT) {
     const visitor = request.headers.get('cf-connecting-ip') ?? 'unknown';
     const { success } = await env.SCAN_LIMIT.limit({ key: visitor }).catch(() => ({ success: true }));
-    if (!success) return fail('rate-limited', 'Too many checks in a minute. Please wait a moment and try again.', 429);
+    if (!success) return fail('rate-limited', 'Too many checks in a minute. Please wait a moment and try again.', { 'retry-after': String(RATE_LIMIT_PERIOD_SECONDS) });
   }
 
   // When the site checks itself, read its own static files: a Worker cannot fetch an address it serves
@@ -63,16 +69,21 @@ async function agentCheck(request: Request, env: Env, ctx: Context): Promise<Res
     if (cache) ctx.waitUntil(cache.put(cacheKey, new Response(JSON.stringify(report), { headers: { 'cache-control': `public, max-age=${CACHE_SECONDS}` } })).catch(() => {}));
     return json(report);
   } catch (err) {
-    if (err instanceof UnreachableError) return fail('unreachable', err.message, 502);
-    return fail('internal', 'The check failed unexpectedly. Please try again.', 500);
+    if (err instanceof UnreachableError) return fail('unreachable', err.message);
+    return fail('internal', 'The check failed unexpectedly. Please try again.');
   }
 }
 
 export default {
   async fetch(request: Request, env: Env, ctx: Context): Promise<Response> {
     const { pathname } = new URL(request.url);
-    if (pathname === '/api/agent-check' || pathname === '/api/agent-check/') return agentCheck(request, env, ctx);
-    if (pathname.startsWith('/api/')) return fail('bad-request', 'Not found.', 404);
-    return env.ASSETS.fetch(request);
+    if (!pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    // Every /api/ answer is JSON, even an unexpected failure: agents cannot read an HTML error page.
+    try {
+      if (pathname === '/api/agent-check' || pathname === '/api/agent-check/') return await agentCheck(request, env, ctx);
+      return fail('not-found', 'There is no API endpoint at this address.');
+    } catch {
+      return fail('internal', 'The request failed unexpectedly. Please try again.');
+    }
   },
 };
