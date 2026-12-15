@@ -1,11 +1,11 @@
 {
   "source": "Hacker News",
   "windowDays": 30,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-15",
   "tools": {
     "claude": {
-      "points": 14518,
-      "stories": 138,
+      "points": 13456,
+      "stories": 129,
       "top": {
         "id": "50698797",
         "title": "People report Claude sabotages any ML-related projects/tasks",
@@ -13,39 +13,39 @@
       }
     },
     "gemini": {
-      "points": 4709,
-      "stories": 31,
+      "points": 5152,
+      "stories": 32,
       "top": {
         "id": "50552424",
         "title": "Gemini 4 Neon",
         "points": 1072
       }
     },
+    "deepseek-chat": {
+      "points": 3587,
+      "stories": 14,
+      "top": {
+        "id": "50889013",
+        "title": "DeepSeek-v4.1-Flash-1214",
+        "points": 1931
+      }
+    },
+    "openrouter": {
+      "points": 1761,
+      "stories": 14,
+      "top": {
+        "id": "50810899",
+        "title": "State of AI, 2026",
+        "points": 639
+      }
+    },
     "claude-code": {
-      "points": 2273,
-      "stories": 24,
+      "points": 1626,
+      "stories": 21,
       "top": {
         "id": "50676390",
         "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
         "points": 999
-      }
-    },
-    "deepseek-chat": {
-      "points": 1767,
-      "stories": 14,
-      "top": {
-        "id": "50836838",
-        "title": "DeepSeek weighs $250B IPO, filing by February",
-        "points": 477
-      }
-    },
-    "openrouter": {
-      "points": 1588,
-      "stories": 13,
-      "top": {
-        "id": "50810899",
-        "title": "State of AI, 2026",
-        "points": 636
       }
     },
     "wiz": {
@@ -57,31 +57,22 @@
         "points": 1521
       }
     },
-    "perplexity-ai": {
-      "points": 1128,
-      "stories": 18,
-      "top": {
-        "id": "50601525",
-        "title": "Perplexity and Intelligence",
-        "points": 726
-      }
-    },
-    "lovable": {
-      "points": 1047,
-      "stories": 2,
-      "top": {
-        "id": "50499017",
-        "title": "Lovable apps expose passport details and more than 200K private messages",
-        "points": 1011
-      }
-    },
     "google-antigravity": {
-      "points": 979,
+      "points": 1272,
       "stories": 9,
       "top": {
         "id": "50686688",
         "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
         "points": 667
+      }
+    },
+    "perplexity-ai": {
+      "points": 978,
+      "stories": 16,
+      "top": {
+        "id": "50601525",
+        "title": "Perplexity and Intelligence",
+        "points": 726
       }
     },
     "qwen": {
@@ -93,40 +84,40 @@
         "points": 884
       }
     },
-    "chatgpt": {
-      "points": 753,
-      "stories": 25,
-      "top": {
-        "id": "50736151",
-        "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
-        "points": 284
-      }
-    },
     "kagi": {
-      "points": 742,
-      "stories": 6,
+      "points": 746,
+      "stories": 7,
       "top": {
         "id": "50615481",
         "title": "Kagi Mail (public beta)",
         "points": 471
       }
     },
+    "chatgpt": {
+      "points": 735,
+      "stories": 23,
+      "top": {
+        "id": "50736151",
+        "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
+        "points": 284
+      }
+    },
     "mistral-le-chat": {
-      "points": 703,
+      "points": 704,
       "stories": 5,
       "top": {
         "id": "50774578",
         "title": "Mistral Vibe: The coding agent for chonky codebases",
-        "points": 489
+        "points": 490
       }
     },
     "mistral-ai": {
-      "points": 698,
-      "stories": 9,
+      "points": 703,
+      "stories": 10,
       "top": {
         "id": "50774578",
         "title": "Mistral Vibe: The coding agent for chonky codebases",
-        "points": 489
+        "points": 490
       }
     },
     "kimi": {
@@ -148,12 +139,12 @@
       }
     },
     "cohere": {
-      "points": 445,
+      "points": 446,
       "stories": 1,
       "top": {
         "id": "50799662",
         "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
-        "points": 445
+        "points": 446
       }
     },
     "hugging-face": {
@@ -202,17 +193,17 @@
       }
     },
     "cursor": {
-      "points": 162,
-      "stories": 9,
+      "points": 159,
+      "stories": 8,
       "top": {
         "id": "50840629",
         "title": "Tell HN: I Did Sales at Cursor, MongoDB, Rubrik – AMA",
-        "points": 60
+        "points": 63
       }
     },
     "devin-cognition": {
-      "points": 146,
-      "stories": 7,
+      "points": 143,
+      "stories": 6,
       "top": {
         "id": "50581403",
         "title": "Show HN: OpenComputer – an open source alternative to Devin",
@@ -256,7 +247,7 @@
       }
     },
     "openai-codex": {
-      "points": 62,
+      "points": 63,
       "stories": 6,
       "top": {
         "id": "50722618",
@@ -274,8 +265,8 @@
       }
     },
     "meta-ai": {
-      "points": 59,
-      "stories": 3,
+      "points": 60,
+      "stories": 4,
       "top": {
         "id": "50809981",
         "title": "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier",
@@ -300,6 +291,15 @@
         "points": 49
       }
     },
+    "ollama": {
+      "points": 48,
+      "stories": 3,
+      "top": {
+        "id": "50684551",
+        "title": "Show HN: WebBrain – Open-source browser agent for local LLMs (Ollama, llama.cpp)",
+        "points": 32
+      }
+    },
     "llama-3": {
       "points": 40,
       "stories": 5,
@@ -318,13 +318,13 @@
         "points": 40
       }
     },
-    "ollama": {
-      "points": 33,
-      "stories": 2,
+    "lovable": {
+      "points": 36,
+      "stories": 1,
       "top": {
-        "id": "50684551",
-        "title": "Show HN: WebBrain – Open-source browser agent for local LLMs (Ollama, llama.cpp)",
-        "points": 32
+        "id": "50531009",
+        "title": "Lovable: Now you can explore any idea in parallel without touching what's live",
+        "points": 36
       }
     },
     "carry": {
@@ -417,6 +417,15 @@
         "points": 11
       }
     },
+    "modal": {
+      "points": 12,
+      "stories": 2,
+      "top": {
+        "id": "50850086",
+        "title": "Reprogramming Kernels for Rubin",
+        "points": 11
+      }
+    },
     "airbyte": {
       "points": 11,
       "stories": 4,
@@ -424,15 +433,6 @@
         "id": "50537552",
         "title": "Airbyte has identified a security incident",
         "points": 6
-      }
-    },
-    "replit-agent": {
-      "points": 11,
-      "stories": 5,
-      "top": {
-        "id": "50548764",
-        "title": "Introducing Replit Missions",
-        "points": 3
       }
     },
     "anything": {
@@ -489,6 +489,15 @@
         "points": 9
       }
     },
+    "replit-agent": {
+      "points": 9,
+      "stories": 4,
+      "top": {
+        "id": "50548764",
+        "title": "Introducing Replit Missions",
+        "points": 3
+      }
+    },
     "langfuse": {
       "points": 8,
       "stories": 4,
@@ -543,6 +552,15 @@
         "points": 4
       }
     },
+    "kling-ai": {
+      "points": 6,
+      "stories": 1,
+      "top": {
+        "id": "50894934",
+        "title": "Kling 4.5 Preview Can Make a 45-Second Video. Can It Hold a Scene Together?",
+        "points": 6
+      }
+    },
     "mixpanel": {
       "points": 6,
       "stories": 2,
@@ -559,6 +577,15 @@
         "id": "50528123",
         "title": "Releasing Personal Agent Protocol 1.0",
         "points": 3
+      }
+    },
+    "ahrefs": {
+      "points": 4,
+      "stories": 1,
+      "top": {
+        "id": "50871227",
+        "title": "How to Get Cited by ChatGPT (Based on Ahrefs Data)",
+        "points": 4
       }
     },
     "anyscale": {
@@ -651,30 +678,12 @@
         "points": 4
       }
     },
-    "ahrefs": {
-      "points": 3,
-      "stories": 1,
-      "top": {
-        "id": "50871227",
-        "title": "How to Get Cited by ChatGPT (Based on Ahrefs Data)",
-        "points": 3
-      }
-    },
     "daytona": {
       "points": 3,
       "stories": 2,
       "top": {
         "id": "50549673",
         "title": "One Reward, Three OSes: Building Cross-OS RL",
-        "points": 2
-      }
-    },
-    "modal": {
-      "points": 3,
-      "stories": 2,
-      "top": {
-        "id": "50850086",
-        "title": "Reprogramming Kernels for Rubin",
         "points": 2
       }
     },
@@ -932,52 +941,46 @@
     }
   },
   "previous": {
-    "updatedAt": "2026-12-11",
+    "updatedAt": "2026-12-13",
     "tools": {
       "claude": {
-        "points": 13346,
+        "points": 14518,
         "top": {
           "id": "50698797"
         }
       },
       "gemini": {
-        "points": 6227,
+        "points": 4709,
         "top": {
           "id": "50552424"
         }
       },
       "claude-code": {
-        "points": 2742,
+        "points": 2273,
         "top": {
           "id": "50676390"
         }
       },
-      "wiz": {
-        "points": 1898,
+      "deepseek-chat": {
+        "points": 1767,
         "top": {
-          "id": "50547374"
+          "id": "50836838"
         }
       },
       "openrouter": {
-        "points": 1581,
+        "points": 1588,
         "top": {
           "id": "50810899"
         }
       },
-      "google-antigravity": {
-        "points": 1490,
+      "wiz": {
+        "points": 1521,
         "top": {
-          "id": "50686688"
-        }
-      },
-      "deepseek-chat": {
-        "points": 1293,
-        "top": {
-          "id": "50751970"
+          "id": "50547374"
         }
       },
       "perplexity-ai": {
-        "points": 1134,
+        "points": 1128,
         "top": {
           "id": "50601525"
         }
@@ -988,6 +991,12 @@
           "id": "50499017"
         }
       },
+      "google-antigravity": {
+        "points": 979,
+        "top": {
+          "id": "50686688"
+        }
+      },
       "qwen": {
         "points": 887,
         "top": {
@@ -995,13 +1004,13 @@
         }
       },
       "chatgpt": {
-        "points": 751,
+        "points": 753,
         "top": {
           "id": "50736151"
         }
       },
       "kagi": {
-        "points": 740,
+        "points": 742,
         "top": {
           "id": "50615481"
         }
@@ -1019,21 +1028,15 @@
         }
       },
       "kimi": {
-        "points": 660,
+        "points": 672,
         "top": {
           "id": "50826435"
         }
       },
       "grok": {
-        "points": 611,
+        "points": 582,
         "top": {
           "id": "50670855"
-        }
-      },
-      "openai-codex": {
-        "points": 520,
-        "top": {
-          "id": "50463399"
         }
       },
       "cohere": {
@@ -1043,7 +1046,7 @@
         }
       },
       "hugging-face": {
-        "points": 395,
+        "points": 376,
         "top": {
           "id": "50676752"
         }
@@ -1061,7 +1064,7 @@
         }
       },
       "zed": {
-        "points": 295,
+        "points": 297,
         "top": {
           "id": "50827147"
         }
@@ -1070,6 +1073,12 @@
         "points": 192,
         "top": {
           "id": "50750293"
+        }
+      },
+      "cursor": {
+        "points": 162,
+        "top": {
+          "id": "50840629"
         }
       },
       "devin-cognition": {
@@ -1084,16 +1093,10 @@
           "id": "50540472"
         }
       },
-      "cursor": {
-        "points": 102,
-        "top": {
-          "id": "50703930"
-        }
-      },
       "google-ai-studio": {
-        "points": 88,
+        "points": 92,
         "top": {
-          "id": "50552067"
+          "id": "50858149"
         }
       },
       "character-ai": {
@@ -1106,6 +1109,12 @@
         "points": 71,
         "top": {
           "id": "50731995"
+        }
+      },
+      "openai-codex": {
+        "points": 62,
+        "top": {
+          "id": "50722618"
         }
       },
       "greptile": {
@@ -1174,16 +1183,16 @@
           "id": "50633882"
         }
       },
+      "midjourney": {
+        "points": 17,
+        "top": {
+          "id": "50633280"
+        }
+      },
       "crowdstrike-falcon": {
         "points": 16,
         "top": {
           "id": "50610097"
-        }
-      },
-      "midjourney": {
-        "points": 16,
-        "top": {
-          "id": "50633280"
         }
       },
       "pipedream": {
@@ -1196,6 +1205,12 @@
         "points": 13,
         "top": {
           "id": "50512233"
+        }
+      },
+      "pinecone": {
+        "points": 13,
+        "top": {
+          "id": "50706840"
         }
       },
       "emergent": {
@@ -1222,6 +1237,12 @@
           "id": "50791485"
         }
       },
+      "ramp": {
+        "points": 10,
+        "top": {
+          "id": "50723963"
+        }
+      },
       "supabase": {
         "points": 10,
         "top": {
@@ -1246,28 +1267,22 @@
           "id": "50622623"
         }
       },
-      "ramp": {
-        "points": 9,
-        "top": {
-          "id": "50723963"
-        }
-      },
-      "runway": {
-        "points": 9,
-        "top": {
-          "id": "50521011"
-        }
-      },
       "langfuse": {
         "points": 8,
         "top": {
           "id": "50572152"
         }
       },
-      "coderabbit": {
+      "runway": {
+        "points": 8,
+        "top": {
+          "id": "50521011"
+        }
+      },
+      "be-my-eyes": {
         "points": 7,
         "top": {
-          "id": "50472154"
+          "id": "50858727"
         }
       },
       "magi-1": {
@@ -1282,10 +1297,10 @@
           "id": "50659381"
         }
       },
-      "pinecone": {
+      "xbow": {
         "points": 7,
         "top": {
-          "id": "50706840"
+          "id": "50559957"
         }
       },
       "mixpanel": {
@@ -1294,22 +1309,10 @@
           "id": "50771226"
         }
       },
-      "nous-hermes": {
-        "points": 6,
-        "top": {
-          "id": "50472207"
-        }
-      },
       "sierra": {
         "points": 6,
         "top": {
           "id": "50528123"
-        }
-      },
-      "xbow": {
-        "points": 6,
-        "top": {
-          "id": "50559957"
         }
       },
       "anyscale": {
@@ -1318,10 +1321,10 @@
           "id": "50827603"
         }
       },
-      "elevenlabs": {
+      "coderabbit": {
         "points": 4,
         "top": {
-          "id": "50457165"
+          "id": "50552635"
         }
       },
       "firecrawl": {
@@ -1372,10 +1375,10 @@
           "id": "50712981"
         }
       },
-      "cloudflare-workers-ai": {
+      "ahrefs": {
         "points": 3,
         "top": {
-          "id": "50471737"
+          "id": "50871227"
         }
       },
       "daytona": {
@@ -1384,16 +1387,10 @@
           "id": "50549673"
         }
       },
-      "jules": {
+      "modal": {
         "points": 3,
         "top": {
-          "id": "50477257"
-        }
-      },
-      "litellm": {
-        "points": 3,
-        "top": {
-          "id": "50459250"
+          "id": "50850086"
         }
       },
       "photoroom": {
@@ -1406,6 +1403,12 @@
         "points": 3,
         "top": {
           "id": "50516016"
+        }
+      },
+      "check-point-infinity": {
+        "points": 2,
+        "top": {
+          "id": "50630661"
         }
       },
       "dia": {
@@ -1426,6 +1429,12 @@
           "id": "50823970"
         }
       },
+      "elevenlabs": {
+        "points": 2,
+        "top": {
+          "id": "50548362"
+        }
+      },
       "harvey": {
         "points": 2,
         "top": {
@@ -1438,22 +1447,10 @@
           "id": "50821104"
         }
       },
-      "lara-translate": {
-        "points": 2,
-        "top": {
-          "id": "50468762"
-        }
-      },
       "llamaindex": {
         "points": 2,
         "top": {
           "id": "50651970"
-        }
-      },
-      "n8n": {
-        "points": 2,
-        "top": {
-          "id": "50453875"
         }
       },
       "obsidian": {
@@ -1474,6 +1471,12 @@
           "id": "50594226"
         }
       },
+      "warp": {
+        "points": 2,
+        "top": {
+          "id": "50854230"
+        }
+      },
       "wispr-flow": {
         "points": 2,
         "top": {
@@ -1486,28 +1489,28 @@
           "id": "50653375"
         }
       },
+      "amp": {
+        "points": 1,
+        "top": {
+          "id": "50849614"
+        }
+      },
       "browserbase": {
         "points": 1,
         "top": {
           "id": "50552268"
         }
       },
-      "check-point-infinity": {
-        "points": 1,
-        "top": {
-          "id": "50630661"
-        }
-      },
-      "comfyui": {
-        "points": 1,
-        "top": {
-          "id": "50477506"
-        }
-      },
       "decagon": {
         "points": 1,
         "top": {
           "id": "50779276"
+        }
+      },
+      "fireworks-ai": {
+        "points": 1,
+        "top": {
+          "id": "50859598"
         }
       },
       "inworld-ai": {
@@ -1522,10 +1525,10 @@
           "id": "50712542"
         }
       },
-      "modal": {
+      "nous-hermes": {
         "points": 1,
         "top": {
-          "id": "50827685"
+          "id": "50711716"
         }
       },
       "open-webui": {
