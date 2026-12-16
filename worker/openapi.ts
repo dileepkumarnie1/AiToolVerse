@@ -207,6 +207,7 @@ export const openApiDocument = {
           logo: { type: 'boolean', const: true, description: `Present when ${SITE}/logos/{slug}.webp exists.` },
           trend: { type: 'integer', minimum: 0, description: 'Hacker News points in the last 30 days, when the tool was discussed.' },
           facets: ref('ToolFacets'),
+          openSource: { type: 'boolean', const: true, description: 'Present for open-source tools.' },
         },
       },
       ToolFacets: {
@@ -222,6 +223,17 @@ export const openApiDocument = {
             minItems: 3,
             maxItems: 3,
           },
+          prices: {
+            type: 'array',
+            description: 'Lowest per-person price in each currency and billing period, regional plans included: [amount in minor units, ISO 4217 currency, period]. Never converted.',
+            items: {
+              type: 'array',
+              prefixItems: [{ type: 'integer', minimum: 1 }, { type: 'string', pattern: '^[A-Z]{3}$' }, { type: 'string', enum: ['month', 'year'] }],
+              minItems: 3,
+              maxItems: 3,
+            },
+          },
+          checked: { type: 'string', format: 'date', description: 'When access, trial and prices were checked. The site treats them as current for 60 days.' },
           platforms: { type: 'array', items: platform },
           offline: { type: 'boolean', const: true },
           noAccount: { type: 'boolean', const: true, description: 'Usable without an account.' },

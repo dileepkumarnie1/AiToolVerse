@@ -40,6 +40,16 @@ export function facetsOf(tool: Pick<Tool, 'offer' | 'facts'>): ToolFacets | unde
     const [amount, period] = asBilled(low);
     facets.from = [amount, low.currency, period];
   }
+  // Every currency's lowest price per billing period, for budgets ("under ₹500"). Never converted.
+  const best = new Map<string, [number, string, 'month' | 'year']>();
+  for (const p of offer?.plans ?? []) {
+    if (p.amount <= 0 || p.unit !== 'person' || (p.period !== 'month' && p.period !== 'year')) continue;
+    const [amount, period] = asBilled(p) as [number, 'month' | 'year'];
+    const key = `${p.currency} ${period}`;
+    if (!best.has(key) || amount < best.get(key)![0]) best.set(key, [amount, p.currency, period]);
+  }
+  if (best.size) facets.prices = [...best.values()].sort((a, b) => a[1].localeCompare(b[1]) || a[2].localeCompare(b[2]));
+  if (facets.access || facets.trialDays || facets.prices) facets.checked = offer!.checkedAt;
   if (facts?.platforms && !facts.platforms.plans) facets.platforms = facts.platforms.value;
   if (facts?.offline?.value === 'yes' && !facts.offline.plans) facets.offline = true;
   if (facts?.accountRequired?.value === 'no' && !facts.accountRequired.plans) facets.noAccount = true;
