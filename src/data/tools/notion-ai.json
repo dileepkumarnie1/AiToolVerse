@@ -25,5 +25,51 @@
   "popularity": 93,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Plus (per seat)",
+        "amount": 1200,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Plus (per seat, annual)",
+        "amount": 1000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Business (per seat, AI included)",
+        "amount": 2400,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Business (per seat, annual, AI included)",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "Notion AI only as a limited trial on Free and Plus; full AI credits come with Business",
+    "source": "https://www.notion.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
