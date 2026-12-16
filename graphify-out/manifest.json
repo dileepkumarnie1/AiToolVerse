@@ -12,9 +12,9 @@
     "semantic_hash": "aee8a7097b4fc30267195685fabc7125"
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1797444583.556071,
-    "seen": 1797444710.6614573,
-    "ast_hash": "c116cf4ee03d312c99b920ea1a85dd9e",
+    "mtime": 1797445388.7752962,
+    "seen": 1797445463.794294,
+    "ast_hash": "77ca727ad6bc1b8644c159326d56b5ef",
     "semantic_hash": ""
   },
   ".github/workflows/deploy-firestore-rules.yml": {
@@ -96,9 +96,9 @@
     "semantic_hash": "9cfd44d4aeb4b24cd709af3e42a6fc12"
   },
   "package.json": {
-    "mtime": 1797444580.5470736,
-    "seen": 1797444710.6614752,
-    "ast_hash": "d0ceb8a0ec60bec321ab0fed3c4adfff",
+    "mtime": 1797445388.7727652,
+    "seen": 1797445463.79431,
+    "ast_hash": "c880dc66d836e87ea5b722d39f32c04d",
     "semantic_hash": ""
   },
   "playwright.config.ts": {
@@ -1077,6 +1077,24 @@
     "mtime": 1797444695.368037,
     "seen": 1797444710.6615913,
     "ast_hash": "7f0d5f1fcb58748bee9115bdaf4e5758",
+    "semantic_hash": ""
+  },
+  "scripts/costs-test.mjs": {
+    "mtime": 1797445381.9664893,
+    "seen": 1797445463.7943249,
+    "ast_hash": "ee839af47d8043edee4e528d8eb9c333",
+    "semantic_hash": ""
+  },
+  "src/lib/costs.ts": {
+    "mtime": 1797445292.2852552,
+    "seen": 1797445463.7943902,
+    "ast_hash": "276447c3c97a187536560fd87942571d",
+    "semantic_hash": ""
+  },
+  "src/lib/workflow.ts": {
+    "mtime": 1797445381.9661665,
+    "seen": 1797445463.794415,
+    "ast_hash": "3e33c96109a678e6dd02a58edcdad11b",
     "semantic_hash": ""
   },
   "package-lock.json": {
