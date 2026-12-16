@@ -48,7 +48,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U01 | Original mobile-first homepage | - | shipped | [#117](https://github.com/dileepkumarnie1/AiToolVerse/pull/117) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49164383979) |
 | D01 | Evidence, price and access contract | - | shipped | [#124](https://github.com/dileepkumarnie1/AiToolVerse/pull/124) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49269211555) |
 | U02 | Shared shell and design system | U01 | shipped | [#118](https://github.com/dileepkumarnie1/AiToolVerse/pull/118) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49171908527) |
-| D02 | Verified pilot and change history | D01 | review | Steps 1–3 for the 7 pilot tools (#126). Step 4 shipped (#132): 60-day rule (H05). Headline batch 1 shipped (#133): GitHub Copilot, Ideogram, HeyGen. Batch 2 `feat/d02-headline-batch-2`: ElevenLabs, Murf, Zapier, n8n, Suno, Udio (pricing corrected to freemium), Runway, Pika. Cursor, Midjourney, Synthesia stay in the manual list |
+| D02 | Verified pilot and change history | D01 | review | Steps 1–3 for the 7 pilot tools (#126). Step 4 shipped (#132): 60-day rule (H05). Headline batch 1 shipped (#133): GitHub Copilot, Ideogram, HeyGen. Batch 2 shipped (#134): ElevenLabs, Murf, Zapier, n8n, Suno, Udio (pricing corrected to freemium), Runway, Pika. Cursor, Midjourney, Synthesia stay in the manual list |
 | D03 | Intent search and URL state | D01 | shipped | #130 · pure helpers and 45 query tests (`npm run test:search`); wiring into pages is U03 |
 | D04 | Shortlist and history state | - | shipped | #131 · pure list rules and one shared store (`npm run test:shortlist`, 19 tests); sign-in/out hooks in `userData.ts`; wiring is U03/U04 |
 | U03 | Search, filters and discovery | U02, D02, D03, D04 | pending | Connect shared search |
@@ -77,6 +77,9 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | H04 | Worker on page routes | - | shipped | **A — Worker negotiation**, owner decision 2026-12-13 |
 | D14 | Health corrections from the 14 Dec 2026 check | - | pending | Push the ready review below through the health flow; owner approves by comment |
 | D13 | Markdown negotiation and Markdown 404s | H04 | shipped | [#121](https://github.com/dileepkumarnie1/AiToolVerse/pull/121) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49252047221) |
+| D15 | Browser toolbox logic (files never leave the device) | - | pending | Owner backlog 2026-12-16, from the nextool.ai comparison |
+| U14 | Browser toolbox pages | D15, U02 | pending | Astra; owner backlog 2026-12-16 |
+| U15 | "Suggest a correction" on tool pages | U02 | pending | Astra; small; prefilled `/suggest/`, no new data store |
 
 ### Handoff that survives a token limit
 
@@ -422,6 +425,31 @@ The weekly check (`data/health-flagged.json`, `checkedAt` 2026-12-14) flagged no
   ]
 }
 ```
+
+### Owner backlog added 2026-12-16 — ideas from nextool.ai
+
+The owner compared https://nextool.ai/ (an AI directory with free browser utilities). Read on 2026-12-16 as text, 5 pages. **Worth borrowing:** free utilities that bring people back weekly, a task-first homepage, saved stacks, a weekly digest. **Do not copy:** paid "Featured" slots without a clear label, generic FAQs, prices with no source or date, SEO link farms, utilities that don't say where files go. Already planned elsewhere: task-first homepage (U12), saved stacks (D07/U08), weekly digest (D09/U10 after H02). New tickets below.
+
+### D15 — Browser toolbox logic (files never leave the device)
+
+Pure, tested logic in `src/lib/toolbox/` for a first set of utilities: **PDF merge, split, reorder; image compress and resize (JPEG/PNG/WebP); QR code (PNG/SVG); word and character count; JSON format and validate.** Leave Word-to-PDF and video out of the first set.
+
+1. **No upload, ever.** Every file is read with `File`/`ArrayBuffer` and processed in the browser, in a Web Worker for anything heavy. No `fetch` of user data, no analytics on file names or contents, nothing stored. This is the promise the pages will make, so a test must prove no network request happens during processing.
+2. **Libraries bundled locally** (for example `pdf-lib`, a small QR encoder); check licences (MIT/Apache) and size. No CDN, no third-party origin. If a Web Worker needs a CSP change (`worker-src 'self' blob:`), make it deliberately in `astro.config.mjs` and say so in the PR.
+3. **Guard rails:** check file type by content (magic bytes), not by name; size caps per tool (for example 50 MB per file, 20 files) with a plain error; refuse encrypted PDFs with a clear message; no `eval`, no HTML from file contents; strip image metadata (EXIF, GPS) by default on compress.
+4. Tests (`npm run test:toolbox`, in CI) on synthetic fixtures: page order, page counts, corrupt and oversized input, a PNG named `.pdf`, a QR that decodes back to its input, JSON errors with line numbers.
+
+**Check:** tests pass; the bundle for each tool page is reported in the PR; a run with the network blocked still works.
+
+### U14 — Browser toolbox pages (Astra)
+
+`/toolbox/` index and one page per tool, using D15. Mobile-first drag-and-drop and file picker, page or file reorder, progress, download, clear "Start over". Each page says plainly: **"Your files stay on your device. Nothing is uploaded."** State limits up front. No sign-in, no watermark, no ads. Link each utility to related AI tools and pipelines (for example PDF tools → AI PDF readers). Must work offline after load and degrade with a short message without JavaScript. Add the pages to `tests/visual/pages.ts`, the sitemap, `/llms.txt` and the Markdown versions.
+
+**Check:** phone and desktop, dark and light, keyboard-only use, a 40 MB PDF on a phone, network blocked during processing.
+
+### U15 — "Suggest a correction" on tool pages (Astra, small)
+
+A quiet link on every tool page: "Something wrong? Suggest a correction", opening `/suggest/` with the tool slug prefilled. Reuse the existing create-only, rate-limited suggestion flow in `firestore.rules`; no new collection. Maker verification stays in D11/U11.
 
 ### H03 / D11 / U11 — Deferred experiments, not launch requirements
 
