@@ -24,5 +24,30 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Pro (annual)",
+        "amount": 7500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      },
+      {
+        "name": "Team (annual)",
+        "amount": 45000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "Public projects; 40K hosted words, 1 private project",
+    "source": "https://crowdin.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

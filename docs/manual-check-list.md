@@ -342,3 +342,12 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | 3Commas, Amplemarket | Free plan | No free plan is shown as text, so access stays unknown. |
 | Amplemarket | Trial | A free trial is offered, but its length is not shown. |
 | Google Antigravity | Prices | Team and Enterprise are "starting at" prices. |
+| Cassette AI, Chatterbox TTS, DoNotPay, Dreamina | Prices | The pricing page returns 404. |
+| Clipchamp, Clipdrop, Coda AI, CrewAI, Deep Lake, Docyt, Dune, ChainGPT | Prices | No prices as text without a browser. |
+| Buffer | Prices | Priced per channel; the monthly price is not shown as text. |
+| Dust | Prices | The page does not say whether the euro prices are monthly or yearly. |
+| Daytona, BasedLabs | Prices | Usage-based or credit packs; not recorded as plans. |
+| Clerk.io | Prices | Priced by store revenue band. |
+| Docusign, Botkeeper, Decorilla | Free plan | No free plan is shown as text, so access stays unknown. |
+| Docusign, Cradl AI, Crowdin, Dify | Monthly prices | Only yearly-billed prices are recorded. |
+| Decorilla | Prices | One-time prices per room; a $120 discount is left out. |
