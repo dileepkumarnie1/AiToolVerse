@@ -316,3 +316,11 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Kagi | Trial | A trial of 100 searches is shown without a length, so access stays unknown. |
 | Clearscope | Trial | Clearscope shows a 14-day trial; not recorded because it is listed as paid. |
 | Cal.com, Botpress, Firecrawl, Landbot, Fillout | Monthly prices | Only yearly-billed prices are recorded. |
+| Todoist | Pricing page | The pricing page sent no response. |
+| Lucidchart, Podcastle, Recraft, Relume | Pricing page | The pages show no prices as text without a browser. |
+| Litmaps, Mixpanel, Notta, Pictory, Pipedream, Read AI, SocialBee, Sudowrite | Prices | Discounts, regional prices or unclear plan names; not recorded. |
+| MagicSlides, Photoroom, Pixlr, Shortwave, Slite, Tally, Tella | Free plan | No free plan is shown as text, so access stays unknown. |
+| Sembly AI | Free plan | The catalog says a free plan is available, but the pricing page shows only paid plans with a 7-day trial. Access stays unknown; owner to check. |
+| Riverside | Free plan | The catalog mentions a free plan with watermarks; the page shows only paid plans with a 14-day trial. Access stays unknown. |
+| Sunsama | Trial | 14-day trial, no card; not recorded because it is listed as paid. |
+| Lumen5, Miro, Photoroom, Slab, Slite, Taskade, Tella | Monthly prices | Only yearly-billed prices are recorded. |

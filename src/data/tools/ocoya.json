@@ -23,5 +23,38 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "trial",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter",
+        "amount": 2900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Team",
+        "amount": 7900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Agency",
+        "amount": 19900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "trial": {
+      "days": 7,
+      "cardRequired": true
+    },
+    "source": "https://www.ocoya.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
