@@ -49,8 +49,8 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D01 | Evidence, price and access contract | - | shipped | [#124](https://github.com/dileepkumarnie1/AiToolVerse/pull/124) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49269211555) |
 | U02 | Shared shell and design system | U01 | shipped | [#118](https://github.com/dileepkumarnie1/AiToolVerse/pull/118) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49171908527) |
 | D02 | Verified pilot and change history | D01 | review | `feat/d02-pilot` · steps 1–3 done for the 7 pilot tools; step 4 waits for H05. Next batch: headline comparisons |
-| D03 | Intent search and URL state | D01 | review | `feat/d03-intent-search` · pure helpers and 45 query tests (`npm run test:search`); nothing wired into pages yet, that is U03 |
-| D04 | Shortlist and history state | - | pending | Define slug-list operations |
+| D03 | Intent search and URL state | D01 | shipped | #130 · pure helpers and 45 query tests (`npm run test:search`); wiring into pages is U03 |
+| D04 | Shortlist and history state | - | review | `feat/d04-shortlist` · pure list rules and one shared store (`npm run test:shortlist`, 19 tests); sign-in/out hooks in `userData.ts`; nothing visible yet, that is U03/U04 |
 | U03 | Search, filters and discovery | U02, D02, D03, D04 | pending | Connect shared search |
 | U04 | Tool cards and comparison tray | U03, D04 | pending | Add selection actions |
 | U05 | Tool pages, sources and alternatives | U04, D02 | pending | Put decision facts first |

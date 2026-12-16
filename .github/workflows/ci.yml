@@ -23,6 +23,7 @@ jobs:
       - run: npm run validate
       - run: npm run test:catalog
       - run: npm run test:search
+      - run: npm run test:shortlist
       - run: npm run test:agent-check
       - run: npx astro check
       - run: npx astro build
