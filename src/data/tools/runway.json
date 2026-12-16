@@ -18,6 +18,46 @@
     "video-editing"
   ],
   "pricing": "freemium",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Standard (annual)",
+        "amount": 1200,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Pro (annual)",
+        "amount": 2800,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Max (annual)",
+        "amount": 7600,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "125 one-time credits; a selection of models; 5GB storage",
+    "source": "https://runway.com/pricing",
+    "checkedAt": "2026-12-16"
+  },
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 93,

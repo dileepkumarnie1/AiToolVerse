@@ -20,6 +20,38 @@
     "developer-api"
   ],
   "pricing": "freemium",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter (cloud, annual)",
+        "amount": 2000,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      },
+      {
+        "name": "Pro (cloud, annual)",
+        "amount": 5000,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      },
+      {
+        "name": "Business (self-hosted, annual)",
+        "amount": 66700,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://n8n.io/pricing/",
+    "checkedAt": "2026-12-16"
+  },
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 50,
