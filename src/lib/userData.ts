@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { getFirebase, getFirebaseAuth, isFirebaseConfigured } from './firebase';
 import { isValidProfile } from './match';
+import { adoptGuestShortlist, clearShortlistScope } from './shortlistStore';
 import type { Profile } from './types';
 
 // Where things are kept:
@@ -83,8 +84,11 @@ export const cachedUserData = (uid: string): UserData | null => {
   return data ? { ...data, progress: data.progress ?? [] } : null;
 };
 const writeCache = (uid: string, data: UserData) => writeLocal(CACHE_PREFIX + uid, data);
-/** Removes this browser's copy of an account's data (on sign-out and account deletion). */
-export const clearAccountCache = (uid: string) => removeLocal(CACHE_PREFIX + uid);
+/** Removes this browser's copy of an account's data (on sign-out and account deletion), Compare tray and history included. */
+export const clearAccountCache = (uid: string) => {
+  removeLocal(CACHE_PREFIX + uid);
+  clearShortlistScope(uid);
+};
 
 /** The signed-in person, once Firebase has restored any saved session. */
 const signedInUser = async () => {
@@ -205,6 +209,7 @@ export const toggleSavedTool = async (slug: string) => {
 export const syncLocalToAccount = async () => {
   const d = await userDoc();
   if (!d) return;
+  adoptGuestShortlist(d.user.uid);
   const profile = readLocal(GUEST_PROFILE_KEY, isValidProfile);
   const saved = readLocal(GUEST_SAVED_KEY, isSlugList) ?? [];
   const progress = readLocal(GUEST_PROGRESS_KEY, isProgressList) ?? [];
@@ -223,6 +228,7 @@ export const syncLocalToAccount = async () => {
 /** Deletes the account document, the sign-in account and local data. */
 export const deleteMyData = async () => {
   removeLocal(GUEST_PROFILE_KEY, GUEST_SAVED_KEY, GUEST_PROGRESS_KEY, LEGACY_PROFILE_KEY, LEGACY_SAVED_KEY);
+  clearShortlistScope(null);
   const d = await userDoc();
   if (d) {
     clearAccountCache(d.user.uid);
