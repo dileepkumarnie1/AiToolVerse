@@ -167,7 +167,17 @@ export interface HtmlFacts {
   captcha: string[];
   webmcp: boolean;
   navLinks: { text: string; url: string }[];
+  /** A docs. or developer(s). host of the same site that the menu links to. */
+  docsHost?: string;
   platform?: string;
+}
+
+/** docs.example.com for a page on example.com or www.example.com; nothing for other sites. */
+export function docsHostOf(target: URL, pageUrl: URL): string | undefined {
+  if (target.protocol !== 'https:' || target.hostname === pageUrl.hostname) return undefined;
+  const base = pageUrl.hostname.replace(/^www\./, '');
+  const m = /^(docs|developers?|dev|api-docs)\.(.+)$/.exec(target.hostname);
+  return m && m[2] === base ? target.hostname : undefined;
 }
 
 const CAPTCHA_MARKERS: [RegExp, string][] = [
@@ -235,7 +245,12 @@ export function htmlFacts(html: string, pageUrl: URL): HtmlFacts {
     if (plainText(inner)) return true;
     return tags(inner, 'img').some((img) => parseAttrs(img).alt?.trim()) || /aria-label="[^"]+"/i.test(inner);
   };
-  const controls = [...blocks(withoutCode, 'button'), ...blocks(withoutCode, 'a').filter((b) => 'href' in parseAttrs(b.open))];
+  // Controls hidden from people and agents (aria-hidden="true" or hidden) need no name.
+  const shown = (b: { open: string }) => {
+    const a = parseAttrs(b.open);
+    return a['aria-hidden']?.trim().toLowerCase() !== 'true' && !('hidden' in a);
+  };
+  const controls = [...blocks(withoutCode, 'button'), ...blocks(withoutCode, 'a').filter((b) => 'href' in parseAttrs(b.open))].filter(shown);
   const unnamedControls = controls.filter((c) => !named(c.open, c.inner)).length;
 
   const labelFor = new Set(tags(withoutCode, 'label').map((l) => parseAttrs(l).for).filter(Boolean));
@@ -248,12 +263,14 @@ export function htmlFacts(html: string, pageUrl: URL): HtmlFacts {
   const linkSource = navHtml.trim() ? navHtml : withoutCode;
   const navLinks: { text: string; url: string }[] = [];
   const seen = new Set<string>();
+  let docsHost: string | undefined;
   for (const a of blocks(linkSource, 'a')) {
     const href = parseAttrs(a.open).href;
     const label = plainText(a.inner) || parseAttrs(a.open)['aria-label'] || '';
     if (!href || label.length < 2 || label.length > 60) continue;
     try {
       const target = new URL(href, pageUrl);
+      docsHost ??= docsHostOf(target, pageUrl);
       if (target.hostname !== pageUrl.hostname || !/^https?:$/.test(target.protocol)) continue;
       target.hash = '';
       if (seen.has(target.href)) continue;
@@ -286,6 +303,7 @@ export function htmlFacts(html: string, pageUrl: URL): HtmlFacts {
     captcha: captchaWidgets(html),
     webmcp: /<form\b[^>]*\btoolname\s*=/i.test(html) || /modelContext\s*\.\s*registerTool/.test(html),
     navLinks,
+    docsHost,
     platform: PLATFORMS.find(([re]) => re.test(html))?.[1],
   };
 }
@@ -364,7 +382,9 @@ export interface RawScan {
 
 const ok = (f?: Fetched) => !!f && f.status >= 200 && f.status < 300;
 const isHtml = (f: Fetched) => /text\/html/i.test(f.headers['content-type'] ?? '') || /^\s*<(!doctype|html)/i.test(f.body);
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const plural = (n: number, word: string, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
+/** "has" for one, "have" for more: "1 of 4 images has no alt", "3 of 4 images have no alt". */
+const has = (n: number) => (n === 1 ? 'has' : 'have');
 
 export function isChallenge(f: Fetched): boolean {
   if (f.headers['cf-mitigated'] === 'challenge') return true;
@@ -376,6 +396,10 @@ export function buildReport(raw: RawScan): ScanReport {
   const checks: CheckResult[] = [];
   const add = (section: Section, id: string, status: Status, title: string, detail: string, weight = 2) =>
     checks.push({ id, section, status, title, detail, weight: status === 'info' ? 0 : weight });
+  // New standards most sites don't use yet: credit when present, no points lost when missing.
+  // A missing one stays a "warn" with weight 0, so its fix is still shown but the score is not pulled down.
+  const emerging = (section: Section, id: string, found: boolean, title: string, detail: string, weight: number) =>
+    checks.push({ id, section, status: found ? 'pass' : 'warn', title, detail, weight: found ? weight : 0, emerging: true });
 
   const robots = ok(raw.robots) && !isHtml(raw.robots) ? parseRobots(raw.robots.body) : undefined;
   const page = raw.page;
@@ -416,8 +440,8 @@ export function buildReport(raw: RawScan): ScanReport {
   else if (textFile(raw.llms)) add('readable', 'llms-txt', 'warn', 'llms.txt does not start with a title', 'The file exists but should start with "# Your site name".', 3);
   else add('readable', 'llms-txt', 'fail', 'No llms.txt', 'Agents get no short guide to your site. We drafted one for you below.', 3);
 
-  if (textFile(raw.llmsFull)) add('readable', 'llms-full', 'pass', 'llms-full.txt found', 'Agents can read your main content in one file.', 1);
-  else add('readable', 'llms-full', 'warn', 'No llms-full.txt', 'Optional: one text file with your main content saves agents many page visits.', 1);
+  const full = textFile(raw.llmsFull);
+  emerging('readable', 'llms-full', full, full ? 'llms-full.txt found' : 'No llms-full.txt (emerging)', full ? 'Agents can read your main content in one file.' : 'Emerging, not scored: one text file with your main content saves agents many page visits.', 1);
 
   const sitemapOk = ok(raw.sitemap) && /<(urlset|sitemapindex)\b/i.test(raw.sitemap?.body ?? '');
   if (sitemapOk) add('readable', 'sitemap', 'pass', 'Sitemap found', `Agents can find your pages${robots?.sitemaps.length ? ', and robots.txt points to it' : ''}.`, 2);
@@ -449,29 +473,48 @@ export function buildReport(raw: RawScan): ScanReport {
     else add('readable', 'markdown', 'warn', 'No Markdown version', 'Agents read Markdown faster and more cheaply than HTML.', 2);
 
     const missing = facts.imagesWithoutAlt;
-    if (!facts.images || missing / facts.images <= 0.1) add('readable', 'img-alt', 'pass', 'Images are described', facts.images ? `${facts.images - missing} of ${plural(facts.images, 'image')} have alt text.` : 'No images on the page.', 1);
-    else add('readable', 'img-alt', 'warn', 'Images without descriptions', `${missing} of ${plural(facts.images, 'image')} have no alt attribute.`, 1);
+    if (!facts.images || missing / facts.images <= 0.1) add('readable', 'img-alt', 'pass', 'Images are described', facts.images ? `${facts.images - missing} of ${plural(facts.images, 'image')} ${has(facts.images - missing)} alt text.` : 'No images on the page.', 1);
+    else add('readable', 'img-alt', 'warn', 'Images without descriptions', `${missing} of ${plural(facts.images, 'image')} ${has(missing)} no alt attribute.`, 1);
 
     if (!facts.unnamedControls) add('readable', 'named-controls', 'pass', 'Buttons and links have names', 'Agents can tell what each one does.', 2);
-    else add('readable', 'named-controls', 'warn', 'Unnamed buttons or links', `${plural(facts.unnamedControls, 'button or link')} have no text or label. Agents cannot tell what they do.`, 2);
+    else add('readable', 'named-controls', 'warn', 'Unnamed buttons or links', `${plural(facts.unnamedControls, 'button or link', 'buttons or links')} ${has(facts.unnamedControls)} no text or label. Agents cannot tell what ${facts.unnamedControls === 1 ? 'it does' : 'they do'}.`, 2);
   }
 
   // Usable
   const linkHeader = page?.headers.link ?? '';
   const apiLinked = /rel="?(api-catalog|service-desc|describedby)/i.test(linkHeader);
-  if ((ok(raw.apiCatalog) && /linkset|"href"/i.test(raw.apiCatalog.body) && !isHtml(raw.apiCatalog)) || apiLinked)
-    add('usable', 'api-catalog', 'pass', 'Machine-readable entry points', apiLinked ? 'Your responses link agents to your guide or API.' : 'An API catalog is published at /.well-known/api-catalog.', 1);
-  else add('usable', 'api-catalog', 'warn', 'No API catalog or Link header', 'Agents get no pointer to your data or API from your responses.', 1);
+  const catalog = (ok(raw.apiCatalog) && /linkset|"href"/i.test(raw.apiCatalog.body) && !isHtml(raw.apiCatalog)) || apiLinked;
+  emerging(
+    'usable',
+    'api-catalog',
+    catalog,
+    catalog ? 'Machine-readable entry points' : 'No API catalog or Link header (emerging)',
+    catalog ? (apiLinked ? 'Your responses link agents to your guide or API.' : 'An API catalog is published at /.well-known/api-catalog.') : 'Emerging, not scored: your responses give agents no pointer to your data or API.',
+    1,
+  );
 
   if (facts) {
     const inScript = !facts.webmcp && !!raw.scripts?.some((f) => ok(f) && scriptHasWebmcp(f.body));
-    if (facts.webmcp || inScript)
-      add('usable', 'webmcp', 'pass', 'WebMCP tools found', inScript ? "Your page's own script offers actions that browser agents can call directly." : 'The page offers actions that browser agents can call directly.', 2);
-    else add('usable', 'webmcp', 'warn', 'No WebMCP tools found', 'Browser agents must click through your pages. WebMCP lets you offer actions directly.', 2);
+    const found = facts.webmcp || inScript;
+    emerging(
+      'usable',
+      'webmcp',
+      found,
+      found ? 'WebMCP tools found' : 'No WebMCP tools (emerging)',
+      found
+        ? inScript
+          ? "Your page's own script offers actions that browser agents can call directly."
+          : 'The page offers actions that browser agents can call directly.'
+        : 'Emerging, not scored: browser agents must click through your pages. WebMCP lets you offer actions directly.',
+      2,
+    );
+
+    if (facts.docsHost)
+      add('readable', 'docs-host', 'info', `Docs on ${facts.docsHost}`, `Your menu links to ${facts.docsHost}. Agents often read docs there, so check ${facts.docsHost} too.`);
 
     if (!facts.fields) add('usable', 'labelled-fields', 'pass', 'No form fields to label', 'This page has no form fields.', 1);
-    else if (!facts.unlabelledFields) add('usable', 'labelled-fields', 'pass', 'Form fields are labelled', `All ${plural(facts.fields, 'field')} have a label.`, 2);
-    else add('usable', 'labelled-fields', 'warn', 'Form fields without labels', `${facts.unlabelledFields} of ${plural(facts.fields, 'field')} have no label, so agents must guess what to type.`, 2);
+    else if (!facts.unlabelledFields) add('usable', 'labelled-fields', 'pass', 'Form fields are labelled', facts.fields === 1 ? 'The form field has a label.' : `All ${plural(facts.fields, 'field')} have a label.`, 2);
+    else add('usable', 'labelled-fields', 'warn', 'Form fields without labels', `${facts.unlabelledFields} of ${plural(facts.fields, 'field')} ${has(facts.unlabelledFields)} no label, so agents must guess what to type.`, 2);
 
     if (facts.passwordField || facts.oneTimeCodeField)
       add('usable', 'login', 'info', facts.oneTimeCodeField ? 'Sign-in with a one-time code' : 'Sign-in form on the page', 'Agents should never be given passwords or one-time codes. See the fix for a safe way to let people approve an agent.');
@@ -495,7 +538,7 @@ export function buildReport(raw: RawScan): ScanReport {
     add('security', 'permissions', h['permissions-policy'] ? 'pass' : 'warn', 'Permissions-Policy', h['permissions-policy'] ? 'Set.' : 'Not set: browser features such as camera are not limited.');
     const cookies = page?.setCookies ?? [];
     const weak = cookies.filter((c) => !/;\s*secure/i.test(c) || !/;\s*samesite=/i.test(c));
-    add('security', 'cookies', !cookies.length || !weak.length ? 'pass' : 'warn', 'Cookie flags', !cookies.length ? 'No cookies set on this page.' : weak.length ? `${weak.length} of ${plural(cookies.length, 'cookie')} lack Secure or SameSite.` : `All ${plural(cookies.length, 'cookie')} have Secure and SameSite.`);
+    add('security', 'cookies', !cookies.length || !weak.length ? 'pass' : 'warn', 'Cookie flags', !cookies.length ? 'No cookies set on this page.' : weak.length ? `${weak.length} of ${plural(cookies.length, 'cookie')} ${weak.length === 1 ? 'lacks' : 'lack'} Secure or SameSite.` : cookies.length === 1 ? 'The cookie has Secure and SameSite.' : `All ${plural(cookies.length, 'cookie')} have Secure and SameSite.`);
     const sec = ok(raw.securityTxt) && /^contact:/im.test(raw.securityTxt.body);
     add('security', 'security-txt', sec ? 'pass' : 'warn', 'security.txt', sec ? 'Researchers know how to report a problem.' : 'No /.well-known/security.txt telling researchers how to report a problem.');
     const leak = [h.server, h['x-powered-by']].filter((v): v is string => !!v && /\d+\.\d+/.test(v));
@@ -522,6 +565,7 @@ export function buildReport(raw: RawScan): ScanReport {
     blockedAgents: blocked.map((a) => a.label),
     platform: facts?.platform,
     hosting: page && ok(page) ? hostingFrom(page.headers) : undefined, // a block page's headers say who blocked, not who hosts
+    docsHost: facts?.docsHost,
   };
 
   // When the page itself could not be read, the score rests on a few site files only: say so.

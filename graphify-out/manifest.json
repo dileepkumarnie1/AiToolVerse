@@ -108,9 +108,9 @@
     "semantic_hash": "196c0f3190d2e0d44adb303245dfb944"
   },
   "scripts/agent-check-test.mjs": {
-    "mtime": 1797397992.7025282,
-    "seen": 1797398898.5308242,
-    "ast_hash": "7ae180ecea7ce024cf4f9e6879071d15",
+    "mtime": 1797405530.9266748,
+    "seen": 1797405614.642784,
+    "ast_hash": "c37f02abeacaadd945707e1999aebe90",
     "semantic_hash": ""
   },
   "scripts/apply-copy.mjs": {
@@ -480,10 +480,10 @@
     "semantic_hash": ""
   },
   "src/lib/agentFixes.ts": {
-    "mtime": 1797088174.3459396,
-    "seen": 1797398898.5308871,
-    "ast_hash": "ac7791e96bf7cf58f725e6d39799de5f",
-    "semantic_hash": "ac7791e96bf7cf58f725e6d39799de5f"
+    "mtime": 1797405456.7059524,
+    "seen": 1797405614.642882,
+    "ast_hash": "0940dc8e971db8b6b02f933ca4a416e6",
+    "semantic_hash": ""
   },
   "src/lib/auth.ts": {
     "mtime": 1797049023.988846,
@@ -864,9 +864,9 @@
     "semantic_hash": "81b83f51c850fa35d7205a5a24ac560a"
   },
   "worker/analyze.ts": {
-    "mtime": 1797397992.7065282,
-    "seen": 1797398898.5309548,
-    "ast_hash": "b53c9c73b435ad5486f687bec50602b6",
+    "mtime": 1797405448.840508,
+    "seen": 1797405614.642998,
+    "ast_hash": "8e5659c90028fd78397ff5bcacb7c8a6",
     "semantic_hash": ""
   },
   "worker/index.ts": {
@@ -882,9 +882,9 @@
     "semantic_hash": "bdd3a4d937ed59319142b56c27e26d4b"
   },
   "worker/types.ts": {
-    "mtime": 1797395222.5416362,
-    "seen": 1797398898.5309615,
-    "ast_hash": "c0ca2934e0e01e9cb18be97542baf417",
+    "mtime": 1797405448.8112795,
+    "seen": 1797405614.643008,
+    "ast_hash": "b836b1bc69a2178422a96f4056fbd754",
     "semantic_hash": ""
   },
   "src/components/HomeSky.astro": {
@@ -930,9 +930,9 @@
     "semantic_hash": ""
   },
   "worker/openapi.ts": {
-    "mtime": 1797398839.7532778,
-    "seen": 1797398898.5309587,
-    "ast_hash": "c562d3f2a019e54dc291e23a978a646a",
+    "mtime": 1797405456.7056253,
+    "seen": 1797405614.643004,
+    "ast_hash": "f9ff634f50d734cbaaa7664886f90519",
     "semantic_hash": ""
   },
   "src/pages/index.md.ts": {

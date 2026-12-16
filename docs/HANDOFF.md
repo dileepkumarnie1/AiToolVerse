@@ -71,7 +71,7 @@ Kept or skipped tools aren't flagged as gone or moved again for 8 weeks (`data/h
 3. **Growth plan:** `docs/research/Features for repeat visits and revenue.md`. Cloudflare Web Analytics is live (12 Dec 2026); start with step one of Save & watch.
 4. **Earlier work still open:** richer copy for the most-visited tool pages, and Microsoft sign-in.
 5. **Later:** one-tap approve and reject links in the emails (a Cloudflare endpoint with signed links and a confirm page). Moving both agents to the API once there's revenue.
-6. **Home page redesign, "Spotlight" direction** (recorded 12 Dec 2026; not started).
+6. **Home page redesign, "Spotlight" direction** (recorded 12 Dec 2026; parts 1–5 shipped, part 6 data shipped, its button is for the UI lane). Part 1 shipped in #129; parts 2–6 in `fix/agent-check-audit`.
    - Mockup (private to the owner): https://claude.ai/artifact/7PAuBBiZP3vRnV2xFvFtp9, artboard "1 Spotlight · Home (chosen)".
    - Scope: the home page only (`src/pages/index.astro`). Tool pages and every other page stay as they are.
    - Keep: Astro, Tailwind, the Funnel fonts, the Dusk palette, the CSP rules (no inline style attributes, no new inline scripts, local fonts and logos), the sunlit-water background (`backgrounds.css`, `water.ts`) and the "Follow a proven path" row.
@@ -85,9 +85,9 @@ Kept or skipped tools aren't flagged as gone or moved again for 8 weeks (`data/h
    1. **Hosting is wrong for every site (most important).** Every report says "Served by Cloudflare" (Stripe, Wikipedia, GitHub, Apple), because the checker runs on Cloudflare and Cloudflare adds `cf-ray` to every fetched page. `hostingFrom()` in `worker/analyze.ts` must trust only `server: cloudflare`, not `cf-ray`. This also stops Cloudflare-only fixes (`_headers`, "Cloudflare Pro") showing on other hosts.
    2. **Cleaner draft llms.txt:** leave legal, privacy, terms, cookie and policy pages out of "More pages" (`src/lib/agentFixes.ts`); prefer product, pricing and docs pages. Stripe's 20 were all `/legal/...`.
    3. **Plurals:** "30 button or links" should read "30 buttons or links"; check the other counts too.
-   4. **Emerging checks:** label WebMCP, API catalog and llms-full.txt "Emerging"; give credit when present, take no points when missing, so marketing pages are not pulled down to ~50–63 on "Use".
+   4. **Emerging checks:** label WebMCP, API catalog and llms-full.txt "Emerging"; give credit when present, take no points when missing (*done:* `emerging: true`, weight 0 when missing, so the fix steps still show), so marketing pages are not pulled down to ~50–63 on "Use".
    5. **Hidden controls:** skip buttons and links marked `aria-hidden="true"` in the unnamed-controls count (Stripe's 30 were real, so its count stays).
-   6. **Docs subdomain tip:** when llms.txt or the menu points to a `docs.` subdomain, show "Check docs.example.com too" as a one-click re-check. Do not scan other hosts automatically.
+   6. **Docs subdomain tip:** when llms.txt or the menu points to a `docs.` subdomain, show "Check docs.example.com too" as a one-click re-check. Do not scan other hosts automatically. *Done in the data:* the report has `site.docsHost` and a `docs-host` info check ("Check X too"); the one-click re-check button is left for the UI lane (Astra).
 8. **Member value: a helpful newsletter and personal insights for subscribed and signed-in users** (recorded 12 Dec 2026; planning only, not started). The owner wants it neat, useful and never pushy.
    - Goal: show signed-in and subscribed people how aitoolverse helps them, using what they already chose (saved tools, assessment toolkit, pipeline progress), not marketing.
    - Ideas to plan: an opt-in email only when something they follow changes (price, free plan, status, a replacement), plus an optional short monthly digest; a private "Your AI stack" view on the dashboard (saved tools, next pipeline step, cheaper or newer options, what changed); and simple usage insights for the owner from Cloudflare Web Analytics (now live) to see what members value.

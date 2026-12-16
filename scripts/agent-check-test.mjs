@@ -4,14 +4,14 @@
 // scan real sites with the honest user agent and print a summary.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { hostingFrom, htmlFacts, isAllowed, normalizeTarget, parseRobots } from '../worker/analyze.ts';
+import { docsHostOf, hostingFrom, htmlFacts, isAllowed, normalizeTarget, parseRobots } from '../worker/analyze.ts';
 import { API_ERRORS, problemType } from '../worker/errors.ts';
 import worker from '../worker/index.ts';
 import { chooseVariant } from '../worker/negotiate.ts';
 import { openApiDocument } from '../worker/openapi.ts';
 import { NOT_FOUND_MARKDOWN, SITE_HEADERS } from '../worker/pages.ts';
 import { safeFetch, scanSite, UnreachableError } from '../worker/scan.ts';
-import { fixFor } from '../src/lib/agentFixes.ts';
+import { draftLlmsTxt, fixFor } from '../src/lib/agentFixes.ts';
 
 let passed = 0;
 const test = async (name, fn) => {
@@ -172,6 +172,48 @@ await test('cf-ray alone does not mean Cloudflare hosting', () => {
 await test('server: cloudflare still means Cloudflare', () => {
   assert.equal(hostingFrom({ server: 'cloudflare', 'cf-ray': 'x' }), 'Cloudflare');
   assert.equal(hostingFrom({ server: 'cloudflare' }), 'Cloudflare');
+});
+
+// Gemini audit fixes: wording, hidden controls, emerging checks, docs host, cleaner draft llms.txt.
+await test('hidden controls are not counted as unnamed', () => {
+  const f = htmlFacts('<html><body><button aria-hidden="true"></button><button hidden></button><a href="/x" aria-hidden="true"><svg></svg></a><button></button></body></html>', new URL('https://acme-bakery.com/'));
+  assert.equal(f.unnamedControls, 1);
+});
+await test('counts read as plain English', () => {
+  const one = byId['named-controls'].detail;
+  assert.match(one, /2 buttons or links have/);
+  const single = htmlFacts('<html><body><button></button><button>Go</button></body></html>', new URL('https://acme-bakery.com/'));
+  assert.equal(single.unnamedControls, 1);
+});
+await test('emerging checks are not scored when missing', () => {
+  const llmsFull = byId['llms-full'];
+  assert.equal(llmsFull.emerging, true);
+  assert.equal(llmsFull.status, 'warn');
+  assert.equal(llmsFull.weight, 0);
+  assert.equal(byId['api-catalog'].weight, 0);
+  assert.equal(byId['api-catalog'].emerging, true);
+  // The canned page has WebMCP, so it earns credit.
+  assert.equal(byId.webmcp.status, 'pass');
+  assert.ok(byId.webmcp.weight > 0);
+  assert.equal(byId.webmcp.emerging, true);
+});
+await test('docs host found from the menu, https and same site only', () => {
+  const page = new URL('https://www.acme.com/');
+  assert.equal(docsHostOf(new URL('https://docs.acme.com/start'), page), 'docs.acme.com');
+  assert.equal(docsHostOf(new URL('https://developers.acme.com/'), page), 'developers.acme.com');
+  assert.equal(docsHostOf(new URL('https://docs.other.com/'), page), undefined);
+  assert.equal(docsHostOf(new URL('http://docs.acme.com/'), page), undefined);
+  assert.equal(docsHostOf(new URL('https://shop.acme.com/'), page), undefined);
+  const f = htmlFacts('<html><body><nav><a href="/a/">A</a><a href="https://docs.acme.com/">Docs</a></nav></body></html>', page);
+  assert.equal(f.docsHost, 'docs.acme.com');
+});
+await test('draft llms.txt skips legal pages and puts pricing first', () => {
+  const urls = ['/privacy/', '/blog/one/', '/legal/terms/', '/pricing/', '/cookie-policy', '/docs/start/'].map((p) => 'https://acme-bakery.com' + p);
+  const text = draftLlmsTxt({ ...report, site: { ...report.site, navLinks: [], sitemapUrls: urls } });
+  assert.doesNotMatch(text, /privacy|legal|cookie/);
+  const at = (p) => text.indexOf(p);
+  assert.ok(at('/pricing/') > 0 && at('/docs/start/') > 0 && at('/blog/one/') > 0);
+  assert.ok(at('/pricing/') < at('/blog/one/') && at('/docs/start/') < at('/blog/one/'));
 });
 await test('a page with cf-ray but another host gets no Cloudflare-only fixes', async () => {
   const elsewhere = async (url) => {

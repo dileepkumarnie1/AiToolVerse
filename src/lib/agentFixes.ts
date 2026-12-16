@@ -263,7 +263,15 @@ export function draftLlmsTxt(r: Report): string {
   const clean = (s: string) => s.replace(/[\r\n]+/g, ' ').replace(/[[\]]/g, '').trim();
   const main = navLinks.slice(0, 15);
   const mainUrls = new Set(main.map((l) => l.url));
-  const others = sitemapUrls.filter((u) => !mainUrls.has(u) && new URL(u).pathname !== '/').slice(0, 20);
+  // Legal and policy pages tell an assistant little about the offer; product, pricing and docs pages tell it most.
+  const legal = /\/(legal|privacy|terms|tos|cookies?|policy|policies|gdpr|dpa|imprint|impressum|disclaimer|licen[cs]e|compliance|accessibility-statement)(\/|[-_.]|$)/i;
+  const useful = /\/(pricing|plans|products?|features?|solutions|docs|documentation|guides?|api|developers?|integrations|use-cases|customers|about|contact|support|help)(\/|[-_.]|$)/i;
+  const others = sitemapUrls
+    .filter((u) => !mainUrls.has(u) && new URL(u).pathname !== '/' && !legal.test(new URL(u).pathname))
+    .map((u, i) => ({ u, i, rank: useful.test(new URL(u).pathname) ? 0 : 1 }))
+    .sort((a, b) => a.rank - b.rank || a.i - b.i)
+    .slice(0, 20)
+    .map((x) => x.u);
   const titleOf = (url: string) => {
     const last = decodeURIComponent(new URL(url).pathname).split('/').filter(Boolean).pop() ?? url;
     return clean(last.replace(/\.[a-z0-9]+$/i, '').replace(/[-_]+/g, ' ')).replace(/^./, (c) => c.toUpperCase()) || url;

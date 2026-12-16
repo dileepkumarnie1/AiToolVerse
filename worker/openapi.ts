@@ -170,7 +170,8 @@ export const openApiDocument = {
           status: { type: 'string', enum: ['pass', 'warn', 'fail', 'info'] },
           title: { type: 'string' },
           detail: { type: 'string', description: 'What was found, as plain text (never HTML).' },
-          weight: { type: 'number', minimum: 0, description: 'How much the check counts in its section; 0 for info results.' },
+          weight: { type: 'number', minimum: 0, description: 'How much the check counts in its section; 0 for info results and missing emerging checks.' },
+          emerging: { type: 'boolean', description: 'A new standard few sites use yet: credit when present, no points lost when missing.' },
         },
       },
       SiteFacts: {
@@ -189,6 +190,7 @@ export const openApiDocument = {
           blockedAgents: { ...strings, description: 'AI agents that robots.txt blocks from the home page.' },
           platform: { type: 'string', description: 'What the site is built with, when it can be told.' },
           hosting: { type: 'string', description: 'Who serves the site, from response headers.' },
+          docsHost: { type: 'string', description: 'A docs. or developer(s). host of the same site that the menu links to. It is not scanned.' },
         },
       },
       ToolIndexEntry: {
