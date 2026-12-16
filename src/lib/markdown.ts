@@ -16,7 +16,7 @@ import {
   toolsInCategory,
 } from './catalog';
 import { ACCESS_LABEL, PRICING_LABEL, SKILL_LABEL, shortName } from './labels';
-import { describePlan } from './offer';
+import { describePlan, FRESH_DAYS, isCurrent, today } from './offer';
 import type { Pipeline, Tool } from './types';
 
 export const SITE = 'https://aitoolverse.ai';
@@ -47,7 +47,9 @@ function offerSection(tool: Tool): string[] {
     for (const plan of offer.plans ?? []) lines.push(`${describePlan(plan)}${plan.source ? ` (source: ${plan.source})` : ''}`);
     if (offer.billing === 'quote') lines.push('Some plans are priced on request');
     if (offer.renewal) lines.push(`Renewal: ${offer.renewal}`);
-    lines.push(`Source: ${offer.source} (checked ${offer.checkedAt})`);
+    // Pages are built ahead of time: staleness is judged on the build date.
+    const age = isCurrent(offer.checkedAt, today()) ? '' : `; more than ${FRESH_DAYS} days ago, so these prices may be out of date`;
+    lines.push(`Source: ${offer.source} (checked ${offer.checkedAt}${age})`);
   }
   for (const [key, f] of Object.entries(facts ?? {}) as [keyof typeof FACT_LABEL, NonNullable<Tool['facts']>[keyof typeof FACT_LABEL]][]) {
     if (!f) continue;

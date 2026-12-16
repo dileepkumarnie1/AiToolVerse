@@ -1,6 +1,34 @@
 // Derived views of a tool's verified facts (offer, facts). Pure and free of catalog imports, so
 // scripts/catalog-test.mjs can run it directly.
-import type { Plan, Tool, ToolFacets } from './types';
+import type { Offer, Plan, Tool, ToolFacets } from './types';
+
+/**
+ * Owner decision H05 (16 Dec 2026): a checked offer (access, trial, prices) counts as current for 60 days.
+ * Older checks are shown with their date but never back a "current" label, a budget claim or a saving.
+ */
+export const FRESH_DAYS = 60;
+
+/** Whole days from a check date to `today` (both YYYY-MM-DD or ISO). */
+export const daysSince = (checkedAt: string, today: string) => Math.floor((Date.parse(today) - Date.parse(checkedAt)) / 86_400_000);
+
+/** True when a check is at most FRESH_DAYS old on `today`. Missing or unreadable dates are never current. */
+export function isCurrent(checkedAt: string | undefined, today: string): boolean {
+  if (!checkedAt) return false;
+  const days = daysSince(checkedAt, today);
+  return Number.isFinite(days) && days >= 0 && days <= FRESH_DAYS;
+}
+
+/** Today as YYYY-MM-DD (UTC). */
+export const today = () => new Date().toISOString().slice(0, 10);
+
+/**
+ * Plans that may back a budget claim or a saving: from a current offer, priced, recurring (month or year),
+ * per person. Unverified, expired, usage, one-off and team prices are left out; nothing is converted.
+ */
+export function budgetPlans(offer: Offer | undefined, on: string): Plan[] {
+  if (!offer || !isCurrent(offer.checkedAt, on)) return [];
+  return (offer.plans ?? []).filter((p) => p.amount > 0 && p.unit === 'person' && (p.period === 'month' || p.period === 'year'));
+}
 
 const minorDigits = (currency: string) => new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits ?? 2;
 

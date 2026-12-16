@@ -44,6 +44,7 @@ What earlier Claude sessions learned while working with the owner, carried into 
 - Removed tools get a status page at `/tools/<slug>/` built from `src/data/removed-tools.json` (#104). Their alternatives and comparison pages redirect.
 - Legacy popularity scores (`source: "legacy"`, often 90–93) are unreliable.
 - Open question for the owner: trial-only tools show "Free plan", because a trial counts as freemium.
+- Freshness of verified offers (owner decision H05, 16 Dec 2026): a checked price, access or trial counts as current for **60 days**. After that the check date is still shown, but search treats the fact as unknown, WebMCP stops reporting it and it backs no budget claim or saving. `npm run validate` lists offers due for a recheck. Constant: `FRESH_DAYS` in `src/lib/offer.ts` (and `scripts/lib/catalog.mjs`).
 
 ## Research
 

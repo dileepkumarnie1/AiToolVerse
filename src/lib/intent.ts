@@ -8,12 +8,13 @@
 //   searchTools      the shared filter/sort: legacy filters, then constraints; strict matches and related results kept apart
 //
 // Results are data, not UI text: the page words them.
+import { FRESH_DAYS, isCurrent } from './offer.ts';
 import type { Platform, Pricing, SkillLevel, ToolFacets } from './types';
+
+export { FRESH_DAYS };
 
 /** The longest query the search inputs accept. */
 export const MAX_QUERY = 100;
-/** Owner decision H05 (16 Dec 2026): a checked price or access level counts as current for 60 days. */
-export const FRESH_DAYS = 60;
 
 export interface IntentTool {
   slug: string;
@@ -379,8 +380,8 @@ export interface Check {
   stale?: boolean;
 }
 
-const daysBetween = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / 86_400_000;
-export const isFresh = (checked: string | undefined, today: string) => !!checked && daysBetween(checked, today) <= FRESH_DAYS;
+/** The H05 rule (offer.ts isCurrent), under the name search uses. */
+export const isFresh = isCurrent;
 
 /** One constraint against one tool. Unknown when the fact is missing, plan-limited or stale; never a guess. */
 export function checkConstraint(tool: IntentTool, c: Constraint, today: string): Check {
