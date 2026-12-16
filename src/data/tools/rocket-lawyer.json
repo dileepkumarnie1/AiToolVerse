@@ -22,5 +22,37 @@
   "popularity": 66,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "trial",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Standard (yearly)",
+        "amount": 14900,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Plus (yearly)",
+        "amount": 24900,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (yearly)",
+        "amount": 34900,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "trial": {
+      "days": 7
+    },
+    "source": "https://www.rocketlawyer.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
