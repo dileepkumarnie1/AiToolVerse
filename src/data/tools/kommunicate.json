@@ -22,5 +22,27 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter",
+        "amount": 4000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Professional",
+        "amount": 20000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "source": "https://www.kommunicate.io/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

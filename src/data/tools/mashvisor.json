@@ -23,5 +23,37 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Lite (annual)",
+        "amount": 4999,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Standard (annual)",
+        "amount": 7499,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Professional (annual)",
+        "amount": 9999,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://www.mashvisor.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

@@ -22,5 +22,27 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Basic",
+        "amount": 1000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "source": "https://www.mage.space/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

@@ -351,3 +351,12 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Docusign, Botkeeper, Decorilla | Free plan | No free plan is shown as text, so access stays unknown. |
 | Docusign, Cradl AI, Crowdin, Dify | Monthly prices | Only yearly-billed prices are recorded. |
 | Decorilla | Prices | One-time prices per room; a $120 discount is left out. |
+| Honeydew, Levity | Prices | The pricing page returns 404. |
+| FastGPT, Flick, Genei, JetBrains AI, Magical, Midday | Prices | No prices as text without a browser. |
+| Explainpaper, Kits AI, Figma (Professional) | Prices | The page does not say whether the shown price is monthly or yearly. |
+| Erase.bg, Hotpot.ai | Prices | One-time credit packs; not recorded as plans. |
+| Interior AI | Prices | Plan prices are not clear as text. |
+| Intercom Fin | Prices | Charged per outcome plus helpdesk seats; a new-customer discount is shown. |
+| FreshBooks, Headliner | Prices | First-months discounts are left out; regular prices are recorded. |
+| FreshBooks, Hootsuite OwlyWriter, HyperWrite, Inbox Zero, Kommunicate, Later, LunarCrush, Mage.Space, MailMaestro, Mashvisor | Free plan | No free plan is shown as text, so access stays unknown. |
+| Eat This Much, Inbox Zero, Later, MailMaestro, Mashvisor | Monthly prices | Only yearly-billed prices are recorded. |

@@ -23,5 +23,21 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Teams",
+        "amount": 1500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "Free with free models, your own keys or local models",
+    "source": "https://kilo.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
