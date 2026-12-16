@@ -174,3 +174,11 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | v0 | Plus price | Plus shows $30 with $90 struck through, with no end date, so it may be a promotion. Only the free plan is recorded; Business is $100 per user a month. |
 | Lovable, Bolt | Yearly prices | The pages say "2 months free" (Lovable) and "save up to 28%" (Bolt) yearly, but show no yearly figures as text. Only monthly prices are recorded. |
 | Notion AI | AI add-on | The page shows Notion AI as a trial on Free and Plus and included with Business; no add-on price is stated in the visible text. |
+| Leonardo, Canva, Make | All prices | Their pricing pages refuse automated reading (403). |
+| Microsoft Copilot, Adobe Firefly, GPTZero | All prices | Their pricing pages show no prices without a browser (Copilot's old pricing address is a 404). |
+| CapCut | All prices | The page shows first-month promotional per-second prices and "save up to 80%" offers; the regular plan prices are unclear. |
+| Elicit | All prices | The page shows two different sets of prices for the same plans (Pro $39 and $49 a month billed yearly). |
+| DeepL | Free plan, USD and monthly prices | The page served euro prices for Germany, billed yearly only; it doesn't describe the free translator's limits. |
+| Descript | Free plan limits | The pricing page lists a free plan but no limits. |
+| Semrush | Advanced yearly price, trial | Advanced is $455.67 a month billed yearly (left out: 8 plans at most). "Try for free" gives no trial length. |
+| Jasper | Trial length | The page offers a free trial but doesn't say how long. |
