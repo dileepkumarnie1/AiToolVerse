@@ -22,5 +22,34 @@
   "popularity": 58,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter",
+        "amount": 9500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Pro",
+        "amount": 24500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Advanced",
+        "amount": 49500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "source": "https://peec.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

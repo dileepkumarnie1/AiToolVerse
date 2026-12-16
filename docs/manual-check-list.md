@@ -262,3 +262,14 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Taplio, folk | Trial | 7-day (Taplio) and 14-day, no card (folk) trials; not recorded because the catalog lists them as paid. |
 | Recall, Juicebox, Mermaid, folk | Monthly prices | Only yearly-billed prices are stated as text. Recall has a first-year coupon (not recorded). |
 | Vectorizer.AI, Weaviate, Softr | Usage | API credit packs, Flex pay-as-you-go and AI credit add-ons are not recorded. |
+| Howie, Secta Labs | Prices | The pricing pages return "not found". |
+| Paperguide | Prices | The pricing page answered "too many requests" (429). |
+| Felo, Diffit, Argil, Onyx | Prices | The pricing pages need a browser; no prices are shown as text. |
+| Novelcrafter | Prices | The page says prices are localized to the visitor's region; US prices not confirmed. |
+| Evoto, BetterPic, Claid | Prices | Credit packs and first-year discounts make the regular plan prices unclear. |
+| Gling, Bluedot | Prices | Paid plans are shown without saying whether the price is monthly or yearly; only the free plan is recorded. |
+| NoteGPT | Prices | A 30% limited-time offer is shown; only the regular prices are recorded. Free plan not shown as text. |
+| Metaview | Prices | Pro has a $60 introductory price for 12 months; only the regular $100 is recorded. |
+| Sourcetable, Pebblely | Free plan | The pricing pages show no free plan as text, so access stays unknown. |
+| Morgen | Trial | 14-day trial, no card; not recorded because the catalog lists Morgen as paid. |
+| Quadratic, Liveblocks | Monthly prices | Only yearly-billed prices are stated as text. |
