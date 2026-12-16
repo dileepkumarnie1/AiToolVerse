@@ -80,6 +80,18 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D15 | Browser toolbox logic (files never leave the device) | - | shipped | #136: `src/lib/toolbox/`, 21 tests (`npm run test:toolbox`), checked offline in Chromium. U14 should load the PDF code (about 200 KB gzip) only on PDF pages |
 | U14 | Browser toolbox pages | D15, U02 | pending | Owner backlog 2026-12-16 |
 | U15 | "Suggest a correction" on tool pages | U02 | pending | Small; prefilled `/suggest/`, no new data store |
+| H06 | Search Console and Bing access | - | pending | Traffic report 2026-12-16: share Search Console data and register the site in Bing Webmaster Tools; decides order inside D16, U16, U17 and D18 |
+| D16 | Verified free-plan lists | D02 | pending | Data for "free" and "best free" lists per category, only from current verified offers |
+| U16 | Free and best-free list pages | U02, D16 | pending | Answer on top, table, check dates; reuse `/best/` before new routes |
+| U17 | Answer-first pass and unique titles | U02 | pending | 40–60 word answer, table, "last checked" date and year on best, compare and alternatives pages; unique titles on tool pages; "AI tools list" title on `/tools/` |
+| H07 | Read-only connector and directory listings | - | pending | Owner: separate Worker on the free plan, and whether to accept Claude and ChatGPT directory terms |
+| D17 | Read-only MCP connector | H07, D12 | pending | Search tools, one tool, pipelines; reuses `/data/*`; own Worker with caching |
+| D18 | Rising categories in discovery | - | pending | Point the discovery agent at coding tools, agents and video tools |
+| D19 | Privacy and safety facts coverage | D01 | pending | Check `trainsOnUserData`, `accountRequired`, `commercialUse` from official sources for headline tools; U05 shows them |
+| D20 | Audience, India and prompt data | D16 | pending | About ten hand-edited audience lists, rupee prices only where vendors list INR, prompts tied to tools and pipelines |
+| U18 | Audience, India and prompt pages | U16, D20 | pending | Hand-edited pages only, no generated combinations |
+| D21 | In-browser AI calculators | H06 | deferred | Token counter and API cost calculator; demand is unproven, start only if H06 data shows it |
+| H08 | Earned mentions | - | pending | Owner: get AIToolVerse named on other sites' lists of AI directories and free tools; never paid |
 
 ### Handoff that survives a token limit
 
@@ -450,6 +462,81 @@ Pure, tested logic in `src/lib/toolbox/` for a first set of utilities: **PDF mer
 ### U15 — "Suggest a correction" on tool pages (small)
 
 A quiet link on every tool page: "Something wrong? Suggest a correction", opening `/suggest/` with the tool slug prefilled. Reuse the existing create-only, rate-limited suggestion flow in `firestore.rules`; no new collection. Maker verification stays in D11/U11.
+
+### Owner backlog added 2026-12-16 — traffic growth report
+
+Source: the owner's "AIToolVerse traffic growth report" (16 Dec 2026), based on Google Trends, Semrush, Ahrefs and Keyword Planner estimates, not on our own search data. Its rule holds for every ticket below: **a few useful pages and free tools, never generated pages at scale.** No combinatorial pair generator, no AI-written text per page, no indexable empty filters, no paid placement, no uploads, no new Worker routes on the main Worker while the daily limit is unsolved.
+
+How each idea in the report maps to the plan:
+
+| Report idea | Where it lives |
+|---|---|
+| 1. Browser tools pages | U14 (logic shipped in D15) |
+| 2. Free and best-free lists | **D16 and U16** (new); D08 step 3 picks the first guide |
+| 3. Comparisons and cheaper alternatives | D05 shipped; U06 and U05 |
+| 4. Answer-first pass, unique titles, year in title | **U17** (new) |
+| 5. New and latest feed, changes page | D08 step 2 shipped (`/data/feed.json`, `/feed.xml`); U09a builds `/changes/` |
+| 6. "All AI tools" list page | U03, with the title from U17 |
+| 7. Read-only connector in Claude and ChatGPT | **H07 and D17** (new) |
+| 8. Depth in rising categories | **D18** (new); the discovery agent adds tools |
+| 9. AI calculators | **D21** (new, deferred until H06 shows demand) |
+| 10. Audience pages | **D20 and U18** (new); U12 covers the homepage cards |
+| 11. India pages | **D20 and U18** (new); search already reads rupee budgets (D03) |
+| 12. Pricing facts per tool | D02 shipped (286 tools); U05 shows them |
+| 13. Prompt library | **D20 and U18** (new); start from the taxonomy's sample prompts |
+| 14. Privacy and safety facts | **D19** (new); U05 shows the row |
+| 15. Weekly email digest | D09 and U10, after H02 |
+| Search Console numbers, Bing registration | **H06** (new) |
+| Get named on other sites' lists | **H08** (new) |
+| Measure visits from ChatGPT, Claude, Gemini and Perplexity | D10 step 1: count those referrers in Cloudflare Web Analytics (the beacon is live) |
+
+### H06 — Search Console and Bing access (owner)
+
+Share Search Console data (an export of queries and pages is enough) and register the site in Bing Webmaster Tools. The top queries decide the order inside D16, U16, U17 and D18, and whether D21 starts. No new tracker.
+
+### D16 — Verified free-plan lists
+
+A pure helper that, per category or capability, returns tools whose **current** verified offer (`FRESH_DAYS`) has `access` free or free-plan, with the free limits and the check date. Unknown or stale offers are left out, never counted as free. Rank by fit and evidence, popularity only as a tie-breaker (`match.ts`). Return "not enough verified tools" below a minimum (for example 5), so no thin page is published. Tests: stale offer, trial-only, credits, missing offer, ties.
+
+### U16 — Free and best-free list pages
+
+Render D16 on existing `/best/<capability>/` pages first (a "Free plans" section with dates), then add a `free` view only where D16 has enough tools. A 40–60 word answer on top, then a table: tool, free limits, paid from, checked date. Year in the title only while the content is rechecked that year. No page for a category below D16's minimum.
+
+### U17 — Answer-first pass and unique titles
+
+On best, compare and alternatives pages: a short answer at the top (40–60 words, from evidence only), a real table under it, a visible "last checked" date. Unique, specific titles on all tool pages through `src/lib/seo.ts`. Title `/tools/` for "AI tools list". Check: no two tool pages share a title; the answer text matches the facts and the Markdown version.
+
+### H07 — Read-only connector and directory listings (owner)
+
+Decide: a separate Cloudflare Worker (so the main Worker's free daily limit is not touched), its name, and whether to accept the Claude Connectors Directory and ChatGPT app directory terms. Directories ask for a docs page, a privacy policy, a support contact and an icon.
+
+### D17 — Read-only MCP connector
+
+A small remote MCP server on its own Worker: `search_tools`, `get_tool`, `find_pipelines`, reading the static `/data/*` files with caching. Read-only, no login, no stored queries, the honest user agent, rate limits and size caps. Describe it in `/openapi.json`-style docs and `/llms.txt`. Security review before listing (CLAUDE.md: agent tools stay read-only).
+
+### D18 — Rising categories in discovery
+
+Update `docs/discovery-agent.md` so shortlists favour the rising categories in the report: coding tools, AI agents and video tools. Same review gate and at most 8 tools per run. No bulk imports.
+
+### D19 — Privacy and safety facts coverage
+
+For the headline comparison tools, read the official privacy or terms pages and record `trainsOnUserData`, `accountRequired` and `commercialUse` with source and date. Unclear facts go to `docs/manual-check-list.md`. U05 shows a "Privacy and safety" row only for checked facts.
+
+### D20 — Audience, India and prompt data
+
+Hand-edited data, reviewed like the catalog: about ten audience lists (marketers, sales, students, teachers, developers, small business…) that point at existing tools and pipelines; India notes that use rupee prices only where the vendor lists INR (never converted); prompts tied to tools and pipelines, starting from the taxonomy's sample prompts. Validation like `rivals.json`.
+
+### U18 — Audience, India and prompt pages
+
+Render D20 as a small set of hand-edited pages. Each needs real content and links to tools, pipelines and comparisons. No page per tool × audience.
+
+### D21 — In-browser AI calculators (deferred)
+
+A token counter and an API cost calculator that run in the browser, like the toolbox (no uploads, no model calls on our server). Start only if H06 shows real demand. Prices for models need sources and dates like D02.
+
+### H08 — Earned mentions (owner)
+
+Ask to be listed on other sites' lists of AI directories and free tools. Earned, never paid, no link schemes.
 
 ### H03 / D11 / U11 — Deferred experiments, not launch requirements
 
