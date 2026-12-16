@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GROUP_LABEL, PRIVACY_LINE, TOOLBOX_PAGES, type ToolboxGroup } from '../../lib/toolboxPages';
+
+const groups = (Object.keys(GROUP_LABEL) as ToolboxGroup[]).map((g) => ({ id: g, label: GROUP_LABEL[g], pages: TOOLBOX_PAGES.filter((p) => p.group === g) }));
+---
+
+<Base
+  title="Free browser tools: PDF, images, QR codes and more"
+  description="Merge and split PDFs, compress and resize images, make QR codes, count words and format JSON. Free, no sign-in, no watermark. Your files never leave your device."
+  alternateMarkdown="/toolbox/index.md"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Toolbox', path: '/toolbox/' },
+  ]}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Free browser tools',
+    itemListElement: TOOLBOX_PAGES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name, url: `https://aitoolverse.ai/toolbox/${p.slug}/` })),
+  }}
+>
+  <section class="container-page max-w-5xl pt-14">
+    <p class="eyebrow">Toolbox</p>
+    <h1 class="heading-lg mt-2">Free tools that run in your browser</h1>
+    <p class="mt-3 max-w-2xl muted">Quick jobs that do not need AI: PDFs, images, QR codes, word counts and JSON.</p>
+    <p class="tb-privacy mt-5">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="tb-privacy-icon"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6zM9 12l2 2 4-4" /></svg>
+      <span>{PRIVACY_LINE} No sign-in, no watermark, no ads.</span>
+    </p>
+  </section>
+
+  {
+    groups.map((g) => (
+      <section class="container-page max-w-5xl pt-12">
+        <h2 class="tb-h2">{g.label}</h2>
+        <ul class="tb-index mt-5">
+          {g.pages.map((p) => (
+            <li>
+              <a href={`/toolbox/${p.slug}/`} class="card card-hover tb-card group">
+                <span class="ar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d={p.icon} />
+                  </svg>
+                </span>
+                <span class="font-semibold text-(--text-strong) group-hover:underline">{p.name}</span>
+                <span class="mt-1 text-sm muted">{p.intro}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <section class="container-page max-w-5xl rule-top mt-16 pt-12 pb-4">
+    <h2 class="tb-h2">When you need AI</h2>
+    <p class="mt-2 max-w-2xl text-sm muted">
+      To summarise a PDF, edit a photo or write the text, see the{' '}
+      <a href="/best/pdf-documents/" class="text-brand-700 underline dark:text-brand-300">best AI PDF tools</a>,{' '}
+      <a href="/best/photo-editing/" class="text-brand-700 underline dark:text-brand-300">AI photo editors</a> and{' '}
+      <a href="/best/writing/" class="text-brand-700 underline dark:text-brand-300">AI writing tools</a>.
+    </p>
+  </section>
+</Base>

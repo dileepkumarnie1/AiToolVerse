@@ -1,4 +1,4 @@
-// Plain Markdown versions of the home, tool and pipeline pages, for AI agents and LLM tools that read text
+// Plain Markdown versions of the home, tool, pipeline and toolbox pages, for AI agents and LLM tools that read text
 // better than HTML. Served at /index.md, /tools/<slug>.md and /pipelines/<slug>.md. Tool and pipeline pages
 // link theirs from <head>; the Worker serves /index.md at / to agents that ask for text/markdown.
 import {
@@ -17,6 +17,7 @@ import {
 } from './catalog';
 import { ACCESS_LABEL, PRICING_LABEL, SKILL_LABEL, shortName } from './labels';
 import { describePlan, FRESH_DAYS, isCurrent, today } from './offer';
+import { GROUP_LABEL, PRIVACY_LINE, relatedTools, TOOLBOX_PAGES, type ToolboxPage } from './toolboxPages';
 import type { Pipeline, Tool } from './types';
 
 export const SITE = 'https://aitoolverse.ai';
@@ -135,6 +136,7 @@ export function homeMarkdown(): string {
       `[Trending](${SITE}/trending/): tools ranked by Hacker News activity over the last 30 days`,
       `[This week in AI](${SITE}/weekly/): a weekly round-up`,
       `[Agent check](${SITE}/agent-ready/): a free check of how ready a website is for AI agents`,
+      `[Toolbox](${SITE}/toolbox/): free PDF, image, QR, word-count and JSON tools that run in the browser`,
       `[About and methodology](${SITE}/about/): how tools are found, checked and ranked`,
     ]),
     '## Popular tools',
@@ -152,9 +154,37 @@ export function homeMarkdown(): string {
       `[OpenAPI description](${SITE}/openapi.json) of the API and the JSON data files`,
       `[API catalog](${SITE}/.well-known/api-catalog) (RFC 9727)`,
       `[Sitemap](${SITE}/sitemap-index.xml)`,
-      `Every tool and pipeline page has a Markdown version: \`/tools/<slug>.md\`, \`/pipelines/<slug>.md\``,
+      `Every tool, pipeline and toolbox page has a Markdown version: \`/tools/<slug>.md\`, \`/pipelines/<slug>.md\`, \`/toolbox/<slug>.md\``,
     ]),
     `Source: AIToolVerse (${SITE}), an independent AI tool directory with no paid rankings.`,
   ];
+  return `${parts.join('\n\n')}\n`;
+}
+
+const SOURCE_LINE = `Source: AIToolVerse (${SITE}), an independent AI tool directory with no paid rankings.`;
+
+/** /toolbox/<slug>.md: what the browser utility does, its limits and the AI tools that go further. */
+export function toolboxMarkdown(page: ToolboxPage): string {
+  const ai = relatedTools(page, 4).map((t) => `[${t.name}](${SITE}/tools/${t.slug}.md): ${t.tagline} (${PRICING_LABEL[t.pricing]})`);
+  const parts = [
+    `# ${page.heading}`,
+    `> ${page.intro}`,
+    `${PRIVACY_LINE} The utility runs in the visitor's browser at ${SITE}/toolbox/${page.slug}/ and needs JavaScript; it has no API. Free, no sign-in, no watermark.`,
+    '## How it works',
+    page.steps.map((s, i) => `${i + 1}. ${s}`).join('\n'),
+    '## Limits',
+    list([...page.limits, 'Works offline once the page has loaded.']),
+    ...(ai.length ? ['## AI tools that do more', page.relatedLine, list(ai)] : []),
+    SOURCE_LINE,
+  ];
+  return `${parts.join('\n\n')}\n`;
+}
+
+/** /toolbox/index.md: every browser utility, by group. */
+export function toolboxIndexMarkdown(): string {
+  const groups = (Object.keys(GROUP_LABEL) as (keyof typeof GROUP_LABEL)[]).map((g) =>
+    [`## ${GROUP_LABEL[g]}`, list(TOOLBOX_PAGES.filter((p) => p.group === g).map((p) => `[${p.name}](${SITE}/toolbox/${p.slug}/): ${p.intro} Markdown: ${SITE}/toolbox/${p.slug}.md`))].join('\n\n'),
+  );
+  const parts = ['# Free browser tools', `> PDF, image, QR code, word-count and JSON utilities. ${PRIVACY_LINE} Free, no sign-in, no watermark.`, ...groups, SOURCE_LINE];
   return `${parts.join('\n\n')}\n`;
 }
