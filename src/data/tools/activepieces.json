@@ -24,5 +24,35 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Plus",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Team",
+        "amount": 20000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "freeLimits": "1,000 credits a month",
+    "source": "https://www.activepieces.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

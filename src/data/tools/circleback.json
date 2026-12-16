@@ -10,7 +10,7 @@
     "Sends notes to Slack, Notion and CRMs."
   ],
   "cons": [
-    "No permanent free plan.",
+    "Free plan keeps only 30 days of meeting history.",
     "Integrations take some setup."
   ],
   "capabilities": [
@@ -24,5 +24,42 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 1500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Business",
+        "amount": 2500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Enterprise",
+        "amount": 3500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "30-day meeting and recording history",
+    "source": "https://circleback.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

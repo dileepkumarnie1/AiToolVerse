@@ -23,5 +23,27 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Essentials",
+        "amount": 12900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Business",
+        "amount": 39900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "source": "https://www.clearscope.io/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

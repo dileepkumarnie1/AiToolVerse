@@ -307,3 +307,12 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Visme | Monthly prices | Only yearly prices ($147 and $297 per user) are clear. |
 | Vimcal | Trial | Free trial before subscribing; not recorded because it is listed as paid. |
 | Weights & Biases | Prices | wandb.ai/site/pricing now redirects to CoreWeave's pricing page; Pro "starts at $60 a month". |
+| Lavender | Pricing page | The pricing page returns "not found". |
+| Brandmark, Fliki, Kittl | Pricing page | The pages show no prices as text without a browser. |
+| AIPRM, Bardeen, Bito, Chatbase, Coefficient, Coursebox, Grain, Jenni AI | Prices | Plan names or billing periods are unclear as text. |
+| ContentStudio | Prices | Discounted prices are shown; recheck when the offer ends. |
+| Latenode | Prices | Usage-based (CPU seconds); not recorded as plans. |
+| Augment Code, Avoma | Free plan | No free plan is shown as text, so access stays unknown. Avoma shows only yearly-billed prices. |
+| Kagi | Trial | A trial of 100 searches is shown without a length, so access stays unknown. |
+| Clearscope | Trial | Clearscope shows a 14-day trial; not recorded because it is listed as paid. |
+| Cal.com, Botpress, Firecrawl, Landbot, Fillout | Monthly prices | Only yearly-billed prices are recorded. |

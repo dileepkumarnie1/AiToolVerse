@@ -24,5 +24,37 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Starter (annual)",
+        "amount": 3200,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      },
+      {
+        "name": "Professional (annual)",
+        "amount": 8000,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "100 chats a month; no AI chats",
+    "source": "https://landbot.io/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
