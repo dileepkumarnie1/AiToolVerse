@@ -1,0 +1,309 @@
+// Tests for D05: the comparison engine (src/lib/compare.ts) and the recommendation order (src/lib/match.ts).
+// Needs Node 22.18+ (runs TypeScript directly). `npm run test:compare`.
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { compareTools, commonBasis } from '../src/lib/compare.ts';
+
+let passed = 0;
+const test = (name, fn) => {
+  try {
+    fn();
+    passed++;
+  } catch (err) {
+    console.error(`✗ ${name}\n  ${err.message}`);
+    process.exitCode = 1;
+  }
+};
+
+const TODAY = '2026-12-16';
+const src = (checkedAt = '2026-12-14') => ({ source: 'https://example.com/pricing', checkedAt });
+const plan = (name, amount, extra = {}) => ({ name, amount, currency: 'USD', period: 'month', unit: 'person', ...extra });
+const tool = (slug, over = {}) => ({
+  slug,
+  name: slug,
+  tagline: `${slug} tagline`,
+  capabilities: ['meeting-notes', 'transcription'],
+  category: 'productivity',
+  pricing: 'freemium',
+  skillLevel: 'beginner',
+  popularity: 50,
+  addedAt: '2026-01-01',
+  url: `https://${slug}.example.com/`,
+  pros: [],
+  cons: [],
+  openSource: false,
+  pipelines: 0,
+  alternatives: false,
+  ...over,
+});
+const row = (m, key) => m.rows.find((r) => r.key === key);
+const codes = (m, slug) => (m.choose[slug] ?? []).map((r) => r.code);
+
+// Meeting tools: all list meeting notes; two of three list sales CRM.
+const otter = tool('otter', { offer: { ...src(), access: 'free-plan', billing: 'subscription', plans: [plan('Pro', 1667), plan('Pro yearly', 10000, { period: 'year' })] } });
+const fireflies = tool('fireflies', { capabilities: ['meeting-notes', 'transcription', 'sales-crm'], offer: { ...src(), access: 'free-plan', billing: 'subscription', plans: [plan('Pro', 1800)] } });
+const fathom = tool('fathom', { capabilities: ['meeting-notes', 'transcription', 'sales-crm'], offer: { ...src(), access: 'free-plan', billing: 'subscription', plans: [plan('Premium', 2000)] } });
+
+test('pair and custom give the same model for the same picks', () => {
+  // Both routes call compareTools with the same entries; the model must not depend on anything else.
+  const a = compareTools([otter, fireflies], { today: TODAY });
+  const b = compareTools([structuredClone(otter), structuredClone(fireflies)], { today: TODAY });
+  assert.deepEqual(a, b);
+});
+
+test('three meeting tools: a capability two of three share is in the matrix', () => {
+  const m = compareTools([otter, fireflies, fathom], { today: TODAY });
+  const crm = m.matrix.find((x) => x.capability === 'sales-crm');
+  assert.deepEqual(crm.listed, ['fireflies', 'fathom']);
+  assert.deepEqual(crm.notListed, ['otter']);
+  // Not listed is not "no": two tools share it, so it is no tool's only capability.
+  assert.ok(!codes(m, 'fireflies').includes('listed-capability'));
+  assert.equal(m.matrix[0].listed.length, 3, 'capabilities shared by all come first');
+});
+
+test('lowest cost is marked only on an equal basis, with the evidence', () => {
+  const m = compareTools([otter, fireflies, fathom], { today: TODAY });
+  const cost = row(m, 'cost');
+  assert.equal(cost.unit, 'USD/month per person');
+  assert.deepEqual(cost.best, ['otter']);
+  const r = m.choose.otter.find((x) => x.code === 'lowest-cost');
+  assert.equal(r.params.amount, 1667);
+  assert.equal(r.evidence.kind, 'source');
+  assert.ok(r.evidence.current);
+  assert.ok(m.drawbacks.fathom.some((x) => x.code === 'higher-cost'));
+});
+
+test('tied lowest prices mark every tied tool', () => {
+  const twin = tool('twin', { offer: { ...otter.offer, plans: [plan('Pro', 1667)] } });
+  const m = compareTools([otter, twin, fathom], { today: TODAY });
+  assert.deepEqual(row(m, 'cost').best, ['otter', 'twin']);
+  assert.equal(m.choose.otter.find((x) => x.code === 'lowest-cost').params.tied, 1);
+});
+
+test('all-equal rows are ties, not a best value', () => {
+  const twin = tool('twin', { offer: otter.offer });
+  const m = compareTools([otter, twin], { today: TODAY });
+  assert.equal(row(m, 'cost').status, 'same');
+  assert.equal(row(m, 'cost').best, undefined);
+  assert.ok(m.ties.includes('cost') && m.ties.includes('access') && m.ties.includes('use-case'));
+});
+
+test('all identical rows give no-differences and no invented reasons', () => {
+  const a = tool('a', { offer: otter.offer });
+  const b = tool('b', { offer: otter.offer });
+  const m = compareTools([a, b], { today: TODAY });
+  assert.equal(m.verdict, 'no-differences');
+  assert.deepEqual(m.choose, { a: [], b: [] });
+});
+
+test('missing data stays unknown and blocks claims', () => {
+  const bare = tool('bare');
+  const m = compareTools([otter, bare], { today: TODAY });
+  assert.equal(row(m, 'access').status, 'partial');
+  assert.equal(row(m, 'access').best, undefined, 'no best value without complete evidence');
+  assert.equal(row(m, 'cost').best, undefined);
+  assert.equal(row(m, 'cost').cells[1].state, 'unknown');
+  assert.ok(!codes(m, 'otter').includes('lowest-cost'));
+  assert.ok(!codes(m, 'otter').includes('free-start'));
+  assert.equal(m.verdict, 'insufficient-evidence');
+});
+
+test('stale offers are shown as stale and never compared', () => {
+  const old = tool('old', { offer: { ...otter.offer, checkedAt: '2026-09-01' } });
+  const m = compareTools([old, fireflies], { today: TODAY });
+  assert.equal(row(m, 'access').cells[0].state, 'stale');
+  assert.equal(row(m, 'cost').cells[0].state, 'stale');
+  assert.equal(row(m, 'cost').best, undefined);
+});
+
+test('prices in different currencies are never compared', () => {
+  const inr = tool('inr', { offer: { ...src(), access: 'paid', billing: 'subscription', plans: [plan('Plus', 39900, { currency: 'INR' })] } });
+  const m = compareTools([otter, inr], { today: TODAY });
+  assert.equal(commonBasis([otter, inr], TODAY), undefined);
+  assert.equal(row(m, 'cost').status, 'unknown');
+  assert.equal(row(m, 'cost').cells[1].state, 'incomparable');
+  assert.ok(!codes(m, 'otter').includes('lowest-cost'));
+});
+
+test('a monthly price with a yearly commitment is compared as a yearly total', () => {
+  const annual = tool('annual', { offer: { ...src(), access: 'paid', billing: 'subscription', plans: [plan('Team', 1000, { annualCommitment: true })] } });
+  const basis = commonBasis([otter, annual], TODAY);
+  assert.deepEqual(basis, { currency: 'USD', period: 'year' });
+  const m = compareTools([otter, annual], { today: TODAY });
+  // Otter: the cheapest yearly total is the $100 yearly plan; Annual: 12 × $10 = $120.
+  assert.deepEqual(row(m, 'cost').cells.map((c) => c.value), [10000, 12000]);
+  assert.deepEqual(row(m, 'cost').best, ['otter']);
+});
+
+test('a free tool is cheapest without blocking the price basis', () => {
+  const freeTool = tool('freebie', { pricing: 'free', offer: { ...src(), access: 'free', billing: 'none' } });
+  const m = compareTools([freeTool, fathom], { today: TODAY });
+  assert.deepEqual(row(m, 'cost').best, ['freebie']);
+  assert.ok(codes(m, 'freebie').includes('only-free-access'));
+  assert.equal(m.drawbacks.fathom.some((x) => x.code === 'paid-only'), false, 'a free plan is not paid-only');
+});
+
+test('paid-only is a drawback only against complete free evidence', () => {
+  const paid = tool('paid', { pricing: 'paid', offer: { ...src(), access: 'paid', billing: 'subscription', plans: [plan('Pro', 1500)] } });
+  const m = compareTools([otter, paid], { today: TODAY });
+  assert.ok(codes(m, 'otter').includes('only-free-access'));
+  assert.ok(m.drawbacks.paid.some((x) => x.code === 'paid-only'));
+});
+
+test('unrelated tools: cross-category uses general rows and the use case', () => {
+  const coder = tool('coder', { category: 'coding', capabilities: ['code-assistant'], skillLevel: 'intermediate', facts: { api: { ...src(), value: 'yes' } } });
+  const m = compareTools([otter, coder], { today: TODAY });
+  assert.equal(m.category, null);
+  assert.ok(m.rows.every((r) => r.group === 'general'));
+  assert.ok(codes(m, 'otter').includes('use-case'));
+  assert.ok(codes(m, 'coder').includes('use-case'));
+  assert.ok(codes(m, 'otter').includes('easiest'));
+  assert.ok(m.drawbacks.coder.some((x) => x.code === 'harder'));
+});
+
+test('category rows appear only with a checked value; the rest are listed as unchecked', () => {
+  const withInt = tool('withint', { facts: { integrations: { ...src(), value: ['Zoom', 'Slack'] } } });
+  const m = compareTools([otter, withInt], { today: TODAY });
+  assert.equal(m.category, 'productivity');
+  assert.equal(row(m, 'integrations').group, 'category');
+  assert.equal(row(m, 'integrations').status, 'partial');
+  assert.ok(m.unchecked.includes('collaboration'));
+  assert.equal(row(m, 'collaboration'), undefined);
+});
+
+test('plan-dependent facts stay plan-dependent and back no claim', () => {
+  const a = tool('a', { facts: { accountRequired: { ...src(), value: 'no', plans: ['Free'] } } });
+  const b = tool('b', { facts: { accountRequired: { ...src(), value: 'yes' } } });
+  const m = compareTools([a, b], { today: TODAY });
+  assert.equal(row(m, 'account').cells[0].state, 'plan-dependent');
+  assert.deepEqual(row(m, 'account').cells[0].detail.plans, ['Free']);
+  assert.ok(!codes(m, 'a').includes('no-account'));
+});
+
+test('a known "no account" against known "yes" is a reason', () => {
+  const a = tool('a', { facts: { accountRequired: { ...src(), value: 'no' } } });
+  const b = tool('b', { facts: { accountRequired: { ...src(), value: 'yes' } } });
+  assert.ok(codes(compareTools([a, b], { today: TODAY }), 'a').includes('no-account'));
+});
+
+test('platforms: a reason only when every list is known', () => {
+  const web = tool('web', { facts: { platforms: { ...src(), value: ['web', 'ios'] } } });
+  const desk = tool('desk', { facts: { platforms: { ...src(), value: ['web', 'windows'] } } });
+  const m = compareTools([web, desk], { today: TODAY });
+  assert.deepEqual(m.choose.web.filter((r) => r.code === 'platform').map((r) => r.params.platform), ['ios']);
+  const m2 = compareTools([web, tool('none')], { today: TODAY });
+  assert.ok(!codes(m2, 'web').includes('platform'));
+});
+
+test('reordered columns keep each tool\'s reasons and follow the given order', () => {
+  const a = compareTools([otter, fireflies, fathom], { today: TODAY });
+  const b = compareTools([fathom, otter, fireflies], { today: TODAY });
+  assert.deepEqual(b.slugs, ['fathom', 'otter', 'fireflies']);
+  assert.deepEqual(row(b, 'cost').cells.map((c) => c.slug), ['fathom', 'otter', 'fireflies']);
+  for (const s of a.slugs) {
+    assert.deepEqual(a.choose[s], b.choose[s]);
+    assert.deepEqual(a.drawbacks[s], b.drawbacks[s]);
+  }
+});
+
+test('one failed detail load: rows for the rest, no verdict or reasons', () => {
+  const m = compareTools([otter, { slug: 'broken', failed: true }, fathom], { today: TODAY });
+  assert.equal(m.verdict, 'incomplete');
+  assert.deepEqual(m.failed, ['broken']);
+  assert.deepEqual(m.slugs, ['otter', 'broken', 'fathom']);
+  assert.deepEqual(m.choose, {});
+  assert.ok(m.rows.length > 0);
+  const m2 = compareTools([otter, { slug: 'broken', failed: true }], { today: TODAY });
+  assert.equal(m2.verdict, 'too-few');
+});
+
+test('too few, too many and duplicate picks', () => {
+  assert.equal(compareTools([otter], { today: TODAY }).verdict, 'too-few');
+  const five = ['a', 'b', 'c', 'd', 'e'].map((s) => tool(s));
+  assert.equal(compareTools(five, { today: TODAY }).verdict, 'too-many');
+  assert.throws(() => compareTools([otter, otter], { today: TODAY }));
+});
+
+test('pipelines and Hacker News attention never become reasons', () => {
+  const famous = tool('famous', { pipelines: 9, trendPoints: 5000 });
+  const m = compareTools([famous, tool('quiet')], { today: TODAY });
+  assert.deepEqual(m.context.find((c) => c.slug === 'famous'), { slug: 'famous', pipelines: 9, trendPoints: 5000, alternatives: false });
+  assert.deepEqual(m.choose.famous, []);
+  assert.equal(m.verdict, 'no-differences');
+});
+
+test('every reason and drawback traces to a row or listing with evidence', () => {
+  const cons = tool('cons', { cons: ['Slow export.'], openSource: true });
+  const m = compareTools([otter, fireflies, fathom, cons], { today: TODAY });
+  const valid = new Set([...m.rows.map((r) => r.key), 'capabilities', 'cons']);
+  for (const list of [...Object.values(m.choose), ...Object.values(m.drawbacks)])
+    for (const r of list) {
+      assert.ok(valid.has(r.row), `${r.code} rests on ${r.row}`);
+      assert.ok(r.evidence, `${r.code} has evidence`);
+    }
+  assert.ok(m.drawbacks.cons.some((r) => r.code === 'listed-con' && r.params.text === 'Slow export.'));
+  assert.ok(codes(m, 'cons').includes('open-source'));
+});
+
+test('a capability only one tool lists is marked as a listing, not proof', () => {
+  const m = compareTools([otter, fireflies], { today: TODAY });
+  const r = m.choose.fireflies.find((x) => x.code === 'listed-capability');
+  assert.equal(r.params.capability, 'sales-crm');
+  assert.equal(r.listingOnly, true);
+});
+
+test('priorities mark rows and come first among reasons', () => {
+  const paid = tool('paid', { pricing: 'paid', skillLevel: 'advanced', offer: { ...src(), access: 'paid', billing: 'subscription', plans: [plan('Pro', 5000)] } });
+  const m = compareTools([otter, paid], { today: TODAY, priorities: ['cost'] });
+  assert.equal(row(m, 'cost').priority, true);
+  assert.equal(row(m, 'access').priority, false);
+  assert.equal(m.choose.otter[0].code, 'lowest-cost');
+});
+
+test('real catalog: every curated pair compares without throwing', () => {
+  const dir = new URL('../src/data/tools/', import.meta.url);
+  const all = new Map(readdirSync(dir).map((f) => [f.slice(0, -5), JSON.parse(readFileSync(new URL(f, dir), 'utf8'))]));
+  const rivals = JSON.parse(readFileSync(new URL('../src/data/rivals.json', import.meta.url), 'utf8'));
+  let n = 0;
+  for (const g of rivals.groups) {
+    const picks = g.tools.slice(0, rivals.comparedPerGroup).filter((s) => all.has(s));
+    for (let i = 0; i < picks.length; i++)
+      for (let j = i + 1; j < picks.length; j++) {
+        const entry = (s) => {
+          const t = all.get(s);
+          return tool(s, { name: t.name, capabilities: t.capabilities, category: 'x', pricing: t.pricing, skillLevel: t.skillLevel, openSource: t.openSource, pros: t.pros, cons: t.cons, offer: t.offer, facts: t.facts });
+        };
+        const m = compareTools([entry(picks[i]), entry(picks[j])], { today: TODAY });
+        assert.ok(['differences', 'no-differences', 'insufficient-evidence'].includes(m.verdict));
+        n++;
+      }
+  }
+  assert.ok(n > 10, `compared ${n} pairs`);
+});
+
+// ---------- match.ts: popularity is a tie-breaker only ----------
+const { scoreTool } = await import('../src/lib/match.ts');
+const profile = { goals: [], tasks: [], interests: [], skill: 'beginner', budget: 'free' };
+const weights = new Map([['meeting-notes', 2]]);
+
+test('popularity does not change a score', () => {
+  const quiet = tool('quiet', { popularity: 1 });
+  const loud = tool('loud', { popularity: 99 });
+  assert.equal(scoreTool(quiet, weights, profile), scoreTool(loud, weights, profile));
+});
+
+test('a paid tool on a free budget scores 0 however popular', () => {
+  assert.equal(scoreTool(tool('paid', { pricing: 'paid', popularity: 100 }), weights, profile), 0);
+});
+
+test('a better fit beats a more popular tool; popularity breaks ties', () => {
+  const p = { goals: [], tasks: [], interests: [], skill: 'beginner', budget: 'freemium' };
+  const fit = tool('fit', { popularity: 10 });
+  const hard = tool('hard', { popularity: 100, skillLevel: 'advanced' });
+  const twin = tool('twin', { popularity: 60 });
+  const scored = [fit, hard, twin].map((t) => ({ t, s: scoreTool(t, weights, p) }));
+  assert.ok(scored[0].s > scored[1].s, 'skill fit outranks popularity');
+  assert.equal(scored[0].s, scored[2].s);
+});
+
+console.log(`${passed} compare tests passed${process.exitCode ? ' (with failures)' : ''}`);

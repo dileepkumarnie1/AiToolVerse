@@ -1,4 +1,4 @@
-import taxonomy from '../data/taxonomy.json';
+import taxonomy from '../data/taxonomy.json' with { type: 'json' };
 import type { PipelineIndexEntry, Profile, SkillLevel, ToolIndexEntry } from './types';
 
 const SKILL_RANK: Record<SkillLevel, number> = { beginner: 0, intermediate: 1, advanced: 2 };
@@ -25,11 +25,20 @@ const fitMultiplier = (tool: Pick<ToolIndexEntry, 'pricing' | 'skillLevel'>, pro
   return m;
 };
 
+/**
+ * How well a tool fits: task relevance times fit (budget, skill). Popularity is not part of the score: the
+ * published methodology (/about/) makes it a tie-breaker only, so it can never lift a tool over a better fit
+ * or past a hard constraint (a paid tool on a free budget scores 0).
+ */
 export const scoreTool = (tool: ToolIndexEntry, weights: Map<string, number>, profile: Profile) => {
   const relevance = tool.capabilities.reduce((sum, c, i) => sum + (weights.get(c) ?? 0) * (i === 0 ? 1 : 0.6), 0);
   if (relevance === 0) return 0;
-  return relevance * fitMultiplier(tool, profile) * (0.3 + tool.popularity / 100);
+  return relevance * fitMultiplier(tool, profile);
 };
+
+/** Higher score first; popularity breaks ties only. */
+const byScoreThenPopularity = (a: { tool: ToolIndexEntry; score: number }, b: { tool: ToolIndexEntry; score: number }) =>
+  b.score - a.score || b.tool.popularity - a.tool.popularity;
 
 /** Top tools for the profile, with at most `perCapability` sharing the same primary capability. */
 export const recommendTools = (all: ToolIndexEntry[], profile: Profile, limit = 12, perCapability = 2) => {
@@ -38,7 +47,7 @@ export const recommendTools = (all: ToolIndexEntry[], profile: Profile, limit = 
   return all
     .map((tool) => ({ tool, score: scoreTool(tool, weights, profile) }))
     .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)
+    .sort(byScoreThenPopularity)
     .filter(({ tool }) => {
       const key = tool.capabilities[0];
       const n = counts.get(key) ?? 0;
@@ -60,9 +69,9 @@ export const toolkitByCapability = (all: ToolIndexEntry[], profile: Profile, sec
       capability,
       tools: all
         .filter((t) => t.capabilities.includes(capability))
-        .map((tool) => ({ tool, score: fitMultiplier(tool, profile) * (0.3 + tool.popularity / 100) }))
+        .map((tool) => ({ tool, score: fitMultiplier(tool, profile) }))
         .filter((x) => x.score > 0)
-        .sort((a, b) => b.score - a.score)
+        .sort(byScoreThenPopularity)
         .slice(0, perSection)
         .map((x) => x.tool),
     }))
