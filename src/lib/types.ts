@@ -61,6 +61,10 @@ export interface ToolFacets {
   trialDays?: number;
   /** Lowest listed price: [amount in minor units, currency, period]. */
   from?: [number, string, Plan['period']];
+  /** Lowest per-person price in each currency and billing period, regional plans included: [amount, currency, period]. */
+  prices?: [number, string, 'month' | 'year'][];
+  /** When the offer (access, trial, prices) was checked. Search treats it as current for FRESH_DAYS (src/lib/intent.ts). */
+  checked?: string;
   platforms?: Platform[];
   /** True when every plan works offline. */
   offline?: true;
@@ -150,6 +154,8 @@ export interface ToolIndexEntry {
   trend?: number;
   /** Verified facets, present only for tools with checked facts. */
   facets?: ToolFacets;
+  /** True for open-source tools (the catalog's editorial flag). */
+  openSource?: boolean;
 }
 
 /** A tool's entry for the custom comparison: the index entry plus the details the comparison table shows. */

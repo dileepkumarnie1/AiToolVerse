@@ -38,7 +38,7 @@
       "howTo": ["Paste a few paragraphs at least; very short text gives unreliable scores.", "Read which sentences are highlighted, not just the overall score.", "Treat a high score as a reason to ask questions, not as proof: detectors can be wrong, especially on writing by non-native speakers."],
       "samplePrompt": "Check this essay for AI-written passages and show which sentences drove the score." },
 
-    { "id": "image-generation", "label": "Image generation", "category": "image", "keywords": ["image generation", "text to image", "text-to-image", "ai art", "image creator", "art generator"],
+    { "id": "image-generation", "label": "Image generation", "category": "image", "keywords": ["image generation", "text to image", "text-to-image", "ai art", "image creator", "image generator", "art generator"],
       "howTo": ["Describe subject, style, lighting and composition.", "Generate several variations and upscale the best.", "Check the license before commercial use."],
       "samplePrompt": "[subject], [style] style, [lighting], [camera angle], high detail, [aspect ratio]" },
     { "id": "photo-editing", "label": "Photo editing", "category": "image", "keywords": ["photo edit", "background remov", "upscal", "retouch", "photo enhanc", "remove background"],

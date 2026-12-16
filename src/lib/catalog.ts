@@ -137,6 +137,7 @@ export const toIndexEntry = (t: Tool): ToolIndexEntry => ({
   ...(t.logo ? { logo: true } : {}),
   ...(trends.tools[t.slug] ? { trend: trends.tools[t.slug].points } : {}),
   ...withFacets(t),
+  ...(t.openSource ? { openSource: true as const } : {}),
 });
 
 const withFacets = (t: Tool) => {

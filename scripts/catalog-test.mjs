@@ -93,7 +93,23 @@ test('unknown access gives no facet', () => assert.equal(facetsOf({ offer: offer
 test('access, trial and lowest monthly-equivalent price', () =>
   assert.deepEqual(
     facetsOf({ offer: offer({ access: 'trial', trial: { days: 7 }, plans: [plan({ amount: 2000 }), plan({ name: 'Annual', amount: 18000, period: 'year' }), plan({ name: 'Free', amount: 0 })] }) }),
-    { access: 'trial', trialDays: 7, from: [18000, 'USD', 'year'] },
+    { access: 'trial', trialDays: 7, from: [18000, 'USD', 'year'], prices: [[2000, 'USD', 'month'], [18000, 'USD', 'year']], checked: DAY },
+  ));
+test('budget prices: lowest per currency and period, regional kept, team and usage prices left out', () =>
+  assert.deepEqual(
+    facetsOf({
+      offer: offer({
+        plans: [
+          plan({ amount: 2000 }),
+          plan({ name: 'Go', amount: 39900, currency: 'INR', region: 'IN' }),
+          plan({ name: 'Plus', amount: 199900, currency: 'INR', region: 'IN' }),
+          plan({ name: 'Team', amount: 1000, unit: 'team' }),
+          plan({ name: 'API', amount: 100, period: 'usage', unit: 'usage', usageUnit: '1M tokens' }),
+          plan({ name: 'Pro (annual)', amount: 1500, annualCommitment: true }),
+        ],
+      }),
+    }).prices,
+    [[39900, 'INR', 'month'], [2000, 'USD', 'month'], [18000, 'USD', 'year']],
   ));
 test('a monthly price with an annual commitment is shown as a yearly price', () =>
   assert.deepEqual(facetsOf({ offer: offer({ plans: [plan({ amount: 1699 }), plan({ name: 'Pro (annual)', amount: 833, annualCommitment: true })] }) }).from, [9996, 'USD', 'year']));
