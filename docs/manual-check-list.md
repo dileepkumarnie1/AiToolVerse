@@ -377,3 +377,9 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Ramp | Prices | Plus costs $15 per user a month plus a platform fee, so it is not recorded. |
 | Recombee, Tipalti, Rossum, Sourcegraph Cody | Prices | Only starting prices are shown. |
 | Wren AI, Zendesk AI, Shopify Magic, Tipalti, Rossum, Sourcegraph Cody | Free plan | No free plan is shown as text, so access stays unknown. |
+| Freeletics, GuideGeek, Langflow, Matterport, iPlan.ai, Joinly, Alexa+, Agent Zero | Prices | The pricing page returns 404. |
+| HubSpot AI, Goblin Tools, Marble, Memvid, Gradescope, Parabola, Restb.ai, Rex | Prices | No prices as text without a browser. |
+| FLUX | Prices | Usage-based, with a time-limited discount; not recorded as plans. |
+| Claude | Prices | Only the $100 Max tier is shown as text. |
+| Superagent | Free plan | The catalog mentions a free plan, but the pricing page shows only paid plans. Owner to check. |
+| Freshdesk Freddy, Power Automate | Monthly prices | Only yearly-billed prices are recorded. |
