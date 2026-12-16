@@ -238,3 +238,15 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | lemlist, Gorgias, Monarch | Trial | Free trials are offered; not recorded because the catalog lists them as paid. |
 | Goodnotes | Add-on | AI Pass is a +$9.99 a month add-on; not recorded as a plan. |
 | Helicone, Braintrust, Browserbase | Usage | Usage beyond the included amounts is billed and not recorded. |
+| StudyFetch | Prices | The pricing page returns "not found". |
+| MagicSchool | Prices | The pricing page blocks automated reading (403). |
+| Hume, Mimo, Lovart, LANDR, Tiimo, Lumo, Reve | Prices | The pricing pages need a browser; no prices are shown as text. |
+| You.com | Prices | The pricing page shows only API prices per 1,000 calls; consumer plans not found. |
+| HoneyBook | Prices | The page shows two different yearly prices for each plan. |
+| Aragon | Prices | Each plan shows two prices without saying which is current. |
+| Rask | Prices | Paid plans are $39, $99 and $249 a month, but their names are not shown as text. Free is a 7-day trial with 3 minutes, no card. |
+| Picsart, Rork | Free plan | The pricing pages show no free plan as text, so access stays unknown. Picsart Ultra has a 50% intro offer (not recorded). |
+| Vellum | Free plan | The page says "Start free. Your first tasks are on us"; the catalog lists it as paid, so access stays unknown. |
+| Xero | Prices | First-3-months discounts are shown; only the usual prices are recorded. |
+| Pinecone | Usage | Standard ($50) and Enterprise ($500) are minimum monthly usage, not recorded as plans. |
+| Khanmigo, Semgrep | Other terms | Khanmigo prices exclude sales tax; Semgrep Supply Chain ($30) and Secrets ($15) per contributor are not recorded. |

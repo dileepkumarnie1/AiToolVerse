@@ -22,5 +22,27 @@
   "popularity": 66,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Builder",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "source": "https://www.pinecone.io/pricing/",
+    "checkedAt": "2026-12-16"
+  }
 }

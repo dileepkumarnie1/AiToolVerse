@@ -22,5 +22,58 @@
   "popularity": 64,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Starter (annual)",
+        "amount": 1700,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Pro",
+        "amount": 5000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (annual)",
+        "amount": 4200,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Ultra (1,000 credits)",
+        "amount": 20000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Ultra (1,000 credits, annual)",
+        "amount": 16700,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://rork.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

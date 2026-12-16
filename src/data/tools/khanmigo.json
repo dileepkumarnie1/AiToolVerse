@@ -22,5 +22,35 @@
   "popularity": 74,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Teachers",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Learners and parents",
+        "amount": 400,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Learners and parents (yearly)",
+        "amount": 4400,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "Free for teachers",
+    "source": "https://www.khanmigo.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

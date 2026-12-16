@@ -22,5 +22,34 @@
   "popularity": 66,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "paid",
+    "billing": "once",
+    "plans": [
+      {
+        "name": "Basic",
+        "amount": 2900,
+        "currency": "USD",
+        "period": "once",
+        "unit": "person"
+      },
+      {
+        "name": "Professional",
+        "amount": 3900,
+        "currency": "USD",
+        "period": "once",
+        "unit": "person"
+      },
+      {
+        "name": "Executive",
+        "amount": 5900,
+        "currency": "USD",
+        "period": "once",
+        "unit": "person"
+      }
+    ],
+    "source": "https://www.headshotpro.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
