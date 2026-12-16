@@ -23,5 +23,28 @@
   "popularity": 70,
   "addedAt": "2026-01-15",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Pro",
+        "amount": 24900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "freeLimits": "10 Braintrust credits, 1 GB processed data, 10,000 scores, 14-day retention",
+    "source": "https://www.braintrust.dev/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
