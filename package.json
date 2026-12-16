@@ -16,6 +16,7 @@
     "test:catalog": "node scripts/catalog-test.mjs",
     "test:search": "node scripts/search-test.mjs",
     "test:shortlist": "node scripts/shortlist-test.mjs",
+    "test:compare": "node scripts/compare-test.mjs",
     "test:toolbox": "node scripts/toolbox-test.mjs",
     "changes": "node scripts/fact-changes.mjs",
     "migrate": "node scripts/migrate-catalog.mjs",
