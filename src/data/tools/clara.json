@@ -7,7 +7,7 @@
   "pros": [
     "Works by email, so guests need nothing new.",
     "Handles back-and-forth with several participants.",
-    "Free trial."
+    "Free plan with 8 credits a month."
   ],
   "cons": [
     "Costs more than self-serve booking links.",
@@ -25,5 +25,28 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Pro",
+        "amount": 5000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Team",
+        "amount": 10000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "freeLimits": "8 credits a month per person",
+    "source": "https://www.claralabs.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

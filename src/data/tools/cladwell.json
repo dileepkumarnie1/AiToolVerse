@@ -10,7 +10,7 @@
   ],
   "cons": [
     "You have to add your clothes first.",
-    "Subscription after the trial."
+    "Stylist features need a subscription."
   ],
   "capabilities": [
     "fashion"
@@ -21,5 +21,28 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Your Stylist",
+        "amount": 999,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Your Stylist",
+        "amount": 7999,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "Closet only; no card, no expiry",
+    "source": "https://cladwell.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

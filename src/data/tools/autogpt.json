@@ -24,5 +24,31 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "trial",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Pro",
+        "amount": 5000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Max",
+        "amount": 32000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "trial": {
+      "days": 7,
+      "cardRequired": true
+    },
+    "source": "https://agpt.co/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

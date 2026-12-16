@@ -23,5 +23,28 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Professional",
+        "amount": 59000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team"
+      },
+      {
+        "name": "Team",
+        "amount": 159000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team"
+      }
+    ],
+    "freeLimits": "Sandbox plan",
+    "source": "https://dify.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

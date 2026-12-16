@@ -23,5 +23,34 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "once",
+    "plans": [
+      {
+        "name": "Bronze",
+        "amount": 59900,
+        "currency": "USD",
+        "period": "once",
+        "unit": "person"
+      },
+      {
+        "name": "Silver",
+        "amount": 85900,
+        "currency": "USD",
+        "period": "once",
+        "unit": "person"
+      },
+      {
+        "name": "Gold",
+        "amount": 109900,
+        "currency": "USD",
+        "period": "once",
+        "unit": "person"
+      }
+    ],
+    "source": "https://www.decorilla.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
