@@ -21,5 +21,21 @@
   "popularity": 58,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "1 hour of AI-edited media a month",
+    "source": "https://www.gling.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

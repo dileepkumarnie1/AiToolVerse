@@ -24,5 +24,27 @@
   "popularity": 56,
   "addedAt": "2026-12-16",
   "reviewedAt": "2026-12-16",
-  "source": "research"
+  "source": "research",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Pro",
+        "amount": 2900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Max",
+        "amount": 10000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "source": "https://sourcetable.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
