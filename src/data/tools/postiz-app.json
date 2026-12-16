@@ -22,5 +22,37 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "trial",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Standard",
+        "amount": 2900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Team",
+        "amount": 3900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Pro",
+        "amount": 4900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "trial": {
+      "days": 7
+    },
+    "source": "https://postiz.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

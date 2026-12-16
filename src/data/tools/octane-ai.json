@@ -20,5 +20,43 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Basic",
+        "amount": 5000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Basic (annual)",
+        "amount": 4300,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      },
+      {
+        "name": "Plus",
+        "amount": 20000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Plus (annual)",
+        "amount": 17000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://www.octaneai.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

@@ -21,5 +21,41 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter",
+        "amount": 5900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Starter (yearly)",
+        "amount": 46800,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team"
+      },
+      {
+        "name": "Growth",
+        "amount": 12900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Growth (yearly)",
+        "amount": 94800,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team"
+      }
+    ],
+    "source": "https://sitegpt.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

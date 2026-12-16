@@ -22,5 +22,34 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Basic (yearly)",
+        "amount": 8400,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (yearly)",
+        "amount": 24000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Gold (yearly)",
+        "amount": 120000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team"
+      }
+    ],
+    "source": "https://www.presentations.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
