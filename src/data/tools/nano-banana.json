@@ -22,5 +22,21 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Google AI Plus",
+        "amount": 499,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "Free with a Google Account",
+    "source": "https://gemini.google/subscriptions/",
+    "checkedAt": "2026-12-16"
+  }
 }
