@@ -7,7 +7,7 @@
   "pros": [
     "Impressive video translation and lip-sync feature.",
     "Good selection of high-quality AI avatars.",
-    "Free trial allows for the creation of a short video."
+    "Free plan includes 3 short watermarked videos a month."
   ],
   "cons": [
     "Credit-based system can become expensive.",
@@ -20,6 +20,51 @@
     "translation"
   ],
   "pricing": "freemium",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Creator",
+        "amount": 2900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Creator (annual)",
+        "amount": 2400,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Pro",
+        "amount": 4900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Business",
+        "amount": 14900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "freeLimits": "3 watermarked videos a month, each up to 1 minute",
+    "source": "https://www.heygen.com/pricing",
+    "checkedAt": "2026-12-16"
+  },
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 96,
