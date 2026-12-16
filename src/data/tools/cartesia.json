@@ -16,11 +16,48 @@
   "capabilities": [
     "voice-tts"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 70,
   "addedAt": "2026-01-15",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Startup",
+        "amount": 4900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Scale",
+        "amount": 29900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "freeLimits": "20,000 credits a month",
+    "source": "https://www.cartesia.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

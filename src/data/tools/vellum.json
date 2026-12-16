@@ -22,5 +22,34 @@
   "popularity": 70,
   "addedAt": "2026-01-15",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Mighty",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Super",
+        "amount": 10000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Ultra",
+        "amount": 20000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "source": "https://www.vellum.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

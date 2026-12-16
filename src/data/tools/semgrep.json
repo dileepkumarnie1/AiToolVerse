@@ -22,5 +22,28 @@
   "popularity": 66,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free Edition",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Teams Code (from)",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "Up to 10 contributors and 10 repositories",
+    "source": "https://semgrep.dev/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
