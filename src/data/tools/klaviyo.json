@@ -24,5 +24,28 @@
   "popularity": 78,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Email (from)",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "500 emails a month to 250 active profiles",
+    "source": "https://www.klaviyo.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

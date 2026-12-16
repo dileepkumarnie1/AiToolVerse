@@ -24,5 +24,58 @@
   "popularity": 72,
   "addedAt": "2026-11-13",
   "reviewedAt": "2026-12-05",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter",
+        "amount": 1900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Starter (annual)",
+        "amount": 1200,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Pro",
+        "amount": 3900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (annual)",
+        "amount": 2300,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Business",
+        "amount": 6900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Business (annual)",
+        "amount": 4100,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://www.submagic.co/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

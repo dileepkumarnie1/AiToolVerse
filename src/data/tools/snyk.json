@@ -22,5 +22,27 @@
   "popularity": 74,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Team (from)",
+        "amount": 2500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "source": "https://snyk.io/plans/",
+    "checkedAt": "2026-12-16"
+  }
 }

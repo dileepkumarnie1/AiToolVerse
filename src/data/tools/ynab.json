@@ -22,5 +22,27 @@
   "popularity": 72,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Monthly",
+        "amount": 1499,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Annual",
+        "amount": 10900,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "source": "https://www.ynab.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
