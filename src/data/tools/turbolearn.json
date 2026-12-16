@@ -1,0 +1,30 @@
+{
+  "slug": "turbolearn",
+  "name": "Turbolearn",
+  "url": "https://www.turbo.ai/",
+  "tagline": "A study app that turns lectures, PDFs and YouTube videos into notes, flashcards, quizzes and practice questions.",
+  "about": "Turbolearn takes PDFs, documents, YouTube videos and live lecture recordings and turns them into notes, flashcards, quizzes and podcast-style recaps. It keeps formulas, equations and code formatted for STEM subjects, and notes can be shared and edited together.",
+  "pros": [
+    "Listens to live lectures and writes the notes.",
+    "Keeps math formulas, chemical equations and code readable.",
+    "Library of ready-made AP study guides.",
+    "Shared notes with a document-style editor."
+  ],
+  "cons": [
+    "The site does not list prices or free-tier limits.",
+    "Reviewers find its chatbot less reliable than its notes.",
+    "Scanned image PDFs give weaker results."
+  ],
+  "capabilities": [
+    "study-tools",
+    "summarization",
+    "transcription"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "source": "research"
+}

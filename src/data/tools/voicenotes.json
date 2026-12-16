@@ -1,0 +1,30 @@
+{
+  "slug": "voicenotes",
+  "name": "Voicenotes",
+  "url": "https://voicenotes.com/",
+  "tagline": "A voice-note and meeting app that transcribes what you say, summarises it and lets you ask questions about past notes.",
+  "about": "Voicenotes records voice notes, in-person meetings and calls on your own device, without a bot joining, and turns them into transcripts, summaries and action items. You can search everything you have recorded and ask its AI about it. It covers more than 60 languages.",
+  "pros": [
+    "Apps for iPhone, Android, Mac, Windows, web, Apple Watch and Wear OS.",
+    "Records calls on your device without a bot joining the meeting.",
+    "Ask questions across all your past notes and meetings.",
+    "States that it does not train AI models on your data."
+  ],
+  "cons": [
+    "Free meetings are capped at 30 minutes and history is kept for 14 days.",
+    "Some reviewers report missing or cut-off transcriptions.",
+    "Bot that joins Zoom, Meet and Teams is limited to the Business plan."
+  ],
+  "capabilities": [
+    "transcription",
+    "meeting-notes",
+    "notes-knowledge"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "source": "research"
+}

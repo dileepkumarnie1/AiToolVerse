@@ -1,0 +1,28 @@
+{
+  "slug": "sourcetable",
+  "name": "Sourcetable",
+  "url": "https://sourcetable.com/",
+  "tagline": "A spreadsheet you can ask in plain English to analyse data, write formulas and build charts.",
+  "about": "Sourcetable is a web spreadsheet with an AI assistant: you upload files or connect sources such as databases, Google Analytics or Stripe, then ask questions to get analysis, formulas and charts. It can also run Python and SQL for heavier analysis.",
+  "pros": [
+    "Familiar spreadsheet grid with an AI chat beside it.",
+    "Connects to databases and apps like Stripe and Google Analytics.",
+    "Handles large files, up to 10 GB.",
+    "Half-price plans for students and teachers."
+  ],
+  "cons": [
+    "Free plan limits AI messages each month.",
+    "Fewer chart customisation options than Excel.",
+    "Web only, with no mobile app."
+  ],
+  "capabilities": [
+    "data-analysis"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "source": "research"
+}

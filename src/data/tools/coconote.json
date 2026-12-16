@@ -1,0 +1,30 @@
+{
+  "slug": "coconote",
+  "name": "Coconote",
+  "url": "https://coconote.app/",
+  "tagline": "A note-taking app for students that turns recorded lectures, documents and videos into notes, flashcards and quizzes.",
+  "about": "Coconote records or imports lectures, meetings, PDFs, videos and web links and turns them into organised notes and transcripts. From those it makes flashcards, quizzes, study games and short podcast-style recaps, and you can chat with your notes. It is made by Quizlet and supports more than 100 languages.",
+  "pros": [
+    "Records lectures live on phone or Apple Watch.",
+    "Makes flashcards, quizzes and audio recaps from the same notes.",
+    "Works with recordings, PDFs, videos and web links.",
+    "Apps for iPhone, iPad, Android and the web."
+  ],
+  "cons": [
+    "The free plan caps how many notes you can make.",
+    "Summaries can miss details, so check them against the lecture.",
+    "Reviewers find monthly billing expensive."
+  ],
+  "capabilities": [
+    "study-tools",
+    "transcription",
+    "summarization"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "source": "research"
+}

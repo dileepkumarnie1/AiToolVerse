@@ -1,0 +1,27 @@
+{
+  "slug": "beatoven-ai",
+  "name": "Beatoven.ai",
+  "url": "https://www.beatoven.ai/",
+  "tagline": "A music generator that makes royalty-free background tracks and sound effects for videos, podcasts and games.",
+  "about": "Beatoven.ai creates background music and sound effects from a text prompt, for YouTube videos, podcasts, games and ads. Each download comes with a non-exclusive, perpetual licence, and tracks download as MP3 or WAV.",
+  "pros": [
+    "Every download includes a licence for use in your content.",
+    "Makes sound effects as well as music.",
+    "Downloads as MP3 or WAV."
+  ],
+  "cons": [
+    "Tracks cannot be released on Spotify or Apple Music.",
+    "Beatoven keeps ownership; you get a licence only.",
+    "Aimed at background music rather than full songs with vocals like Suno."
+  ],
+  "capabilities": [
+    "music-generation"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "source": "research"
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "langua",
+  "name": "Langua",
+  "url": "https://languatalk.com/",
+  "tagline": "A language tutor app for spoken conversation practice, with corrections, feedback reports and flashcards from your chats.",
+  "about": "Langua, from LanguaTalk, lets you hold voice or text conversations with an AI tutor whose voices are based on native speakers. It corrects you as you go, sends a feedback report after each chat and turns new words into spaced-repetition flashcards. It suits learners from about A2 to B2, with a guided course for beginners.",
+  "pros": [
+    "Hands-free call mode for spoken practice.",
+    "Flashcards built from words in your own conversations.",
+    "Feedback report after each conversation.",
+    "Web, iPhone and Android with synced progress."
+  ],
+  "cons": [
+    "Unlimited use needs a subscription; the standard plan has daily caps.",
+    "Some users report mispronounced words.",
+    "Best for learners past the beginner stage."
+  ],
+  "capabilities": [
+    "language-learning",
+    "education-tutor"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "source": "research"
+}

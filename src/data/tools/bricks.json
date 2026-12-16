@@ -1,0 +1,28 @@
+{
+  "slug": "bricks",
+  "name": "Bricks",
+  "url": "https://www.thebricks.com/",
+  "tagline": "A tool that turns spreadsheets and PDFs into editable dashboards and reports from a plain-English request.",
+  "about": "Bricks takes CSV, Excel or PDF files and builds dashboards, reports and charts that you then edit by dragging or by typing what you want. Dashboards refresh with new data while keeping their layout, and export to PDF, PowerPoint or Excel.",
+  "pros": [
+    "Builds a whole dashboard from one uploaded file.",
+    "Refresh with new data and keep the layout.",
+    "Exports to PDF, PowerPoint and Excel."
+  ],
+  "cons": [
+    "Free plan allows only 20 AI messages a month.",
+    "Meant for small datasets of a few thousand rows.",
+    "Less depth than Tableau or Power BI for large data."
+  ],
+  "capabilities": [
+    "data-analysis",
+    "presentations"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "source": "research"
+}
