@@ -1,7 +1,7 @@
 // Validates every catalog file and pipeline. Runs before each build and in CI.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { PIPELINES_FILE, RIVALS_FILE, ROOT, TAXONOMY, WEEKLY_DIR, pipelineSchema, readTools, toolSchema, weeklySchema, hostOf } from './lib/catalog.mjs';
+import { FRESH_DAYS, PIPELINES_FILE, RIVALS_FILE, ROOT, TAXONOMY, WEEKLY_DIR, pipelineSchema, readTools, toolSchema, weeklySchema, hostOf } from './lib/catalog.mjs';
 import { reviewFlags } from './lib/copy-rules.mjs';
 import { changeSchema } from './lib/changes.mjs';
 
@@ -149,3 +149,8 @@ const withOffer = all.filter((t) => t.offer).length;
 const withPrices = all.filter((t) => t.offer?.plans?.some((p) => p.amount > 0)).length;
 const withFacts = all.filter((t) => t.facts && Object.keys(t.facts).length).length;
 console.log(`Verified facts: ${withOffer} tools with a checked offer (${withPrices} with prices), ${withFacts} with checked facts, ${changes.length} change records`);
+// H05: an offer counts as current for FRESH_DAYS. Older ones are listed for a recheck, not failed.
+const now = Date.now();
+const stale = all.filter((t) => t.offer && (now - Date.parse(t.offer.checkedAt)) / 86_400_000 > FRESH_DAYS).map((t) => `${t.slug} (${t.offer.checkedAt})`);
+console.log(`Current offers (checked within ${FRESH_DAYS} days): ${withOffer - stale.length} of ${withOffer}`);
+if (stale.length) console.warn(`Recheck, older than ${FRESH_DAYS} days: ${stale.join(', ')}`);

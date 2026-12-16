@@ -3,9 +3,9 @@
 // reading each source. Run with `npm run test:catalog`.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { FACT_KEYS, toolSchema } from './lib/catalog.mjs';
+import { FACT_KEYS, FRESH_DAYS as SCRIPT_FRESH_DAYS, toolSchema } from './lib/catalog.mjs';
 import { changeSchema, diffTool, mergeChanges } from './lib/changes.mjs';
-import { describePlan, facetsOf, formatPrice } from '../src/lib/offer.ts';
+import { budgetPlans, daysSince, describePlan, facetsOf, formatPrice, FRESH_DAYS, isCurrent } from '../src/lib/offer.ts';
 
 let passed = 0;
 const test = (name, fn) => {
@@ -119,6 +119,23 @@ test('regional and usage prices are not the "from" price', () =>
   assert.deepEqual(facetsOf({ offer: offer({ plans: [plan(), plan({ amount: 1000, currency: 'INR', region: 'IN' })] }) }).from, [2000, 'USD', 'month']));
 test('plan-limited facts stay out of the facets', () =>
   assert.deepEqual(facetsOf({ facts: { platforms: fact(['web', 'windows']), offline: fact('yes', { plans: ['Pro'] }), accountRequired: fact('no') } }), { platforms: ['web', 'windows'], noAccount: true }));
+
+// Freshness (owner decision H05: 60 days).
+test('the site and the scripts use the same freshness period', () => assert.equal(FRESH_DAYS, SCRIPT_FRESH_DAYS));
+test('a check is current for 60 days, then not', () => {
+  assert.equal(daysSince('2026-12-01', '2027-01-30'), 60);
+  assert.equal(isCurrent('2026-12-01', '2027-01-30'), true);
+  assert.equal(isCurrent('2026-12-01', '2027-01-31'), false);
+  assert.equal(isCurrent(undefined, '2026-12-01'), false);
+  assert.equal(isCurrent('not a date', '2026-12-01'), false);
+  assert.equal(isCurrent('2026-12-05', '2026-12-01'), false, 'a check date in the future is not trusted');
+});
+test('budget claims use only current, recurring, per-person prices', () => {
+  const o = offer({ plans: [plan(), plan({ name: 'Free', amount: 0 }), plan({ name: 'Team', unit: 'team' }), plan({ name: 'API', period: 'usage', unit: 'usage', usageUnit: 'minute' }), plan({ name: 'Lifetime', period: 'once' })] });
+  assert.deepEqual(budgetPlans(o, '2026-12-16').map((p) => p.name), ['Pro']);
+  assert.deepEqual(budgetPlans(o, '2027-03-01'), [], 'an expired offer backs no claim');
+  assert.deepEqual(budgetPlans(undefined, '2026-12-16'), []);
+});
 
 // Prices as text.
 test('prices in minor units', () => {

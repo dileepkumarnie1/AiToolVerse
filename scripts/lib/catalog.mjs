@@ -113,6 +113,9 @@ export const factsSchema = z
     trainsOnUserData: yesNo.optional(),
   })
   .strict();
+/** Owner decision H05: a checked offer counts as current for this many days (same as src/lib/offer.ts; a test keeps them equal). */
+export const FRESH_DAYS = 60;
+
 export const FACT_KEYS = Object.keys(factsSchema.shape);
 
 const duplicates = (items) => items.filter((item, i) => items.indexOf(item) !== i);

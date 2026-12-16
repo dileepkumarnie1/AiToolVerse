@@ -6,6 +6,8 @@
 // input are same-site /data/tool/<slug>.json paths with a strictly checked slug.
 // Without WebMCP in the browser this does nothing.
 
+import { isCurrent, today } from '../lib/offer';
+
 const SITE = location.origin;
 const MAX_RESULTS = 10;
 
@@ -23,7 +25,7 @@ type ModelContext = { registerTool: (tool: AgentTool) => unknown };
 // facets, is present only for tools with checked facts.
 type SearchIndex = {
   capabilities: [string, string[]][];
-  tools: [string, string, string, string, string, number, number, number[], { access?: string }?][];
+  tools: [string, string, string, string, string, number, number, number[], { access?: string; checked?: string }?][];
   pipelines: [string, string, string][];
 };
 
@@ -68,7 +70,8 @@ async function searchTools(input: Json) {
       tagline: t[2],
       category: t[3],
       pricing: t[4],
-      ...(t[8]?.access ? { access: t[8].access } : {}),
+      // Verified access is reported only while its check is current (60 days, owner decision H05).
+      ...(t[8]?.access && isCurrent(t[8].checked, today()) ? { access: t[8].access, accessChecked: t[8].checked } : {}),
       page: `${SITE}/tools/${t[0]}/`,
       markdown: `${SITE}/tools/${t[0]}.md`,
     })),
@@ -102,7 +105,7 @@ const agentTools: AgentTool[] = [
   {
     name: 'search_ai_tools',
     description:
-      'Search the AIToolVerse catalog of AI tools by task or name. Returns up to 10 tools with tagline, category, pricing, verified access (free, free-plan, trial, credits or paid) where it has been checked, and links to the page and a Markdown version.',
+      'Search the AIToolVerse catalog of AI tools by task or name. Returns up to 10 tools with tagline, category, pricing, verified access (free, free-plan, trial, credits or paid) with its check date where it was checked in the last 60 days, and links to the page and a Markdown version.',
     inputSchema: {
       type: 'object',
       properties: {
