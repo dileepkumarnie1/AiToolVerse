@@ -23,5 +23,21 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Professional",
+        "amount": 3600,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "Community plan for small projects",
+    "source": "https://hex.tech/pricing/",
+    "checkedAt": "2026-12-16"
+  }
 }

@@ -23,5 +23,40 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter (annual)",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Plus (annual)",
+        "amount": 2800,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Professional (annual)",
+        "amount": 4000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "trial": {
+      "days": 7
+    },
+    "source": "https://www.getinboxzero.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

@@ -23,5 +23,28 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Pro",
+        "amount": 1499,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Team",
+        "amount": 2499,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "Limited messages, web searches and coding sessions",
+    "source": "https://mistral.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

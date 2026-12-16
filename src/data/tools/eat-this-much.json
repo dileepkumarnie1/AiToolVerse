@@ -23,5 +23,22 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Premium (annual)",
+        "amount": 500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "Daily meal plans and food tracking",
+    "source": "https://www.eatthismuch.com/pricing/",
+    "checkedAt": "2026-12-16"
+  }
 }
