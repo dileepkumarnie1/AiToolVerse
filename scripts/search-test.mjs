@@ -19,6 +19,7 @@ import {
   similarTools,
 } from '../src/lib/intent.ts';
 import { DEFAULT_FILTERS, hasFilters, parseFilters, parseUnder, serializeFilters } from '../src/lib/searchState.ts';
+import { activeFilterCount, constraintLabel, filterChips, matchReason, money } from '../src/lib/searchView.ts';
 
 let passed = 0;
 const test = (name, fn) => {
@@ -296,5 +297,41 @@ test('budgets in the address', () => {
   for (const bad of ['0-USD', '-5-USD', '5-XX', '5-QQQ', '1e9-USD', '5']) assert.equal(parseUnder(bad), undefined, bad);
 });
 test('long queries are cut in the address too', () => assert.equal(parseFilters(`?q=${'a'.repeat(300)}`, OPTS).q.length, 100));
+
+// U03: how the page words a search (src/lib/searchView.ts).
+test('constraint labels are plain words; budgets keep their currency', () => {
+  assert.equal(constraintLabel({ key: 'access', value: 'free', phrase: 'free' }), 'Free to use');
+  assert.equal(constraintLabel({ key: 'platform', value: 'macos', phrase: 'mac' }), 'macOS');
+  assert.equal(constraintLabel({ key: 'price', max: 50000, currency: 'INR', period: 'month', inclusive: false, phrase: '' }), 'Under ₹500 a month');
+  assert.equal(money(999, 'USD'), '$9.99');
+  assert.equal(money(500, 'JPY'), '¥500');
+});
+test('chips: visible filters and query words, each removable on its own', () => {
+  const f = filters({ q: 'free meeting notes', skill: 'beginner', offline: true });
+  const parsed = parseQuery(f.q, ctx);
+  const chips = filterChips(f, parsed.constraints, { categoryLabel: () => undefined, removeFromQuery: removeConstraint });
+  assert.deepEqual(chips.map((c) => c.label), ['Beginner', 'Works offline', 'Free to use']);
+  assert.equal(chips[0].without.skill, '');
+  assert.equal(chips[0].without.offline, true, 'removing one chip keeps the others');
+  assert.equal(chips[2].fromQuery, true);
+  assert.equal(chips[2].without.q, 'meeting notes', 'removing a query chip removes its words');
+});
+test('a category page does not offer its own category as a chip, nor count it', () => {
+  const f = filters({ category: CATEGORY });
+  assert.deepEqual(filterChips(f, [], { categoryLabel: () => 'X', defaultCategory: CATEGORY, removeFromQuery: removeConstraint }), []);
+  assert.equal(activeFilterCount(f, CATEGORY), 0);
+  assert.equal(activeFilterCount(filters({ category: CATEGORY, pricing: 'paid', opensource: true })), 2 + 1);
+});
+test('match reasons say what matched and which checked facts back it', () => {
+  const opts = { capabilityLabels: labels, capabilityKeywords: capabilities, constraints: [] };
+  const otter = bySlug.get('otter-ai');
+  assert.match(matchReason(otter, { rest: 'meeting notes' }, undefined, opts), /^For meeting notes$/);
+  assert.equal(matchReason(otter, { rest: 'otter' }, undefined, opts), 'Name matches');
+  assert.equal(matchReason(otter, { rest: '' }, undefined, opts), '', 'nothing to explain without a search');
+  const free = { key: 'access', value: 'free', phrase: 'free' };
+  const offline = { key: 'offline', phrase: 'offline' };
+  const reason = matchReason(otter, { rest: '' }, [{ key: 'access', verdict: 'yes', checked: '2026-12-14' }, { key: 'offline', verdict: 'unknown' }], { ...opts, constraints: [free, offline] });
+  assert.equal(reason, 'Free to use · checked 2026-12-14 · Not checked: works offline');
+});
 
 console.log(`${passed} tests passed.`);

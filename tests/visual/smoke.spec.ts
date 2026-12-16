@@ -60,6 +60,76 @@ test('tool explorer lists tools', async ({ page, problems }) => {
   expect(problems).toEqual([]);
 });
 
+// U03: D03's search examples, in the browser.
+const fullCatalog = (page: import('@playwright/test').Page) =>
+  page.waitForFunction(() => !document.querySelector('.tx-results-bar p')?.textContent?.includes('first'));
+
+test('search box: Enter on "a vs b" opens the comparison', async ({ page, problems }, info) => {
+  test.skip(info.project.name === 'mobile', 'keyboard shortcut is a desktop feature');
+  await openSettled(page, '/');
+  await page.keyboard.press('Control+k');
+  await expect(page.locator('dialog.palette')).toBeVisible();
+  await page.keyboard.type('chatgpt vs claude');
+  await expect(page.locator('.palette-group').first()).toHaveText('Best match');
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/compare/chatgpt-vs-claude/');
+  expect(problems).toEqual([]);
+});
+
+test('tools page: a shared search address, chips and Back', async ({ page, problems }) => {
+  await openSettled(page, '/tools/?q=meeting%20notes&skill=beginner');
+  await fullCatalog(page);
+  await expect(page.locator('#tool-search')).toHaveValue('meeting notes');
+  const chip = page.getByRole('button', { name: 'Remove Beginner' });
+  await expect(chip).toBeVisible();
+  await expect(page.locator('.tx-results-bar p').first()).toContainText('for “meeting notes”');
+  await chip.click();
+  await expect(page).not.toHaveURL(/skill=/);
+  await page.goBack();
+  await expect(page).toHaveURL(/skill=beginner/);
+  await expect(page.getByRole('button', { name: 'Remove Beginner' })).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+test('tools page: "free" in a search becomes a removable requirement', async ({ page, problems }) => {
+  await openSettled(page, '/tools/?q=free%20image%20generator');
+  await fullCatalog(page);
+  await page.getByRole('button', { name: /Remove Free to use/ }).click();
+  await expect(page.locator('#tool-search')).toHaveValue('image generator');
+  expect(problems).toEqual([]);
+});
+
+test('tools page: a catalog that fails to load says so and can retry', async ({ page }) => {
+  let fail = true;
+  await page.route('**/data/tools.json', (route) => (fail ? route.abort() : route.continue()));
+  await page.goto('/tools/?q=notes');
+  await expect(page.locator('.tx-alert')).toBeVisible();
+  await expect(page.locator('.tx-results-bar p').first()).toContainText('among the first');
+  fail = false;
+  await page.getByRole('button', { name: 'Retry' }).click();
+  await fullCatalog(page);
+  await expect(page.locator('.tx-alert')).toHaveCount(0);
+});
+
+test('tools page on a phone: short sticky controls and a filter sheet that cancels', async ({ page, problems }, info) => {
+  test.skip(info.project.name !== 'mobile', 'the filter sheet is checked at phone width');
+  await openSettled(page, '/tools/');
+  await page.evaluate(() => window.scrollTo(0, 1200));
+  const bottom = await page.locator('.tx-bar').evaluate((el) => el.getBoundingClientRect().bottom);
+  expect(bottom, 'header and search controls together').toBeLessThan(160);
+  const open = page.getByRole('button', { name: /^Filters/ });
+  await open.click();
+  await page.locator('.tx-sheet').getByLabel('Price').selectOption('paid');
+  await page.keyboard.press('Escape');
+  await expect(page).not.toHaveURL(/pricing=/);
+  await open.click();
+  await page.locator('.tx-sheet').getByLabel('Open source').check();
+  await page.locator('.tx-sheet-foot .btn-primary').click();
+  await expect(page).toHaveURL(/opensource=1/);
+  await expect(open).toContainText('(1)');
+  expect(problems).toEqual([]);
+});
+
 test('pipeline page shows its steps', async ({ page, problems }) => {
   await openSettled(page, '/pipelines/start-a-youtube-channel/');
   expect(await page.locator('main a[href^="/tools/"]').count()).toBeGreaterThan(1);

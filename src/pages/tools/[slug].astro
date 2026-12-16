@@ -80,7 +80,7 @@ const title = pickTitle(
   alternateJson={`/data/tool/${tool.slug}.json`}
   alternateMarkdown={`/tools/${tool.slug}.md`}
 >
-  <article class="container-page pt-12">
+  <article class="container-page pt-12" data-viewed-tool={tool.slug}>
     <nav aria-label="Breadcrumb" class="text-sm muted">
       <a href="/tools/" class="hover:text-(--text-strong)">Tools</a>
       {category && <> / <a href={`/categories/${category.id}/`} class="hover:text-(--text-strong)">{category.label}</a></>}
@@ -216,3 +216,10 @@ const title = pickTitle(
     }
   </article>
 </Base>
+
+<script>
+  // D04/U03: remember this tool as recently viewed, in this browser only (shown in the search box).
+  import { shortlist } from '../../lib/shortlistStore';
+  const slug = document.querySelector<HTMLElement>('[data-viewed-tool]')?.dataset.viewedTool;
+  if (slug) shortlist().recent.view(slug);
+</script>

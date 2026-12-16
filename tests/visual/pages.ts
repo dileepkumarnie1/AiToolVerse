@@ -4,6 +4,7 @@ import { test as base, expect, type Page } from '@playwright/test';
 export const PAGES = [
   { name: 'home', path: '/' },
   { name: 'tools', path: '/tools/' },
+  { name: 'tools-search', path: '/tools/?q=meeting%20notes&skill=beginner' },
   { name: 'tool', path: '/tools/chatgpt/' },
   { name: 'alternatives', path: '/alternatives/chatgpt/' },
   { name: 'best', path: '/best/video-editing/' },

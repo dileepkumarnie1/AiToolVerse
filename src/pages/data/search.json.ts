@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { capabilities, capabilityById, comparisons, pipelines, tools } from '../../lib/catalog';
+import { capabilities, capabilityById, comparisons, pipelines, tools, toolsWithAlternatives } from '../../lib/catalog';
 import { facetsOf } from '../../lib/offer';
 
 const shortName = (name: string) => name.replace(/\s*\(.*?\)/g, '').trim();
@@ -24,6 +24,8 @@ export const GET: APIRoute = () =>
       ]),
       pipelines: pipelines.map((p) => [p.slug, p.title, p.outcome]),
       comparisons: comparisons.map((c) => [c.slug, shortName(c.a.name), shortName(c.b.name)]),
+      // Slugs of tools with an /alternatives/<slug>/ page, so "alternatives to x" can open it directly.
+      alternatives: toolsWithAlternatives.map((t) => t.slug),
     }),
     { headers: { 'content-type': 'application/json' } },
   );
