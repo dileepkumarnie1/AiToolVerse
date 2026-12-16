@@ -24,5 +24,29 @@
   "popularity": 30,
   "addedAt": "2026-11-25",
   "reviewedAt": "2026-12-05",
-  "source": "suggestion"
+  "source": "suggestion",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Pro",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (annual)",
+        "amount": 1600,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "No time limit, no card",
+    "source": "https://kite.new/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

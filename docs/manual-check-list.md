@@ -367,3 +367,13 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Phrase, Replicate | Prices | Usage-based; not recorded as plans. |
 | Moonbeam, Oura, Santiment, ShortlyAI, Skyvern, Sprout Social | Free plan | No free plan is shown as text, so access stays unknown. |
 | Oura | Prices | The membership needs an Oura Ring, sold separately; the first month is free. |
+| Stability AI, Unbabel, Poolside | Prices | The pricing page returns 404. |
+| Segment, Transifex, Nosto, Textio, Perplexity Comet | Prices | No prices as text without a browser. |
+| Together AI, Rev AI, Speechmatics, Plaid, Stripe Radar | Prices | Usage-based; not recorded as plans. |
+| Wordtune Read | Prices | Only discounted yearly prices are shown. |
+| Rebuy | Prices | Built from add-ons; only a starting price is shown. |
+| VerifyWise | Prices | Only a trial and custom pricing are shown. |
+| Nano Banana | Prices | The higher Google AI plans are not named as text; only Google AI Plus is recorded. |
+| Ramp | Prices | Plus costs $15 per user a month plus a platform fee, so it is not recorded. |
+| Recombee, Tipalti, Rossum, Sourcegraph Cody | Prices | Only starting prices are shown. |
+| Wren AI, Zendesk AI, Shopify Magic, Tipalti, Rossum, Sourcegraph Cody | Free plan | No free plan is shown as text, so access stays unknown. |

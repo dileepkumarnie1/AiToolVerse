@@ -23,5 +23,20 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-04",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Enterprise (from, annual)",
+        "amount": 1600000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team"
+      }
+    ],
+    "source": "https://sourcegraph.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
