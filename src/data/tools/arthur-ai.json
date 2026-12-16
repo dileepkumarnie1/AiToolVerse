@@ -22,5 +22,21 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Premium",
+        "amount": 6000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "freeLimits": "Monitoring for up to 4 use cases",
+    "source": "https://www.arthur.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

@@ -24,5 +24,21 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Startup (annual)",
+        "amount": 60000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://www.amplemarket.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

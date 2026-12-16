@@ -22,5 +22,32 @@
   "popularity": 58,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Base",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 6000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "trial": {
+      "days": 14,
+      "cardRequired": false
+    },
+    "freeLimits": "Limited credits",
+    "source": "https://www.unifygtm.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

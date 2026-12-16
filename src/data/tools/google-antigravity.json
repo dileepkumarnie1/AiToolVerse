@@ -24,5 +24,30 @@
   "popularity": 85,
   "addedAt": "2026-11-13",
   "reviewedAt": "2026-12-05",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Team Standard (annual)",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Enterprise (annual)",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "Individual plan at $0 a month",
+    "source": "https://antigravity.google/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
