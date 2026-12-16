@@ -7,7 +7,7 @@
   "pros": [
     "Generates real code you can export and edit.",
     "One-click deployment to Vercel.",
-    "Free plan with monthly credits."
+    "Free plan with a daily message limit."
   ],
   "cons": [
     "Works best within the Vercel and Next.js stack.",
@@ -23,5 +23,21 @@
   "popularity": 90,
   "addedAt": "2026-11-13",
   "reviewedAt": "2026-12-05",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "7 messages a day; deploy to Vercel and sync with GitHub",
+    "source": "https://v0.app/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

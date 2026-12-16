@@ -22,5 +22,35 @@
   "skillLevel": "advanced",
   "popularity": 90,
   "addedAt": "2026-01-01",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (100 credits)",
+        "amount": 2500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Business (100 credits)",
+        "amount": 5000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "freeLimits": "5 build credits a day, up to 30 a month; 20 Cloud credits a month",
+    "source": "https://lovable.dev/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

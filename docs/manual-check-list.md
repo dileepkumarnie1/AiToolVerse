@@ -169,3 +169,8 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Runway | Monthly-billing prices, Team and Enterprise | $15, $35 and $95 appear without a label; only the annual prices ($12, $28, $76 a month) are labelled. The Team tab didn't load as text. |
 | n8n | Monthly prices, trial length, Community edition | Only annual EUR prices show. The trial needs no card but its length isn't stated. The page doesn't say the self-hosted Community edition is free, so `access` stays unknown. |
 | Udio | Paid plan prices, trial card | The pricing page shows no text without a browser. The help centre names Standard and Pro subscriptions and a 7-day Standard trial, so `pricing` is now freemium, but no current prices are stated. |
+| Perplexity | All prices | perplexity.ai/pricing is a 404; /pro shows no text without a browser. |
+| QuillBot, Gamma | All prices | Their pricing pages refuse automated reading (403). |
+| v0 | Plus price | Plus shows $30 with $90 struck through, with no end date, so it may be a promotion. Only the free plan is recorded; Business is $100 per user a month. |
+| Lovable, Bolt | Yearly prices | The pages say "2 months free" (Lovable) and "save up to 28%" (Bolt) yearly, but show no yearly figures as text. Only monthly prices are recorded. |
+| Notion AI | AI add-on | The page shows Notion AI as a trial on Free and Plus and included with Business; no add-on price is stated in the visible text. |
