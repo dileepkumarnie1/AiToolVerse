@@ -250,3 +250,15 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Xero | Prices | First-3-months discounts are shown; only the usual prices are recorded. |
 | Pinecone | Usage | Standard ($50) and Enterprise ($500) are minimum monthly usage, not recorded as plans. |
 | Khanmigo, Semgrep | Other terms | Khanmigo prices exclude sales tax; Semgrep Supply Chain ($30) and Secrets ($15) per contributor are not recorded. |
+| Brisk Teaching, Arcads, Resume Worded, Careerflow | Prices | The pricing pages return "not found". |
+| Expensify | Prices | The pricing page blocks automated reading (403). |
+| Connected Papers, Skywork, Typefully, Aftershoot, Copilot Money | Prices | The pricing pages need a browser; no prices are shown as text. |
+| Smartlead, Creatify | Prices | Plans show several prices or a 50% new-subscriber offer; regular prices unclear. |
+| Lara Translate | Prices | The page toggles EUR and USD and does not say which is shown. |
+| Heptabase | Prices | Pro $8.99, Premium $17.99, Premium+ $53.99 a month are shown, but not whether monthly or yearly. |
+| Vizard | Prices | Paid plan prices load only in a browser; only the free plan is recorded. |
+| Fyxer | Free plan | The page shows a $0 Free tier next to a 7-day trial; the catalog says paid after the trial, so access stays unknown. |
+| Keeper | Trial | "Try free" is shown but no trial length; the catalog says 14 days. Access stays unknown. |
+| Taplio, folk | Trial | 7-day (Taplio) and 14-day, no card (folk) trials; not recorded because the catalog lists them as paid. |
+| Recall, Juicebox, Mermaid, folk | Monthly prices | Only yearly-billed prices are stated as text. Recall has a first-year coupon (not recorded). |
+| Vectorizer.AI, Weaviate, Softr | Usage | API credit packs, Flex pay-as-you-go and AI credit add-ons are not recorded. |
