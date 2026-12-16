@@ -3,27 +3,27 @@
   "name": "Elicit",
   "url": "https://elicit.com/",
   "tagline": "An AI research assistant that helps find papers and extract key information.",
-  "about": "Elicit uses language models to help automate research workflows. You can ask a research question, and it will find relevant papers, summarize their findings, and extract key information into a structured table.",
+  "about": "Elicit finds papers for a research question, summarises them and pulls key details into a table. The free Basic plan includes unlimited search across more than 138 million papers, unlimited summaries and chat with full-text papers; paid plans add systematic reviews, research reports, more data sources and API access.",
   "pros": [
-    "Massively accelerates literature reviews.",
-    "Can find papers without perfect keyword matches.",
-    "Summarizes key takeaways from abstracts."
+    "Finds papers without exact keyword matches.",
+    "Unlimited search, summaries and chat with papers on the free plan.",
+    "Systematic review workflow that screens thousands of papers on paid plans."
   ],
   "cons": [
-    "Focuses primarily on academic papers.",
-    "Summaries may miss nuance from the full text.",
-    "Still requires critical evaluation of the source papers."
+    "Mainly covers academic papers.",
+    "Research Agent and reports are limited on the free plan.",
+    "Paid plans are billed per user and cost more for teams."
   ],
   "capabilities": [
     "research-search",
     "science",
     "summarization"
   ],
-  "pricing": "free",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 72,
   "addedAt": "2026-01-01",
-  "reviewedAt": "2026-12-05",
+  "reviewedAt": "2026-12-16",
   "source": "legacy"
 }
