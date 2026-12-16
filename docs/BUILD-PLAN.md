@@ -78,7 +78,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D14 | Health corrections from the 14 Dec 2026 check | - | review | Health flow opened #161 (Elicit, Cogram); owner approves by comment |
 | D13 | Markdown negotiation and Markdown 404s | H04 | shipped | [#121](https://github.com/dileepkumarnie1/AiToolVerse/pull/121) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49252047221) |
 | D15 | Browser toolbox logic (files never leave the device) | - | shipped | #136: `src/lib/toolbox/`, 21 tests (`npm run test:toolbox`), checked offline in Chromium. U14 should load the PDF code (about 200 KB gzip) only on PDF pages |
-| U14 | Browser toolbox pages | D15, U02 | pending | Owner backlog 2026-12-16 |
+| U14 | Browser toolbox pages | D15, U02 | review | Owner backlog 2026-12-16; built with Opus 5.5 |
 | U15 | "Suggest a correction" on tool pages | U02 | pending | Small; prefilled `/suggest/`, no new data store |
 | H06 | Search Console and Bing access | - | pending | Traffic report 2026-12-16: share Search Console data and register the site in Bing Webmaster Tools; decides order inside D16, U16, U17 and D18 |
 | D16 | Verified free-plan lists | D02 | pending | Data for "free" and "best free" lists per category, only from current verified offers |

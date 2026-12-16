@@ -57,8 +57,8 @@ export default defineConfig({
         "object-src 'none'",
         `form-action 'self'${newsletterOrigin ? ` ${newsletterOrigin}` : ''}`,
         "font-src 'self'",
-        // Profile photos: Google (lh3) and GitHub (avatars) sign-ins.
-        "img-src 'self' data: https://lh3.googleusercontent.com https://avatars.githubusercontent.com",
+        // Profile photos: Google (lh3) and GitHub (avatars) sign-ins. blob: shows images the toolbox makes on the device.
+        "img-src 'self' data: blob: https://lh3.googleusercontent.com https://avatars.githubusercontent.com",
         [
           "connect-src 'self'",
           'https://identitytoolkit.googleapis.com',

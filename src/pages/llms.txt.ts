@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { capabilities, categories, pipelines, tools, toolsWithCapability } from '../lib/catalog';
 import { API_ERRORS, problemType, type ApiErrorCode } from '../../worker/errors';
+import { TOOLBOX_PAGES } from '../lib/toolboxPages';
 
 // A plain-text guide for AI agents and LLM crawlers (https://llmstxt.org/): what the site is, where
 // the pages live, and the JSON files that hold the same data without HTML. Built from the catalog,
@@ -36,6 +37,7 @@ The home page and any missing page answer in Markdown when the request prefers i
 - [Home page as Markdown](${SITE}/index.md): the same content as \`${SITE}/\` with \`Accept: text/markdown\`
 - [Tool as Markdown](${SITE}/tools/chatgpt.md): \`/tools/<slug>.md\`, the tool page without HTML
 - [Pipeline as Markdown](${SITE}/pipelines/start-a-youtube-channel.md): \`/pipelines/<slug>.md\`, every step with its tools
+- [Toolbox page as Markdown](${SITE}/toolbox/merge-pdf.md): \`/toolbox/<slug>.md\`, what a browser utility does and its limits
 
 ## Pages
 
@@ -46,6 +48,12 @@ The home page and any missing page answer in Markdown when the request prefers i
 - [This week in AI](${SITE}/weekly/): a weekly round-up, also as [RSS](${SITE}/weekly/rss.xml)
 - [What changed](${SITE}/feed.xml): the same as RSS
 - [About and methodology](${SITE}/about/): how tools are found, checked and ranked
+
+## Toolbox
+
+Free utilities that run in the visitor's browser: files are never uploaded, and there is no API for them.
+
+${TOOLBOX_PAGES.map((p) => `- [${p.name}](${SITE}/toolbox/${p.slug}/): ${p.intro}`).join('\n')}
 
 Search (\`/tools/?q=\`) and the personal assessment (\`/start/\`) run in the browser; agents should use the JSON files above instead.
 

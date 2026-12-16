@@ -20,6 +20,9 @@ export const PAGES = [
   { name: 'dashboard', path: '/dashboard/' },
   { name: 'about', path: '/about/' },
   { name: 'agent-ready', path: '/agent-ready/' },
+  { name: 'toolbox', path: '/toolbox/' },
+  { name: 'toolbox-pdf', path: '/toolbox/merge-pdf/' },
+  { name: 'toolbox-json', path: '/toolbox/json-formatter/' },
   { name: 'not-found', path: '/no-such-page/', status: 404 },
 ] as const;
 

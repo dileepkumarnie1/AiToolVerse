@@ -283,12 +283,15 @@ test('checkJson names the top-level kind', () => {
 });
 
 // --- Nothing leaves the device ---
-test('toolbox source uses no network API and loads no remote code', () => {
-  const dir = new URL('../src/lib/toolbox/', import.meta.url);
-  for (const f of readdirSync(dir)) {
-    const src = readFileSync(new URL(f, dir), 'utf8').replaceAll('http://www.w3.org/2000/svg', '');
-    for (const bad of [/\bfetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /EventSource/, /sendBeacon/, /importScripts/, /\bimport\s*\(/, /https?:\/\//, /\beval\s*\(/, /new Function/, /localStorage|indexedDB|document\.cookie/]) {
-      assert.ok(!bad.test(src), `${f} matches ${bad}`);
+test('toolbox source and its page islands use no network API and load no remote code', () => {
+  // The logic (D15) and the page islands (U14) alike: files are processed in the tab and never sent anywhere.
+  for (const path of ['../src/lib/toolbox/', '../src/components/toolbox/']) {
+    const dir = new URL(path, import.meta.url);
+    for (const f of readdirSync(dir)) {
+      const src = readFileSync(new URL(f, dir), 'utf8').replaceAll('http://www.w3.org/2000/svg', '');
+      for (const bad of [/\bfetch\s*\(/, /XMLHttpRequest/, /WebSocket/, /EventSource/, /sendBeacon/, /importScripts/, /\bimport\s*\(/, /https?:\/\//, /\beval\s*\(/, /new Function/, /localStorage|indexedDB|document\.cookie/, /dangerouslySetInnerHTML|innerHTML/]) {
+        assert.ok(!bad.test(src), `${f} matches ${bad}`);
+      }
     }
   }
 });
