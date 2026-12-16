@@ -77,7 +77,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | H04 | Worker on page routes | - | shipped | **A — Worker negotiation**, owner decision 2026-12-13 |
 | D14 | Health corrections from the 14 Dec 2026 check | - | pending | Push the ready review below through the health flow; owner approves by comment |
 | D13 | Markdown negotiation and Markdown 404s | H04 | shipped | [#121](https://github.com/dileepkumarnie1/AiToolVerse/pull/121) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49252047221) |
-| D15 | Browser toolbox logic (files never leave the device) | - | pending | Owner backlog 2026-12-16, from the nextool.ai comparison |
+| D15 | Browser toolbox logic (files never leave the device) | - | review | `feat/d15-toolbox`: `src/lib/toolbox/`, 21 tests (`npm run test:toolbox`), checked offline in Chromium. U14 should load the PDF code (about 200 KB gzip) only on PDF pages |
 | U14 | Browser toolbox pages | D15, U02 | pending | Astra; owner backlog 2026-12-16 |
 | U15 | "Suggest a correction" on tool pages | U02 | pending | Astra; small; prefilled `/suggest/`, no new data store |
 
