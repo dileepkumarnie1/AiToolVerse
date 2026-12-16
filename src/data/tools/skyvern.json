@@ -23,5 +23,30 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Hobby",
+        "amount": 2900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 14900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "trial": {
+      "days": 14
+    },
+    "source": "https://www.skyvern.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
