@@ -22,5 +22,20 @@
   "popularity": 56,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Pro",
+        "amount": 3400,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "source": "https://akiflow.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
