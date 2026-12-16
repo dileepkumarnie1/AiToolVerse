@@ -133,8 +133,6 @@
 /tools/jurassic-2/                      /best/developer-api/                          301
 /tools/t5                               /best/developer-api/                          301
 /tools/t5/                              /best/developer-api/                          301
-/tools/glide                            /best/app-builder/                            301
-/tools/glide/                           /best/app-builder/                            301
 /tools/appy-pie-ai                      /best/app-builder/                            301
 /tools/appy-pie-ai/                     /best/app-builder/                            301
 /tools/10web                            /best/app-builder/                            301
@@ -160,6 +158,26 @@
 /categories/Image%20Generation/         /categories/image/                            301
 /categories/Research                    /categories/research/                         301
 /categories/Research/                   /categories/research/                         301
+/categories/Audio                       /categories/audio/                            301
+/categories/Audio/                      /categories/audio/                            301
+/categories/Coding                      /categories/coding/                           301
+/categories/Coding/                     /categories/coding/                           301
+/categories/Data%20%26%20Analytics      /categories/data/                             301
+/categories/Data%20%26%20Analytics/     /categories/data/                             301
+/categories/Data%20&%20Analytics        /categories/data/                             301
+/categories/Data%20&%20Analytics/       /categories/data/                             301
+/categories/Design                      /categories/image/                            301
+/categories/Design/                     /categories/image/                            301
+/categories/LLM%20%2F%20Chatbot         /categories/writing/                          301
+/categories/LLM%20%2F%20Chatbot/        /categories/writing/                          301
+/categories/Productivity                /categories/productivity/                     301
+/categories/Productivity/               /categories/productivity/                     301
+/categories/Video                       /categories/video/                            301
+/categories/Video/                      /categories/video/                            301
+/categories/Website%20Builder           /best/app-builder/                            301
+/categories/Website%20Builder/          /best/app-builder/                            301
+/categories/Writing                     /categories/writing/                          301
+/categories/Writing/                    /categories/writing/                          301
 /cookie-policy                          /privacy/                                     301
 /cookie-policy/                         /privacy/                                     301
 
