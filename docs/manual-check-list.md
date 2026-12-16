@@ -297,3 +297,13 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Rodin | Free plan | The page shows free previews for some models; the catalog says "Paid after the free trial". Access stays unknown. |
 | Zep | Free plan | Only Flex ($125) and Flex Plus ($375) are clear; a free tier is not shown, so access stays unknown. |
 | Zoho Books | Monthly prices | Only yearly-billed prices ($15 and $40 per organisation) are recorded; the monthly figures are not labelled. |
+| Trint, Wonderplan | Pricing page | The pricing pages return "not found". |
+| Voiceflow, Vev, Typeform | Pricing page | The pages show no prices as text without a browser. |
+| Workable | Prices | Prices depend on company size and bundle; not recorded. |
+| Vista Social, VanceAI, Trupeer | Prices | Plan names or billing periods are unclear as text. |
+| Unstract, Ultravox | Prices | Usage-based prices; not recorded as plans. |
+| Viggle AI | Prices | Pro shows a discounted $7.99 (was $9.99); only the free plan is recorded. |
+| Whimsical | Monthly prices | Only the annual-billing prices ($10 and $20 per editor) are recorded. |
+| Visme | Monthly prices | Only yearly prices ($147 and $297 per user) are clear. |
+| Vimcal | Trial | Free trial before subscribing; not recorded because it is listed as paid. |
+| Weights & Biases | Prices | wandb.ai/site/pricing now redirects to CoreWeave's pricing page; Pro "starts at $60 a month". |
