@@ -10,11 +10,11 @@ Implementation playbook for VS Code / Copilot, Claude Code and Codex. The produc
 
 | Lane | Who implements | Boundary |
 |---|---|---|
-| **U** | **GPT-6.3 Astra only**, selected explicitly in the active client | Original concept through final polish: art direction, mockups, copy, visual decisions, all HTML/Astro/JSX, CSS, responsive behavior, client interactions, accessibility, print and email presentation, visible error states, UI tests and visual fixes. Also owns final integration of data into any UI. |
-| **D** | A lower-cost coding model by default, e.g. Sonnet or a smaller available coding model | Schemas, reviewed catalog data, pure functions, indexing, persistence, feeds, nonvisual tests, documentation and automation. No layout, styles, UI strings, DOM or rendered component changes. |
+| **U** | Claude Code with **Opus 5.5**, or **Fable 5.2** where the work needs it (for example design-heavy screens); Sonnet or Haiku for routine sub-tasks as Opus directs | Original concept through final polish: art direction, mockups, copy, visual decisions, all HTML/Astro/JSX, CSS, responsive behavior, client interactions, accessibility, print and email presentation, visible error states, UI tests and visual fixes. Also owns final integration of data into any UI. |
+| **D** | Claude Code with **Opus 5.5**, or **Fable 5.2** where the work needs it; Sonnet or Haiku for routine sub-tasks as Opus directs | Schemas, reviewed catalog data, pure functions, indexing, persistence, feeds, nonvisual tests, documentation and automation. No layout, styles, UI strings, DOM or rendered component changes. |
 | **H** | Owner / human reviewer | Preview decisions, editorial verification, provider choices, account settings and release approval. Not an automatic agent action. |
 
-Claude Code with Opus 5.5 can resume non-UI work or coordinate a handoff when Copilot runs out. Client and model are separate choices: opening Codex does not select Astra. In this roadmap, "Astra" means GPT-6.3 Astra. Verify the exact model and permission to take the U lane in the active session. If unavailable, conflicting or uncertain, preserve any UI work, leave an exact next step and take only a ready D ticket. Do not substitute another version or delegate parts of the UI to a different model, even for a visual regression. No agent needs access to another agent's account.
+Owner decision, 16 Dec 2026: the earlier rule that only GPT-6.3 Astra builds the U lane is withdrawn. Both lanes are built in Claude Code. Opus 5.5 is the default for planning and heavy work; use Fable 5.2 where the work needs it, such as original design and design-heavy screens; Opus hands routine sub-tasks to Sonnet or Haiku. State the selected model in the PR handoff. The lanes still set what a ticket may touch, and one row is still one reviewable PR. No agent needs access to another agent's account.
 
 ### Resume in a new session
 
@@ -78,8 +78,8 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D14 | Health corrections from the 14 Dec 2026 check | - | pending | Push the ready review below through the health flow; owner approves by comment |
 | D13 | Markdown negotiation and Markdown 404s | H04 | shipped | [#121](https://github.com/dileepkumarnie1/AiToolVerse/pull/121) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49252047221) |
 | D15 | Browser toolbox logic (files never leave the device) | - | shipped | #136: `src/lib/toolbox/`, 21 tests (`npm run test:toolbox`), checked offline in Chromium. U14 should load the PDF code (about 200 KB gzip) only on PDF pages |
-| U14 | Browser toolbox pages | D15, U02 | pending | Astra; owner backlog 2026-12-16 |
-| U15 | "Suggest a correction" on tool pages | U02 | pending | Astra; small; prefilled `/suggest/`, no new data store |
+| U14 | Browser toolbox pages | D15, U02 | pending | Owner backlog 2026-12-16 |
+| U15 | "Suggest a correction" on tool pages | U02 | pending | Small; prefilled `/suggest/`, no new data store |
 
 ### Handoff that survives a token limit
 
@@ -122,7 +122,7 @@ If the token expires abruptly, recover from the branch, PR, tests and ledger in 
 
 ## Quality bar for every UI ticket
 
-**Design intent:** give GPT-6.3 Astra creative ownership of the entire experience. Aim for a distinctive, modern field guide that a first-time visitor can use without instructions. The memorable moment should help someone find, compare or use a tool faster. If removing an effect improves clarity or touch usability, remove it. Make the first screen useful even with motion disabled.
+**Design intent:** give the model building the UI ticket creative ownership of the entire experience. Aim for a distinctive, modern field guide that a first-time visitor can use without instructions. The memorable moment should help someone find, compare or use a tool faster. If removing an effect improves clarity or touch usability, remove it. Make the first screen useful even with motion disabled.
 
 - **Art direction:** retain the constellation mark, Funnel Display/Sans, dark Dusk by default, light Refract by choice, one accent per look and existing static water light. Use local logos or intentional monograms. No stock imagery, decorative gradients, autoplay, neon glows, fake ratings, promotional badges or repetitive glass panels. Keep status colors for real statuses. Do not replace the design system with a component framework.
 - **Layout:** design for 320 and 390 px before expanding to tablet and desktop. No prescribed hero split, grid or section order. Reuse `container-page`, heading sizes and spacing utilities where they work. Keep reading lines around 65 characters wide. Use whitespace and hierarchy rather than nested cards. Keep a clear primary action; do not shrink text to make a desktop layout fit.
@@ -137,9 +137,9 @@ Paths below are repo-relative. Each ticket inherits the release and quality gate
 
 ### U01 — Original mobile-first homepage, isolated first preview
 
-1. **GPT-6.3 Astra owns concept, code and review fixes.** Start from user tasks, not a previous mockup. Capture `/` on phone and desktop. Record where a visitor can first search, compare and see a useful example. Record baseline metrics where available and the mobile and security constraints above. Limit this PR to the homepage and its tests; shared shell changes wait for U02.
+1. **The model building this UI ticket owns concept, code and review fixes.** Start from user tasks, not a previous mockup. Capture `/` on phone and desktop. Record where a visitor can first search, compare and see a useful example. Record baseline metrics where available and the mobile and security constraints above. Limit this PR to the homepage and its tests; shared shell changes wait for U02.
 2. Explore two genuinely different ways to make three tasks obvious: "I know the tool", "I know the task" and "I am choosing between tools". Judge them at phone width on clarity, taps to first useful result and how well they work without animation. Build the stronger direction, not two versions. Explain the choice briefly in the PR.
-3. Give the homepage one distinctive moment that demonstrates the directory's value using real catalog data. For example, a visitor trying "meeting notes" could immediately see how to compare suitable tools or follow a real workflow. Astra chooses the interaction and visual language. Do not fake recommendations, imply unsupported filters or make people complete an assessment before exploring.
+3. Give the homepage one distinctive moment that demonstrates the directory's value using real catalog data. For example, a visitor trying "meeting notes" could immediately see how to compare suitable tools or follow a real workflow. The model building the ticket chooses the interaction and visual language. Do not fake recommendations, imply unsupported filters or make people complete an assessment before exploring.
 4. In `src/pages/index.astro`, retain one clear H1, `data-search-open`, keyboard shortcut, `/tools/` fallback, real query examples and the independence promise. Keep search and a direct Compare action visible at 390×844 before scrolling. Preserve access to plans, goals, pipelines, trends, matchups, weekly issues, categories and Agent Check without making every destination compete for attention. Use live counts and handle missing data.
 5. Scope new rules to the homepage in `src/styles/`. Retire obsolete automatic rotation from `src/scripts/hero-rotator.ts` if applicable. Preserve keyboard and touch access, visible focus, static links and real page destinations. No new tracking, external assets, personal storage or security exceptions. Record which choices should carry into U02 after owner review.
 
@@ -158,7 +158,7 @@ Paths below are repo-relative. Each ticket inherits the release and quality gate
 
 1. After home approval, translate only proven reusable choices into `DESIGN.md`, `src/styles/global.css` and `motion.css`. Document surfaces, typography, spacing, focus, buttons, inputs, feedback and dark/light states. Leave unique homepage styling scoped.
 2. In `src/layouts/Base.astro`, `Header.astro` and `Footer.astro` prioritize Tools, Compare and Pipelines. Group secondary destinations without deleting routes: Trending, Weekly, Agent Check, categories, methodology and settings. Keep sign-in, theme, search, dashboard and skip link. Collapse before wrapping, preserve no-JS navigation.
-3. Test a compact mobile header with direct Compare entry. Default to this, not simultaneous top and bottom navigation. If the owner requests a bottom bar after testing, prototype Home / Discover / Compare / Saved in a separate Astra PR. Account for safe areas, keyboard and U04 tray; never stack three fixed bars.
+3. Test a compact mobile header with direct Compare entry. Default to this, not simultaneous top and bottom navigation. If the owner requests a bottom bar after testing, prototype Home / Discover / Compare / Saved in a separate U-lane PR. Account for safe areas, keyboard and U04 tray; never stack three fixed bars.
 
 **Check:** `/`, `/tools/`, `/compare/`, `/dashboard/`, `/weekly/`, `/agent-ready/`, `/404/` or a real missing URL. Verify keyboard menu, sign-in dialog, theme persistence and search on every layout. Explain every shared-shell screenshot delta.
 
@@ -284,7 +284,7 @@ Paths below are repo-relative. Each ticket inherits the release and quality gate
 1. **H02 before implementation:** owner selects approved provider, sender identity, sending path, cost ceiling, consent and deletion policy, delivery cadence, one-click unsubscribe and privacy wording. Monthly digest by default **only if opted in**; offer weekly instead only on approval. Do not assume the generic newsletter form is a personal alert service. If constraints cannot be met, keep public changes and dashboard updates only.
 2. **D09:** begin with a local deterministic matcher between watched slugs and reviewed D02/D08 changes, including replacements. Generate a digest of relevant differences, next unfinished step and verified cheaper options. Deduplicate per event and preference, no mail on initial import, no mail on no changes. Respect pauses, unsubscribe, deleted records and retries. Never place subscription lists or personal data in Git, browser indexes, analytics or public build artifacts.
 3. **D09:** separate a dry-run delivery adapter from an explicitly approved sending integration. Use synthetic recipients, send disabled by default, test suppression and duplicate prevention before any owner-only test. No browser mail secrets or unrestricted Firestore reads. Do not enable real recipients without owner approval, a compliant provider path, monitored limits and an immediate off switch. Record delivery failures without sensitive content.
-4. **U10 Astra:** add optional Watch after Save, per-tool and comparison preferences, a private "What changed" panel, clear delivery status, digest selection, unsubscribe and delete actions. No prechecked boxes, pop-ups or signup walls. Design a concise accessible email with before/after, dates, official source, manage and unsubscribe. Keep `NewsletterForm.astro` RSS fallback, privacy disclosures and approved CSP origins consistent.
+4. **U10:** add optional Watch after Save, per-tool and comparison preferences, a private "What changed" panel, clear delivery status, digest selection, unsubscribe and delete actions. No prechecked boxes, pop-ups or signup walls. Design a concise accessible email with before/after, dates, official source, manage and unsubscribe. Keep `NewsletterForm.astro` RSS fallback, privacy disclosures and approved CSP origins consistent.
 
 **Check:** `/dashboard/`, `/changes/`, saved details, comparison, `/weekly/` and `/privacy/`. Test opt-in/out, changed/unchanged, duplicate run, declined consent, missing provider, removed tool and account deletion. Provide sanitized sample output, never email real users during preview.
 
@@ -441,13 +441,13 @@ Pure, tested logic in `src/lib/toolbox/` for a first set of utilities: **PDF mer
 
 **Check:** tests pass; the bundle for each tool page is reported in the PR; a run with the network blocked still works.
 
-### U14 — Browser toolbox pages (Astra)
+### U14 — Browser toolbox pages
 
 `/toolbox/` index and one page per tool, using D15. Mobile-first drag-and-drop and file picker, page or file reorder, progress, download, clear "Start over". Each page says plainly: **"Your files stay on your device. Nothing is uploaded."** State limits up front. No sign-in, no watermark, no ads. Link each utility to related AI tools and pipelines (for example PDF tools → AI PDF readers). Must work offline after load and degrade with a short message without JavaScript. Add the pages to `tests/visual/pages.ts`, the sitemap, `/llms.txt` and the Markdown versions.
 
 **Check:** phone and desktop, dark and light, keyboard-only use, a 40 MB PDF on a phone, network blocked during processing.
 
-### U15 — "Suggest a correction" on tool pages (Astra, small)
+### U15 — "Suggest a correction" on tool pages (small)
 
 A quiet link on every tool page: "Something wrong? Suggest a correction", opening `/suggest/` with the tool slug prefilled. Reuse the existing create-only, rate-limited suggestion flow in `firestore.rules`; no new collection. Maker verification stays in D11/U11.
 
@@ -455,5 +455,5 @@ A quiet link on every tool page: "Something wrong? Suggest a correction", openin
 
 - **Maker corrections:** D11 defines evidence, ownership verification, expiry, conflict disclosure and a moderated review queue. U11 adds "Suggest a correction" follow-up and dated verified-maker attribution. Makers never edit production directly or purchase rank. Test rejected, expired and disputed claims.
 - **Community stacks:** D11 validates public slugs only and a review/removal process; U11 builds explicit publish preview, attribution and report/remove controls. Default private. No public free-text reviews or star ratings until the owner has sufficient participation and moderation capacity. Test a shared link without sign-in and removal after withdrawal.
-- **Installable experience:** if repeat use justifies it, Astra implements manifest, local icons and install affordance; D11 handles any separately approved cache policy. Start with static shell assets only. Never cache personal data, auth, changing price facts or API responses as authoritative offline results. Test offline fallback, upgrade and uninstall. Do not add push prompts or service workers by default.
+- **Installable experience:** if repeat use justifies it, the U lane implements manifest, local icons and install affordance; D11 handles any separately approved cache policy. Start with static shell assets only. Never cache personal data, auth, changing price facts or API responses as authoritative offline results. Test offline fallback, upgrade and uninstall. Do not add push prompts or service workers by default.
 - **Owner checkpoint:** choose one experiment at a time, add its own ticket and prerequisites above, establish a success measure and rollback before coding. None authorizes a new vendor, billing plan, data collection or production deployment.
