@@ -22,5 +22,66 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Starter",
+        "amount": 1200,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Starter (annual)",
+        "amount": 900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Pro",
+        "amount": 3200,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (annual)",
+        "amount": 2400,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Max",
+        "amount": 4500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Max (annual)",
+        "amount": 3400,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "Watermark on results",
+    "source": "https://letsenhance.io/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

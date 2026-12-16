@@ -22,5 +22,35 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Starter (yearly)",
+        "amount": 18000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team"
+      },
+      {
+        "name": "Pro (yearly)",
+        "amount": 48000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team"
+      }
+    ],
+    "freeLimits": "1,000 responses a month",
+    "source": "https://www.fillout.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

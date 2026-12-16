@@ -23,5 +23,30 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "trial",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Standard",
+        "amount": 9900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Premium",
+        "amount": 49900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "trial": {
+      "days": 7
+    },
+    "source": "https://customgpt.ai/pricing/",
+    "checkedAt": "2026-12-16"
+  }
 }
