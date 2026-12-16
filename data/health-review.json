@@ -1,75 +1,46 @@
 {
-  "checkedAt": "2026-12-09",
+  "checkedAt": "2026-12-14",
   "items": [
     {
-      "slug": "google-lens",
-      "finding": "moved",
+      "slug": "elicit",
+      "finding": "changed",
       "action": "update",
       "patch": {
-        "url": "https://search.google/ways-to-search/lens/"
+        "pricing": "freemium",
+        "about": "Elicit finds papers for a research question, summarises them and pulls key details into a table. The free Basic plan includes unlimited search across more than 138 million papers, unlimited summaries and chat with full-text papers; paid plans add systematic reviews, research reports, more data sources and API access.",
+        "pros": [
+          "Finds papers without exact keyword matches.",
+          "Unlimited search, summaries and chat with papers on the free plan.",
+          "Systematic review workflow that screens thousands of papers on paid plans."
+        ],
+        "cons": [
+          "Mainly covers academic papers.",
+          "Research Agent and reports are limited on the free plan.",
+          "Paid plans are billed per user and cost more for teams."
+        ]
       },
-      "reason": "Google moved the Lens page from lens.google to its own search.google site. The product is unchanged, so only the address needs updating.",
+      "reason": "Listed as free, but Elicit sells paid plans billed per user (Plus, Pro and Scale; Pro from $39 a month billed yearly on 16 Dec) next to a free Basic plan. Full-text chat is now on the free plan. Re-read on 16 Dec 2026.",
       "evidence": [
-        "https://search.google/ways-to-search/lens/"
+        "https://elicit.com/pricing",
+        "https://elicit.com/"
       ]
     },
     {
-      "slug": "alexa-plus",
-      "finding": "moved",
+      "slug": "cogram",
+      "finding": "changed",
       "action": "update",
       "patch": {
-        "url": "https://alexa.amazon.com/"
+        "tagline": "AI agents for architecture and engineering firms that review drawings, answer RFIs and write meeting minutes.",
+        "about": "Cogram works on project tasks for architecture, engineering and construction teams. Its agents review drawing sets against the model and open RFIs, answer RFIs and track submittals, file project email and write meeting minutes and field reports. It connects to Outlook, Teams, Procore, Revit, Bluebeam and common file stores.",
+        "pros": [
+          "Reviews drawing sets and marks up errors before they are built.",
+          "Meeting minutes and field reports in your template.",
+          "Files project email and tracks RFIs and submittals."
+        ]
       },
-      "reason": "alexa.com now redirects to alexa.amazon.com, Amazon's own Alexa+ site. The product is unchanged, so only the address needs updating.",
+      "reason": "Cogram now leads with agents that review drawing sets against the model and answer RFIs; the entry only described email filing and minutes.",
       "evidence": [
-        "https://alexa.amazon.com/about"
-      ]
-    },
-    {
-      "slug": "layla-ai",
-      "finding": "moved",
-      "action": "update",
-      "patch": {
-        "url": "https://layla.ai/"
-      },
-      "reason": "justasklayla.com redirects to layla.ai, which is the same Layla AI travel planner that plans and books trips by chat.",
-      "evidence": [
-        "https://layla.ai/"
-      ]
-    },
-    {
-      "slug": "transifex",
-      "finding": "moved",
-      "action": "update",
-      "patch": {
-        "url": "https://xtm.ai/transifex"
-      },
-      "reason": "XTM International bought Transifex in January 2025, and transifex.com now redirects to the XTM Transifex page. The same localisation platform is still offered there.",
-      "evidence": [
-        "https://xtm.ai/transifex",
-        "https://xtm.cloud/blog/xtm-international-acquires-transifex"
-      ]
-    },
-    {
-      "slug": "playground-v2",
-      "finding": "moved",
-      "action": "remove",
-      "replacement": "playground-ai",
-      "reason": "playground.com now redirects to playgroundai.com, the Playground AI design tool that the catalog already lists as Playground AI. The Playground v2 entry is now a duplicate of it.",
-      "evidence": [
-        "https://playgroundai.com/"
-      ]
-    },
-    {
-      "slug": "fellou",
-      "finding": "moved",
-      "action": "remove",
-      "replacement": "perplexity-comet",
-      "reason": "Every fellou.ai page, including download and pricing, now redirects to Eazo, a no-code app and game maker from the same company, ASI X Inc. The Fellou browser is no longer offered on its site.",
-      "evidence": [
-        "https://eazo.ai/",
-        "https://eazo.ai/about",
-        "https://play.google.com/store/apps/details?id=ai.eazo.portal&hl=en_SG"
+        "https://cogram.com/"
       ]
     }
   ]

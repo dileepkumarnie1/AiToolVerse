@@ -2,12 +2,12 @@
   "slug": "cogram",
   "name": "Cogram",
   "url": "https://cogram.com/",
-  "tagline": "Assistant for architecture and engineering firms: files project email, writes minutes and tracks RFIs.",
-  "about": "Cogram works on project communication for architecture, engineering and construction teams. It files email to projects, writes meeting minutes and field reports, and keeps track of RFIs and submittals.",
+  "tagline": "AI agents for architecture and engineering firms that review drawings, answer RFIs and write meeting minutes.",
+  "about": "Cogram works on project tasks for architecture, engineering and construction teams. Its agents review drawing sets against the model and open RFIs, answer RFIs and track submittals, file project email and write meeting minutes and field reports. It connects to Outlook, Teams, Procore, Revit, Bluebeam and common file stores.",
   "pros": [
-    "Built around AEC project workflows.",
-    "Meeting minutes and field reports from recordings.",
-    "Keeps RFIs and submittals tracked."
+    "Reviews drawing sets and marks up errors before they are built.",
+    "Meeting minutes and field reports in your template.",
+    "Files project email and tracks RFIs and submittals."
   ],
   "cons": [
     "Only for architecture, engineering and construction firms."
@@ -22,6 +22,6 @@
   "skillLevel": "intermediate",
   "popularity": 50,
   "addedAt": "2026-01-01",
-  "reviewedAt": "2026-12-05",
+  "reviewedAt": "2026-12-16",
   "source": "legacy"
 }
