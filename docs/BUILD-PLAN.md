@@ -48,7 +48,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U01 | Original mobile-first homepage | - | shipped | [#117](https://github.com/dileepkumarnie1/AiToolVerse/pull/117) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49164383979) |
 | D01 | Evidence, price and access contract | - | shipped | [#124](https://github.com/dileepkumarnie1/AiToolVerse/pull/124) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49269211555) |
 | U02 | Shared shell and design system | U01 | shipped | [#118](https://github.com/dileepkumarnie1/AiToolVerse/pull/118) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49171908527) |
-| D02 | Verified pilot and change history | D01 | review | Steps 1–3 for the 7 pilot tools (#126). Step 4 `feat/d02-freshness`: 60-day rule (H05) in search, Markdown, WebMCP, budget plans and validation. Next batch: headline comparisons |
+| D02 | Verified pilot and change history | D01 | review | Steps 1–3 for the 7 pilot tools (#126). Step 4 shipped (#132): 60-day rule (H05). Headline batch 1 `feat/d02-headline-batch`: GitHub Copilot (pricing corrected to freemium), Ideogram, HeyGen; Cursor, Midjourney and Synthesia in the manual list. Next: the other headline tools |
 | D03 | Intent search and URL state | D01 | shipped | #130 · pure helpers and 45 query tests (`npm run test:search`); wiring into pages is U03 |
 | D04 | Shortlist and history state | - | shipped | #131 · pure list rules and one shared store (`npm run test:shortlist`, 19 tests); sign-in/out hooks in `userData.ts`; wiring is U03/U04 |
 | U03 | Search, filters and discovery | U02, D02, D03, D04 | pending | Connect shared search |

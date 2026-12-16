@@ -18,6 +18,74 @@
     "logo-branding"
   ],
   "pricing": "freemium",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Plus",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Plus (annual)",
+        "amount": 1600,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Pro",
+        "amount": 6000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (annual)",
+        "amount": 4800,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Max",
+        "amount": 12500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Max (annual)",
+        "amount": 9900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Team (per user)",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Team (per user, annual)",
+        "amount": 2400,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://ideogram.ai/pricing",
+    "checkedAt": "2026-12-16"
+  },
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 93,

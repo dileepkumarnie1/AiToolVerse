@@ -159,3 +159,9 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Otter.ai, Fireflies.ai | Enterprise-only facts (API, SSO) | Plan-limited facts must name a priced plan, and Enterprise is priced on request. |
 | Claude | Whether user data trains models by default | The pricing comparison table shows "Opt-out" but its row labels don't render in text. Confirm on the privacy page. |
 | Claude, Otter.ai, Fireflies.ai, Fathom, Sonix | Indian prices | Their pages showed only USD, so only USD is recorded. Gemini and ChatGPT have both. |
+| Cursor | All prices | On 16 Dec 2026, `cursor.com/pricing` and the Cursor docs pricing page answered with a permanent redirect to `grok.com`. Find out in a browser what happened to Cursor before recording anything; the catalog entry may need the health check. |
+| Midjourney | All prices | `docs.midjourney.com` refuses automated requests (403) and the main site shows no text without a browser. |
+| Synthesia | All prices, and the `pricing` label | A free Basic plan ($0, 10 minutes of video a month, watermark) is shown, but the catalog says "paid". A holiday offer runs until 21 Dec 2026 and the paid plan names disagree on the page (Pro or Team). Recheck after the offer ends. |
+| Ideogram | Free plan | The page mentions "the free plan" but lists no free tier or limits, so `access` stays unknown. No trial for subscriptions. |
+| GitHub Copilot, Ideogram, HeyGen | Indian prices | Their pages showed only USD. |
+| HeyGen | Pro and Business yearly prices | Only Creator's yearly price ($24 a month) is stated in words. |

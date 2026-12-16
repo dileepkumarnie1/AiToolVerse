@@ -10,7 +10,7 @@
     "Free tier for individuals."
   ],
   "cons": [
-    "Requires a subscription after the trial period.",
+    "Higher usage and more models need a paid plan.",
     "Suggestions can sometimes be non-optimal or contain subtle bugs.",
     "Raises questions about code originality and licensing."
   ],
@@ -19,7 +19,60 @@
     "agents",
     "developer-api"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 1000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro+",
+        "amount": 3900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Max",
+        "amount": 10000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Business (per seat)",
+        "amount": 1900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "source": "https://docs.github.com/en/copilot/get-started/plans"
+      },
+      {
+        "name": "Enterprise (per seat)",
+        "amount": 3900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "source": "https://docs.github.com/en/copilot/get-started/plans"
+      }
+    ],
+    "freeLimits": "2,000 code completions a month; models are chosen automatically; no credit card needed",
+    "source": "https://github.com/features/copilot/plans",
+    "checkedAt": "2026-12-16"
+  },
   "openSource": false,
   "skillLevel": "advanced",
   "popularity": 93,
