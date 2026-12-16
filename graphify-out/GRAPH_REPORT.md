@@ -1,17 +1,17 @@
 # Graph Report - AiToolVerse  (2026-12-16)
 
 ## Corpus Check
-- 198 files · ~158,187 words
+- 199 files · ~162,999 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .rules 1, .jsonc 1)
 
 ## Summary
-- 2222 nodes · 4212 edges · 122 communities (113 shown, 9 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 61 edges (avg confidence: 0.79)
+- 2262 nodes · 4344 edges · 118 communities (110 shown, 8 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 66 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7e25dcdd`
+- Built from commit: `9334508a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,7 +20,7 @@
 - Agent Check Worker
 - Agent Check UI and Fixes
 - Health Apply Decisions
-- Discovery Decision Workflow
+- steps
 - Base Layout and Weekly
 - Trends and Weekly Scripts
 - Weekly Workflow
@@ -31,11 +31,11 @@
 - Tool Discovery Research
 - Health Workflow
 - OG Images
-- search.ts
-- Agent Markdown and llms.txt
+- Search Palette
+- compare/[slug].astro
 - Discover Workflow
 - SEO and Share Links
-- steps
+- Health Decision Workflow
 - Plans and Matching
 - Package Scripts
 - Discovery Data Edits
@@ -54,14 +54,14 @@
 - Site Health Checks
 - Dashboard
 - CI Workflow
-- toolboxPages.ts
+- WebMCP Tools
 - Save and Progress
-- steps
+- Discover
 - Package
 - Assessment
 - Tool Explorer
-- QrTool.tsx
-- catalog-test.mjs
+- Catalog Migration
+- Removed Tools and Weekly Body
 - Dependabot
 - Link Checks
 - Health Pr
@@ -73,33 +73,33 @@
 - Live Check
 - Live Check
 - Live Check Summary
-- ref_node_fs
+- PR Body Builder
 - Visual
 - Visual
 - Tsconfig
 - Live Pages
 - Live Check
 - Live Check
-- ToolTile.tsx
+- ToolExplorer.tsx
 - Visual
 - Visual
-- catalog.mjs
+- Copy Rules
 - Site
 - Water
 - Auto Merge
 - Health Decision
 - Package
+- Dashboard.tsx
 - Visual
-- Visual
-- json.ts
-- PdfTool.tsx
+- Package
+- Rss.Xml
 - costs-test.mjs
 - SignInDialog.tsx
 - parse
 - Header.astro
 - worker/pages.ts
 - useAuthUser
-- extractConstraints
+- ToolExplorer
 - [capability].astro
 - react
 - steps
@@ -108,21 +108,18 @@
 - env
 - migrate-catalog.mjs
 - compare-test.mjs
-- [...removed].astro
+- pr-body.mjs
 - costCells
 - index.ts
 - reasonsFor
-- Dashboard.tsx
-- @playwright/test
-- offer.ts
-- lib/types.ts
-- CompareBuilder
-- Base.astro
-- match.ts
-- htmlFacts
-- searchTools
 - env
-- publish
+- decide
+- on
+- lib/types.ts
+- cellsFor
+- ui.ts
+- agent-ready/index.astro
+- htmlFacts
 - decide
 - open
 - AuthButton.tsx
@@ -130,40 +127,39 @@
 - rowProps
 - compareTools
 - on
-- on
 
 ## God Nodes (most connected - your core abstractions)
 1. `createShortlistStore()` - 28 edges
 2. `firebase` - 24 edges
-3. `ToolboxError` - 23 edges
-4. `main()` - 23 edges
-5. `scripts` - 23 edges
-6. `react` - 23 edges
-7. `Dashboard()` - 22 edges
-8. `shortName()` - 19 edges
-9. `loadUserData()` - 19 edges
-10. `astro` - 19 edges
+3. `ToolExplorer()` - 23 edges
+4. `ToolboxError` - 23 edges
+5. `main()` - 23 edges
+6. `scripts` - 23 edges
+7. `react` - 23 edges
+8. `Dashboard()` - 22 edges
+9. `shortName()` - 19 edges
+10. `loadUserData()` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `decode()` --calls--> `qrPixels()`  [EXTRACTED]
-  scripts/toolbox-test.mjs → src/lib/toolbox/qr.ts
 - `build()` --indirect_call--> `input()`  [INFERRED]
   src/scripts/palette.ts → scripts/feed-test.mjs
-- `rejects()` --calls--> `isToolboxError()`  [EXTRACTED]
-  scripts/toolbox-test.mjs → src/lib/toolbox/errors.ts
-- `throwsCode()` --calls--> `isToolboxError()`  [EXTRACTED]
-  scripts/toolbox-test.mjs → src/lib/toolbox/errors.ts
-- `GET()` --calls--> `problemType()`  [EXTRACTED]
-  src/pages/llms.txt.ts → worker/errors.ts
+- `decode()` --calls--> `qrPixels()`  [EXTRACTED]
+  scripts/toolbox-test.mjs → src/lib/toolbox/qr.ts
+- `TOOLS` --calls--> `facetsOf()`  [EXTRACTED]
+  scripts/search-test.mjs → src/lib/offer.ts
+- `rankFn()` --calls--> `rank()`  [EXTRACTED]
+  scripts/search-test.mjs → src/lib/search.ts
+- `intentOf()` --calls--> `parseQuery()`  [EXTRACTED]
+  scripts/search-test.mjs → src/lib/intent.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (122 total, 9 thin omitted)
+## Communities (118 total, 8 thin omitted)
 
 ### Community 0 - "Auth and Header UI"
-Cohesion: 0.13
-Nodes (28): firebase, submitEmail(), submit(), afterSignIn(), ALL_PROVIDERS, configured, connectProvider(), createEmailAccount() (+20 more)
+Cohesion: 0.12
+Nodes (30): firebase, submitEmail(), submit(), afterSignIn(), ALL_PROVIDERS, configured, connectProvider(), createEmailAccount() (+22 more)
 
 ### Community 1 - "Agent Check Worker"
 Cohesion: 0.08
@@ -171,19 +167,19 @@ Nodes (42): browser(), denied, addPick(), cleanList(), cleanSearch(), clearPicks
 
 ### Community 2 - "Agent Check UI and Fixes"
 Cohesion: 0.10
-Nodes (38): AgentCheck(), AgentPath(), Chip(), CopyButton(), FixTile(), heat(), longDate(), Mark() (+30 more)
+Nodes (41): AgentCheck(), AgentPath(), Chip(), CopyButton(), FixTile(), heat(), longDate(), Mark() (+33 more)
 
 ### Community 3 - "Health Apply Decisions"
 Cohesion: 0.04
 Nodes (34): actionable, approved, changes, chosen, decisionText, destOf, DISCOVERY_STATE, effects (+26 more)
 
-### Community 4 - "Discovery Decision Workflow"
-Cohesion: 0.07
-Nodes (28): env, if, runs-on, steps, timeout-minutes, BRANCH, BUILD, COMMENT (+20 more)
+### Community 4 - "steps"
+Cohesion: 0.20
+Nodes (10): steps, id, if, name, run, uses, with, cache (+2 more)
 
 ### Community 5 - "Base Layout and Weekly"
 Cohesion: 0.08
-Nodes (25): ACCESS_RANK, catalog, CATEGORY_ROWS, Cell, CompareModel, CompareOptions, Context, CostBasis (+17 more)
+Nodes (26): ACCESS_RANK, catalog, CATEGORY_ROWS, Cell, CompareModel, CompareOptions, Context, CostBasis (+18 more)
 
 ### Community 6 - "Trends and Weekly Scripts"
 Cohesion: 0.07
@@ -198,8 +194,8 @@ Cohesion: 0.07
 Nodes (28): pipelineSchema, WEEKLY_DIR, weeklySchema, BUZZWORDS, GENERIC_LINES, isGenericLine(), NAMES_WRITTEN_LOWERCASE, reviewFlags() (+20 more)
 
 ### Community 9 - "Tool Pages"
-Cohesion: 0.05
-Nodes (39): compareSlug(), comparisonBySlug, comparisonFor(), comparisons, goals, hasAlternativesPage(), HEADLINE_MATCHUPS, headlineComparisons (+31 more)
+Cohesion: 0.06
+Nodes (35): compareSlug(), comparisonBySlug, comparisonFor(), comparisons, goals, hasAlternativesPage(), HEADLINE_MATCHUPS, interests (+27 more)
 
 ### Community 10 - "Trends Workflow"
 Cohesion: 0.05
@@ -221,23 +217,23 @@ Nodes (30): runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, gr
 Cohesion: 0.16
 Nodes (11): Assessment(), finish(), multi(), toggle(), BUDGETS, SKILLS, StepId, STEPS (+3 more)
 
-### Community 15 - "search.ts"
-Cohesion: 0.31
-Nodes (9): capabilitiesInQuery(), createIndex(), normalize(), queryWords(), rank(), stem(), STOP_WORDS, SUFFIXES (+1 more)
+### Community 15 - "Search Palette"
+Cohesion: 0.24
+Nodes (11): Candidate, capabilitiesInQuery(), createIndex(), Doc, normalize(), queryWords(), rank(), stem() (+3 more)
 
-### Community 16 - "Agent Markdown and llms.txt"
-Cohesion: 0.16
-Nodes (17): alternativesFor(), pipelinesUsingTool(), toolsInCategory(), FACT_LABEL, homeMarkdown(), markdownResponse(), offerSection(), pipelineMarkdown() (+9 more)
+### Community 16 - "compare/[slug].astro"
+Cohesion: 0.13
+Nodes (18): pipelinesUsingTool(), trendOf(), { comparison }, label(), more, nameA, nameB, only() (+10 more)
 
 ### Community 17 - "Discover Workflow"
 Cohesion: 0.05
 Nodes (43): concurrency, cancel-in-progress, group, runs-on, steps, timeout-minutes, env, ANTHROPIC_API_KEY (+35 more)
 
 ### Community 18 - "SEO and Share Links"
-Cohesion: 0.05
-Nodes (42): Props, Props, comparisonsWith(), stepAlternatives(), trendOf(), PRICING_LABEL, SKILL_LABEL, BRAND_SUFFIX (+34 more)
+Cohesion: 0.07
+Nodes (25): Props, Props, comparisonsWith(), stepAlternatives(), BRAND_SUFFIX, clip(), DESCRIPTION_MAX, fullTitle() (+17 more)
 
-### Community 19 - "steps"
+### Community 19 - "Health Decision Workflow"
 Cohesion: 0.22
 Nodes (9): steps, id, if, name, run, uses, with, cache (+1 more)
 
@@ -246,8 +242,8 @@ Cohesion: 0.11
 Nodes (14): pdf-lib@^1.17.1, pdf-lib, decode(), JPEG, PNG, rejects(), tests, throwsCode() (+6 more)
 
 ### Community 21 - "Package Scripts"
-Cohesion: 0.10
-Nodes (27): devDependencies, @anthropic-ai/sdk@^1.20.0, @astrojs/check@^0.9.12, @fontsource/funnel-display@^5.3.1, @fontsource/funnel-sans@^5.3.1, jsqr@^1.4.0, satori@^0.64.3, sharp@^0.35.6 (+19 more)
+Cohesion: 0.11
+Nodes (25): devDependencies, @anthropic-ai/sdk@^1.20.0, @astrojs/check@^0.9.12, @fontsource/funnel-display@^5.3.1, @fontsource/funnel-sans@^5.3.1, jsqr@^1.4.0, satori@^0.64.3, sharp@^0.35.6 (+17 more)
 
 ### Community 22 - "Discovery Data Edits"
 Cohesion: 0.10
@@ -258,12 +254,12 @@ Cohesion: 0.11
 Nodes (16): assets, byId, call(), conforms(), dist, facts, files, isProblem() (+8 more)
 
 ### Community 24 - "Auto Merge Workflow"
-Cohesion: 0.14
-Nodes (13): concurrency, cancel-in-progress, group, types, jobs, name, on, issue_comment (+5 more)
+Cohesion: 0.18
+Nodes (9): concurrency, cancel-in-progress, group, jobs, name, permissions, contents, pull-requests (+1 more)
 
 ### Community 25 - "Health PR Workflow"
-Cohesion: 0.11
-Nodes (26): astro, categoryOf(), pipelines, tools, midSentence(), SITE, clip(), FONTS (+18 more)
+Cohesion: 0.10
+Nodes (24): astro, categoryOf(), pipelines, tools, SITE, clip(), FONTS, h() (+16 more)
 
 ### Community 26 - "Category and Capability Pages"
 Cohesion: 0.13
@@ -271,11 +267,11 @@ Nodes (16): browserImageEnv(), checkPixels(), clampQuality(), compressImage(), C
 
 ### Community 27 - "Pipeline Pages"
 Cohesion: 0.09
-Nodes (32): ALT_PATTERNS, Bare, Check, compact(), Constraint, createNameIndex(), CURRENCY, decide() (+24 more)
+Nodes (32): ALT_PATTERNS, Bare, combineConstraints(), compact(), CURRENCY, decide(), detectIntent(), distance() (+24 more)
 
 ### Community 28 - "Home Page Hero"
-Cohesion: 0.11
-Nodes (17): lines, stars, defaultTaskIndex, tasks, pipelineBySlug, toolBySlug, bothLogos(), EXAMPLES (+9 more)
+Cohesion: 0.10
+Nodes (18): lines, stars, headlineComparisons, groupOf, groups, headline, rest, bothLogos() (+10 more)
 
 ### Community 29 - "Firestore Rules Deploy"
 Cohesion: 0.09
@@ -286,8 +282,8 @@ Cohesion: 0.12
 Nodes (18): [baseDir, prDir], basePages, brokenFrom, changed, decode(), failures, pageUrl(), pr (+10 more)
 
 ### Community 31 - "Compare Builder"
-Cohesion: 0.12
-Nodes (10): access, date, evidence, openApiDocument, platform, pricing, skill, slug (+2 more)
+Cohesion: 0.13
+Nodes (10): SITE, access, date, evidence, platform, pricing, skill, slug (+2 more)
 
 ### Community 32 - "Theme and Astro Config"
 Cohesion: 0.13
@@ -306,22 +302,22 @@ Cohesion: 0.11
 Nodes (20): ending(), flaggedFile, found, line(), md, moved(), only, OWN_ENDINGS (+12 more)
 
 ### Community 36 - "Dashboard"
-Cohesion: 0.08
-Nodes (43): AI_AGENTS, BLOCKED_SUFFIXES, buildReport(), textFile(), CAPTCHA_MARKERS, decodeEntities(), ENTITIES, Fetched (+35 more)
+Cohesion: 0.09
+Nodes (39): AI_AGENTS, BLOCKED_SUFFIXES, buildReport(), textFile(), CAPTCHA_MARKERS, decodeEntities(), ENTITIES, Fetched (+31 more)
 
 ### Community 37 - "CI Workflow"
 Cohesion: 0.11
 Nodes (17): runs-on, steps, jobs, build, name, on, pull_request, push (+9 more)
 
-### Community 38 - "toolboxPages.ts"
-Cohesion: 0.11
-Nodes (23): pipelinesForCapability(), toolboxMarkdown(), GROUP_LABEL, GROUP_PHRASE, ICON, imageLimits, pdfLimits, PRIVACY_LINE (+15 more)
+### Community 38 - "WebMCP Tools"
+Cohesion: 0.07
+Nodes (38): Props, alternativesFor(), pipelinesForCapability(), toolsInCategory(), FACT_LABEL, homeMarkdown(), markdownResponse(), pipelineMarkdown() (+30 more)
 
 ### Community 39 - "Save and Progress"
-Cohesion: 0.19
-Nodes (27): isValidProfile(), adoptGuestShortlist(), clearShortlistScope(), shortlist(), clearAccountCache(), CURRENT_FIELDS, deleteMyData(), fromAccount() (+19 more)
+Cohesion: 0.24
+Nodes (19): isValidProfile(), adoptGuestShortlist(), clearShortlistScope(), clearAccountCache(), CURRENT_FIELDS, deleteMyData(), fromAccount(), fromLegacyFavorites() (+11 more)
 
-### Community 40 - "steps"
+### Community 40 - "Discover"
 Cohesion: 0.18
 Nodes (11): steps, continue-on-error, id, if, name, run, uses, with (+3 more)
 
@@ -330,20 +326,20 @@ Cohesion: 0.09
 Nodes (23): scripts, build, changes, check, dev, discover, health, logos (+15 more)
 
 ### Community 42 - "Assessment"
-Cohesion: 0.20
-Nodes (8): concurrency, cancel-in-progress, group, name, permissions, contents, pull-requests, notify-review.sh script
+Cohesion: 0.14
+Nodes (13): concurrency, cancel-in-progress, group, types, jobs, name, on, issue_comment (+5 more)
 
 ### Community 43 - "Tool Explorer"
-Cohesion: 0.10
-Nodes (19): ALTERNATIVES, bySlug, candidates, capabilities, categoryOfCap, COMPARISONS, ctx, dir (+11 more)
+Cohesion: 0.08
+Nodes (29): ALTERNATIVES, bySlug, candidates, capabilities, categoryOfCap, COMPARISONS, ctx, dir (+21 more)
 
-### Community 44 - "QrTool.tsx"
+### Community 44 - "Catalog Migration"
 Cohesion: 0.33
 Nodes (10): ECC_LABEL, QrTool(), save(), savePng(), Ecc, makeQr(), Qr, QrOptions (+2 more)
 
-### Community 45 - "catalog-test.mjs"
-Cohesion: 0.08
-Nodes (31): accepts(), changes, errorsOf(), offer(), { offer: _offer, facts: _facts, ...base }, rejects(), test(), tool() (+23 more)
+### Community 45 - "Removed Tools and Weekly Body"
+Cohesion: 0.09
+Nodes (29): accepts(), changes, errorsOf(), offer(), { offer: _offer, facts: _facts, ...base }, rejects(), test(), tool() (+21 more)
 
 ### Community 46 - "Dependabot"
 Cohesion: 0.15
@@ -370,8 +366,8 @@ Cohesion: 0.18
 Nodes (9): broken, changed, flaky, out, ran, rows, smoke, visual (+1 more)
 
 ### Community 52 - "Visual and Smoke Tests"
-Cohesion: 0.36
-Nodes (7): cloudflareNoise(), GUEST_PROFILE, isLocal(), loadLazyImages(), openSettled(), PAGES, test
+Cohesion: 0.22
+Nodes (9): @playwright/test@^1.66.0, @playwright/test, cloudflareNoise(), GUEST_PROFILE, isLocal(), loadLazyImages(), openSettled(), PAGES (+1 more)
 
 ### Community 53 - "Health Decision"
 Cohesion: 0.18
@@ -389,9 +385,9 @@ Nodes (10): on, pull_request, push, schedule, workflow_dispatch, branches, paths
 Cohesion: 0.20
 Nodes (7): broken, out, pages, problems, results, tests, walk()
 
-### Community 57 - "ref_node_fs"
-Cohesion: 0.11
-Nodes (17): updated, dir, files, ROOT, toolSchema, distinct(), fmt(), HOW_TO (+9 more)
+### Community 57 - "PR Body Builder"
+Cohesion: 0.15
+Nodes (8): updated, dir, files, ROOT, toolSchema, port, root, types
 
 ### Community 58 - "Visual"
 Cohesion: 0.25
@@ -417,9 +413,9 @@ Nodes (7): GH_REPO, GH_TOKEN, jobs, live, env, runs-on, timeout-minutes
 Cohesion: 0.14
 Nodes (14): steps, continue-on-error, id, if, name, run, uses, with (+6 more)
 
-### Community 64 - "ToolTile.tsx"
-Cohesion: 0.33
-Nodes (9): Props, ToolExplorer(), Props, ToolTile(), isNew(), CapabilityKeywords, Category, ToolCompareEntry (+1 more)
+### Community 64 - "ToolExplorer.tsx"
+Cohesion: 0.11
+Nodes (25): CURRENCIES, DIGITS, Load, PageState, Props, reasonFor(), View, Check (+17 more)
 
 ### Community 65 - "Visual"
 Cohesion: 0.29
@@ -429,7 +425,7 @@ Nodes (7): ALLOW_CONTENT_LOSS, BASE_SHA, GH_TOKEN, PR, REPORT_URL, SITE_DIR, env
 Cohesion: 0.18
 Nodes (11): jobs, visual, continue-on-error, id, if, name, run, uses (+3 more)
 
-### Community 67 - "catalog.mjs"
+### Community 67 - "Copy Rules"
 Cohesion: 0.10
 Nodes (21): zod@^4.6.7, zod, ACCESS, ACCESS_FOR_PRICING, BILLING, capabilityIds, checkedDate, checkOfferAndFacts() (+13 more)
 
@@ -446,32 +442,32 @@ Cohesion: 0.16
 Nodes (16): MAX_QUERY, ACCESS, DEFAULT_FILTERS, FILTER_PARAMS, first(), formatUnder(), hasFilters(), minorDigits() (+8 more)
 
 ### Community 71 - "Health Decision"
-Cohesion: 0.17
-Nodes (14): AgentTool, agentTools, findPipelines(), getTool(), Json, limitOf(), loadIndex(), ModelContext (+6 more)
+Cohesion: 0.10
+Nodes (25): TOOLS, offerSection(), asBilled(), describePlan(), facetsOf(), formatPrice(), FRESH_DAYS, minorDigits() (+17 more)
 
 ### Community 72 - "Package"
-Cohesion: 0.67
-Nodes (3): overrides, css-what, @grpc/grpc-js
+Cohesion: 0.30
+Nodes (5): engines, node, overrides, css-what, @grpc/grpc-js
 
-### Community 73 - "Visual"
-Cohesion: 0.14
-Nodes (17): ShareButton(), ShareIcon(), BUDGET, capLabel, label(), SharedPlan(), SKILL, BUDGETS (+9 more)
+### Community 73 - "Dashboard.tsx"
+Cohesion: 0.07
+Nodes (52): CompareBuilder(), Comparison(), others(), reasons(), unique(), pairSlug(), PRICE_RANK, Props (+44 more)
 
 ### Community 74 - "Visual"
 Cohesion: 0.40
 Nodes (5): on, pull_request, branches, paths-ignore, types
 
-### Community 75 - "json.ts"
+### Community 75 - "Package"
 Cohesion: 0.14
 Nodes (18): Indent, JsonTool(), check(), show(), KIND, checkJson(), formatJson(), isError() (+10 more)
 
-### Community 76 - "PdfTool.tsx"
+### Community 76 - "Rss.Xml"
 Cohesion: 0.10
 Nodes (36): react, Done, EXT, Format, ImageTool(), pick(), run(), size() (+28 more)
 
 ### Community 84 - "costs-test.mjs"
 Cohesion: 0.07
-Nodes (46): alts, pipeline, tools, wtools, addMonths(), Alternative, Charge, chargeFor() (+38 more)
+Nodes (43): alts, pipeline, tools, wtools, addMonths(), Alternative, Charge, chargeFor() (+35 more)
 
 ### Community 85 - "SignInDialog.tsx"
 Cohesion: 0.16
@@ -490,32 +486,32 @@ Cohesion: 0.20
 Nodes (16): RFC-9110, chooseVariant(), MediaRange, parseAccept(), quality(), split(), Variant, Assets (+8 more)
 
 ### Community 89 - "useAuthUser"
-Cohesion: 0.27
-Nodes (14): PipelineProgress(), key(), reset(), toggle(), SaveToolButton(), markNudged(), NudgeKind, shouldNudge() (+6 more)
+Cohesion: 0.22
+Nodes (19): PipelineProgress(), key(), reset(), toggle(), SaveToolButton(), markNudged(), NudgeKind, shouldNudge() (+11 more)
 
-### Community 90 - "extractConstraints"
-Cohesion: 0.29
-Nodes (8): keys(), currencyOf(), extractConstraints(), mask(), scan(), minorDigits(), removeConstraint(), tidy()
+### Community 90 - "ToolExplorer"
+Cohesion: 0.21
+Nodes (8): readView(), today(), ToolExplorer(), apply(), closeSheet(), showResults(), urlFor(), activeFilterCount()
 
 ### Community 91 - "[capability].astro"
-Cohesion: 0.11
-Nodes (18): year, capabilities, categories, toolsWithCapability(), Capability, { capability }, category, flows (+10 more)
+Cohesion: 0.12
+Nodes (18): year, capabilities, categories, toolsWithCapability(), midSentence(), Capability, { capability }, category (+10 more)
 
 ### Community 92 - "react"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (11): ConfirmEmailNotice(), resend(), SuggestForm(), needsEmailConfirmation(), refreshEmailConfirmation(), signInErrorMessage(), config, FirebaseAuthServices (+3 more)
 
 ### Community 93 - "steps"
-Cohesion: 0.22
-Nodes (9): steps, id, if, name, run, uses, with, cache (+1 more)
+Cohesion: 0.08
+Nodes (25): COMMENT, EVENT, GH_REPO, GH_TOKEN, GUARD, NOTIFY_EMAIL, PR, SMTP_PASSWORD (+17 more)
 
 ### Community 94 - "palette.ts"
-Cohesion: 0.14
-Nodes (20): Candidate, Doc, build(), CompareRow, el(), entries, Entry, LIMITS (+12 more)
+Cohesion: 0.12
+Nodes (29): createNameIndex(), shortlist(), build(), CompareRow, direct(), el(), entries, Entry (+21 more)
 
 ### Community 95 - "[...removed].astro"
-Cohesion: 0.08
-Nodes (24): action, Props, months, Props, Props, tools, capabilityById, recentlyAdded() (+16 more)
+Cohesion: 0.06
+Nodes (37): action, Props, defaultTaskIndex, tasks, Props, ToolTile(), months, Props (+29 more)
 
 ### Community 96 - "env"
 Cohesion: 0.22
@@ -529,61 +525,53 @@ Nodes (10): inferCapabilities(), TOOLS_DIR, byKey, failures, legacy, SECTION_ADD
 Cohesion: 0.17
 Nodes (5): fathom, fireflies, otter, profile, weights
 
-### Community 99 - "[...removed].astro"
-Cohesion: 0.22
-Nodes (6): categoryById, capability, description, others, RemovedNote, { slug, note }
+### Community 99 - "pr-body.mjs"
+Cohesion: 0.29
+Nodes (10): readTools(), distinct(), fmt(), HOW_TO, [kind, ...args], longDate(), nameOf(), tools (+2 more)
 
 ### Community 100 - "costCells"
-Cohesion: 0.33
-Nodes (11): bestBy(), cellsFor(), commonBasis(), costCells(), factCell(), lowestOn(), amount(), sourceOf() (+3 more)
+Cohesion: 0.43
+Nodes (8): commonBasis(), costCells(), lowestOn(), amount(), yearlyTotal(), budgetPlans(), daysSince(), isCurrent()
 
 ### Community 101 - "index.ts"
-Cohesion: 0.17
-Nodes (18): normalizeTarget(), API_ERRORS, ApiErrorCode, problemType(), RATE_LIMIT_PERIOD_SECONDS, SITE, RFC-9457, agentCheck() (+10 more)
+Cohesion: 0.20
+Nodes (16): GET(), API_ERRORS, ApiErrorCode, problemType(), RATE_LIMIT_PERIOD_SECONDS, RFC-9457, agentCheck(), fetcher() (+8 more)
 
 ### Community 102 - "reasonsFor"
 Cohesion: 0.70
 Nodes (4): reasonsFor(), cell(), row(), yesAlone()
 
-### Community 103 - "Dashboard.tsx"
-Cohesion: 0.23
-Nodes (14): capLabel, Dashboard(), label(), PathCard(), previousVisit(), RemovedNote, removedNotes, Section() (+6 more)
+### Community 103 - "env"
+Cohesion: 0.22
+Nodes (9): BRANCH, BUILD, COMMENT, EVENT, GUARD, NOTIFY_EMAIL, SMTP_PASSWORD, SMTP_USERNAME (+1 more)
 
-### Community 105 - "offer.ts"
-Cohesion: 0.31
-Nodes (8): TOOLS, asBilled(), facetsOf(), formatPrice(), FRESH_DAYS, minorDigits(), monthly(), PER
+### Community 104 - "decide"
+Cohesion: 0.25
+Nodes (8): env, if, runs-on, timeout-minutes, GH_REPO, GH_TOKEN, PR, decide
+
+### Community 105 - "on"
+Cohesion: 0.40
+Nodes (5): types, on, issue_comment, pull_request_review, types
 
 ### Community 106 - "lib/types.ts"
-Cohesion: 0.20
-Nodes (10): Props, Billing, Evidence, Fact, Pipeline, PipelineStep, ToolFacts, Trend (+2 more)
+Cohesion: 0.16
+Nodes (12): Props, SKILL_LABEL, Access, Billing, Comparison, Evidence, Fact, Offer (+4 more)
 
-### Community 107 - "CompareBuilder"
-Cohesion: 0.21
-Nodes (10): CompareBuilder(), Comparison(), others(), reasons(), unique(), pairSlug(), PRICE_RANK, Props (+2 more)
+### Community 107 - "cellsFor"
+Cohesion: 0.67
+Nodes (4): bestBy(), cellsFor(), factCell(), sourceOf()
 
-### Community 108 - "Base.astro"
-Cohesion: 0.15
-Nodes (8): Props, THEME_COLORS, THEME_KEY, THEME_SCRIPT, analytics, newsletter, isMac, reduceMotion
+### Community 108 - "ui.ts"
+Cohesion: 0.28
+Nodes (6): THEME_COLORS, THEME_KEY, THEME_SCRIPT, isMac, openSearch(), reduceMotion
 
-### Community 109 - "match.ts"
-Cohesion: 0.35
-Nodes (9): byScoreThenPopularity(), capabilityWeights(), choiceCaps(), fitMultiplier(), recommendPipelines(), recommendTools(), scoreTool(), SKILL_RANK (+1 more)
+### Community 109 - "agent-ready/index.astro"
+Cohesion: 0.50
+Nodes (3): how, icons, safely
 
 ### Community 110 - "htmlFacts"
 Cohesion: 0.33
 Nodes (9): blocks(), captchaWidgets(), docsHostOf(), htmlFacts(), named(), shown(), parseAttrs(), plainText() (+1 more)
-
-### Community 111 - "searchTools"
-Cohesion: 0.22
-Nodes (8): intentOf(), checkConstraint(), combineConstraints(), explicitConstraints(), isFresh, legacy(), parseQuery(), searchTools()
-
-### Community 112 - "env"
-Cohesion: 0.25
-Nodes (8): COMMENT, EVENT, GUARD, NOTIFY_EMAIL, SMTP_PASSWORD, SMTP_USERNAME, STATE, env
-
-### Community 113 - "publish"
-Cohesion: 0.25
-Nodes (8): GH_REPO, GH_TOKEN, PR, publish, env, if, runs-on, timeout-minutes
 
 ### Community 114 - "decide"
 Cohesion: 0.25
@@ -605,33 +593,29 @@ Nodes (6): ACTIONABLE, NOTIFY_EMAIL, NOTIFY_KIND, SMTP_PASSWORD, SMTP_USERNAME, 
 Cohesion: 0.33
 Nodes (5): compareTools(), isFailed(), rankByPriority(), sameValue(), statusOf()
 
-### Community 120 - "on"
-Cohesion: 0.40
-Nodes (5): types, on, issue_comment, pull_request_review, types
-
 ### Community 121 - "on"
 Cohesion: 0.40
 Nodes (5): types, on, issue_comment, pull_request_review, types
 
 ## Knowledge Gaps
 - **6 isolated node(s):** `RFC-9457`, `RFC-9457`, `RFC-9457`, `RFC-9457`, `astro/tsconfigs/strict` (+1 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 1077 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 1088 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `notify-review.sh script` connect `Assessment` to `Weekly Workflow`, `Trends Workflow`, `Discovery PR Workflow`, `Health Workflow`, `Health Pr`, `Discover Workflow`, `Live Check`, `Health Decision`, `Auto Merge Workflow`?**
-  _High betweenness centrality (0.112) - this node is a cross-community bridge._
+- **Why does `notify-review.sh script` connect `Auto Merge Workflow` to `Weekly Workflow`, `Assessment`, `Discovery PR Workflow`, `Trends Workflow`, `Health Workflow`, `Health Pr`, `Discover Workflow`, `Live Check`, `Health Decision`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `ToolExplorer()` (e.g. with `today()` and `removeConstraint()`) actually correct?**
+  _`ToolExplorer()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-9457`, `RFC-9457`, `RFC-9457` to the rest of the system?**
   _6 weakly-connected nodes found - possible missing edges._
 - **Should `Auth and Header UI` be split into smaller, more focused modules?**
-  _Cohesion score 0.1265597147950089 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `PdfTool.tsx` to `ToolTile.tsx`, `Package`, `Agent Check UI and Fixes`, `Dashboard.tsx`, `Save and Progress`, `Visual`, `CompareBuilder`, `json.ts`, `QrTool.tsx`, `OG Images`, `AuthButton.tsx`, `Package Scripts`, `SignInDialog.tsx`, `useAuthUser`, `react`?**
+  _Cohesion score 0.11904761904761904 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `Rss.Xml` to `ToolExplorer.tsx`, `Package`, `Agent Check UI and Fixes`, `Save and Progress`, `Dashboard.tsx`, `Package`, `Catalog Migration`, `OG Images`, `AuthButton.tsx`, `Package Scripts`, `SignInDialog.tsx`, `useAuthUser`, `react`?**
   _High betweenness centrality (0.084) - this node is a cross-community bridge._
 - **Should `Agent Check Worker` be split into smaller, more focused modules?**
   _Cohesion score 0.07683000604960677 - nodes in this community are weakly interconnected._
-- **Should `Agent Check UI and Fixes` be split into smaller, more focused modules?**
-  _Cohesion score 0.10077519379844961 - nodes in this community are weakly interconnected._
-- **Should `Health Apply Decisions` be split into smaller, more focused modules?**
-  _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
+- **Why does `zod` connect `Copy Rules` to `Removed Tools and Weekly Body`, `Health Apply Decisions`, `Package Scripts`?**
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._

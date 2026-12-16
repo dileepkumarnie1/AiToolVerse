@@ -1,6 +1,13 @@
 // The search box that opens from any page: Ctrl/⌘ K, "/" or any element marked data-search-open.
 // Loaded on first use, so pages that never search do not download it.
+//
+// U03: a query that names a comparison ("chatgpt vs claude") or asks for alternatives ("alternatives to otter")
+// puts that page first, so Enter opens it. Then tools, comparisons and pipelines, then "See all".
+// With nothing typed: recently viewed tools and (only if turned on) recent searches from this browser
+// (D04, src/lib/shortlistStore.ts), suggested tasks and shortcuts. None of it is put in any link.
 import { createIndex, rank, type Candidate, type Doc } from '../lib/search';
+import { createNameIndex, MAX_QUERY, parseQuery, type IntentContext, type NamedPick } from '../lib/intent';
+import { shortlist } from '../lib/shortlistStore';
 import type { ToolFacets } from '../lib/types';
 
 // Row layouts match src/pages/data/search.json.ts.
@@ -14,6 +21,7 @@ interface SearchIndex {
   tools: ToolRow[];
   pipelines: PipelineRow[];
   comparisons: CompareRow[];
+  alternatives?: string[];
 }
 
 interface Entry {
@@ -27,13 +35,20 @@ interface Entry {
 const PRICING: Record<string, string> = { free: 'Free', freemium: 'Free plan', paid: 'Paid' };
 const SHORTCUTS: Entry[] = [
   { group: 'Go to', href: '/start/', title: 'Get my personal plan', detail: 'Answer five questions' },
-  { group: 'Go to', href: '/tools/', title: 'All tools', detail: 'Browse and filter' },
+  { group: 'Go to', href: '/tools/', title: 'All tools', detail: 'Search and filter' },
   { group: 'Go to', href: '/compare/', title: 'Compare tools', detail: 'Side by side' },
-  { group: 'Go to', href: '/trending/', title: 'Trending', detail: 'Most discussed now' },
-  { group: 'Go to', href: '/weekly/', title: 'This week in AI', detail: 'News and tools' },
   { group: 'Go to', href: '/pipelines/', title: 'Pipelines', detail: 'Step-by-step paths' },
+  { group: 'Go to', href: '/toolbox/', title: 'Free browser tools', detail: 'PDF, images, QR codes' },
 ];
-const LIMITS: Record<string, number> = { Tools: 7, Compare: 3, Pipelines: 3 };
+// Searches people can start from: each shows what the search understands (a task, a requirement, a comparison).
+const SUGGESTED: Entry[] = [
+  { group: 'Try a search', href: '/tools/?q=meeting+notes', title: 'Meeting notes', detail: 'Tools for a task' },
+  { group: 'Try a search', href: '/tools/?q=free+image+generator', title: 'Free image generator', detail: 'With a requirement' },
+  { group: 'Try a search', href: '/compare/chatgpt-vs-claude/', title: 'ChatGPT vs Claude', detail: 'A comparison' },
+  { group: 'Try a search', href: '/alternatives/chatgpt/', title: 'Alternatives to ChatGPT', detail: 'Similar tools' },
+];
+const LIMITS: Record<string, number> = { 'Best match': 1, Tools: 7, Compare: 3, Pipelines: 3 };
+const ORDER = Object.keys(LIMITS);
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
   const node = document.createElement(tag);
@@ -46,9 +61,11 @@ let dialog: HTMLDialogElement | null = null;
 let input: HTMLInputElement;
 let list: HTMLElement;
 let status: HTMLElement;
+let tools: HTMLElement;
 let entries: Entry[] = [];
 let active = 0;
 let popular: Entry[] = [];
+let toolBySlug = new Map<string, Entry>();
 let search: ((query: string) => Entry[]) | null = null;
 let loading: Promise<void> | null = null;
 
@@ -60,9 +77,25 @@ const toolEntry = (row: ToolRow): Entry => ({
   logo: row[5] ? `/logos/${row[0]}.webp` : '',
 });
 
+/** The page a query asks for outright: a comparison or an alternatives page. */
+const direct = (query: string, ctx: IntentContext): Entry | null => {
+  const { intent } = parseQuery(query, ctx);
+  const nameOf = (p: NamedPick) => (p.status === 'one' ? (toolBySlug.get(p.slug)?.title ?? p.phrase) : p.phrase);
+  if (intent.kind === 'compare' && intent.href) {
+    const title = intent.picks.map(nameOf).join(' vs ');
+    return { group: 'Best match', href: intent.href, title, detail: intent.curated ? 'Side-by-side comparison' : 'Build this comparison' };
+  }
+  if (intent.kind === 'alternatives' && intent.href) {
+    return { group: 'Best match', href: intent.href, title: `Alternatives to ${nameOf(intent.pick)}`, detail: 'Similar tools, compared' };
+  }
+  return null;
+};
+
+const fetchIndex = () =>
+  fetch('/data/search.json').then((res) => (res.ok ? (res.json() as Promise<SearchIndex>) : Promise.reject(new Error(String(res.status)))));
+
 const load = () =>
-  (loading ??= fetch('/data/search.json')
-    .then((res) => (res.ok ? (res.json() as Promise<SearchIndex>) : Promise.reject(new Error(String(res.status)))))
+  (loading ??= fetchIndex()
     .then((index) => {
       const byId = new Map<string, Entry>();
       const candidates = new Map<string, Candidate>();
@@ -73,8 +106,11 @@ const load = () =>
         docs.push({ id, ...doc });
         candidates.set(id, { id, ...candidate });
       };
+      toolBySlug = new Map();
       for (const row of index.tools) {
-        add(`t:${row[0]}`, toolEntry(row), { name: row[1], text: row[2], caps: row[3] }, {
+        const entry = toolEntry(row);
+        toolBySlug.set(row[0], entry);
+        add(`t:${row[0]}`, entry, { name: row[1], text: row[2], caps: row[3] }, {
           name: row[1],
           capabilities: row[7].map((i) => capabilities[i]?.id ?? ''),
           weight: 0.5 + row[6] / 100,
@@ -89,15 +125,27 @@ const load = () =>
         const entry = { group: 'Compare', href: `/compare/${row[0]}/`, title, detail: 'Side-by-side comparison' };
         add(`c:${row[0]}`, entry, { name: title, text: '', caps: '' }, { name: title, capabilities: [], weight: 1 });
       }
-      const mini = createIndex(docs);
-      popular = [...index.tools].sort((a, b) => b[6] - a[6]).slice(0, 5).map((row) => ({ ...toolEntry(row), group: 'Popular tools' }));
-      search = (query) => {
-        const taken: Record<string, number> = {};
-        return rank(mini, query, candidates, capabilities)
-          .map((id) => byId.get(id)!)
-          .filter((entry) => (taken[entry.group] = (taken[entry.group] ?? 0) + 1) <= LIMITS[entry.group])
-          .sort((a, b) => Object.keys(LIMITS).indexOf(a.group) - Object.keys(LIMITS).indexOf(b.group));
+      const ctx: IntentContext = {
+        names: createNameIndex(index.tools.map((row) => ({ slug: row[0], name: row[1] }))),
+        comparisons: new Set(index.comparisons.map((row) => row[0])),
+        alternatives: new Set(index.alternatives ?? []),
       };
+      const mini = createIndex(docs);
+      popular = [...index.tools].sort((a, b) => b[6] - a[6]).slice(0, 4).map((row) => ({ ...toolEntry(row), group: 'Popular tools' }));
+      search = (query) => {
+        const best = direct(query, ctx);
+        const taken: Record<string, number> = best ? { 'Best match': 1 } : {};
+        const found = rank(mini, query, candidates, capabilities)
+          .map((id) => byId.get(id)!)
+          .filter((entry) => entry.href !== best?.href)
+          .filter((entry) => (taken[entry.group] = (taken[entry.group] ?? 0) + 1) <= LIMITS[entry.group]);
+        return [...(best ? [best] : []), ...found].sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
+      };
+    })
+    .catch((err) => {
+      // Let a later open try again.
+      loading = null;
+      throw err;
     }));
 
 const setActive = (index: number) => {
@@ -109,11 +157,49 @@ const setActive = (index: number) => {
   options[active].scrollIntoView({ block: 'nearest' });
 };
 
+/** Recently viewed tools and, when turned on, recent searches: read from this browser only. */
+const personal = (): Entry[] => {
+  const snap = shortlist().getSnapshot();
+  const seen = snap.recent
+    .map((slug) => toolBySlug.get(slug))
+    .filter((e): e is Entry => e !== undefined)
+    .slice(0, 4)
+    .map((e) => ({ ...e, group: 'Recently viewed' }));
+  const searches = snap.searchHistory
+    ? snap.searches.slice(0, 4).map((q) => ({ group: 'Recent searches', href: `/tools/?q=${encodeURIComponent(q)}`, title: q, detail: '' }))
+    : [];
+  return [...seen, ...searches];
+};
+
+/** The controls for this browser's history, shown only with an empty query. */
+const renderTools = (query: string) => {
+  tools.replaceChildren();
+  if (query) return;
+  const snap = shortlist().getSnapshot();
+  const button = (label: string, onClick: () => void, pressed?: boolean) => {
+    const b = el('button', 'palette-tool', label);
+    b.type = 'button';
+    if (pressed !== undefined) b.setAttribute('aria-pressed', String(pressed));
+    b.addEventListener('click', () => {
+      onClick();
+      render();
+      input.focus();
+    });
+    tools.append(b);
+  };
+  if (snap.recent.length) button('Clear recently viewed', () => shortlist().recent.clear());
+  button(snap.searchHistory ? 'Remember my searches: on' : 'Remember my searches: off', () => shortlist().searches.setEnabled(!snap.searchHistory), snap.searchHistory);
+  if (snap.searchHistory && snap.searches.length) button('Clear searches', () => shortlist().searches.clear());
+  const note = el('span', 'palette-tool-note', snap.persistent ? 'Kept in this browser only.' : 'Kept until you close this page.');
+  tools.append(note);
+};
+
 const render = () => {
   const query = input.value.trim();
-  if (!query) entries = [...SHORTCUTS, ...popular];
+  if (!query) entries = [...personal(), ...SUGGESTED, ...SHORTCUTS, ...(search ? popular : [])];
   else if (search) entries = [...search(query), { group: 'More', href: `/tools/?q=${encodeURIComponent(query)}`, title: `See all tools for “${query}”`, detail: '' }];
   else entries = [];
+  renderTools(query);
 
   list.replaceChildren();
   let group = '';
@@ -148,12 +234,35 @@ const render = () => {
     if (entry.detail) text.append(el('span', 'palette-detail', entry.detail));
     link.append(text);
     link.addEventListener('pointermove', () => i !== active && setActive(i));
+    link.addEventListener('click', () => remember(query));
     item.append(link);
     list.append(item);
   });
   const count = query && search ? entries.length - 1 : entries.length;
-  status.textContent = !search ? 'Loading…' : query && count === 0 ? 'No matches. Try fewer words.' : '';
+  if (!search && loading) status.textContent = query ? 'Loading the catalog…' : '';
+  else status.textContent = query && search && count === 0 ? `No tools, comparisons or pipelines match “${query}”. Try fewer words, or see all tools.` : '';
   setActive(0);
+};
+
+/** A submitted search is kept only when search history is turned on (the store checks). Typing is never kept. */
+const remember = (query: string) => {
+  if (query) shortlist().searches.add(query);
+};
+
+const showFailure = () => {
+  status.replaceChildren();
+  status.append(el('span', '', 'Search could not load. '));
+  const retry = el('button', 'palette-retry', 'Try again');
+  retry.type = 'button';
+  retry.addEventListener('click', () => {
+    status.textContent = 'Loading the catalog…';
+    load().then(render, showFailure);
+    input.focus();
+  });
+  status.append(retry, el('span', '', ' or '));
+  const all = el('a', 'palette-retry', 'open the tools page');
+  all.href = '/tools/';
+  status.append(all);
 };
 
 const build = () => {
@@ -163,8 +272,8 @@ const build = () => {
   const row = el('div', 'palette-input-row');
   input = el('input', 'palette-input');
   input.type = 'search';
-  input.placeholder = 'Search tools, comparisons, pipelines…';
-  input.maxLength = 100;
+  input.placeholder = 'Search tools, tasks, “a vs b”…';
+  input.maxLength = MAX_QUERY;
   input.autocomplete = 'off';
   input.spellcheck = false;
   input.setAttribute('role', 'combobox');
@@ -182,9 +291,10 @@ const build = () => {
   list.setAttribute('aria-label', 'Results');
   status = el('p', 'palette-status');
   status.setAttribute('role', 'status');
+  tools = el('div', 'palette-tools');
   const foot = el('p', 'palette-foot', '↑ ↓ to move · Enter to open · Esc to close');
   foot.setAttribute('aria-hidden', 'true');
-  box.append(row, status, list, foot);
+  box.append(row, status, list, tools, foot);
   dialog.append(box);
 
   input.addEventListener('input', render);
@@ -197,10 +307,14 @@ const build = () => {
       event.preventDefault();
       dialog?.close();
     } else if (event.key === 'Enter') {
+      const query = input.value.trim();
       const target = entries[active];
-      if (!target) return;
       event.preventDefault();
-      location.assign(target.href);
+      // Before the index loads, Enter still searches: the tools page reads the same query.
+      const href = target?.href ?? (query ? `/tools/?q=${encodeURIComponent(query)}` : '');
+      if (!href) return;
+      remember(query);
+      location.assign(href);
     }
   });
   // A click on the dimmed area around the box closes the search.
@@ -215,7 +329,5 @@ export const openPalette = (query = '') => {
   dialog.showModal();
   render();
   input.focus();
-  load().then(render, () => {
-    status.textContent = 'Search could not load. Open the tools page instead.';
-  });
+  load().then(render, showFailure);
 };

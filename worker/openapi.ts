@@ -405,6 +405,11 @@ export const openApiDocument = {
             description: `[comparison slug, first tool, second tool]; the page is ${SITE}/compare/{slug}/`,
             items: { type: 'array', prefixItems: [{ type: 'string' }, { type: 'string' }, { type: 'string' }], minItems: 3, maxItems: 3 },
           },
+          alternatives: {
+            type: 'array',
+            description: `Slugs of tools that have an alternatives page, ${SITE}/alternatives/{slug}/`,
+            items: slug,
+          },
         },
       },
     },
