@@ -1,0 +1,30 @@
+{
+  "slug": "anara",
+  "name": "Anara",
+  "url": "https://anara.com/",
+  "tagline": "A research workspace that searches scientific papers and answers questions about your files with clickable citations.",
+  "about": "Anara, formerly Unriddle, searches millions of papers, including PubMed and trial registries, and answers questions across a paper, a folder or your whole library with passage-level citations. It can pull answers from many papers into a table and help write with citations, exporting to Word, LaTeX and BibTeX.",
+  "pros": [
+    "Every answer links to the exact passage in the source.",
+    "Turns a folder of papers into a table, one row per paper.",
+    "Imports from Zotero and Mendeley and by DOI or PubMed ID.",
+    "Web app, iPhone app and a Microsoft Word add-in."
+  ],
+  "cons": [
+    "Free plan has limited AI use and 20 MB uploads.",
+    "Deep search and the largest uploads need higher plans.",
+    "Built for academic papers more than general web research."
+  ],
+  "capabilities": [
+    "research-search",
+    "pdf-documents",
+    "science"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2026-12-16",
+  "reviewedAt": "2026-12-16",
+  "source": "research"
+}
