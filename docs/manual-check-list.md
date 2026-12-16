@@ -198,3 +198,12 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Writesonic, Frase | Free plan, trial length | Writesonic shows a 7-day trial and yearly prices only; Frase offers a free trial with no length stated. |
 | Tana, Capacities, Pitch, AIVA | Monthly prices | Only yearly-billed prices are stated as text. Tana Business is "from $30" and Capacities Believer "from $12.49", left out. |
 | Obsidian | Publish | $10 a month per site ($8 yearly); left out because the price is per site, not per person. |
+| Willow, Winston AI | All prices | Prices show in pairs with coupon codes or without saying which is monthly; regular prices unclear. |
+| Ahrefs | Plan names and billing | $129, $249 and $449 a month show without plan names or billing period in the text; Starter is $29 a month. |
+| Resemble AI | Whole entry | resemble.ai/pricing now prices deepfake detection; the voice-cloning plans weren't shown. |
+| Reflect, Smallpdf | All prices | Reflect's pricing page is a 404; Smallpdf shows no prices without a browser. |
+| Tidio | Plans | Plan names and monthly prices are unclear in the text (from $33 a month billed yearly, 7-day trial). |
+| Luma, Copy.ai | Free plan | The pricing pages don't show a free plan, so access stays unknown. |
+| Anyword | Trial | 7-day free trial; not recorded because the catalog lists Anyword as paid. |
+| AudioPen, Kickresume, Rezi | Other terms | AudioPen Prime is also $33 for 3 months and $159 for 2 years; Kickresume is also $54 a quarter; Rezi also $57 a quarter. Only monthly, yearly and one-time prices are recorded. |
+| Uizard, Graphite, Base44, Framer, Webflow, LALAL.AI | Monthly prices | Only yearly-billed prices are stated as text. |

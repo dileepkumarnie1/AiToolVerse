@@ -23,5 +23,43 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter",
+        "amount": 4900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Starter (annual)",
+        "amount": 3900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Data-Driven",
+        "amount": 9900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Data-Driven (annual)",
+        "amount": 7900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://www.anyword.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

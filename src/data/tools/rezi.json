@@ -23,5 +23,35 @@
   "popularity": 68,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 2900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Lifetime",
+        "amount": 14900,
+        "currency": "USD",
+        "period": "once",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "1 resume and 3 PDF downloads; no card needed",
+    "source": "https://www.rezi.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

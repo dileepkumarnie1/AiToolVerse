@@ -25,5 +25,36 @@
   "popularity": 96,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-04",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Chat (5 seats)",
+        "amount": 2900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Chat (5 seats, annual)",
+        "amount": 2400,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      },
+      {
+        "name": "Growth (75 seats, annual)",
+        "amount": 100000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://www.copy.ai/prices",
+    "checkedAt": "2026-12-16"
+  }
 }
