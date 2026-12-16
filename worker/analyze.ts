@@ -290,11 +290,16 @@ export function htmlFacts(html: string, pageUrl: URL): HtmlFacts {
   };
 }
 
+/**
+ * Who serves a page, from its response headers. Only headers the site's own host sets count: the checker runs on
+ * Cloudflare, and Cloudflare adds `cf-ray` to every page the Worker fetches, so `cf-ray` alone says nothing about the
+ * site. A site behind Cloudflare still answers `server: cloudflare`.
+ */
 export function hostingFrom(headers: Record<string, string>): string | undefined {
   const server = (headers.server ?? '').toLowerCase();
   if (headers['x-vercel-id']) return 'Vercel';
   if (headers['x-nf-request-id'] || server.includes('netlify')) return 'Netlify';
-  if (server.includes('cloudflare') || headers['cf-ray']) return 'Cloudflare';
+  if (server.includes('cloudflare')) return 'Cloudflare';
   if (server.includes('github')) return 'GitHub Pages';
   if (headers['x-amz-cf-id'] || server.includes('cloudfront')) return 'AWS CloudFront';
   if (server.includes('nginx')) return 'nginx';
