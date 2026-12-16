@@ -22,5 +22,41 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Sanbase Pro",
+        "amount": 4900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Sanbase Pro",
+        "amount": 52900,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Sanbase Max",
+        "amount": 24900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Sanbase Max",
+        "amount": 270000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "source": "https://app.santiment.net/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

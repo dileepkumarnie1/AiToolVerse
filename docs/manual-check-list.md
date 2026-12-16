@@ -360,3 +360,10 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | FreshBooks, Headliner | Prices | First-months discounts are left out; regular prices are recorded. |
 | FreshBooks, Hootsuite OwlyWriter, HyperWrite, Inbox Zero, Kommunicate, Later, LunarCrush, Mage.Space, MailMaestro, Mashvisor | Free plan | No free plan is shown as text, so access stays unknown. |
 | Eat This Much, Inbox Zero, Later, MailMaestro, Mashvisor | Monthly prices | Only yearly-billed prices are recorded. |
+| Move AI, Paraphrase Online, Polarr, PromptHero, RoomGPT, SummarizeBot, Synthesis, Prompt Builder | Prices | The pricing page returns 404. |
+| Nansen | Prices | The pricing page blocks automated reading. |
+| Seamless.AI, Sendsteps, Stampli, Tempo, ReimagineHome | Prices | No prices as text without a browser. |
+| SmartWriter, Upscayl, Slidesgo | Prices | Discounted or unclear billing periods. |
+| Phrase, Replicate | Prices | Usage-based; not recorded as plans. |
+| Moonbeam, Oura, Santiment, ShortlyAI, Skyvern, Sprout Social | Free plan | No free plan is shown as text, so access stays unknown. |
+| Oura | Prices | The membership needs an Oura Ring, sold separately; the first month is free. |
