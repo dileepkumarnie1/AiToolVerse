@@ -273,3 +273,16 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Sourcetable, Pebblely | Free plan | The pricing pages show no free plan as text, so access stays unknown. |
 | Morgen | Trial | 14-day trial, no card; not recorded because the catalog lists Morgen as paid. |
 | Quadratic, Liveblocks | Monthly prices | Only yearly-billed prices are stated as text. |
+| Memrise, Coconote, Beatoven.ai | Pricing page | The pricing pages return "not found". |
+| Gizmo | Pricing page | The pricing page sent no response. |
+| Superhuman, Auphonic, WellSaid Labs | Pricing page | The pages show no prices without a browser. |
+| Formbricks | Prices | Only the free open-source Community Edition is clear as text; cloud prices are not. |
+| Cleanvoice | Prices | Mixed pay-as-you-go and subscription credit prices; not recorded. |
+| Predis.ai | Prices | A Black Friday offer is running; recheck after it ends. |
+| Numerous.ai | Prices | Only a $1 7-day trial is clear; plan prices are not. |
+| Reclaim.ai | Prices | Each plan shows two prices without saying which is monthly. |
+| Collov AI | Prices | Only yearly-billed prices ($228, $588, $948 a year) are clear; the free trial is 5 watermarked credits. Access stays unknown. |
+| Akiflow | Prices | The yearly $19 a month is marked as a promotion; only the $34 monthly price is recorded. 7-day trial not recorded (listed as paid). |
+| Blotato | Trial | Blotato offers a trial on every plan; not recorded because it is listed as paid. |
+| Krisp | Free plan | The catalog says a free plan is available, but the pricing page shows only a 7-day trial with no card. Access stays unknown; owner to check. |
+| Calendly | Monthly prices | Only yearly-billed prices are stated as text. |

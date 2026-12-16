@@ -23,5 +23,48 @@
   "popularity": 53,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "The Bookmarker",
+        "amount": 499,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Student of Life",
+        "amount": 799,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Student of Life (yearly)",
+        "amount": 7900,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Mastermind",
+        "amount": 1299,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Mastermind (yearly)",
+        "amount": 12900,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "source": "https://mymind.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
