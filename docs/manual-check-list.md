@@ -207,3 +207,13 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Anyword | Trial | 7-day free trial; not recorded because the catalog lists Anyword as paid. |
 | AudioPen, Kickresume, Rezi | Other terms | AudioPen Prime is also $33 for 3 months and $159 for 2 years; Kickresume is also $54 a quarter; Rezi also $57 a quarter. Only monthly, yearly and one-time prices are recorded. |
 | Uizard, Graphite, Base44, Framer, Webflow, LALAL.AI | Monthly prices | Only yearly-billed prices are stated as text. |
+| Kling AI, Manus, Moises, Fadr, Fotor, Talkpal, Boomy | Prices | The pricing pages need a browser; no prices are shown as text. |
+| Genspark | Prices | The pricing page blocks automated reading (403). |
+| Speak, ELSA Speak, Praktika | Prices | The pricing pages return "not found". |
+| Enhancv | Prices | The page shows placeholder prices (NaN) without a browser. |
+| Lokalise | Prices | Explorer $149, Growth $379 and Advanced $1,049 a month are shown, but not whether they are billed monthly or yearly. 14-day trial, no card. |
+| Smith.ai | Prices | The pricing page covers human receptionists ($300 a month for 30 calls); AI receptionist prices were not found. |
+| Hugging Face, Decktopus | Free plan | The pricing pages show no free plan as text, so access stays unknown. |
+| Pangram | Free plan | The catalog says free daily credits; the pricing page shows only a 7-day trial. |
+| IFTTT, Huntr, Pangram, Rosie | Other terms | Huntr is also $90 a quarter and $160 for 6 months; Pangram and Rosie also have yearly prices not stated as text. Only monthly prices are recorded, with IFTTT yearly totals divided by 12. |
+| Goodcall | Trial | A free demo agent, not a trial; access stays paid. |

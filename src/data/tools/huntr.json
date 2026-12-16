@@ -23,5 +23,27 @@
   "popularity": 62,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 4000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "source": "https://huntr.co/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

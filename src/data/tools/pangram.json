@@ -23,5 +23,30 @@
   "popularity": 60,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "trial",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Individual",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Professional",
+        "amount": 6500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "trial": {
+      "days": 7
+    },
+    "source": "https://www.pangram.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

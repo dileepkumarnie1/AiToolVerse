@@ -25,5 +25,37 @@
   "popularity": 55,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "trial",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Professional",
+        "amount": 4900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Scale",
+        "amount": 14900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Growth",
+        "amount": 29900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "trial": {
+      "days": 7
+    },
+    "source": "https://heyrosie.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
