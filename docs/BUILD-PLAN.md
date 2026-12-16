@@ -56,7 +56,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U05 | Tool pages, sources and alternatives | U04, D02 | pending | Put decision facts first |
 | D05 | Comparison engine | D02 | review | Pure engine `src/lib/compare.ts` with `npm run test:compare` (28 tests); popularity made a tie-breaker in `match.ts`. U06 renders it |
 | U06 | Comparison hub, pair and custom views | U05, D05 | pending | Render one decision experience |
-| D06 | Cost, stack and workflow logic | D02 | pending | Compute reliable totals |
+| D06 | Cost, stack and workflow logic | D02 | review | `src/lib/costs.ts` (charges, currency totals, renewals, savings, stacks) and `src/lib/workflow.ts` (step ids, picks, free-only paths, share links); `npm run test:costs` (22 tests). U07 renders it |
 | U07 | Interactive pipelines | U06, D06 | pending | Implement tool swaps |
 | D07 | Private collections and sync | D04, D06, H01 | pending | Start with local records |
 | U08 | Dashboard, plans and personal stack | U07, D07 | pending | Connect private collections |
