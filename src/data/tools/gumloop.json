@@ -23,5 +23,20 @@
   "popularity": 75,
   "addedAt": "2026-11-13",
   "reviewedAt": "2026-12-05",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Pro",
+        "amount": 3700,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "source": "https://www.gumloop.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
