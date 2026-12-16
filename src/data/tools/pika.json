@@ -19,6 +19,66 @@
     "music-generation"
   ],
   "pricing": "freemium",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Starter",
+        "amount": 1000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Starter (annual)",
+        "amount": 800,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Creator",
+        "amount": 3500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Creator (annual)",
+        "amount": 2800,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Fancy (from)",
+        "amount": 9500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Fancy (from, annual)",
+        "amount": 7600,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://pika.art/pricing",
+    "checkedAt": "2026-12-16"
+  },
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 50,

@@ -17,6 +17,43 @@
     "music-generation"
   ],
   "pricing": "freemium",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (annual)",
+        "amount": 9600,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Premier (annual)",
+        "amount": 28800,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Platinum (annual)",
+        "amount": 120000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "50 song credits a day; no song downloads and no commercial rights",
+    "source": "https://suno.com/pricing",
+    "checkedAt": "2026-12-16"
+  },
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 93,

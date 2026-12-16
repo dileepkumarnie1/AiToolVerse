@@ -165,3 +165,7 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Ideogram | Free plan | The page mentions "the free plan" but lists no free tier or limits, so `access` stays unknown. No trial for subscriptions. |
 | GitHub Copilot, Ideogram, HeyGen | Indian prices | Their pages showed only USD. |
 | HeyGen | Pro and Business yearly prices | Only Creator's yearly price ($24 a month) is stated in words. |
+| Murf, Suno | Monthly-billing prices | The pages show one monthly figure next to a yearly total and don't say which is struck through or which billing it is. Only the yearly totals are recorded. |
+| Runway | Monthly-billing prices, Team and Enterprise | $15, $35 and $95 appear without a label; only the annual prices ($12, $28, $76 a month) are labelled. The Team tab didn't load as text. |
+| n8n | Monthly prices, trial length, Community edition | Only annual EUR prices show. The trial needs no card but its length isn't stated. The page doesn't say the self-hosted Community edition is free, so `access` stays unknown. |
+| Udio | Paid plan prices, trial card | The pricing page shows no text without a browser. The help centre names Standard and Pro subscriptions and a 7-day Standard trial, so `pricing` is now freemium, but no current prices are stated. |
