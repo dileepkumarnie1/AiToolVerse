@@ -4,13 +4,14 @@
 // scan real sites with the honest user agent and print a summary.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { htmlFacts, isAllowed, normalizeTarget, parseRobots } from '../worker/analyze.ts';
+import { hostingFrom, htmlFacts, isAllowed, normalizeTarget, parseRobots } from '../worker/analyze.ts';
 import { API_ERRORS, problemType } from '../worker/errors.ts';
 import worker from '../worker/index.ts';
 import { chooseVariant } from '../worker/negotiate.ts';
 import { openApiDocument } from '../worker/openapi.ts';
 import { NOT_FOUND_MARKDOWN, SITE_HEADERS } from '../worker/pages.ts';
 import { safeFetch, scanSite, UnreachableError } from '../worker/scan.ts';
+import { fixFor } from '../src/lib/agentFixes.ts';
 
 let passed = 0;
 const test = async (name, fn) => {
@@ -159,6 +160,34 @@ await test('WebMCP tools in the page\'s own script are found', async () => {
   const r = await scanSite(withScript, new URL('https://acme-bakery.com/'));
   assert.equal(r.checks.find((c) => c.id === 'webmcp').status, 'pass');
   assert.equal(report.checks.find((c) => c.id === 'webmcp').status, 'pass'); // the canned page has a toolname form
+});
+// Hosting: only the site's own headers count. The checker runs on Cloudflare, which adds cf-ray to every page it fetches.
+await test('cf-ray alone does not mean Cloudflare hosting', () => {
+  assert.equal(hostingFrom({ 'cf-ray': '8f1a2b3c4d5e6f70-BOM' }), undefined);
+  assert.equal(hostingFrom({ 'cf-ray': 'x', server: 'nginx' }), 'nginx');
+  assert.equal(hostingFrom({ 'cf-ray': 'x', server: 'GitHub.com' }), 'GitHub Pages');
+  assert.equal(hostingFrom({ 'cf-ray': 'x', server: 'Apache' }), 'Apache');
+  assert.equal(hostingFrom({ 'cf-ray': 'x', 'x-vercel-id': 'bom1::abc' }), 'Vercel');
+});
+await test('server: cloudflare still means Cloudflare', () => {
+  assert.equal(hostingFrom({ server: 'cloudflare', 'cf-ray': 'x' }), 'Cloudflare');
+  assert.equal(hostingFrom({ server: 'cloudflare' }), 'Cloudflare');
+});
+await test('a page with cf-ray but another host gets no Cloudflare-only fixes', async () => {
+  const elsewhere = async (url) => {
+    const res = await fakeFetch(url);
+    if (url !== 'https://acme-bakery.com/') return res;
+    const headers = new Headers(res.headers);
+    headers.set('cf-ray', '8f1a2b3c4d5e6f70-BOM');
+    headers.set('server', 'nginx');
+    return new Response(await res.text(), { status: res.status, headers });
+  };
+  const r = await scanSite(elsewhere, new URL('https://acme-bakery.com/'));
+  assert.equal(r.site.hosting, 'nginx');
+  const md = fixFor({ id: 'markdown', status: 'fail' }, r);
+  assert.ok(!md.steps.join(' ').includes('Cloudflare'));
+  const csp = fixFor({ id: 'csp', status: 'fail' }, r);
+  if (csp) assert.ok(!csp.code?.some((c) => c.label.includes('_headers')));
 });
 await test('a blocked page gives a partial result with the reason, and no host guess', async () => {
   const limited = async (url) => (url === 'https://acme-bakery.com/' ? new Response('slow down', { status: 429, headers: { 'content-type': 'text/html', 'cf-ray': 'x' } }) : fakeFetch(url));
