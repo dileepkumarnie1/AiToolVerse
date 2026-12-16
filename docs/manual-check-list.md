@@ -190,3 +190,11 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | ProWritingAid, Speechify | Free plan limits | The pages name a free plan but don't state its limits in text. |
 | Colossyan | Monthly price | Only the annual Professional price ($59 a month) is stated in words. |
 | Opus Clip | Trial length | "Start your free trial, no card required", with no length. |
+| Superwhisper, Wordtune, Surfer, Soundraw | All prices | Prices show with student, holiday or "-50%" discounts, or without saying which is monthly and which yearly. |
+| Rytr | Whole entry | rytr.me/pricing now describes a relationship and outreach product (Personal $19, Pro $49), not an AI writer. The catalog entry may be out of date. |
+| Consensus, ChatPDF | All prices | Their pricing addresses return 404. |
+| OpenRouter | Fees | Pricing is per model plus platform fees; left for a manual check. |
+| Beautiful.ai, Gumloop | Trial | Both offer a 14-day trial, but the catalog lists them as paid and the schema doesn't record a trial on a paid listing. Beautiful.ai's monthly Pro price is unclear ($45 is shown for ad hoc projects). |
+| Writesonic, Frase | Free plan, trial length | Writesonic shows a 7-day trial and yearly prices only; Frase offers a free trial with no length stated. |
+| Tana, Capacities, Pitch, AIVA | Monthly prices | Only yearly-billed prices are stated as text. Tana Business is "from $30" and Capacities Believer "from $12.49", left out. |
+| Obsidian | Publish | $10 a month per site ($8 yearly); left out because the price is per site, not per person. |

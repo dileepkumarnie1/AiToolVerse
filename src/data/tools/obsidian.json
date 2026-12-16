@@ -23,5 +23,49 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Obsidian app",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Sync add-on",
+        "amount": 500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Sync add-on (annual)",
+        "amount": 400,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Commercial licence",
+        "amount": 5000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Catalyst (optional supporter)",
+        "amount": 2500,
+        "currency": "USD",
+        "period": "once",
+        "unit": "person"
+      }
+    ],
+    "source": "https://obsidian.md/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
