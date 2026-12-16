@@ -23,5 +23,41 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "trial",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Professional (annual)",
+        "amount": 1500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Enterprise (annual)",
+        "amount": 3500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Enterprise Plus (annual)",
+        "amount": 5500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "trial": {
+      "days": 14,
+      "cardRequired": false
+    },
+    "source": "https://www.manatal.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

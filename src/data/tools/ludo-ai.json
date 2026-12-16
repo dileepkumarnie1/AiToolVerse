@@ -24,5 +24,34 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-04",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Indie (yearly)",
+        "amount": 18000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (yearly)",
+        "amount": 42000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Studio (yearly)",
+        "amount": 360000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team"
+      }
+    ],
+    "source": "https://ludo.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

@@ -324,3 +324,12 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Riverside | Free plan | The catalog mentions a free plan with watermarks; the page shows only paid plans with a 14-day trial. Access stays unknown. |
 | Sunsama | Trial | 14-day trial, no card; not recorded because it is listed as paid. |
 | Lumen5, Miro, Photoroom, Slab, Slite, Taskade, Tella | Monthly prices | Only yearly-billed prices are recorded. |
+| ScreenPal, starryai, Loudly | Pricing page | The pricing pages return "not found". |
+| SeaArt, Promptfoo, Mem0, Prezi, Relevance AI | Pricing page | The pages show no prices as text without a browser. |
+| Spline, Planner 5D | Prices | First-period discounts are shown; recheck when the offers end. |
+| Slidebean, Maestra, Tailor Brands | Prices | Plan names or billing periods are unclear as text. |
+| Nanonets, Removal.ai | Prices | Usage-based or one-time credit packs; not recorded as plans. |
+| SiteGPT, Simplified, Octane AI, Parsio, Photo AI, Pieces, Polymer, Presentations.AI, Ludo.ai | Free plan | No free plan is shown as text, so access stays unknown. |
+| Stack AI | Prices | Only the free plan is clear; Enterprise is custom. |
+| Polymer | Prices | Pro's yearly price is not clear as text; only $40 monthly is recorded. |
+| Snappa, Parsio, Presentations.AI, Ludo.ai, Manatal | Monthly prices | Only yearly-billed prices are recorded. |
