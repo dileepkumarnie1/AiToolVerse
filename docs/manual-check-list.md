@@ -182,3 +182,11 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Descript | Free plan limits | The pricing page lists a free plan but no limits. |
 | Semrush | Advanced yearly price, trial | Advanced is $455.67 a month billed yearly (left out: 8 plans at most). "Try for free" gives no trial length. |
 | Jasper | Trial length | The page offers a free trial but doesn't say how long. |
+| Kapwing | Billing period | Pro $16 and Business $50 a month show next to a "Save 33%" toggle; the page doesn't say which billing they are. |
+| tl;dv, VEED, LanguageTool, D-ID | All prices | Their pricing pages show no prices without a browser. |
+| CodeRabbit | Usage plans | Now usage-based ($1 per "Carrot", 1 Carrot per review, 14-day trial); the old seat plans only stay for existing customers. Left for a manual check. |
+| Replit | Free plan | The pricing page shows only Core and Pro; it doesn't describe a free plan. Pro's higher usage tiers ($215–$2,000 a month) are left out. |
+| Granola | Enterprise | "From $35 per user a month"; left out as a starting price. |
+| ProWritingAid, Speechify | Free plan limits | The pages name a free plan but don't state its limits in text. |
+| Colossyan | Monthly price | Only the annual Professional price ($59 a month) is stated in words. |
+| Opus Clip | Trial length | "Start your free trial, no card required", with no length. |
