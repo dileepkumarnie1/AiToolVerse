@@ -23,5 +23,36 @@
   "popularity": 62,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Basic",
+        "amount": 2500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Basic (annual)",
+        "amount": 1900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "5 AI credits a month",
+    "source": "https://www.softr.io/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

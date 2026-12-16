@@ -22,5 +22,21 @@
   "popularity": 62,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "60 credits a month, 720p export, 3-day storage",
+    "source": "https://vizard.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
