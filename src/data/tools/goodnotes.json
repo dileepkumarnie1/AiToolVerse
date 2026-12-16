@@ -23,5 +23,45 @@
   "popularity": 72,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Essential",
+        "amount": 1199,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 3599,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Teams",
+        "amount": 12000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "Up to 3 files, 5 MB imports, 20 minutes of audio recording",
+    "trial": {
+      "days": 7
+    },
+    "source": "https://www.goodnotes.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

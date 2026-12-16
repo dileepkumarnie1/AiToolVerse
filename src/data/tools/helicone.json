@@ -22,5 +22,38 @@
   "popularity": 70,
   "addedAt": "2026-01-15",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Hobby",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Pro",
+        "amount": 7900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Team",
+        "amount": 79900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "freeLimits": "10,000 requests, 1 GB storage, 1 seat",
+    "trial": {
+      "days": 7
+    },
+    "source": "https://www.helicone.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

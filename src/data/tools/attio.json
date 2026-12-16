@@ -23,5 +23,58 @@
   "popularity": 72,
   "addedAt": "2026-12-04",
   "reviewedAt": "2026-12-04",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free (up to 3 seats)",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Plus (1 seat)",
+        "amount": 5000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Plus (1 seat, annual)",
+        "amount": 4000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      },
+      {
+        "name": "Pro (1 seat)",
+        "amount": 12500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Pro (1 seat, annual)",
+        "amount": 10000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      },
+      {
+        "name": "Ultra (5 seats, annual)",
+        "amount": 100000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team",
+        "annualCommitment": true
+      }
+    ],
+    "source": "https://attio.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

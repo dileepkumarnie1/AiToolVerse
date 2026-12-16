@@ -24,5 +24,34 @@
   "popularity": 70,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Ultra",
+        "amount": 2499,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Ultra (yearly)",
+        "amount": 9599,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "source": "https://knowt.com/plans",
+    "checkedAt": "2026-12-16"
+  }
 }

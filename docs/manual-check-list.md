@@ -227,3 +227,14 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Wolfram Alpha | Free plan | The pricing page shows no free plan as text, so access stays unknown. |
 | YNAB | Trial | Has a free trial (length not stated on the pricing page); not recorded because the catalog lists YNAB as paid. Prices are plus tax. |
 | Zed | Usage | Pro includes $5 of AI tokens; usage beyond that is billed and not recorded. |
+| Wix | Prices | The page shows prices with GST for a non-US region; US prices not confirmed. |
+| Higgsfield, Portkey, Locofy, Builder.io, HoneyHive | Prices | The pricing pages need a browser or show no prices as text. |
+| NovelAI, Plaud, Rocket Money | Prices | The pricing pages return "not found". |
+| Modal | Prices | Usage-based per-second compute; no plan prices recorded. |
+| Clay | Prices | Plans are priced by credit volume in many tiers; not recorded. |
+| Tavus | Prices | The page mixes a consumer app (Free, $20, $50) with developer plans ($59 and up); unclear which the catalog entry covers. |
+| Devin | Prices | devin.ai/pricing now shows editor plans (Free, Pro $20, Max $200, Teams $80) like Devin Desktop; check whether the catalog entry still fits. |
+| Jotform | Yearly prices | Yearly prices are shown under a sale banner; only monthly prices are recorded. |
+| lemlist, Gorgias, Monarch | Trial | Free trials are offered; not recorded because the catalog lists them as paid. |
+| Goodnotes | Add-on | AI Pass is a +$9.99 a month add-on; not recorded as a plan. |
+| Helicone, Braintrust, Browserbase | Usage | Usage beyond the included amounts is billed and not recorded. |

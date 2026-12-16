@@ -21,5 +21,34 @@
   "popularity": 68,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Core",
+        "amount": 1499,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Core (yearly)",
+        "amount": 9999,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Plus (yearly)",
+        "amount": 19999,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "source": "https://www.monarch.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
