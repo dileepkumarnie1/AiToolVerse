@@ -11,7 +11,7 @@
     "Alerts and scheduled reports by email."
   ],
   "cons": [
-    "Free plan allows only a handful of chat messages a month.",
+    "Free plan allows 2 chat messages a day.",
     "Bulk jobs like PDF conversion and data enrichment use up monthly credits.",
     "Hourly data refresh and Slack delivery need the team plan."
   ],
@@ -25,5 +25,35 @@
   "popularity": 56,
   "addedAt": "2026-12-09",
   "reviewedAt": "2026-12-09",
-  "source": "research"
+  "source": "research",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Plus",
+        "amount": 2000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 4900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "6 credits a day (2 messages); 1 dashboard; 1 data source",
+    "source": "https://betteranalyst.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

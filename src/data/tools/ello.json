@@ -22,5 +22,35 @@
   "popularity": 58,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Ello Unlimited",
+        "amount": 1999,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Ello Unlimited (yearly)",
+        "amount": 19999,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "3 reading and math lessons a day, shared by the account",
+    "source": "https://www.ello.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

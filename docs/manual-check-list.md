@@ -286,3 +286,14 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Blotato | Trial | Blotato offers a trial on every plan; not recorded because it is listed as paid. |
 | Krisp | Free plan | The catalog says a free plan is available, but the pricing page shows only a 7-day trial with no card. Access stays unknown; owner to check. |
 | Calendly | Monthly prices | Only yearly-billed prices are stated as text. |
+| Photomath, ReciMe, Wysa, carry.md, Mureka, Alta, TurboLearn, Rosebud, DishGen | Pricing page | The pricing pages return "not found". |
+| Zoom AI Companion, Adobe Express, Hailuo AI, Immersive Translate, Jules, Duck.ai, Novoresume, Cal AI, Vidu, Bevel, Wan, Flowith, Zoho Show, goblin.tools | Pricing page | The pages show no prices as text without a browser. |
+| Claude Code | Plans | claude.com/pricing lists Free, Pro ($20, or $17 a month billed yearly), Max ($100) and Ultra ($200), but does not say as text which plans include Claude Code. |
+| Slack AI | Plans | Slack's page shows plan prices with a 50%-off offer and does not say as text which plans include Slack AI. |
+| Vapi, Retell AI, Runpod, fal, Baseten, Layer | Prices | Usage-based prices; not recorded as plans. |
+| Spacely AI, Day.ai | Prices | Plan prices and billing periods are unclear as text. |
+| Rocket Lawyer | Monthly prices | Only yearly prices ($149, $249, $349) are clear. |
+| Shortcut, Undermind | Monthly prices | Only yearly-billed prices are stated as text. Shortcut's free plan is not shown, so access stays unknown. |
+| Rodin | Free plan | The page shows free previews for some models; the catalog says "Paid after the free trial". Access stays unknown. |
+| Zep | Free plan | Only Flex ($125) and Flex Plus ($375) are clear; a free tier is not shown, so access stays unknown. |
+| Zoho Books | Monthly prices | Only yearly-billed prices ($15 and $40 per organisation) are recorded; the monthly figures are not labelled. |
