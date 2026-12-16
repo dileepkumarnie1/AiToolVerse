@@ -24,5 +24,34 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Essential",
+        "amount": 800,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 1600,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Premium",
+        "amount": 2900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "source": "https://www.magicslides.app/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }
