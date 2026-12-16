@@ -54,13 +54,13 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U03 | Search, filters and discovery | U02, D02, D03, D04 | pending | Connect shared search |
 | U04 | Tool cards and comparison tray | U03, D04 | pending | Add selection actions |
 | U05 | Tool pages, sources and alternatives | U04, D02 | pending | Put decision facts first |
-| D05 | Comparison engine | D02 | review | Pure engine `src/lib/compare.ts` with `npm run test:compare` (28 tests); popularity made a tie-breaker in `match.ts`. U06 renders it |
+| D05 | Comparison engine | D02 | shipped | Pure engine `src/lib/compare.ts` with `npm run test:compare` (28 tests, #163); popularity made a tie-breaker in `match.ts`. U06 renders it |
 | U06 | Comparison hub, pair and custom views | U05, D05 | pending | Render one decision experience |
-| D06 | Cost, stack and workflow logic | D02 | review | `src/lib/costs.ts` (charges, currency totals, renewals, savings, stacks) and `src/lib/workflow.ts` (step ids, picks, free-only paths, share links); `npm run test:costs` (22 tests). U07 renders it |
+| D06 | Cost, stack and workflow logic | D02 | shipped | `src/lib/costs.ts` (charges, currency totals, renewals, savings, stacks) and `src/lib/workflow.ts` (step ids, picks, free-only paths, share links); `npm run test:costs` (22 tests, #164). U07 renders it |
 | U07 | Interactive pipelines | U06, D06 | pending | Implement tool swaps |
 | D07 | Private collections and sync | D04, D06, H01 | pending | Start with local records |
 | U08 | Dashboard, plans and personal stack | U07, D07 | pending | Connect private collections |
-| D08 | Editorial tests, updates and SEO data | D02 | pending | Prepare one evidence-led guide |
+| D08 | Editorial tests, updates and SEO data | D02 | active | Step 2 in review: `src/lib/feed.ts`, `/data/feed.json`, `/feed.xml`; step 1 template only (`scripts/lib/editorial.mjs`, `docs/editorial-tests.md`), the pilot needs a person to run real tools; step 3 waits for query data (Search Console or site search) |
 | U09 | Guides, trends, changes and remaining pages | U06, D08 | pending | Reuse approved components |
 | D09 | Opt-in notification delivery | D07, D08, H02 | blocked | No provider or sending approval yet |
 | U10 | Watch preferences, notifications and digest | U08, U09, D09 | blocked | Wait for delivery proof |

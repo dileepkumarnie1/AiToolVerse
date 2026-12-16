@@ -119,6 +119,15 @@ export const openApiDocument = {
         responses: { '200': json('The index.', ref('SearchIndex')) },
       },
     },
+    '/data/feed.json': {
+      get: {
+        tags: ['Catalog'],
+        operationId: 'getFeed',
+        summary: 'What changed in the catalog, newest first',
+        description: `Tools added after review, reviewed changes to verified prices and plans, removals with their replacements, and the weekly round-up (ranked by Hacker News attention, not quality or usage). At most 100 events; ids are stable. Also as RSS at ${SITE}/feed.xml.`,
+        responses: { '200': json('The feed.', ref('Feed')) },
+      },
+    },
   },
   components: {
     schemas: {
@@ -326,6 +335,44 @@ export const openApiDocument = {
             type: 'array',
             description: 'The first tool of each step, in order.',
             items: { type: 'object', required: ['slug', 'name'], properties: { slug, name: { type: 'string' }, logo: { type: 'boolean', const: true } } },
+          },
+        },
+      },
+      Feed: {
+        type: 'object',
+        required: ['generated', 'limit', 'events'],
+        properties: {
+          generated: { type: 'string', format: 'date', description: 'The build day.' },
+          limit: { type: 'integer', description: 'The most events the feed holds.' },
+          events: { type: 'array', items: ref('FeedEvent') },
+        },
+      },
+      FeedEvent: {
+        type: 'object',
+        required: ['id', 'source', 'date', 'name', 'path'],
+        properties: {
+          id: { type: 'string', description: 'Stable across rebuilds.' },
+          source: { type: 'string', enum: ['catalog-added', 'verified-change', 'health-removal', 'weekly-issue'], description: 'Where the event comes from. weekly-issue is Hacker News attention, not an editorial pick.' },
+          date: { type: 'string', format: 'date' },
+          slug: { ...slug, description: 'The tool, when it is still listed.' },
+          name: { type: 'string' },
+          path: { type: 'string', description: 'Site path to read more; never a removed tool\'s page.' },
+          count: { type: 'integer', description: 'For a bulk import: how many tools were added that day.' },
+          change: {
+            type: 'object',
+            required: ['field', 'type', 'from', 'to'],
+            properties: {
+              field: { type: 'string' },
+              type: { type: 'string' },
+              from: { type: ['string', 'number', 'boolean', 'null'] },
+              to: { type: ['string', 'number', 'boolean', 'null'] },
+              source: { type: 'string', format: 'uri' },
+            },
+          },
+          removal: {
+            type: 'object',
+            required: ['reason', 'replacement'],
+            properties: { reason: { type: 'string' }, replacement: { type: ['string', 'null'] } },
           },
         },
       },

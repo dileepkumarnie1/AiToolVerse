@@ -265,8 +265,13 @@ const conforms = (value, schema, where = '$') => {
     for (const part of s.allOf.map(resolve)) merged.required.push(...(part.required ?? [])), Object.assign(merged.properties, part.properties);
     return conforms(value, merged, where);
   }
-  const kind = Array.isArray(value) ? 'array' : Number.isInteger(value) ? 'integer' : typeof value;
-  if (s.type) assert.ok(s.type === kind || (s.type === 'number' && kind === 'integer'), `${where}: expected ${s.type}, got ${kind}`);
+  const kind = value === null ? 'null' : Array.isArray(value) ? 'array' : Number.isInteger(value) ? 'integer' : typeof value;
+  // A type list (OpenAPI 3.1) allows any of its types; null is its own type.
+  if (s.type) {
+    const types = [s.type].flat();
+    assert.ok(types.includes(kind) || (types.includes('number') && kind === 'integer'), `${where}: expected ${types.join('|')}, got ${kind}`);
+  }
+  if (kind === 'null') return;
   if (s.enum) assert.ok(s.enum.includes(value), `${where}: ${JSON.stringify(value)} not in enum`);
   if ('const' in s) assert.equal(value, s.const, `${where}: expected const`);
   if (s.minimum !== undefined) assert.ok(value >= s.minimum, `${where}: below minimum`);
@@ -323,6 +328,7 @@ if (existsSync(new URL('data/tools.json', dist))) {
     for (const p of read('data/pipelines.json')) conforms(p, schemas.PipelineIndexEntry, `pipelines.json/${p.slug}`);
     conforms(read('data/search.json'), schemas.SearchIndex, 'search.json');
     for (const slug of ['chatgpt', 'claude', 'cursor']) conforms(read(`data/tool/${slug}.json`), schemas.ToolCompareEntry, `tool/${slug}.json`);
+    conforms(read('data/feed.json'), schemas.Feed, 'feed.json');
     assert.deepEqual(read('openapi.json'), JSON.parse(JSON.stringify(openApiDocument)));
   });
 }
