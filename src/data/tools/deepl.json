@@ -24,5 +24,40 @@
   "popularity": 93,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Individual (annual)",
+        "amount": 749,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Team (per user, annual)",
+        "amount": 2499,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Business (per user, annual)",
+        "amount": 4999,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "trial": {
+      "days": 30
+    },
+    "source": "https://www.deepl.com/en/pro",
+    "checkedAt": "2026-12-16"
+  }
 }
