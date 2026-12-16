@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { FRESH_DAYS, PIPELINES_FILE, RIVALS_FILE, ROOT, TAXONOMY, WEEKLY_DIR, pipelineSchema, readTools, toolSchema, weeklySchema, hostOf } from './lib/catalog.mjs';
 import { reviewFlags } from './lib/copy-rules.mjs';
 import { changeSchema } from './lib/changes.mjs';
+import { editorialTestSchema } from './lib/editorial.mjs';
 
 // Tools added on or after this date must meet the house copy rules (scripts/lib/copy-rules.mjs),
 // including a check against the tool's own site (reviewedAt). A tool that breaks them fails the
@@ -15,6 +16,7 @@ const DRAFTS = process.argv.includes('--drafts');
 
 const errors = [];
 const slugs = new Set();
+const readToolBySlug = new Map();
 const hosts = new Map();
 const flagged = [];
 
@@ -27,6 +29,7 @@ for (const { file, data } of readTools()) {
   if (`${parsed.data.slug}.json` !== file) errors.push(`${file}: slug must match file name`);
   if (slugs.has(parsed.data.slug)) errors.push(`${file}: duplicate slug`);
   slugs.add(parsed.data.slug);
+  readToolBySlug.set(parsed.data.slug, parsed.data);
   const key = `${hostOf(parsed.data.url)}${new URL(parsed.data.url).pathname.replace(/\/$/, '')}`;
   if (hosts.has(key)) console.warn(`warn: ${file} shares URL with ${hosts.get(key)}`);
   hosts.set(key, file);
@@ -129,6 +132,26 @@ for (const file of issues) {
   if (`${parsed.data.slug}.json` !== file) errors.push(`weekly ${file}: slug must match file name`);
   // Past issues keep naming tools that were removed later; the issue page simply leaves them out.
   for (const t of parsed.data.tools) if (!slugs.has(t) && !removed[t]) errors.push(`weekly ${file}: unknown tool "${t}"`);
+}
+
+// src/data/tests/<slug>.json: original editorial tests (D08, docs/editorial-tests.md). Every tool must be
+// listed and tagged with the tested capability; a draft (no reviewedBy) is allowed but never published.
+const TESTS_DIR = join(ROOT, 'src/data/tests');
+const tests = existsSync(TESTS_DIR) ? readdirSync(TESTS_DIR).filter((f) => f.endsWith('.json')) : [];
+for (const file of tests) {
+  const parsed = editorialTestSchema.safeParse(JSON.parse(readFileSync(join(TESTS_DIR, file), 'utf8')));
+  if (!parsed.success) {
+    errors.push(`test ${file}: ${parsed.error.issues.map((i) => `${i.path.join('.')} ${i.message}`).join('; ')}`);
+    continue;
+  }
+  const t = parsed.data;
+  if (`${t.slug}.json` !== file) errors.push(`test ${file}: slug must match file name`);
+  if (!capabilityIds.has(t.capability)) errors.push(`test ${file}: unknown capability "${t.capability}"`);
+  for (const r of t.runs) {
+    const tool = readToolBySlug.get(r.tool);
+    if (!tool) errors.push(`test ${file}: unknown tool "${r.tool}"`);
+    else if (!tool.capabilities.includes(t.capability)) errors.push(`test ${file}: "${r.tool}" is not listed for ${t.capability}`);
+  }
 }
 
 const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');

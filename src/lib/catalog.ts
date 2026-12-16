@@ -3,6 +3,9 @@ import pipelinesData from '../data/pipelines.json';
 import logoSlugs from '../data/logos.json';
 import trendsData from '../data/trends.json';
 import rivals from '../data/rivals.json';
+import changesData from '../data/changes.json';
+import removedData from '../data/removed-tools.json';
+import { importDate, type FeedInput } from './feed';
 import { facetsOf } from './offer';
 import type { Capability, Category, Choice, Comparison, Pipeline, PipelineIndexEntry, Tool, ToolIndexEntry, TrendData, WeeklyIssue } from './types';
 
@@ -209,3 +212,14 @@ export const toolsWithAlternatives = tools.filter(hasAlternativesPage);
 
 const weeklyModules = import.meta.glob<WeeklyIssue>('../data/weekly/*.json', { eager: true, import: 'default' });
 export const weeklyIssues = Object.values(weeklyModules).sort((a, b) => b.date.localeCompare(a.date));
+
+/* ---------- What changed (D08) ---------- */
+
+/** Everything the catalog feed is built from (src/lib/feed.ts): /data/feed.json and /feed.xml. */
+export const feedInput = (): FeedInput => ({
+  tools: tools.map((t) => ({ slug: t.slug, name: t.name, addedAt: t.addedAt })),
+  changes: changesData as FeedInput['changes'],
+  removed: removedData as FeedInput['removed'],
+  weekly: weeklyIssues.map((w) => ({ slug: w.slug, date: w.date, title: w.title })),
+  importedOn: importDate(tools),
+});

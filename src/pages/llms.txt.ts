@@ -27,6 +27,7 @@ Every page is static HTML and readable without JavaScript. The whole catalog is 
 - [One tool](${SITE}/data/tool/chatgpt.json): the above plus the tool's own URL, pros, cons and open-source status; replace \`chatgpt\` with any slug
 - [All pipelines](${SITE}/data/pipelines.json): goal, difficulty, time to result, capabilities and the first tool for each step
 - [Taxonomy and search index](${SITE}/data/search.json): capability ids with their keywords
+- [What changed](${SITE}/data/feed.json): tools added, reviewed price and plan changes, removals and weekly issues, newest first, with stable ids and their source
 
 ## Markdown versions
 
@@ -43,6 +44,7 @@ The home page and any missing page answer in Markdown when the request prefers i
 - [Pipelines](${SITE}/pipelines/): step-by-step paths, e.g. [start a YouTube channel](${SITE}/pipelines/start-a-youtube-channel/)
 - [Trending](${SITE}/trending/): tools ranked by Hacker News activity over the last 30 days
 - [This week in AI](${SITE}/weekly/): a weekly round-up, also as [RSS](${SITE}/weekly/rss.xml)
+- [What changed](${SITE}/feed.xml): the same as RSS
 - [About and methodology](${SITE}/about/): how tools are found, checked and ranked
 
 Search (\`/tools/?q=\`) and the personal assessment (\`/start/\`) run in the browser; agents should use the JSON files above instead.
