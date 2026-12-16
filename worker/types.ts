@@ -14,6 +14,8 @@ export interface CheckResult {
   detail: string;
   /** How much the check counts in its section. Info results count for nothing. */
   weight: number;
+  /** A new standard few sites use yet: credit when present, weight 0 when missing. */
+  emerging?: boolean;
 }
 
 export interface SiteFacts {
@@ -30,6 +32,8 @@ export interface SiteFacts {
   platform?: string;
   /** Who serves the site, from response headers. */
   hosting?: string;
+  /** A docs. or developer(s). host of the same site that the menu links to. It is not scanned. */
+  docsHost?: string;
 }
 
 export interface ScanReport {
