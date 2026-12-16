@@ -22,5 +22,28 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Essentials",
+        "amount": 200,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Plus (from)",
+        "amount": 600,
+        "currency": "EUR",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "Community edition, self-hosted",
+    "source": "https://www.photoprism.app/editions",
+    "checkedAt": "2026-12-16"
+  }
 }
