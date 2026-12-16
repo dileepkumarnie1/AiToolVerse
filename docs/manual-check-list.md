@@ -333,3 +333,12 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Stack AI | Prices | Only the free plan is clear; Enterprise is custom. |
 | Polymer | Prices | Pro's yearly price is not clear as text; only $40 monthly is recorded. |
 | Snappa, Parsio, Presentations.AI, Ludo.ai, Manatal | Monthly prices | Only yearly-billed prices are recorded. |
+| PictureThis, Opera Neon, Origin, Tolan, AdCreative.ai, Blockade Labs | Prices | The pricing page returns 404. |
+| Photoshop, Acrobat AI Assistant, Microsoft Designer, SaneBox, Akkio, Siena, Brave Leo, Apollo.io | Prices | No prices as text without a browser. |
+| Betterment, Wealthfront | Prices | Fees are a share of assets, not plans. |
+| Algolia, Amplitude, Browser Use | Prices | Usage-based; not recorded as plans. |
+| Profound | Prices | Self-serve plans were retired; only custom plans remain. |
+| Blackbox AI | Prices | Plans are unclear as text. |
+| 3Commas, Amplemarket | Free plan | No free plan is shown as text, so access stays unknown. |
+| Amplemarket | Trial | A free trial is offered, but its length is not shown. |
+| Google Antigravity | Prices | Team and Enterprise are "starting at" prices. |
