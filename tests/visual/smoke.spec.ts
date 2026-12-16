@@ -144,3 +144,14 @@ test('live check identifies itself', async ({ page }) => {
   // The user agent the site actually received with the page request.
   expect((await request).headers()['user-agent']).toContain('AIToolVerse-catalog-check');
 });
+
+// U15: a quiet link on every tool page opens the suggestion flow for that tool.
+test('tool page: "Suggest a correction" opens the form for that tool', async ({ page, problems }) => {
+  await openSettled(page, '/tools/chatgpt/');
+  const link = page.getByRole('link', { name: 'Something wrong? Suggest a correction' });
+  await expect(link).toHaveAttribute('href', '/suggest/?correct=chatgpt');
+  await openSettled(page, '/suggest/?correct=chatgpt');
+  // Without sign-in configured the form offers email; with it, a sign-in. Either way it names the correction.
+  await expect(page.getByText(/(wrong on the ChatGPT page|Sign in to suggest a correction)/)).toBeVisible();
+  expect(problems).toEqual([]);
+});
