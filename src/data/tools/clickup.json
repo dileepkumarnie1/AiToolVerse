@@ -25,5 +25,51 @@
   "popularity": 80,
   "addedAt": "2026-11-13",
   "reviewedAt": "2026-12-05",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free Forever",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Core",
+        "amount": 1200,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Core (annual)",
+        "amount": 900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Business",
+        "amount": 2500,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Business (annual)",
+        "amount": 1700,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "freeLimits": "60 MB storage; unlimited tasks",
+    "source": "https://clickup.com/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

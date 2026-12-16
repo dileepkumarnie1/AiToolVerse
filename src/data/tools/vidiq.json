@@ -26,5 +26,34 @@
   "popularity": 74,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Boost",
+        "amount": 19900,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "MAX",
+        "amount": 46800,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "source": "https://vidiq.com/pricing/",
+    "checkedAt": "2026-12-16"
+  }
 }

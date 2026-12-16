@@ -217,3 +217,13 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Pangram | Free plan | The catalog says free daily credits; the pricing page shows only a 7-day trial. |
 | IFTTT, Huntr, Pangram, Rosie | Other terms | Huntr is also $90 a quarter and $160 for 6 months; Pangram and Rosie also have yearly prices not stated as text. Only monthly prices are recorded, with IFTTT yearly totals divided by 12. |
 | Goodcall | Trial | A free demo agent, not a trial; access stays paid. |
+| Poe | Prices | The site redirects to a login page (403). |
+| Bubble, Paperpal | Prices | The pricing pages need a browser; no prices are shown as text. |
+| Hemingway Editor, NaturalReader, Replika, PixVerse | Prices | The pricing pages return "not found". |
+| Instantly, Filmora | Prices | Bundles, discounts and leftover template text make the plans unclear. |
+| InVideo | Prices | Max is $450 for the first year, then $1,800 a year (promotion, not recorded). No free plan shown, so access stays unknown. |
+| Napkin | Prices | Plus $9 and Pro $22 per person a month are shown, but not whether that is the monthly or yearly price. Only the free plan is recorded. |
+| Klaviyo | Prices | Email is from $20 a month and grows with active profiles; Marketing ($25) has a first-month offer. Only the starting Email price is recorded. |
+| Wolfram Alpha | Free plan | The pricing page shows no free plan as text, so access stays unknown. |
+| YNAB | Trial | Has a free trial (length not stated on the pricing page); not recorded because the catalog lists YNAB as paid. Prices are plus tax. |
+| Zed | Usage | Pro includes $5 of AI tokens; usage beyond that is billed and not recorded. |

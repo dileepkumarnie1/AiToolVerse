@@ -22,5 +22,39 @@
   "popularity": 82,
   "addedAt": "2026-11-13",
   "reviewedAt": "2026-12-05",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Personal",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 1000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Business",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "trial": {
+      "days": 14,
+      "cardRequired": false
+    },
+    "freeLimits": "Unlimited use with your own API keys or external agents",
+    "source": "https://zed.dev/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

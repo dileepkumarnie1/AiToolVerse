@@ -24,5 +24,21 @@
   "popularity": 75,
   "addedAt": "2026-11-13",
   "reviewedAt": "2026-12-05",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free Forever",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "500 AI credits a week; Napkin branding on visuals",
+    "source": "https://www.napkin.ai/pricing/",
+    "checkedAt": "2026-12-16"
+  }
 }
