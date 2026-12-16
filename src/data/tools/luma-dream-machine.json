@@ -23,5 +23,55 @@
   "popularity": 50,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-04",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Plus (10,000 credits)",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Plus (annual)",
+        "amount": 30000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (40,000 credits)",
+        "amount": 9000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (annual)",
+        "amount": 90000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Ultra (150,000 credits)",
+        "amount": 30000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Ultra (annual)",
+        "amount": 300000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "source": "https://lumalabs.ai/pricing",
+    "checkedAt": "2026-12-16"
+  }
 }

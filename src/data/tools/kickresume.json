@@ -23,5 +23,35 @@
   "popularity": 70,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Free",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Premium (monthly)",
+        "amount": 2400,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Premium (yearly)",
+        "amount": 9600,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "4 basic resume templates and 4 cover letter templates",
+    "source": "https://www.kickresume.com/en/pricing/",
+    "checkedAt": "2026-12-16"
+  }
 }
