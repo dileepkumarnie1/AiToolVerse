@@ -1,9 +1,18 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+// U06b: the custom comparison (/compare/custom/?tools=a,b,c&care=cost). The same engine (src/lib/compare.ts),
+// wording (src/lib/compareView.ts) and layout (compare/CompareView.tsx) as the curated pairs.
+// - The address is read before it is written, keeps the exact order and any other parameter (?theme=…).
+// - Each tool loads on its own; one that fails shows Retry, and no verdict is built until every pick is in.
+// - A tool that is no longer in the catalog is named and left out, never dropped silently.
+// - Once two or more are picked the picker folds to the picks and an Edit button, so the answer is in view.
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createIndex, rank, type CapabilityKeywords } from '../lib/search';
-import { SKILL_LABEL, longDate, midSentence, shortName } from '../lib/labels';
-import { priceText, priceView } from '../lib/priceView';
+import { compareTools, MAX_TOOLS, type Pick, type RowKey } from '../lib/compare';
+import { compareView, ROW_LABEL } from '../lib/compareView';
+import { MAX_PRIORITIES, move, PRIORITY_KEYS, readCompareAddress, writeCompareAddress } from '../lib/compareUrl';
+import { longDate, shortName } from '../lib/labels';
 import { today } from '../lib/offer';
 import type { ToolCompareEntry, ToolIndexEntry } from '../lib/types';
+import CompareView from './compare/CompareView';
 import ShareButton from './ShareButton';
 import ToolAvatar from './ToolAvatar';
 
@@ -12,73 +21,92 @@ interface Props {
   capabilityKeywords: CapabilityKeywords[];
   /** Slugs of the hand-written comparison pages ("a-vs-b"), to link to them when a pair is picked. */
   curated: string[];
-  /** Label for the trend row, e.g. "Hacker News, last 30 days". */
+  /** Label for the context line, e.g. "Hacker News, last 30 days". */
   trendLabel: string;
   /** Ready-made starting points shown before anything is picked. */
   examples: { label: string; slugs: string[] }[];
 }
 
-const MAX = 4;
-const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const PRICE_RANK = { free: 0, freemium: 1, paid: 2 };
-const SKILL_RANK = { beginner: 0, intermediate: 1, advanced: 2 };
-
-/** Slugs from ?tools=a,b,c: well-formed and unique. Cut to four once unknown slugs are dropped. */
-const slugsFromUrl = () => {
-  const raw = new URLSearchParams(window.location.search).get('tools') ?? '';
-  return [...new Set(raw.split(',').map((s) => s.trim().toLowerCase()).filter((s) => SLUG.test(s) && s.length <= 60))].slice(0, 8);
-};
+type Detail = ToolCompareEntry | 'failed';
+type Catalog = 'loading' | 'ready' | 'failed';
 
 const pairSlug = (a: string, b: string) => [a, b].sort().join('-vs-');
+const listNames = (names: string[]) => (names.length < 3 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
 
 export default function CompareBuilder({ capabilityLabels, capabilityKeywords, curated, trendLabel, examples }: Props) {
   const [all, setAll] = useState<ToolIndexEntry[] | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [catalog, setCatalog] = useState<Catalog>('loading');
   const [picked, setPicked] = useState<string[]>([]);
-  const [details, setDetails] = useState<Record<string, ToolCompareEntry>>({});
+  const [priorities, setPriorities] = useState<RowKey[]>([]);
+  const [details, setDetails] = useState<Record<string, Detail>>({});
+  const [notices, setNotices] = useState<string[]>([]);
   const [query, setQuery] = useState('');
+  const [editing, setEditing] = useState(true);
+  const [diffOnly, setDiffOnly] = useState(false);
   const [ready, setReady] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const editRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    setPicked(slugsFromUrl());
-    setReady(true);
+  // Read the address first, then the catalog.
+  const loadCatalog = useCallback(() => {
+    setCatalog('loading');
     fetch('/data/tools.json')
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((data: ToolIndexEntry[]) => setAll(data))
-      .catch(() => setFailed(true));
+      .then((data: ToolIndexEntry[]) => {
+        setAll(data);
+        setCatalog('ready');
+      })
+      .catch(() => setCatalog('failed'));
   }, []);
+  useEffect(() => {
+    const address = readCompareAddress(window.location.search);
+    setPicked(address.slugs);
+    setPriorities(address.priorities);
+    setEditing(address.slugs.length < 2);
+    if (address.overflow.length) setNotices([`We compare up to ${MAX_TOOLS} tools, so ${address.overflow.join(', ')} ${address.overflow.length === 1 ? 'was' : 'were'} left out.`]);
+    setReady(true);
+    loadCatalog();
+  }, [loadCatalog]);
 
   const bySlug = useMemo(() => new Map((all ?? []).map((t) => [t.slug, t])), [all]);
 
-  // Once the catalog is loaded, drop slugs from the link that are not tools (a typo or a removed tool).
-  useEffect(() => {
-    if (all) setPicked((p) => p.filter((s) => bySlug.has(s)).slice(0, MAX));
-  }, [all, bySlug]);
-
-  // Keep the address shareable: /compare/custom/?tools=a,b,c
-  useEffect(() => {
-    if (!ready) return;
-    // Slugs are [a-z0-9-] only, so the list can go in the address as is, with readable commas.
-    window.history.replaceState(null, '', `${window.location.pathname}${picked.length ? `?tools=${picked.join(',')}` : ''}`);
-  }, [picked, ready]);
-
-  // Fetch the details of each picked tool once, after the catalog confirms it exists.
-  const requested = useRef(new Set<string>());
+  // Once the catalog is in, name any picked tool it no longer lists, then leave it out.
   useEffect(() => {
     if (!all) return;
-    for (const slug of picked) {
-      if (requested.current.has(slug) || !bySlug.has(slug)) continue;
-      requested.current.add(slug);
-      fetch(`/data/tool/${slug}.json`)
-        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-        .then((entry: ToolCompareEntry) => setDetails((d) => ({ ...d, [slug]: entry })))
-        .catch(() => {
-          requested.current.delete(slug);
-          setFailed(true);
-        });
-    }
-  }, [picked, all, bySlug]);
+    const gone = picked.filter((s) => !bySlug.has(s));
+    if (!gone.length) return;
+    setNotices((n) => [...n, `${listNames(gone)} ${gone.length === 1 ? 'is' : 'are'} not in our catalog now, so ${gone.length === 1 ? 'it was' : 'they were'} left out of this comparison.`]);
+    setPicked((p) => p.filter((s) => bySlug.has(s)));
+  }, [all, bySlug, picked]);
+
+  // Keep the address shareable, keeping any other parameter such as ?theme=.
+  useEffect(() => {
+    if (!ready) return;
+    const next = `${window.location.pathname}${writeCompareAddress(window.location.search, picked, priorities)}${window.location.hash}`;
+    if (next !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(window.history.state, '', next);
+  }, [picked, priorities, ready]);
+
+  // Load each pick's details once. A pick the catalog does not list is not fetched.
+  const requested = useRef(new Set<string>());
+  const fetchDetail = useCallback((slug: string) => {
+    requested.current.add(slug);
+    fetch(`/data/tool/${slug}.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((entry: ToolCompareEntry) => setDetails((d) => ({ ...d, [slug]: entry })))
+      .catch(() => setDetails((d) => ({ ...d, [slug]: 'failed' })));
+  }, []);
+  useEffect(() => {
+    // Without the catalog we cannot tell a typo from a tool, so only fetch once it is in (or has failed).
+    if (catalog === 'loading') return;
+    for (const slug of picked) if (!requested.current.has(slug) && (catalog === 'failed' || bySlug.has(slug))) fetchDetail(slug);
+  }, [picked, catalog, bySlug, fetchDetail]);
+  const retry = (slug: string) => {
+    setDetails((d) => {
+      const { [slug]: _, ...rest } = d;
+      return rest;
+    });
+    fetchDetail(slug);
+  };
 
   const search = useMemo(() => {
     if (!all) return () => [] as string[];
@@ -97,288 +125,266 @@ export default function CompareBuilder({ capabilityLabels, capabilityKeywords, c
       .filter((t) => t !== undefined);
   }, [search, query, picked, bySlug]);
 
-  // Before anything is typed, suggest the best-known rivals of what is already picked: same main task.
+  // Before anything is typed, suggest the best-known rivals of the first pick: same main task.
   const suggestions = useMemo(() => {
-    if (!all || picked.length === 0 || picked.length >= MAX) return [];
+    if (!all || picked.length === 0 || picked.length >= MAX_TOOLS) return [];
     const first = bySlug.get(picked[0]);
     if (!first) return [];
     return all.filter((t) => t.category === first.category && !picked.includes(t.slug) && t.capabilities[0] === first.capabilities[0]).slice(0, 5);
   }, [all, picked, bySlug]);
 
   const add = (slug: string) => {
-    setPicked((p) => (p.includes(slug) || p.length >= MAX ? p : [...p, slug]));
+    setPicked((p) => (p.includes(slug) || p.length >= MAX_TOOLS ? p : [...p, slug]));
     setQuery('');
     inputRef.current?.focus();
   };
-  const remove = (slug: string) => setPicked((p) => p.filter((s) => s !== slug));
+  const remove = (slug: string) => {
+    setPicked((p) => {
+      const next = p.filter((s) => s !== slug);
+      if (next.length < 2) setEditing(true);
+      return next;
+    });
+  };
+  const togglePriority = (key: RowKey) =>
+    setPriorities((p) => (p.includes(key) ? p.filter((k) => k !== key) : p.length >= MAX_PRIORITIES ? p : [...p, key]));
 
-  const chosen = picked.map((s) => details[s]).filter((t) => t !== undefined);
-  const loading = chosen.length < picked.length && !failed;
-  const full = picked.length >= MAX;
-  const label = (id: string) => capabilityLabels[id] ?? id;
+  const nameOf = (slug: string) => {
+    const d = details[slug];
+    return shortName((d && d !== 'failed' ? d.name : bySlug.get(slug)?.name) ?? slug);
+  };
+  const loading = picked.filter((s) => details[s] === undefined);
+  const failed = picked.filter((s) => details[s] === 'failed');
+  const loaded = picked.map((s) => details[s]).filter((d): d is ToolCompareEntry => !!d && d !== 'failed');
+  const full = picked.length >= MAX_TOOLS;
+
+  // No verdict while any pick is still loading; a failed pick is passed on, so the engine refuses one.
+  const view = useMemo(() => {
+    if (picked.length < 2 || loading.length) return null;
+    const picks: Pick[] = picked.map((s) => (details[s] === 'failed' ? { slug: s, failed: true } : (details[s] as ToolCompareEntry)));
+    const model = compareTools(picks, { today: today(), priorities });
+    return compareView(model, { capability: (id) => capabilityLabels[id] ?? id, date: longDate, name: nameOf });
+    // nameOf only reads details and bySlug, both listed.
+  }, [picked, details, priorities, loading.length, capabilityLabels, bySlug]);
+
+  const curatedPair = picked.length === 2 && curated.includes(pairSlug(picked[0], picked[1])) ? pairSlug(picked[0], picked[1]) : null;
+  const title = picked.map(nameOf).join(' vs ');
+  const shareUrl = typeof window === 'undefined' ? '' : `${window.location.origin}${window.location.pathname}${writeCompareAddress('', picked, priorities)}`;
+  const context = loaded.map((t) => (t.trendPoints ? `${shortName(t.name)} ${t.trendPoints.toLocaleString('en')} points` : `${shortName(t.name)} not discussed`)).join(', ');
 
   return (
     <div>
-      <div className="card p-4 sm:p-5">
-        <label htmlFor="compare-search" className="text-sm font-semibold text-(--text-strong)">
-          {picked.length === 0 ? 'Pick the tools to compare' : full ? `${MAX} tools picked, the most we compare at once` : `Add ${picked.length === 1 ? 'at least one more tool' : 'another tool'} (up to ${MAX})`}
-        </label>
+      <div className="card cmp-noprint p-4 sm:p-5">
+        <p id="compare-picked-label" className={editing ? 'text-sm font-semibold text-(--text-strong)' : 'sr-only'}>
+          {picked.length === 0 ? 'Pick the tools to compare' : full ? `${MAX_TOOLS} tools picked, the most we compare at once` : picked.length === 1 ? 'Add at least one more tool' : `Comparing ${picked.length} tools (up to ${MAX_TOOLS})`}
+        </p>
 
         {picked.length > 0 && (
-          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Picked tools">
-            {picked.map((slug) => {
-              const t = bySlug.get(slug) ?? details[slug];
-              const name = t ? shortName(t.name) : slug;
+          <ol className={`cmp-picks${editing ? ' mt-3' : ' is-compact'}`} aria-label="Picked tools">
+            {picked.map((slug, i) => {
+              const name = nameOf(slug);
+              const d = details[slug];
               return (
-                <li key={slug} className="flex items-center gap-2 rounded-lg border border-(--rule-strong) py-1 pr-1 pl-1.5">
-                  <ToolAvatar slug={slug} name={name} logo={t?.logo} size="sm" />
-                  <span className="text-sm font-medium text-(--text-strong)">{name}</span>
-                  <button type="button" className="icon-btn h-7 w-7 border-0" aria-label={`Remove ${name}`} onClick={() => remove(slug)}>
-                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round">
-                      <path d="M6 6l12 12M18 6L6 18" />
-                    </svg>
-                  </button>
+                <li key={slug} className="cmp-chip">
+                  <ToolAvatar slug={slug} name={name} logo={bySlug.get(slug)?.logo ?? (d && d !== 'failed' ? d.logo : false)} size="sm" />
+                  <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium text-(--text-strong)">{name}</span>
+                    {d === undefined && <span className="block text-xs muted">Loading…</span>}
+                    {d === 'failed' && <span className="block text-xs text-(--status-fail)">Couldn’t load</span>}
+                  </span>
+                  {d === 'failed' && (
+                    <button type="button" className="try-link text-xs" onClick={() => retry(slug)}>
+                      Retry<span className="sr-only"> {name}</span>
+                    </button>
+                  )}
+                  {editing && picked.length > 1 && (
+                    <>
+                      <button type="button" className="icon-btn cmp-chip-btn" aria-label={`Move ${name} left`} disabled={i === 0} onClick={() => setPicked((p) => move(p, i, -1))}>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+                      </button>
+                      <button type="button" className="icon-btn cmp-chip-btn" aria-label={`Move ${name} right`} disabled={i === picked.length - 1} onClick={() => setPicked((p) => move(p, i, 1))}>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+                      </button>
+                    </>
+                  )}
+                  {(editing || d === 'failed') && <button type="button" className="icon-btn cmp-chip-btn" aria-label={`Remove ${name}`} onClick={() => remove(slug)}>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                  </button>}
                 </li>
               );
             })}
-          </ul>
+          </ol>
         )}
 
-        {!full && (
-          <div className="relative mt-3">
-            <input
-              ref={inputRef}
-              id="compare-search"
-              type="search"
-              value={query}
-              maxLength={100}
-              autoComplete="off"
-              disabled={!all && !failed}
-              onChange={(e) => setQuery(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && matches[0]) {
-                  e.preventDefault();
-                  add(matches[0].slug);
-                }
+        {!editing && (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button
+              ref={editRef}
+              type="button"
+              className="btn-secondary"
+              onClick={() => {
+                setEditing(true);
+                requestAnimationFrame(() => inputRef.current?.focus());
               }}
-              placeholder={all ? 'Type a tool name or a task' : 'Loading the catalog…'}
-              className="input py-2.5"
-              aria-describedby="compare-hint"
-            />
-            <p id="compare-hint" className="sr-only">Results appear below as you type. Press Enter to add the first one.</p>
-            {query.trim() && (
-              <ul className="mt-2 divide-y divide-(--rule) rounded-lg border border-(--rule)" aria-label="Matching tools">
-                {matches.length === 0 && <li className="p-3 text-sm muted">No tool matches “{query.trim()}”.</li>}
-                {matches.map((t) => (
-                  <li key={t.slug}>
-                    <button type="button" onClick={() => add(t.slug)} className="flex w-full items-center gap-3 p-2.5 text-left hover:bg-(--paper-3) focus-visible:bg-(--paper-3)">
-                      <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-semibold text-(--text-strong)">{t.name}</span>
-                        <span className="block truncate text-xs muted">{t.tagline}</span>
-                      </span>
-                      <span className="text-xs font-semibold text-(--accent-ink)" aria-hidden="true">Add</span>
-                    </button>
-                  </li>
+            >
+              Edit<span className="sr-only">: add, remove, reorder or choose what matters</span>
+            </button>
+            {view && (
+              <>
+                <ShareButton url={shareUrl} title={`${title}: compared on AIToolVerse`} label="Share" />
+                <button type="button" className="btn-secondary" onClick={() => window.print()}>
+                  Print or PDF
+                </button>
+              </>
+            )}
+            {priorities.length > 0 && <span className="w-full text-sm muted">Shown first: {priorities.map((k) => ROW_LABEL[k].toLowerCase()).join(', ')}</span>}
+          </div>
+        )}
+
+        {editing && (
+          <div id="compare-editor">
+            {full ? (
+              <p className="mt-3 text-sm muted">Remove a tool to add a different one.</p>
+            ) : (
+              <div className="relative mt-3">
+                <label htmlFor="compare-search" className="sr-only">Add a tool</label>
+                <input
+                  ref={inputRef}
+                  id="compare-search"
+                  type="search"
+                  value={query}
+                  maxLength={100}
+                  autoComplete="off"
+                  disabled={catalog === 'loading'}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && matches[0]) {
+                      e.preventDefault();
+                      add(matches[0].slug);
+                    }
+                  }}
+                  placeholder={catalog === 'ready' ? 'Type a tool name or a task' : catalog === 'failed' ? 'Search could not load' : 'Loading the catalog…'}
+                  className="input py-2.5"
+                  aria-describedby="compare-hint"
+                />
+                <p id="compare-hint" className="sr-only">Results appear below as you type. Press Enter to add the first one.</p>
+                {query.trim() && catalog === 'ready' && (
+                  <ul className="mt-2 divide-y divide-(--rule) rounded-lg border border-(--rule)" aria-label="Matching tools">
+                    {matches.length === 0 && <li className="p-3 text-sm muted">No tool matches “{query.trim()}”.</li>}
+                    {matches.map((t) => (
+                      <li key={t.slug}>
+                        <button type="button" onClick={() => add(t.slug)} className="flex w-full items-center gap-3 p-2.5 text-left hover:bg-(--paper-3) focus-visible:bg-(--paper-3)">
+                          <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-semibold text-(--text-strong)">{t.name}</span>
+                            <span className="block truncate text-xs muted">{t.tagline}</span>
+                          </span>
+                          <span className="text-xs font-semibold text-(--accent-ink)" aria-hidden="true">Add</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            {catalog === 'failed' && (
+              <p className="mt-3 flex flex-wrap items-center gap-3 text-sm" role="alert">
+                <span>The tool list could not load, so search is off.</span>
+                <button type="button" className="btn-secondary" onClick={loadCatalog}>Retry</button>
+              </p>
+            )}
+
+            {!query.trim() && suggestions.length > 0 && (
+              <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+                <span className="muted">Often compared:</span>
+                {suggestions.map((t) => (
+                  <button key={t.slug} type="button" className="try-link" onClick={() => add(t.slug)}>
+                    + {shortName(t.name)}
+                  </button>
                 ))}
-              </ul>
+              </p>
+            )}
+
+            {picked.length === 0 && examples.length > 0 && (
+              <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
+                <span className="muted">Or start from:</span>
+                {examples.map((ex) => (
+                  <button key={ex.label} type="button" className="try-link" onClick={() => setPicked(ex.slugs.slice(0, MAX_TOOLS))}>
+                    {ex.label}
+                  </button>
+                ))}
+              </p>
+            )}
+
+            {picked.length >= 2 && (
+              <fieldset className="mt-4">
+                <legend className="text-sm font-semibold text-(--text-strong)">What matters most? <span className="font-normal muted">Up to {MAX_PRIORITIES}, shown first</span></legend>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {PRIORITY_KEYS.map((k) => (
+                    <label key={k} className="cmp-care">
+                      <input type="checkbox" checked={priorities.includes(k)} disabled={!priorities.includes(k) && priorities.length >= MAX_PRIORITIES} onChange={() => togglePriority(k)} />
+                      {ROW_LABEL[k]}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
+            {picked.length >= 2 && (
+              <button
+                type="button"
+                className="btn-primary mt-4"
+                onClick={() => {
+                  setEditing(false);
+                  requestAnimationFrame(() => editRef.current?.focus());
+                }}
+              >
+                Done
+              </button>
             )}
           </div>
         )}
-
-        {!query.trim() && suggestions.length > 0 && (
-          <p className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
-            <span className="muted">Often compared:</span>
-            {suggestions.map((t) => (
-              <button key={t.slug} type="button" className="try-link" onClick={() => add(t.slug)}>
-                + {shortName(t.name)}
-              </button>
-            ))}
-          </p>
-        )}
-
-        {picked.length === 0 && examples.length > 0 && (
-          <p className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
-            <span className="muted">Or start from:</span>
-            {examples.map((ex) => (
-              <button key={ex.label} type="button" className="try-link" onClick={() => setPicked(ex.slugs.slice(0, MAX))}>
-                {ex.label}
-              </button>
-            ))}
-          </p>
-        )}
       </div>
 
-      {failed && <p className="mt-4 text-sm muted" role="status">Some tool details could not be loaded. Check your connection and reload the page.</p>}
-      {loading && picked.length >= 2 && <p className="mt-6 text-sm muted" role="status">Loading the comparison…</p>}
-      {!loading && chosen.length >= 2 && <Comparison tools={chosen} label={label} curated={curated} trendLabel={trendLabel} />}
-    </div>
-  );
-}
-
-function Comparison({ tools, label, curated, trendLabel }: { tools: ToolCompareEntry[]; label: (id: string) => string; curated: string[]; trendLabel: string }) {
-  const names = tools.map((t) => shortName(t.name));
-  const others = (t: ToolCompareEntry) => tools.filter((o) => o !== t);
-  const shared = tools[0].capabilities.filter((c) => tools.every((t) => t.capabilities.includes(c)));
-  const unique = (t: ToolCompareEntry) => t.capabilities.filter((c) => others(t).every((o) => !o.capabilities.includes(c)));
-  const two = tools.length === 2;
-
-  // Reasons to pick a tool over all the others; every line comes from the data in the table.
-  const reasons = (t: ToolCompareEntry) => {
-    const rest = others(t);
-    const list: string[] = [];
-    if (rest.every((o) => PRICE_RANK[t.pricing] < PRICE_RANK[o.pricing])) list.push(t.pricing === 'free' ? 'You want a tool that is free to use.' : 'You want to start on a free plan.');
-    if (rest.every((o) => SKILL_RANK[t.skillLevel] < SKILL_RANK[o.skillLevel])) list.push(`You want the easiest of the ${two ? 'two' : 'group'} to start with.`);
-    if (t.openSource && rest.every((o) => !o.openSource)) list.push('You prefer open-source software.');
-    for (const c of unique(t).slice(0, 2)) list.push(`You also need ${midSentence(label(c))}.`);
-    if (t.pipelines > 0 && rest.every((o) => t.pipelines > o.pipelines)) list.push(`You want a ready-made path: it is used in ${t.pipelines} of our pipelines.`);
-    return list;
-  };
-  const allReasons = tools.map(reasons);
-
-  const rows = [
-    { label: 'Pricing', values: tools.map((t) => priceText(priceView(t, today()), longDate)) },
-    { label: 'Level', values: tools.map((t) => SKILL_LABEL[t.skillLevel]) },
-    { label: 'Open source', values: tools.map((t) => (t.openSource ? 'Yes' : 'No')) },
-    { label: 'Main task', values: tools.map((t) => label(t.capabilities[0])) },
-    { label: 'Used in our pipelines', values: tools.map((t) => String(t.pipelines)) },
-    { label: trendLabel, values: tools.map((t) => (t.trendPoints ? `${t.trendPoints.toLocaleString('en')} points` : 'Not discussed')) },
-  ].filter((row) => row.label !== 'Used in our pipelines' || row.values.some((v) => v !== '0'));
-
-  const taskGroups = [
-    { title: two ? 'Both' : `All ${tools.length}`, caps: shared },
-    ...tools.map((t, i) => ({ title: `Only ${names[i]}`, caps: unique(t) })),
-  ].filter((g) => g.caps.length > 0);
-
-  const pairs: { slug: string; text: string }[] = [];
-  for (let i = 0; i < tools.length; i++)
-    for (let j = i + 1; j < tools.length; j++) {
-      const slug = pairSlug(tools[i].slug, tools[j].slug);
-      if (curated.includes(slug)) pairs.push({ slug, text: `${names[i]} vs ${names[j]}` });
-    }
-
-  const cols = tools.length === 2 ? 'md:grid-cols-2' : tools.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 lg:grid-cols-4';
-  const title = names.join(' vs ');
-
-  return (
-    <article className="mt-10" aria-labelledby="custom-title">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-(--rule) pb-6">
-        <h2 id="custom-title" className="heading-lg">{title}</h2>
-        <ShareButton url={`${window.location.origin}/compare/custom/?tools=${tools.map((t) => t.slug).join(',')}`} title={`${title}: compared on AIToolVerse`} label="Share this comparison" />
-      </div>
-
-      {pairs.length > 0 && (
-        <p className="mt-4 text-sm">
-          <span className="muted">We have a full write-up for </span>
-          {pairs.map((p, i) => (
-            <span key={p.slug}>
-              {i > 0 && ', '}
-              <a href={`/compare/${p.slug}/`} className="try-link">{p.text}</a>
-            </span>
+      {notices.length > 0 && (
+        <div className="mt-4 space-y-1 text-sm muted" role="status">
+          {notices.map((n) => (
+            <p key={n}>{n}</p>
           ))}
-          .
+        </div>
+      )}
+
+      {picked.length >= 2 && loading.length > 0 && (
+        <p className="mt-6 text-sm muted" role="status">
+          Loading {listNames(loading.map(nameOf))}…
         </p>
       )}
 
-      <div className={`mt-6 grid gap-6 ${cols}`}>
-        {tools.map((t, i) => (
-          <div key={t.slug} className="flex gap-3">
-            <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} />
-            <p className="text-sm text-(--text)">
-              <a href={`/tools/${t.slug}/`} className="font-semibold text-(--text-strong) hover:underline">{names[i]}.</a> {t.tagline}
+      {view && (
+        <div className="mt-6">
+          {curatedPair && (
+            <p className="cmp-noprint">
+              <a href={`/compare/${curatedPair}/`} className="try-link text-sm">
+                There is a ready-made page for {title}
+              </a>
             </p>
+          )}
+          {failed.length > 0 && (
+            <p className="mt-4 text-sm" role="alert">
+              {listNames(failed.map(nameOf))} could not load. Retry above, or remove {failed.length === 1 ? 'it' : 'them'} to see the verdict.
+            </p>
+          )}
+          <h2 className="sr-only">{title}</h2>
+          <div className="mt-4">
+            <CompareView view={view} tools={loaded} date={longDate} id="custom" diffOnly={diffOnly} onDiffOnly={setDiffOnly} />
           </div>
-        ))}
-      </div>
-
-      <section className="mt-12" aria-labelledby="custom-glance">
-        <h3 id="custom-glance" className="font-display text-3xl text-(--text-strong)">At a glance</h3>
-        <div className="mt-5 overflow-x-auto border-y border-(--rule)">
-          <table className={`w-full text-left text-sm ${tools.length > 2 ? 'min-w-[40rem]' : 'min-w-[30rem]'}`}>
-            <thead>
-              <tr className="border-b border-ink-200/70 dark:border-white/10">
-                <td className="p-4"></td>
-                {names.map((n) => (
-                  <th key={n} scope="col" className="p-4 font-semibold text-ink-950 dark:text-white">{n}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.label} className="border-b border-ink-200/70 last:border-0 dark:border-white/10">
-                  <th scope="row" className="p-4 font-medium muted">{row.label}</th>
-                  {row.values.map((v, i) => (
-                    <td key={tools[i].slug} className="p-4 text-ink-800 dark:text-ink-100">{v}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {context && (
+            <p className="mt-10 text-xs muted">
+              {trendLabel}: {context}. Shown for context; it is not part of the verdict. Prices and facts link to the official page we checked. Tools change, so confirm before you pay.
+            </p>
+          )}
         </div>
-      </section>
-
-      {taskGroups.length > 0 && (
-        <section className="mt-12" aria-labelledby="custom-tasks">
-          <h3 id="custom-tasks" className="font-display text-3xl text-(--text-strong)">What each one does</h3>
-          <div className={`mt-5 grid gap-8 ${taskGroups.length >= 4 ? 'md:grid-cols-2 lg:grid-cols-4' : taskGroups.length === 3 ? 'md:grid-cols-3' : taskGroups.length === 2 ? 'md:grid-cols-2' : ''}`}>
-            {taskGroups.map((g) => (
-              <div key={g.title} className="rule-top pt-4">
-                <h4 className="text-sm font-semibold text-(--text-strong)">{g.title}</h4>
-                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  {g.caps.map((c) => (
-                    <a key={c} href={`/best/${c}/`} className="try-link">{label(c)}</a>
-                  ))}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
       )}
-
-      <section className="mt-12" aria-labelledby="custom-choose">
-        <h3 id="custom-choose" className="font-display text-3xl text-(--text-strong)">Which should you choose?</h3>
-        {allReasons.every((r) => r.length === 0) ? (
-          <p className="mt-3 max-w-2xl muted">On price, level and tasks these are listed alike. The pros and cons below are the best guide.</p>
-        ) : (
-          <div className={`mt-5 grid gap-10 ${cols}`}>
-            {tools.map((t, i) => (
-              <div key={t.slug} className="rule-top pt-5">
-                <h4 className="font-semibold text-(--text-strong)">Choose {names[i]} if</h4>
-                {allReasons[i].length > 0 ? (
-                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-700 dark:text-ink-200">
-                    {allReasons[i].map((r) => <li key={r}>{r}</li>)}
-                  </ul>
-                ) : (
-                  <p className="mt-3 text-sm muted">Its strengths below match what you need.</p>
-                )}
-                <a href={`/tools/${t.slug}/`} className="btn-secondary mt-5">See {names[i]}</a>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="mt-12" aria-labelledby="custom-proscons">
-        <h3 id="custom-proscons" className="font-display text-3xl text-(--text-strong)">Pros and cons</h3>
-        <div className={`mt-5 grid gap-10 ${cols}`}>
-          {tools.map((t, i) => (
-            <div key={t.slug} className="rule-top pt-5">
-              <h4 className="font-semibold text-(--text-strong)">{names[i]}</h4>
-              <ul className="mt-3 space-y-1.5 text-sm text-ink-700 dark:text-ink-200">
-                {t.pros.map((p) => (
-                  <li key={`p${p}`} className="flex gap-2"><span className="muted" aria-hidden="true">+</span><span><span className="sr-only">Pro: </span>{p}</span></li>
-                ))}
-                {t.cons.map((c) => (
-                  <li key={`c${c}`} className="flex gap-2"><span className="muted" aria-hidden="true">−</span><span><span className="sr-only">Con: </span>{c}</span></li>
-                ))}
-                {t.pros.length + t.cons.length === 0 && <li className="muted">We have not listed pros and cons for this tool yet.</li>}
-              </ul>
-              {t.alternatives && <a href={`/alternatives/${t.slug}/`} className="mt-4 inline-block text-sm font-semibold text-(--accent-ink) hover:underline">{names[i]} alternatives</a>}
-            </div>
-          ))}
-        </div>
-        <p className="mt-4 text-xs muted">Based on our catalog listings. Tools change; check each site for current pricing and features. We are not affiliated with any of them.</p>
-      </section>
-    </article>
+    </div>
   );
 }

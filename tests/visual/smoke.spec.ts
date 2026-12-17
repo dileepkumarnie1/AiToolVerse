@@ -352,3 +352,33 @@ test('search: browser tools show in their own group, apart from AI tools', async
   }
   expect(problems).toEqual([]);
 });
+
+test('custom compare: link order and theme kept, reorder, priorities, a missing tool named, Retry', async ({ page, problems }) => {
+  await openSettled(page, '/compare/custom/?tools=otter-ai,not-a-real-tool,fathom&theme=light');
+  await expect(page.getByText('not-a-real-tool is not in our catalog now')).toBeVisible();
+  await expect(page.locator('.cmp-headline')).toBeInViewport();
+  const picks = page.getByRole('list', { name: 'Picked tools' }).getByRole('listitem');
+  await expect(picks).toHaveCount(2);
+  await expect.poll(() => new URL(page.url()).search).toBe('?tools=otter-ai,fathom&theme=light');
+
+  await page.getByRole('button', { name: /^Edit/ }).click();
+  await page.getByRole('button', { name: 'Move Fathom left' }).click();
+  await page.getByRole('checkbox', { name: 'Level' }).check();
+  await expect.poll(() => new URL(page.url()).search).toBe('?tools=fathom,otter-ai&care=skill&theme=light');
+  await page.getByRole('button', { name: 'Done' }).click();
+  await expect(page.locator('.cmp-table tbody tr').first().locator('th')).toContainText('Level');
+  await expect(page.locator('.cmp-table thead th').first()).toContainText('Fathom');
+
+  // A pick that fails to load blocks the verdict until Retry brings it in.
+  let fail = true;
+  await page.route('**/data/tool/fireflies-ai.json', (route) => (fail ? route.fulfill({ status: 500, body: '' }) : route.continue()));
+  await openSettled(page, '/compare/custom/?tools=otter-ai,fireflies-ai');
+  await expect(page.getByText('Couldn’t load')).toBeVisible();
+  await expect(page.locator('.cmp-headline')).toContainText("didn't load");
+  await expect(page.getByRole('heading', { name: 'Which should you choose?' })).toHaveCount(0);
+  fail = false;
+  await page.getByRole('button', { name: 'Retry Fireflies' }).click();
+  await expect(page.getByText('Couldn’t load')).toHaveCount(0);
+  await expect(page.locator('.cmp-headline')).not.toContainText("didn't load");
+  expect(problems.filter((p) => !p.includes('/data/tool/fireflies-ai.json'))).toEqual([]);
+});
