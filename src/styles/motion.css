@@ -2533,3 +2533,86 @@ body:has(dialog[open]) .card-status {
     transform: scale(1.35);
   }
 }
+
+/* U05: one price wording, the verified price panel and alternatives filters.
+   A checked price carries a small tick (its date is in the title and for screen readers). */
+.price-checked svg {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.25em;
+  vertical-align: -0.1em;
+  color: var(--accent-ink);
+}
+.price-panel {
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--paper-2);
+  padding: 1rem 1.1rem;
+  max-width: 48rem;
+  color: var(--text);
+}
+[data-theme='dark'] .price-panel {
+  background: var(--paper-3);
+  color: var(--text);
+}
+.price-plans {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+.alt-filters {
+  display: grid;
+  gap: 0.9rem;
+  border-block: 1px solid var(--rule);
+  padding: 1rem 0;
+}
+.alt-filters fieldset {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.alt-filters legend {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.alt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.alt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  cursor: pointer;
+}
+.alt-chip:has(input:checked) {
+  border-color: var(--accent-ink);
+  color: var(--text-strong);
+  background: var(--paper-2);
+}
+.alt-chip:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.alt-chip input {
+  accent-color: var(--accent-ink);
+}
+.alt-lower {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.alt-diff {
+  display: grid;
+  gap: 0.15rem;
+  color: var(--muted);
+}

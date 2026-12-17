@@ -4,7 +4,8 @@ import ShareLink from '../../components/ShareLink.astro';
 import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
 import { capabilityById, pipelines, stepAlternatives, toolBySlug } from '../../lib/catalog';
-import { PRICING_LABEL, SKILL_LABEL } from '../../lib/labels';
+import { SKILL_LABEL } from '../../lib/labels';
+import PriceLabel from '../../components/PriceLabel';
 import type { Pipeline } from '../../lib/types';
 import { pickDescription, pickTitle } from '../../lib/seo';
 
@@ -74,7 +75,7 @@ const steps = pipeline.steps.map((s) => ({
                       <span class="min-w-0">
                         <span class="block truncate text-sm font-semibold text-(--text-strong)">{t.name}</span>
                         <span class="block text-xs muted">
-                          {PRICING_LABEL[t.pricing]}
+                          <PriceLabel tool={t} />
                           {idx === 0 && s.picks.length > 1 && <span class="text-(--accent-ink)">, our first pick</span>}
                         </span>
                       </span>

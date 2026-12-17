@@ -86,6 +86,10 @@ Reuse these before writing new styles. A new pattern goes into `motion.css` with
 
 The homepage has its own [stylesheet](src/styles/home.css). [HomeSky](src/components/HomeSky.astro) frames search with static contour lines and stars drawn at build time. [TaskPicks](src/components/TaskPicks.astro) uses native radio controls to switch a shortlist, its comparison and a related pipeline together, even without JavaScript. Keep the task choices visible on phones, not in a scrolling strip. The shortlist is editorial, not a popularity ranking.
 
+## Prices (U05)
+
+One wording everywhere, from `priceView`: a checked label carries a small accent tick, with its date in the title and for screen readers; an unchecked catalog label stands alone. The tool page's "What it costs" panel is a quiet raised box (hairline, `--paper-2`, no side stripe). Never call a trial or credits free, and never say cheaper without `lowerStart`.
+
 ## Tool logos
 
 - Stored locally in `public/logos/<slug>.webp` (96×96; a transparent icon is flattened onto white, or onto `#11120e` when the glyph itself is light) and listed in `src/data/logos.json`. Visitors never request a third-party image.

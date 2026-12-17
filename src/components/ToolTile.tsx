@@ -1,10 +1,11 @@
 import ToolAvatar from './ToolAvatar';
 import ToolActions from './ToolActions';
-import { PRICING_LABEL, isNew } from '../lib/labels';
-import type { ToolIndexEntry } from '../lib/types';
+import PriceLabel from './PriceLabel';
+import { isNew } from '../lib/labels';
+import type { Offer, ToolIndexEntry } from '../lib/types';
 
 interface Props {
-  tool: Pick<ToolIndexEntry, 'slug' | 'name' | 'tagline' | 'pricing' | 'addedAt' | 'logo'>;
+  tool: Pick<ToolIndexEntry, 'slug' | 'name' | 'tagline' | 'pricing' | 'addedAt' | 'logo' | 'facets'> & { offer?: Offer };
   capabilityLabel?: string;
   reason?: string;
   /** One thing to know before choosing it, when the page has a checked one. */
@@ -17,7 +18,6 @@ interface Props {
  * (.tile-link::after), and the buttons sit above it.
  */
 export default function ToolTile({ tool, capabilityLabel, reason, limitation }: Props) {
-  const meta = [capabilityLabel, PRICING_LABEL[tool.pricing]].filter(Boolean).join(', ');
   return (
     <article className="card card-hover tool-tile group flex h-full flex-col gap-3 p-5">
       <div className="flex items-start gap-3">
@@ -29,7 +29,10 @@ export default function ToolTile({ tool, capabilityLabel, reason, limitation }: 
             </a>
             {isNew(tool.addedAt) && <span className="shrink-0 text-xs font-medium text-(--accent-ink)">New</span>}
           </h3>
-          <p className="mt-0.5 text-xs muted">{meta}</p>
+          <p className="mt-0.5 text-xs muted">
+            {capabilityLabel && `${capabilityLabel}, `}
+            <PriceLabel tool={tool} />
+          </p>
         </div>
       </div>
       <p className="line-clamp-2 text-sm leading-relaxed text-(--text)">{tool.tagline}</p>

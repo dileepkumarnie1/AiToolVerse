@@ -18,6 +18,7 @@
     "test:shortlist": "node scripts/shortlist-test.mjs",
     "test:compare": "node scripts/compare-test.mjs",
     "test:costs": "node scripts/costs-test.mjs",
+    "test:price": "node scripts/price-test.mjs",
     "test:feed": "node scripts/feed-test.mjs",
     "test:toolbox": "node scripts/toolbox-test.mjs",
     "changes": "node scripts/fact-changes.mjs",
