@@ -11,7 +11,7 @@ import { CodeBlock, messageOf, Status, TextInput, type Phase } from './shared';
  */
 const ALIGN = { left: 'is-left', center: 'is-center', right: 'is-right' } as const;
 
-function Inline({ tokens }: { tokens?: Token[] }): ReactNode {
+export function Inline({ tokens }: { tokens?: Token[] }): ReactNode {
   if (!tokens) return null;
   return tokens.map((t, i) => {
     switch (t.type) {
@@ -67,7 +67,7 @@ function Inline({ tokens }: { tokens?: Token[] }): ReactNode {
   });
 }
 
-function Blocks({ tokens }: { tokens: Token[] }): ReactNode {
+export function Blocks({ tokens }: { tokens: Token[] }): ReactNode {
   return tokens.map((t, i) => {
     switch (t.type) {
       case 'space':

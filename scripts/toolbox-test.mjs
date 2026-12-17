@@ -36,6 +36,7 @@ import { makeQr, qrPixels, qrSvg } from '../src/lib/toolbox/qr.ts';
 import { sniff } from '../src/lib/toolbox/sniff.ts';
 import { countText } from '../src/lib/toolbox/text.ts';
 import { convertCase, dedupeLines, findReplace, searchPattern, sortLines, testRegex } from '../src/lib/toolbox/textTools.ts';
+import { cleanAiText, estimateTokens } from '../src/lib/toolbox/aiText.ts';
 import { base64ToBytes, decodeBase64, decodeJwt, decodeUrl, encodeBase64, encodeUrl, hashBytes, hashText, makeUuids, readTime, relativeTime } from '../src/lib/toolbox/dev.ts';
 import { diffAsText, textDiff } from '../src/lib/toolbox/textDiff.ts';
 import { decodeEntities, markdownToHtml, safeHref } from '../src/lib/toolbox/markdown.ts';
@@ -925,6 +926,39 @@ test('regex tester lists matches and groups, capped', () => {
   assert.equal(testRegex('x'.repeat(1500), 'x', '').matches.length, 1000);
   throwsCode(() => testRegex('a', 'a', 'gg'), 'bad-pattern');
   throwsCode(() => testRegex('a', '(', ''), 'bad-pattern');
+});
+
+// --- AI text (D22 batch 6) ---
+test('token estimate states both rules and counts CJK as one each', () => {
+  const e = estimateTokens('The quick brown fox jumps over the lazy dog.');
+  assert.equal(e.words, 9);
+  assert.equal(e.byCharacters, 11, '44 characters / 4');
+  assert.equal(e.byWords, 12, '9 words × 4/3');
+  assert.deepEqual([e.low, e.high], [11, 12]);
+  const c = estimateTokens('你好世界');
+  assert.equal(c.cjk, 4);
+  assert.equal(c.byCharacters, 4);
+  assert.equal(c.byWords, 4);
+  throwsCode(() => estimateTokens('  '), 'empty');
+});
+
+test('clean AI text: invisible characters, odd spaces, quotes, spacing; emoji kept whole', () => {
+  const dirty = 'Hello\u200B world\u00A0\u2014 it\u2019s \u201Cfine\u201D\u2026   ok  \n\n\n\nNext\u00AD line\u2060 \n';
+  const r = cleanAiText(dirty);
+  assert.equal(r.text, 'Hello world \u2014 it\'s "fine"\u2026 ok\n\nNext line');
+  assert.equal(r.changes.invisible, 3);
+  assert.equal(r.changes.oddSpaces, 1);
+  assert.equal(r.changes.quotes, 3);
+  const family = '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}';
+  assert.equal(cleanAiText(`a${family}b\u200Dc`).text, `a${family}bc`, 'joiners inside emoji stay');
+  assert.equal(cleanAiText('pages 1\u20135 \u2014 done', { dashes: true }).text, 'pages 1-5 - done');
+  assert.equal(cleanAiText('wait\u2026', { ellipsis: true }).text, 'wait...');
+  assert.equal(cleanAiText('a\u00A0b', { oddSpaces: false }).text, 'a\u00A0b');
+});
+
+test('clean AI text can strip Markdown marks', () => {
+  const md = '## Plan\n\n**Bold** and *italic* and _this_ and `code`.\n> quoted\n- [x] done\nSee [the docs](https://example.org).\n---\nsnake_case_name stays';
+  assert.equal(cleanAiText(md, { markdown: true }).text, 'Plan\n\nBold and italic and this and code.\nquoted\n- done\nSee the docs.\n\nsnake_case_name stays');
 });
 
 // --- Nothing leaves the device ---
