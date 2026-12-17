@@ -1,25 +1,12 @@
 import type { APIRoute } from 'astro';
-import { hasAlternativesPage, pipelinesUsingTool, tools, toIndexEntry, trendOf } from '../../../lib/catalog';
-import type { Tool, ToolCompareEntry } from '../../../lib/types';
+import { compareEntry, tools } from '../../../lib/catalog';
+import type { Tool } from '../../../lib/types';
 
 // One small file per tool with what the custom comparison (/compare/custom/) shows beyond the search index.
+// The curated pairs build the same object with compareEntry(), so both routes compare the same data.
 export function getStaticPaths() {
   return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
 }
 
-export const GET: APIRoute = ({ props }) => {
-  const tool = props.tool as Tool;
-  const entry: ToolCompareEntry = {
-    ...toIndexEntry(tool),
-    url: tool.url,
-    pros: tool.pros,
-    cons: tool.cons,
-    openSource: tool.openSource,
-    pipelines: pipelinesUsingTool(tool.slug).length,
-    trendPoints: trendOf(tool)?.points,
-    alternatives: hasAlternativesPage(tool),
-    ...(tool.offer ? { offer: tool.offer } : {}),
-    ...(tool.facts ? { facts: tool.facts } : {}),
-  };
-  return new Response(JSON.stringify(entry), { headers: { 'content-type': 'application/json' } });
-};
+export const GET: APIRoute = ({ props }) =>
+  new Response(JSON.stringify(compareEntry(props.tool as Tool)), { headers: { 'content-type': 'application/json' } });

@@ -308,3 +308,30 @@ test('toolbox: token estimate, clean AI text, and Markdown to PDF prints only th
   expect(shown).toEqual(['tb-print-root']);
   expect(problems).toEqual([]);
 });
+
+test('compare: short answer first, differences only, and the hub search', async ({ page, problems }) => {
+  await openSettled(page, '/compare/fathom-vs-otter-ai/');
+  await expect(page.locator('.cmp-headline')).toBeInViewport();
+  const rows = page.locator('.cmp-table tbody tr');
+  const all = await rows.count();
+  await page.getByLabel('Differences only').check();
+  await expect(page.locator('.cmp-hidden-note')).toBeVisible();
+  const visible = await page.locator('.cmp-table tbody tr:visible').count();
+  expect(visible).toBeGreaterThan(0);
+  expect(visible).toBeLessThan(all);
+  // Every value has its tool's name on phones, and nothing scrolls sideways with the table.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.site-header')).toBeHidden();
+  await expect(page.locator('.cmp-table')).toBeVisible();
+  await page.emulateMedia({ media: 'screen' });
+
+  await openSettled(page, '/compare/');
+  const search = page.getByLabel('Find a comparison');
+  await search.fill('otter');
+  await expect(page.locator('[data-cmp-item]:visible').first()).toBeVisible();
+  expect(await page.locator('[data-cmp-item]:visible').count()).toBeLessThan(await page.locator('[data-cmp-item]').count());
+  await search.fill('no such tool here');
+  await expect(page.locator('[data-cmp-none]')).toBeVisible();
+  expect(problems).toEqual([]);
+});

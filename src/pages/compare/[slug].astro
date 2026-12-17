@@ -2,11 +2,13 @@
 import ShareLink from '../../components/ShareLink.astro';
 import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
-import { capabilityById, comparisons, comparisonsWith, hasAlternativesPage, pipelinesUsingTool, trendOf, trends } from '../../lib/catalog';
-import { SKILL_LABEL, longDate, midSentence, shortName } from '../../lib/labels';
-import { priceText, priceView } from '../../lib/priceView';
+import CompareView from '../../components/compare/CompareView';
+import { capabilityById, compareEntry, comparisons, comparisonsWith, pipelinesUsingTool, trendOf, trends } from '../../lib/catalog';
+import { compareTools } from '../../lib/compare';
+import { compareView } from '../../lib/compareView';
+import { longDate, midSentence, shortName } from '../../lib/labels';
 import { today } from '../../lib/offer';
-import type { Comparison, Tool } from '../../lib/types';
+import type { Comparison } from '../../lib/types';
 import { pickDescription, pickTitle } from '../../lib/seo';
 
 export function getStaticPaths() {
@@ -17,42 +19,19 @@ const { comparison } = Astro.props as { comparison: Comparison };
 const { a, b, group } = comparison;
 const nameA = shortName(a.name);
 const nameB = shortName(b.name);
-const label = (id: string) => capabilityById.get(id)?.label ?? id;
 
-const shared = a.capabilities.filter((c) => b.capabilities.includes(c));
-const only = (x: Tool, y: Tool) => x.capabilities.filter((c) => !y.capabilities.includes(c));
-const pipelineCount = (t: Tool) => pipelinesUsingTool(t.slug).length;
+// U06: the same engine and wording as the custom builder (/compare/custom/?tools=a,b), built at build time.
+const entries = [compareEntry(a), compareEntry(b)];
+const model = compareTools(entries, { today: today() });
+const view = compareView(model, {
+  capability: (id) => capabilityById.get(id)?.label ?? id,
+  date: longDate,
+  name: (slug) => shortName(entries.find((e) => e.slug === slug)?.name ?? slug),
+});
 
-// Reasons to pick one tool over the other. Every line is derived from the catalog data shown on this page.
-const PRICE_RANK = { free: 0, freemium: 1, paid: 2 };
-const SKILL_RANK = { beginner: 0, intermediate: 1, advanced: 2 };
-const reasons = (x: Tool, y: Tool) => {
-  const list: string[] = [];
-  if (PRICE_RANK[x.pricing] < PRICE_RANK[y.pricing]) list.push(x.pricing === 'free' ? 'You want a tool that is free to use.' : 'You want to start on a free plan.');
-  if (SKILL_RANK[x.skillLevel] < SKILL_RANK[y.skillLevel]) list.push('You want the easier of the two to start with.');
-  if (x.openSource && !y.openSource) list.push('You prefer open-source software.');
-  for (const c of only(x, y).slice(0, 2)) list.push(`You also need ${midSentence(label(c))}.`);
-  if (pipelineCount(x) > pipelineCount(y)) list.push(`You want a ready-made path: it is used in ${pipelineCount(x)} of our pipelines.`);
-  return list;
-};
-const reasonsA = reasons(a, b);
-const reasonsB = reasons(b, a);
-
-const trendText = (t: Tool) => (trendOf(t) ? `${trendOf(t).points.toLocaleString('en')} points` : 'Not discussed');
-const rows = [
-  { label: 'Pricing', a: priceText(priceView(a, today()), longDate), b: priceText(priceView(b, today()), longDate) },
-  { label: 'Level', a: SKILL_LABEL[a.skillLevel], b: SKILL_LABEL[b.skillLevel] },
-  { label: 'Open source', a: a.openSource ? 'Yes' : 'No', b: b.openSource ? 'Yes' : 'No' },
-  { label: 'Used in our pipelines', a: String(pipelineCount(a)), b: String(pipelineCount(b)) },
-  { label: `${trends.source}, last ${trends.windowDays} days`, a: trendText(a), b: trendText(b) },
-].filter((row) => row.label !== 'Used in our pipelines' || row.a !== '0' || row.b !== '0');
-// Only show task columns that have something in them; an empty "Only X" column says nothing.
-const taskGroups = [
-  { title: 'Both', caps: shared },
-  { title: `Only ${nameA}`, caps: only(a, b) },
-  { title: `Only ${nameB}`, caps: only(b, a) },
-].filter((g) => g.caps.length > 0);
-const taskCols = taskGroups.length === 3 ? 'md:grid-cols-3' : taskGroups.length === 2 ? 'md:grid-cols-2' : '';
+// Context only, never part of the verdict (D05.3).
+const workflows = [...new Map([...pipelinesUsingTool(a.slug), ...pipelinesUsingTool(b.slug)].map((p) => [p.slug, p])).values()].slice(0, 4);
+const trendText = (slug: string, name: string) => (trendOf({ slug }) ? `${name} ${trendOf({ slug }).points.toLocaleString('en')} points` : `${name} not discussed`);
 const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug !== comparison.slug).slice(0, 8);
 ---
 
@@ -74,15 +53,15 @@ const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug
       <ShareLink label="Share this comparison" />
     </div>
 
-    <header class="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-4 border-y border-(--rule) py-8 sm:py-12">
+    <header class="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-4 border-y border-(--rule) py-6 sm:py-12">
       <a href={`/tools/${a.slug}/`} class="flex flex-col items-center gap-3 text-center">
         <ToolAvatar slug={a.slug} name={a.name} logo={a.logo} size="lg" />
-        <span class="font-display text-3xl leading-tight text-(--text-strong) sm:text-5xl">{nameA}</span>
+        <span class="font-display text-2xl leading-tight text-(--text-strong) sm:text-5xl">{nameA}</span>
       </a>
       <span class="vs-divider" aria-hidden="true"><span>vs</span></span>
       <a href={`/tools/${b.slug}/`} class="flex flex-col items-center gap-3 text-center">
         <ToolAvatar slug={b.slug} name={b.name} logo={b.logo} size="lg" />
-        <span class="font-display text-3xl leading-tight text-(--text-strong) sm:text-5xl">{nameB}</span>
+        <span class="font-display text-2xl leading-tight text-(--text-strong) sm:text-5xl">{nameB}</span>
       </a>
       <h1 class="sr-only">{nameA} vs {nameB}</h1>
     </header>
@@ -97,100 +76,28 @@ const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug
       }
     </div>
 
-    <section class="mt-12" aria-labelledby="glance">
-      <h2 id="glance" class="heading-lg">At a glance</h2>
-      <div class="mt-5 overflow-x-auto border-y border-(--rule)">
-        <table class="w-full min-w-[30rem] text-left text-sm">
-          <thead>
-            <tr class="border-b border-ink-200/70 dark:border-white/10">
-              <td class="p-4"></td>
-              <th scope="col" class="p-4 font-semibold text-ink-950 dark:text-white">{nameA}</th>
-              <th scope="col" class="p-4 font-semibold text-ink-950 dark:text-white">{nameB}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              rows.map((row) => (
-                <tr class="border-b border-ink-200/70 last:border-0 dark:border-white/10">
-                  <th scope="row" class="p-4 font-medium muted">{row.label}</th>
-                  <td class="p-4 text-ink-800 dark:text-ink-100">{row.a}</td>
-                  <td class="p-4 text-ink-800 dark:text-ink-100">{row.b}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <div class="mt-10">
+      <CompareView view={view} tools={entries} date={longDate} />
+    </div>
 
-    {taskGroups.length > 0 && (
-      <section class="mt-12" aria-labelledby="tasks">
-        <h2 id="tasks" class="heading-lg">What each one does</h2>
-        <div class={`mt-5 grid gap-8 ${taskCols}`}>
-          {
-            taskGroups.map((group) => (
-              <div class="rule-top pt-4">
-                <h3 class="text-sm font-semibold text-(--text-strong)">{group.title}</h3>
-                <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  {group.caps.map((c) => <a href={`/best/${c}/`} class="try-link">{label(c)}</a>)}
-                </p>
-              </div>
-            ))
-          }
-        </div>
-      </section>
-    )}
+    {
+      workflows.length > 0 && (
+        <section class="mt-12" aria-labelledby="workflows">
+          <h2 id="workflows" class="heading-lg">Workflows that use them</h2>
+          <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+            {workflows.map((p) => <li><a href={`/pipelines/${p.slug}/`} class="try-link">{p.title}</a></li>)}
+          </ul>
+        </section>
+      )
+    }
 
-    <section class="mt-12" aria-labelledby="choose">
-      <h2 id="choose" class="heading-lg">Which should you choose?</h2>
-      {
-        reasonsA.length === 0 && reasonsB.length === 0 ? (
-          <p class="mt-3 max-w-2xl muted">On price, level and tasks the two are listed alike. The pros and cons below are the best guide.</p>
-        ) : (
-          <div class="mt-5 grid gap-10 md:grid-cols-2">
-            {[
-              { t: a, name: nameA, list: reasonsA },
-              { t: b, name: nameB, list: reasonsB },
-            ].map(({ t, name, list }) => (
-              <div class="rule-top pt-5">
-                <h3 class="font-semibold text-(--text-strong)">Choose {name} if</h3>
-                {list.length > 0 ? (
-                  <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-ink-700 dark:text-ink-200">
-                    {list.map((r) => <li>{r}</li>)}
-                  </ul>
-                ) : (
-                  <p class="mt-3 text-sm muted">Its strengths below match what you need.</p>
-                )}
-                <a href={`/tools/${t.slug}/`} class="btn-secondary mt-5">See {name}</a>
-              </div>
-            ))}
-          </div>
-        )
-      }
-    </section>
-
-    <section class="mt-12" aria-labelledby="proscons">
-      <h2 id="proscons" class="heading-lg">Pros and cons</h2>
-      <div class="mt-5 grid gap-10 md:grid-cols-2">
-        {
-          [a, b].map((t) => (
-            <div class="rule-top pt-5">
-              <h3 class="font-semibold text-(--text-strong)">{shortName(t.name)}</h3>
-              <ul class="mt-3 space-y-1.5 text-sm text-ink-700 dark:text-ink-200">
-                {t.pros.map((p) => <li class="flex gap-2"><span class="muted" aria-hidden="true">+</span><span><span class="sr-only">Pro: </span>{p}</span></li>)}
-                {t.cons.map((c) => <li class="flex gap-2"><span class="muted" aria-hidden="true">−</span><span><span class="sr-only">Con: </span>{c}</span></li>)}
-                {t.pros.length + t.cons.length === 0 && <li class="muted">We have not listed pros and cons for this tool yet.</li>}
-              </ul>
-              {hasAlternativesPage(t) && <a href={`/alternatives/${t.slug}/`} class="mt-4 inline-block text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">{shortName(t.name)} alternatives</a>}
-            </div>
-          ))
-        }
-      </div>
-      <p class="mt-8">
-        <a href={`/compare/custom/?tools=${a.slug},${b.slug}`} class="btn-secondary">Add more tools to this comparison</a>
-      </p>
-      <p class="mt-4 text-xs muted">Based on our catalog listing. Tools change; check each site for current pricing and features. We are not affiliated with either.</p>
-    </section>
+    <p class="mt-10 cmp-noprint">
+      <a href={`/compare/custom/?tools=${a.slug},${b.slug}`} class="btn-secondary">Add more tools to this comparison</a>
+    </p>
+    <p class="mt-4 text-xs muted">
+      {trends.source}, last {trends.windowDays} days: {trendText(a.slug, nameA)}, {trendText(b.slug, nameB)}. Shown for context; it is not part of the verdict.
+      Prices and facts link to the official page we checked. Tools change, so confirm before you pay. We are not affiliated with either.
+    </p>
 
     {
       more.length > 0 && (
@@ -204,3 +111,8 @@ const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug
     }
   </article>
 </Base>
+
+<script>
+  import { initCompareToggles } from '../../scripts/compareView';
+  initCompareToggles();
+</script>

@@ -306,4 +306,80 @@ test('a better fit beats a more popular tool; popularity breaks ties', () => {
   assert.equal(scored[0].s, scored[2].s);
 });
 
+// ---------- compareView.ts: one wording for both compare routes (U06) ----------
+const { compareView, reasonText } = await import('../src/lib/compareView.ts');
+const words = { capability: (id) => `cap:${id}`, date: (d) => `on ${d}`, name: (s) => s.toUpperCase() };
+const offer = (extra = {}) => ({ access: 'free-plan', plans: [plan('Pro', 1000)], ...src(), ...extra });
+const viewOf = (picks) => compareView(compareTools(picks, { today: TODAY }), words);
+const rowOf = (v, key) => v.rows.find((r) => r.key === key);
+
+test('view: a missing value reads "Not checked", never "No"', () => {
+  const v = viewOf([tool('a'), tool('b')]);
+  for (const c of rowOf(v, 'platforms').cells) assert.equal(c.text, 'Not checked');
+  assert.equal(rowOf(v, 'platforms').statusLabel, 'Not checked');
+  assert.ok(!v.rows.flatMap((r) => r.cells).some((c) => c.unknown && c.text === 'No'));
+});
+
+test('view: price and limits come first, with the cheaper tool marked and sourced', () => {
+  const v = viewOf([tool('a', { offer: offer() }), tool('b', { offer: offer({ plans: [plan('Team', 1500)] }) })]);
+  assert.deepEqual(v.rows.slice(0, 2).map((r) => r.key), ['cost', 'access']);
+  const cost = rowOf(v, 'cost');
+  assert.equal(cost.cells[0].text, '$10/month');
+  assert.equal(cost.cells[0].note, 'Pro');
+  assert.ok(cost.cells[0].best && !cost.cells[1].best);
+  assert.deepEqual(cost.cells[0].source, { href: 'https://example.com/pricing', checked: '2026-12-14', current: true });
+  assert.match(v.tradeoff, /^Biggest difference: lowest regular price\. A: \$10\/month; B: \$15\/month\.$/);
+  assert.equal(v.tools[0].choose[0].text, 'You want the lowest price: $10/month.');
+  assert.equal(v.tools[1].drawbacks[0].text, 'Costs more: from $15/month.');
+});
+
+test('view: a stale check says so and is never shown as current', () => {
+  const v = viewOf([tool('a', { offer: offer({ checkedAt: '2026-01-01' }) }), tool('b', { offer: offer() })]);
+  const c = rowOf(v, 'access').cells[0];
+  assert.equal(c.text, 'Check out of date');
+  assert.equal(c.note, 'Last checked on 2026-01-01');
+  assert.equal(c.source.current, false);
+  assert.ok(c.unknown);
+});
+
+test('view: a price with no shared basis is shown but not compared', () => {
+  const v = viewOf([tool('a', { offer: offer() }), tool('b', { offer: offer({ plans: [plan('Pro', 900, { currency: 'EUR' })] }) })]);
+  const cost = rowOf(v, 'cost');
+  assert.ok(cost.cells.every((c) => c.note?.startsWith('Not compared')));
+  assert.ok(cost.cells.every((c) => !c.best));
+});
+
+test('view: a fact on some plans names them', () => {
+  const coding = (slug, api) => tool(slug, { capabilities: ['code-assistant'], category: 'coding', facts: { api } });
+  const v = viewOf([coding('c', { value: 'yes', plans: ['Pro'], ...src() }), coding('d', { value: 'no', ...src() })]);
+  assert.equal(rowOf(v, 'api').cells[0].text, 'Yes');
+  assert.equal(rowOf(v, 'api').cells[0].note, 'On Pro only');
+});
+
+test('view: a failed pick gives no verdict and no "Choose X if"', () => {
+  const v = compareView(compareTools([tool('a', { offer: offer() }), tool('b', { offer: offer() }), { slug: 'c', failed: true }], { today: TODAY }), words);
+  assert.equal(v.hasVerdict, false);
+  assert.match(v.headline, /^C didn't load/);
+  assert.ok(v.tools.every((t) => t.choose.length === 0 && t.drawbacks.length === 0));
+  assert.ok(!v.tools.some((t) => t.slug === 'c'));
+});
+
+test('view: "Differences only" with nothing to show tells same from not checked', () => {
+  const v = viewOf([tool('a'), tool('b')]);
+  assert.equal(v.hasVerdict, false);
+  assert.match(v.noDifferences, /rows are the same and \d+ (is|are) not checked yet\. Not checked is not the same as equal\.$/);
+  assert.equal(v.sameCount + v.uncheckedCount, v.rows.length);
+});
+
+test('view: every reason code has a sentence', () => {
+  const codes = ['use-case', 'free-start', 'only-free-access', 'lowest-cost', 'longest-trial', 'open-source', 'easiest', 'no-account', 'offline', 'api', 'platform', 'listed-capability', 'paid-only', 'higher-cost', 'harder', 'listed-con'];
+  const params = { capability: 'x', access: 'free-plan', amount: 1200, unit: 'GBP/year per person', tied: 0, days: 7, platform: 'ios', text: 'Slow exports.' };
+  for (const code of codes) {
+    const t = reasonText({ code, row: 'cost', params }, words);
+    assert.ok(t && !/undefined|NaN|\[object/.test(t), `${code}: ${t}`);
+  }
+  assert.equal(reasonText({ code: 'lowest-cost', row: 'cost', params }, words), 'You want the lowest price: £12/year.');
+  assert.equal(reasonText({ code: 'platform', row: 'platforms', params }, words), 'You need it on iPhone and iPad.');
+});
+
 console.log(`${passed} compare tests passed${process.exitCode ? ' (with failures)' : ''}`);
