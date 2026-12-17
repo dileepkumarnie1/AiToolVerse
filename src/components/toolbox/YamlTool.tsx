@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { jsonToYaml, yamlToJson } from '../../lib/toolbox/yaml';
-import { TextInput, where } from './DataTool';
-import { CodeBlock, messageOf, Status, type Phase } from './shared';
+import { CodeBlock, messageOf, Status, TextInput, where, type Phase } from './shared';
 
 /** YAML to JSON and back (D22 batch 3). Its own island, so only this page loads the YAML library. */
 export default function YamlTool() {

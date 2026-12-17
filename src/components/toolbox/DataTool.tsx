@@ -11,9 +11,7 @@ import {
   type Difference,
   type PathRow,
 } from '../../lib/toolbox/data';
-import type { JsonError } from '../../lib/toolbox/json';
-import { formatBytes, LIMITS } from '../../lib/toolbox/limits';
-import { CodeBlock, messageOf, Status, type Phase } from './shared';
+import { CodeBlock, messageOf, Status, TextInput, where, type Phase } from './shared';
 
 /**
  * CSV, JSON and YAML tools (D22 batch 3). Text is read and written in this
@@ -37,41 +35,6 @@ const INPUT: Record<Mode, { label: string; accept: string; placeholder: string }
   'json-diff': { label: 'First JSON (before)', accept: '.json,application/json,text/plain', placeholder: '{"a":1}' },
 };
 
-export function TextInput({ id, label, value, onChange, accept, placeholder }: { id: string; label: string; value: string; onChange: (v: string) => void; accept: string; placeholder: string }) {
-  const [note, setNote] = useState('');
-  return (
-    <div className="tb-field">
-      <div className="tb-actions">
-        <label htmlFor={id} className="text-sm font-semibold text-(--text-strong)">
-          {label}
-        </label>
-        <label className="btn-secondary ml-auto">
-          Open a file
-          <input
-            type="file"
-            className="sr-only"
-            accept={accept}
-            onChange={async (e) => {
-              const f = e.currentTarget.files?.[0];
-              e.currentTarget.value = '';
-              if (!f) return;
-              if (f.size > LIMITS.data.maxChars * 2) {
-                setNote(`"${f.name}" is ${formatBytes(f.size)}. That is too large to open here.`);
-                return;
-              }
-              setNote(`Opened ${f.name}.`);
-              onChange(await f.text());
-            }}
-          />
-        </label>
-      </div>
-      <textarea id={id} className="input tb-textarea tb-code" spellCheck={false} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
-      {note && <span className="text-xs muted">{note}</span>}
-    </div>
-  );
-}
-
-export const where = (e: JsonError) => `Line ${e.line}, column ${e.column}${e.path ? ` (at ${e.path})` : ''}: ${e.message}`;
 
 export default function DataTool({ mode }: { mode: Mode }) {
   const [text, setText] = useState('');
