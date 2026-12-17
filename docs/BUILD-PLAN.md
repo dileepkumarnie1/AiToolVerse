@@ -92,6 +92,8 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U18 | Audience, India and prompt pages | U16, D20 | pending | Hand-edited pages only, no generated combinations |
 | D21 | In-browser AI calculators | H06 | deferred | Token counter and API cost calculator; demand is unproven, start only if H06 data shows it |
 | H08 | Earned mentions | - | pending | Owner: get AIToolVerse named on other sites' lists of AI directories and free tools; never paid |
+| D22 | Toolbox expansion, in batches | D15 | pending | Owner backlog 2026-12-17 (after looking at nextool.ai/toolbox): about 40 more browser-only tools in batches of 6–8, highest search demand first; same no-upload rules as D15 |
+| U19 | Toolbox categories and pages | U14, D22 | pending | `/toolbox/<category>/` hubs once a category has 4+ tools; one page per D22 tool; built with the D22 batch it shows |
 
 ### Handoff that survives a token limit
 
@@ -537,6 +539,37 @@ A token counter and an API cost calculator that run in the browser, like the too
 ### H08 — Earned mentions (owner)
 
 Ask to be listed on other sites' lists of AI directories and free tools. Earned, never paid, no link schemes.
+
+### D22 — Toolbox expansion, in batches (owner backlog 2026-12-17)
+
+The owner looked at nextool.ai's toolbox (about 546 browser tools in 12 categories: Images 99, PDF 61, Data 38, Developer 134, Text 68, Design 45, Files 17, Utilities 90, Business 32, Social 33, Security 36, Media 41). Our toolbox has 9. The rule from the traffic report still holds: **a few useful pages, never pages generated at scale.** So we add the tools people search for most, a batch at a time, and stop when a batch shows no traffic (H06 data decides the order once it exists).
+
+Candidate batches, all pure and in the browser, built on the D15 libraries where possible:
+
+1. **PDF:** rotate pages, delete pages, add page numbers, add a text watermark, images to PDF, remove PDF metadata. (`pdf-lib`. Leave PDF-to-image, compress, protect and unlock until a bundled renderer and encryption are reviewed.)
+2. **Images:** convert JPG/PNG/WebP, crop (by ratio), rotate and flip, remove metadata (EXIF, GPS), favicon and app icons, image to Base64.
+3. **Data:** CSV to JSON and back, JSON validator with paths, JSON diff, YAML to JSON, CSV cleaner (trim, dedupe rows).
+4. **Text:** case converter, remove duplicate lines, sort lines, text diff, find and replace (plain or regex, with a timeout), Markdown to HTML preview (sanitized, never `innerHTML` from input).
+5. **Developer:** Base64 and URL encode/decode, UUID, hashes (Web Crypto: SHA-256 and friends), JWT decoder (decode only, says it does not verify), Unix timestamp converter, regex tester (with a timeout).
+6. **AI-adjacent (our niche):** prompt word and token estimate (only with a stated method; D21 stays deferred for the real token counter), Markdown to PDF for AI output, "clean AI text" (smart quotes, extra spaces, invisible characters).
+
+Rules for every batch:
+
+- Same as D15: no upload, no network API in toolbox code (the test already fails on one), content-based file checks, size caps, plain `ToolboxError` messages, no `eval`, no HTML from input.
+- Tests on synthetic fixtures for each tool; `npm run test:toolbox` stays in CI.
+- No tool that needs a server, an AI API or a secret: no AI background removal, no OCR service, no "AI rewrite". No 2FA code generator that asks for someone's secret.
+- One batch per PR, with its U19 pages. Each tool page needs real content (what it does, limits, privacy, related AI tools), not a template with the name swapped.
+
+**Check:** tests pass; network blocked during processing; bundle size per page reported in the PR.
+
+### U19 — Toolbox categories and pages
+
+- `/toolbox/` groups tools by category; a category gets its own hub `/toolbox/<category>/` only when it has at least 4 tools (PDF, Images, Data, Text, Developer). Hubs link each tool and the related AI tools and pipelines.
+- Each D22 tool gets a page like U14's: privacy line, limits up front, drop or pick, progress, download, Start over, works offline after load, short no-JavaScript note.
+- Search finds toolbox tools (palette and `/tools/`), marked as "Browser tool", never ranked as an AI tool.
+- Add hubs and pages to `src/lib/toolboxPages.ts` (one description feeds pages, Markdown and `/llms.txt`), the sitemap and `tests/visual/pages.ts` (one hub, one new tool).
+
+**Check:** phone and desktop, dark and light, keyboard only, network blocked.
 
 ### H03 / D11 / U11 — Deferred experiments, not launch requirements
 
