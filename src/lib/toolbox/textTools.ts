@@ -5,7 +5,7 @@ import { LIMITS } from './limits.ts';
  * Text tools (D22 batch 4): change case, remove repeated lines, sort lines,
  * find and replace. Pure: text in, text out, nothing fetched or stored.
  * A regular expression is run in a worker by the page, so a slow pattern can
- * be stopped (see replaceWorker.ts); these functions never time out by themselves.
+ * be stopped (see regexWorker.ts); these functions never time out by themselves.
  */
 
 export function checkText(text: string): string {
@@ -223,4 +223,32 @@ export function findReplace(text: string, find: string, replace: string, opts: R
   let count = 0;
   for (const _ of text.matchAll(re)) count++;
   return { text: count ? text.replace(re, replace) : text, count };
+}
+
+// --- Regex tester ---
+
+export const MAX_MATCHES = 1000;
+export interface RegexMatch {
+  index: number;
+  text: string;
+  /** Numbered groups; undefined when a group did not take part. */
+  groups: (string | undefined)[];
+  named: Record<string, string | undefined>;
+}
+
+/** Every match of a regular expression, with its groups, as a page would show them. Flags: g is always on. */
+export function testRegex(text: string, pattern: string, flags = ''): { matches: RegexMatch[]; total: number } {
+  if (text.length > LIMITS.text.maxChars) {
+    throw new ToolboxError('too-long', `The text is too long. The limit is ${LIMITS.text.maxChars.toLocaleString('en')} characters.`);
+  }
+  if (!/^[imsuy]*$/.test(flags) || new Set(flags).size !== flags.length) throw new ToolboxError('bad-pattern', 'Flags may be i, m, s, u and y, each once.');
+  const re = searchPattern(pattern, { regex: true, matchCase: !flags.includes('i'), multiline: flags.includes('m'), dotAll: flags.includes('s') });
+  const sticky = flags.includes('y') ? new RegExp(re.source, re.flags + 'y') : re;
+  const matches: RegexMatch[] = [];
+  let total = 0;
+  for (const m of text.matchAll(sticky)) {
+    total++;
+    if (matches.length < MAX_MATCHES) matches.push({ index: m.index ?? 0, text: m[0], groups: m.slice(1), named: { ...(m.groups ?? {}) } });
+  }
+  return { matches, total };
 }

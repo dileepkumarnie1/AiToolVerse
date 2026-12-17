@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { CASE_LABEL, convertCase, dedupeLines, findReplace, SORT_LABEL, sortLines, type CaseMode, type ReplaceOptions, type SortOrder } from '../../lib/toolbox/textTools';
-import { ToolboxError, type ToolboxErrorCode } from '../../lib/toolbox/errors';
+import { runRegexJob } from './regexJob';
 import { CodeBlock, messageOf, Status, TextInput, type Phase } from './shared';
 
 /**
@@ -11,31 +11,8 @@ import { CodeBlock, messageOf, Status, TextInput, type Phase } from './shared';
  */
 type Mode = 'case-converter' | 'remove-duplicate-lines' | 'sort-lines' | 'find-and-replace';
 
-export const REGEX_TIMEOUT_MS = 3000;
 const ACCEPT = '.txt,.csv,.md,.log,.json,text/plain';
 const lines = (n: number) => `${n.toLocaleString('en')} ${n === 1 ? 'line' : 'lines'}`;
-
-function runInWorker(text: string, find: string, replace: string, opts: ReplaceOptions): Promise<{ text: string; count: number }> {
-  return new Promise((resolve, reject) => {
-    const worker = new Worker(new URL('../../lib/toolbox/replaceWorker.ts', import.meta.url), { type: 'module' });
-    const timer = setTimeout(() => {
-      worker.terminate();
-      reject(new ToolboxError('timeout', `The pattern took more than ${REGEX_TIMEOUT_MS / 1000} seconds, so it was stopped. Patterns such as (a+)+ can run for a very long time; try a simpler one.`));
-    }, REGEX_TIMEOUT_MS);
-    worker.onmessage = (e: MessageEvent<{ ok: boolean; text?: string; count?: number; code?: ToolboxErrorCode; message?: string }>) => {
-      clearTimeout(timer);
-      worker.terminate();
-      if (e.data.ok) resolve({ text: e.data.text ?? '', count: e.data.count ?? 0 });
-      else reject(e.data.code ? new ToolboxError(e.data.code, e.data.message ?? '') : new Error('replace failed'));
-    };
-    worker.onerror = () => {
-      clearTimeout(timer);
-      worker.terminate();
-      reject(new ToolboxError('unsupported', 'The replace could not run in this browser.'));
-    };
-    worker.postMessage({ text, find, replace, opts });
-  });
-}
 
 export default function TextTools({ mode }: { mode: Mode }) {
   const [text, setText] = useState('');
@@ -80,7 +57,7 @@ export default function TextTools({ mode }: { mode: Mode }) {
           busy.current = true;
           setPhase('working');
           setMessage('Searching…');
-          r = await runInWorker(text, find, replace, opts);
+          r = await runRegexJob<{ text: string; count: number }>({ kind: 'replace', text, find, replace, opts });
         } else {
           r = findReplace(text, find, replace, opts);
         }

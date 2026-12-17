@@ -2775,3 +2775,16 @@ body:has(dialog[open]) .card-status {
 .tb-md .is-right { text-align: right; }
 .tb-md-image { font-style: italic; }
 .tb-md input[type="checkbox"] { margin-right: 0.4rem; vertical-align: -0.1em; }
+
+/* D22 batch 5: developer tools */
+.tb-grow {
+  flex: 1 1 16rem;
+}
+.tb-times {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+}
+.tb-flag {
+  color: var(--status-fail);
+}

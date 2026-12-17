@@ -259,3 +259,26 @@ test('toolbox: text diff, a regex replace, a slow regex stopped, and safe Markdo
   await expect(preview.locator('a')).toHaveCount(0);
   expect(problems).toEqual([]);
 });
+
+test('toolbox: hash, JWT, timestamp and regex tester', async ({ page, problems }) => {
+  await openSettled(page, '/toolbox/hash-generator/');
+  await page.getByLabel('Text', { exact: true }).fill('abc');
+  await page.getByRole('button', { name: 'Hash text' }).click();
+  await expect(page.getByText('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad')).toBeVisible();
+  await openSettled(page, '/toolbox/jwt-decoder/');
+  const b64u = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  await page.getByLabel('JWT', { exact: true }).fill(`${b64u({ alg: 'HS256' })}.${b64u({ name: 'Ann', exp: 1700000000 })}.sig`);
+  await page.getByRole('button', { name: 'Decode JWT' }).click();
+  await expect(page.getByText('"name": "Ann"')).toBeVisible();
+  await expect(page.getByText('expired')).toBeVisible();
+  await openSettled(page, '/toolbox/timestamp-converter/');
+  await page.getByLabel('Unix time or date').fill('1766000000');
+  await page.getByRole('button', { name: 'Convert' }).click();
+  await expect(page.getByText('2025-12-17T19:33:20.000Z')).toBeVisible();
+  await openSettled(page, '/toolbox/regex-tester/');
+  await page.getByLabel('Regular expression').fill('(\\d+)');
+  await page.getByLabel('Test text', { exact: true }).fill('a1 b22');
+  await page.getByRole('button', { name: 'Test pattern' }).click();
+  await expect(page.getByText('2 matches.')).toBeVisible();
+  expect(problems).toEqual([]);
+});

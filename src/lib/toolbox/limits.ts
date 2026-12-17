@@ -13,6 +13,7 @@ export const LIMITS = {
   json: { maxChars: 10_000_000, maxDepth: 500 },
   data: { maxChars: 10_000_000 },
   qr: { maxChars: 1000 },
+  dev: { maxChars: 2_000_000, maxHashBytes: 200 * MB, maxUuids: 1000 },
 } as const;
 
 export function formatBytes(n: number): string {
