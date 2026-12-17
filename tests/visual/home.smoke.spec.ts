@@ -34,3 +34,38 @@ test('a task changes the shortlist, comparison and workflow together', async ({ 
   expect(new URL(page.url()).searchParams.get('tools')).toBe(tools.join(','));
   expect(problems).toEqual([]);
 });
+
+// U12: every task card says one short line, at phone and desktop widths, and nothing overlaps at 200% text.
+test('task cards: one line per card, no overlap at 200% text', async ({ page, problems }) => {
+  await openSettled(page, '/');
+  const labels = await page.locator('.home-tasks label').allTextContents();
+  const check = (full = true) =>
+    page.locator('.home-picks:visible .home-tool').evaluateAll((cards, full) =>
+      cards.flatMap((card) => {
+        const p = card.querySelector('p')!;
+        const line = parseFloat(getComputedStyle(p).lineHeight);
+        const text = p.getBoundingClientRect();
+        const issues: string[] = [];
+        if (p.getClientRects().length !== 1 || text.height - parseFloat(getComputedStyle(p).paddingTop) > line * 1.5) issues.push(`${p.textContent} wraps`);
+        if (!p.textContent?.trim()) issues.push('empty line');
+        // The written lines fit whole; only a fallback tagline (or 200% text) may end in an ellipsis.
+        if (full && p.scrollWidth > p.clientWidth + 1) issues.push(`${p.textContent} is cut off`);
+        for (const other of card.querySelectorAll('h3, .home-price')) {
+          const r = other.getBoundingClientRect();
+          const overlap = r.left < text.right && text.left < r.right && r.top < text.bottom - 1 && text.top + 1 < r.bottom;
+          if (overlap) issues.push(`${p.textContent} overlaps ${other.textContent}`);
+        }
+        return issues;
+      }), full);
+  for (const width of [320, 390, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const label of labels) {
+      await page.locator('.home-tasks label', { hasText: label.trim() }).click();
+      expect(await check(), `${label} at ${width}px`).toEqual([]);
+    }
+  }
+  await page.evaluate(() => (document.documentElement.style.fontSize = '200%'));
+  await page.setViewportSize({ width: 390, height: 900 });
+  expect(await check(false), '200% text').toEqual([]);
+  expect(problems).toEqual([]);
+});

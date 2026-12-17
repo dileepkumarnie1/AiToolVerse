@@ -157,9 +157,9 @@
 .home-tool {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto auto;
   align-items: center;
-  gap: 1rem 0.875rem;
+  gap: 0.625rem 0.875rem;
   padding: 1.375rem;
   background: var(--paper-2);
   border: 1px solid var(--rule);
@@ -173,11 +173,15 @@
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
+/* U12: one line per card. The lines are written short; the clamp only guards a fallback tagline. */
 .home-tool p {
   grid-column: 1 / -1;
   align-self: start;
   font-size: 0.875rem;
   line-height: 1.6;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .home-tool svg,
 .home-price {

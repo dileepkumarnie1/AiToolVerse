@@ -894,21 +894,21 @@
     "semantic_hash": ""
   },
   "src/components/TaskPicks.astro": {
-    "mtime": 1797480530.7539458,
-    "seen": 1797480974.2275274,
-    "ast_hash": "628246294ee413bcffe93c42e94fff42",
+    "mtime": 1797484120.227278,
+    "seen": 1797484136.92256,
+    "ast_hash": "62c6c734301f8a91092a6cdab6770213",
     "semantic_hash": ""
   },
   "src/styles/home.css": {
-    "mtime": 1797395222.5397134,
-    "seen": 1797398898.5309465,
-    "ast_hash": "430d50211f76cf0d29cc28642572a0a0",
+    "mtime": 1797484120.227278,
+    "seen": 1797484136.9226556,
+    "ast_hash": "8b39025cafad58e4a5e41de6f01712a3",
     "semantic_hash": ""
   },
   "tests/visual/home.smoke.spec.ts": {
-    "mtime": 1797395222.5397134,
-    "seen": 1797398898.5309486,
-    "ast_hash": "84f963ec97cd8d83b73c97f9abeabf30",
+    "mtime": 1797484120.227278,
+    "seen": 1797484136.9226575,
+    "ast_hash": "0716da1541811aadfd44bb955189aa97",
     "semantic_hash": ""
   },
   "tests/visual/shell.smoke.spec.ts": {
