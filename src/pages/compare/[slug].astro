@@ -3,7 +3,9 @@ import ShareLink from '../../components/ShareLink.astro';
 import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
 import { capabilityById, comparisons, comparisonsWith, hasAlternativesPage, pipelinesUsingTool, trendOf, trends } from '../../lib/catalog';
-import { PRICING_LABEL, SKILL_LABEL, midSentence, shortName } from '../../lib/labels';
+import { SKILL_LABEL, longDate, midSentence, shortName } from '../../lib/labels';
+import { priceText, priceView } from '../../lib/priceView';
+import { today } from '../../lib/offer';
 import type { Comparison, Tool } from '../../lib/types';
 import { pickDescription, pickTitle } from '../../lib/seo';
 
@@ -38,7 +40,7 @@ const reasonsB = reasons(b, a);
 
 const trendText = (t: Tool) => (trendOf(t) ? `${trendOf(t).points.toLocaleString('en')} points` : 'Not discussed');
 const rows = [
-  { label: 'Pricing', a: PRICING_LABEL[a.pricing], b: PRICING_LABEL[b.pricing] },
+  { label: 'Pricing', a: priceText(priceView(a, today()), longDate), b: priceText(priceView(b, today()), longDate) },
   { label: 'Level', a: SKILL_LABEL[a.skillLevel], b: SKILL_LABEL[b.skillLevel] },
   { label: 'Open source', a: a.openSource ? 'Yes' : 'No', b: b.openSource ? 'Yes' : 'No' },
   { label: 'Used in our pipelines', a: String(pipelineCount(a)), b: String(pipelineCount(b)) },

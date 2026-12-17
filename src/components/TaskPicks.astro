@@ -1,7 +1,8 @@
 ---
 import ToolAvatar from './ToolAvatar';
 import { pipelineBySlug, toolBySlug } from '../lib/catalog';
-import { PRICING_LABEL, shortName } from '../lib/labels';
+import { shortName } from '../lib/labels';
+import PriceLabel from './PriceLabel';
 
 // The links and comparison always use the same surviving catalog entries.
 const tasks = [
@@ -56,7 +57,7 @@ const defaultTaskIndex = Math.max(0, tasks.findIndex(({ label }) => label === 'C
                   <h3>{shortName(tool.name)}</h3>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
                   <p>{tool.tagline}</p>
-                  <span class="home-price">{PRICING_LABEL[tool.pricing]}</span>
+                  <span class="home-price"><PriceLabel tool={tool} /></span>
                 </a>
               ))}
             </div>

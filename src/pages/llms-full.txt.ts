@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { categories, categoryOf, pipelines, tools } from '../lib/catalog';
-import { PRICING_LABEL } from '../lib/labels';
+import { longDate } from '../lib/labels';
+import { today } from '../lib/offer';
+import { priceText, priceView } from '../lib/priceView';
 import { SITE } from '../lib/markdown';
 
 // The whole catalog as one plain-text file for AI agents (https://llmstxt.org/): every tool with its
@@ -10,7 +12,7 @@ export const GET: APIRoute = () => {
     .map((category) => {
       const rows = tools
         .filter((t) => categoryOf(t) === category.id)
-        .map((t) => `- [${t.name}](${SITE}/tools/${t.slug}.md): ${t.tagline} (${PRICING_LABEL[t.pricing]})`);
+        .map((t) => `- [${t.name}](${SITE}/tools/${t.slug}.md): ${t.tagline} (${priceText(priceView(t, today()), longDate)})`);
       return rows.length ? `## ${category.label}\n\n${category.description}\n\n${rows.join('\n')}` : '';
     })
     .filter(Boolean);

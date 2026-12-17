@@ -3,10 +3,10 @@ import { createIndex, rank, type CapabilityKeywords } from '../lib/search';
 import { createNameIndex, removeConstraint, searchTools, type Filters, type IntentContext, type IntentTool, type NamedPick } from '../lib/intent';
 import { DEFAULT_FILTERS, hasFilters, parseFilters, serializeFilters } from '../lib/searchState';
 import { activeFilterCount, filterChips, matchReason, PLATFORM_LABEL, PRICING_FILTER_LABEL, SKILL_FILTER_LABEL } from '../lib/searchView';
-import { PRICING_LABEL } from '../lib/labels';
 import ToolAvatar from './ToolAvatar';
 import ToolTile from './ToolTile';
 import ToolActions from './ToolActions';
+import PriceLabel from './PriceLabel';
 import type { Category, Platform, ToolIndexEntry } from '../lib/types';
 
 /**
@@ -423,7 +423,9 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
                     <span className="tx-row-tag">{t.tagline}</span>
                     {reasonFor(t) && <span className="tx-row-reason">{reasonFor(t)}</span>}
                   </span>
-                  <span className="tx-row-meta">{PRICING_LABEL[t.pricing]}</span>
+                  <span className="tx-row-meta">
+                    <PriceLabel tool={t} />
+                  </span>
                   <ToolActions slug={t.slug} name={t.name} />
                 </div>
               )}

@@ -15,7 +15,8 @@ import {
   tools,
   toolsInCategory,
 } from './catalog';
-import { ACCESS_LABEL, PRICING_LABEL, SKILL_LABEL, shortName } from './labels';
+import { ACCESS_LABEL, SKILL_LABEL, longDate, shortName } from './labels';
+import { priceText, priceView } from './priceView';
 import { describePlan, FRESH_DAYS, isCurrent, today } from './offer';
 import { GROUP_LABEL, PRIVACY_LINE, relatedTools, TOOLBOX_PAGES, type ToolboxPage } from './toolboxPages';
 import type { Pipeline, Tool } from './types';
@@ -35,6 +36,9 @@ const FACT_LABEL: Record<keyof NonNullable<Tool['facts']>, string> = {
   commercialUse: 'Commercial use allowed',
   trainsOnUserData: 'Trains on user data by default',
 };
+
+/** One price wording with its check status (U05), judged on the build date. */
+const price = (t: Tool) => priceText(priceView(t, today()), longDate);
 
 // Verified plans and facts, each with its source and check date. Nothing when none have been checked.
 function offerSection(tool: Tool): string[] {
@@ -72,7 +76,7 @@ export function toolMarkdown(tool: Tool): string {
       `Website: ${tool.url}`,
       `Category: ${category ?? 'Other'}`,
       `Good for: ${jobs.join(', ')}`,
-      `Pricing: ${PRICING_LABEL[tool.pricing]}`,
+      `Pricing: ${price(tool)}`,
       `Skill level: ${SKILL_LABEL[tool.skillLevel]}`,
       `Open source: ${tool.openSource ? 'yes' : 'no'}`,
       ...(tool.reviewedAt ? [`Last checked against its own site: ${tool.reviewedAt}`] : []),
@@ -98,7 +102,7 @@ export function pipelineMarkdown(pipeline: Pipeline): string {
     const picks = step.tools
       .map((slug) => toolBySlug.get(slug))
       .filter((t): t is Tool => t !== undefined)
-      .map((t) => `[${t.name}](${SITE}/tools/${t.slug}.md) (${PRICING_LABEL[t.pricing]})`);
+      .map((t) => `[${t.name}](${SITE}/tools/${t.slug}.md) (${price(t)})`);
     return [
       `## Step ${i + 1}: ${step.title}`,
       step.description,
@@ -140,7 +144,7 @@ export function homeMarkdown(): string {
       `[About and methodology](${SITE}/about/): how tools are found, checked and ranked`,
     ]),
     '## Popular tools',
-    list(popular.map((t) => `[${t.name}](${SITE}/tools/${t.slug}.md): ${t.tagline} (${PRICING_LABEL[t.pricing]})`)),
+    list(popular.map((t) => `[${t.name}](${SITE}/tools/${t.slug}.md): ${t.tagline} (${price(t)})`)),
     '## Popular comparisons',
     list(headlineComparisons.map((c) => `[${shortName(c.a.name)} vs ${shortName(c.b.name)}](${SITE}/compare/${c.slug}/)`)),
     '## Pipelines',
@@ -165,7 +169,7 @@ const SOURCE_LINE = `Source: AIToolVerse (${SITE}), an independent AI tool direc
 
 /** /toolbox/<slug>.md: what the browser utility does, its limits and the AI tools that go further. */
 export function toolboxMarkdown(page: ToolboxPage): string {
-  const ai = relatedTools(page, 4).map((t) => `[${t.name}](${SITE}/tools/${t.slug}.md): ${t.tagline} (${PRICING_LABEL[t.pricing]})`);
+  const ai = relatedTools(page, 4).map((t) => `[${t.name}](${SITE}/tools/${t.slug}.md): ${t.tagline} (${price(t)})`);
   const parts = [
     `# ${page.heading}`,
     `> ${page.intro}`,

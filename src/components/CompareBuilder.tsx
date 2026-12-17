@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createIndex, rank, type CapabilityKeywords } from '../lib/search';
-import { PRICING_LABEL, SKILL_LABEL, midSentence, shortName } from '../lib/labels';
+import { SKILL_LABEL, longDate, midSentence, shortName } from '../lib/labels';
+import { priceText, priceView } from '../lib/priceView';
+import { today } from '../lib/offer';
 import type { ToolCompareEntry, ToolIndexEntry } from '../lib/types';
 import ShareButton from './ShareButton';
 import ToolAvatar from './ToolAvatar';
@@ -235,7 +237,7 @@ function Comparison({ tools, label, curated, trendLabel }: { tools: ToolCompareE
   const allReasons = tools.map(reasons);
 
   const rows = [
-    { label: 'Pricing', values: tools.map((t) => PRICING_LABEL[t.pricing]) },
+    { label: 'Pricing', values: tools.map((t) => priceText(priceView(t, today()), longDate)) },
     { label: 'Level', values: tools.map((t) => SKILL_LABEL[t.skillLevel]) },
     { label: 'Open source', values: tools.map((t) => (t.openSource ? 'Yes' : 'No')) },
     { label: 'Main task', values: tools.map((t) => label(t.capabilities[0])) },
