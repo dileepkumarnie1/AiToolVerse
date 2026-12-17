@@ -3,13 +3,32 @@
 // Fixtures are made here, synthetic; no real documents or photos.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
+import { deflateSync, inflateSync } from 'node:zlib';
 import jsQR from 'jsqr';
-import { PDFDocument } from 'pdf-lib';
+import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream, PDFString } from 'pdf-lib';
 import { isToolboxError } from '../src/lib/toolbox/errors.ts';
 import { compressImage, clampQuality, fitWithin, checkPixels } from '../src/lib/toolbox/image.ts';
 import { checkJson, formatJson, minifyJson } from '../src/lib/toolbox/json.ts';
 import { checkFiles, formatBytes, LIMITS } from '../src/lib/toolbox/limits.ts';
-import { everyNPages, extractPages, mergePdfs, pageCount, parsePageRanges, reorderPages, splitPdf } from '../src/lib/toolbox/pdf.ts';
+import {
+  addPageNumbers,
+  addWatermark,
+  deletePages,
+  everyNPages,
+  extractPages,
+  imagesToPdf,
+  jpegOrientation,
+  mergePdfs,
+  orientMatrix,
+  pageCount,
+  pageLabel,
+  parsePageRanges,
+  placeOnPage,
+  removeMetadata,
+  reorderPages,
+  rotatePages,
+  splitPdf,
+} from '../src/lib/toolbox/pdf.ts';
 import { makeQr, qrPixels, qrSvg } from '../src/lib/toolbox/qr.ts';
 import { sniff } from '../src/lib/toolbox/sniff.ts';
 import { countText } from '../src/lib/toolbox/text.ts';
@@ -138,6 +157,224 @@ test('output carries no producer or creator tag', async () => {
   const doc = await PDFDocument.load(out, { updateMetadata: false });
   assert.equal(doc.getProducer(), undefined);
   assert.equal(doc.getCreator(), undefined);
+});
+
+// --- PDF editing (D22 batch 1) ---
+// The text a page draws: pdf-lib writes each string as <hex> Tj in a (usually compressed) content stream.
+const pageTexts = async (bytes) => {
+  const doc = await PDFDocument.load(bytes);
+  return doc.getPages().map((page) => {
+    const contents = page.node.Contents();
+    const refs = contents instanceof PDFArray ? contents.asArray() : [contents];
+    const texts = [];
+    for (const r of refs) {
+      const stream = doc.context.lookup(r);
+      if (!(stream instanceof PDFRawStream)) continue;
+      const raw = stream.dict.has(PDFName.of('Filter')) ? inflateSync(stream.contents) : stream.contents;
+      for (const m of Buffer.from(raw).toString('latin1').matchAll(/<([0-9A-Fa-f]*)> Tj/g)) texts.push(Buffer.from(m[1], 'hex').toString('latin1'));
+    }
+    return texts;
+  });
+};
+const rotations = async (bytes) => (await PDFDocument.load(bytes)).getPages().map((p) => p.getRotation().angle);
+
+test('rotate turns the chosen pages clockwise, on top of their own turn', async () => {
+  const doc = await makePdf(1, 3);
+  assert.deepEqual(await rotations(await rotatePages(doc, 90)), [90, 90, 90]);
+  const once = { name: 'r.pdf', bytes: await rotatePages(doc, 270, [1]) };
+  assert.deepEqual(await rotations(once.bytes), [0, 270, 0]);
+  assert.deepEqual(await rotations(await rotatePages(once, 180, [1, 1, 2])), [0, 90, 180]);
+  assert.deepEqual(await widths(await rotatePages(doc, 90)), [101, 102, 103]);
+  await rejects(rotatePages(doc, 45), 'bad-range');
+  await rejects(rotatePages(doc, 90, [3]), 'bad-range');
+});
+test('delete keeps the other pages in order and never deletes them all', async () => {
+  const doc = await makePdf(1, 5);
+  assert.deepEqual(await widths(await deletePages(doc, [1, 3, 3])), [101, 103, 105]);
+  const e = await rejects(deletePages(doc, [0, 1, 2, 3, 4]), 'bad-range');
+  assert.match(e.message, /Keep at least one/);
+  await rejects(deletePages(doc, []), 'bad-range');
+  await rejects(deletePages(doc, [5]), 'bad-range');
+});
+test('a point on the page as people see it, for every page turn', () => {
+  const box = { x: 10, y: 20, width: 100, height: 200 };
+  assert.deepEqual(placeOnPage(box, 0, 5, 7), { x: 15, y: 27, angle: 0 });
+  // Turned 90° clockwise the page shows 200 wide and 100 high; its bottom left is the box's bottom right.
+  assert.deepEqual(placeOnPage(box, 90, 0, 0), { x: 110, y: 20, angle: 90 });
+  assert.deepEqual(placeOnPage(box, 90, 200, 100), { x: 10, y: 220, angle: 90 });
+  assert.deepEqual(placeOnPage(box, 180, 0, 0), { x: 110, y: 220, angle: 180 });
+  assert.deepEqual(placeOnPage(box, 270, 0, 0), { x: 10, y: 220, angle: 270 });
+  assert.deepEqual(placeOnPage(box, -90, 200, 0), { x: 10, y: 20, angle: 270 });
+});
+test('page numbers: formats, start, cover page and limits', async () => {
+  assert.equal(pageLabel('n', 3, 12), '3');
+  assert.equal(pageLabel('page-n', 3, 12), 'Page 3');
+  assert.equal(pageLabel('n-of-total', 3, 12), '3 of 12');
+  assert.equal(pageLabel('page-n-of-total', 3, 12), 'Page 3 of 12');
+  const doc = await makePdf(1, 3);
+  assert.deepEqual(await pageTexts(await addPageNumbers(doc, { format: 'page-n-of-total' })), [['Page 1 of 3'], ['Page 2 of 3'], ['Page 3 of 3']]);
+  assert.deepEqual(await pageTexts(await addPageNumbers(doc, { skipFirst: true, start: 5, position: 'top-right' })), [[], ['5'], ['6']]);
+  const turned = { name: 't.pdf', bytes: await rotatePages(doc, 90) };
+  assert.deepEqual(await pageTexts(await addPageNumbers(turned)), [['1'], ['2'], ['3']]);
+  await rejects(addPageNumbers(doc, { start: 1.5 }), 'bad-range');
+  await rejects(addPageNumbers(await makePdf(1, 1), { skipFirst: true }), 'bad-range');
+  assert.deepEqual(await widths(await addPageNumbers(doc)), [101, 102, 103]);
+});
+test('watermark: on every page, faint, one line of Western text', async () => {
+  const doc = await makePdf(1, 2);
+  const out = await addWatermark(doc, '  DRAFT  ', { opacity: 0.3 });
+  assert.deepEqual(await pageTexts(out), [['DRAFT'], ['DRAFT']]);
+  const page = (await PDFDocument.load(out)).getPages()[0];
+  const gs = page.node.Resources().lookup(PDFName.of('ExtGState'), PDFDict);
+  const states = gs.keys().map((k) => gs.lookup(k, PDFDict));
+  assert.ok(states.some((d) => d.get(PDFName.of('ca'))?.asNumber() === 0.3), 'text is drawn see-through');
+  assert.deepEqual(await pageTexts(await addWatermark(doc, 'Café confidentiel', { layout: 'straight' })), [['Caf\u00e9 confidentiel'], ['Caf\u00e9 confidentiel']]);
+  await rejects(addWatermark(doc, '   '), 'empty');
+  await rejects(addWatermark(doc, 'x'.repeat(51)), 'too-long');
+  await rejects(addWatermark(doc, 'two\nlines'), 'unsupported');
+  const e = await rejects(addWatermark(doc, '機密'), 'unsupported');
+  assert.match(e.message, /"機" cannot be used/);
+});
+
+// Tiny but real images: a PNG pdf-lib can decode, and a JPEG header with an optional EXIF orientation.
+const crc32 = (buf) => {
+  let c = ~0;
+  for (const b of buf) {
+    c ^= b;
+    for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1;
+  }
+  return ~c >>> 0;
+};
+const pngChunk = (type, data) => {
+  const body = Buffer.concat([Buffer.from(type, 'latin1'), data]);
+  const len = Buffer.alloc(4);
+  len.writeUInt32BE(data.length);
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(body));
+  return Buffer.concat([len, body, crc]);
+};
+const makePng = (w, h, name = 'pic.png') => {
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(w, 0);
+  ihdr.writeUInt32BE(h, 4);
+  ihdr.set([8, 2, 0, 0, 0], 8);
+  const rows = Buffer.concat(Array.from({ length: h }, () => Buffer.concat([Buffer.from([0]), Buffer.alloc(w * 3, 200)])));
+  const bytes = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), pngChunk('IHDR', ihdr), pngChunk('IDAT', deflateSync(rows)), pngChunk('IEND', Buffer.alloc(0))]);
+  return { name, bytes: new Uint8Array(bytes) };
+};
+const exifApp1 = (orientation, little = false) => {
+  const tiff = Buffer.alloc(8 + 2 + 12 + 4);
+  if (little) {
+    tiff.write('II', 0, 'latin1');
+    tiff.writeUInt16LE(42, 2);
+    tiff.writeUInt32LE(8, 4);
+    tiff.writeUInt16LE(1, 8);
+    tiff.writeUInt16LE(0x0112, 10);
+    tiff.writeUInt16LE(3, 12);
+    tiff.writeUInt32LE(1, 14);
+    tiff.writeUInt16LE(orientation, 18);
+  } else {
+    tiff.write('MM', 0, 'latin1');
+    tiff.writeUInt16BE(42, 2);
+    tiff.writeUInt32BE(8, 4);
+    tiff.writeUInt16BE(1, 8);
+    tiff.writeUInt16BE(0x0112, 10);
+    tiff.writeUInt16BE(3, 12);
+    tiff.writeUInt32BE(1, 14);
+    tiff.writeUInt16BE(orientation, 18);
+  }
+  const body = Buffer.concat([Buffer.from('Exif\0\0', 'latin1'), tiff]);
+  const head = Buffer.from([0xff, 0xe1, 0, 0]);
+  head.writeUInt16BE(body.length + 2, 2);
+  return Buffer.concat([head, body]);
+};
+const makeJpeg = (w, h, { orientation, little, name = 'photo.jpg' } = {}) => {
+  const sof = Buffer.from([0xff, 0xc0, 0, 17, 8, h >> 8, h & 255, w >> 8, w & 255, 3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1]);
+  const parts = [Buffer.from([0xff, 0xd8]), Buffer.from([0xff, 0xe0, 0, 4, 0, 0])];
+  if (orientation) parts.push(exifApp1(orientation, little));
+  parts.push(sof, Buffer.from([0xff, 0xd9]));
+  return { name, bytes: new Uint8Array(Buffer.concat(parts)) };
+};
+const pageSizes = async (bytes) => (await PDFDocument.load(bytes)).getPages().map((p) => [Math.round(p.getWidth()), Math.round(p.getHeight())]);
+const apply = ([a, b, c, d, e, f], u, v) => [a * u + c * v + e, b * u + d * v + f];
+
+test('JPEG orientation is read from EXIF in either byte order', () => {
+  assert.equal(jpegOrientation(makeJpeg(4, 2).bytes), 1);
+  assert.equal(jpegOrientation(makeJpeg(4, 2, { orientation: 6 }).bytes), 6);
+  assert.equal(jpegOrientation(makeJpeg(4, 2, { orientation: 8, little: true }).bytes), 8);
+  assert.equal(jpegOrientation(makeJpeg(4, 2, { orientation: 42 }).bytes), 1);
+  assert.equal(jpegOrientation(makePng(1, 1).bytes), 1);
+  assert.equal(jpegOrientation(new Uint8Array([0xff, 0xd8, 0xff, 0xe1, 0, 40, 0x45])), 1);
+});
+test('each orientation puts the top-left of the photo where people expect it', () => {
+  // A box at (10, 20), 40 wide and 30 high. In PDF image space the photo's top left is (0, 1).
+  const at = (o) => apply(orientMatrix(o, 10, 20, 40, 30), 0, 1);
+  assert.deepEqual(at(1), [10, 50]); // top left
+  assert.deepEqual(at(2), [50, 50]); // mirrored: top right
+  assert.deepEqual(at(3), [50, 20]); // half turn: bottom right
+  assert.deepEqual(at(4), [10, 20]); // flipped: bottom left
+  assert.deepEqual(at(6), [50, 50]); // turned clockwise: top right
+  assert.deepEqual(at(8), [10, 20]); // turned anticlockwise: bottom left
+  assert.deepEqual(at(5), [10, 50]);
+  assert.deepEqual(at(7), [50, 20]);
+  // Every orientation fills the box exactly.
+  for (let o = 1; o <= 8; o++) {
+    const xs = [];
+    const ys = [];
+    for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+      const [x, y] = apply(orientMatrix(o, 10, 20, 40, 30), u, v);
+      xs.push(x);
+      ys.push(y);
+    }
+    assert.deepEqual([Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], [10, 50, 20, 50], `orientation ${o}`);
+  }
+});
+test('images to PDF: one page each, in order, upright, on the paper chosen', async () => {
+  const wide = makeJpeg(400, 200);
+  const tall = makePng(20, 40);
+  const phone = makeJpeg(400, 300, { orientation: 6 });
+  assert.deepEqual(await pageSizes(await imagesToPdf([wide, tall, phone])), [[842, 595], [595, 842], [595, 842]]);
+  assert.deepEqual(await pageSizes(await imagesToPdf([tall], 'letter')), [[612, 792]]);
+  assert.deepEqual(await pageSizes(await imagesToPdf([wide, phone], 'image')), [[400, 200], [300, 400]]);
+  const out = await imagesToPdf([tall]);
+  assert.equal(sniff(out), 'pdf');
+  const e = await rejects(imagesToPdf([wide, { name: 'x.webp', bytes: new TextEncoder().encode('RIFF\0\0\0\0WEBPVP8 ') }]), 'wrong-type');
+  assert.match(e.message, /Use JPEG or PNG/);
+  await rejects(imagesToPdf([{ name: 'doc.png', bytes: (await makePdf(1, 1)).bytes }]), 'wrong-type');
+  await rejects(imagesToPdf([{ name: 'bad.png', bytes: PNG }]), 'unreadable');
+  await rejects(imagesToPdf([]), 'empty');
+});
+test('remove metadata clears information, XMP and old copies, and keeps bookmarks', async () => {
+  const pdf = await PDFDocument.create();
+  pdf.addPage([100, 100]);
+  pdf.addPage([200, 100]);
+  pdf.setTitle('Secret plan');
+  pdf.setAuthor('Jane Example');
+  pdf.setKeywords(['budget']);
+  const ctx = pdf.context;
+  const xmp = ctx.flateStream('<x:xmpmeta><dc:creator>Jane Example</dc:creator></x:xmpmeta>', { Type: 'Metadata', Subtype: 'XML' });
+  pdf.catalog.set(PDFName.of('Metadata'), ctx.register(xmp));
+  // A bookmark has a Title too, and must stay.
+  const outlines = ctx.register(ctx.obj({ Type: 'Outlines', Count: 1 }));
+  const item = ctx.register(ctx.obj({ Title: PDFString.of('Chapter 1'), Parent: outlines, Dest: [pdf.getPage(0).ref, 'Fit'] }));
+  ctx.lookup(outlines, PDFDict).set(PDFName.of('First'), item);
+  ctx.lookup(outlines, PDFDict).set(PDFName.of('Last'), item);
+  pdf.catalog.set(PDFName.of('Outlines'), outlines);
+  // An information dictionary an earlier save left behind, no longer linked.
+  ctx.register(ctx.obj({ Author: PDFString.of('Old Author'), Producer: PDFString.of('Old app') }));
+  const { bytes, removed } = await removeMetadata({ name: 'm.pdf', bytes: await pdf.save() });
+  for (const k of ['Author', 'Title', 'Keywords', 'Producer', 'Creator', 'CreationDate', 'ModDate', 'XMP metadata']) assert.ok(removed.includes(k), `reports ${k}`);
+  const out = await PDFDocument.load(bytes, { updateMetadata: false });
+  assert.equal(out.getAuthor(), undefined);
+  assert.equal(out.getTitle(), undefined);
+  assert.equal(out.getProducer(), undefined);
+  assert.equal(out.catalog.get(PDFName.of('Metadata')), undefined);
+  assert.deepEqual(await widths(bytes), [100, 200]);
+  const dicts = out.context.enumerateIndirectObjects().map(([, o]) => (o instanceof PDFRawStream ? o.dict : o)).filter((o) => o instanceof PDFDict);
+  assert.ok(!dicts.some((d) => d.has(PDFName.of('Author')) || d.get(PDFName.of('Type')) === PDFName.of('Metadata')), 'no information left in any object');
+  assert.ok(dicts.some((d) => d.lookup(PDFName.of('Title'))?.decodeText?.() === 'Chapter 1'), 'bookmark kept');
+  const clean = await removeMetadata({ name: 'c.pdf', bytes });
+  assert.deepEqual(clean.removed, []);
 });
 
 // --- Image (the browser parts are faked; U14 checks them in a real browser) ---

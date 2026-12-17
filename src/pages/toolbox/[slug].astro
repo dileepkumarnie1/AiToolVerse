@@ -3,12 +3,13 @@ import Base from '../../layouts/Base.astro';
 import ToolTile from '../../components/ToolTile';
 import PipelineLink from '../../components/PipelineLink.astro';
 import PdfTool from '../../components/toolbox/PdfTool';
+import ImagesToPdf from '../../components/toolbox/ImagesToPdf';
 import ImageTool from '../../components/toolbox/ImageTool';
 import QrTool from '../../components/toolbox/QrTool';
 import WordCount from '../../components/toolbox/WordCount';
 import JsonTool from '../../components/toolbox/JsonTool';
 import { capabilityById } from '../../lib/catalog';
-import { GROUP_LABEL, GROUP_PHRASE, PRIVACY_LINE, relatedPipelines, relatedTools, TOOLBOX_PAGES, type ToolboxPage } from '../../lib/toolboxPages';
+import { GROUP_LABEL, GROUP_PHRASE, hubFor, PRIVACY_LINE, relatedPipelines, relatedTools, TOOLBOX_PAGES, type ToolboxPage } from '../../lib/toolboxPages';
 
 export function getStaticPaths() {
   return TOOLBOX_PAGES.map((page) => ({ params: { slug: page.slug }, props: { page } }));
@@ -19,7 +20,18 @@ const aiTools = relatedTools(page, 4);
 const flows = relatedPipelines(page, 2);
 const lead = capabilityById.get(page.related[0]);
 const others = TOOLBOX_PAGES.filter((p) => p.slug !== page.slug && p.group === page.group);
-const pdfMode = { 'merge-pdf': 'merge', 'split-pdf': 'split', 'extract-pdf-pages': 'extract', 'reorder-pdf-pages': 'reorder' } as const;
+const pdfMode = {
+  'merge-pdf': 'merge',
+  'split-pdf': 'split',
+  'extract-pdf-pages': 'extract',
+  'reorder-pdf-pages': 'reorder',
+  'rotate-pdf': 'rotate',
+  'delete-pdf-pages': 'delete',
+  'add-page-numbers-to-pdf': 'numbers',
+  'watermark-pdf': 'watermark',
+  'remove-pdf-metadata': 'metadata',
+} as const;
+const hub = hubFor(page.group);
 const imageMode = { 'compress-image': 'compress', 'resize-image': 'resize' } as const;
 const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
 ---
@@ -31,6 +43,7 @@ const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
   breadcrumbs={[
     { name: 'Home', path: '/' },
     { name: 'Toolbox', path: '/toolbox/' },
+    ...(hub ? [{ name: GROUP_LABEL[page.group], path: `/toolbox/${page.group}/` }] : []),
     { name: page.name, path: `/toolbox/${page.slug}/` },
   ]}
   jsonLd={{
@@ -49,7 +62,7 @@ const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
     <nav class="text-sm muted" aria-label="Breadcrumb">
       <a href="/toolbox/" class="underline hover:text-(--text-strong)">Toolbox</a>
       <span aria-hidden="true"> / </span>
-      <span>{GROUP_LABEL[page.group]}</span>
+      {hub ? <a href={`/toolbox/${page.group}/`} class="underline hover:text-(--text-strong)">{GROUP_LABEL[page.group]}</a> : <span>{GROUP_LABEL[page.group]}</span>}
     </nav>
     <h1 class="heading-lg mt-3">{page.heading}</h1>
     <p class="mt-3 max-w-2xl muted">{page.intro}</p>
@@ -65,6 +78,7 @@ const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
     <div class="mt-8">
       {page.slug in pdfMode && <PdfTool client:load mode={pdfMode[page.slug as keyof typeof pdfMode]} />}
       {page.slug in imageMode && <ImageTool client:load mode={imageMode[page.slug as keyof typeof imageMode]} />}
+      {page.slug === 'images-to-pdf' && <ImagesToPdf client:load />}
       {page.slug === 'qr-code-generator' && <QrTool client:load />}
       {page.slug === 'word-counter' && <WordCount client:load />}
       {page.slug === 'json-formatter' && <JsonTool client:load />}
@@ -133,6 +147,13 @@ const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
               </a>
             </li>
           ))}
+          {hub && (
+            <li>
+              <a href={`/toolbox/${page.group}/`} class="text-sm text-brand-700 underline dark:text-brand-300">
+                All {GROUP_PHRASE[page.group]}
+              </a>
+            </li>
+          )}
           <li>
             <a href="/toolbox/" class="text-sm text-brand-700 underline dark:text-brand-300">All browser tools</a>
           </li>

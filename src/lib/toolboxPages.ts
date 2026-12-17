@@ -54,6 +54,12 @@ const ICON = {
   qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2',
   words: 'M4 6h16M4 10h16M4 14h10M4 18h7',
   json: 'M8 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h1m8-16h1a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-1',
+  rotate: 'M6 3h7l4 4v4M6 3v18h5M13 3v4h4M14 18a4 4 0 1 0 1.2-2.8M14 13v3h3',
+  remove: 'M6 3h7l4 4v14H6zM13 3v4h4M9.5 12.5l5 5m0-5-5 5',
+  numbers: 'M6 3h7l4 4v14H6zM13 3v4h4M10 17h4M12 15v-3l-1 1',
+  watermark: 'M6 3h7l4 4v14H6zM13 3v4h4M8.5 17.5l7-7',
+  images: 'M4 5h16v14H4zM4 15l4-4 4 4 3-3 5 5M15.5 9.5h.01',
+  clean: 'M6 3h7l4 4v14H6zM13 3v4h4M9 13l2 2 4-4',
 };
 
 export const TOOLBOX_PAGES: ToolboxPage[] = [
@@ -112,6 +118,90 @@ export const TOOLBOX_PAGES: ToolboxPage[] = [
     related: ['pdf-documents', 'presentations'],
     relatedLine: 'AI document tools can rewrite, summarise or turn the PDF into slides.',
     icon: ICON.reorder,
+  },
+  {
+    slug: 'rotate-pdf',
+    group: 'pdf',
+    name: 'Rotate PDF',
+    heading: 'Rotate PDF pages',
+    title: 'Rotate PDF pages and save them, free',
+    description: 'Turn every page of a PDF, or only the pages you choose, and save the result. Free, no sign-in, no watermark. Your file never leaves your device.',
+    intro: 'Turn every page, or only the pages you choose, and save the PDF.',
+    steps: ['Choose a PDF.', 'Pick how far to turn, and which pages.', 'Save and download.'],
+    limits: [...pdfLimits, 'Pages turn by a quarter, a half or three quarters.'],
+    related: ['pdf-documents', 'summarization'],
+    relatedLine: 'AI PDF readers can read scanned pages, summarise them and answer questions.',
+    icon: ICON.rotate,
+  },
+  {
+    slug: 'delete-pdf-pages',
+    group: 'pdf',
+    name: 'Delete PDF pages',
+    heading: 'Delete pages from a PDF',
+    title: 'Delete pages from a PDF, free',
+    description: 'Remove the pages you do not need from a PDF and save the rest. Free, no sign-in, no watermark. Your file never leaves your device.',
+    intro: 'Remove the pages you do not need and save the rest.',
+    steps: ['Choose a PDF.', 'Type the pages to delete, for example 2, 5-7.', 'Download the new PDF.'],
+    limits: [...pdfLimits, 'At least one page must stay.', 'Bookmarks and form fields are not kept in the new file.'],
+    related: ['pdf-documents', 'research-search'],
+    relatedLine: 'AI PDF readers can find the pages that matter in a long document.',
+    icon: ICON.remove,
+  },
+  {
+    slug: 'add-page-numbers-to-pdf',
+    group: 'pdf',
+    name: 'Add page numbers',
+    heading: 'Add page numbers to a PDF',
+    title: 'Add page numbers to a PDF, free',
+    description: 'Number the pages of a PDF: choose the corner, the style and the first number, and skip a cover page. Free, no sign-in, no watermark, nothing uploaded.',
+    intro: 'Number the pages: choose where, the style and the first number.',
+    steps: ['Choose a PDF.', 'Pick the position, the style and the first number.', 'Download the numbered PDF.'],
+    limits: [...pdfLimits, 'Numbers use a plain sans-serif font at 10 points.'],
+    related: ['pdf-documents', 'writing'],
+    relatedLine: 'AI writing tools can draft the report or thesis the numbers go on.',
+    icon: ICON.numbers,
+  },
+  {
+    slug: 'watermark-pdf',
+    group: 'pdf',
+    name: 'Watermark PDF',
+    heading: 'Add a watermark to a PDF',
+    title: 'Add a text watermark to a PDF, free',
+    description: 'Write a faint word such as DRAFT or CONFIDENTIAL across every page of a PDF. Free, no sign-in, nothing uploaded. Your file never leaves your device.',
+    intro: 'Write a faint word such as DRAFT across every page.',
+    steps: ['Choose a PDF.', 'Type the text and pick how strong it shows.', 'Download the watermarked PDF.'],
+    limits: [...pdfLimits, 'One line, up to 50 characters, in Western European letters.', 'A watermark marks a copy. It does not stop anyone copying the text.'],
+    related: ['pdf-documents', 'legal'],
+    relatedLine: 'AI document tools can review contracts and reports before you share them.',
+    icon: ICON.watermark,
+  },
+  {
+    slug: 'images-to-pdf',
+    group: 'pdf',
+    name: 'Images to PDF',
+    heading: 'Turn images into a PDF',
+    title: 'Convert JPG and PNG images to one PDF, free',
+    description: 'Put JPEG and PNG images into one PDF, a page each, in the order you choose. Phone photos stay upright. Free, no sign-in, no watermark, nothing uploaded.',
+    intro: 'Put JPEG and PNG images into one PDF, a page each, in the order you choose.',
+    steps: ['Choose your images.', 'Put them in order and pick a page size.', 'Make the PDF and download it.'],
+    limits: [`JPEG or PNG, up to ${formatBytes(LIMITS.image.maxFileBytes)} and ${LIMITS.image.maxPixels / 1_000_000} megapixels each.`, `Up to ${LIMITS.image.maxFiles} images at a time.`, 'For WebP or HEIC photos, save them as JPEG first.'],
+    related: ['pdf-documents', 'photo-editing'],
+    relatedLine: 'AI PDF readers can read the text in scanned pages; AI photo editors can clean up the photos first.',
+    icon: ICON.images,
+  },
+  {
+    slug: 'remove-pdf-metadata',
+    group: 'pdf',
+    name: 'Remove PDF metadata',
+    heading: 'Remove hidden details from a PDF',
+    title: 'Remove PDF metadata: author, title and software, free',
+    description: 'Strip the author, title, software, dates and XMP data hidden in a PDF before you share it. Pages and bookmarks stay. Free, and nothing is uploaded.',
+    intro: 'Strip the author, title, software and dates hidden in a PDF before you share it.',
+    steps: ['Choose a PDF.', 'Remove the details.', 'Download the clean copy and see what was removed.'],
+    limits: [...pdfLimits, 'Text, images and comments on the pages are not changed. Read them before you share.'],
+    related: ['pdf-documents', 'cybersecurity'],
+    relatedLine: 'Security and privacy tools can check files and accounts more deeply.',
+    icon: ICON.clean,
   },
   {
     slug: 'compress-image',
@@ -186,6 +276,45 @@ export const TOOLBOX_PAGES: ToolboxPage[] = [
 ];
 
 export const toolboxPageBySlug = new Map(TOOLBOX_PAGES.map((p) => [p.slug, p]));
+
+/** A group gets its own page, /toolbox/<group>/, once it has this many tools (U19). */
+export const HUB_MIN = 4;
+export interface ToolboxHub {
+  group: ToolboxGroup;
+  heading: string;
+  title: string;
+  description: string;
+  intro: string;
+  /** The capability whose AI tools go further than the browser tools. */
+  related: string;
+}
+const HUB_TEXT: Record<ToolboxGroup, Omit<ToolboxHub, 'group'>> = {
+  pdf: {
+    heading: 'Free PDF tools',
+    title: 'Free PDF tools: merge, split, rotate, number and more',
+    description: 'Merge, split, rotate, number, watermark and clean PDFs, or turn images into one. Free, no sign-in, no watermark. Your files never leave your device.',
+    intro: 'Merge, split, rotate, number and clean PDFs, or turn images into one. Every tool runs in your browser.',
+    related: 'pdf-documents',
+  },
+  image: {
+    heading: 'Free image tools',
+    title: 'Free image tools that run in your browser',
+    description: 'Compress and resize JPEG, PNG and WebP images. Free, no sign-in, no watermark. Your files never leave your device.',
+    intro: 'Make images smaller or fit them to a size. Every tool runs in your browser.',
+    related: 'photo-editing',
+  },
+  text: {
+    heading: 'Free text and code tools',
+    title: 'Free text and code tools that run in your browser',
+    description: 'Make QR codes, count words and format JSON. Free, no sign-in. Your text never leaves your device.',
+    intro: 'QR codes, word counts and JSON. Every tool runs in your browser.',
+    related: 'writing',
+  },
+};
+export const TOOLBOX_HUBS: ToolboxHub[] = (Object.keys(GROUP_LABEL) as ToolboxGroup[])
+  .filter((g) => TOOLBOX_PAGES.filter((p) => p.group === g).length >= HUB_MIN)
+  .map((g) => ({ group: g, ...HUB_TEXT[g] }));
+export const hubFor = (g: ToolboxGroup) => TOOLBOX_HUBS.find((h) => h.group === g);
 
 export const PRIVACY_LINE = 'Your files stay on your device. Nothing is uploaded.';
 

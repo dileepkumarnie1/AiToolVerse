@@ -840,15 +840,15 @@
     "semantic_hash": ""
   },
   "tests/visual/pages.ts": {
-    "mtime": 1797519819.7649007,
-    "seen": 1797519995.8364203,
-    "ast_hash": "f3427e0b91d21b02cce919c51304eac7",
+    "mtime": 1797521680.105234,
+    "seen": 1797521875.0795622,
+    "ast_hash": "f94d4687bcc0f07b8f44b64ea407b903",
     "semantic_hash": ""
   },
   "tests/visual/smoke.spec.ts": {
-    "mtime": 1797477389.9642491,
-    "seen": 1797477610.4089346,
-    "ast_hash": "f1b2bd99a053be825570cdc38b132384",
+    "mtime": 1797521689.3980756,
+    "seen": 1797521875.0795646,
+    "ast_hash": "46f7a4be5fa187d11dc070811fdc77d6",
     "semantic_hash": ""
   },
   "tests/visual/visual.spec.ts": {
@@ -1014,9 +1014,9 @@
     "semantic_hash": ""
   },
   "scripts/toolbox-test.mjs": {
-    "mtime": 1797448284.8000345,
-    "seen": 1797448534.866665,
-    "ast_hash": "9a209b9ec96e6a80a2f7658f495f6e0e",
+    "mtime": 1797521542.0434084,
+    "seen": 1797521875.0794206,
+    "ast_hash": "991348e148ab797c6225be1fc3d0773d",
     "semantic_hash": ""
   },
   "src/lib/toolbox/errors.ts": {
@@ -1044,9 +1044,9 @@
     "semantic_hash": ""
   },
   "src/lib/toolbox/pdf.ts": {
-    "mtime": 1797404880.9847004,
-    "seen": 1797404997.6240463,
-    "ast_hash": "202b8eeca586b994c4ad49134f20868c",
+    "mtime": 1797521473.7198386,
+    "seen": 1797521875.0794976,
+    "ast_hash": "1a10f4ad974bae4f59218a7716b79ebe",
     "semantic_hash": ""
   },
   "src/lib/toolbox/qr.ts": {
@@ -1134,9 +1134,9 @@
     "semantic_hash": ""
   },
   "src/components/toolbox/PdfTool.tsx": {
-    "mtime": 1797448125.6700447,
-    "seen": 1797448534.8667114,
-    "ast_hash": "445098d5f85ebe2c726704e78bfc58bd",
+    "mtime": 1797521572.1973805,
+    "seen": 1797521875.0794644,
+    "ast_hash": "17edef6a8511b736974ff85bb9d3e98b",
     "semantic_hash": ""
   },
   "src/components/toolbox/QrTool.tsx": {
@@ -1158,15 +1158,15 @@
     "semantic_hash": ""
   },
   "src/lib/toolboxPages.ts": {
-    "mtime": 1797448447.2239182,
-    "seen": 1797448534.8667514,
-    "ast_hash": "93b94dc110912beccb58fcea2c00ebcf",
+    "mtime": 1797521631.6574006,
+    "seen": 1797521875.0795016,
+    "ast_hash": "d446c89c4a1fe6050ecf1598bdb44967",
     "semantic_hash": ""
   },
   "src/pages/toolbox/[slug].astro": {
-    "mtime": 1797448447.2242744,
-    "seen": 1797448534.8667927,
-    "ast_hash": "18e8ae7b9356224fafc261be9b354806",
+    "mtime": 1797521645.52584,
+    "seen": 1797521875.0795376,
+    "ast_hash": "f0dfb8b72d56b540f67b18392542f15c",
     "semantic_hash": ""
   },
   "src/pages/toolbox/[slug].md.ts": {
@@ -1176,9 +1176,9 @@
     "semantic_hash": ""
   },
   "src/pages/toolbox/index.astro": {
-    "mtime": 1797448447.2234764,
-    "seen": 1797448534.8667948,
-    "ast_hash": "224a694a65b3a2f00830e416f72a964d",
+    "mtime": 1797521645.5260823,
+    "seen": 1797521875.0795398,
+    "ast_hash": "0410fd3ed76c216041a24c72fa123bb6",
     "semantic_hash": ""
   },
   "src/pages/toolbox/index.md.ts": {
@@ -1239,6 +1239,18 @@
     "mtime": 1797480717.2343466,
     "seen": 1797480974.2276316,
     "ast_hash": "34957f9c7ffac8ca90a5d35bc65aa3ae",
+    "semantic_hash": ""
+  },
+  "src/components/toolbox/ImagesToPdf.tsx": {
+    "mtime": 1797521594.2857845,
+    "seen": 1797521875.0794616,
+    "ast_hash": "bc442d07e0ede18a587dbd8dd662efcb",
+    "semantic_hash": ""
+  },
+  "src/pages/toolbox/[group]/index.astro": {
+    "mtime": 1797521663.7857773,
+    "seen": 1797521875.0795367,
+    "ast_hash": "b527fcdf59afc9fcf775080af4fa4bdd",
     "semantic_hash": ""
   },
   "package-lock.json": {

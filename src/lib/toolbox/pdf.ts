@@ -1,12 +1,28 @@
-import { PDFDocument } from 'pdf-lib';
+import {
+  concatTransformationMatrix,
+  degrees,
+  drawObject,
+  PDFDict,
+  PDFDocument,
+  PDFName,
+  PDFRawStream,
+  PDFRef,
+  popGraphicsState,
+  pushGraphicsState,
+  rgb,
+  StandardFonts,
+  type PDFFont,
+  type PDFPage,
+} from 'pdf-lib';
 import { ToolboxError } from './errors.ts';
 import { checkFiles, LIMITS } from './limits.ts';
 import { notA, sniff } from './sniff.ts';
 
 /**
- * PDF merge, split, extract and reorder (D15). Everything runs on bytes the
- * visitor already has: nothing is fetched, uploaded or stored. Works on the
- * main thread or in a Web Worker.
+ * PDF merge, split, extract and reorder (D15); rotate, delete pages, page
+ * numbers, watermark, images to PDF and metadata removal (D22). Everything runs
+ * on bytes the visitor already has: nothing is fetched, uploaded or stored.
+ * Works on the main thread or in a Web Worker.
  */
 export interface PdfInput {
   name: string;
@@ -137,4 +153,317 @@ export async function reorderPages(file: PdfInput, order: number[]): Promise<Uin
     throw new ToolboxError('bad-range', `The new order must list each of the ${n} pages once.`);
   }
   return pick(doc, order);
+}
+
+// --- D22 batch 1 ---
+
+export type Turn = 90 | 180 | 270;
+
+/** Turns the chosen pages (zero-based; all when omitted) clockwise, on top of any turn they already have. */
+export async function rotatePages(file: PdfInput, turn: Turn, indexes?: number[]): Promise<Uint8Array> {
+  checkFiles([sizeOf(file)], 'pdf');
+  if (![90, 180, 270].includes(turn)) throw new ToolboxError('bad-range', 'Turn pages by 90, 180 or 270 degrees.');
+  const doc = await open(file);
+  const pages = doc.getPages();
+  const chosen = indexes ?? doc.getPageIndices();
+  checkIndexes(chosen, pages.length);
+  for (const i of new Set(chosen)) {
+    const page = pages[i];
+    page.setRotation(degrees((((page.getRotation().angle + turn) % 360) + 360) % 360));
+  }
+  return save(doc);
+}
+
+/** A new PDF without the chosen pages (zero-based). At least one page must stay. */
+export async function deletePages(file: PdfInput, indexes: number[]): Promise<Uint8Array> {
+  checkFiles([sizeOf(file)], 'pdf');
+  const doc = await open(file);
+  const n = doc.getPageCount();
+  checkIndexes(indexes, n);
+  const gone = new Set(indexes);
+  const keep = doc.getPageIndices().filter((i) => !gone.has(i));
+  if (keep.length === 0) throw new ToolboxError('bad-range', 'That would delete every page. Keep at least one.');
+  return pick(doc, keep);
+}
+
+/** The visible box of a page: the crop box, as readers show it. */
+interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Where a point on the page as people see it (origin bottom left, after the
+ * page's own rotation) sits in the page's own coordinates, and how far to turn
+ * text so it reads upright there.
+ */
+export function placeOnPage(box: Box, rotation: number, vx: number, vy: number): { x: number; y: number; angle: number } {
+  const r = ((rotation % 360) + 360) % 360;
+  if (r === 90) return { x: box.x + box.width - vy, y: box.y + vx, angle: 90 };
+  if (r === 180) return { x: box.x + box.width - vx, y: box.y + box.height - vy, angle: 180 };
+  if (r === 270) return { x: box.x + vy, y: box.y + box.height - vx, angle: 270 };
+  return { x: box.x + vx, y: box.y + vy, angle: 0 };
+}
+
+/** Width and height of the page as people see it. */
+const shownSize = (box: Box, rotation: number) => (((rotation % 180) + 180) % 180 === 90 ? { w: box.height, h: box.width } : { w: box.width, h: box.height });
+
+const STAMP_TEXT_MAX = 50;
+
+/** Standard PDF fonts cover Western European letters only; say which character does not fit. */
+function checkStampText(font: PDFFont, text: string, what: string): void {
+  if (/[\u0000-\u001f\u007f]/.test(text)) throw new ToolboxError('unsupported', `The ${what} must be one line of plain text.`);
+  for (const ch of text) {
+    try {
+      font.encodeText(ch);
+    } catch {
+      throw new ToolboxError('unsupported', `"${ch}" cannot be used in the ${what}. Use letters, numbers and punctuation from Western European languages.`);
+    }
+  }
+}
+
+function drawShown(page: PDFPage, text: string, font: PDFFont, size: number, vx: number, vy: number, opts: { opacity?: number; turn?: number; gray?: number } = {}) {
+  const rotation = page.getRotation().angle;
+  const p = placeOnPage(page.getCropBox(), rotation, vx, vy);
+  const shade = opts.gray ?? 0.25;
+  page.drawText(text, { x: p.x, y: p.y, size, font, color: rgb(shade, shade, shade), opacity: opts.opacity, rotate: degrees(p.angle + (opts.turn ?? 0)) });
+}
+
+export type NumberPosition = 'bottom-center' | 'bottom-right' | 'bottom-left' | 'top-center' | 'top-right' | 'top-left';
+export type NumberFormat = 'n' | 'page-n' | 'n-of-total' | 'page-n-of-total';
+
+export interface PageNumberOptions {
+  position?: NumberPosition;
+  format?: NumberFormat;
+  /** The number on the first numbered page. */
+  start?: number;
+  /** Leave the first page (a cover) without a number. */
+  skipFirst?: boolean;
+}
+
+/** The label for one page: 3, Page 3, 3 of 12 or Page 3 of 12. */
+export function pageLabel(format: NumberFormat, n: number, total: number): string {
+  if (format === 'page-n') return `Page ${n}`;
+  if (format === 'n-of-total') return `${n} of ${total}`;
+  if (format === 'page-n-of-total') return `Page ${n} of ${total}`;
+  return String(n);
+}
+
+const NUMBER_SIZE = 10;
+const NUMBER_MARGIN = 24;
+
+/** Writes a page number on each page, as people see the page (rotated pages included). */
+export async function addPageNumbers(file: PdfInput, options: PageNumberOptions = {}): Promise<Uint8Array> {
+  checkFiles([sizeOf(file)], 'pdf');
+  const { position = 'bottom-center', format = 'n', start = 1, skipFirst = false } = options;
+  if (!Number.isInteger(start) || start < 0 || start > 99999) throw new ToolboxError('bad-range', 'Start from a whole number between 0 and 99999.');
+  const doc = await open(file);
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const pages = doc.getPages();
+  const numbered = pages.length - (skipFirst ? 1 : 0);
+  if (numbered < 1) throw new ToolboxError('bad-range', 'This PDF has only one page, so there is nothing to number after the cover.');
+  const total = start + numbered - 1;
+  pages.forEach((page, i) => {
+    if (skipFirst && i === 0) return;
+    const label = pageLabel(format, start + i - (skipFirst ? 1 : 0), total);
+    const { w, h } = shownSize(page.getCropBox(), page.getRotation().angle);
+    const width = font.widthOfTextAtSize(label, NUMBER_SIZE);
+    const [vertical, horizontal] = position.split('-');
+    const vx = horizontal === 'left' ? NUMBER_MARGIN : horizontal === 'right' ? w - NUMBER_MARGIN - width : (w - width) / 2;
+    const vy = vertical === 'top' ? h - NUMBER_MARGIN - NUMBER_SIZE * 0.72 : NUMBER_MARGIN;
+    drawShown(page, label, font, NUMBER_SIZE, vx, vy);
+  });
+  return save(doc);
+}
+
+export interface WatermarkOptions {
+  /** 0.1 to 0.6: how strongly it shows. */
+  opacity?: number;
+  /** Diagonal across the page, or straight across it. */
+  layout?: 'diagonal' | 'straight';
+}
+
+/** Writes one line of text across the middle of every page, faint enough to read through. */
+export async function addWatermark(file: PdfInput, text: string, options: WatermarkOptions = {}): Promise<Uint8Array> {
+  checkFiles([sizeOf(file)], 'pdf');
+  const line = text.trim();
+  if (!line) throw new ToolboxError('empty', 'Type the watermark text.');
+  if ([...line].length > STAMP_TEXT_MAX) throw new ToolboxError('too-long', `Keep the watermark to ${STAMP_TEXT_MAX} characters.`);
+  const opacity = Math.min(0.6, Math.max(0.1, options.opacity ?? 0.2));
+  const doc = await open(file);
+  const font = await doc.embedFont(StandardFonts.HelveticaBold);
+  checkStampText(font, line, 'watermark');
+  for (const page of doc.getPages()) {
+    const { w, h } = shownSize(page.getCropBox(), page.getRotation().angle);
+    const angle = options.layout === 'straight' ? 0 : (Math.atan2(h, w) * 180) / Math.PI;
+    const room = options.layout === 'straight' ? w * 0.8 : Math.hypot(w, h) * 0.7;
+    const size = Math.max(12, Math.min(120, room / Math.max(1, font.widthOfTextAtSize(line, 1))));
+    const width = font.widthOfTextAtSize(line, size);
+    const capHeight = size * 0.72;
+    // Start so that the middle of the text sits on the middle of the page, along the chosen angle.
+    const rad = (angle * Math.PI) / 180;
+    const vx = w / 2 - (Math.cos(rad) * width) / 2 + (Math.sin(rad) * capHeight) / 2;
+    const vy = h / 2 - (Math.sin(rad) * width) / 2 - (Math.cos(rad) * capHeight) / 2;
+    drawShown(page, line, font, size, vx, vy, { opacity, turn: angle, gray: 0.5 });
+  }
+  return save(doc);
+}
+
+export interface ImageInput {
+  name: string;
+  bytes: Uint8Array;
+}
+
+export type PaperSize = 'a4' | 'letter' | 'image';
+const PAPER: Record<Exclude<PaperSize, 'image'>, [number, number]> = { a4: [595.28, 841.89], letter: [612, 792] };
+const IMAGE_MARGIN = 28;
+
+/**
+ * The EXIF orientation of a JPEG (1 to 8), read from its APP1 segment. Phones
+ * store photos sideways and set this tag, so a PDF must turn them itself.
+ */
+export function jpegOrientation(b: Uint8Array): number {
+  if (b[0] !== 0xff || b[1] !== 0xd8) return 1;
+  let i = 2;
+  while (i + 4 <= b.length && b[i] === 0xff) {
+    const marker = b[i + 1];
+    const len = (b[i + 2] << 8) | b[i + 3];
+    if (marker === 0xda || len < 2) break;
+    if (marker === 0xe1 && i + 10 <= b.length && String.fromCharCode(...b.subarray(i + 4, i + 8)) === 'Exif') {
+      const t = i + 10;
+      if (t + 8 > b.length) return 1;
+      const little = b[t] === 0x49 && b[t + 1] === 0x49;
+      const u16 = (o: number) => (little ? b[o] | (b[o + 1] << 8) : (b[o] << 8) | b[o + 1]);
+      const u32 = (o: number) => (little ? (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16)) + b[o + 3] * 2 ** 24 : b[o] * 2 ** 24 + ((b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]));
+      const ifd = t + u32(t + 4);
+      if (ifd + 2 > b.length) return 1;
+      const count = u16(ifd);
+      for (let k = 0; k < count; k++) {
+        const e = ifd + 2 + k * 12;
+        if (e + 10 > b.length) return 1;
+        if (u16(e) === 0x0112) {
+          const v = u16(e + 8);
+          return v >= 1 && v <= 8 ? v : 1;
+        }
+      }
+      return 1;
+    }
+    i += 2 + len;
+  }
+  return 1;
+}
+
+/**
+ * The drawing matrix that shows an image upright in a box of `w` × `h` at
+ * (x, y), for each EXIF orientation: 2 and 4 mirror, 3 turns half way, 5 to 8
+ * swap width and height.
+ */
+export function orientMatrix(o: number, x: number, y: number, w: number, h: number): [number, number, number, number, number, number] {
+  const unit: Record<number, [number, number, number, number, number, number]> = {
+    1: [1, 0, 0, 1, 0, 0],
+    2: [-1, 0, 0, 1, 1, 0],
+    3: [-1, 0, 0, -1, 1, 1],
+    4: [1, 0, 0, -1, 0, 1],
+    5: [0, -1, -1, 0, 1, 1],
+    6: [0, -1, 1, 0, 0, 1],
+    7: [0, 1, 1, 0, 0, 0],
+    8: [0, 1, -1, 0, 1, 0],
+  };
+  const [a, b, c, d, e, f] = unit[o] ?? unit[1];
+  return [a * w, b * h, c * w, d * h, e * w + x, f * h + y];
+}
+
+/** One PDF page per JPEG or PNG image, in the order given, each upright and fitted to the paper. */
+export async function imagesToPdf(images: ImageInput[], paper: PaperSize = 'a4'): Promise<Uint8Array> {
+  checkFiles(images.map((f) => ({ name: f.name, size: f.bytes.byteLength })), 'image');
+  const out = await blank();
+  for (const img of images) {
+    const kind = sniff(img.bytes);
+    if (kind !== 'jpeg' && kind !== 'png') {
+      throw new ToolboxError('wrong-type', kind === 'webp' || kind === 'gif' ? `"${img.name}" is ${kind === 'webp' ? 'a WebP' : 'a GIF'} image. Use JPEG or PNG images.` : notA(img.name, kind, 'a JPEG or PNG image'));
+    }
+    let embedded;
+    try {
+      embedded = kind === 'jpeg' ? await out.embedJpg(img.bytes) : await out.embedPng(img.bytes);
+    } catch {
+      throw new ToolboxError('unreadable', `"${img.name}" could not be read. It may be damaged.`);
+    }
+    if (embedded.width * embedded.height > LIMITS.image.maxPixels) {
+      throw new ToolboxError('too-large', `"${img.name}" is larger than ${LIMITS.image.maxPixels / 1_000_000} megapixels.`);
+    }
+    const o = kind === 'jpeg' ? jpegOrientation(img.bytes) : 1;
+    const sideways = o >= 5;
+    const iw = sideways ? embedded.height : embedded.width;
+    const ih = sideways ? embedded.width : embedded.height;
+    let pw: number;
+    let ph: number;
+    let margin: number;
+    if (paper === 'image') {
+      // One image pixel to one point, so a 1200 px wide photo makes a page about 42 cm wide, as most tools do.
+      [pw, ph, margin] = [iw, ih, 0];
+    } else {
+      const [a, b] = PAPER[paper];
+      [pw, ph] = iw > ih ? [b, a] : [a, b];
+      margin = IMAGE_MARGIN;
+    }
+    const scale = Math.min((pw - 2 * margin) / iw, (ph - 2 * margin) / ih, paper === 'image' ? 1 : Infinity);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    const page = out.addPage([pw, ph]);
+    const name = page.node.newXObject('Image', embedded.ref);
+    page.pushOperators(pushGraphicsState(), concatTransformationMatrix(...orientMatrix(o, (pw - dw) / 2, (ph - dh) / 2, dw, dh)), drawObject(name), popGraphicsState());
+  }
+  return save(out);
+}
+
+// Keys only a document-information dictionary has. Title alone is not enough: bookmarks have one too.
+const INFO_ONLY = ['Author', 'Creator', 'Producer', 'CreationDate', 'ModDate'];
+const NOT_INFO = ['Type', 'Parent', 'Kids', 'First', 'Next', 'Prev', 'Dest', 'A', 'Subtype'];
+const looksLikeInfo = (d: PDFDict) => INFO_ONLY.some((k) => d.has(PDFName.of(k))) && !NOT_INFO.some((k) => d.has(PDFName.of(k)));
+
+/**
+ * Removes the document information (title, author, software, dates), XMP
+ * metadata streams and private application data. Pages, text, bookmarks and
+ * forms are kept. Returns what was found, so the page can say what went.
+ */
+export async function removeMetadata(file: PdfInput): Promise<{ bytes: Uint8Array; removed: string[] }> {
+  checkFiles([sizeOf(file)], 'pdf');
+  const doc = await open(file);
+  const ctx = doc.context;
+  const found = new Set<string>();
+  const info = ctx.lookup(ctx.trailerInfo.Info);
+  if (info instanceof PDFDict) {
+    for (const k of info.keys()) found.add(k.decodeText());
+  }
+  if (ctx.trailerInfo.Info instanceof PDFRef) ctx.delete(ctx.trailerInfo.Info);
+  ctx.trailerInfo.Info = undefined;
+  // Every object, not only the ones still linked: earlier saves of the file can leave old copies behind.
+  for (const [ref, obj] of ctx.enumerateIndirectObjects()) {
+    const dict = obj instanceof PDFRawStream ? obj.dict : obj instanceof PDFDict ? obj : undefined;
+    if (!dict) continue;
+    if (dict.get(PDFName.of('Type')) === PDFName.of('Metadata')) {
+      found.add('XMP metadata');
+      ctx.delete(ref);
+      continue;
+    }
+    if (dict.has(PDFName.of('Metadata'))) {
+      dict.delete(PDFName.of('Metadata'));
+      found.add('XMP metadata');
+    }
+    if (dict.has(PDFName.of('PieceInfo'))) {
+      dict.delete(PDFName.of('PieceInfo'));
+      found.add('Application data');
+    }
+    // An old document-information dictionary left by an earlier save.
+    if (obj instanceof PDFDict && looksLikeInfo(dict)) {
+      for (const k of dict.keys()) found.add(k.decodeText());
+      ctx.delete(ref);
+    }
+  }
+  // The file ID ties copies of a document together; a fresh pair says nothing about the original.
+  ctx.trailerInfo.ID = undefined;
+  const removed = [...found].filter((k) => k !== 'Trapped').sort();
+  return { bytes: await save(doc), removed };
 }
