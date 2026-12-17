@@ -2616,3 +2616,57 @@ body:has(dialog[open]) .card-status {
   gap: 0.15rem;
   color: var(--muted);
 }
+
+/* D22 batch 2: image tools */
+.tb-wrap {
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 16rem;
+}
+.tb-preview {
+  display: grid;
+  place-items: center;
+  min-height: 10rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+  background: var(--paper-3);
+}
+.tb-preview img {
+  max-width: 100%;
+  max-height: 22rem;
+  object-fit: contain;
+}
+.tb-preview img {
+  /* Mirror first (transform), then turn (rotate), as the saved image is drawn. */
+  transition: rotate 0.2s ease, transform 0.2s ease;
+}
+.tb-preview img.is-turn-90 {
+  rotate: 90deg;
+  scale: 0.75;
+}
+.tb-preview img.is-turn-180 {
+  rotate: 180deg;
+}
+.tb-preview img.is-turn-270 {
+  rotate: 270deg;
+  scale: 0.75;
+}
+.tb-preview img.is-flip-h {
+  transform: scaleX(-1);
+}
+.tb-preview img.is-flip-v {
+  transform: scaleY(-1);
+}
+.tb-preview img.is-flip-h.is-flip-v {
+  transform: scale(-1, -1);
+}
+.tb-removed {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 0.75rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb-preview img { transition: none; }
+}

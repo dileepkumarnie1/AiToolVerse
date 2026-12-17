@@ -7,7 +7,8 @@ import { deflateSync, inflateSync } from 'node:zlib';
 import jsQR from 'jsqr';
 import { PDFArray, PDFDict, PDFDocument, PDFName, PDFRawStream, PDFString } from 'pdf-lib';
 import { isToolboxError } from '../src/lib/toolbox/errors.ts';
-import { compressImage, clampQuality, fitWithin, checkPixels } from '../src/lib/toolbox/image.ts';
+import { canvasTransform, compressImage, clampQuality, cropBox, editImage, fitWithin, checkPixels, ICON_SIZES, makeIcons } from '../src/lib/toolbox/image.ts';
+import { BASE64_MAX_BYTES, packIco, stripImageMetadata, toDataUri, webManifest } from '../src/lib/toolbox/imageFiles.ts';
 import { checkJson, formatJson, minifyJson } from '../src/lib/toolbox/json.ts';
 import { checkFiles, formatBytes, LIMITS } from '../src/lib/toolbox/limits.ts';
 import {
@@ -384,8 +385,9 @@ const fakeEnv = (w, h, { outType, outBytes = 100 } = {}) => {
     calls,
     env: {
       decode: async () => ({ width: w, height: h, source: 'bitmap', close: () => calls.closed++ }),
-      encode: async (src, size, type, quality) => {
-        calls.encoded = { src, size, type, quality };
+      encode: async (src, size, type, quality, plan) => {
+        calls.encoded = { src, size, type, quality, plan };
+        calls.all = [...(calls.all ?? []), { size, plan }];
         return new Blob([new Uint8Array(outBytes)], { type: outType ?? type });
       },
     },
@@ -432,6 +434,155 @@ test('compress flags a result that is not smaller, and closes the bitmap on erro
   assert.equal(b.calls.closed, 1);
   const c = { decode: async () => Promise.reject(new Error('bad')), encode: async () => new Blob() };
   await rejects(compressImage(imageFile(JPEG), {}, c), 'unreadable');
+});
+
+// --- Image editing (D22 batch 2) ---
+const at = ([a, b, c, d, e, f], x, y) => [a * x + c * y + e, b * x + d * y + f];
+test('canvas transform: mirror first, then turn clockwise', () => {
+  // A 40 × 30 source turned a quarter makes a 30 × 40 canvas; its top left lands top right.
+  const q = canvasTransform({ turn: 90, flipH: false, flipV: false }, 30, 40);
+  assert.deepEqual([q.drawWidth, q.drawHeight], [40, 30]);
+  assert.deepEqual(at(q.matrix, 0, 0), [30, 0]);
+  assert.deepEqual(at(q.matrix, 40, 30), [0, 40]);
+  assert.deepEqual(at(canvasTransform({ turn: 180, flipH: false, flipV: false }, 40, 30).matrix, 0, 0), [40, 30]);
+  assert.deepEqual(at(canvasTransform({ turn: 270, flipH: false, flipV: false }, 30, 40).matrix, 0, 0), [0, 40]);
+  assert.deepEqual(at(canvasTransform({ turn: 0, flipH: true, flipV: false }, 40, 30).matrix, 0, 0), [40, 0]);
+  assert.deepEqual(at(canvasTransform({ turn: 0, flipH: false, flipV: true }, 40, 30).matrix, 0, 0), [0, 30]);
+  // Mirrored then turned: the top left goes to the top right by the mirror, then to the bottom right by the turn.
+  assert.deepEqual(at(canvasTransform({ turn: 90, flipH: true, flipV: false }, 30, 40).matrix, 0, 0), [30, 40]);
+});
+test('crop box: the largest box of the shape, kept where asked', () => {
+  assert.deepEqual(cropBox(4000, 3000, 'square'), { sx: 500, sy: 0, sw: 3000, sh: 3000 });
+  assert.deepEqual(cropBox(1000, 1000, '16:9'), { sx: 0, sy: 218, sw: 1000, sh: 563 });
+  assert.deepEqual(cropBox(1000, 1000, '16:9', 'start'), { sx: 0, sy: 0, sw: 1000, sh: 563 });
+  assert.deepEqual(cropBox(1000, 1000, '16:9', 'end'), { sx: 0, sy: 437, sw: 1000, sh: 563 });
+  assert.deepEqual(cropBox(1200, 800, '9:16'), { sx: 375, sy: 0, sw: 450, sh: 800 });
+  throwsCode(() => cropBox(0, 10, 'square'), 'unreadable');
+});
+test('edit image: crop, turn, mirror and convert in one pass', async () => {
+  const { env, calls } = fakeEnv(4000, 3000);
+  const r = await editImage(imageFile(JPEG), { crop: { ratio: 'square' }, turn: 90, flipH: true, type: 'image/png' }, env);
+  assert.deepEqual([r.width, r.height, r.type], [3000, 3000, 'image/png']);
+  assert.deepEqual(calls.encoded.plan, { sx: 500, sy: 0, sw: 3000, sh: 3000, turn: 90, flipH: true, flipV: false });
+  const wide = fakeEnv(400, 300);
+  const t = await editImage(imageFile(JPEG), { turn: 270 }, wide.env);
+  assert.deepEqual([t.width, t.height, t.type], [300, 400, 'image/jpeg']);
+  assert.equal(wide.calls.closed, 1);
+  await rejects(editImage(imageFile(new TextEncoder().encode('GIF89a')), {}, fakeEnv(1, 1).env), 'wrong-type');
+  await rejects(editImage(imageFile(JPEG), { turn: 45 }, fakeEnv(10, 10).env), 'bad-range');
+  await rejects(editImage(imageFile(JPEG), { type: 'image/webp' }, fakeEnv(10, 10, { outType: 'image/png' }).env), 'unsupported');
+});
+test('icons: six square PNGs from the middle of the image', async () => {
+  const { env, calls } = fakeEnv(800, 600);
+  const icons = await makeIcons(imageFile(PNG), env);
+  assert.deepEqual(icons.map((i) => i.size), [16, 32, 48, 180, 192, 512]);
+  assert.deepEqual(icons.map((i) => i.file), ICON_SIZES.map((i) => i.file));
+  assert.ok(calls.all.every((c) => c.size.width === c.size.height && c.plan.sw === 600 && c.plan.sx === 100));
+  assert.equal(calls.closed, 1);
+});
+
+// Builds a JPEG from segments: [marker, payload] pairs, then image data and anything after it.
+const seg = (marker, payload) => {
+  const len = payload.length + 2;
+  return Buffer.concat([Buffer.from([0xff, marker, len >> 8, len & 255]), Buffer.from(payload)]);
+};
+const exifTiff = (tags) => {
+  const t = Buffer.alloc(8 + 2 + 12 * tags.length + 4);
+  t.write('MM', 0, 'latin1');
+  t.writeUInt16BE(42, 2);
+  t.writeUInt32BE(8, 4);
+  t.writeUInt16BE(tags.length, 8);
+  tags.forEach(([tag, value], k) => {
+    const e = 10 + 12 * k;
+    t.writeUInt16BE(tag, e);
+    t.writeUInt16BE(3, e + 2);
+    t.writeUInt32BE(1, e + 4);
+    t.writeUInt16BE(value, e + 8);
+  });
+  return t;
+};
+const SCAN = Buffer.from([0xff, 0xda, 0, 8, 1, 1, 0, 0, 63, 0, 0x12, 0xff, 0x00, 0x34, 0xff, 0xd0, 0x56, 0xff, 0xd9]);
+const photo = Buffer.concat([
+  Buffer.from([0xff, 0xd8]),
+  seg(0xe0, Buffer.from('JFIF\0\x01\x01\0\0\x01\0\x01\0\0', 'latin1')),
+  seg(0xe1, Buffer.concat([Buffer.from('Exif\0\0', 'latin1'), exifTiff([[0x010f, 7], [0x0112, 6], [0x8825, 99]])])),
+  seg(0xe1, Buffer.from('http://ns.adobe.com/xap/1.0/\0<x:xmpmeta>Jane</x:xmpmeta>', 'latin1')),
+  seg(0xe2, Buffer.from('ICC_PROFILE\0\x01\x01profile', 'latin1')),
+  seg(0xfe, Buffer.from('shot by Jane', 'latin1')),
+  seg(0xdb, Buffer.alloc(65, 1)),
+  SCAN,
+  Buffer.from('MPF second image after the photo', 'latin1'),
+]);
+
+test('strip metadata: JPEG loses EXIF, GPS, XMP, comments and extra images, keeps colour and orientation', () => {
+  const { bytes, removed } = stripImageMetadata({ name: 'p.jpg', bytes: new Uint8Array(photo) });
+  assert.deepEqual(removed, ['Camera make and model', 'Comments', 'EXIF data (date, settings)', 'Extra images stored after the photo', 'GPS location', 'XMP data']);
+  const text = Buffer.from(bytes).toString('latin1');
+  for (const gone of ['Jane', 'xmpmeta', 'MPF second']) assert.ok(!text.includes(gone), `${gone} removed`);
+  assert.ok(text.includes('ICC_PROFILE') && text.includes('JFIF'), 'colour profile and JFIF kept');
+  assert.equal(jpegOrientation(bytes), 6, 'still shows upright');
+  assert.ok(Buffer.from(bytes).subarray(-SCAN.length).equals(SCAN), 'image data unchanged, ends at the end marker');
+  const plain = Buffer.concat([Buffer.from([0xff, 0xd8]), seg(0xdb, Buffer.alloc(65, 1)), SCAN]);
+  const clean = stripImageMetadata({ name: 'c.jpg', bytes: new Uint8Array(plain) });
+  assert.deepEqual(clean.removed, []);
+  assert.ok(Buffer.from(clean.bytes).equals(plain), 'a clean file comes back byte for byte');
+  throwsCode(() => stripImageMetadata({ name: 'cut.jpg', bytes: new Uint8Array(photo.subarray(0, 60)) }), 'unreadable');
+  throwsCode(() => stripImageMetadata({ name: 'x.pdf', bytes: new TextEncoder().encode('%PDF-1.7') }), 'wrong-type');
+});
+test('strip metadata: PNG text and EXIF chunks, WebP EXIF and XMP with its flags', () => {
+  const png = makePng(2, 2).bytes;
+  const withText = Buffer.concat([Buffer.from(png.subarray(0, png.length - 12)), pngChunk('tEXt', Buffer.from('Author\0Jane', 'latin1')), pngChunk('eXIf', exifTiff([[0x8825, 1]])), Buffer.from(png.subarray(png.length - 12))]);
+  const p = stripImageMetadata({ name: 'p.png', bytes: new Uint8Array(withText) });
+  assert.deepEqual(p.removed, ['EXIF data (date, settings)', 'GPS location', 'Text notes']);
+  assert.ok(Buffer.from(p.bytes).equals(Buffer.from(png)), 'back to the plain PNG');
+
+  const chunk = (type, data) => {
+    const head = Buffer.alloc(8);
+    head.write(type, 0, 'latin1');
+    head.writeUInt32LE(data.length, 4);
+    return Buffer.concat([head, data, data.length & 1 ? Buffer.alloc(1) : Buffer.alloc(0)]);
+  };
+  const vp8x = Buffer.alloc(10);
+  vp8x[0] = 0x2c; // ICC + EXIF + XMP
+  const body = Buffer.concat([chunk('VP8X', vp8x), chunk('ICCP', Buffer.from('icc')), chunk('VP8 ', Buffer.from('frame-data')), chunk('EXIF', exifTiff([[0x010f, 1]])), chunk('XMP ', Buffer.from('<x:xmpmeta/>'))]);
+  const riff = Buffer.alloc(12);
+  riff.write('RIFF', 0, 'latin1');
+  riff.writeUInt32LE(body.length + 4, 4);
+  riff.write('WEBP', 8, 'latin1');
+  const w = stripImageMetadata({ name: 'w.webp', bytes: new Uint8Array(Buffer.concat([riff, body])) });
+  assert.deepEqual(w.removed, ['Camera make and model', 'EXIF data (date, settings)', 'XMP data']);
+  const out = Buffer.from(w.bytes);
+  assert.equal(out.readUInt32LE(4), out.length - 8, 'RIFF size updated');
+  assert.equal(out[20], 0x20, 'only the ICC flag stays');
+  assert.ok(out.toString('latin1').includes('frame-data') && !out.toString('latin1').includes('xmpmeta'));
+});
+test('icon file: PNGs packed smallest first, with sizes and offsets', () => {
+  const a = makePng(32, 32).bytes;
+  const b = makePng(16, 16).bytes;
+  const ico = Buffer.from(packIco([{ size: 32, png: a }, { size: 16, png: b }]));
+  assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 2]);
+  assert.deepEqual([ico[6], ico[22]], [16, 32]);
+  const off = ico.readUInt32LE(6 + 12);
+  assert.equal(off, 6 + 32);
+  assert.ok(ico.subarray(off, off + b.length).equals(Buffer.from(b)));
+  assert.equal(ico.readUInt32LE(22 + 12), off + b.length);
+  assert.equal(packIco([{ size: 256, png: a }])[6], 0, '256 is written as 0');
+  throwsCode(() => packIco([]), 'bad-range');
+  throwsCode(() => packIco([{ size: 300, png: a }]), 'bad-range');
+  throwsCode(() => packIco([{ size: 16, png: JPEG }]), 'wrong-type');
+  const m = JSON.parse(webManifest('  My\nSite  '));
+  assert.equal(m.name, 'MySite');
+  assert.equal(m.icons.length, 2);
+});
+test('data URI: type from content, small files only', () => {
+  const png = makePng(1, 1);
+  const { uri, mime } = toDataUri({ name: 'logo.jpg', bytes: png.bytes });
+  assert.equal(mime, 'image/png');
+  assert.ok(uri.startsWith('data:image/png;base64,iVBORw0KGgo'));
+  assert.ok(Buffer.from(uri.split(',')[1], 'base64').equals(Buffer.from(png.bytes)));
+  throwsCode(() => toDataUri({ name: 'big.png', bytes: new Uint8Array(BASE64_MAX_BYTES + 1).fill(1) }), 'too-large');
+  throwsCode(() => toDataUri({ name: 'a.txt', bytes: new TextEncoder().encode('hello') }), 'wrong-type');
+  throwsCode(() => toDataUri({ name: 'e.png', bytes: new Uint8Array() }), 'empty');
 });
 
 // --- QR ---

@@ -834,21 +834,21 @@
     "semantic_hash": ""
   },
   "src/styles/motion.css": {
-    "mtime": 1797480844.7035952,
-    "seen": 1797480974.227641,
-    "ast_hash": "7fb496053e4e53727af6ab577bef2a23",
+    "mtime": 1797524045.3618972,
+    "seen": 1797524323.981586,
+    "ast_hash": "efff1342ebaf644f9a3dde7943d77614",
     "semantic_hash": ""
   },
   "tests/visual/pages.ts": {
-    "mtime": 1797521680.105234,
-    "seen": 1797521875.0795622,
-    "ast_hash": "f94d4687bcc0f07b8f44b64ea407b903",
+    "mtime": 1797524132.520763,
+    "seen": 1797524323.9815874,
+    "ast_hash": "d8cd326704dbdc19dd3e6e42b357bf8b",
     "semantic_hash": ""
   },
   "tests/visual/smoke.spec.ts": {
-    "mtime": 1797521689.3980756,
-    "seen": 1797521875.0795646,
-    "ast_hash": "46f7a4be5fa187d11dc070811fdc77d6",
+    "mtime": 1797524132.520763,
+    "seen": 1797524323.9815896,
+    "ast_hash": "db2b75ab07f0e41251c85245d4a67569",
     "semantic_hash": ""
   },
   "tests/visual/visual.spec.ts": {
@@ -1014,9 +1014,9 @@
     "semantic_hash": ""
   },
   "scripts/toolbox-test.mjs": {
-    "mtime": 1797521542.0434084,
-    "seen": 1797521875.0794206,
-    "ast_hash": "991348e148ab797c6225be1fc3d0773d",
+    "mtime": 1797524012.4841187,
+    "seen": 1797524323.9814537,
+    "ast_hash": "70325e0d3b26888687011024967cec62",
     "semantic_hash": ""
   },
   "src/lib/toolbox/errors.ts": {
@@ -1026,9 +1026,9 @@
     "semantic_hash": ""
   },
   "src/lib/toolbox/image.ts": {
-    "mtime": 1797404757.7178302,
-    "seen": 1797404997.6240435,
-    "ast_hash": "af93c5f5a99e7d1ee6e03079eec2e397",
+    "mtime": 1797523923.0541632,
+    "seen": 1797524323.9815245,
+    "ast_hash": "d5a00ff567e95ade3605d250aeca2403",
     "semantic_hash": ""
   },
   "src/lib/toolbox/json.ts": {
@@ -1152,21 +1152,21 @@
     "semantic_hash": ""
   },
   "src/components/toolbox/shared.tsx": {
-    "mtime": 1797448152.0473979,
-    "seen": 1797448534.8667138,
-    "ast_hash": "de374a1365d25226eb1642250fc3b791",
+    "mtime": 1797524036.1861825,
+    "seen": 1797524323.9814997,
+    "ast_hash": "7e7bb0b276c1d74cb153dbc680d1dceb",
     "semantic_hash": ""
   },
   "src/lib/toolboxPages.ts": {
-    "mtime": 1797521631.6574006,
-    "seen": 1797521875.0795016,
-    "ast_hash": "d446c89c4a1fe6050ecf1598bdb44967",
+    "mtime": 1797524124.718456,
+    "seen": 1797524323.981532,
+    "ast_hash": "0afa17bbfd385b3ec929e7690b559466",
     "semantic_hash": ""
   },
   "src/pages/toolbox/[slug].astro": {
-    "mtime": 1797521645.52584,
-    "seen": 1797521875.0795376,
-    "ast_hash": "f0dfb8b72d56b540f67b18392542f15c",
+    "mtime": 1797524124.7189434,
+    "seen": 1797524323.9815648,
+    "ast_hash": "893d252ab81623e0b93c4701532d880a",
     "semantic_hash": ""
   },
   "src/pages/toolbox/[slug].md.ts": {
@@ -1176,9 +1176,9 @@
     "semantic_hash": ""
   },
   "src/pages/toolbox/index.astro": {
-    "mtime": 1797521645.5260823,
-    "seen": 1797521875.0795398,
-    "ast_hash": "0410fd3ed76c216041a24c72fa123bb6",
+    "mtime": 1797524124.7192345,
+    "seen": 1797524323.9815664,
+    "ast_hash": "5d383b524db6330d9677aa5f5d1d6df5",
     "semantic_hash": ""
   },
   "src/pages/toolbox/index.md.ts": {
@@ -1251,6 +1251,36 @@
     "mtime": 1797521663.7857773,
     "seen": 1797521875.0795367,
     "ast_hash": "b527fcdf59afc9fcf775080af4fa4bdd",
+    "semantic_hash": ""
+  },
+  "src/components/toolbox/Base64Tool.tsx": {
+    "mtime": 1797524095.713996,
+    "seen": 1797524323.9814885,
+    "ast_hash": "c2491417acb096da809ff2776e6c16a0",
+    "semantic_hash": ""
+  },
+  "src/components/toolbox/IconTool.tsx": {
+    "mtime": 1797524095.7128181,
+    "seen": 1797524323.98149,
+    "ast_hash": "68d6fc3858089b03f3a6351e77235230",
+    "semantic_hash": ""
+  },
+  "src/components/toolbox/ImageClean.tsx": {
+    "mtime": 1797524095.7064743,
+    "seen": 1797524323.9814909,
+    "ast_hash": "1f49c4fe5bd3892b01d4158ca9e9d639",
+    "semantic_hash": ""
+  },
+  "src/components/toolbox/ImageEdit.tsx": {
+    "mtime": 1797524076.8349578,
+    "seen": 1797524323.9814918,
+    "ast_hash": "1612f928120b6329d6c1ededfd2aa28c",
+    "semantic_hash": ""
+  },
+  "src/lib/toolbox/imageFiles.ts": {
+    "mtime": 1797523962.0301797,
+    "seen": 1797524323.9815254,
+    "ast_hash": "efe09358e89a91deb055413a22c61075",
     "semantic_hash": ""
   },
   "package-lock.json": {

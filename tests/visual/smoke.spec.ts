@@ -202,3 +202,16 @@ test('toolbox: images to PDF makes a file to download', async ({ page, problems 
   await expect(link).toHaveAttribute('href', /^blob:/);
   expect(problems).toEqual([]);
 });
+
+// D22 batch 2: an image is cropped by the browser's canvas and turned into Base64, nothing sent anywhere.
+test('toolbox: crop an image and turn one into Base64', async ({ page, problems }) => {
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+  await openSettled(page, '/toolbox/crop-image/');
+  await page.locator('input[type=file]').setInputFiles({ name: 'dot.png', mimeType: 'image/png', buffer: png });
+  await page.getByRole('button', { name: 'Crop image' }).click();
+  await expect(page.getByRole('link', { name: 'Download' })).toHaveAttribute('download', 'dot-square.png');
+  await openSettled(page, '/toolbox/image-to-base64/');
+  await page.locator('input[type=file]').setInputFiles({ name: 'dot.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByText('data:image/png;base64,iVBORw0KGgo').first()).toBeVisible();
+  expect(problems).toEqual([]);
+});
