@@ -5,6 +5,10 @@ import PipelineLink from '../../components/PipelineLink.astro';
 import PdfTool from '../../components/toolbox/PdfTool';
 import ImagesToPdf from '../../components/toolbox/ImagesToPdf';
 import ImageTool from '../../components/toolbox/ImageTool';
+import ImageEdit from '../../components/toolbox/ImageEdit';
+import ImageClean from '../../components/toolbox/ImageClean';
+import IconTool from '../../components/toolbox/IconTool';
+import Base64Tool from '../../components/toolbox/Base64Tool';
 import QrTool from '../../components/toolbox/QrTool';
 import WordCount from '../../components/toolbox/WordCount';
 import JsonTool from '../../components/toolbox/JsonTool';
@@ -33,6 +37,7 @@ const pdfMode = {
 } as const;
 const hub = hubFor(page.group);
 const imageMode = { 'compress-image': 'compress', 'resize-image': 'resize' } as const;
+const editMode = { 'convert-image': 'convert', 'crop-image': 'crop', 'rotate-image': 'rotate' } as const;
 const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
 ---
 
@@ -79,6 +84,10 @@ const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
       {page.slug in pdfMode && <PdfTool client:load mode={pdfMode[page.slug as keyof typeof pdfMode]} />}
       {page.slug in imageMode && <ImageTool client:load mode={imageMode[page.slug as keyof typeof imageMode]} />}
       {page.slug === 'images-to-pdf' && <ImagesToPdf client:load />}
+      {page.slug in editMode && <ImageEdit client:load mode={editMode[page.slug as keyof typeof editMode]} />}
+      {page.slug === 'remove-image-metadata' && <ImageClean client:load />}
+      {page.slug === 'favicon-generator' && <IconTool client:load />}
+      {page.slug === 'image-to-base64' && <Base64Tool client:load />}
       {page.slug === 'qr-code-generator' && <QrTool client:load />}
       {page.slug === 'word-counter' && <WordCount client:load />}
       {page.slug === 'json-formatter' && <JsonTool client:load />}

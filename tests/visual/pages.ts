@@ -25,6 +25,8 @@ export const PAGES = [
   { name: 'toolbox-pdf', path: '/toolbox/merge-pdf/' },
   { name: 'toolbox-pdf-hub', path: '/toolbox/pdf/' },
   { name: 'toolbox-images-to-pdf', path: '/toolbox/images-to-pdf/' },
+  { name: 'toolbox-image-hub', path: '/toolbox/image/' },
+  { name: 'toolbox-crop-image', path: '/toolbox/crop-image/' },
   { name: 'toolbox-json', path: '/toolbox/json-formatter/' },
   { name: 'not-found', path: '/no-such-page/', status: 404 },
 ] as const;

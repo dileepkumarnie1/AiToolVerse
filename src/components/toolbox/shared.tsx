@@ -216,3 +216,51 @@ export function useDragSort(onMove: (from: number, to: number) => void) {
   });
   return { rowProps, over };
 }
+
+/** Text to copy: a heading, the text in a code box, and Copy (plus Download when a file name is given). */
+export function CodeBlock({ label, text, file, type = 'text/plain', wrap = false }: { label: string; text: string; file?: string; type?: string; wrap?: boolean }) {
+  const [note, setNote] = useState('');
+  const url = useRef<string | null>(null);
+  useEffect(() => () => {
+    if (url.current) URL.revokeObjectURL(url.current);
+  }, []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setNote('Copied.');
+    } catch {
+      setNote('Copying is blocked in this browser. Select the text and copy it.');
+    }
+  };
+  const download = () => {
+    if (url.current) URL.revokeObjectURL(url.current);
+    url.current = URL.createObjectURL(new Blob([text], { type }));
+    const a = document.createElement('a');
+    a.href = url.current;
+    a.download = file ?? 'download.txt';
+    a.click();
+  };
+  return (
+    <div className="ar-file">
+      <div className="ar-file-head">
+        <span className="ar-file-name">{label}</span>
+        <span className="tb-actions ml-auto">
+          <button type="button" className="btn-secondary" onClick={copy}>
+            Copy
+          </button>
+          {file && (
+            <button type="button" className="btn-secondary" onClick={download}>
+              Download
+            </button>
+          )}
+        </span>
+      </div>
+      <pre className={`ar-file-body tb-code tb-output${wrap ? ' tb-wrap' : ''}`}>{text}</pre>
+      {note && (
+        <p className="px-4 pb-3 text-sm muted" role="status">
+          {note}
+        </p>
+      )}
+    </div>
+  );
+}

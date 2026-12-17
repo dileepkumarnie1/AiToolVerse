@@ -92,8 +92,8 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U18 | Audience, India and prompt pages | U16, D20 | pending | Hand-edited pages only, no generated combinations |
 | D21 | In-browser AI calculators | H06 | deferred | Token counter and API cost calculator; demand is unproven, start only if H06 data shows it |
 | H08 | Earned mentions | - | pending | Owner: get AIToolVerse named on other sites' lists of AI directories and free tools; never paid |
-| D22 | Toolbox expansion, in batches | D15 | in progress | Batch 1 (PDF: rotate, delete pages, page numbers, watermark, images to PDF, remove metadata) in review, built with Opus 5.5; 30 toolbox tests. Owner backlog 2026-12-17 (after looking at nextool.ai/toolbox): about 40 more browser-only tools in batches of 6–8, highest search demand first; same no-upload rules as D15 |
-| U19 | Toolbox categories and pages | U14, D22 | in progress | `/toolbox/pdf/` hub and six tool pages in review with D22 batch 1, built with Opus 5.5. Left: toolbox tools in the search box as "Browser tool". `/toolbox/<category>/` hubs once a category has 4+ tools; one page per D22 tool; built with the D22 batch it shows |
+| D22 | Toolbox expansion, in batches | D15 | in progress | Batch 1 (PDF) shipped #179. Batch 2 (images: convert, crop, rotate and flip, remove photo metadata, favicon, image to Base64) in review, built with Opus 5.5; 38 toolbox tests. Owner backlog 2026-12-17 (after looking at nextool.ai/toolbox): about 40 more browser-only tools in batches of 6–8, highest search demand first; same no-upload rules as D15 |
+| U19 | Toolbox categories and pages | U14, D22 | in progress | `/toolbox/pdf/` hub shipped #179; `/toolbox/image/` hub and six image pages in review with D22 batch 2, built with Opus 5.5. Left: toolbox tools in the search box as "Browser tool". `/toolbox/<category>/` hubs once a category has 4+ tools; one page per D22 tool; built with the D22 batch it shows |
 
 ### Handoff that survives a token limit
 
