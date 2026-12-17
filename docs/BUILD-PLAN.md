@@ -53,7 +53,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D04 | Shortlist and history state | - | shipped | #131 · pure list rules and one shared store (`npm run test:shortlist`, 19 tests); sign-in/out hooks in `userData.ts`; wiring is U03/U04 |
 | U03 | Search, filters and discovery | U02, D02, D03, D04 | shipped | Connect shared search; built with Opus 5.5 |
 | U04 | Tool cards and comparison tray | U03, D04 | shipped | Add selection actions; built with Opus 5.5 |
-| U05 | Tool pages, sources and alternatives | U04, D02 | review | Put decision facts first; built with Opus 5.5 |
+| U05 | Tool pages, sources and alternatives | U04, D02 | shipped | Put decision facts first; built with Opus 5.5 |
 | D05 | Comparison engine | D02 | shipped | Pure engine `src/lib/compare.ts` with `npm run test:compare` (28 tests, #163); popularity made a tie-breaker in `match.ts`. U06 renders it |
 | U06 | Comparison hub, pair and custom views | U05, D05 | pending | Render one decision experience |
 | D06 | Cost, stack and workflow logic | D02 | shipped | `src/lib/costs.ts` (charges, currency totals, renewals, savings, stacks) and `src/lib/workflow.ts` (step ids, picks, free-only paths, share links); `npm run test:costs` (22 tests, #164). U07 renders it |
@@ -70,7 +70,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D11 | Maker and collection publishing | H03 | deferred | Moderation and evidence policy first |
 | U11 | Optional community and install features | U09, H03 | deferred | D11 also required for publishing features |
 | H03 | Optional scope | - | deferred | Owner selects experiments after evidence from D10 |
-| U12 | One-line task cards on the homepage | U02 | pending | Owner request 2026-12-13: write one short line per pick |
+| U12 | One-line task cards on the homepage | U02 | review | Owner request 2026-12-13: write one short line per pick; built with Opus 5.5 |
 | U13 | Agent Check links and heading order | - | pending | Replace the dead Cloudflare link; move the sign-in dialog after the page H1 |
 | D12 | OpenAPI and problem-JSON API errors | - | shipped | [#120](https://github.com/dileepkumarnie1/AiToolVerse/pull/120) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49242861122) |
 | H05 | Freshness policy for verified facts | - | shipped | Owner, 16 Dec 2026: 60 days. Older checks count as unknown (`FRESH_DAYS` in `src/lib/intent.ts`); the check date is always shown |

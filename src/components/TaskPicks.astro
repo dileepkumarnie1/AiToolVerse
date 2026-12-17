@@ -5,34 +5,41 @@ import { shortName } from '../lib/labels';
 import PriceLabel from './PriceLabel';
 
 // The links and comparison always use the same surviving catalog entries.
-const tasks = [
+// U12: each pick has one short, factual line (about 40 characters at most) written from the catalog's own
+// facts; the full tagline stays on the tool page. A pick without a line falls back to its tagline, clamped.
+type Pick = { slug: string; line?: string };
+const taskConfig: { label: string; icon: string; picks: Pick[]; pipeline: string }[] = [
   {
-    label: 'AI chat', picks: ['chatgpt', 'claude', 'gemini'], pipeline: 'research-any-topic-fast',
+    label: 'AI chat', picks: [{ slug: 'chatgpt', line: "OpenAI's chat assistant" }, { slug: 'claude', line: "Anthropic's AI assistant" }, { slug: 'gemini', line: "Google's multimodal AI assistant" }], pipeline: 'research-any-topic-fast',
     icon: 'M20 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.6-4.7A8.5 8.5 0 1 1 20 11.5ZM8 11.5h.1m3.4 0h.1m3.4 0h.1',
   },
   {
-    label: 'Images', picks: ['midjourney', 'ideogram', 'adobe-firefly'], pipeline: 'ai-art-and-illustration',
+    label: 'Images', picks: [{ slug: 'midjourney', line: 'Text-to-image art generator' }, { slug: 'ideogram', line: 'Image generator good at text in images' }, { slug: 'adobe-firefly', line: "Adobe's image, video and audio AI" }], pipeline: 'ai-art-and-illustration',
     icon: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 17l5-5 4 4 5-6 4 4M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z',
   },
   {
-    label: 'Video', picks: ['runway', 'kling-ai', 'luma-dream-machine'], pipeline: 'faceless-short-videos',
+    label: 'Video', picks: [{ slug: 'runway', line: 'AI video generation and editing' }, { slug: 'kling-ai', line: 'Video and image generator, up to 4K' }, { slug: 'luma-dream-machine', line: 'Ray video models and creative agents' }], pipeline: 'faceless-short-videos',
     icon: 'M4 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm12 5 6-3v10l-6-3',
   },
   {
-    label: 'Coding', picks: ['cursor', 'github-copilot', 'claude-code'], pipeline: 'ship-code-faster',
+    label: 'Coding', picks: [{ slug: 'cursor', line: 'AI code editor with agents' }, { slug: 'github-copilot', line: "GitHub's AI coding agent" }, { slug: 'claude-code', line: "Anthropic's coding agent" }], pipeline: 'ship-code-faster',
     icon: 'm8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13',
   },
   {
-    label: 'Writing', picks: ['grammarly', 'quillbot', 'jasper-ai'], pipeline: 'write-and-publish-a-blog-post',
+    label: 'Writing', picks: [{ slug: 'grammarly', line: 'Grammar, clarity and tone checks' }, { slug: 'quillbot', line: 'Paraphrasing and grammar tool' }, { slug: 'jasper-ai', line: 'Marketing copy in your brand voice' }], pipeline: 'write-and-publish-a-blog-post',
     icon: 'm4 16 13-13 4 4-13 13-5 1 1-5Zm10-10 4 4M14 20h7',
   },
   {
-    label: 'Meetings', picks: ['otter-ai', 'fireflies-ai', 'granola'], pipeline: 'never-take-meeting-notes-again',
+    label: 'Meetings', picks: [{ slug: 'otter-ai', line: 'Transcribes and summarises meetings' }, { slug: 'fireflies-ai', line: 'Records and summarises calls' }, { slug: 'granola', line: 'Meeting notes without a bot' }], pipeline: 'never-take-meeting-notes-again',
     icon: 'M3 6h18v15H3zM7 3v6M17 3v6M3 11h18M8 16l2 2 5-4',
   },
-].map(({ label, icon, picks, pipeline }) => ({
+];
+const tasks = taskConfig.map(({ label, icon, picks, pipeline }) => ({
   label, icon,
-  picks: picks.map((slug) => toolBySlug.get(slug)).filter((t) => t !== undefined),
+  picks: picks.flatMap(({ slug, line }) => {
+    const tool = toolBySlug.get(slug);
+    return tool ? [{ ...tool, line: line ?? tool.tagline }] : [];
+  }),
   pipeline: pipelineBySlug.get(pipeline),
 })).filter(({ picks }) => picks.length >= 2);
 const defaultTaskIndex = Math.max(0, tasks.findIndex(({ label }) => label === 'Coding'));
@@ -50,13 +57,13 @@ const defaultTaskIndex = Math.max(0, tasks.findIndex(({ label }) => label === 'C
           <input class="sr-only" type="radio" id={`task-${i}`} name="task" checked={i === defaultTaskIndex} aria-controls={`picks-${i}`} />
           <label for={`task-${i}`}><svg aria-hidden="true" viewBox="0 0 24 24"><path d={icon} /></svg>{label}</label>
           <div class="home-picks" id={`picks-${i}`} role="group" aria-label={`${label} tools`}>
-            <div class="grid gap-3 md:grid-cols-3 md:gap-5">
+            <div class="grid gap-3 lg:grid-cols-3 lg:gap-5">
               {picks.map((tool) => (
                 <a href={`/tools/${tool.slug}/`} class="home-tool card-hover">
                   <ToolAvatar slug={tool.slug} name={tool.name} logo={tool.logo} />
                   <h3>{shortName(tool.name)}</h3>
                   <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
-                  <p>{tool.tagline}</p>
+                  <p title={tool.line === tool.tagline ? undefined : tool.tagline}>{tool.line}</p>
                   <span class="home-price"><PriceLabel tool={tool} /></span>
                 </a>
               ))}
