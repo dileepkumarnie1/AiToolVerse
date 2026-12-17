@@ -2704,3 +2704,74 @@ body:has(dialog[open]) .card-status {
 .tb-table tr.is-removed td:nth-child(2) {
   color: var(--warn, var(--text-strong));
 }
+
+/* D22 batch 4: text tools */
+.tb-pair {
+  display: grid;
+  gap: 0.875rem;
+}
+@media (min-width: 40rem) {
+  .tb-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.tb-diff {
+  max-height: 36rem;
+  overflow: auto;
+  background: var(--paper-2);
+  border-radius: 1rem;
+  padding: 0.75rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.tb-diff-line {
+  display: block;
+  padding: 0 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tb-diff-words {
+  padding: 0 0.875rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tb-diff .is-added {
+  background: color-mix(in oklch, var(--status-pass) 22%, transparent);
+  text-decoration: none;
+}
+.tb-diff .is-removed {
+  background: color-mix(in oklch, var(--status-fail) 22%, transparent);
+}
+.tb-diff-words .is-removed {
+  text-decoration: line-through;
+}
+.tb-md {
+  max-height: 40rem;
+  overflow: auto;
+  background: var(--paper-2);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.tb-md > * + * {
+  margin-top: 0.75rem;
+}
+.tb-md h1 { font-size: 1.6rem; font-weight: 600; color: var(--text-strong); }
+.tb-md h2 { font-size: 1.35rem; font-weight: 600; color: var(--text-strong); }
+.tb-md h3, .tb-md h4, .tb-md h5, .tb-md h6 { font-size: 1.1rem; font-weight: 600; color: var(--text-strong); }
+.tb-md ul { list-style: disc; padding-left: 1.5rem; }
+.tb-md ol { list-style: decimal; padding-left: 1.5rem; }
+.tb-md blockquote { padding-left: 1rem; font-style: italic; color: var(--muted); }
+.tb-md a { color: var(--accent-ink); text-decoration: underline; }
+.tb-md code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.875em; }
+.tb-md pre { padding: 0.75rem 0.875rem; border-radius: 0.5rem; border: 1px solid var(--rule); overflow-x: auto; }
+.tb-md hr { border: 0; border-top: 1px solid var(--rule); }
+.tb-md table { border-collapse: collapse; }
+.tb-md th, .tb-md td { border: 1px solid var(--rule); padding: 0.35rem 0.6rem; }
+.tb-md .is-left { text-align: left; }
+.tb-md .is-center { text-align: center; }
+.tb-md .is-right { text-align: right; }
+.tb-md-image { font-style: italic; }
+.tb-md input[type="checkbox"] { margin-right: 0.4rem; vertical-align: -0.1em; }

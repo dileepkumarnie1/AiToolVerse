@@ -30,6 +30,8 @@ export const PAGES = [
   { name: 'toolbox-json', path: '/toolbox/json-formatter/' },
   { name: 'toolbox-data-hub', path: '/toolbox/data/' },
   { name: 'toolbox-csv-to-json', path: '/toolbox/csv-to-json/' },
+  { name: 'toolbox-text-hub', path: '/toolbox/text/' },
+  { name: 'toolbox-text-diff', path: '/toolbox/text-diff/' },
   { name: 'not-found', path: '/no-such-page/', status: 404 },
 ] as const;
 

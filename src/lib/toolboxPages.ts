@@ -5,6 +5,9 @@ import { BASE64_MAX_BYTES } from './toolbox/imageFiles';
 import { MAX_DIFFERENCES, MAX_PATHS, MAX_ROWS } from './toolbox/data';
 import { formatBytes, LIMITS } from './toolbox/limits';
 import { WORDS_PER_MINUTE } from './toolbox/text';
+import { MAX_EDITS } from './toolbox/textDiff';
+import { MARKDOWN_MAX_CHARS } from './toolbox/markdown';
+import { MAX_PATTERN } from './toolbox/textTools';
 import type { Pipeline, Tool } from './types';
 
 export type ToolboxGroup = 'pdf' | 'image' | 'data' | 'text';
@@ -33,9 +36,9 @@ export interface ToolboxPage {
   icon: string;
 }
 
-export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', data: 'Data: CSV, JSON and YAML', text: 'Text and code' };
+export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', data: 'Data: CSV, JSON and YAML', text: 'Text' };
 /** The group as it reads inside a sentence: "More free PDF tools". */
-export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', data: 'data tools', text: 'text and code tools' };
+export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', data: 'data tools', text: 'text tools' };
 
 const pdfLimits = [
   `Up to ${formatBytes(LIMITS.pdf.maxFileBytes)} per file and ${LIMITS.pdf.maxPages.toLocaleString('en')} pages.`,
@@ -51,7 +54,15 @@ const dataLimits = [
   'Text only: paste it or open a .csv, .json or .yaml file.',
 ];
 
+const textLimit = `Up to ${LIMITS.text.maxChars.toLocaleString('en')} characters.`;
+
 const ICON = {
+  caseIcon: 'M3 18 7 6l4 12M4.5 14h5M14 18v-6.5a2.5 2.5 0 0 1 5 0V18m-5-3h5',
+  dedupe: 'M4 6h10M4 10h10M4 14h6M4 18h6M16 13l5 5m0-5-5 5',
+  sort: 'M4 6h9M4 12h6M4 18h3M17 4v16m0 0-3-3m3 3 3-3',
+  textDiff: 'M4 6h7M4 10h5M4 14h7M14 6h6M14 10h6M14 14h4M12 3v18',
+  replace: 'M10.5 10.5a4 4 0 1 1-1.2-2.8M3 21l4-4M14 15h7m-3-3 3 3-3 3',
+  markdown: 'M3 6h18v12H3zM6 15V9l2.5 3L11 9v6M15 9v6m0 0-2-2m2 2 2-2',
   table: 'M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14',
   csvJson: 'M4 5h7v14H4zM4 10h7M4 14.5h7M15 8l-2 4 2 4m4-8 2 4-2 4',
   jsonCsv: 'M5 8l-2 4 2 4m4-8 2 4-2 4M14 5h7v14h-7zM14 10h7M14 14.5h7',
@@ -364,6 +375,94 @@ export const TOOLBOX_PAGES: ToolboxPage[] = [
     icon: ICON.words,
   },
   {
+    slug: 'case-converter',
+    group: 'text',
+    name: 'Case converter',
+    heading: 'Change text case',
+    title: 'Case converter: upper, lower, title, camelCase and more, free',
+    description: 'Change text to UPPER CASE, lower case, Title Case or Sentence case, or to camelCase, snake_case and kebab-case for code. Free, and your text stays in your browser.',
+    intro: 'Change text to upper, lower, title or sentence case, or to a code style such as camelCase or snake_case.',
+    steps: ['Paste or type your text.', 'Pick the case.', 'Copy or download the result.'],
+    limits: [textLimit, 'Title Case capitalises every word, small words too.', 'Code styles change each line on its own, so a list of names stays a list.'],
+    related: ['writing', 'code-assistant'],
+    relatedLine: 'AI writing tools can rewrite the text itself, not only its case.',
+    icon: ICON.caseIcon,
+  },
+  {
+    slug: 'remove-duplicate-lines',
+    group: 'text',
+    name: 'Remove duplicate lines',
+    heading: 'Remove duplicate lines',
+    title: 'Remove duplicate lines from a list, free',
+    description: 'Remove repeated lines from a list and keep the first of each, in order. Optionally ignore case and spaces, or drop empty lines. Free, and nothing is uploaded.',
+    intro: 'Remove repeated lines from a list. The first of each stays, in its place.',
+    steps: ['Paste your list, one item per line.', 'Choose how lines are compared.', 'Copy or download the result.'],
+    limits: [textLimit],
+    related: ['data-analysis', 'writing'],
+    relatedLine: 'AI data tools can also merge near-duplicates and tidy messy lists.',
+    icon: ICON.dedupe,
+  },
+  {
+    slug: 'sort-lines',
+    group: 'text',
+    name: 'Sort lines',
+    heading: 'Sort lines of text',
+    title: 'Sort lines alphabetically, by number or length, free',
+    description: 'Sort lines A to Z or Z to A, in number order (2 before 10), by length, reversed or shuffled. Free, and your text stays in your browser.',
+    intro: 'Sort lines A to Z, by number, by length, in reverse, or shuffle them.',
+    steps: ['Paste your lines.', 'Pick the order.', 'Copy or download the result.'],
+    limits: [textLimit, "Sorting follows your browser's language rules, so accented letters sort with their base letter."],
+    related: ['data-analysis', 'writing'],
+    relatedLine: 'AI data tools can group, count and label the lines too.',
+    icon: ICON.sort,
+  },
+  {
+    slug: 'text-diff',
+    group: 'text',
+    name: 'Text diff',
+    heading: 'Compare two texts',
+    title: 'Text diff: compare two texts and see the changes, free',
+    description: 'Compare two versions of a text line by line or word by word, and see what was added or removed. Free, and nothing is uploaded.',
+    intro: 'Compare two versions of a text. Added parts are green and removed parts are red, line by line or word by word.',
+    steps: ['Paste or open the first text.', 'Paste or open the second.', 'Compare and read the changes.'],
+    limits: [`Up to ${LIMITS.text.maxChars.toLocaleString('en')} characters each.`, `Very different texts (over ${MAX_EDITS.toLocaleString('en')} changes) are not compared; compare smaller parts.`],
+    related: ['writing', 'code-assistant'],
+    relatedLine: 'AI writing tools can explain what changed between two drafts.',
+    icon: ICON.textDiff,
+  },
+  {
+    slug: 'find-and-replace',
+    group: 'text',
+    name: 'Find and replace',
+    heading: 'Find and replace text',
+    title: 'Find and replace text, with regex, free',
+    description: 'Find and replace in any text: plain words, whole words, or a regular expression with groups. Free, and your text stays in your browser.',
+    intro: 'Find and replace in any text, with plain words or a regular expression.',
+    steps: ['Paste your text.', 'Type what to find and what to put instead.', 'Replace all, then copy or download.'],
+    limits: [textLimit, `A search of up to ${MAX_PATTERN.toLocaleString('en')} characters.`, 'A regular expression that runs longer than 3 seconds is stopped, so the page never freezes.'],
+    related: ['writing', 'code-assistant'],
+    relatedLine: 'AI coding assistants can write the regular expression for you.',
+    icon: ICON.replace,
+  },
+  {
+    slug: 'markdown-to-html',
+    group: 'text',
+    name: 'Markdown to HTML',
+    heading: 'Convert Markdown to HTML',
+    title: 'Markdown to HTML converter with preview, free',
+    description: 'Convert Markdown to clean HTML with a live preview: headings, lists, tables, task lists and code. Raw HTML and unsafe links are never run. Free, and nothing is uploaded.',
+    intro: 'Convert Markdown to clean HTML and preview it. Tables, task lists and code blocks work.',
+    steps: ['Paste Markdown or open a .md file.', 'Convert.', 'Check the preview, then copy or download the HTML.'],
+    limits: [
+      `Up to ${MARKDOWN_MAX_CHARS.toLocaleString('en')} characters.`,
+      'Raw HTML in the Markdown is shown as text. Only web, email and #anchor links are kept.',
+      'The preview shows images as their description; the HTML keeps them.',
+    ],
+    related: ['writing', 'code-assistant'],
+    relatedLine: 'AI writing tools can draft the Markdown, and AI coding assistants can style the page.',
+    icon: ICON.markdown,
+  },
+  {
     slug: 'json-formatter',
     group: 'data',
     name: 'JSON formatter',
@@ -502,10 +601,10 @@ const HUB_TEXT: Record<ToolboxGroup, Omit<ToolboxHub, 'group'>> = {
     related: 'data-analysis',
   },
   text: {
-    heading: 'Free text and code tools',
-    title: 'Free text and code tools that run in your browser',
-    description: 'Make QR codes and count words. Free, no sign-in. Your text never leaves your device.',
-    intro: 'QR codes and word counts. Every tool runs in your browser.',
+    heading: 'Free text tools',
+    title: 'Free text tools: case converter, text diff, sort, find and replace',
+    description: 'Change case, remove duplicate lines, sort, compare, find and replace, convert Markdown, count words and make QR codes. Free, no sign-in. Your text never leaves your device.',
+    intro: 'Change case, sort, compare, find and replace, convert Markdown and more. Every tool runs in your browser.',
     related: 'writing',
   },
 };

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type DragEvent, type ReactNode } from 'react';
 import { isToolboxError } from '../../lib/toolbox/errors';
+import type { JsonError } from '../../lib/toolbox/json';
 import { formatBytes } from '../../lib/toolbox/limits';
 
 /**
@@ -264,3 +265,41 @@ export function CodeBlock({ label, text, file, type = 'text/plain', wrap = false
     </div>
   );
 }
+
+/** A labelled text box with an "Open a file" button; the file is read in this tab. */
+export function TextInput({ id, label, value, onChange, accept, placeholder, maxBytes = 20_000_000, short = false }: { id: string; label: string; value: string; onChange: (v: string) => void; accept: string; placeholder: string; maxBytes?: number; short?: boolean }) {
+  const [note, setNote] = useState('');
+  return (
+    <div className="tb-field">
+      <div className="tb-actions">
+        <label htmlFor={id} className="text-sm font-semibold text-(--text-strong)">
+          {label}
+        </label>
+        <label className="btn-secondary ml-auto">
+          Open a file
+          <input
+            type="file"
+            className="sr-only"
+            accept={accept}
+            onChange={async (e) => {
+              const f = e.currentTarget.files?.[0];
+              e.currentTarget.value = '';
+              if (!f) return;
+              if (f.size > maxBytes) {
+                setNote(`"${f.name}" is ${formatBytes(f.size)}. That is too large to open here.`);
+                return;
+              }
+              setNote(`Opened ${f.name}.`);
+              onChange(await f.text());
+            }}
+          />
+        </label>
+      </div>
+      <textarea id={id} className={`input tb-textarea tb-code${short ? ' is-short' : ''}`} spellCheck={false} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+      {note && <span className="text-xs muted">{note}</span>}
+    </div>
+  );
+}
+
+/** Where a JSON mistake is, in words. */
+export const where = (e: JsonError) => `Line ${e.line}, column ${e.column}${e.path ? ` (at ${e.path})` : ''}: ${e.message}`;

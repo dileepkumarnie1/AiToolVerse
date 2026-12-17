@@ -35,6 +35,9 @@ import {
 import { makeQr, qrPixels, qrSvg } from '../src/lib/toolbox/qr.ts';
 import { sniff } from '../src/lib/toolbox/sniff.ts';
 import { countText } from '../src/lib/toolbox/text.ts';
+import { convertCase, dedupeLines, findReplace, searchPattern, sortLines } from '../src/lib/toolbox/textTools.ts';
+import { diffAsText, textDiff } from '../src/lib/toolbox/textDiff.ts';
+import { decodeEntities, markdownToHtml, safeHref } from '../src/lib/toolbox/markdown.ts';
 
 // --- Network guard: every browser way to send data out counts as a failure. ---
 let outbound = 0;
@@ -760,6 +763,90 @@ test('YAML to JSON and back, safely', () => {
   assert.deepEqual(JSON.parse(yamlToJson('x: !!js/function "f"\n').text), { x: 'f' }, 'an unknown tag is plain text, never code');
   assert.equal(jsonToYaml('{"name":"Ann","tags":["a"]}').text, 'name: Ann\ntags:\n  - a\n');
   assert.equal(jsonToYaml('{"a":}').ok, false);
+});
+
+// --- Text tools (D22 batch 4) ---
+test('case converter: prose and code styles', () => {
+  assert.equal(convertCase('hello wORLD', 'upper'), 'HELLO WORLD');
+  assert.equal(convertCase("the cat's HAT", 'title'), "The Cat's Hat");
+  assert.equal(convertCase('first ONE. second one!\nthird', 'sentence'), 'First one. Second one!\nThird');
+  assert.equal(convertCase('myHTTPServer\nuser id\n\nFirst-name', 'snake'), 'my_http_server\nuser_id\n\nfirst_name');
+  assert.equal(convertCase('user id', 'camel'), 'userId');
+  assert.equal(convertCase('user_id', 'pascal'), 'UserId');
+  assert.equal(convertCase('User Id', 'kebab'), 'user-id');
+  assert.equal(convertCase('max size', 'constant'), 'MAX_SIZE');
+  assert.equal(convertCase('été déjà', 'title'), 'Été Déjà', 'accented letters');
+  assert.equal(convertCase('a\r\nb c', 'snake'), 'a\r\nb_c', 'Windows line breaks kept');
+  throwsCode(() => convertCase('', 'upper'), 'empty');
+});
+
+test('remove duplicate lines keeps the first and the order', () => {
+  const r = dedupeLines('b\na\n b \nA\n\n\na');
+  assert.equal(r.text, 'b\na\nA\n');
+  assert.equal(r.removed, 3);
+  assert.equal(dedupeLines('b\na\nA', { ignoreCase: true }).text, 'b\na');
+  const e = dedupeLines('x\n\ny\n\n', { dropEmpty: true });
+  assert.equal(e.text, 'x\ny');
+  assert.equal(e.emptyRemoved, 3);
+});
+
+test('sort lines: A to Z, numbers, length, reverse, shuffle', () => {
+  assert.equal(sortLines('b\nA\nc').text, 'A\nb\nc');
+  assert.equal(sortLines('b\nA\nc', { order: 'za' }).text, 'c\nb\nA');
+  assert.equal(sortLines('item 10\nitem 2\nitem 1', { order: 'natural' }).text, 'item 1\nitem 2\nitem 10');
+  assert.equal(sortLines('ccc\na\nbb', { order: 'length' }).text, 'a\nbb\nccc');
+  assert.equal(sortLines('1\n2\n3', { order: 'reverse' }).text, '3\n2\n1');
+  const shuffled = sortLines('1\n2\n3\n4', { order: 'shuffle', random: (n) => Uint32Array.from({ length: n }, () => 0) }).text;
+  assert.deepEqual(shuffled.split('\n').sort(), ['1', '2', '3', '4'], 'shuffle keeps every line');
+  assert.equal(sortLines('b\n\na', { dropEmpty: true }).text, 'a\nb');
+});
+
+test('find and replace: plain text is literal, regex groups work, bad patterns explained', () => {
+  assert.deepEqual(findReplace('a.b a.b axb', 'a.b', '$1'), { text: '$1 $1 axb', count: 2 }, 'plain: dot and $ are literal');
+  assert.deepEqual(findReplace('Cat cat CAT', 'cat', 'dog', { matchCase: true }), { text: 'Cat dog CAT', count: 1 });
+  assert.equal(findReplace('cat concat cat.', 'cat', 'dog', { wholeWord: true }).text, 'dog concat dog.');
+  assert.equal(findReplace('2026-12-17', '(\\d+)-(\\d+)-(\\d+)', '$3/$2/$1', { regex: true }).text, '17/12/2026');
+  assert.equal(findReplace('ab', '(?<x>a)', '[$<x>]', { regex: true }).text, '[a]b');
+  assert.equal(findReplace('a\nb', '^', '> ', { regex: true, multiline: true }).text, '> a\n> b');
+  assert.equal(findReplace('abc', 'z', 'y', { regex: true }).count, 0);
+  assert.match(throwsCode(() => searchPattern('(a', { regex: true }), 'bad-pattern').message, /not valid/);
+  throwsCode(() => searchPattern(''), 'empty');
+  throwsCode(() => searchPattern('x'.repeat(1001)), 'too-long');
+});
+
+test('text diff by lines and words, and too different gives up', () => {
+  const r = textDiff('one\ntwo\nthree\n', 'one\n2\nthree\nfour\n');
+  assert.equal(r.added, 2);
+  assert.equal(r.removed, 1);
+  assert.equal(diffAsText(r), '  one\n- two\n+ 2\n  three\n+ four\n');
+  assert.equal(textDiff('A\n', 'a\n', { ignoreCase: true }).added, 0);
+  const end = textDiff('one\nthree', 'one\nthree\nfour');
+  assert.deepEqual([end.added, end.removed], [1, 0], 'a missing last line break is not a change');
+  const w = textDiff('the quick fox', 'the slow fox', { by: 'words' });
+  assert.deepEqual(w.parts.filter((p) => p.kind !== 'same').map((p) => [p.kind, p.value]), [['removed', 'quick'], ['added', 'slow']]);
+  const a = Array.from({ length: 30000 }, (_, i) => `a${i}`).join('\n');
+  const b = Array.from({ length: 30000 }, (_, i) => `b${i}`).join('\n');
+  throwsCode(() => textDiff(a, b), 'too-different');
+  throwsCode(() => textDiff('', ''), 'empty');
+});
+
+test('Markdown to HTML escapes everything and keeps only safe links', () => {
+  const { html } = markdownToHtml('# Hi *you*\n\nA [link](https://example.org "T") and **bold** `x<y`\n\n- [x] done\n- todo\n\n| a | b |\n|:-|-:|\n| 1 | 2 |\n\n```js\nif (a < b) {}\n```\n');
+  assert.match(html, /<h1>Hi <em>you<\/em><\/h1>/);
+  assert.match(html, /<a href="https:\/\/example\.org" title="T">link<\/a>/);
+  assert.match(html, /<code>x&lt;y<\/code>/);
+  assert.match(html, /<li><input type="checkbox" disabled checked> done<\/li>/);
+  assert.match(html, /<th style="text-align:left">a<\/th>/);
+  assert.match(html, /<pre><code class="language-js">if \(a &lt; b\) \{\}<\/code><\/pre>/);
+  const bad = markdownToHtml('<script>alert(1)</script>\n\n[x](javascript:alert(1)) <img src=x onerror=alert(1)> ![p](data:image/png;base64,AA) [m](mailto:a@b.c)').html;
+  assert.ok(!/<script|<img src=x|javascript:|data:image|onerror=alert/.test(bad.replace(/&lt;[^&]*&gt;/g, '')), bad);
+  assert.match(bad, /&lt;script&gt;/);
+  assert.match(bad, /<a href="mailto:a@b\.c">m<\/a>/);
+  assert.equal(safeHref('JAVASCRIPT:alert(1)'), null);
+  assert.equal(safeHref('&#106;avascript:alert(1)'), null);
+  assert.equal(safeHref('#top'), '#top');
+  assert.equal(decodeEntities('&amp; &#x41; &copy; &bogus;'), '& A © &bogus;');
+  throwsCode(() => markdownToHtml('   '), 'empty');
 });
 
 // --- Nothing leaves the device ---

@@ -232,3 +232,30 @@ test('toolbox: CSV to JSON, a JSON mistake with its path, and YAML', async ({ pa
   await expect(page.getByText('"name": "Ann"')).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+test('toolbox: text diff, a regex replace, a slow regex stopped, and safe Markdown', async ({ page, problems }) => {
+  await openSettled(page, '/toolbox/text-diff/');
+  await page.getByLabel('First text (before)').fill('one\ntwo\nthree');
+  await page.getByLabel('Second text (after)').fill('one\n2\nthree');
+  await page.getByRole('button', { name: 'Compare texts' }).click();
+  await expect(page.getByText('1 line added, 1 line removed.')).toBeVisible();
+  await openSettled(page, '/toolbox/find-and-replace/');
+  await page.getByLabel('Text', { exact: true }).fill('2026-12-17');
+  await page.getByLabel('Find', { exact: true }).fill('(\\d+)-(\\d+)-(\\d+)');
+  await page.getByLabel('Replace with').fill('$3/$2/$1');
+  await page.getByLabel(/Regular expression/).check();
+  await page.getByRole('button', { name: 'Replace all' }).click();
+  await expect(page.getByText('17/12/2026')).toBeVisible();
+  await page.getByLabel('Text', { exact: true }).fill('a'.repeat(40) + '!');
+  await page.getByLabel('Find', { exact: true }).fill('(a+)+b');
+  await page.getByRole('button', { name: 'Replace all' }).click();
+  await expect(page.getByText(/took more than 3 seconds/)).toBeVisible({ timeout: 10_000 });
+  await openSettled(page, '/toolbox/markdown-to-html/');
+  await page.getByLabel('Markdown', { exact: true }).fill('# Hi\n\n<img src=x onerror=alert(1)> [bad](javascript:alert(1))');
+  await page.getByRole('button', { name: 'Convert to HTML' }).click();
+  const preview = page.getByRole('region', { name: 'Preview' });
+  await expect(preview.getByRole('heading', { name: 'Hi' })).toBeVisible();
+  await expect(preview.locator('img')).toHaveCount(0);
+  await expect(preview.locator('a')).toHaveCount(0);
+  expect(problems).toEqual([]);
+});

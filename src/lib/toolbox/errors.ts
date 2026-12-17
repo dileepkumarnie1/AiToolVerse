@@ -12,7 +12,10 @@ export type ToolboxErrorCode =
   | 'encrypted'
   | 'unreadable'
   | 'bad-range'
-  | 'unsupported';
+  | 'unsupported'
+  | 'bad-pattern'
+  | 'too-different'
+  | 'timeout';
 
 export class ToolboxError extends Error {
   readonly code: ToolboxErrorCode;
