@@ -186,3 +186,19 @@ test('cards: compare picks fill the tray, survive a reload and ask before replac
   await expect(page.locator('aside.ctray')).toHaveCount(0);
   expect(problems).toEqual([]);
 });
+
+// D22: images become a PDF in the browser, a page each, with nothing sent anywhere.
+test('toolbox: images to PDF makes a file to download', async ({ page, problems }) => {
+  await openSettled(page, '/toolbox/images-to-pdf/');
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+  await page.locator('input[type=file]').setInputFiles([
+    { name: 'one.png', mimeType: 'image/png', buffer: png },
+    { name: 'two.png', mimeType: 'image/png', buffer: png },
+  ]);
+  await expect(page.getByText('2 images,')).toBeVisible();
+  await page.getByRole('button', { name: 'Make a 2-page PDF' }).click();
+  const link = page.getByRole('link', { name: 'Download' });
+  await expect(link).toHaveAttribute('download', 'images.pdf');
+  await expect(link).toHaveAttribute('href', /^blob:/);
+  expect(problems).toEqual([]);
+});

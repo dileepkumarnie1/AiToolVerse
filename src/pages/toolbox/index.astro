@@ -1,13 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { GROUP_LABEL, PRIVACY_LINE, TOOLBOX_PAGES, type ToolboxGroup } from '../../lib/toolboxPages';
+import { GROUP_LABEL, hubFor, PRIVACY_LINE, TOOLBOX_PAGES, type ToolboxGroup } from '../../lib/toolboxPages';
 
-const groups = (Object.keys(GROUP_LABEL) as ToolboxGroup[]).map((g) => ({ id: g, label: GROUP_LABEL[g], pages: TOOLBOX_PAGES.filter((p) => p.group === g) }));
+const groups = (Object.keys(GROUP_LABEL) as ToolboxGroup[]).map((g) => ({ id: g, label: GROUP_LABEL[g], hub: hubFor(g), pages: TOOLBOX_PAGES.filter((p) => p.group === g) }));
 ---
 
 <Base
   title="Free browser tools: PDF, images, QR codes and more"
-  description="Merge and split PDFs, compress and resize images, make QR codes, count words and format JSON. Free, no sign-in, no watermark. Your files never leave your device."
+  description="Merge, split, rotate and number PDFs, turn images into a PDF, compress images, make QR codes and format JSON. Free, no sign-in. Your files never leave your device."
   alternateMarkdown="/toolbox/index.md"
   breadcrumbs={[
     { name: 'Home', path: '/' },
@@ -33,7 +33,7 @@ const groups = (Object.keys(GROUP_LABEL) as ToolboxGroup[]).map((g) => ({ id: g,
   {
     groups.map((g) => (
       <section class="container-page max-w-5xl pt-12">
-        <h2 class="tb-h2">{g.label}</h2>
+        <h2 class="tb-h2">{g.hub ? <a href={`/toolbox/${g.id}/`} class="hover:underline">{g.label}</a> : g.label}</h2>
         <ul class="tb-index mt-5">
           {g.pages.map((p) => (
             <li>

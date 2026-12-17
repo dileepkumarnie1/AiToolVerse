@@ -23,6 +23,8 @@ export const PAGES = [
   { name: 'agent-ready', path: '/agent-ready/' },
   { name: 'toolbox', path: '/toolbox/' },
   { name: 'toolbox-pdf', path: '/toolbox/merge-pdf/' },
+  { name: 'toolbox-pdf-hub', path: '/toolbox/pdf/' },
+  { name: 'toolbox-images-to-pdf', path: '/toolbox/images-to-pdf/' },
   { name: 'toolbox-json', path: '/toolbox/json-formatter/' },
   { name: 'not-found', path: '/no-such-page/', status: 404 },
 ] as const;
