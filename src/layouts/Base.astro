@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import CompareTray from '../components/CompareTray';
+import SignInDialog from '../components/SignInDialog';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { THEME_COLORS, THEME_SCRIPT } from '../lib/theme.mjs';
@@ -76,6 +77,9 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
       <slot />
     </main>
     <Footer />
+    {/* U13: after <main>, so the first heading in the HTML is the page's own H1. Hydrated on load so it is
+        registered before the header's sign-in button (client:idle) can be pressed. */}
+    <SignInDialog client:load />
     {!Astro.url.pathname.startsWith('/compare/custom/') && <CompareTray client:only="react" />}
     <script>
       import '../scripts/ui.ts';

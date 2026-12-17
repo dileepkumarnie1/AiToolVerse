@@ -1,4 +1,4 @@
-import { expect, openSettled, test } from './pages';
+import { expect, openSettled, PAGES, test } from './pages';
 
 test('Compare stays one tap away and the menu returns focus after search', async ({ page, problems }) => {
   await openSettled(page, '/compare/chatgpt-vs-claude/');
@@ -36,7 +36,10 @@ test('dismissing sign-in returns to the header button', async ({ page, problems 
   test.skip(await header.getByRole('link', { name: 'My tools' }).isVisible(), 'sign-in is not configured');
   const signIn = header.getByRole('button', { name: 'Sign in' });
   await signIn.click();
-  await expect(page.getByRole('dialog', { name: 'Sign in' })).toBeVisible();
+  const dialog = page.getByRole('dialog', { name: 'Sign in' });
+  await expect(dialog).toBeVisible();
+  // U13: the dialog lives after <main>, so its heading never comes before the page's H1.
+  expect(await dialog.evaluate((d) => Boolean(document.querySelector('main')!.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await page.keyboard.press('Escape');
   await expect(signIn).toBeFocused();
   expect(problems).toEqual([]);
@@ -54,4 +57,17 @@ test.describe('without JavaScript', () => {
     await expect(header.getByRole('link', { name: 'Search' })).toHaveAttribute('href', '/tools/');
     expect(problems).toEqual([]);
   });
+});
+
+// U13: the first heading in every key page's HTML is its H1 (a closed dialog or menu must not come first).
+test.describe('first heading, without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  for (const { name, path } of PAGES) {
+    test(`${name}: the first heading is an H1`, async ({ page }, info) => {
+      test.skip(info.project.name === 'mobile', 'the HTML is the same on every screen');
+      await page.goto(path);
+      const first = await page.locator('h1, h2, h3, h4, h5, h6').first().evaluate((h) => h.tagName);
+      expect(first).toBe('H1');
+    });
+  }
 });

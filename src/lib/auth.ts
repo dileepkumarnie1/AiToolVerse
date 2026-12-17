@@ -249,7 +249,7 @@ export const signInErrorMessage = (e: unknown) => {
   }
 };
 
-// The sign-in dialog (SignInDialog.tsx, mounted by the header) registers itself here, so any island can open it.
+// The sign-in dialog (SignInDialog.tsx, mounted once by Base.astro) registers itself here, so any island can open it.
 type Opener = () => Promise<boolean>;
 let opener: Opener | null = null;
 export const registerSignInDialog = (open: Opener) => {

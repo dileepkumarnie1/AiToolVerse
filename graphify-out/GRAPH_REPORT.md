@@ -1,17 +1,17 @@
 # Graph Report - AiToolVerse  (2026-12-17)
 
 ## Corpus Check
-- 207 files · ~169,887 words
+- 207 files · ~170,064 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .rules 1, .jsonc 1)
 
 ## Summary
-- 2329 nodes · 4583 edges · 114 communities (103 shown, 11 thin omitted)
+- 2329 nodes · 4582 edges · 114 communities (103 shown, 11 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 74 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `429ff7f3`
+- Built from commit: `f1ed14ed`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,14 +34,14 @@
 - Search Palette
 - Agent Markdown and llms.txt
 - Discover Workflow
-- og.ts
-- steps
+- SEO and Share Links
+- Health Decision Workflow
 - Plans and Matching
 - Package Scripts
 - Discovery Data Edits
 - Matching and User Data
 - Auto Merge Workflow
-- astro
+- Health PR Workflow
 - Category and Capability Pages
 - Pipeline Pages
 - Home Page Hero
@@ -56,7 +56,7 @@
 - CI Workflow
 - WebMCP Tools
 - Save and Progress
-- steps
+- Discover
 - Package
 - Assessment
 - Tool Explorer
@@ -64,7 +64,7 @@
 - Removed Tools and Weekly Body
 - Dependabot
 - Link Checks
-- env
+- Health Pr
 - Live Check
 - Auto Merge
 - Visual Summary
@@ -84,12 +84,12 @@
 - Visual
 - Visual
 - Copy Rules
-- env
+- Site
 - Water
 - Auto Merge
 - Health Decision
 - Package
-- decide
+- Visual
 - Visual
 - Package
 - Rss.Xml
@@ -128,8 +128,8 @@
 1. `createShortlistStore()` - 28 edges
 2. `ToolExplorer()` - 25 edges
 3. `firebase` - 25 edges
-4. `react` - 24 edges
-5. `scripts` - 24 edges
+4. `scripts` - 24 edges
+5. `react` - 24 edges
 6. `ToolboxError` - 23 edges
 7. `main()` - 23 edges
 8. `Dashboard()` - 22 edges
@@ -154,8 +154,8 @@
 ## Communities (114 total, 11 thin omitted)
 
 ### Community 0 - "Auth and Header UI"
-Cohesion: 0.09
-Nodes (41): firebase, Mode, PROVIDERS, SignInDialog(), finish(), run(), submitEmail(), TITLES (+33 more)
+Cohesion: 0.08
+Nodes (46): firebase, AccountButton(), AuthButton(), PersonIcon(), Mode, PROVIDERS, SignInDialog(), finish() (+38 more)
 
 ### Community 1 - "Agent Check Worker"
 Cohesion: 0.05
@@ -210,8 +210,8 @@ Cohesion: 0.06
 Nodes (30): runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group, ATTENTION, HEALTH_FLAGGED_FILE (+22 more)
 
 ### Community 14 - "OG Images"
-Cohesion: 0.15
-Nodes (15): Assessment(), finish(), multi(), toggle(), BUDGETS, SKILLS, StepId, STEPS (+7 more)
+Cohesion: 0.18
+Nodes (10): Assessment(), finish(), multi(), toggle(), BUDGETS, SKILLS, StepId, STEPS (+2 more)
 
 ### Community 15 - "Search Palette"
 Cohesion: 0.16
@@ -225,11 +225,11 @@ Nodes (42): Props, Props, comparisonsWith(), pipelinesUsingTool(), stepAlternati
 Cohesion: 0.05
 Nodes (43): concurrency, cancel-in-progress, group, runs-on, steps, timeout-minutes, env, ANTHROPIC_API_KEY (+35 more)
 
-### Community 18 - "og.ts"
+### Community 18 - "SEO and Share Links"
 Cohesion: 0.21
 Nodes (10): clip(), FONTS, h(), logoCache, logoData(), logoNode(), monogram(), Node (+2 more)
 
-### Community 19 - "steps"
+### Community 19 - "Health Decision Workflow"
 Cohesion: 0.22
 Nodes (9): steps, id, if, name, run, uses, with, cache (+1 more)
 
@@ -253,7 +253,7 @@ Nodes (16): assets, byId, call(), conforms(), dist, facts, files, isProblem() (+
 Cohesion: 0.14
 Nodes (13): concurrency, cancel-in-progress, group, types, jobs, name, on, issue_comment (+5 more)
 
-### Community 25 - "astro"
+### Community 25 - "Health PR Workflow"
 Cohesion: 0.20
 Nodes (12): astro, categoryOf(), shortName(), pngResponse(), renderOg(), GET(), GET(), GET() (+4 more)
 
@@ -313,7 +313,7 @@ Nodes (37): Props, alternativesFor(), pipelinesForCapability(), FACT_LABEL, home
 Cohesion: 0.19
 Nodes (26): submit(), getFirebase(), isValidProfile(), adoptGuestShortlist(), clearShortlistScope(), clearAccountCache(), CURRENT_FIELDS, deleteMyData() (+18 more)
 
-### Community 40 - "steps"
+### Community 40 - "Discover"
 Cohesion: 0.05
 Nodes (36): concurrency, cancel-in-progress, group, ACTIONABLE, BRANCH, GH_REPO, GH_TOKEN, NOTIFY_EMAIL (+28 more)
 
@@ -345,7 +345,7 @@ Nodes (12): minor-and-patch, dependency-name, update-types, update-types, interv
 Cohesion: 0.18
 Nodes (11): blocked, count, decode(), exclude, from, only, out, pick() (+3 more)
 
-### Community 48 - "env"
+### Community 48 - "Health Pr"
 Cohesion: 0.22
 Nodes (9): BRANCH, BUILD, COMMENT, EVENT, GUARD, NOTIFY_EMAIL, SMTP_PASSWORD, SMTP_USERNAME (+1 more)
 
@@ -425,7 +425,7 @@ Nodes (11): jobs, visual, continue-on-error, id, if, name, run, uses (+3 more)
 Cohesion: 0.10
 Nodes (21): zod@^4.6.7, zod, ACCESS, ACCESS_FOR_PRICING, BILLING, capabilityIds, checkedDate, checkOfferAndFacts() (+13 more)
 
-### Community 68 - "env"
+### Community 68 - "Site"
 Cohesion: 0.25
 Nodes (8): COMMENT, EVENT, GUARD, NOTIFY_EMAIL, SMTP_PASSWORD, SMTP_USERNAME, STATE, env
 
@@ -445,7 +445,7 @@ Nodes (14): AgentTool, agentTools, findPipelines(), getTool(), Json, limitOf(), 
 Cohesion: 0.67
 Nodes (3): overrides, css-what, @grpc/grpc-js
 
-### Community 73 - "decide"
+### Community 73 - "Visual"
 Cohesion: 0.25
 Nodes (8): env, if, runs-on, timeout-minutes, GH_REPO, GH_TOKEN, PR, decide
 
@@ -573,17 +573,17 @@ Nodes (9): blocks(), captchaWidgets(), docsHostOf(), htmlFacts(), named(), shown
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `Package` to `useAuthUser`, `Package`, `Agent Check UI and Fixes`, `Agent Check Worker`, `Auth and Header UI`, `Live Check`, `Save and Progress`, `Rss.Xml`, `Catalog Migration`, `OG Images`, `Package Scripts`, `limits.ts`, `PR Body Builder`, `SuggestForm.tsx`, `lib/types.ts`?**
-  _High betweenness centrality (0.100) - this node is a cross-community bridge._
+- **Why does `notify-review.sh script` connect `Assessment` to `Weekly Workflow`, `Discover`, `Trends Workflow`, `Discovery PR Workflow`, `Health Workflow`, `Discover Workflow`, `Live Check`, `Health Decision`, `Auto Merge Workflow`?**
+  _High betweenness centrality (0.098) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `ToolExplorer()` (e.g. with `today()` and `removeConstraint()`) actually correct?**
   _`ToolExplorer()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-9457`, `RFC-9457`, `RFC-9457` to the rest of the system?**
   _6 weakly-connected nodes found - possible missing edges._
 - **Should `Auth and Header UI` be split into smaller, more focused modules?**
-  _Cohesion score 0.08780841799709724 - nodes in this community are weakly interconnected._
-- **Why does `notify-review.sh script` connect `Assessment` to `Weekly Workflow`, `steps`, `Trends Workflow`, `Discovery PR Workflow`, `Health Workflow`, `Discover Workflow`, `Live Check`, `Health Decision`, `Auto Merge Workflow`?**
-  _High betweenness centrality (0.100) - this node is a cross-community bridge._
+  _Cohesion score 0.08123904149620105 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `Package` to `Auth and Header UI`, `Package`, `Agent Check UI and Fixes`, `Agent Check Worker`, `useAuthUser`, `Live Check`, `Save and Progress`, `Rss.Xml`, `Catalog Migration`, `OG Images`, `Package Scripts`, `limits.ts`, `PR Body Builder`, `SuggestForm.tsx`, `lib/types.ts`?**
+  _High betweenness centrality (0.069) - this node is a cross-community bridge._
 - **Should `Agent Check Worker` be split into smaller, more focused modules?**
   _Cohesion score 0.05387861084063616 - nodes in this community are weakly interconnected._
-- **Why does `zod` connect `Copy Rules` to `Removed Tools and Weekly Body`, `Health Apply Decisions`, `Package Scripts`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **Should `Agent Check UI and Fixes` be split into smaller, more focused modules?**
+  _Cohesion score 0.10077519379844961 - nodes in this community are weakly interconnected._

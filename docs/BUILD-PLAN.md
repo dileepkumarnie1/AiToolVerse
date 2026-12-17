@@ -70,8 +70,8 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D11 | Maker and collection publishing | H03 | deferred | Moderation and evidence policy first |
 | U11 | Optional community and install features | U09, H03 | deferred | D11 also required for publishing features |
 | H03 | Optional scope | - | deferred | Owner selects experiments after evidence from D10 |
-| U12 | One-line task cards on the homepage | U02 | review | Owner request 2026-12-13: write one short line per pick; built with Opus 5.5 |
-| U13 | Agent Check links and heading order | - | pending | Replace the dead Cloudflare link; move the sign-in dialog after the page H1 |
+| U12 | One-line task cards on the homepage | U02 | shipped | Owner request 2026-12-13: write one short line per pick; built with Opus 5.5 |
+| U13 | Agent Check links and heading order | - | review | Replace the dead Cloudflare link; move the sign-in dialog after the page H1; built with Opus 5.5 |
 | D12 | OpenAPI and problem-JSON API errors | - | shipped | [#120](https://github.com/dileepkumarnie1/AiToolVerse/pull/120) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49242861122) |
 | H05 | Freshness policy for verified facts | - | shipped | Owner, 16 Dec 2026: 60 days. Older checks count as unknown (`FRESH_DAYS` in `src/lib/intent.ts`); the check date is always shown |
 | H04 | Worker on page routes | - | shipped | **A — Worker negotiation**, owner decision 2026-12-13 |
