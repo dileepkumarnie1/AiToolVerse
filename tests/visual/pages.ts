@@ -63,8 +63,17 @@ export const test = base.extend<{ problems: string[] }>({
       if (cloudflareNoise(msg.text()) || (SITE !== null && where.includes('/cdn-cgi/'))) return;
       problems.push(`Console error: ${msg.text()}`);
     });
+    // A file still loading when the page navigates away is cancelled by the browser (net::ERR_ABORTED). That is
+    // the navigation, not a broken file, so a request started before a later main-frame navigation is not a problem.
+    let navigations = 0;
+    const startedAt = new WeakMap<object, number>();
+    page.on('request', (req) => {
+      if (req.isNavigationRequest() && req.frame() === page.mainFrame()) navigations++;
+      else startedAt.set(req, navigations);
+    });
     page.on('requestfailed', (req) => {
-      if (isLocal(req.url()) && !req.url().includes('/cdn-cgi/')) problems.push(`Request failed: ${req.url()} (${req.failure()?.errorText})`);
+      const leftBehind = req.failure()?.errorText === 'net::ERR_ABORTED' && (startedAt.get(req) ?? navigations) < navigations;
+      if (isLocal(req.url()) && !req.url().includes('/cdn-cgi/') && !leftBehind) problems.push(`Request failed: ${req.url()} (${req.failure()?.errorText})`);
     });
     page.on('response', (res) => {
       const url = res.url();
