@@ -2,11 +2,12 @@
 // all read this list, so a utility is described once. The work itself is done by src/lib/toolbox/ (D15).
 import { pipelinesForCapability, toolsWithCapability } from './catalog';
 import { BASE64_MAX_BYTES } from './toolbox/imageFiles';
+import { MAX_DIFFERENCES, MAX_PATHS, MAX_ROWS } from './toolbox/data';
 import { formatBytes, LIMITS } from './toolbox/limits';
 import { WORDS_PER_MINUTE } from './toolbox/text';
 import type { Pipeline, Tool } from './types';
 
-export type ToolboxGroup = 'pdf' | 'image' | 'text';
+export type ToolboxGroup = 'pdf' | 'image' | 'data' | 'text';
 
 export interface ToolboxPage {
   slug: string;
@@ -32,9 +33,9 @@ export interface ToolboxPage {
   icon: string;
 }
 
-export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', text: 'Text and code' };
+export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', data: 'Data: CSV, JSON and YAML', text: 'Text and code' };
 /** The group as it reads inside a sentence: "More free PDF tools". */
-export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', text: 'text and code tools' };
+export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', data: 'data tools', text: 'text and code tools' };
 
 const pdfLimits = [
   `Up to ${formatBytes(LIMITS.pdf.maxFileBytes)} per file and ${LIMITS.pdf.maxPages.toLocaleString('en')} pages.`,
@@ -45,7 +46,19 @@ const imageLimits = [
   `Up to ${LIMITS.image.maxFiles} images at a time.`,
 ];
 
+const dataLimits = [
+  `Up to ${LIMITS.data.maxChars.toLocaleString('en')} characters and ${MAX_ROWS.toLocaleString('en')} rows.`,
+  'Text only: paste it or open a .csv, .json or .yaml file.',
+];
+
 const ICON = {
+  table: 'M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14',
+  csvJson: 'M4 5h7v14H4zM4 10h7M4 14.5h7M15 8l-2 4 2 4m4-8 2 4-2 4',
+  jsonCsv: 'M5 8l-2 4 2 4m4-8 2 4-2 4M14 5h7v14h-7zM14 10h7M14 14.5h7',
+  cleanCsv: 'M4 5h16v14H4zM4 10h16M4 14.5h9M15 15l2 2 4-4',
+  tree: 'M5 4v16M5 8h5M5 14h5M10 6h9v4h-9zM10 12h9v4h-9z',
+  diff: 'M8 4v10m-3-3 3 3 3-3M16 20V10m-3 3 3-3 3 3M4 20h6M14 4h6',
+  yaml: 'M4 5l3 5 3-5M7 10v4M13 5h7M13 9h5M13 13h7M4 19h16',
   merge: 'M6 3h7l4 4v6M6 3v18h6M13 3v4h4M15 17h6m-3-3 3 3-3 3',
   split: 'M6 3h7l4 4v14H6zM13 3v4h4M3 12h18',
   extract: 'M6 3h7l4 4v14H6zM13 3v4h4M9 12h5m-2-2 2 2-2 2',
@@ -352,7 +365,7 @@ export const TOOLBOX_PAGES: ToolboxPage[] = [
   },
   {
     slug: 'json-formatter',
-    group: 'text',
+    group: 'data',
     name: 'JSON formatter',
     heading: 'Format and check JSON',
     title: 'JSON formatter and validator, free',
@@ -363,6 +376,93 @@ export const TOOLBOX_PAGES: ToolboxPage[] = [
     related: ['code-assistant', 'developer-api'],
     relatedLine: 'AI coding assistants can explain, transform or write code for the data.',
     icon: ICON.json,
+  },
+  {
+    slug: 'csv-to-json',
+    group: 'data',
+    name: 'CSV to JSON',
+    heading: 'Convert CSV to JSON',
+    title: 'CSV to JSON converter, free',
+    description: 'Turn a CSV or spreadsheet export into JSON. Finds the separator, keeps quoted cells whole and can turn plain numbers into numbers. Free, and nothing is uploaded.',
+    intro: 'Turn CSV into JSON. The separator is found for you, and quoted cells stay whole.',
+    steps: ['Paste CSV or open a file.', 'Say whether the first row names the columns.', 'Convert, then copy or download the JSON.'],
+    limits: [...dataLimits, 'Cells stay text unless you ask for numbers. Long numbers such as phone or card numbers always stay text.'],
+    related: ['data-analysis', 'code-assistant'],
+    relatedLine: 'AI data tools can clean, join and chart the data, or explain what it shows.',
+    icon: ICON.csvJson,
+  },
+  {
+    slug: 'json-to-csv',
+    group: 'data',
+    name: 'JSON to CSV',
+    heading: 'Convert JSON to CSV',
+    title: 'JSON to CSV converter, free',
+    description: 'Turn a JSON list into a CSV that opens in Excel or Google Sheets. Cells that start like a formula are made safe. Free, and nothing is uploaded.',
+    intro: 'Turn a JSON list of objects into CSV for a spreadsheet. Nested values are kept as JSON text.',
+    steps: ['Paste JSON or open a file.', 'Pick the separator.', 'Convert, then copy or download the CSV.'],
+    limits: [...dataLimits, 'Text that starts with = + - or @ gets a \' in front, so a spreadsheet shows it and never runs it as a formula. You can turn this off.'],
+    related: ['data-analysis', 'code-assistant'],
+    relatedLine: 'AI data tools can sort, sum and chart the data, or explain what it shows.',
+    icon: ICON.jsonCsv,
+  },
+  {
+    slug: 'csv-cleaner',
+    group: 'data',
+    name: 'CSV cleaner',
+    heading: 'Clean a CSV file',
+    title: 'CSV cleaner: remove duplicates and empty rows, free',
+    description: 'Remove repeated and empty rows and stray spaces from a CSV file. The header row is kept. Free, and your data stays in your browser.',
+    intro: 'Remove repeated rows, empty rows and stray spaces. The header row stays first.',
+    steps: ['Paste CSV or open a file.', 'Choose what to remove.', 'Clean, then copy or download the result.'],
+    limits: dataLimits,
+    related: ['data-analysis', 'code-assistant'],
+    relatedLine: 'AI data tools can also fix spelling, split columns and find odd values.',
+    icon: ICON.cleanCsv,
+  },
+  {
+    slug: 'json-validator',
+    group: 'data',
+    name: 'JSON validator',
+    heading: 'Validate JSON and list every path',
+    title: 'JSON validator with paths, free',
+    description: 'Check JSON and see the line, column and path of any mistake, or list every path and value type in it. Free, and nothing is uploaded.',
+    intro: 'Check JSON, see exactly where a mistake is, and list every path such as $.users[0].name.',
+    steps: ['Paste JSON or open a file.', 'Check it.', 'Read the mistake, or search the list of paths.'],
+    limits: [`Up to ${LIMITS.data.maxChars.toLocaleString('en')} characters and ${LIMITS.json.maxDepth} levels deep.`, `The first ${MAX_PATHS.toLocaleString('en')} paths are listed.`],
+    related: ['code-assistant', 'developer-api'],
+    relatedLine: 'AI coding assistants can write code that reads these paths, or a schema that checks them.',
+    icon: ICON.tree,
+  },
+  {
+    slug: 'json-diff',
+    group: 'data',
+    name: 'JSON diff',
+    heading: 'Compare two JSON files',
+    title: 'JSON diff: compare two JSON documents, free',
+    description: 'See what was added, removed or changed between two JSON documents, path by path. Key order is ignored. Free, and nothing is uploaded.',
+    intro: 'Compare two JSON documents. Each difference shows its path and both values; key order is ignored.',
+    steps: ['Paste or open the first JSON.', 'Paste or open the second.', 'Compare and read the list.'],
+    limits: [`Up to ${LIMITS.data.maxChars.toLocaleString('en')} characters each.`, `The first ${MAX_DIFFERENCES.toLocaleString('en')} differences are listed. 1 and 1.0 count as the same.`],
+    related: ['code-assistant', 'developer-api'],
+    relatedLine: 'AI coding assistants can explain a change or write a migration for it.',
+    icon: ICON.diff,
+  },
+  {
+    slug: 'yaml-to-json',
+    group: 'data',
+    name: 'YAML to JSON',
+    heading: 'Convert YAML to JSON and back',
+    title: 'YAML to JSON converter (and JSON to YAML), free',
+    description: 'Convert YAML config files to JSON, or JSON to YAML. Errors show the line and column. Free, and your files stay in your browser.',
+    intro: 'Convert YAML to JSON, or JSON to YAML. Only plain data is read: custom tags never run as code.',
+    steps: ['Pick the direction.', 'Paste text or open a file.', 'Convert, then copy or download.'],
+    limits: [
+      `Up to ${LIMITS.data.maxChars.toLocaleString('en')} characters, one YAML document at a time.`,
+      'Comments are dropped. Very long numbers may round, so quote them in the YAML to keep them exact.',
+    ],
+    related: ['code-assistant', 'developer-api'],
+    relatedLine: 'AI coding assistants can explain a config file or write one for you.',
+    icon: ICON.yaml,
   },
 ];
 
@@ -394,11 +494,18 @@ const HUB_TEXT: Record<ToolboxGroup, Omit<ToolboxHub, 'group'>> = {
     intro: 'Compress, convert, crop and turn images, remove hidden photo data and make favicons. Every tool runs in your browser.',
     related: 'photo-editing',
   },
+  data: {
+    heading: 'Free data tools: CSV, JSON and YAML',
+    title: 'Free CSV, JSON and YAML tools: convert, clean, validate, compare',
+    description: 'Convert CSV to JSON and back, clean CSV files, validate and compare JSON, and turn YAML into JSON. Free, no sign-in. Your data never leaves your device.',
+    intro: 'Convert, clean, check and compare CSV, JSON and YAML. Every tool runs in your browser.',
+    related: 'data-analysis',
+  },
   text: {
     heading: 'Free text and code tools',
     title: 'Free text and code tools that run in your browser',
-    description: 'Make QR codes, count words and format JSON. Free, no sign-in. Your text never leaves your device.',
-    intro: 'QR codes, word counts and JSON. Every tool runs in your browser.',
+    description: 'Make QR codes and count words. Free, no sign-in. Your text never leaves your device.',
+    intro: 'QR codes and word counts. Every tool runs in your browser.',
     related: 'writing',
   },
 };

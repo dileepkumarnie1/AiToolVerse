@@ -12,6 +12,8 @@ import Base64Tool from '../../components/toolbox/Base64Tool';
 import QrTool from '../../components/toolbox/QrTool';
 import WordCount from '../../components/toolbox/WordCount';
 import JsonTool from '../../components/toolbox/JsonTool';
+import DataTool from '../../components/toolbox/DataTool';
+import YamlTool from '../../components/toolbox/YamlTool';
 import { capabilityById } from '../../lib/catalog';
 import { GROUP_LABEL, GROUP_PHRASE, hubFor, PRIVACY_LINE, relatedPipelines, relatedTools, TOOLBOX_PAGES, type ToolboxPage } from '../../lib/toolboxPages';
 
@@ -38,6 +40,7 @@ const pdfMode = {
 const hub = hubFor(page.group);
 const imageMode = { 'compress-image': 'compress', 'resize-image': 'resize' } as const;
 const editMode = { 'convert-image': 'convert', 'crop-image': 'crop', 'rotate-image': 'rotate' } as const;
+const dataModes = ['csv-to-json', 'json-to-csv', 'csv-cleaner', 'json-validator', 'json-diff'] as const;
 const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
 ---
 
@@ -91,6 +94,8 @@ const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
       {page.slug === 'qr-code-generator' && <QrTool client:load />}
       {page.slug === 'word-counter' && <WordCount client:load />}
       {page.slug === 'json-formatter' && <JsonTool client:load />}
+      {(dataModes as readonly string[]).includes(page.slug) && <DataTool client:load mode={page.slug as (typeof dataModes)[number]} />}
+      {page.slug === 'yaml-to-json' && <YamlTool client:load />}
     </div>
 
     <div class="tb-facts mt-10">

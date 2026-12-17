@@ -28,6 +28,8 @@ export const PAGES = [
   { name: 'toolbox-image-hub', path: '/toolbox/image/' },
   { name: 'toolbox-crop-image', path: '/toolbox/crop-image/' },
   { name: 'toolbox-json', path: '/toolbox/json-formatter/' },
+  { name: 'toolbox-data-hub', path: '/toolbox/data/' },
+  { name: 'toolbox-csv-to-json', path: '/toolbox/csv-to-json/' },
   { name: 'not-found', path: '/no-such-page/', status: 404 },
 ] as const;
 

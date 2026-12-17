@@ -215,3 +215,20 @@ test('toolbox: crop an image and turn one into Base64', async ({ page, problems 
   await expect(page.getByText('data:image/png;base64,iVBORw0KGgo').first()).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+test('toolbox: CSV to JSON, a JSON mistake with its path, and YAML', async ({ page, problems }) => {
+  await openSettled(page, '/toolbox/csv-to-json/');
+  await page.getByLabel('CSV', { exact: true }).fill('name;city\nAnn;"Paris, FR"');
+  await page.getByRole('button', { name: 'Convert to JSON' }).click();
+  await expect(page.getByText('split by semicolons')).toBeVisible();
+  await expect(page.getByText('"city": "Paris, FR"')).toBeVisible();
+  await openSettled(page, '/toolbox/json-validator/');
+  await page.getByLabel('JSON', { exact: true }).fill('{"users":[{"name":}]}');
+  await page.getByRole('button', { name: 'Check JSON' }).click();
+  await expect(page.getByText('(at $.users[0].name)')).toBeVisible();
+  await openSettled(page, '/toolbox/yaml-to-json/');
+  await page.getByLabel('YAML', { exact: true }).fill('name: Ann\ntags: [a, b]');
+  await page.getByRole('button', { name: 'Convert to JSON' }).click();
+  await expect(page.getByText('"name": "Ann"')).toBeVisible();
+  expect(problems).toEqual([]);
+});

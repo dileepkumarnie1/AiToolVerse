@@ -11,6 +11,7 @@ export const LIMITS = {
   image: { maxFileBytes: 30 * MB, maxFiles: 20, maxPixels: 50_000_000, maxSide: 16_384 },
   text: { maxChars: 2_000_000 },
   json: { maxChars: 10_000_000, maxDepth: 500 },
+  data: { maxChars: 10_000_000 },
   qr: { maxChars: 1000 },
 } as const;
 
