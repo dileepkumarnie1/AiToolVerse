@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import CompareTray from '../components/CompareTray';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { THEME_COLORS, THEME_SCRIPT } from '../lib/theme.mjs';
@@ -75,8 +76,10 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
       <slot />
     </main>
     <Footer />
+    {!Astro.url.pathname.startsWith('/compare/custom/') && <CompareTray client:only="react" />}
     <script>
       import '../scripts/ui.ts';
+      import '../scripts/cards.ts';
       import { registerAgentTools } from '../scripts/webmcp.ts';
       registerAgentTools();
       // The water background is drawn once, after the page has loaded and the browser is idle.

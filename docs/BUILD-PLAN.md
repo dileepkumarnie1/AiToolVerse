@@ -52,7 +52,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D03 | Intent search and URL state | D01 | shipped | #130 · pure helpers and 45 query tests (`npm run test:search`); wiring into pages is U03 |
 | D04 | Shortlist and history state | - | shipped | #131 · pure list rules and one shared store (`npm run test:shortlist`, 19 tests); sign-in/out hooks in `userData.ts`; wiring is U03/U04 |
 | U03 | Search, filters and discovery | U02, D02, D03, D04 | shipped | Connect shared search; built with Opus 5.5 |
-| U04 | Tool cards and comparison tray | U03, D04 | pending | Add selection actions |
+| U04 | Tool cards and comparison tray | U03, D04 | review | Add selection actions; built with Opus 5.5 |
 | U05 | Tool pages, sources and alternatives | U04, D02 | pending | Put decision facts first |
 | D05 | Comparison engine | D02 | shipped | Pure engine `src/lib/compare.ts` with `npm run test:compare` (28 tests, #163); popularity made a tie-breaker in `match.ts`. U06 renders it |
 | U06 | Comparison hub, pair and custom views | U05, D05 | pending | Render one decision experience |
@@ -79,7 +79,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D13 | Markdown negotiation and Markdown 404s | H04 | shipped | [#121](https://github.com/dileepkumarnie1/AiToolVerse/pull/121) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49252047221) |
 | D15 | Browser toolbox logic (files never leave the device) | - | shipped | #136: `src/lib/toolbox/`, 21 tests (`npm run test:toolbox`), checked offline in Chromium. U14 should load the PDF code (about 200 KB gzip) only on PDF pages |
 | U14 | Browser toolbox pages | D15, U02 | shipped | Owner backlog 2026-12-16; built with Opus 5.5 |
-| U15 | "Suggest a correction" on tool pages | U02 | review | Small; prefilled `/suggest/`, no new data store; built with Opus 5.5 |
+| U15 | "Suggest a correction" on tool pages | U02 | shipped | Small; prefilled `/suggest/`, no new data store; built with Opus 5.5 |
 | H06 | Search Console and Bing access | - | pending | Traffic report 2026-12-16: share Search Console data and register the site in Bing Webmaster Tools; decides order inside D16, U16, U17 and D18 |
 | D16 | Verified free-plan lists | D02 | pending | Data for "free" and "best free" lists per category, only from current verified offers |
 | U16 | Free and best-free list pages | U02, D16 | pending | Answer on top, table, check dates; reuse `/best/` before new routes |

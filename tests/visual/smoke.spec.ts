@@ -155,3 +155,34 @@ test('tool page: "Suggest a correction" opens the form for that tool', async ({ 
   await expect(page.getByText(/(wrong on the ChatGPT page|Sign in to suggest a correction)/)).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+// U04: Save and Compare sit beside the card's link; the tray carries picks across pages and never evicts one.
+test('cards: compare picks fill the tray, survive a reload and ask before replacing', async ({ page, problems }) => {
+  // Logos are not what this checks: answer them at once, so the reload never cuts one off mid-download.
+  await page.route('**/logos/**', (route) => route.fulfill({ status: 204 }));
+  await openSettled(page, '/tools/');
+  await fullCatalog(page);
+  const compare = page.locator('.tx-grid [data-compare-tool]');
+  expect(await page.locator('a button, a a, button a').count(), 'no control nested in a link').toBe(0);
+  const slugs: string[] = [];
+  for (let i = 0; i < 4; i += 1) {
+    await compare.nth(i).click();
+    await expect(compare.nth(i)).toHaveAttribute('aria-pressed', 'true');
+    slugs.push((await compare.nth(i).getAttribute('data-compare-tool'))!);
+  }
+  const tray = page.locator('aside.ctray');
+  await expect(tray.getByRole('link', { name: 'Compare 4' })).toHaveAttribute('href', `/compare/custom/?tools=${slugs.join(',')}`);
+  await page.reload();
+  await fullCatalog(page);
+  await expect(page.locator('aside.ctray .ctray-count')).toContainText('4 tools to compare');
+  await page.locator('.tx-grid [data-compare-tool]').nth(4).click();
+  await expect(page.locator('.ctray-replace')).toContainText('Compare holds four tools');
+  await page.getByRole('button', { name: 'Keep these four' }).click();
+  await expect(page.locator('.ctray-replace')).toHaveCount(0);
+  // On a phone the tray is collapsed: open it to reach Clear.
+  const toggle = page.locator('.ctray-toggle');
+  if (await toggle.isVisible()) await toggle.click();
+  await page.locator('.ctray-clear').click();
+  await expect(page.locator('aside.ctray')).toHaveCount(0);
+  expect(problems).toEqual([]);
+});

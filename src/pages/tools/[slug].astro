@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
 import ToolTile from '../../components/ToolTile';
 import SaveToolButton from '../../components/SaveToolButton';
+import { CompareToggle } from '../../components/ToolActions';
 import ShareLink from '../../components/ShareLink.astro';
 import { alternativesFor, capabilityById, categoryById, categoryOf, comparisonsWith, hasAlternativesPage, pipelinesUsingTool, pipelinesForCapability, tools } from '../../lib/catalog';
 import { PRICING_LABEL, SKILL_LABEL, longDate, shortName } from '../../lib/labels';
@@ -97,6 +98,7 @@ const title = pickTitle(
       <div class="flex shrink-0 flex-wrap gap-2">
         <ShareLink />
         <SaveToolButton client:visible slug={tool.slug} />
+        <CompareToggle slug={tool.slug} name={tool.name} size="page" />
         <a href={tool.url} target="_blank" rel="noopener noreferrer nofollow" class="btn-primary">Visit {host} ↗</a>
       </div>
     </header>
