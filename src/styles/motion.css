@@ -3109,3 +3109,26 @@ body:has(dialog[open]) .card-status {
     overflow-wrap: anywhere;
   }
 }
+
+/* U19: free browser tools that match a search on /tools/, kept apart from the AI tools. */
+.tx-browser {
+  margin-top: 1rem;
+  padding-block: 0.85rem;
+  border-block: 1px solid var(--rule);
+}
+.tx-browser-list {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.tx-browser-link {
+  display: grid;
+  min-height: 2.75rem;
+  align-content: center;
+  font-size: 0.875rem;
+}
+.tx-browser-link:hover span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

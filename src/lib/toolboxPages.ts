@@ -1,5 +1,6 @@
 // The browser toolbox pages (U14): one entry per utility. Pages, their Markdown versions and /llms.txt
 // all read this list, so a utility is described once. The work itself is done by src/lib/toolbox/ (D15).
+import type { BrowserTool } from './browserTools';
 import { pipelinesForCapability, toolsWithCapability } from './catalog';
 import { BASE64_MAX_BYTES } from './toolbox/imageFiles';
 import { MAX_DIFFERENCES, MAX_PATHS, MAX_ROWS } from './toolbox/data';
@@ -726,6 +727,9 @@ export const TOOLBOX_PAGES: ToolboxPage[] = [
 ];
 
 export const toolboxPageBySlug = new Map(TOOLBOX_PAGES.map((p) => [p.slug, p]));
+
+/** The toolbox as search sees it (U19): its own "Browser tools" group in the search box and on /tools/. */
+export const BROWSER_TOOLS: BrowserTool[] = TOOLBOX_PAGES.map((p) => ({ slug: p.slug, name: p.name, group: GROUP_LABEL[p.group], intro: p.intro, words: p.heading }));
 
 /** A group gets its own page, /toolbox/<group>/, once it has this many tools (U19). */
 export const HUB_MIN = 4;

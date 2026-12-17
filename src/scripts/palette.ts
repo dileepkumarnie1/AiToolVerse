@@ -8,6 +8,7 @@
 import { createIndex, rank, type Candidate, type Doc } from '../lib/search';
 import { createNameIndex, MAX_QUERY, parseQuery, type IntentContext, type NamedPick } from '../lib/intent';
 import { shortlist } from '../lib/shortlistStore';
+import { matchBrowserTools, type BrowserTool } from '../lib/browserTools';
 import type { ToolFacets } from '../lib/types';
 
 // Row layouts match src/pages/data/search.json.ts.
@@ -16,12 +17,14 @@ import type { ToolFacets } from '../lib/types';
 type ToolRow = [slug: string, name: string, tagline: string, capability: string, pricing: string, logo: 0 | 1, popularity: number, capabilities: number[], facets?: ToolFacets];
 type PipelineRow = [slug: string, title: string, outcome: string];
 type CompareRow = [slug: string, a: string, b: string];
+type BrowserRow = [slug: string, name: string, group: string, intro: string, heading: string];
 interface SearchIndex {
   capabilities: [id: string, keywords: string[]][];
   tools: ToolRow[];
   pipelines: PipelineRow[];
   comparisons: CompareRow[];
   alternatives?: string[];
+  toolbox?: BrowserRow[];
 }
 
 interface Entry {
@@ -47,7 +50,8 @@ const SUGGESTED: Entry[] = [
   { group: 'Try a search', href: '/compare/chatgpt-vs-claude/', title: 'ChatGPT vs Claude', detail: 'A comparison' },
   { group: 'Try a search', href: '/alternatives/chatgpt/', title: 'Alternatives to ChatGPT', detail: 'Similar tools' },
 ];
-const LIMITS: Record<string, number> = { 'Best match': 1, Tools: 7, Compare: 3, Pipelines: 3 };
+// Browser tools (the toolbox) are their own group, never ranked among the AI tools (U19).
+const LIMITS: Record<string, number> = { 'Best match': 1, Tools: 7, 'Browser tools': 3, Compare: 3, Pipelines: 3 };
 const ORDER = Object.keys(LIMITS);
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
@@ -130,6 +134,7 @@ const load = () =>
         comparisons: new Set(index.comparisons.map((row) => row[0])),
         alternatives: new Set(index.alternatives ?? []),
       };
+      const browserTools: BrowserTool[] = (index.toolbox ?? []).map(([slug, name, group, intro, words]) => ({ slug, name, group, intro, words }));
       const mini = createIndex(docs);
       popular = [...index.tools].sort((a, b) => b[6] - a[6]).slice(0, 4).map((row) => ({ ...toolEntry(row), group: 'Popular tools' }));
       search = (query) => {
@@ -139,7 +144,10 @@ const load = () =>
           .map((id) => byId.get(id)!)
           .filter((entry) => entry.href !== best?.href)
           .filter((entry) => (taken[entry.group] = (taken[entry.group] ?? 0) + 1) <= LIMITS[entry.group]);
-        return [...(best ? [best] : []), ...found].sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
+        const browser = matchBrowserTools(query, browserTools, LIMITS['Browser tools']).map(
+          (t): Entry => ({ group: 'Browser tools', href: `/toolbox/${t.slug}/`, title: t.name, detail: `Browser tool · ${t.group}` }),
+        );
+        return [...(best ? [best] : []), ...found, ...browser].sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
       };
     })
     .catch((err) => {

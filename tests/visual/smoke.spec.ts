@@ -335,3 +335,20 @@ test('compare: short answer first, differences only, and the hub search', async 
   await expect(page.locator('[data-cmp-none]')).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+test('search: browser tools show in their own group, apart from AI tools', async ({ page, problems }, info) => {
+  await openSettled(page, '/tools/?q=merge+pdf');
+  const block = page.locator('.tx-browser');
+  await expect(block).toBeVisible();
+  await expect(block.getByRole('link', { name: /Merge PDF/ })).toHaveAttribute('href', '/toolbox/merge-pdf/');
+  await expect(page.locator('.tx-grid [href="/toolbox/merge-pdf/"]')).toHaveCount(0);
+  if (info.project.name !== 'mobile') {
+    await page.keyboard.press('Control+k');
+    const palette = page.locator('dialog.palette');
+    await expect(palette).toBeVisible();
+    await page.keyboard.type('compress image');
+    await expect(palette.locator('.palette-group', { hasText: 'Browser tools' })).toBeVisible();
+    await expect(palette.getByRole('option', { name: /Compress image.*Browser tool/ })).toHaveAttribute('href', '/toolbox/compress-image/');
+  }
+  expect(problems).toEqual([]);
+});

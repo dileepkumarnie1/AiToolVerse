@@ -8,6 +8,7 @@ import ToolTile from './ToolTile';
 import ToolActions from './ToolActions';
 import PriceLabel from './PriceLabel';
 import type { Category, Platform, ToolIndexEntry } from '../lib/types';
+import { matchBrowserTools, type BrowserTool } from '../lib/browserTools';
 
 /**
  * The Tools page (U03 over D03 and D04). Filters live in the address: the page reads it before writing it,
@@ -26,6 +27,8 @@ interface Props {
   initialCategory?: string;
   /** Size of the whole catalog. */
   total: number;
+  /** Free browser tools (the toolbox), shown in their own group when a search matches them (U19). */
+  browserTools?: BrowserTool[];
 }
 
 type Load = 'loading' | 'ready' | 'failed';
@@ -49,7 +52,7 @@ const urlFor = (f: Filters, view: View, opts: { categories: string[]; defaultCat
   return `${window.location.pathname}${text ? `?${text}` : ''}${window.location.hash}`;
 };
 
-export default function ToolExplorer({ initialTools, categories, capabilityLabels, capabilityKeywords, comparisons, alternatives, initialCategory = '', total }: Props) {
+export default function ToolExplorer({ initialTools, categories, capabilityLabels, capabilityKeywords, comparisons, alternatives, initialCategory = '', total, browserTools = [] }: Props) {
   const base = useMemo<Filters>(() => ({ ...DEFAULT_FILTERS, category: initialCategory }), [initialCategory]);
   const stateOpts = useMemo(() => ({ categories: categories.map((c) => c.id), defaultCategory: initialCategory || undefined }), [categories, initialCategory]);
   const [all, setAll] = useState<ToolIndexEntry[]>(initialTools);
@@ -171,6 +174,8 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
   });
   const filtered = hasFilters(filters, { defaultCategory: initialCategory });
   const searching = outcome.parsed.rest !== '';
+  // Cheap (a few dozen pages), so worked out on each render rather than memoised.
+  const browserMatches = matchBrowserTools(filters.q, browserTools);
   const nFilters = activeFilterCount(filters, initialCategory);
   const intent = outcome.parsed.intent;
 
@@ -393,6 +398,25 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
             ? 'Well known first uses the catalog’s own popularity score, not live usage numbers.'
             : 'Newest additions to the catalog first.'}
       </p>
+
+      {browserMatches.length > 0 && (
+        <section className="tx-browser" aria-labelledby="tx-browser-title">
+          <h3 id="tx-browser-title" className="text-sm font-semibold text-(--text-strong)">
+            Free browser tools
+          </h3>
+          <p className="text-xs muted">Not AI tools: they run in your browser and your files never leave your device.</p>
+          <ul className="tx-browser-list">
+            {browserMatches.map((t) => (
+              <li key={t.slug}>
+                <a href={`/toolbox/${t.slug}/`} className="tx-browser-link">
+                  <span className="font-semibold text-(--text-strong)">{t.name}</span>
+                  <span className="text-xs muted">Browser tool · {t.group}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {load === 'failed' && (
         <div className="tx-alert" role="alert">

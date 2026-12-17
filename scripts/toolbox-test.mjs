@@ -39,6 +39,7 @@ import { convertCase, dedupeLines, findReplace, searchPattern, sortLines, testRe
 import { cleanAiText, estimateTokens } from '../src/lib/toolbox/aiText.ts';
 import { base64ToBytes, decodeBase64, decodeJwt, decodeUrl, encodeBase64, encodeUrl, hashBytes, hashText, makeUuids, readTime, relativeTime } from '../src/lib/toolbox/dev.ts';
 import { diffAsText, textDiff } from '../src/lib/toolbox/textDiff.ts';
+import { matchBrowserTools } from '../src/lib/browserTools.ts';
 import { decodeEntities, markdownToHtml, safeHref } from '../src/lib/toolbox/markdown.ts';
 
 // --- Network guard: every browser way to send data out counts as a failure. ---
@@ -973,6 +974,40 @@ test('toolbox source and its page islands use no network API and load no remote 
       }
     }
   }
+});
+
+// --- U19: browser tools in search ---
+const BT = [
+  { slug: 'merge-pdf', name: 'Merge PDF', group: 'PDF', intro: 'Join PDFs into one file, in the order you choose.', words: 'Merge PDF files' },
+  { slug: 'compress-image', name: 'Compress image', group: 'Images', intro: 'Make JPEG, PNG and WebP images smaller.', words: 'Compress images' },
+  { slug: 'resize-image', name: 'Resize image', group: 'Images', intro: 'Make images fit a width or height.', words: 'Resize images' },
+  { slug: 'favicon', name: 'Favicon generator', group: 'Images', intro: 'Turn a logo into favicon.ico and app icons.', words: 'Make a favicon and app icons' },
+  { slug: 'json-formatter', name: 'JSON formatter', group: 'Data', intro: 'Check JSON for mistakes, then format it.', words: 'Format and check JSON' },
+  { slug: 'csv-to-json', name: 'CSV to JSON', group: 'Data', intro: 'Turn CSV into JSON.', words: 'Convert CSV to JSON' },
+  { slug: 'token-estimator', name: 'Token estimator', group: 'For AI text', intro: 'Estimate the tokens in a prompt.', words: 'Estimate tokens in a prompt' },
+];
+const names = (q) => matchBrowserTools(q, BT).map((t) => t.name);
+
+test('browser tools: a search finds the tool, in either word order', () => {
+  assert.deepEqual(names('merge pdf'), ['Merge PDF']);
+  assert.deepEqual(names('PDF merge'), ['Merge PDF']);
+  assert.deepEqual(names('comp'), ['Compress image']);
+});
+
+test('browser tools: everyday words reach the toolbox name', () => {
+  assert.deepEqual(names('combine pdfs'), ['Merge PDF']);
+  assert.deepEqual(names('resize photo'), ['Resize image']);
+  assert.deepEqual(names('token count'), ['Token estimator']);
+});
+
+test('browser tools: name matches come first, and at most three', () => {
+  assert.deepEqual(names('json'), ['JSON formatter', 'CSV to JSON']);
+  const many = Array.from({ length: 6 }, (_, i) => ({ ...BT[0], slug: `p${i}`, name: `PDF tool ${i}` }));
+  assert.equal(matchBrowserTools('pdf', many).length, 3);
+});
+
+test('browser tools: AI and filler searches bring up none', () => {
+  for (const q of ['free image generator', 'meeting notes', 'chatgpt', 'free tools', 'best ai tool', '', '   ']) assert.deepEqual(names(q), [], q);
 });
 
 for (const [name, fn] of tests) {
