@@ -7,10 +7,10 @@ import { formatBytes, LIMITS } from './toolbox/limits';
 import { WORDS_PER_MINUTE } from './toolbox/text';
 import { MAX_EDITS } from './toolbox/textDiff';
 import { MARKDOWN_MAX_CHARS } from './toolbox/markdown';
-import { MAX_PATTERN } from './toolbox/textTools';
+import { MAX_MATCHES, MAX_PATTERN } from './toolbox/textTools';
 import type { Pipeline, Tool } from './types';
 
-export type ToolboxGroup = 'pdf' | 'image' | 'data' | 'text';
+export type ToolboxGroup = 'pdf' | 'image' | 'data' | 'text' | 'developer';
 
 export interface ToolboxPage {
   slug: string;
@@ -36,9 +36,9 @@ export interface ToolboxPage {
   icon: string;
 }
 
-export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', data: 'Data: CSV, JSON and YAML', text: 'Text' };
+export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', data: 'Data: CSV, JSON and YAML', text: 'Text', developer: 'Developer' };
 /** The group as it reads inside a sentence: "More free PDF tools". */
-export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', data: 'data tools', text: 'text tools' };
+export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', data: 'data tools', text: 'text tools', developer: 'developer tools' };
 
 const pdfLimits = [
   `Up to ${formatBytes(LIMITS.pdf.maxFileBytes)} per file and ${LIMITS.pdf.maxPages.toLocaleString('en')} pages.`,
@@ -56,7 +56,16 @@ const dataLimits = [
 
 const textLimit = `Up to ${LIMITS.text.maxChars.toLocaleString('en')} characters.`;
 
+const devLimit = `Up to ${LIMITS.dev.maxChars.toLocaleString('en')} characters.`;
+
 const ICON = {
+  b64: 'M4 7h16v10H4zM8 10v4m0-4h1.5a1 1 0 0 1 0 2H8m4-2v4m3-4h2l-1.5 4',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  uuid: 'M4 8h4M4 12h7M4 16h4M13 8h7M15 12h5M13 16h7',
+  hash: 'M9 4 7 20M17 4l-2 16M4 9h16M3 15h16',
+  key: 'M14 10a4 4 0 1 0-3.8 3H12v2h2v2h3v-3.2A4 4 0 0 0 14 10zM15 9h.01',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  regex: 'M17 3v8m-3.5-6 7 4m0-4-7 4M5 17h3v3H5zM11 20l2-9',
   caseIcon: 'M3 18 7 6l4 12M4.5 14h5M14 18v-6.5a2.5 2.5 0 0 1 5 0V18m-5-3h5',
   dedupe: 'M4 6h10M4 10h10M4 14h6M4 18h6M16 13l5 5m0-5-5 5',
   sort: 'M4 6h9M4 12h6M4 18h3M17 4v16m0 0-3-3m3 3 3-3',
@@ -463,6 +472,104 @@ export const TOOLBOX_PAGES: ToolboxPage[] = [
     icon: ICON.markdown,
   },
   {
+    slug: 'base64-encode-decode',
+    group: 'developer',
+    name: 'Base64 encode and decode',
+    heading: 'Base64 encode and decode',
+    title: 'Base64 encoder and decoder, free',
+    description: 'Encode text to Base64 or decode Base64 to text, with UTF-8 and URL-safe Base64. Free, and nothing leaves your browser.',
+    intro: 'Encode text to Base64, or decode Base64 back to text. Emoji and accents work.',
+    steps: ['Pick encode or decode.', 'Paste the text.', 'Copy or download the result.'],
+    limits: [devLimit, 'Text is read as UTF-8. For an image, use Image to Base64.'],
+    related: ['code-assistant', 'developer-api'],
+    relatedLine: 'AI coding assistants can write the encoding step into your code.',
+    icon: ICON.b64,
+  },
+  {
+    slug: 'url-encode-decode',
+    group: 'developer',
+    name: 'URL encode and decode',
+    heading: 'URL encode and decode',
+    title: 'URL encoder and decoder (percent-encoding), free',
+    description: 'Percent-encode text for a URL or decode %20-style URLs back to text. One value or a whole address. Free, and nothing leaves your browser.',
+    intro: 'Percent-encode text for a URL, or decode an encoded URL back to text.',
+    steps: ['Pick encode or decode.', 'Paste the text or URL.', 'Copy the result.'],
+    limits: [devLimit],
+    related: ['code-assistant', 'developer-api'],
+    relatedLine: 'AI coding assistants can build and parse URLs in your code.',
+    icon: ICON.link,
+  },
+  {
+    slug: 'uuid-generator',
+    group: 'developer',
+    name: 'UUID generator',
+    heading: 'Generate UUIDs',
+    title: 'UUID generator: v4 and v7, free',
+    description: "Make random UUIDs (version 4) or time-ordered UUIDs (version 7), up to 1,000 at a time. Made with your browser's secure random numbers.",
+    intro: "Make version 4 or version 7 UUIDs with your browser's secure random numbers.",
+    steps: ['Choose how many and the version.', 'Make them.', 'Copy or download the list.'],
+    limits: [`Up to ${LIMITS.dev.maxUuids.toLocaleString('en')} at a time.`, 'Version 7 begins with the current time, so the IDs sort in the order they were made.'],
+    related: ['code-assistant', 'developer-api'],
+    relatedLine: 'AI coding assistants can add ID generation to your app.',
+    icon: ICON.uuid,
+  },
+  {
+    slug: 'hash-generator',
+    group: 'developer',
+    name: 'Hash generator',
+    heading: 'Make a SHA-256 hash',
+    title: 'Hash generator: SHA-256, SHA-512 and SHA-1 for text and files, free',
+    description: 'Make SHA-256, SHA-384, SHA-512 or SHA-1 hashes of text or a file, to check a download. Your file is never uploaded.',
+    intro: 'Make SHA-256 and other hashes of text or of a file, for example to check a download.',
+    steps: ['Paste text, or pick a file.', 'Choose the hashes.', 'Compare or copy the result.'],
+    limits: [devLimit, `Files up to ${formatBytes(LIMITS.dev.maxHashBytes)}.`, 'MD5 is not offered: browsers do not provide it, and it is no longer safe.'],
+    related: ['code-assistant', 'developer-api'],
+    relatedLine: 'AI coding assistants can add checksums to your build or upload code.',
+    icon: ICON.hash,
+  },
+  {
+    slug: 'jwt-decoder',
+    group: 'developer',
+    name: 'JWT decoder',
+    heading: 'Decode a JWT',
+    title: 'JWT decoder: read the header and payload, free',
+    description: 'Read the header and payload of a JSON Web Token, with its times in plain dates. It does not verify the signature. Nothing leaves your browser.',
+    intro: 'Read what a JSON Web Token says: its header, payload and times. The signature is not checked.',
+    steps: ['Paste the token.', 'Decode it.', 'Read the header, payload and dates.'],
+    limits: [devLimit, 'Decoding is not verifying: anyone can make a token that says anything. Your server must check the signature.', 'Encrypted tokens (JWE) cannot be read without their key.'],
+    related: ['code-assistant', 'developer-api'],
+    relatedLine: 'AI coding assistants can write the code that verifies tokens on your server.',
+    icon: ICON.key,
+  },
+  {
+    slug: 'timestamp-converter',
+    group: 'developer',
+    name: 'Unix timestamp converter',
+    heading: 'Convert a Unix timestamp',
+    title: 'Unix timestamp converter: epoch to date and back, free',
+    description: 'Turn a Unix timestamp (seconds or milliseconds) into a date in UTC and your own time zone, or a date into a timestamp. Free.',
+    intro: 'Turn a Unix timestamp into a date, or a date into a timestamp.',
+    steps: ['Type a timestamp or a date, or press Now.', 'Convert.', 'Read it in UTC and in your time.'],
+    limits: ['Numbers with 13 or more digits are read as milliseconds; shorter ones as seconds.', 'A date without a time zone is read as UTC.'],
+    related: ['code-assistant', 'developer-api'],
+    relatedLine: 'AI coding assistants can handle dates and time zones in your code.',
+    icon: ICON.clock,
+  },
+  {
+    slug: 'regex-tester',
+    group: 'developer',
+    name: 'Regex tester',
+    heading: 'Test a regular expression',
+    title: 'Regex tester: see every match and group, free',
+    description: 'Test a JavaScript regular expression and see every match and capture group. Slow patterns are stopped after 3 seconds. Free, and nothing is uploaded.',
+    intro: 'Test a JavaScript regular expression and see every match and group.',
+    steps: ['Type the pattern and pick flags.', 'Paste the test text.', 'Read the matches and groups.'],
+    limits: [textLimit, `The first ${MAX_MATCHES.toLocaleString('en')} matches are listed.`, 'A pattern that runs longer than 3 seconds is stopped, so the page never freezes.'],
+    related: ['code-assistant', 'developer-api'],
+    relatedLine: 'AI coding assistants can write and explain regular expressions for you.',
+    icon: ICON.regex,
+  },
+  {
     slug: 'json-formatter',
     group: 'data',
     name: 'JSON formatter',
@@ -599,6 +706,13 @@ const HUB_TEXT: Record<ToolboxGroup, Omit<ToolboxHub, 'group'>> = {
     description: 'Convert CSV to JSON and back, clean CSV files, validate and compare JSON, and turn YAML into JSON. Free, no sign-in. Your data never leaves your device.',
     intro: 'Convert, clean, check and compare CSV, JSON and YAML. Every tool runs in your browser.',
     related: 'data-analysis',
+  },
+  developer: {
+    heading: 'Free developer tools',
+    title: 'Free developer tools: Base64, URL encode, UUID, hash, JWT, regex',
+    description: 'Base64 and URL encoding, UUIDs, SHA-256 hashes, a JWT decoder, Unix time and a regex tester. Free, no sign-in. Nothing leaves your browser.',
+    intro: 'Encode, decode, hash, make IDs, read tokens and test patterns. Every tool runs in your browser.',
+    related: 'code-assistant',
   },
   text: {
     heading: 'Free text tools',

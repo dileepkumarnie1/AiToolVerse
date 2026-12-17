@@ -35,7 +35,8 @@ import {
 import { makeQr, qrPixels, qrSvg } from '../src/lib/toolbox/qr.ts';
 import { sniff } from '../src/lib/toolbox/sniff.ts';
 import { countText } from '../src/lib/toolbox/text.ts';
-import { convertCase, dedupeLines, findReplace, searchPattern, sortLines } from '../src/lib/toolbox/textTools.ts';
+import { convertCase, dedupeLines, findReplace, searchPattern, sortLines, testRegex } from '../src/lib/toolbox/textTools.ts';
+import { base64ToBytes, decodeBase64, decodeJwt, decodeUrl, encodeBase64, encodeUrl, hashBytes, hashText, makeUuids, readTime, relativeTime } from '../src/lib/toolbox/dev.ts';
 import { diffAsText, textDiff } from '../src/lib/toolbox/textDiff.ts';
 import { decodeEntities, markdownToHtml, safeHref } from '../src/lib/toolbox/markdown.ts';
 
@@ -847,6 +848,83 @@ test('Markdown to HTML escapes everything and keeps only safe links', () => {
   assert.equal(safeHref('#top'), '#top');
   assert.equal(decodeEntities('&amp; &#x41; &copy; &bogus;'), '& A © &bogus;');
   throwsCode(() => markdownToHtml('   '), 'empty');
+});
+
+// --- Developer tools (D22 batch 5) ---
+test('Base64 both ways, UTF-8 and URL-safe, with plain errors', () => {
+  assert.equal(encodeBase64('héllo 👋'), 'aMOpbGxvIPCfkYs=');
+  assert.equal(encodeBase64('héllo 👋', { urlSafe: true }), 'aMOpbGxvIPCfkYs');
+  assert.equal(decodeBase64('aMOpbGxvIPCfkYs=').text, 'héllo 👋');
+  assert.equal(decodeBase64('aMOp bGxv\nIPCfkYs').text, 'héllo 👋', 'spaces, line breaks and missing padding are fine');
+  assert.deepEqual([...base64ToBytes('-_8')], [0xfb, 0xff], 'URL-safe letters');
+  throwsCode(() => decodeBase64('abc$'), 'unreadable');
+  throwsCode(() => decodeBase64('/w=='), 'unsupported');
+  assert.deepEqual([...base64ToBytes('AAEC')], [0, 1, 2]);
+});
+
+test('URL encode and decode', () => {
+  assert.equal(encodeUrl('a b&c=d/é'), 'a%20b%26c%3Dd%2F%C3%A9');
+  assert.equal(encodeUrl('https://x.org/a b?q=1&r=é', 'full').replace('https://', ''), 'x.org/a%20b?q=1&r=%C3%A9');
+  assert.equal(decodeUrl('a%20b%26c'), 'a b&c');
+  assert.equal(decodeUrl('a+b', { plusAsSpace: true }), 'a b');
+  assert.match(throwsCode(() => decodeUrl('100%zz'), 'unreadable').message, /near "%zz"/);
+});
+
+test('UUIDs: v4 and v7 shapes, v7 sorts by time, counts capped', () => {
+  const [v4] = makeUuids(1, 'v4');
+  assert.match(v4, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+  const zero = (n) => new Uint8Array(n);
+  const [a] = makeUuids(1, 'v7', {}, 1766000000000, zero);
+  const [b] = makeUuids(1, 'v7', {}, 1766000000001, zero);
+  assert.match(a, /^019b2[0-9a-f]{3}-[0-9a-f]{4}-7000-8000-000000000000$/);
+  assert.ok(a < b, 'v7 sorts by creation time');
+  assert.equal(makeUuids(3, 'v4', { upper: true, noHyphens: true }).every((u) => /^[0-9A-F]{32}$/.test(u)), true);
+  throwsCode(() => makeUuids(0), 'bad-range');
+  throwsCode(() => makeUuids(1001), 'bad-range');
+});
+
+test('hashes match known values', async () => {
+  const r = await hashText('abc');
+  assert.equal(r.find((h) => h.name === 'SHA-256').hex, 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+  assert.equal(r.find((h) => h.name === 'SHA-1').hex, 'a9993e364706816aba3e25717850c26c9cd0d89d');
+  const empty = await hashBytes(new Uint8Array(0), ['SHA-256']);
+  assert.equal(empty[0].base64, '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=');
+});
+
+test('JWT decoder reads but never verifies, and flags expired tokens', () => {
+  const b64u = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const tok = `${b64u({ alg: 'HS256', typ: 'JWT' })}.${b64u({ sub: '42', name: 'Ann', iat: 1700000000, exp: 1700003600 })}.sig`;
+  const d = decodeJwt('Bearer ' + tok, 1766000000000);
+  assert.equal(d.algorithm, 'HS256');
+  assert.equal(JSON.parse(d.payload).name, 'Ann');
+  assert.deepEqual(d.times.map((t) => [t.claim, t.state]), [['iat', ''], ['exp', 'expired']]);
+  assert.equal(d.signed, true);
+  throwsCode(() => decodeJwt('a.b'), 'unreadable');
+  throwsCode(() => decodeJwt('a.b.c.d.e'), 'unsupported');
+  throwsCode(() => decodeJwt(`${b64u({ alg: 'none' })}.bm90IGpzb24.`), 'unreadable');
+});
+
+test('Unix time: seconds, milliseconds and dates', () => {
+  assert.deepEqual(readTime('1766000000'), { seconds: 1766000000, milliseconds: 1766000000000, iso: '2025-12-17T19:33:20.000Z', unit: 'seconds' });
+  assert.equal(readTime('1766000000123').unit, 'milliseconds');
+  assert.equal(readTime('2026-12-17T10:30:00Z').seconds, 1797503400);
+  assert.equal(readTime('2026-12-17').iso, '2026-12-17T00:00:00.000Z', 'a bare date is midnight UTC');
+  assert.equal(readTime('2026-12-17 10:30').iso, '2026-12-17T10:30:00.000Z', 'no zone means UTC');
+  assert.equal(readTime('2026-12-17T10:30:00+05:30').iso, '2026-12-17T05:00:00.000Z');
+  throwsCode(() => readTime('next tuesday'), 'unreadable');
+  throwsCode(() => readTime(''), 'empty');
+  assert.equal(relativeTime(0, 3 * 86_400_000), '3 days ago');
+  assert.equal(relativeTime(7_200_000, 0), 'in 2 hours');
+});
+
+test('regex tester lists matches and groups, capped', () => {
+  const r = testRegex('a1 b22 c333', '([a-z])(?<n>\\d+)', '');
+  assert.equal(r.total, 3);
+  assert.deepEqual(r.matches[1], { index: 3, text: 'b22', groups: ['b', '22'], named: { n: '22' } });
+  assert.equal(testRegex('A a', 'a', 'i').total, 2);
+  assert.equal(testRegex('x'.repeat(1500), 'x', '').matches.length, 1000);
+  throwsCode(() => testRegex('a', 'a', 'gg'), 'bad-pattern');
+  throwsCode(() => testRegex('a', '(', ''), 'bad-pattern');
 });
 
 // --- Nothing leaves the device ---
