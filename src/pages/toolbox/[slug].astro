@@ -19,6 +19,8 @@ import TextDiffTool from '../../components/toolbox/TextDiffTool';
 import MarkdownTool from '../../components/toolbox/MarkdownTool';
 import DevTool from '../../components/toolbox/DevTool';
 import RegexTester from '../../components/toolbox/RegexTester';
+import AiTextTool from '../../components/toolbox/AiTextTool';
+import MarkdownPdf from '../../components/toolbox/MarkdownPdf';
 import { capabilityById } from '../../lib/catalog';
 import { GROUP_LABEL, GROUP_PHRASE, hubFor, PRIVACY_LINE, relatedPipelines, relatedTools, TOOLBOX_PAGES, type ToolboxPage } from '../../lib/toolboxPages';
 
@@ -108,6 +110,8 @@ const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
       {page.slug === 'markdown-to-html' && <MarkdownTool client:load />}
       {(devModes as readonly string[]).includes(page.slug) && <DevTool client:load mode={page.slug as (typeof devModes)[number]} />}
       {page.slug === 'regex-tester' && <RegexTester client:load />}
+      {(page.slug === 'token-estimator' || page.slug === 'clean-ai-text') && <AiTextTool client:load mode={page.slug} />}
+      {page.slug === 'markdown-to-pdf' && <MarkdownPdf client:load />}
     </div>
 
     <div class="tb-facts mt-10">

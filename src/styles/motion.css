@@ -2788,3 +2788,35 @@ body:has(dialog[open]) .card-status {
 .tb-flag {
   color: var(--status-fail);
 }
+
+/* D22 batch 6: Markdown to PDF prints only the page, black on white. */
+.tb-print-root {
+  display: none;
+}
+@media print {
+  body.is-printing-md > :not(.tb-print-root) {
+    display: none !important;
+  }
+  body.is-printing-md {
+    background: Canvas;
+    color-scheme: light;
+  }
+  body.is-printing-md .tb-print-root {
+    display: block;
+    color: CanvasText;
+  }
+  .tb-print-root .tb-md {
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    background: none;
+    color: CanvasText;
+    font-size: 11pt;
+  }
+  .tb-print-root .tb-md :is(h1, h2, h3, h4, h5, h6, a, blockquote) {
+    color: CanvasText;
+  }
+  .tb-print-root .tb-md :is(pre, tr, img, blockquote) {
+    break-inside: avoid;
+  }
+}

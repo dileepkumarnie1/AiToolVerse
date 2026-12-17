@@ -34,6 +34,7 @@ export const PAGES = [
   { name: 'toolbox-text-diff', path: '/toolbox/text-diff/' },
   { name: 'toolbox-developer-hub', path: '/toolbox/developer/' },
   { name: 'toolbox-jwt-decoder', path: '/toolbox/jwt-decoder/' },
+  { name: 'toolbox-clean-ai-text', path: '/toolbox/clean-ai-text/' },
   { name: 'not-found', path: '/no-such-page/', status: 404 },
 ] as const;
 
@@ -74,15 +75,21 @@ export const test = base.extend<{ problems: string[] }>({
       problems.push(`Console error: ${msg.text()}`);
     });
     // A file still loading when the page navigates away is cancelled by the browser (net::ERR_ABORTED). That is
-    // the navigation, not a broken file, so a request started before a later main-frame navigation is not a problem.
-    let navigations = 0;
-    const startedAt = new WeakMap<object, number>();
+    // the navigation, not a broken file. A request belongs to the document that was showing when it started (counted
+    // by main-frame commits); if a navigation away from that document was asked for at any time, its aborted requests
+    // are left behind, even ones a lazy image started after the navigation began but before the new page replaced it.
+    let commits = 0;
+    const navigatedAway = new Set<number>();
+    const startedIn = new WeakMap<object, number>();
+    page.on('framenavigated', (frame) => {
+      if (frame === page.mainFrame()) commits++;
+    });
     page.on('request', (req) => {
-      if (req.isNavigationRequest() && req.frame() === page.mainFrame()) navigations++;
-      else startedAt.set(req, navigations);
+      if (req.isNavigationRequest() && req.frame() === page.mainFrame()) navigatedAway.add(commits);
+      else startedIn.set(req, commits);
     });
     page.on('requestfailed', (req) => {
-      const leftBehind = req.failure()?.errorText === 'net::ERR_ABORTED' && (startedAt.get(req) ?? navigations) < navigations;
+      const leftBehind = req.failure()?.errorText === 'net::ERR_ABORTED' && navigatedAway.has(startedIn.get(req) ?? -1);
       if (isLocal(req.url()) && !req.url().includes('/cdn-cgi/') && !leftBehind) problems.push(`Request failed: ${req.url()} (${req.failure()?.errorText})`);
     });
     page.on('response', (res) => {

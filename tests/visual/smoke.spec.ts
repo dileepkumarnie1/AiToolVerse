@@ -282,3 +282,29 @@ test('toolbox: hash, JWT, timestamp and regex tester', async ({ page, problems }
   await expect(page.getByText('2 matches.')).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+test('toolbox: token estimate, clean AI text, and Markdown to PDF prints only the page', async ({ page, problems }) => {
+  await openSettled(page, '/toolbox/token-estimator/');
+  await page.getByLabel('Prompt or text', { exact: true }).fill('The quick brown fox jumps over the lazy dog.');
+  await page.getByRole('button', { name: 'Estimate tokens' }).click();
+  await expect(page.getByText('About 11 to 12 tokens.')).toBeVisible();
+  await openSettled(page, '/toolbox/clean-ai-text/');
+  await page.getByLabel('Text from an AI chat', { exact: true }).fill('it\u2019s\u200B fine');
+  await page.getByRole('button', { name: 'Clean text' }).click();
+  await expect(page.getByText(/Fixed 1 invisible characters?, 1 curly quotes?/)).toBeVisible();
+  await page.addInitScript(() => {
+    window.print = () => {
+      (window as unknown as { printed: string }).printed = document.body.className;
+    };
+  });
+  await openSettled(page, '/toolbox/markdown-to-pdf/');
+  await page.getByLabel('Markdown', { exact: true }).fill('# Trip plan\n\n- one\n- two');
+  await page.getByRole('button', { name: 'Show the page' }).click();
+  await expect(page.getByRole('region', { name: 'Page preview' }).getByRole('heading', { name: 'Trip plan' })).toBeVisible();
+  await page.getByRole('button', { name: 'Save as PDF' }).click();
+  expect(await page.evaluate(() => (window as unknown as { printed: string }).printed)).toContain('is-printing-md');
+  await page.emulateMedia({ media: 'print' });
+  const shown = await page.evaluate(() => Array.from(document.body.children).filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.className));
+  expect(shown).toEqual(['tb-print-root']);
+  expect(problems).toEqual([]);
+});

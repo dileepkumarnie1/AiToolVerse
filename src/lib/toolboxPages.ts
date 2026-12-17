@@ -10,7 +10,7 @@ import { MARKDOWN_MAX_CHARS } from './toolbox/markdown';
 import { MAX_MATCHES, MAX_PATTERN } from './toolbox/textTools';
 import type { Pipeline, Tool } from './types';
 
-export type ToolboxGroup = 'pdf' | 'image' | 'data' | 'text' | 'developer';
+export type ToolboxGroup = 'pdf' | 'image' | 'data' | 'text' | 'developer' | 'ai';
 
 export interface ToolboxPage {
   slug: string;
@@ -36,9 +36,9 @@ export interface ToolboxPage {
   icon: string;
 }
 
-export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', data: 'Data: CSV, JSON and YAML', text: 'Text', developer: 'Developer' };
+export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', data: 'Data: CSV, JSON and YAML', text: 'Text', developer: 'Developer', ai: 'For AI text' };
 /** The group as it reads inside a sentence: "More free PDF tools". */
-export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', data: 'data tools', text: 'text tools', developer: 'developer tools' };
+export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', data: 'data tools', text: 'text tools', developer: 'developer tools', ai: 'tools for AI text' };
 
 const pdfLimits = [
   `Up to ${formatBytes(LIMITS.pdf.maxFileBytes)} per file and ${LIMITS.pdf.maxPages.toLocaleString('en')} pages.`,
@@ -59,6 +59,9 @@ const textLimit = `Up to ${LIMITS.text.maxChars.toLocaleString('en')} characters
 const devLimit = `Up to ${LIMITS.dev.maxChars.toLocaleString('en')} characters.`;
 
 const ICON = {
+  tokens: 'M4 6h5v5H4zM11 6h9M11 10h6M4 14h9M4 18h6M15 14h5v5h-5z',
+  sparkleClean: 'M12 3l1.6 3.9L17.5 8.5l-3.9 1.6L12 14l-1.6-3.9L6.5 8.5l3.9-1.6zM5 16l.8 1.7L7.5 18.5l-1.7.8L5 21l-.8-1.7-1.7-.8 1.7-.8zM15 17h6',
+  mdPdf: 'M6 3h8l4 4v14H6zM14 3v4h4M9 17v-5l1.5 2 1.5-2v5M15 12v5m0 0-1.5-1.5M15 17l1.5-1.5',
   b64: 'M4 7h16v10H4zM8 10v4m0-4h1.5a1 1 0 0 1 0 2H8m4-2v4m3-4h2l-1.5 4',
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
   uuid: 'M4 8h4M4 12h7M4 16h4M13 8h7M15 12h5M13 16h7',
@@ -570,6 +573,56 @@ export const TOOLBOX_PAGES: ToolboxPage[] = [
     icon: ICON.regex,
   },
   {
+    slug: 'token-estimator',
+    group: 'ai',
+    name: 'Token estimator',
+    heading: 'Estimate tokens in a prompt',
+    title: 'Token estimator for AI prompts, free',
+    description: 'Estimate how many tokens a prompt or document uses, and how much of a context window it fills. The method is shown. Free, and your text stays in your browser.',
+    intro: 'Estimate the tokens in a prompt or document, and see how much of a context window it fills.',
+    steps: ['Paste the prompt or text.', 'Estimate.', 'Read the range and the window sizes.'],
+    limits: [
+      textLimit,
+      'An estimate by two rules of thumb for English: about 4 characters, or 3/4 of a word, per token. Chinese, Japanese and Korean characters count about 1 each.',
+      "Each model counts its own way. Use the model's own tokenizer when the number must be exact.",
+    ],
+    related: ['prompt-tools', 'chat-assistant'],
+    relatedLine: 'AI prompt tools can shorten a prompt or split a long document for you.',
+    icon: ICON.tokens,
+  },
+  {
+    slug: 'clean-ai-text',
+    group: 'ai',
+    name: 'Clean AI text',
+    heading: 'Clean up text from an AI chat',
+    title: 'Clean AI text: remove invisible characters and fix quotes, free',
+    description: 'Remove invisible characters, odd spaces and curly quotes from text copied out of ChatGPT and other AI chats, and tidy the spacing. Free, and nothing is uploaded.',
+    intro: 'Remove hidden characters, odd spaces and curly quotes from AI text, and tidy the spacing. You choose each fix.',
+    steps: ['Paste the text.', 'Choose what to fix.', 'Copy or download the clean text.'],
+    limits: [textLimit, 'This only tidies characters and spacing. It does not rewrite the words, and it does not hide that AI wrote them.'],
+    related: ['writing', 'chat-assistant'],
+    relatedLine: 'AI writing tools can rewrite the text in your own voice.',
+    icon: ICON.sparkleClean,
+  },
+  {
+    slug: 'markdown-to-pdf',
+    group: 'ai',
+    name: 'Markdown to PDF',
+    heading: 'Save Markdown as a PDF',
+    title: 'Markdown to PDF: save an AI answer as a clean PDF, free',
+    description: "Turn Markdown from an AI chat into a clean, printable page and save it as a PDF with your browser's Save as PDF. Tables, lists and code work. Free.",
+    intro: "Turn Markdown, such as an AI answer, into a clean page and save it as a PDF with your browser's print window.",
+    steps: ['Paste the Markdown.', 'Show the page and check it.', 'Press Save as PDF and pick "Save as PDF" as the printer.'],
+    limits: [
+      `Up to ${MARKDOWN_MAX_CHARS.toLocaleString('en')} characters.`,
+      'Your browser makes the PDF, so every language and emoji uses the fonts on your device.',
+      'Images from the web are not loaded; their descriptions are printed instead.',
+    ],
+    related: ['pdf-documents', 'writing'],
+    relatedLine: 'AI document tools can turn the answer into a styled report or slide deck.',
+    icon: ICON.mdPdf,
+  },
+  {
     slug: 'json-formatter',
     group: 'data',
     name: 'JSON formatter',
@@ -713,6 +766,13 @@ const HUB_TEXT: Record<ToolboxGroup, Omit<ToolboxHub, 'group'>> = {
     description: 'Base64 and URL encoding, UUIDs, SHA-256 hashes, a JWT decoder, Unix time and a regex tester. Free, no sign-in. Nothing leaves your browser.',
     intro: 'Encode, decode, hash, make IDs, read tokens and test patterns. Every tool runs in your browser.',
     related: 'code-assistant',
+  },
+  ai: {
+    heading: 'Free tools for AI text',
+    title: 'Free tools for AI text: token estimate, clean text, Markdown to PDF',
+    description: 'Estimate prompt tokens, clean text copied from AI chats and save AI answers as PDFs. Free, no sign-in. Your text never leaves your device.',
+    intro: 'Estimate tokens, clean up AI text and save answers as PDFs. Every tool runs in your browser.',
+    related: 'prompt-tools',
   },
   text: {
     heading: 'Free text tools',
