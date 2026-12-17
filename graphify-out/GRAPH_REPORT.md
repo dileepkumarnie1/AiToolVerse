@@ -1,7 +1,7 @@
 # Graph Report - AiToolVerse  (2026-12-17)
 
 ## Corpus Check
-- 207 files · ~170,064 words
+- 207 files · ~170,198 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .rules 1, .jsonc 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f1ed14ed`
+- Built from commit: `4d39f7ff`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -137,10 +137,10 @@
 10. `shortName()` - 19 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `decode()` --calls--> `qrPixels()`  [EXTRACTED]
-  scripts/toolbox-test.mjs → src/lib/toolbox/qr.ts
 - `build()` --indirect_call--> `input()`  [INFERRED]
   src/scripts/palette.ts → scripts/feed-test.mjs
+- `decode()` --calls--> `qrPixels()`  [EXTRACTED]
+  scripts/toolbox-test.mjs → src/lib/toolbox/qr.ts
 - `TOOLS` --calls--> `facetsOf()`  [EXTRACTED]
   scripts/search-test.mjs → src/lib/offer.ts
 - `browser()` --calls--> `createShortlistStore()`  [EXTRACTED]
@@ -574,7 +574,7 @@ Nodes (9): blocks(), captchaWidgets(), docsHostOf(), htmlFacts(), named(), shown
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `notify-review.sh script` connect `Assessment` to `Weekly Workflow`, `Discover`, `Trends Workflow`, `Discovery PR Workflow`, `Health Workflow`, `Discover Workflow`, `Live Check`, `Health Decision`, `Auto Merge Workflow`?**
-  _High betweenness centrality (0.098) - this node is a cross-community bridge._
+  _High betweenness centrality (0.121) - this node is a cross-community bridge._
 - **Are the 2 inferred relationships involving `ToolExplorer()` (e.g. with `today()` and `removeConstraint()`) actually correct?**
   _`ToolExplorer()` has 2 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-9457`, `RFC-9457`, `RFC-9457` to the rest of the system?**
@@ -582,8 +582,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Auth and Header UI` be split into smaller, more focused modules?**
   _Cohesion score 0.08123904149620105 - nodes in this community are weakly interconnected._
 - **Why does `react` connect `Package` to `Auth and Header UI`, `Package`, `Agent Check UI and Fixes`, `Agent Check Worker`, `useAuthUser`, `Live Check`, `Save and Progress`, `Rss.Xml`, `Catalog Migration`, `OG Images`, `Package Scripts`, `limits.ts`, `PR Body Builder`, `SuggestForm.tsx`, `lib/types.ts`?**
-  _High betweenness centrality (0.069) - this node is a cross-community bridge._
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
 - **Should `Agent Check Worker` be split into smaller, more focused modules?**
   _Cohesion score 0.05387861084063616 - nodes in this community are weakly interconnected._
-- **Should `Agent Check UI and Fixes` be split into smaller, more focused modules?**
-  _Cohesion score 0.10077519379844961 - nodes in this community are weakly interconnected._
+- **Why does `jobs` connect `Discovery Decision Workflow` to `Assessment`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._

@@ -317,6 +317,12 @@ const build = () => {
       location.assign(href);
     }
   });
+  // A page change from the open search box skips the cross-fade: the box sits in the top layer, and the
+  // browser otherwise aborts the transition with an error mid-navigation.
+  window.addEventListener('pageswap', (event) => {
+    const transition = (event as Event & { viewTransition?: { skipTransition(): void } | null }).viewTransition;
+    if (dialog?.open && transition) transition.skipTransition();
+  });
   // A click on the dimmed area around the box closes the search.
   dialog.addEventListener('click', (event) => event.target === dialog && dialog?.close());
   document.body.append(dialog);
