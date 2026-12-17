@@ -10,6 +10,8 @@ import { isToolboxError } from '../src/lib/toolbox/errors.ts';
 import { canvasTransform, compressImage, clampQuality, cropBox, editImage, fitWithin, checkPixels, ICON_SIZES, makeIcons } from '../src/lib/toolbox/image.ts';
 import { BASE64_MAX_BYTES, packIco, stripImageMetadata, toDataUri, webManifest } from '../src/lib/toolbox/imageFiles.ts';
 import { checkJson, formatJson, minifyJson } from '../src/lib/toolbox/json.ts';
+import { cleanCsv, csvToJson, detectDelimiter, headerNames, jsonDiff, jsonPaths, jsonToCsv, parseCsv } from '../src/lib/toolbox/data.ts';
+import { jsonToYaml, yamlToJson } from '../src/lib/toolbox/yaml.ts';
 import { checkFiles, formatBytes, LIMITS } from '../src/lib/toolbox/limits.ts';
 import {
   addPageNumbers,
@@ -668,6 +670,96 @@ test('checkJson names the top-level kind', () => {
   assert.deepEqual(checkJson('-1.5e3'), { ok: true, kind: 'number' });
   assert.deepEqual(checkJson('false'), { ok: true, kind: 'boolean' });
   assert.deepEqual(checkJson('null'), { ok: true, kind: 'null' });
+});
+
+// --- Data (D22 batch 3) ---
+test('CSV: quotes, separators inside quotes, line breaks and either line ending', () => {
+  const { rows, delimiter } = parseCsv('name,note\r\n"Smith, Jo","said ""hi""\nthen left"\nAnn,\n');
+  assert.equal(delimiter, ',');
+  assert.deepEqual(rows, [['name', 'note'], ['Smith, Jo', 'said "hi"\nthen left'], ['Ann', '']]);
+  assert.equal(detectDelimiter('a;b;c\n1;2;3\n"x;y";2;3'), ';');
+  assert.equal(detectDelimiter('a\tb\n1\t2'), '\t');
+  assert.equal(detectDelimiter('just one column\nvalue'), ',');
+  assert.match(throwsCode(() => parseCsv('a,b\n"open,2\n'), 'unreadable').message, /line 2 is never closed/);
+  assert.match(throwsCode(() => parseCsv('a,b\nx"y,2'), 'unreadable').message, /Line 2: a quote in the middle/);
+  throwsCode(() => parseCsv('   '), 'empty');
+  assert.deepEqual(headerNames(['', 'name', 'name', ' ']), ['column 1', 'name', 'name 2', 'column 4']);
+});
+test('CSV to JSON: objects by header, text by default, plain numbers only when asked', () => {
+  const csv = 'id,zip,ok,price\n1,02134,true,9.50\n2,10001,false,12';
+  const asText = JSON.parse(csvToJson(csv).text);
+  assert.deepEqual(asText[0], { id: '1', zip: '02134', ok: 'true', price: '9.50' });
+  const typed = JSON.parse(csvToJson(csv, { detectTypes: true }).text);
+  assert.deepEqual(typed[0], { id: 1, zip: '02134', ok: true, price: 9.5 }, 'a leading zero stays text');
+  const r = csvToJson(csv, { header: false });
+  assert.equal(r.rows, 3);
+  assert.deepEqual(JSON.parse(r.text)[0], ['id', 'zip', 'ok', 'price']);
+  assert.deepEqual(JSON.parse(csvToJson('a,b\n1').text), [{ a: '1', b: '' }], 'short rows get empty cells');
+  assert.equal(csvToJson('a,b\n\n1,2\n\n').rows, 1, 'blank lines are skipped');
+});
+test('JSON to CSV: columns from every object, nested values as JSON, formulas made harmless', () => {
+  const json = '[{"name":"Ann","tags":["a","b"],"n":12345678901234567890},{"name":"=HYPERLINK(\\"x\\")","city":"Paris, FR","n":null}]';
+  const r = jsonToCsv(json);
+  assert.ok(r.text, r.message);
+  assert.equal(r.text, 'name,tags,n,city\r\nAnn,"[""a"",""b""]",12345678901234567890,\r\n"\'=HYPERLINK(""x"")",,,"Paris, FR"\r\n');
+  assert.deepEqual([r.rows, r.columns, r.protectedCells], [2, 4, 1]);
+  assert.equal(jsonToCsv('[{"n":-5,"s":"-5"}]').text, "n,s\r\n-5,'-5\r\n", 'a number is never changed; text that starts with - is');
+  assert.equal(jsonToCsv('[{"s":"=1+1"}]', { protectFormulas: false }).text, 's\r\n=1+1\r\n');
+  assert.equal(jsonToCsv('[[1,"a;b"],[2]]', { delimiter: ';' }).text, '1;"a;b"\r\n2\r\n');
+  assert.equal(jsonToCsv('{"a":1}').text, 'a\r\n1\r\n', 'one object is one row');
+  throwsCode(() => jsonToCsv('[]'), 'empty');
+  throwsCode(() => jsonToCsv('[{"a":1},[1]]'), 'unsupported');
+  assert.equal(jsonToCsv('[{"a":1,}]').ok, false);
+});
+test('CSV cleaner: trims, drops empty rows and repeated rows, keeps the header', () => {
+  const r = cleanCsv('name , city\n Ann , Paris\n\nann,paris\nAnn,Paris\nname,city\n,,\n');
+  assert.equal(r.text, 'name,city\r\nAnn,Paris\r\nann,paris\r\n');
+  assert.deepEqual([r.rows, r.trimmed, r.emptyRows, r.duplicates], [3, 4, 2, 2]);
+  assert.equal(cleanCsv('a\nX\nx\n', { ignoreCase: true }).rows, 2);
+  assert.equal(cleanCsv('a\na\n', { header: false }).rows, 1);
+  assert.equal(cleanCsv(' a \n', { trim: false }).text, '" a "\r\n', 'kept spaces are quoted so they survive');
+});
+test('JSON paths: every value with its path, and where a mistake is', () => {
+  const r = jsonPaths('{"users":[{"name":"Ann","first name":"A"}],"ok":true}');
+  assert.ok(r.ok);
+  assert.deepEqual(r.rows.map((x) => `${x.path} ${x.type} ${x.preview}`), [
+    '$ object 2 keys',
+    '$.users array 1 item',
+    '$.users[0] object 2 keys',
+    '$.users[0].name string "Ann"',
+    '$.users[0]["first name"] string "A"',
+    '$.ok boolean true',
+  ]);
+  const bad = jsonPaths('{"users":[{"name":"Ann"},{"name" "Bo"}]}');
+  assert.equal(bad.ok, false);
+  assert.equal(bad.path, '$.users[1].name');
+  assert.equal(checkJson('{"a":[1,2,}').path, '$.a[2]');
+});
+test('JSON diff: added, removed and changed by path; key order and 1 vs 1.0 do not count', () => {
+  const r = jsonDiff('{"a":1,"b":{"c":"x","d":[1,2,3]},"e":true}', '{"b":{"d":[1,5],"c":"x"},"a":1.0,"f":null,"e":"true"}');
+  assert.ok(r.ok);
+  assert.deepEqual(r.differences, [
+    { path: '$.b.d[1]', change: 'changed', before: '2', after: '5' },
+    { path: '$.b.d[2]', change: 'removed', before: '3' },
+    { path: '$.e', change: 'changed', before: 'true', after: '"true"' },
+    { path: '$.f', change: 'added', after: 'null' },
+  ]);
+  assert.deepEqual(jsonDiff('{"a":"\\u0041"}', '{"a":"A"}').differences, [], 'the same text, written two ways');
+  const bad = jsonDiff('{}', '{"a":}');
+  assert.equal(bad.ok, false);
+  assert.equal(bad.side, 'after');
+});
+test('YAML to JSON and back, safely', () => {
+  assert.deepEqual(JSON.parse(yamlToJson('name: Ann\ntags: [a, b]\nnested:\n  n: 3\n  on: yes\n# a comment\n').text), { name: 'Ann', tags: ['a', 'b'], nested: { n: 3, on: 'yes' } });
+  assert.match(throwsCode(() => yamlToJson('a: 1\na: 2\n'), 'unreadable').message, /Line 2/);
+  throwsCode(() => yamlToJson('a: 1\n---\nb: 2\n'), 'unsupported');
+  // Each alias doubles the size: the classic "billion laughs" stops at the alias limit.
+  const laughs = ['a: &a ["lol","lol"]', ...Array.from({ length: 12 }, (_, i) => `${String.fromCharCode(98 + i)}: &${String.fromCharCode(98 + i)} [${Array(10).fill('*' + String.fromCharCode(97 + i)).join(',')}]`)].join('\n');
+  throwsCode(() => yamlToJson(laughs), 'unsupported');
+  assert.equal(JSON.parse(yamlToJson('when: 2026-12-17\n').text).when, '2026-12-17', 'dates stay text');
+  assert.deepEqual(JSON.parse(yamlToJson('x: !!js/function "f"\n').text), { x: 'f' }, 'an unknown tag is plain text, never code');
+  assert.equal(jsonToYaml('{"name":"Ann","tags":["a"]}').text, 'name: Ann\ntags:\n  - a\n');
+  assert.equal(jsonToYaml('{"a":}').ok, false);
 });
 
 // --- Nothing leaves the device ---

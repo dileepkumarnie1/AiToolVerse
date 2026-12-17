@@ -2670,3 +2670,37 @@ body:has(dialog[open]) .card-status {
 @media (prefers-reduced-motion: reduce) {
   .tb-preview img { transition: none; }
 }
+
+/* D22 batch 3: data tools */
+.tb-table-wrap {
+  max-height: 32rem;
+  overflow: auto;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+}
+.tb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.tb-table th,
+.tb-table td {
+  padding: 0.45rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.tb-table th {
+  position: sticky;
+  top: 0;
+  background: var(--paper-2);
+  color: var(--text-strong);
+  font-weight: 600;
+}
+.tb-table tr.is-added td:nth-child(2) {
+  color: var(--ok, var(--text-strong));
+}
+.tb-table tr.is-removed td:nth-child(2) {
+  color: var(--warn, var(--text-strong));
+}

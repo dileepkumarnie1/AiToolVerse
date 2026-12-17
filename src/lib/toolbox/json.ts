@@ -8,7 +8,14 @@ import { LIMITS } from './limits.ts';
  * - numbers are copied exactly as typed (JSON.parse would round 12345678901234567890);
  * - key order and repeated keys are kept, and nothing is executed.
  */
-type Node = { k: 'raw'; s: string } | { k: 'arr'; items: Node[] } | { k: 'obj'; entries: [string, Node][] };
+export type JsonNode = { k: 'raw'; s: string } | { k: 'arr'; items: JsonNode[] } | { k: 'obj'; entries: [string, JsonNode][] };
+type Node = JsonNode;
+type Step = string | number;
+
+/** A path people can read and paste: $.users[2].name, $["first name"]. */
+export function pathText(steps: Step[]): string {
+  return '$' + steps.map((s) => (typeof s === 'number' ? `[${s}]` : /^[A-Za-z_$][\w$]*$/.test(s) ? `.${s}` : `[${JSON.stringify(s)}]`)).join('');
+}
 
 export interface JsonError {
   ok: false;
@@ -16,6 +23,8 @@ export interface JsonError {
   line: number;
   column: number;
   offset: number;
+  /** Where in the data the mistake is, for example $.users[2]. */
+  path?: string;
 }
 export interface JsonOk {
   ok: true;
@@ -27,19 +36,25 @@ export type JsonCheck = JsonOk | JsonError;
 class Fail {
   readonly offset: number;
   readonly message: string;
-  constructor(offset: number, message: string) {
+  readonly path: string;
+  constructor(offset: number, message: string, path: string) {
     this.offset = offset;
     this.message = message;
+    this.path = path;
   }
 }
 
+/** The text inside a JSON string literal, escapes resolved. Only ever called on literals the parser accepted. */
+export const stringValue = (literal: string): string => JSON.parse(literal) as string;
+
 function parse(src: string): Node {
   let i = 0;
+  const steps: Step[] = [];
   const ws = () => {
     while (i < src.length && (src[i] === ' ' || src[i] === '\t' || src[i] === '\n' || src[i] === '\r')) i++;
   };
   const fail = (msg: string, at = i): never => {
-    throw new Fail(at, msg);
+    throw new Fail(at, msg, pathText(steps));
   };
   const str = (): string => {
     const start = i++;
@@ -83,10 +98,12 @@ function parse(src: string): Node {
         if (src[i] === '}') fail('Remove the comma before }.', i);
         if (src[i] !== '"') fail(src[i] === "'" ? 'Keys need double quotes, not single quotes.' : 'Keys must be text in double quotes.');
         const key = str();
+        steps.push(stringValue(key));
         ws();
         if (src[i] !== ':') fail('Expected : after the key.');
         i++;
         entries.push([key, value(depth + 1)]);
+        steps.pop();
         ws();
         if (src[i] === ',') {
           i++;
@@ -110,7 +127,9 @@ function parse(src: string): Node {
       for (;;) {
         ws();
         if (src[i] === ']') fail('Remove the comma before ].', i);
+        steps.push(items.length);
         items.push(value(depth + 1));
+        steps.pop();
         ws();
         if (src[i] === ',') {
           i++;
@@ -164,11 +183,17 @@ function run(text: string): Node | JsonError {
   } catch (e) {
     if (!(e instanceof Fail)) throw e;
     const offset = Math.min(e.offset, src.length);
-    return { ok: false, message: e.message, offset, ...where(src, offset) };
+    return { ok: false, message: e.message, offset, ...where(src, offset), path: e.path };
   }
 }
 
 const isError = (r: Node | JsonError): r is JsonError => 'ok' in r;
+
+/** The parsed tree (numbers kept as typed), or the first mistake. For the data tools (D22). */
+export function parseJsonTree(text: string): { ok: true; tree: JsonNode } | JsonError {
+  const r = run(text);
+  return isError(r) ? r : { ok: true, tree: r };
+}
 
 export function checkJson(text: string): JsonCheck {
   const r = run(text);
