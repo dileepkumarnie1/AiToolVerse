@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { requestSignIn, signOutUser, startOneTap } from '../lib/auth';
 import { useAuthUser } from '../lib/userData';
-import SignInDialog from './SignInDialog';
 
 const PersonIcon = () => (
   <svg aria-hidden="true" className="size-5 @xl:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
@@ -111,15 +110,10 @@ function AccountButton() {
 }
 
 /**
- * The sign-in dialog stays mounted whether or not someone is signed in: signing in changes the
- * button to the account menu mid-flow, and the dialog must survive that to finish (for example the
- * "check your inbox" step, or telling the assessment that sign-in succeeded).
+ * The header's sign-in button or account menu. The sign-in dialog is its own island, mounted once by
+ * Base.astro after <main> (U13): its closed <h2> must not come before the page's <h1> in the HTML, and it
+ * stays mounted while signing in changes this button to the account menu mid-flow.
  */
 export default function AuthButton() {
-  return (
-    <>
-      <AccountButton />
-      <SignInDialog />
-    </>
-  );
+  return <AccountButton />;
 }

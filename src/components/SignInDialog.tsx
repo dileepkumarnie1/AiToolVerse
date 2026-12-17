@@ -46,7 +46,7 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'email'>, { label: string; Ic
 
 const TITLES: Record<Mode, string> = { signin: 'Sign in', create: 'Create an account', reset: 'Reset your password', confirm: 'Check your inbox' };
 
-/** Sign-in options in a modal. Mounted once by the header; any island opens it with requestSignIn(). */
+/** Sign-in options in a modal. Mounted once by Base.astro after <main>; any island opens it with requestSignIn(). */
 export default function SignInDialog() {
   const ref = useRef<HTMLDialogElement>(null);
   const resolver = useRef<((ok: boolean) => void) | null>(null);

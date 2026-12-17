@@ -343,6 +343,8 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
         </div>
       )}
 
+      {/* U13: the tiles are h3s, so the results get an h2 (no skipped level after the page h1). */}
+      <h2 className="sr-only">Results</h2>
       <div className="tx-results-bar">
         <p className="text-sm muted" aria-live="polite">
           {summary}
