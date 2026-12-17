@@ -55,7 +55,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U04 | Tool cards and comparison tray | U03, D04 | shipped | Add selection actions; built with Opus 5.5 |
 | U05 | Tool pages, sources and alternatives | U04, D02 | shipped | Put decision facts first; built with Opus 5.5 |
 | D05 | Comparison engine | D02 | shipped | Pure engine `src/lib/compare.ts` with `npm run test:compare` (28 tests, #163); popularity made a tie-breaker in `match.ts`. U06 renders it |
-| U06 | Comparison hub, pair and custom views | U05, D05 | pending | Render one decision experience |
+| U06 | Comparison hub, pair and custom views | U05, D05 | review | Split as U06.1 allows. **U06a** (hub and curated pairs, shared `compareView.ts` wording and `CompareView.tsx` layout): review. **U06b** (custom builder on the same layer, priorities, reorder, Retry, share order): pending |
 | D06 | Cost, stack and workflow logic | D02 | shipped | `src/lib/costs.ts` (charges, currency totals, renewals, savings, stacks) and `src/lib/workflow.ts` (step ids, picks, free-only paths, share links); `npm run test:costs` (22 tests, #164). U07 renders it |
 | U07 | Interactive pipelines | U06, D06 | pending | Implement tool swaps |
 | D07 | Private collections and sync | D04, D06, H01 | pending | Start with local records |

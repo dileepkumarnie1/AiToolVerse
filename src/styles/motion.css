@@ -2820,3 +2820,292 @@ body:has(dialog[open]) .card-status {
     break-inside: avoid;
   }
 }
+
+/* ---------- U06: comparison pages (src/components/compare/CompareView.tsx) ---------- */
+.cmp-picker {
+  display: grid;
+  gap: 1rem;
+  align-items: end;
+}
+@media (min-width: 48rem) {
+  .cmp-picker {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.cmp-picker-own {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 1rem 0;
+  border-block: 1px solid var(--rule);
+}
+.cmp-kicker {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.cmp-verdict {
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--rule-strong);
+}
+.cmp-headline {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--text-strong);
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .cmp-headline {
+    font-size: 2rem;
+  }
+}
+.cmp-tradeoff {
+  margin-top: 0.6rem;
+  max-width: 48rem;
+  color: var(--text);
+}
+.cmp-choose {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 48rem) {
+  .cmp-choose {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cmp[data-count='3'] .cmp-choose {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .cmp[data-count='4'] .cmp-choose {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.cmp-pick {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem;
+}
+.cmp-pick > a:last-child {
+  margin-top: auto;
+  padding-top: 0;
+}
+.cmp-reasons {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+.cmp-note,
+.cmp-src {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.cmp-src {
+  width: fit-content;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cmp-src:hover {
+  color: var(--text-strong);
+}
+.cmp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.cmp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+.cmp-toggle input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent-ink);
+}
+.cmp-hidden-note,
+.cmp-empty {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.cmp:not([data-diff-only]) :is(.cmp-hidden-note, .cmp-empty) {
+  display: none;
+}
+.cmp[data-diff-only] .cmp-table tr:is([data-status='same'], [data-status='unknown']),
+.cmp[data-diff-only] .cmp-table[data-empty] {
+  display: none;
+}
+.cmp-table {
+  margin-top: 1rem;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+.cmp-table tbody tr {
+  border-top: 1px solid var(--rule);
+}
+.cmp-table tbody tr:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.cmp-table :is(th, td) {
+  padding: 0.85rem 0.75rem;
+  vertical-align: top;
+}
+.cmp-table tbody th {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.cmp-label {
+  display: block;
+}
+.cmp-status {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.cmp-status-different {
+  color: var(--accent-ink);
+}
+.cmp-text {
+  color: var(--text-strong);
+}
+.cmp-table td[data-unknown] .cmp-text {
+  color: var(--muted);
+}
+.cmp-best {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--status-pass);
+}
+.cmp-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.cmp-who {
+  display: none;
+}
+.cmp-jobs {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.875rem;
+}
+.cmp-jobs li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 48rem) {
+  .cmp-jobs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cmp-table {
+    table-layout: fixed;
+  }
+  .cmp-table thead th {
+    position: sticky;
+    top: 4rem;
+    z-index: 2;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .cmp-table thead td {
+    width: 11rem;
+  }
+}
+/* Phones: the criterion, then one labelled value per tool. No sideways scrolling, even with four tools. */
+@media (max-width: 47.99rem) {
+  .cmp-table,
+  .cmp-table :is(tbody, tr, th, td) {
+    display: block;
+  }
+  .cmp-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .cmp-table tbody tr {
+    padding-block: 0.6rem;
+  }
+  .cmp-table tbody th {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    padding: 0.25rem 0;
+  }
+  .cmp-status {
+    margin-top: 0;
+  }
+  .cmp-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.4rem 0;
+  }
+  .cmp-who {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    font-weight: 600;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .cmp-who > :first-child {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+@media print {
+  body:has(.cmp) :is(.site-header, footer, .bg-water, .js-only, .cmp-noprint, .ctray, [data-share]) {
+    display: none !important;
+  }
+  .cmp-table thead th {
+    position: static;
+  }
+  .cmp-table tr,
+  .cmp-pick {
+    break-inside: avoid;
+  }
+  .cmp-src::after {
+    content: ' (' attr(href) ')';
+    overflow-wrap: anywhere;
+  }
+}

@@ -7,7 +7,7 @@ import changesData from '../data/changes.json';
 import removedData from '../data/removed-tools.json';
 import { importDate, type FeedInput } from './feed';
 import { facetsOf } from './offer';
-import type { Capability, Category, Choice, Comparison, Pipeline, PipelineIndexEntry, Tool, ToolIndexEntry, TrendData, WeeklyIssue } from './types';
+import type { Capability, Category, Choice, Comparison, Pipeline, PipelineIndexEntry, Tool, ToolCompareEntry, ToolIndexEntry, TrendData, WeeklyIssue } from './types';
 
 const toolModules = import.meta.glob<Tool>('../data/tools/*.json', { eager: true, import: 'default' });
 
@@ -206,6 +206,20 @@ export const comparisonsWith = (tool: Tool) => comparisons.filter((c) => c.a ===
 export const rivalsFor = (tool: Tool) => [...new Set(rivalGroups.filter((g) => g.tools.includes(tool)).flatMap((g) => g.tools))].filter((t) => t !== tool);
 export const rivalGroupOf = (tool: Tool) => rivalGroups.find((g) => g.tools.includes(tool))?.label;
 export const hasAlternativesPage = (tool: Tool) => rivalsFor(tool).length >= 3;
+
+/** What the comparison engine needs for one tool. The curated pairs build it here; the custom builder loads the same object from /data/tool/<slug>.json. */
+export const compareEntry = (tool: Tool): ToolCompareEntry => ({
+  ...toIndexEntry(tool),
+  url: tool.url,
+  pros: tool.pros,
+  cons: tool.cons,
+  openSource: tool.openSource,
+  pipelines: pipelinesUsingTool(tool.slug).length,
+  trendPoints: trendOf(tool)?.points,
+  alternatives: hasAlternativesPage(tool),
+  ...(tool.offer ? { offer: tool.offer } : {}),
+  ...(tool.facts ? { facts: tool.facts } : {}),
+});
 export const toolsWithAlternatives = tools.filter(hasAlternativesPage);
 
 /* ---------- This week in AI ---------- */
