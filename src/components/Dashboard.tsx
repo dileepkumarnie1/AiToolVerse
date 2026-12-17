@@ -1,6 +1,7 @@
 import { requestSignIn } from '../lib/auth';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import taxonomy from '../data/taxonomy.json';
+import { CompareToggle } from './ToolActions';
 import ToolAvatar from './ToolAvatar';
 import SignInOptions from './SignInOptions';
 import ConfirmEmailNotice from './ConfirmEmailNotice';
@@ -38,13 +39,16 @@ type ToolLite = Pick<ToolIndexEntry, 'slug' | 'name' | 'logo' | 'capabilities'>;
 /** A small tile: logo and name, with what it is for underneath. The tool page has the details. */
 function ToolChip({ tool }: { tool: ToolLite }) {
   return (
-    <a href={`/tools/${tool.slug}/`} className="card card-hover group flex items-center gap-3 p-3">
+    <div className="card card-hover tool-tile group flex items-center gap-3 p-3">
       <ToolAvatar slug={tool.slug} name={tool.name} logo={tool.logo} />
-      <span className="min-w-0">
-        <span className="block truncate text-sm font-semibold text-(--text-strong) group-hover:underline">{shortName(tool.name)}</span>
+      <span className="min-w-0 flex-1">
+        <a href={`/tools/${tool.slug}/`} className="tile-link block truncate text-sm font-semibold text-(--text-strong) group-hover:underline">
+          {shortName(tool.name)}
+        </a>
         <span className="block truncate text-xs muted">{label(tool.capabilities[0])}</span>
       </span>
-    </a>
+      <CompareToggle slug={tool.slug} name={tool.name} />
+    </div>
   );
 }
 

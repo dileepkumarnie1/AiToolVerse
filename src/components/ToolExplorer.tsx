@@ -6,6 +6,7 @@ import { activeFilterCount, filterChips, matchReason, PLATFORM_LABEL, PRICING_FI
 import { PRICING_LABEL } from '../lib/labels';
 import ToolAvatar from './ToolAvatar';
 import ToolTile from './ToolTile';
+import ToolActions from './ToolActions';
 import type { Category, Platform, ToolIndexEntry } from '../lib/types';
 
 /**
@@ -413,15 +414,18 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
               {view === 'grid' ? (
                 <ToolTile tool={t} capabilityLabel={capabilityLabels[t.capabilities[0]]} reason={reasonFor(t) || undefined} />
               ) : (
-                <a href={`/tools/${t.slug}/`} className="tx-row group">
+                <div className="tx-row group">
                   <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} />
                   <span className="tx-row-main">
-                    <span className="tx-row-name group-hover:underline">{t.name}</span>
+                    <a href={`/tools/${t.slug}/`} className="tile-link tx-row-name group-hover:underline">
+                      {t.name}
+                    </a>
                     <span className="tx-row-tag">{t.tagline}</span>
                     {reasonFor(t) && <span className="tx-row-reason">{reasonFor(t)}</span>}
                   </span>
                   <span className="tx-row-meta">{PRICING_LABEL[t.pricing]}</span>
-                </a>
+                  <ToolActions slug={t.slug} name={t.name} />
+                </div>
               )}
             </div>
           ))}
