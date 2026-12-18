@@ -636,9 +636,9 @@
     "semantic_hash": "a89e59aa7a7f1d11a0368e07e088e99a"
   },
   "src/pages/index.astro": {
-    "mtime": 1797395222.5357132,
-    "seen": 1797398898.530914,
-    "ast_hash": "6628d23d247748d89cd915365363648b",
+    "mtime": 1797570172.176251,
+    "seen": 1797570340.651805,
+    "ast_hash": "5b431d9e6097a57218dbe8f7af2f6d50",
     "semantic_hash": ""
   },
   "src/pages/llms-full.txt.ts": {
@@ -900,15 +900,15 @@
     "semantic_hash": ""
   },
   "src/styles/home.css": {
-    "mtime": 1797484120.227278,
-    "seen": 1797484136.9226556,
-    "ast_hash": "8b39025cafad58e4a5e41de6f01712a3",
+    "mtime": 1797570172.1766613,
+    "seen": 1797570340.6518466,
+    "ast_hash": "1b62a71dafd7853a0e6691ab5c4b9d48",
     "semantic_hash": ""
   },
   "tests/visual/home.smoke.spec.ts": {
-    "mtime": 1797484120.227278,
-    "seen": 1797484136.9226575,
-    "ast_hash": "0716da1541811aadfd44bb955189aa97",
+    "mtime": 1797570235.3140056,
+    "seen": 1797570340.651849,
+    "ast_hash": "e6507a68bd3bb7f2cc9d657f04d5e048",
     "semantic_hash": ""
   },
   "tests/visual/shell.smoke.spec.ts": {

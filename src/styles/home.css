@@ -113,6 +113,151 @@
   font-size: 1.25rem;
 }
 
+/* U20: two of the site's own free features, under the search, as small raised keys with a shaded picture.
+   The search stays the main action. The key's depth follows the primary button (motion.css): a lit top edge,
+   a darker base it sits on, a little lift under the pointer and a press when clicked. */
+.hero-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.875rem;
+  margin: 1.5rem auto 0;
+  text-align: left;
+}
+.hero-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1.125rem 0.5rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 1.125rem;
+  background: var(--paper-2);
+  color: var(--text);
+  box-shadow:
+    inset 0 1px 0 var(--btn-sheen),
+    0 4px 0 0 var(--rule-strong),
+    0 12px 22px -12px var(--btn-glow);
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms ease-out,
+    border-color 150ms ease-out;
+}
+.hero-tile:hover {
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 1px 0 var(--btn-sheen),
+    0 5px 0 0 var(--accent-ink),
+    0 16px 26px -12px var(--btn-glow);
+}
+.hero-tile:active {
+  box-shadow:
+    inset 0 1px 0 var(--btn-sheen),
+    0 1px 0 0 var(--accent-ink),
+    0 4px 8px -6px var(--btn-glow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-tile:hover {
+    transform: translateY(-2px);
+  }
+  .hero-tile:active {
+    transform: translateY(3px);
+  }
+  .hero-tile:hover .hero-art {
+    transform: rotate(-4deg) scale(1.04);
+  }
+}
+.hero-art {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px var(--logo-shadow));
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-stop-hi {
+  stop-color: var(--logo-hi);
+}
+.hero-stop-lo {
+  stop-color: var(--logo-mid);
+}
+.hero-art-base {
+  fill: var(--logo-base);
+}
+.hero-art-face {
+  fill: var(--btn-ink);
+}
+.hero-art-line {
+  fill: none;
+  stroke: var(--btn-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.hero-art-eye {
+  fill: var(--logo-mid);
+}
+.hero-art-bar {
+  fill: var(--logo-hi);
+}
+.hero-art-ok {
+  fill: var(--status-pass);
+}
+.hero-art-tick {
+  fill: none;
+  stroke: var(--btn-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero-art-spark {
+  fill: var(--status-warn);
+}
+.hero-tile-text {
+  display: block;
+  min-width: 0;
+}
+.hero-tile-name {
+  display: block;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-strong);
+}
+.hero-tile-line {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+@media (width < 40rem) {
+  .hero-tiles {
+    flex-wrap: nowrap;
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+  }
+  .hero-tiles > li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .hero-tile {
+    gap: 0.5rem;
+    padding: 0.4rem 0.625rem 0.4rem 0.4rem;
+  }
+  .hero-art {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .hero-tile-name {
+    font-size: 0.875rem;
+  }
+  .hero-tile-line {
+    font-size: 0.75rem;
+  }
+}
+
+@media (width < 24rem) {
+  .hero-tile-line {
+    display: none;
+  }
+}
+
 /* Native radios keep task switching, arrow keys and all destinations usable without JS. */
 .home-tasks {
   position: relative;

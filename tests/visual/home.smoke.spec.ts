@@ -69,3 +69,21 @@ test('task cards: one line per card, no overlap at 200% text', async ({ page, pr
   expect(await check(false), '200% text').toEqual([]);
   expect(problems).toEqual([]);
 });
+
+// U20: two tiles under the search lead to Agent check and the free browser tools.
+test('home: hero tiles open Agent check and the browser tools', async ({ page, problems }) => {
+  await openSettled(page, '/');
+  const tiles = page.locator('.hero-tiles a');
+  await expect(tiles).toHaveCount(2);
+  await expect(tiles.nth(0)).toHaveAttribute('href', '/agent-ready/');
+  await expect(tiles.nth(1)).toHaveAttribute('href', '/toolbox/');
+  await expect(tiles.nth(0)).toContainText('Agent check');
+  await expect(tiles.nth(1)).toContainText('Browser tools');
+  // The search stays above the tiles.
+  const search = await page.locator('.hero-search').boundingBox();
+  const first = await tiles.nth(0).boundingBox();
+  expect(search!.y).toBeLessThan(first!.y);
+  await tiles.nth(1).click();
+  await expect(page).toHaveURL(/\/toolbox\/$/);
+  expect(problems).toEqual([]);
+});
