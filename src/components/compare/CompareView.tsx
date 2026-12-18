@@ -74,6 +74,8 @@ export default function CompareView({ view, tools, date, id = 'cmp', diffOnly, o
         <h2 id={`${id}-verdict`} className="cmp-kicker">Short answer</h2>
         <p className="cmp-headline">{view.headline}</p>
         {view.tradeoff && <p className="cmp-tradeoff">{view.tradeoff}</p>}
+        {view.more && <p className="cmp-more">{view.more}</p>}
+        {view.lastChecked && <p className="cmp-checked">Last checked {date(view.lastChecked)}</p>}
       </section>
 
       {view.hasVerdict && (

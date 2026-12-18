@@ -7,7 +7,7 @@ import { capabilities, categories, comparisons, tools, toIndexEntry, toolsWithAl
 const capabilityLabels = Object.fromEntries(capabilities.map((c) => [c.id, c.label]));
 ---
 
-<Base title="All AI tools" description={`Search and filter ${tools.length} AI tools by task, category, price and skill level.`}>
+<Base title={`AI tools list: search ${tools.length.toLocaleString('en')} tools by task and price`} description={`Search and filter ${tools.length} AI tools by task, category, price and skill level.`}>
   <section class="container-page pt-14">
     <h1 class="heading-lg">All AI tools</h1>
     <p class="mt-2 max-w-2xl muted">

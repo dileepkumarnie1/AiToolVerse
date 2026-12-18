@@ -3,9 +3,13 @@ import Base from '../../../layouts/Base.astro';
 import ToolTile from '../../../components/ToolTile';
 import PipelineTile from '../../../components/PipelineTile';
 import FreeTable from '../../../components/FreeTable.astro';
+import AnswerTable from '../../../components/AnswerTable.astro';
+import { bestAnswer } from '../../../lib/answer';
+import { priceView } from '../../../lib/priceView';
+import { today } from '../../../lib/offer';
 import { capabilities, categoryById, freeListFor, pipelinesForCapability, toolsWithCapability, toPipelineIndexEntry } from '../../../lib/catalog';
 import type { Capability } from '../../../lib/types';
-import { midSentence } from '../../../lib/labels';
+import { longDate, midSentence } from '../../../lib/labels';
 import { pickTitle } from '../../../lib/seo';
 
 export function getStaticPaths() {
@@ -21,6 +25,15 @@ const category = categoryById.get(capability.category);
 const year = new Date().getFullYear();
 const free = freeListFor(capability.id);
 const FREE_SHOWN = 5;
+const on = today();
+const checkedTools = list.filter((t) => priceView(t, on).verified);
+const answer = bestAnswer(midSentence(capability.label), {
+  names: list.map((t) => t.name),
+  checked: checkedTools.length,
+  free: checkedTools.filter((t) => ['free', 'free-plan'].includes(priceView(t, on).kind)).length,
+});
+const lastChecked = checkedTools.map((t) => t.offer!.checkedAt).sort().at(-1);
+const capLabel = (id: string) => capabilities.find((c) => c.id === id)?.label ?? id;
 ---
 
 <Base
@@ -48,7 +61,14 @@ const FREE_SHOWN = 5;
       {category && <> / <a href={`/categories/${category.id}/`} class="hover:text-ink-900 dark:hover:text-white">{category.label}</a></>}
     </nav>
     <h1 class="heading-lg mt-4">Best AI tools for {midSentence(capability.label)}</h1>
-    <p class="mt-2 max-w-2xl muted">{list.length} tools, ranked by popularity and fit for most people. <a href="/start/" class="font-semibold text-brand-700 hover:underline dark:text-brand-300">Get picks tailored to you</a></p>
+    <p class="answer mt-4">{answer}</p>
+    <p class="answer-checked">
+      {lastChecked ? `Prices last checked ${longDate(lastChecked)}.` : 'No prices checked yet.'}{' '}
+      <a href="/start/" class="font-semibold text-brand-700 hover:underline dark:text-brand-300">Get picks tailored to you</a>
+    </p>
+    <div class="mt-6 max-w-4xl">
+      <AnswerTable tools={list.slice(0, 5)} caption={`Top AI tools for ${midSentence(capability.label)}`} job={(t) => capLabel(t.capabilities[0])} />
+    </div>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-3">
       <div class="grid gap-4 sm:grid-cols-2 lg:col-span-2">

@@ -2868,6 +2868,19 @@ body:has(dialog[open]) .card-status {
   max-width: 48rem;
   color: var(--text);
 }
+/* U17: the rest of the short answer (checked facts) and the date of the newest check behind it. */
+.cmp-more {
+  margin-top: 0.5rem;
+  max-width: 48rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.cmp-checked,
+.answer-checked {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
 .cmp-choose {
   display: grid;
   gap: 1rem;
@@ -3618,4 +3631,12 @@ body:has(dialog[open]) .card-status {
     font-weight: 500;
     color: var(--muted);
   }
+}
+
+/* U17: the answer on top of best and alternatives pages, and its short table. */
+.answer {
+  max-width: 48rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
 }

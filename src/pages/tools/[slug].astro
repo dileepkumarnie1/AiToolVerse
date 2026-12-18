@@ -11,7 +11,7 @@ import { describePlan, today } from '../../lib/offer';
 import { priceView, structuredOffer } from '../../lib/priceView';
 import PriceLabel from '../../components/PriceLabel';
 import type { Tool } from '../../lib/types';
-import { pickDescription, pickTitle } from '../../lib/seo';
+import { pickDescription, toolTitle } from '../../lib/seo';
 import PipelineLink from '../../components/PipelineLink.astro';
 
 export function getStaticPaths() {
@@ -54,13 +54,7 @@ const description = pickDescription(
   `${tool.name}: ${tool.tagline} Pros, cons, pricing and alternatives.`,
   `${tool.name}: ${tool.tagline}`,
 );
-const title = pickTitle(
-  `${tool.name}: what it's for and how to use it`,
-  `${tool.name}: what it does and how to use it`,
-  `${tool.name}: guide, pricing and alternatives`,
-  `${tool.name} guide`,
-  tool.name,
-);
+const title = toolTitle(tool.name, primary.label);
 ---
 
 <Base

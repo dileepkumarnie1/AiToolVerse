@@ -9,6 +9,7 @@
 // - Same, different, partly checked and unchecked rows are told apart, so an unknown is never shown as a tie.
 import type { Cell, CompareModel, Evidence, Reason, Row, RowKey, RowStatus } from './compare.ts';
 import { formatPrice } from './offer.ts';
+import { fitAnswer, wordCount } from './answer.ts';
 import { ACCESS_LABEL, SKILL_LABEL, midSentence } from './labels.ts';
 import { PLATFORM_LABEL } from './searchView.ts';
 import type { Access, Platform, SkillLevel } from './types';
@@ -96,6 +97,10 @@ export interface CompareView {
   headline: string;
   /** The biggest trade-off, or why there is none to name. */
   tradeoff?: string;
+  /** U17: checked facts that bring headline, trade-off and this to 40 to 60 words. */
+  more?: string;
+  /** U17: the newest current check behind any value shown. */
+  lastChecked?: string;
   /** True when "Choose X if" can be shown: a full selection with at least one evidenced reason. */
   hasVerdict: boolean;
   rows: RowView[];
@@ -267,6 +272,27 @@ function headlineOf(model: CompareModel, rows: RowView[], w: Words): { headline:
   }
 }
 
+/** U17: checked facts after the headline, so the short answer reaches 40 to 60 words from evidence only. */
+function moreOf(model: CompareModel, rows: RowView[], w: Words, base: number, tradeoff: string): string {
+  if (!['differences', 'no-differences', 'insufficient-evidence'].includes(model.verdict)) return '';
+  const factLine = (key: RowKey) => {
+    const row = rows.find((r) => r.key === key);
+    if (!row || row.status === 'unknown' || tradeoff.includes(midSentence(row.label))) return '';
+    const known = row.cells.filter((c) => !c.unknown);
+    return known.length ? `${row.label}: ${known.map((c) => `${w.name(c.slug)}, ${c.text.charAt(0).toLowerCase()}${c.text.slice(1)}`).join('; ')}.` : '';
+  };
+  const differ = rows.filter((r) => r.status === 'different' || r.status === 'partial').length;
+  const same = rows.filter((r) => r.status === 'same').length;
+  const unknown = rows.filter((r) => r.status === 'unknown').length;
+  const extra = [
+    factLine('access'),
+    factLine('cost'),
+    `Of ${rows.length} facts in the table, ${differ} differ, ${same} match and ${unknown} ${unknown === 1 ? 'is' : 'are'} not checked yet.`,
+  ].filter(Boolean);
+  const filler = ['Each checked fact below links to its source and the date we checked it.', 'Not checked means we have not confirmed it, not that the tool lacks it.'];
+  return fitAnswer({ lead: [], extra, filler }, base);
+}
+
 /** The whole comparison in words, rows in display order. */
 export function compareView(model: CompareModel, w: Words): CompareView {
   const rank = (k: RowKey) => (ROW_ORDER.includes(k) ? ROW_ORDER.indexOf(k) : ROW_ORDER.length);
@@ -282,6 +308,12 @@ export function compareView(model: CompareModel, w: Words): CompareView {
       priority: r.priority,
     }));
   const { headline, tradeoff } = headlineOf(model, rows, w);
+  const more = moreOf(model, rows, w, wordCount(`${headline} ${tradeoff ?? ''}`), tradeoff ?? '');
+  const lastChecked = rows
+    .flatMap((r) => r.cells.map((c) => (c.source?.current ? c.source.checked : '')))
+    .filter(Boolean)
+    .sort()
+    .at(-1);
   const hasVerdict = model.verdict === 'differences';
   const shown = rows.filter((r) => r.status === 'different' || r.status === 'partial').length;
   const sameCount = rows.filter((r) => r.status === 'same').length;
@@ -295,6 +327,8 @@ export function compareView(model: CompareModel, w: Words): CompareView {
   return {
     headline,
     ...(tradeoff ? { tradeoff } : {}),
+    ...(more ? { more } : {}),
+    ...(lastChecked ? { lastChecked } : {}),
     hasVerdict,
     rows,
     sameCount,

@@ -1,0 +1,57 @@
+---
+import { longDate } from '../lib/labels';
+import type { Tool } from '../lib/types';
+import { priceView } from '../lib/priceView';
+import { today } from '../lib/offer';
+
+// U17: the short table under a page's answer (best and alternatives pages): tool, what it is listed for, its
+// price as the site words it everywhere, and when the price was checked, linked to the source. Reuses the U16
+// table styles, so it becomes labelled blocks on phones.
+interface Props {
+  tools: Tool[];
+  caption: string;
+  /** The second column: what each tool is listed for. */
+  job: (t: Tool) => string;
+}
+const { tools, caption, job } = Astro.props;
+const on = today();
+const rows = tools.map((t) => ({ t, price: priceView(t, on) }));
+---
+
+<table class="free-table">
+  <caption class="sr-only">{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Tool</th>
+      <th scope="col">Main job</th>
+      <th scope="col">Price</th>
+      <th scope="col">Checked</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map(({ t, price }) => (
+        <tr>
+          <th scope="row" data-label="Tool">
+            <a href={`/tools/${t.slug}/`} class="free-tool">
+              {t.logo && <img src={`/logos/${t.slug}.webp`} alt="" width="24" height="24" loading="lazy" decoding="async" />}
+              <span>{t.name}</span>
+            </a>
+          </th>
+          <td data-label="Main job">{job(t)}</td>
+          <td data-label="Price">{price.verified ? `${price.label}${price.from ? `, ${price.from}` : ''}` : `${price.label} (not checked)`}</td>
+          <td data-label="Checked">
+            {price.verified && t.offer ? (
+              <a href={t.offer.source} rel="noopener noreferrer nofollow" target="_blank" class="free-source">
+                {longDate(t.offer.checkedAt)}
+                <span class="sr-only"> (opens the maker's pricing page)</span>
+              </a>
+            ) : (
+              'Not checked'
+            )}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
