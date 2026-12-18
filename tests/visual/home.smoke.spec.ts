@@ -78,7 +78,7 @@ test('home: hero tiles open Agent check and the browser tools', async ({ page, p
   await expect(tiles.nth(0)).toHaveAttribute('href', '/agent-ready/');
   await expect(tiles.nth(1)).toHaveAttribute('href', '/toolbox/');
   await expect(tiles.nth(0)).toContainText('Agent check');
-  await expect(tiles.nth(1)).toContainText('Free browser tools');
+  await expect(tiles.nth(1)).toContainText('Browser tools');
   // The search stays above the tiles.
   const search = await page.locator('.hero-search').boundingBox();
   const first = await tiles.nth(0).boundingBox();
