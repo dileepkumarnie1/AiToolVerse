@@ -1,17 +1,17 @@
 # Graph Report - AiToolVerse  (2026-12-18)
 
 ## Corpus Check
-- 239 files · ~211,825 words
+- 239 files · ~212,223 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .rules 1, .jsonc 1)
 
 ## Summary
-- 2717 nodes · 5853 edges · 123 communities (114 shown, 9 thin omitted)
+- 2717 nodes · 5855 edges · 123 communities (114 shown, 9 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 77 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9595dc58`
+- Built from commit: `e0437162`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,15 +27,15 @@
 - Catalog Validation Scripts
 - Tool Pages
 - Trends Workflow
-- steps
+- Discovery PR Workflow
 - Tool Discovery Research
 - Health Workflow
 - OG Images
 - Search Palette
-- PipelineWorkflow.tsx
+- Agent Markdown and llms.txt
 - Discover Workflow
 - SEO and Share Links
-- steps
+- Health Decision Workflow
 - Plans and Matching
 - Package Scripts
 - Discovery Data Edits
@@ -54,7 +54,7 @@
 - Site Health Checks
 - Dashboard
 - CI Workflow
-- json.ts
+- WebMCP Tools
 - Save and Progress
 - Discover
 - Package
@@ -91,7 +91,7 @@
 - Package
 - Visual
 - Visual
-- toolbox-test.mjs
+- Package
 - Rss.Xml
 - costs-test.mjs
 - ref_node_fs
@@ -154,8 +154,8 @@
   scripts/agent-check-test.mjs → worker/errors.ts
 - `call()` --calls--> `fetch()`  [EXTRACTED]
   scripts/agent-check-test.mjs → worker/index.ts
-- `names()` --calls--> `matchBrowserTools()`  [EXTRACTED]
-  scripts/toolbox-test.mjs → src/lib/browserTools.ts
+- `decode()` --calls--> `qrPixels()`  [EXTRACTED]
+  scripts/toolbox-test.mjs → src/lib/toolbox/qr.ts
 
 ## Import Cycles
 - None detected.
@@ -206,7 +206,7 @@ Nodes (35): year, capabilities, categories, compareEntry(), comparisonBySlug, co
 Cohesion: 0.05
 Nodes (37): concurrency, cancel-in-progress, group, NOTIFY_EMAIL, SMTP_PASSWORD, SMTP_USERNAME, jobs, refresh (+29 more)
 
-### Community 11 - "steps"
+### Community 11 - "Discovery PR Workflow"
 Cohesion: 0.06
 Nodes (34): concurrency, cancel-in-progress, group, BRANCH, GH_REPO, GH_TOKEN, NOTIFY_EMAIL, NOTIFY_KIND (+26 more)
 
@@ -226,7 +226,7 @@ Nodes (11): Assessment(), finish(), multi(), toggle(), BUDGETS, SKILLS, StepId, 
 Cohesion: 0.22
 Nodes (19): PipelineProgress(), key(), reset(), toggle(), SaveToolButton(), markNudged(), NudgeKind, shouldNudge() (+11 more)
 
-### Community 16 - "PipelineWorkflow.tsx"
+### Community 16 - "Agent Markdown and llms.txt"
 Cohesion: 0.14
 Nodes (21): FlowTool, PipelineWorkflow(), shareUrl(), plural(), Props, Pipeline, decodeWorkflow(), DropReason (+13 more)
 
@@ -238,7 +238,7 @@ Nodes (43): concurrency, cancel-in-progress, group, runs-on, steps, timeout-minu
 Cohesion: 0.27
 Nodes (13): preview(), Inline(), run(), block(), decodeEntities(), ENTITY, esc(), inline() (+5 more)
 
-### Community 19 - "steps"
+### Community 19 - "Health Decision Workflow"
 Cohesion: 0.22
 Nodes (9): steps, id, if, name, run, uses, with, cache (+1 more)
 
@@ -314,7 +314,7 @@ Nodes (39): AI_AGENTS, BLOCKED_SUFFIXES, buildReport(), textFile(), CAPTCHA_MARK
 Cohesion: 0.11
 Nodes (17): runs-on, steps, jobs, build, name, on, pull_request, push (+9 more)
 
-### Community 38 - "json.ts"
+### Community 38 - "WebMCP Tools"
 Cohesion: 0.15
 Nodes (17): Indent, JsonTool(), check(), show(), KIND, checkJson(), formatJson(), isError() (+9 more)
 
@@ -462,7 +462,7 @@ Nodes (17): run(), ascii(), BASE64_MAX_BYTES, concat(), damaged(), ExifFacts, IC
 Cohesion: 0.40
 Nodes (5): on, pull_request, branches, paths-ignore, types
 
-### Community 75 - "toolbox-test.mjs"
+### Community 75 - "Package"
 Cohesion: 0.05
 Nodes (43): pdf-lib, BT, crc32(), exifApp1(), JPEG, makeJpeg(), makePng(), photo (+35 more)
 
@@ -626,14 +626,14 @@ Nodes (6): ACTIONABLE, NOTIFY_EMAIL, NOTIFY_KIND, SMTP_PASSWORD, SMTP_USERNAME, 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `notify-review.sh script` connect `Auto Merge Workflow` to `Weekly Workflow`, `Assessment`, `steps`, `Trends Workflow`, `Health Workflow`, `Discover Workflow`, `Live Check`, `Health Decision`, `health-pr.yml`?**
-  _High betweenness centrality (0.111) - this node is a cross-community bridge._
+- **Why does `react` connect `Rss.Xml` to `Auth and Header UI`, `Agent Check UI and Fixes`, `OG Images`, `Search Palette`, `Agent Markdown and llms.txt`, `Package Scripts`, `Category and Capability Pages`, `Package`, `WebMCP Tools`, `Save and Progress`, `Tool Explorer`, `Catalog Migration`, `PR Body Builder`, `Site`, `textTools.ts`, `SuggestForm.tsx`, `Base.astro`, `AiTextTool.tsx`, `limits.ts`, `CompareBuilder.tsx`?**
+  _High betweenness centrality (0.115) - this node is a cross-community bridge._
 - **What connects `RFC-9457`, `RFC-9457`, `RFC-9457` to the rest of the system?**
   _7 weakly-connected nodes found - possible missing edges._
 - **Should `Auth and Header UI` be split into smaller, more focused modules?**
   _Cohesion score 0.08106473079249849 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `Rss.Xml` to `Auth and Header UI`, `Agent Check UI and Fixes`, `OG Images`, `Search Palette`, `PipelineWorkflow.tsx`, `Package Scripts`, `Category and Capability Pages`, `Package`, `json.ts`, `Save and Progress`, `Tool Explorer`, `Catalog Migration`, `PR Body Builder`, `Site`, `textTools.ts`, `SuggestForm.tsx`, `Base.astro`, `AiTextTool.tsx`, `limits.ts`, `CompareBuilder.tsx`?**
-  _High betweenness centrality (0.094) - this node is a cross-community bridge._
+- **Why does `notify-review.sh script` connect `Auto Merge Workflow` to `Weekly Workflow`, `Assessment`, `Discovery PR Workflow`, `Trends Workflow`, `Health Workflow`, `Discover Workflow`, `Live Check`, `Health Decision`, `health-pr.yml`?**
+  _High betweenness centrality (0.071) - this node is a cross-community bridge._
 - **Should `Agent Check Worker` be split into smaller, more focused modules?**
   _Cohesion score 0.07832080200501253 - nodes in this community are weakly interconnected._
 - **Why does `jobs` connect `Visual` to `Visual`?**

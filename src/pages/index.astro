@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import HomeSky from '../components/HomeSky.astro';
 import TaskPicks from '../components/TaskPicks.astro';
 import '../styles/home.css';
+import { BROWSER_TOOLS } from '../lib/toolboxPages';
 import ToolAvatar from '../components/ToolAvatar';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { SKILL_LABEL, heatLevel, longDate, shortName } from '../lib/labels';
@@ -78,6 +79,32 @@ const arrowRight = 'm9 18 6-6-6-6';
           Compare tools
         </a>
       </p>
+      <ul class="hero-tiles" aria-label="Free from AIToolVerse">
+        <li>
+          <a href="/agent-ready/" class="hero-tile">
+            <span class="hero-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"></rect><path d="M12 8V5m-2.5 0h5M9.5 13.5h.01m4.99 0h.01M10 16.5h4"></path></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="hero-tile-name">Agent check</span>
+              <span class="hero-tile-line">Is your website ready for AI agents?</span>
+            </span>
+            <svg class="hero-tile-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href="/toolbox/" class="hero-tile">
+            <span class="hero-tile-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"></rect><path d="M8.5 8V6a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 6v2M3 13h18m-10 0v2h2v-2"></path></svg>
+            </span>
+            <span class="min-w-0">
+              <span class="hero-tile-name">Free browser tools</span>
+              <span class="hero-tile-line">{BROWSER_TOOLS.length} tools for PDFs, images and text. Nothing uploaded.</span>
+            </span>
+            <svg class="hero-tile-go" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
   <TaskPicks />
