@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import ToolboxCard from '../../../components/ToolboxCard.astro';
 import ToolTile from '../../../components/ToolTile';
 import { capabilityById, toolsWithCapability } from '../../../lib/catalog';
 import { GROUP_LABEL, PRIVACY_LINE, TOOLBOX_HUBS, TOOLBOX_PAGES, type ToolboxHub } from '../../../lib/toolboxPages';
@@ -49,19 +50,11 @@ const url = `https://aitoolverse.ai/toolbox/${hub.group}/`;
 
   <section class="container-page max-w-5xl pt-10">
     <h2 class="sr-only">{pages.length} tools</h2>
-    <ul class="tb-index">
+    <ul class="tb-index tb-keys">
       {
         pages.map((p) => (
           <li>
-            <a href={`/toolbox/${p.slug}/`} class="card card-hover tb-card group">
-              <span class="ar-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d={p.icon} />
-                </svg>
-              </span>
-              <span class="font-semibold text-(--text-strong) group-hover:underline">{p.name}</span>
-              <span class="mt-1 text-sm muted">{p.intro}</span>
-            </a>
+            <ToolboxCard page={p} />
           </li>
         ))
       }

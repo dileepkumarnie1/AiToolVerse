@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import ToolboxCard from '../../components/ToolboxCard.astro';
 import { GROUP_LABEL, hubFor, PRIVACY_LINE, TOOLBOX_PAGES, type ToolboxGroup } from '../../lib/toolboxPages';
 
 const groups = (Object.keys(GROUP_LABEL) as ToolboxGroup[]).map((g) => ({ id: g, label: GROUP_LABEL[g], hub: hubFor(g), pages: TOOLBOX_PAGES.filter((p) => p.group === g) }));
@@ -34,18 +35,10 @@ const groups = (Object.keys(GROUP_LABEL) as ToolboxGroup[]).map((g) => ({ id: g,
     groups.map((g) => (
       <section class="container-page max-w-5xl pt-12">
         <h2 class="tb-h2">{g.hub ? <a href={`/toolbox/${g.id}/`} class="hover:underline">{g.label}</a> : g.label}</h2>
-        <ul class="tb-index mt-5">
+        <ul class="tb-index tb-keys mt-5">
           {g.pages.map((p) => (
             <li>
-              <a href={`/toolbox/${p.slug}/`} class="card card-hover tb-card group">
-                <span class="ar-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d={p.icon} />
-                  </svg>
-                </span>
-                <span class="font-semibold text-(--text-strong) group-hover:underline">{p.name}</span>
-                <span class="mt-1 text-sm muted">{p.intro}</span>
-              </a>
+              <ToolboxCard page={p} />
             </li>
           ))}
         </ul>

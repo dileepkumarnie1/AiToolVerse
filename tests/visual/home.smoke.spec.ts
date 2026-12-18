@@ -79,10 +79,17 @@ test('home: hero tiles open Agent check and the browser tools', async ({ page, p
   await expect(tiles.nth(1)).toHaveAttribute('href', '/toolbox/');
   await expect(tiles.nth(0)).toContainText('Agent check');
   await expect(tiles.nth(1)).toContainText('Browser tools');
-  // The search stays above the tiles.
-  const search = await page.locator('.hero-search').boundingBox();
-  const first = await tiles.nth(0).boundingBox();
-  expect(search!.y).toBeLessThan(first!.y);
+  // The search stays the main action: the tiles sit beside it on wide screens and under it on narrow ones, never above.
+  const search = (await page.locator('.hero-search').boundingBox())!;
+  const first = (await tiles.nth(0).boundingBox())!;
+  const second = (await tiles.nth(1).boundingBox())!;
+  if (first.x >= search.x + search.width) {
+    expect(second.y).toBeGreaterThan(first.y); // one column beside the search
+    expect(first.y).toBeLessThan(search.y + search.height);
+    expect(second.y + second.height).toBeGreaterThan(search.y);
+  } else {
+    expect(search.y).toBeLessThan(first.y);
+  }
   await tiles.nth(1).click();
   await expect(page).toHaveURL(/\/toolbox\/$/);
   expect(problems).toEqual([]);
