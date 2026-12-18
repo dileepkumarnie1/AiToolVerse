@@ -57,7 +57,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D05 | Comparison engine | D02 | shipped | Pure engine `src/lib/compare.ts` with `npm run test:compare` (28 tests, #163); popularity made a tie-breaker in `match.ts`. U06 renders it |
 | U06 | Comparison hub, pair and custom views | U05, D05 | shipped | Split as U06.1 allows. **U06a** (hub and curated pairs, shared `compareView.ts` wording and `CompareView.tsx` layout): shipped #186. **U06b** (custom builder on the same layer, priorities, reorder, Retry, share order, print): shipped #188. Saved comparisons wait for D07 via U08 |
 | D06 | Cost, stack and workflow logic | D02 | shipped | `src/lib/costs.ts` (charges, currency totals, renewals, savings, stacks) and `src/lib/workflow.ts` (step ids, picks, free-only paths, share links); `npm run test:costs` (22 tests, #164). U07 renders it |
-| U07 | Interactive pipelines | U06, D06 | review | Swap per step, free-only, start cost, share choices (`PipelineWorkflow.tsx`, `workflowView.ts`); durable saves wait for U08 |
+| U07 | Interactive pipelines | U06, D06 | shipped | Swap per step, free-only, start cost, share choices (`PipelineWorkflow.tsx`, `workflowView.ts`); durable saves wait for U08 |
 | D07 | Private collections and sync | D04, D06, H01 | pending | Start with local records |
 | U08 | Dashboard, plans and personal stack | U07, D07 | pending | Connect private collections |
 | D08 | Editorial tests, updates and SEO data | D02 | active | Step 2 in review: `src/lib/feed.ts`, `/data/feed.json`, `/feed.xml`; step 1 template only (`scripts/lib/editorial.mjs`, `docs/editorial-tests.md`), the pilot needs a person to run real tools; step 3 waits for query data (Search Console or site search) |
@@ -93,7 +93,8 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D21 | In-browser AI calculators | H06 | deferred | Token counter and API cost calculator; demand is unproven, start only if H06 data shows it |
 | H08 | Earned mentions | - | pending | Owner: get AIToolVerse named on other sites' lists of AI directories and free tools; never paid |
 | D22 | Toolbox expansion, in batches | D15 | in progress | Batch 1 (PDF) shipped #179. Batch 2 (images) shipped #180. Batch 3 (data) shipped #181. Batch 4 (text) shipped #183. Batch 5 (developer) shipped #184. Batch 6 (AI text: token estimator with its method stated, clean AI text, Markdown to PDF through the browser's print window) in review, built with Opus 5.5; 61 toolbox tests. All six planned batches are then built; later batches need a new owner list. Owner backlog 2026-12-17 (after looking at nextool.ai/toolbox): about 40 more browser-only tools in batches of 6–8, highest search demand first; same no-upload rules as D15 |
-| U19 | Toolbox categories and pages | U14, D22 | review | `/toolbox/pdf/` hub shipped #179; `/toolbox/image/` hub shipped #180; `/toolbox/data/` hub shipped #181; `/toolbox/text/` hub shipped #183; `/toolbox/developer/` hub shipped #184. The three AI-text pages (batch 6) sit in their own group without a hub until it has 4 tools. Toolbox tools in search (the search box and `/tools/`) as their own "Browser tools" group, never ranked with AI tools: review. `/toolbox/<category>/` hubs once a category has 4+ tools; one page per D22 tool; built with the D22 batch it shows |
+| U19 | Toolbox categories and pages | U14, D22 | shipped | `/toolbox/pdf/` hub shipped #179; `/toolbox/image/` hub shipped #180; `/toolbox/data/` hub shipped #181; `/toolbox/text/` hub shipped #183; `/toolbox/developer/` hub shipped #184. The three AI-text pages (batch 6) sit in their own group without a hub until it has 4 tools. Toolbox tools in search (the search box and `/tools/`) as their own "Browser tools" group, never ranked with AI tools: review. `/toolbox/<category>/` hubs once a category has 4+ tools; one page per D22 tool; built with the D22 batch it shows |
+| U20 | Hero tiles for Agent check and browser tools | U13, U19 | pending | Two icon tiles in the home hero: Agent check and the free browser tools (owner backlog 2026-12-18) |
 
 ### Handoff that survives a token limit
 
@@ -570,6 +571,19 @@ Rules for every batch:
 - Add hubs and pages to `src/lib/toolboxPages.ts` (one description feeds pages, Markdown and `/llms.txt`), the sitemap and `tests/visual/pages.ts` (one hub, one new tool).
 
 **Check:** phone and desktop, dark and light, keyboard only, network blocked.
+
+### U20 — Hero tiles for Agent check and browser tools (owner backlog 2026-12-18)
+
+The owner wants two of the site's own features to be visible from the first screen, not only from the menu.
+
+1. Add two tiles to the home hero (`src/pages/index.astro`, under the search box and examples), each with its own icon, a short name and one line:
+   - **Agent check** (`/agent-ready/`): check whether a website is ready for AI agents.
+   - **Free browser tools** (`/toolbox/`): PDF, image, data, text and developer tools that run in your browser, with nothing uploaded.
+2. Each tile is one link, keyboard-reachable, with a visible focus ring and the same look in light and dark. Icons are inline SVG, `aria-hidden`; the link text names the destination. No new outside requests, no inline styles (CSP).
+3. Keep the hero calm: the search box stays the main action. The tiles sit side by side on desktop and stack or sit in one row on phones, without pushing the search below the first screen at 390×844 or scrolling sideways at 320 px.
+4. Respect `prefers-reduced-motion`; any hover motion is small and optional.
+
+**Check:** `/` on desktop and phone, light and dark; both tiles open the right page; Tab reaches them in order after the search; the Visual check lists only the home page screenshots as changed.
 
 ### H03 / D11 / U11 — Deferred experiments, not launch requirements
 
