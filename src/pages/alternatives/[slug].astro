@@ -3,8 +3,10 @@ import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
 import PriceLabel from '../../components/PriceLabel';
 import { CompareToggle } from '../../components/ToolActions';
+import AnswerTable from '../../components/AnswerTable.astro';
+import { alternativesAnswer } from '../../lib/answer';
 import { capabilityById, comparisonFor, rivalGroupOf, rivalsFor, toolsWithAlternatives } from '../../lib/catalog';
-import { SKILL_LABEL, longDate, shortName } from '../../lib/labels';
+import { SKILL_LABEL, longDate, midSentence, shortName } from '../../lib/labels';
 import { facetsOf, formatPrice, today } from '../../lib/offer';
 import { lowerStart, permanentlyFree, priceView } from '../../lib/priceView';
 import { PLATFORM_LABEL } from '../../lib/searchView';
@@ -17,7 +19,7 @@ export function getStaticPaths() {
 const { tool } = Astro.props as { tool: Tool };
 const name = shortName(tool.name);
 const rivals = rivalsFor(tool).slice(0, 10);
-const group = (rivalGroupOf(tool) ?? 'AI tools').toLowerCase();
+const group = midSentence(rivalGroupOf(tool) ?? 'AI tools');
 const on = today();
 const capLabel = (c: string) => capabilityById.get(c)?.label ?? c;
 const PER = { month: '/month', year: '/year' } as Record<string, string>;
@@ -42,6 +44,17 @@ const capOptions = [...new Set(rows.flatMap((r) => r.t.capabilities))]
   .slice(0, 8);
 const platformOptions = [...new Set(rows.flatMap((r) => r.platforms))] as Platform[];
 const toolPrice = priceView(tool, on);
+// U17: the answer on top, from the same checked facts as the rows below.
+const cheaper =
+  verifiedAny === 0
+    ? undefined
+    : lowerCount > 0
+      ? `${lowerCount} ${lowerCount === 1 ? 'starts' : 'start'} cheaper than ${name}, by checked prices.`
+      : toolPrice.verified
+        ? `None is proven cheaper than ${name} by checked prices.`
+        : `${name}'s own price is not checked, so none is called cheaper.`;
+const answer = alternativesAnswer(name, group, { names: rivals.map((t) => shortName(t.name)), checked: verifiedAny, free: verifiedFree, cheaper });
+const lastChecked = rows.filter((r) => r.v.verified).map((r) => r.t.offer!.checkedAt).sort().at(-1);
 ---
 
 <Base
@@ -68,19 +81,14 @@ const toolPrice = priceView(tool, on);
       <ToolAvatar slug={tool.slug} name={tool.name} logo={tool.logo} size="lg" />
       <div class="min-w-0">
         <h1 class="heading-lg">{name} alternatives</h1>
-        <p class="mt-2 max-w-2xl muted">
-          {rivals.length} other {group}, best-known first.
-          {verifiedAny === 0
-            ? ' None of their prices are checked yet, so we make no price claims here.'
-            : ` ${verifiedFree} ${verifiedFree === 1 ? 'has' : 'have'} a checked free plan.`}
-          {verifiedAny > 0 && (lowerCount > 0
-            ? ` ${lowerCount} ${lowerCount === 1 ? 'starts' : 'start'} cheaper than ${name}, by checked prices.`
-            : toolPrice.verified
-              ? ` None is proven cheaper than ${name} by checked prices.`
-              : ` ${name}'s own price is not checked, so none is called cheaper.`)}
-        </p>
+        <p class="answer mt-3">{answer}</p>
+        <p class="answer-checked">{lastChecked ? `Prices last checked ${longDate(lastChecked)}.` : 'No prices checked yet.'}</p>
       </div>
     </header>
+
+    <div class="mt-8 max-w-4xl">
+      <AnswerTable tools={rivals.slice(0, 5)} caption={`Top alternatives to ${name}`} job={(t) => capLabel(t.capabilities[0])} />
+    </div>
 
     <form class="alt-filters js-only mt-8" aria-label="Filter alternatives" data-alt-filters>
       <fieldset>

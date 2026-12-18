@@ -30,6 +30,7 @@ jobs:
       - run: npm run test:feed
       - run: npm run test:toolbox
       - run: npm run test:free
+      - run: npm run test:answer
       - run: npm run test:agent-check
       - run: npx astro check
       - run: npx astro build

@@ -83,7 +83,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | H06 | Search Console and Bing access | - | pending | Traffic report 2026-12-16: share Search Console data and register the site in Bing Webmaster Tools; decides order inside D16, U16, U17 and D18 |
 | D16 | Verified free-plan lists | D02 | review | Data for "free" and "best free" lists per category, only from current verified offers |
 | U16 | Free and best-free list pages | U02, D16 | review | Answer on top, table, check dates; reuse `/best/` before new routes |
-| U17 | Answer-first pass and unique titles | U02 | pending | 40–60 word answer, table, "last checked" date and year on best, compare and alternatives pages; unique titles on tool pages; "AI tools list" title on `/tools/` |
+| U17 | Answer-first pass and unique titles | U02 | review | 40–60 word answer, table, "last checked" date and year on best, compare and alternatives pages; unique titles on tool pages; "AI tools list" title on `/tools/` |
 | H07 | Read-only connector and directory listings | - | pending | Owner: separate Worker on the free plan, and whether to accept Claude and ChatGPT directory terms |
 | D17 | Read-only MCP connector | H07, D12 | pending | Search tools, one tool, pipelines; reuses `/data/*`; own Worker with caching |
 | D18 | Rising categories in discovery | - | pending | Point the discovery agent at coding tools, agents and video tools |

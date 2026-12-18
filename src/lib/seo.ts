@@ -28,3 +28,10 @@ export const fullTitle = (title: string) =>
 /** The longest description wording that fits; the last one is cut to fit if none does. */
 export const pickDescription = (...wordings: string[]) =>
   wordings.find((d) => d.length <= DESCRIPTION_MAX) ?? clip(wordings[wordings.length - 1], DESCRIPTION_MAX);
+
+/**
+ * U17: a specific title for a tool page, from its name and main job (capability label), longest wording that
+ * fits first. Names are unique in the catalog, so titles are too (`npm run test:answer` checks every tool).
+ */
+export const toolTitle = (name: string, job: string) =>
+  pickTitle(`${name}: ${job}, pricing, pros and cons`, `${name}: ${job}, pricing and alternatives`, `${name}: ${job}`, `${name}: pricing, pros and cons`, name);
