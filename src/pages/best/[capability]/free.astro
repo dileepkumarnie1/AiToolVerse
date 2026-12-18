@@ -1,0 +1,72 @@
+---
+import Base from '../../../layouts/Base.astro';
+import FreeTable from '../../../components/FreeTable.astro';
+import { capabilities, categoryById, freeListFor, toolBySlug } from '../../../lib/catalog';
+import type { Capability } from '../../../lib/types';
+import type { FreeEntry } from '../../../lib/freeList';
+import { freeAnswer, titleYear } from '../../../lib/freeView';
+import { longDate, midSentence } from '../../../lib/labels';
+import { pickDescription, pickTitle } from '../../../lib/seo';
+
+// U16: /best/<capability>/free/, only where D16 lists at least FREE_LIST_MIN verified free tools.
+export function getStaticPaths() {
+  return capabilities
+    .map((capability) => ({ capability, free: freeListFor(capability.id) }))
+    .filter(({ free }) => free.status === 'ok')
+    .map(({ capability, free }) => ({ params: { capability: capability.id }, props: { capability, entries: free.entries } }));
+}
+
+const { capability, entries } = Astro.props as { capability: Capability; entries: FreeEntry[] };
+const job = midSentence(capability.label);
+const names = entries.map((e) => toolBySlug.get(e.slug)!.name);
+const answer = freeAnswer(job, names, entries);
+const year = titleYear(entries);
+const newest = entries.map((e) => e.checkedAt).sort().at(-1)!;
+const category = categoryById.get(capability.category);
+const url = `https://aitoolverse.ai/best/${capability.id}/free/`;
+---
+
+<Base
+  title={pickTitle(...(year ? [`Best free AI tools for ${job} (${year})`] : []), `Best free AI tools for ${job}`, `Free AI tools for ${job}`)}
+  description={pickDescription(
+    `${entries.length} AI tools for ${job} with a checked free plan: free limits, lowest paid price and the date we checked each one.`,
+    `${entries.length} AI tools for ${job} with a checked free plan, with limits and check dates.`,
+  )}
+  breadcrumbs={[
+    { name: 'Categories', path: '/categories/' },
+    ...(category ? [{ name: category.label, path: `/categories/${category.id}/` }] : []),
+    { name: capability.label, path: `/best/${capability.id}/` },
+    { name: 'Free', path: `/best/${capability.id}/free/` },
+  ]}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Best free AI tools for ${job}`,
+    url,
+    numberOfItems: entries.length,
+    itemListElement: entries.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: toolBySlug.get(e.slug)!.name, url: `https://aitoolverse.ai/tools/${e.slug}/` })),
+  }}
+>
+  <section class="container-page max-w-5xl pt-14">
+    <nav aria-label="Breadcrumb" class="text-sm muted">
+      <a href="/categories/" class="hover:text-ink-900 dark:hover:text-white">Categories</a>
+      {category && <> / <a href={`/categories/${category.id}/`} class="hover:text-ink-900 dark:hover:text-white">{category.label}</a></>}
+      {' / '}<a href={`/best/${capability.id}/`} class="hover:text-ink-900 dark:hover:text-white">{capability.label}</a>
+    </nav>
+    <h1 class="heading-lg mt-4">Best free AI tools for {job}</h1>
+    <p class="free-answer mt-4 max-w-3xl">{answer}</p>
+    <p class="mt-3 text-sm muted">Last checked {longDate(newest)}. Order: main job first, then stated limits, then the newer check; popularity only breaks ties.</p>
+
+    <div class="mt-8">
+      <FreeTable entries={entries} caption={`Free AI tools for ${job}`} />
+    </div>
+
+    <section class="rule-top mt-14 pt-8">
+      <h2 class="text-base font-semibold text-(--text-strong)">Who is not on this list</h2>
+      <p class="mt-2 max-w-3xl text-sm muted">
+        Tools whose free plan we have not checked in the last 60 days, and trials or credits that run out. They may still be free:
+        see <a href={`/best/${capability.id}/`} class="font-semibold text-brand-700 hover:underline dark:text-brand-300">all tools for {job}</a> and <a href="/about/" class="font-semibold text-brand-700 hover:underline dark:text-brand-300">how we check</a>.
+      </p>
+    </section>
+  </section>
+</Base>

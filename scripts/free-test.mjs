@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { FREE_LIST_MIN, freeList, paidFrom } from '../src/lib/freeList.ts';
+import { freeAnswer, freeRow, titleYear, wordCount } from '../src/lib/freeView.ts';
 
 let passed = 0;
 const test = (name, fn) => {
@@ -92,6 +93,46 @@ test('real catalog: lists only hold current free offers, and some capabilities r
   }
   assert.ok(ok > 0, 'no capability has enough verified free tools');
   console.log(`  ${ok} of ${taxonomy.capabilities.length} capabilities have at least ${FREE_LIST_MIN} verified free tools`);
+});
+
+// U16 wording.
+const entry = (over = {}) => ({ slug: 'x', access: 'free-plan', mainJob: true, checkedAt: '2026-12-01', source: 'https://x.example/pricing', ...over });
+test('U16 rows: limits and paid price are worded, nothing missing is called free', () => {
+  assert.equal(freeRow(entry()).limits, 'Free plan, limits not stated');
+  assert.equal(freeRow(entry({ access: 'free' })).limits, 'Free tool, no limits stated');
+  assert.equal(freeRow(entry({ freeLimits: '10 exports a month' })).limits, '10 exports a month');
+  assert.equal(freeRow(entry()).paid, 'No paid plan checked');
+  const plan = { name: 'Pro', amount: 1200, currency: 'USD', period: 'month', unit: 'person', annualCommitment: true };
+  assert.equal(freeRow(entry({ paidFrom: plan })).paid, 'From $12/month (billed yearly)');
+  assert.equal(freeRow(entry({ paidFrom: { ...plan, amount: 9900, period: 'year', annualCommitment: false } })).paid, 'From $99/year');
+});
+test('U16 answer: 40 to 60 words for short and long jobs and names', () => {
+  const cases = [
+    ['chat', ['A', 'B', 'C', 'D', 'E']],
+    ['image generation and editing tools for teams', ['Adobe Firefly Image Model', 'Microsoft Designer Studio', 'Leonardo AI Canvas Pro', 'D', 'E']],
+  ];
+  for (const [job, names] of cases) {
+    for (const main of [true, false]) {
+      const text = freeAnswer(job, names, names.map(() => entry({ mainJob: main })));
+      const n = wordCount(text);
+      assert.ok(n >= 40 && n <= 60, `${n} words: ${text}`);
+      assert.ok(text.startsWith(`${names.length} AI tools for ${job}`));
+    }
+  }
+});
+test('U16 title year: only while every check is from one year', () => {
+  assert.equal(titleYear([entry(), entry({ checkedAt: '2026-11-02' })]), 2026);
+  assert.equal(titleYear([entry(), entry({ checkedAt: '2025-12-30' })]), undefined);
+});
+test('U16 real catalog: every free page answer is 40 to 60 words', () => {
+  const label = (s) => s.replace(/\b([A-Z])([a-z]|-(?=[a-z]))/g, (_, a, b) => a.toLowerCase() + b);
+  for (const c of taxonomy.capabilities) {
+    const r = freeList(real, [c.id], today);
+    if (r.status !== 'ok') continue;
+    const names = r.entries.map((e) => real.find((t) => t.slug === e.slug).name);
+    const n = wordCount(freeAnswer(label(c.label), names, r.entries));
+    assert.ok(n >= 40 && n <= 60, `${c.id}: ${n} words`);
+  }
 });
 
 console.log(`${passed} free-list tests passed${process.exitCode ? ' (with failures)' : ''}`);
