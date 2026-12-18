@@ -83,7 +83,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | H06 | Search Console and Bing access | - | pending | Traffic report 2026-12-16: share Search Console data and register the site in Bing Webmaster Tools; decides order inside D16, U16, U17 and D18 |
 | D16 | Verified free-plan lists | D02 | review | Data for "free" and "best free" lists per category, only from current verified offers |
 | U16 | Free and best-free list pages | U02, D16 | review | Answer on top, table, check dates; reuse `/best/` before new routes |
-| U17 | Answer-first pass and unique titles | U02 | review | 40–60 word answer, table, "last checked" date and year on best, compare and alternatives pages; unique titles on tool pages; "AI tools list" title on `/tools/` |
+| U17 | Answer-first pass and unique titles | U02 | shipped | 40–60 word answer, table, "last checked" date and year on best, compare and alternatives pages; unique titles on tool pages; "AI tools list" title on `/tools/` |
 | H07 | Read-only connector and directory listings | - | pending | Owner: separate Worker on the free plan, and whether to accept Claude and ChatGPT directory terms |
 | D17 | Read-only MCP connector | H07, D12 | pending | Search tools, one tool, pipelines; reuses `/data/*`; own Worker with caching |
 | D18 | Rising categories in discovery | - | pending | Point the discovery agent at coding tools, agents and video tools |
@@ -95,6 +95,9 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D22 | Toolbox expansion, in batches | D15 | in progress | Batch 1 (PDF) shipped #179. Batch 2 (images) shipped #180. Batch 3 (data) shipped #181. Batch 4 (text) shipped #183. Batch 5 (developer) shipped #184. Batch 6 (AI text: token estimator with its method stated, clean AI text, Markdown to PDF through the browser's print window) in review, built with Opus 5.5; 61 toolbox tests. All six planned batches are then built; later batches need a new owner list. Owner backlog 2026-12-17 (after looking at nextool.ai/toolbox): about 40 more browser-only tools in batches of 6–8, highest search demand first; same no-upload rules as D15 |
 | U19 | Toolbox categories and pages | U14, D22 | shipped | `/toolbox/pdf/` hub shipped #179; `/toolbox/image/` hub shipped #180; `/toolbox/data/` hub shipped #181; `/toolbox/text/` hub shipped #183; `/toolbox/developer/` hub shipped #184. The three AI-text pages (batch 6) sit in their own group without a hub until it has 4 tools. Toolbox tools in search (the search box and `/tools/`) as their own "Browser tools" group, never ranked with AI tools: review. `/toolbox/<category>/` hubs once a category has 4+ tools; one page per D22 tool; built with the D22 batch it shows |
 | U20 | Hero tiles for Agent check and browser tools | U13, U19 | shipped | Two icon tiles in the home hero: Agent check and the free browser tools (owner backlog 2026-12-18). Follow-up 2026-12-18: tiles 10% smaller and in a column beside the search on wide screens; toolbox cards are raised keys whose icon draws itself, with the intro sliding up under the pointer |
+| D23 | Prices read with a real browser | D02 | pending | Retry the tools whose pricing pages show no prices without scripts (Perplexity, Microsoft Copilot, Grok and the rest in `docs/manual-check-list.md`) with headless Chromium; same source and date rules (owner backlog 2026-12-18) |
+| U21 | Say why a price is not checked | D23 | pending | Replace a bare "Not checked" with a short reason from the manual-check list, such as "Pricing page needs a browser" or "No public price page", on tool, best, alternatives and compare pages (owner backlog 2026-12-18) |
+| D24 | Toolbox: PDF compress and video tools | D22, U19 | pending | PDF compress, and video compress, convert, trim, video to GIF and audio extract, loaded only on use, in a worker, with size caps; one reviewed CSP change for WebAssembly (owner backlog 2026-12-18) |
 
 ### Handoff that survives a token limit
 
@@ -584,6 +587,14 @@ The owner wants two of the site's own features to be visible from the first scre
 4. Respect `prefers-reduced-motion`; any hover motion is small and optional.
 
 **Check:** `/` on desktop and phone, light and dark; both tiles open the right page; Tab reaches them in order after the search; the Visual check lists only the home page screenshots as changed.
+
+### D23 / U21 / D24 — Owner backlog added 2026-12-18
+
+**D23: prices read with a real browser.** Many pricing pages show no prices to a plain fetch, because their scripts draw them (Perplexity: `/pricing` is a 404 and `/pro` needs scripts; Microsoft Copilot: prices need scripts; Grok: not tried yet). Open them with the headless Chromium in the session, honest user agent, one page per tool, no sign-in, no forms. Record an offer only from what the page shows, with its address and date, under the same rules as D02 (H05: current for 60 days). Work through `docs/manual-check-list.md` most popular first; take a row off the list only when its fact is recorded.
+
+**U21: say why a price is not checked.** "Not checked" alone reads like an omission. Give each manual-check row a short reason code (`needs-browser`, `needs-sign-in`, `no-public-price`, `region-only`, `page-missing`), carry it into the tool data, and show one plain phrase next to "Not checked" wherever a price appears (`priceView.ts`, `AnswerTable.astro`, compare rows), with the full note on hover or tap. Never guess a price, and never turn a missing check into "No".
+
+**D24: toolbox PDF compress and video tools.** Left out of D15 and D22 because they need heavy libraries: a PDF renderer (several MB) to shrink images inside a PDF, and ffmpeg as WebAssembly (about 25 to 30 MB) for video. The site stays fast because each library is fetched from our own origin only on that tool's page and only when a job starts, then cached. Tools: PDF compress; video compress, convert (MP4, WebM), trim, video to GIF, audio extract. Rules as D15: no upload, content-checked types, size caps (for example 200 MB video, lower on phones), a worker with a time limit, plain errors, a test that no network request carries the file. Needs one reviewed CSP change (`'wasm-unsafe-eval'` in `script-src`), and the library licences (ffmpeg is LGPL or GPL by build) checked before shipping. Add the pages to `toolboxPages.ts`, pictures to `toolboxArt.ts`, and a video group hub.
 
 ### H03 / D11 / U11 — Deferred experiments, not launch requirements
 
