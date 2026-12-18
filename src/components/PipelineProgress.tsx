@@ -8,7 +8,7 @@ import { cachedUserData, loadUserData, onUserDataChange, saveProgress, useAuthUs
  * (rendered into the page's [data-step-done] slots, so the step text itself stays static HTML).
  * Guests keep progress in this browser; signed-in people keep it in their account.
  */
-export default function PipelineProgress({ slug, stepCount }: { slug: string; stepCount: number }) {
+export default function PipelineProgress({ slug, stepCount, titles = [] }: { slug: string; stepCount: number; titles?: string[] }) {
   const { ready, user, signInAvailable } = useAuthUser();
   const [all, setAll] = useState<string[] | null>(null);
   const [slots, setSlots] = useState<HTMLElement[]>([]);
@@ -38,6 +38,7 @@ export default function PipelineProgress({ slug, stepCount }: { slug: string; st
   const key = (i: number) => `${slug}:${i}`;
   const done = Array.from({ length: stepCount }, (_, i) => all.includes(key(i)));
   const count = done.filter(Boolean).length;
+  const next = done.indexOf(false);
 
   const toggle = async (i: number) => {
     const previous = all;
@@ -75,6 +76,13 @@ export default function PipelineProgress({ slug, stepCount }: { slug: string; st
             {count === 0 ? 'Mark each step as you finish it. ' : ''}
             {user ? 'Saved to your account.' : 'Saved in this browser.'}
           </p>
+          {count > 0 && next !== -1 && (
+            <p className="mt-2 text-sm">
+              <a href={`#step-${next + 1}`} className="try-link">
+                Next: step {next + 1}{titles[next] ? `, ${titles[next]}` : ''}
+              </a>
+            </p>
+          )}
           {error && (
             <p className="mt-2 text-sm text-rose-600 dark:text-rose-400" role="alert">
               {error}

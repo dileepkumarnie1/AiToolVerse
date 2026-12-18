@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { addMonths, chargeFor, chargeOf, itemCharge, monthlyEquivalent, nextRenewal, overlaps, roundForDisplay, saving, stackAlternatives, stackTotals, totals, uniqueStack } from '../src/lib/costs.ts';
+import { readFreeOnly, startCost, workflowCost, writeWorkflowAddress } from '../src/lib/workflowView.ts';
 import { decodeWorkflow, encodeWorkflow, progressKey, resolveWorkflow, SHARE_VERSION, stepIds, validatePicks } from '../src/lib/workflow.ts';
 
 let passed = 0;
@@ -264,6 +265,51 @@ test('real pipelines: step ids are unique and every step\'s tools validate', () 
     assert.deepEqual(v.dropped, [], `${p.slug}: a step's own tools are always valid picks`);
     resolveWorkflow(p, {}, real, p.steps.map(() => []), { freeOnly: true });
   }
+});
+
+// ---------- U07: start cost and address ----------
+
+const D = '2026-12-10';
+const on = '2026-12-18';
+const offerOf = (access, plans = []) => ({ access, billing: 'subscription', plans, source: 'https://example.com/pricing', checkedAt: D });
+const uplan = (name, amount, period = 'month', extra = {}) => ({ name, amount, currency: 'USD', period, unit: 'person', ...extra });
+
+test('start cost: a free plan is free; else the cheapest per-person plan; else not checked', () => {
+  assert.deepEqual(startCost({ pricing: 'freemium', offer: offerOf('free-plan', [uplan('Pro', 2000)]) }, on), { kind: 'free' });
+  const paid = startCost({ pricing: 'paid', offer: offerOf('paid', [uplan('Pro', 3000), uplan('Yearly', 24000, 'year'), uplan('Team', 1000, 'month', { unit: 'team' })]) }, on);
+  assert.equal(paid.kind, 'paid');
+  assert.equal(paid.plan.name, 'Yearly', 'yearly $240 is $20 a month, cheaper than $30; a team price is not per person');
+  // A trial is not free: the plan after it counts.
+  assert.equal(startCost({ pricing: 'paid', offer: offerOf('trial', [uplan('Pro', 1500)]) }, on).kind, 'paid');
+  // No offer, a stale offer, only usage or regional prices: not checked, never free.
+  assert.equal(startCost({ pricing: 'free' }, on).kind, 'unchecked');
+  assert.equal(startCost({ pricing: 'free', offer: { ...offerOf('free'), checkedAt: '2026-01-01' } }, on).kind, 'unchecked');
+  assert.equal(startCost({ pricing: 'paid', offer: offerOf('paid', [uplan('API', 5, 'usage', { unit: 'usage' })]) }, on).kind, 'unchecked');
+  assert.equal(startCost({ pricing: 'paid', offer: offerOf('paid', [uplan('IN', 49900, 'month', { region: 'IN', currency: 'INR' })]) }, on).kind, 'unchecked');
+});
+
+test('workflow cost counts each tool once and keeps currencies apart', () => {
+  const tools = new Map([
+    ['a', { pricing: 'paid', offer: offerOf('paid', [uplan('Pro', 2000)]) }],
+    ['b', { pricing: 'freemium', offer: offerOf('free-plan') }],
+    ['c', { pricing: 'paid', offer: offerOf('paid', [{ ...uplan('Pro', 1000), currency: 'EUR' }]) }],
+    ['d', { pricing: 'paid' }],
+  ]);
+  const resolved = { steps: [], complete: true, tools: [{ slug: 'a', steps: ['x', 'y'] }, { slug: 'b', steps: ['z'] }, { slug: 'c', steps: ['w'] }, { slug: 'd', steps: ['v'] }] };
+  const c = workflowCost(resolved, tools, on);
+  assert.deepEqual(c.free, ['b']);
+  assert.deepEqual(c.unchecked, ['d']);
+  assert.deepEqual(c.byCurrency.map((t) => [t.currency, t.monthly]), [['EUR', 1000], ['USD', 2000]]);
+});
+
+test('workflow address: picks and free-only, other parameters kept, no progress', () => {
+  const v = validatePicks(pipeline, { 'chat-assistant': 'claude', 'voice-tts': 'murf' }, wtools, alts);
+  assert.equal(writeWorkflowAddress('?theme=light&picks=old&free=1', v, false), '?v=1&picks=chat-assistant%3Aclaude%2Cvoice-tts%3Amurf&theme=light');
+  assert.equal(writeWorkflowAddress('', { picks: {}, dropped: [] }, true), '?free=1');
+  assert.equal(writeWorkflowAddress('?free=1', { picks: {}, dropped: [] }, false), '');
+  assert.deepEqual(decodeWorkflow(writeWorkflowAddress('', v, true)), v.picks);
+  assert.equal(readFreeOnly('?v=1&free=1'), true);
+  assert.equal(readFreeOnly('?free=yes'), false);
 });
 
 console.log(`${passed} cost and workflow tests passed${process.exitCode ? ' (with failures)' : ''}`);
