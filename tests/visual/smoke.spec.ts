@@ -415,3 +415,18 @@ test('custom compare: link order and theme kept, reorder, priorities, a missing 
   await expect(page.locator('.cmp-headline')).not.toContainText("didn't load");
   expect(problems.filter((p) => !p.includes('/data/tool/fireflies-ai.json'))).toEqual([]);
 });
+
+// U16: a free list answers first, then lists only checked free plans with a date linked to the source.
+test('best free: answer, table and links to the source', async ({ page, problems }) => {
+  await openSettled(page, '/best/chat-assistant/free/');
+  const words = (await page.locator('.free-answer').innerText()).split(/\s+/).filter(Boolean).length;
+  expect(words).toBeGreaterThanOrEqual(40);
+  expect(words).toBeLessThanOrEqual(60);
+  const rows = page.locator('.free-table tbody tr');
+  expect(await rows.count()).toBeGreaterThanOrEqual(5);
+  await expect(rows.first().locator('a.free-source')).toHaveAttribute('href', /^https:\/\//);
+  await page.goto('/best/chat-assistant/');
+  await expect(page.locator('#free-plans')).toBeVisible();
+  await expect(page.locator('a[href="/best/chat-assistant/free/"]')).toBeVisible();
+  expect(problems).toEqual([]);
+});

@@ -1,11 +1,12 @@
 ---
-import Base from '../../layouts/Base.astro';
-import ToolTile from '../../components/ToolTile';
-import PipelineTile from '../../components/PipelineTile';
-import { capabilities, categoryById, pipelinesForCapability, toolsWithCapability, toPipelineIndexEntry } from '../../lib/catalog';
-import type { Capability } from '../../lib/types';
-import { midSentence } from '../../lib/labels';
-import { pickTitle } from '../../lib/seo';
+import Base from '../../../layouts/Base.astro';
+import ToolTile from '../../../components/ToolTile';
+import PipelineTile from '../../../components/PipelineTile';
+import FreeTable from '../../../components/FreeTable.astro';
+import { capabilities, categoryById, freeListFor, pipelinesForCapability, toolsWithCapability, toPipelineIndexEntry } from '../../../lib/catalog';
+import type { Capability } from '../../../lib/types';
+import { midSentence } from '../../../lib/labels';
+import { pickTitle } from '../../../lib/seo';
 
 export function getStaticPaths() {
   return capabilities.filter((c) => toolsWithCapability(c.id).length > 0).map((capability) => ({ params: { capability: capability.id }, props: { capability } }));
@@ -18,6 +19,8 @@ const rest = list.slice(9);
 const flows = pipelinesForCapability(capability.id).map(toPipelineIndexEntry);
 const category = categoryById.get(capability.category);
 const year = new Date().getFullYear();
+const free = freeListFor(capability.id);
+const FREE_SHOWN = 5;
 ---
 
 <Base
@@ -62,6 +65,27 @@ const year = new Date().getFullYear();
         </div>
       </aside>
     </div>
+
+    {
+      free.entries.length > 0 && (
+        <section class="mt-16" aria-labelledby="free-plans">
+          <h2 id="free-plans" class="section-title">Free plans</h2>
+          <p class="mt-2 max-w-2xl text-sm muted">
+            Tools for {midSentence(capability.label)} with a free plan we checked on the maker's site in the last 60 days. Each date links to the source.
+          </p>
+          <div class="mt-5">
+            <FreeTable entries={free.entries.slice(0, FREE_SHOWN)} caption={`Free plans for ${midSentence(capability.label)}`} />
+          </div>
+          {free.status === 'ok' && (
+            <p class="mt-4 text-sm">
+              <a href={`/best/${capability.id}/free/`} class="font-semibold text-brand-700 hover:underline dark:text-brand-300">
+                {free.entries.length > FREE_SHOWN ? `All ${free.entries.length} free tools for ${midSentence(capability.label)}` : `Best free tools for ${midSentence(capability.label)}`} →
+              </a>
+            </p>
+          )}
+        </section>
+      )
+    }
 
     {
       flows.length > 0 && (

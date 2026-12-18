@@ -6,7 +6,8 @@ import rivals from '../data/rivals.json';
 import changesData from '../data/changes.json';
 import removedData from '../data/removed-tools.json';
 import { importDate, type FeedInput } from './feed';
-import { facetsOf } from './offer';
+import { facetsOf, today } from './offer';
+import { freeList, type FreeList } from './freeList';
 import type { Capability, Category, Choice, Comparison, Pipeline, PipelineIndexEntry, Tool, ToolCompareEntry, ToolIndexEntry, TrendData, WeeklyIssue } from './types';
 
 const toolModules = import.meta.glob<Tool>('../data/tools/*.json', { eager: true, import: 'default' });
@@ -237,3 +238,6 @@ export const feedInput = (): FeedInput => ({
   weekly: weeklyIssues.map((w) => ({ slug: w.slug, date: w.date, title: w.title })),
   importedOn: importDate(tools),
 });
+
+/** U16: the verified free-plan list for one capability (D16), checked against today's build date. */
+export const freeListFor = (capabilityId: string): FreeList => freeList(tools, [capabilityId], today());

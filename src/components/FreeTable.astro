@@ -1,0 +1,49 @@
+---
+import type { FreeEntry } from '../lib/freeList';
+import { freeRow } from '../lib/freeView';
+import { toolBySlug } from '../lib/catalog';
+import { longDate } from '../lib/labels';
+
+// U16: a verified free-plan list as a table: tool, free limits, lowest paid price, and the check date linked to
+// the source. On phones each row becomes a labelled block, so nothing scrolls sideways.
+interface Props {
+  entries: FreeEntry[];
+  caption: string;
+}
+const { entries, caption } = Astro.props;
+const rows = entries.map((e) => ({ ...freeRow(e), tool: toolBySlug.get(e.slug)! }));
+---
+
+<table class="free-table">
+  <caption class="sr-only">{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Tool</th>
+      <th scope="col">Free limits</th>
+      <th scope="col">Paid from</th>
+      <th scope="col">Checked</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      rows.map((r) => (
+        <tr>
+          <th scope="row" data-label="Tool">
+            <a href={`/tools/${r.slug}/`} class="free-tool">
+              {r.tool.logo && <img src={`/logos/${r.slug}.webp`} alt="" width="24" height="24" loading="lazy" decoding="async" />}
+              <span>{r.tool.name}</span>
+            </a>
+          </th>
+          <td data-label="Free limits">{r.limits}</td>
+          <td data-label="Paid from">{r.paid}</td>
+          <td data-label="Checked">
+            <a href={r.source} rel="noopener noreferrer nofollow" target="_blank" class="free-source">
+              {longDate(r.checkedAt)}
+              <span class="sr-only"> (opens the maker's pricing page)</span>
+            </a>
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
