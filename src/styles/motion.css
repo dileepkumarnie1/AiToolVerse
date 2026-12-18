@@ -3325,9 +3325,27 @@ body:has(dialog[open]) .card-status {
 }
 
 /* Toolbox keys (/toolbox/ and the group hubs): small raised keys with the same depth as the hero tiles and the
-   primary button. The picture tilts in 3D and its line icon draws itself under the pointer or keyboard focus, with
-   a short move of its own per group; the one-line intro opens below the name. With less motion, nothing moves and
-   the intro still opens. */
+   primary button. Each group tints its pictures (--tb-tone); the duotone icon tilts in 3D under the pointer or
+   keyboard focus with a short move of its own per group, and the one-line intro slides up below the name. With
+   less motion, nothing moves and the intro still shows. */
+.tb-key-pdf {
+  --tb-tone: var(--status-fail);
+}
+.tb-key-image {
+  --tb-tone: var(--status-pass);
+}
+.tb-key-data {
+  --tb-tone: var(--logo-hi);
+}
+.tb-key-text {
+  --tb-tone: var(--accent);
+}
+.tb-key-developer {
+  --tb-tone: var(--logo-base);
+}
+.tb-key-ai {
+  --tb-tone: var(--status-warn);
+}
 .tb-keys {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.875rem;
@@ -3386,19 +3404,33 @@ body:has(dialog[open]) .card-status {
 .tb-key-art {
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  border-radius: 0.95rem;
-  background: linear-gradient(180deg, var(--logo-hi), var(--logo-mid));
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(
+    155deg,
+    color-mix(in oklch, var(--tb-tone, var(--accent)) 28%, var(--logo-hi)),
+    color-mix(in oklch, var(--tb-tone, var(--accent)) 46%, var(--logo-mid))
+  );
   color: var(--btn-ink);
   box-shadow:
     inset 0 1px 0 var(--btn-sheen),
-    0 4px 0 0 var(--logo-base),
+    inset 0 -6px 10px -6px color-mix(in oklch, var(--tb-tone, var(--accent)) 40%, transparent),
+    0 4px 0 0 color-mix(in oklch, var(--tb-tone, var(--accent)) 35%, var(--logo-base)),
     0 8px 14px -6px var(--logo-shadow);
 }
 .tb-key-art svg {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 2rem;
+  height: 2rem;
+  filter: drop-shadow(0 1px 0 var(--btn-sheen));
+}
+.tb-key-icon {
+  fill: currentColor;
+}
+.tb-key-back {
+  opacity: 0.28;
+}
+.tb-key-line-icon {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.9;
@@ -3455,10 +3487,6 @@ body:has(dialog[open]) .card-status {
       transform: translateY(-1.35rem) perspective(14rem) rotateX(14deg) rotateY(-14deg);
     }
   }
-  .tb-key:is(:hover, :focus-visible) .tb-key-art path {
-    stroke-dasharray: 1;
-    animation: tb-draw 650ms cubic-bezier(0.65, 0, 0.35, 1) both;
-  }
   .tb-key-pdf:is(:hover, :focus-visible) .tb-key-art svg {
     animation: tb-flip 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -3476,14 +3504,6 @@ body:has(dialog[open]) .card-status {
   }
   .tb-key-ai:is(:hover, :focus-visible) .tb-key-art svg {
     animation: tb-glow 650ms ease-out;
-  }
-}
-@keyframes tb-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
   }
 }
 @keyframes tb-flip {

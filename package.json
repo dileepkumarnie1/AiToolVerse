@@ -55,6 +55,7 @@
     "@astrojs/check": "^0.9.12",
     "@fontsource/funnel-display": "^5.3.1",
     "@fontsource/funnel-sans": "^5.3.1",
+    "@phosphor-icons/core": "^2.1.1",
     "@playwright/test": "^1.66.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

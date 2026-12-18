@@ -1010,6 +1010,18 @@ test('browser tools: AI and filler searches bring up none', () => {
   for (const q of ['free image generator', 'meeting notes', 'chatgpt', 'free tools', 'best ai tool', '', '   ']) assert.deepEqual(names(q), [], q);
 });
 
+// The toolbox cards draw one generated duotone picture per page (scripts/toolbox-art.mjs).
+test('every toolbox page has a picture', async () => {
+  const { TOOLBOX_ART } = await import('../src/lib/toolboxArt.ts');
+  const slugs = [...readFileSync('src/lib/toolboxPages.ts', 'utf8').matchAll(/^    slug: '([a-z0-9-]+)',$/gm)].map((m) => m[1]);
+  assert.ok(slugs.length >= 40, `found ${slugs.length} toolbox pages`);
+  for (const slug of slugs) {
+    const art = TOOLBOX_ART[slug];
+    assert.ok(art && art.front.length > 0, `no picture for ${slug}: add it to scripts/toolbox-art.mjs and run it`);
+    for (const d of [...art.back, ...art.front]) assert.match(d, /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/);
+  }
+});
+
 for (const [name, fn] of tests) {
   try {
     await fn();
