@@ -3198,3 +3198,128 @@ body:has(dialog[open]) .card-status {
   width: 1.5rem;
   height: 1.5rem;
 }
+
+/* U07: the pipeline workflow (src/components/PipelineWorkflow.tsx). Overview as a horizontal flow of the
+   chosen tools; on phones it reads top to bottom. */
+.wf-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--text-strong);
+  cursor: pointer;
+}
+.wf-toggle:has(input:checked) {
+  border-color: var(--accent-ink);
+}
+.wf-toggle input {
+  accent-color: var(--accent-ink);
+}
+.wf-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.wf-flow > li {
+  position: relative;
+  min-width: 0;
+}
+.wf-node {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+}
+.wf-node:hover {
+  border-color: var(--rule-strong);
+}
+.wf-flow > li.is-blocked .wf-node {
+  border-style: dashed;
+  border-color: var(--status-warn);
+}
+.wf-head {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.6rem;
+}
+.wf-text {
+  overflow-wrap: anywhere;
+}
+.wf-n {
+  flex-shrink: 0;
+  width: 1.5rem;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+  text-align: center;
+}
+.wf-none {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 0.5rem;
+  color: var(--muted);
+}
+@media (min-width: 48rem) {
+  .wf-flow {
+    flex-direction: row;
+    gap: 1.25rem;
+  }
+  .wf-flow > li {
+    flex: 1 1 0;
+  }
+  .wf-flow .wf-node {
+    height: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.6rem;
+  }
+  .wf-flow > li:not(:last-child)::after {
+    top: 1.6rem;
+  }
+  .wf-flow > li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -1rem;
+    width: 0.75rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+}
+.wf-warn {
+  color: var(--text-strong);
+  border-left: 2px solid var(--status-warn);
+  padding-left: 0.6rem;
+}
+.wf-select {
+  min-width: 12rem;
+  max-width: 100%;
+}
+.wf-prompt pre {
+  max-width: 65ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+.wf-prompt summary {
+  cursor: pointer;
+}
+.pipe-step {
+  scroll-margin-top: 5rem;
+}

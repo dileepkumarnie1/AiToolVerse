@@ -1,5 +1,6 @@
 ---
 import PipelineProgress from '../../components/PipelineProgress';
+import PipelineWorkflow, { type FlowTool } from '../../components/PipelineWorkflow';
 import ShareLink from '../../components/ShareLink.astro';
 import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
@@ -18,7 +19,15 @@ const steps = pipeline.steps.map((s) => ({
   ...s,
   picks: s.tools.map((slug) => toolBySlug.get(slug)!),
   alternatives: stepAlternatives(s.capability, s.tools, 4),
+  capabilityInfo: capabilityById.get(s.capability),
 }));
+// U07: everything the workflow island needs, and nothing more (no tool texts).
+const flowTools: Record<string, FlowTool> = {};
+for (const s of steps)
+  for (const t of [...s.picks, ...s.alternatives])
+    flowTools[t.slug] = { slug: t.slug, name: t.name, logo: !!t.logo, pricing: t.pricing, capabilities: t.capabilities, offer: t.offer };
+const alternatives = steps.map((s) => s.alternatives.map((t) => t.slug));
+const titles = pipeline.steps.map((s) => s.title);
 ---
 
 <Base
@@ -54,18 +63,27 @@ const steps = pipeline.steps.map((s) => ({
     </dl>
 
     <div class="mt-10">
-      <PipelineProgress client:idle slug={pipeline.slug} stepCount={pipeline.steps.length} />
+      <PipelineWorkflow client:idle pipeline={{ slug: pipeline.slug, title: pipeline.title, steps: pipeline.steps }} alternatives={alternatives} tools={flowTools} titles={titles} />
+    </div>
+
+    <div class="mt-6">
+      <PipelineProgress client:idle slug={pipeline.slug} stepCount={pipeline.steps.length} titles={titles} />
     </div>
 
     <ol class="mt-12">
       {
         steps.map((s, i) => (
-          <li class="pipe-step">
+          <li class="pipe-step" id={`step-${i + 1}`}>
             <span class="pipe-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <section class="min-w-0">
               <p class="text-sm muted"><span class="sr-only">Step {i + 1}: </span>{capabilityById.get(s.capability)?.label}</p>
               <h2 class="mt-1 text-xl font-semibold text-(--text-strong)">{s.title}</h2>
               <p class="mt-2 max-w-[65ch] text-(--text)">{s.description}</p>
+              {s.capabilityInfo?.howTo[0] && (
+                <p class="mt-3 max-w-[65ch] text-sm"><strong class="font-semibold text-(--text-strong)">Try this:</strong> {s.capabilityInfo.howTo[0]}</p>
+              )}
+
+              <div data-step-choose={i} />
 
               <ul class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {s.picks.map((t, idx) => (
@@ -85,6 +103,14 @@ const steps = pipeline.steps.map((s) => ({
               </ul>
 
               {s.tip && <p class="note mt-4 text-sm"><strong class="font-semibold text-(--text-strong)">Tip:</strong> {s.tip}</p>}
+
+              {s.capabilityInfo?.samplePrompt && (
+                <details class="wf-prompt mt-4">
+                  <summary class="text-sm font-semibold text-(--text-strong)">Starter prompt</summary>
+                  <pre class="mt-2">{s.capabilityInfo.samplePrompt}</pre>
+                  <div class="js-only" data-copy-prompt={i} data-prompt={s.capabilityInfo.samplePrompt} />
+                </details>
+              )}
 
               {s.alternatives.length > 0 && (
                 <p class="mt-4 text-sm muted">

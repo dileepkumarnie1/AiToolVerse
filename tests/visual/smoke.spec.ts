@@ -136,6 +136,39 @@ test('pipeline page shows its steps', async ({ page, problems }) => {
   expect(problems).toEqual([]);
 });
 
+// U07: choose a tool per step, keep to free tools, mark progress; the link shares choices, never progress.
+test('pipeline workflow: swap, free-only and progress survive a reload; a shared link carries choices only', async ({ page, problems, browser }) => {
+  await openSettled(page, '/pipelines/start-a-youtube-channel/');
+  const firstSwap = page.locator('#step-1 select.wf-select');
+  await firstSwap.selectOption('claude');
+  await expect(page).toHaveURL(/picks=chat-assistant%3Aclaude/);
+  await expect(page.locator('.wf-flow li').first()).toContainText('Claude');
+  await page.getByLabel('Free tools only').check();
+  await expect(page).toHaveURL(/free=1/);
+  await page.locator('#step-1').getByRole('button', { name: 'Mark as done' }).click();
+  await expect(page.getByText('1 of 5 steps done')).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Next: step 2/ })).toBeVisible();
+
+  await page.reload();
+  await expect(page.locator('#step-1 select.wf-select')).toHaveValue('claude');
+  await expect(page.getByLabel('Free tools only')).toBeChecked();
+  await expect(page.getByText('1 of 5 steps done')).toBeVisible();
+
+  // The same address in a fresh browser: the choices come along, the progress does not.
+  const url = page.url();
+  const guest = await browser.newContext();
+  const other = await guest.newPage();
+  await other.goto(url);
+  await expect(other.locator('#step-1 select.wf-select')).toHaveValue('claude');
+  await expect(other.getByText('Track your progress')).toBeVisible();
+  await guest.close();
+
+  await page.getByRole('button', { name: 'Reset choices' }).click();
+  await expect(page.locator('#step-1 select.wf-select')).toHaveValue('chatgpt');
+  expect(new URL(page.url()).search).toBe('');
+  expect(problems).toEqual([]);
+});
+
 test('live check identifies itself', async ({ page }) => {
   test.skip(!process.env.BASE_URL, 'only on the live site');
   // Our own traffic must be easy to filter out of Cloudflare's analytics (see playwright.config.ts).
