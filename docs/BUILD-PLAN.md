@@ -81,7 +81,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U14 | Browser toolbox pages | D15, U02 | shipped | Owner backlog 2026-12-16; built with Opus 5.5 |
 | U15 | "Suggest a correction" on tool pages | U02 | shipped | Small; prefilled `/suggest/`, no new data store; built with Opus 5.5 |
 | H06 | Search Console and Bing access | - | pending | Traffic report 2026-12-16: share Search Console data and register the site in Bing Webmaster Tools; decides order inside D16, U16, U17 and D18 |
-| D16 | Verified free-plan lists | D02 | pending | Data for "free" and "best free" lists per category, only from current verified offers |
+| D16 | Verified free-plan lists | D02 | review | Data for "free" and "best free" lists per category, only from current verified offers |
 | U16 | Free and best-free list pages | U02, D16 | pending | Answer on top, table, check dates; reuse `/best/` before new routes |
 | U17 | Answer-first pass and unique titles | U02 | pending | 40–60 word answer, table, "last checked" date and year on best, compare and alternatives pages; unique titles on tool pages; "AI tools list" title on `/tools/` |
 | H07 | Read-only connector and directory listings | - | pending | Owner: separate Worker on the free plan, and whether to accept Claude and ChatGPT directory terms |
@@ -94,7 +94,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | H08 | Earned mentions | - | pending | Owner: get AIToolVerse named on other sites' lists of AI directories and free tools; never paid |
 | D22 | Toolbox expansion, in batches | D15 | in progress | Batch 1 (PDF) shipped #179. Batch 2 (images) shipped #180. Batch 3 (data) shipped #181. Batch 4 (text) shipped #183. Batch 5 (developer) shipped #184. Batch 6 (AI text: token estimator with its method stated, clean AI text, Markdown to PDF through the browser's print window) in review, built with Opus 5.5; 61 toolbox tests. All six planned batches are then built; later batches need a new owner list. Owner backlog 2026-12-17 (after looking at nextool.ai/toolbox): about 40 more browser-only tools in batches of 6–8, highest search demand first; same no-upload rules as D15 |
 | U19 | Toolbox categories and pages | U14, D22 | shipped | `/toolbox/pdf/` hub shipped #179; `/toolbox/image/` hub shipped #180; `/toolbox/data/` hub shipped #181; `/toolbox/text/` hub shipped #183; `/toolbox/developer/` hub shipped #184. The three AI-text pages (batch 6) sit in their own group without a hub until it has 4 tools. Toolbox tools in search (the search box and `/tools/`) as their own "Browser tools" group, never ranked with AI tools: review. `/toolbox/<category>/` hubs once a category has 4+ tools; one page per D22 tool; built with the D22 batch it shows |
-| U20 | Hero tiles for Agent check and browser tools | U13, U19 | review | Two icon tiles in the home hero: Agent check and the free browser tools (owner backlog 2026-12-18) |
+| U20 | Hero tiles for Agent check and browser tools | U13, U19 | shipped | Two icon tiles in the home hero: Agent check and the free browser tools (owner backlog 2026-12-18) |
 
 ### Handoff that survives a token limit
 
