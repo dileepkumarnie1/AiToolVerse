@@ -238,7 +238,9 @@ const list = (names: string[]) => (names.length < 3 ? names.join(' and ') : `${n
 
 function headlineOf(model: CompareModel, rows: RowView[], w: Words): { headline: string; tradeoff?: string } {
   const names = model.slugs.map(w.name);
-  switch (model.verdict) {
+  // Two or more picked but some failed to load: say which, not "pick more".
+  const verdict = model.verdict === 'too-few' && model.failed.length && model.slugs.length >= 2 ? 'incomplete' : model.verdict;
+  switch (verdict) {
     case 'too-few':
       return { headline: 'Pick at least two tools to compare.' };
     case 'too-many':

@@ -410,6 +410,16 @@ export const openApiDocument = {
             description: `Slugs of tools that have an alternatives page, ${SITE}/alternatives/{slug}/`,
             items: slug,
           },
+          toolbox: {
+            type: 'array',
+            description: `Free browser tools, not AI tools: [slug, name, group, intro, heading]; the page is ${SITE}/toolbox/{slug}/`,
+            items: {
+              type: 'array',
+              prefixItems: [slug, { type: 'string' }, { type: 'string' }, { type: 'string' }, { type: 'string' }],
+              minItems: 5,
+              maxItems: 5,
+            },
+          },
         },
       },
     },

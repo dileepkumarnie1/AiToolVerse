@@ -364,6 +364,12 @@ test('view: a failed pick gives no verdict and no "Choose X if"', () => {
   assert.ok(!v.tools.some((t) => t.slug === 'c'));
 });
 
+test('view: two picks with one failed name the failed one, not "pick more"', () => {
+  const v = compareView(compareTools([tool('a'), { slug: 'b', failed: true }], { today: TODAY }), words);
+  assert.match(v.headline, /^B didn't load/);
+  assert.equal(v.hasVerdict, false);
+});
+
 test('view: "Differences only" with nothing to show tells same from not checked', () => {
   const v = viewOf([tool('a'), tool('b')]);
   assert.equal(v.hasVerdict, false);
@@ -380,6 +386,39 @@ test('view: every reason code has a sentence', () => {
   }
   assert.equal(reasonText({ code: 'lowest-cost', row: 'cost', params }, words), 'You want the lowest price: £12/year.');
   assert.equal(reasonText({ code: 'platform', row: 'platforms', params }, words), 'You need it on iPhone and iPad.');
+});
+
+// ---------- compareUrl.ts: the custom comparison's address (U06b) ----------
+const { readCompareAddress, writeCompareAddress, move } = await import('../src/lib/compareUrl.ts');
+
+test('address: keeps the exact order, drops bad and repeated slugs, says what went past four', () => {
+  const a = readCompareAddress('?tools=zed,cursor,Cursor,bad slug,../x,windsurf,github-copilot,replit&care=cost,nope,platforms');
+  assert.deepEqual(a.slugs, ['zed', 'cursor', 'windsurf', 'github-copilot']);
+  assert.deepEqual(a.overflow, ['replit']);
+  assert.deepEqual(a.priorities, ['cost', 'platforms']);
+  assert.deepEqual(readCompareAddress('').slugs, []);
+  assert.equal(readCompareAddress('?care=cost,access,trial,skill').priorities.length, 3);
+});
+
+test('address: writing keeps other parameters such as the theme', () => {
+  assert.equal(writeCompareAddress('?theme=light&tools=a,b', ['b', 'a', 'c'], ['cost']), '?tools=b,a,c&care=cost&theme=light');
+  assert.equal(writeCompareAddress('?theme=light', [], []), '?theme=light');
+  assert.equal(writeCompareAddress('', [], []), '');
+  // Round trip.
+  const back = readCompareAddress(writeCompareAddress('?utm_source=x', ['otter-ai', 'fathom'], ['access', 'cost']));
+  assert.deepEqual([back.slugs, back.priorities], [['otter-ai', 'fathom'], ['access', 'cost']]);
+});
+
+test('address: moving a pick swaps it with its neighbour and never falls off the end', () => {
+  assert.deepEqual(move(['a', 'b', 'c'], 1, -1), ['b', 'a', 'c']);
+  assert.deepEqual(move(['a', 'b', 'c'], 1, 1), ['a', 'c', 'b']);
+  assert.deepEqual(move(['a', 'b', 'c'], 0, -1), ['a', 'b', 'c']);
+  assert.deepEqual(move(['a', 'b', 'c'], 2, 1), ['a', 'b', 'c']);
+});
+
+test('view: priorities put their rows first', () => {
+  const m = compareTools([tool('a'), tool('b', { skillLevel: 'advanced' })], { today: TODAY, priorities: ['skill'] });
+  assert.equal(compareView(m, words).rows[0].key, 'skill');
 });
 
 console.log(`${passed} compare tests passed${process.exitCode ? ' (with failures)' : ''}`);
