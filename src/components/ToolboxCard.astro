@@ -1,0 +1,19 @@
+---
+import type { ToolboxPage } from '../lib/toolboxPages';
+
+// One browser tool as a raised key (/toolbox/ and the group hubs): a shaded picture whose line icon draws itself
+// under the pointer, the tool's name, and its one-line intro, which opens under the pointer or keyboard focus.
+// The intro stays in the page for search engines and screen readers, so the card keeps fewer visible words.
+interface Props {
+  page: ToolboxPage;
+}
+const { page: p } = Astro.props;
+---
+
+<a href={`/toolbox/${p.slug}/`} class={`tb-key tb-key-${p.group}`}>
+  <span class="tb-key-art" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d={p.icon} pathLength="1"></path></svg>
+  </span>
+  <span class="tb-key-name">{p.name}</span>
+  <span class="tb-key-more"><span class="tb-key-line">{p.intro}</span></span>
+</a>
