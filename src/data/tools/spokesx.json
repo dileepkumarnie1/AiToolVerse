@@ -1,0 +1,110 @@
+{
+  "slug": "spokesx",
+  "name": "SpokesX",
+  "url": "https://www.spokesx.com/",
+  "tagline": "Workspace for producing spokesperson and short-form marketing videos with reusable virtual actors.",
+  "about": "SpokesX organizes short-form marketing video production around isolated brand spaces and reusable virtual spokesperson actors. Teams combine script-driven spokesperson clips with uploaded product media and prompt-generated B-roll or stills, review every clip before export, and download standalone MP4 files; the site also hosts free no-login browser calculators for pre-production planning.",
+  "pros": [
+    "Reusable virtual spokesperson actors and isolated brand spaces keep recurring campaigns consistent.",
+    "Shows exact credit quotes before rendering and automatically refunds credits if a task fails.",
+    "Includes free no-login browser calculators for script timing, safe zones, SRT or VTT captions and ad ROAS."
+  ],
+  "cons": [
+    "No free video rendering tier; generating studio videos requires a paid subscription.",
+    "No public video-rendering REST API or automatic post-render dubbing like HeyGen or Synthesia."
+  ],
+  "capabilities": [
+    "avatar-video",
+    "video-generation",
+    "marketing-seo"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 45,
+  "addedAt": "2026-12-17",
+  "reviewedAt": "2026-12-17",
+  "source": "manual",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Starter",
+        "amount": 4900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Starter (Annual)",
+        "amount": 42000,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team",
+        "annualCommitment": true
+      },
+      {
+        "name": "Pro",
+        "amount": 9900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      },
+      {
+        "name": "Pro (Annual)",
+        "amount": 82800,
+        "currency": "USD",
+        "period": "year",
+        "unit": "team",
+        "annualCommitment": true
+      },
+      {
+        "name": "Scale (50K)",
+        "amount": 24900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "team"
+      }
+    ],
+    "renewal": "automatic",
+    "source": "https://www.spokesx.com/pricing",
+    "checkedAt": "2026-12-17"
+  },
+  "facts": {
+    "platforms": {
+      "value": [
+        "web"
+      ],
+      "source": "https://www.spokesx.com/docs/create-your-first-ai-video",
+      "checkedAt": "2026-12-17"
+    },
+    "offline": {
+      "value": "no",
+      "source": "https://www.spokesx.com/docs",
+      "checkedAt": "2026-12-17"
+    },
+    "accountRequired": {
+      "value": "yes",
+      "note": "Studio video rendering requires a paid workspace account; public pre-production calculators under /tools run in the browser without an account.",
+      "source": "https://www.spokesx.com/pricing",
+      "checkedAt": "2026-12-17"
+    },
+    "api": {
+      "value": "no",
+      "source": "https://www.spokesx.com/faq",
+      "checkedAt": "2026-12-17"
+    },
+    "fileTypes": {
+      "value": [
+        "mp4",
+        "srt",
+        "vtt",
+        "csv",
+        "json"
+      ],
+      "source": "https://www.spokesx.com/tools",
+      "checkedAt": "2026-12-17"
+    }
+  }
+}
