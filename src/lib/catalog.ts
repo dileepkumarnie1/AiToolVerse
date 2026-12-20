@@ -5,9 +5,11 @@ import trendsData from '../data/trends.json';
 import rivals from '../data/rivals.json';
 import changesData from '../data/changes.json';
 import removedData from '../data/removed-tools.json';
+import priceChecksData from '../data/price-checks.json';
 import { importDate, type FeedInput } from './feed';
 import { facetsOf, today } from './offer';
 import { freeList, type FreeList } from './freeList';
+import { isPriceReason, type PriceCheck } from './priceReason';
 import type { Capability, Category, Choice, Comparison, Pipeline, PipelineIndexEntry, Tool, ToolCompareEntry, ToolIndexEntry, TrendData, WeeklyIssue } from './types';
 
 const toolModules = import.meta.glob<Tool>('../data/tools/*.json', { eager: true, import: 'default' });
@@ -241,3 +243,14 @@ export const feedInput = (): FeedInput => ({
 
 /** U16: the verified free-plan list for one capability (D16), checked against today's build date. */
 export const freeListFor = (capabilityId: string): FreeList => freeList(tools, [capabilityId], today());
+
+/**
+ * U21: why a tool's price is not checked yet (src/data/price-checks.json), or undefined. Validation removes an
+ * entry once the tool has a current checked offer, so a recorded price always wins.
+ */
+const priceChecks = priceChecksData as Record<string, { reason: string; tried: string; note: string }>;
+export function priceCheckFor(slug: string): PriceCheck | undefined {
+  const c = priceChecks[slug];
+  return c && isPriceReason(c.reason) ? { reason: c.reason, tried: c.tried, note: c.note } : undefined;
+}
+

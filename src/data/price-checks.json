@@ -1,0 +1,97 @@
+{
+  "acrobat-ai-assistant": {
+    "reason": "no-public-price",
+    "tried": "2026-12-20",
+    "note": "The AI features come with several plans or an add-on, and the page does not say which price buys them."
+  },
+  "ahrefs": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page did not show prices as text to our checker."
+  },
+  "bubble": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page did not show prices as text to our checker."
+  },
+  "character-ai": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page refused our automated checker."
+  },
+  "filmora": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page did not show prices as text to our checker."
+  },
+  "freepik": {
+    "reason": "page-missing",
+    "tried": "2026-12-20",
+    "note": "The pricing page now redirects to another site (magnific.com)."
+  },
+  "genspark": {
+    "reason": "needs-sign-in",
+    "tried": "2026-12-20",
+    "note": "Prices are shown only after signing in."
+  },
+  "gptzero": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page shows no prices without a full browser."
+  },
+  "kimi": {
+    "reason": "needs-sign-in",
+    "tried": "2026-12-20",
+    "note": "Prices are shown only after signing in."
+  },
+  "leonardo-ai": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page refused our automated checker."
+  },
+  "microsoft-copilot": {
+    "reason": "page-missing",
+    "tried": "2026-12-20",
+    "note": "The pricing pages we know of are gone or did not load."
+  },
+  "nightcafe": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page refused our automated checker."
+  },
+  "openai-codex": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page refused our automated checker."
+  },
+  "perplexity-ai": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page refused our automated checker."
+  },
+  "poe": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page refused our automated checker."
+  },
+  "quillbot": {
+    "reason": "needs-browser",
+    "tried": "2026-12-20",
+    "note": "The pricing page refused our automated checker."
+  },
+  "slack-ai": {
+    "reason": "no-public-price",
+    "tried": "2026-12-20",
+    "note": "The AI features come with several plans or an add-on, and the page does not say which price buys them."
+  },
+  "writer": {
+    "reason": "no-public-price",
+    "tried": "2026-12-20",
+    "note": "The maker shows a free trial but no price; larger plans are on request."
+  },
+  "zoom-ai-companion": {
+    "reason": "no-public-price",
+    "tried": "2026-12-20",
+    "note": "The AI features come with several plans or an add-on, and the page does not say which price buys them."
+  }
+}

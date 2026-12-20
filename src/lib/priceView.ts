@@ -9,6 +9,7 @@
 import { budgetPlans, facetsOf, formatPrice, isCurrent } from './offer.ts';
 import { saving } from './costs.ts';
 import type { Access, Offer, Plan, Pricing, ToolFacets } from './types';
+import { REASON_SHORT, type PriceCheck } from './priceReason.ts';
 
 export const CATALOG_LABEL: Record<Pricing, string> = { free: 'Free', freemium: 'Free plan', paid: 'Paid' };
 
@@ -70,9 +71,10 @@ export function priceView(tool: PriceInput, today: string): PriceView {
 export const permanentlyFree = (v: PriceView) => v.verified && (v.kind === 'free' || v.kind === 'free-plan');
 
 /** The label with its status, for text surfaces (Markdown, llms.txt): "Free plan (checked 14 Dec 2026)" or "Free plan (not checked)". */
-export function priceText(v: PriceView, longDate: (iso: string) => string): string {
+export function priceText(v: PriceView, longDate: (iso: string) => string, check?: PriceCheck): string {
   if (v.verified) return `${v.label}${v.from ? `, ${v.from}` : ''} (checked ${longDate(v.checked!)})`;
-  return `${v.label} (${v.stale ? `last checked ${longDate(v.checked!)}, may be out of date` : 'not checked'})`;
+  if (v.stale) return `${v.label} (last checked ${longDate(v.checked!)}, may be out of date)`;
+  return `${v.label} (not checked${check ? `: ${REASON_SHORT[check.reason]}` : ''})`;
 }
 
 /**

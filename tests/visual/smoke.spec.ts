@@ -430,3 +430,14 @@ test('best free: answer, table and links to the source', async ({ page, problems
   await expect(page.locator('a[href="/best/chat-assistant/free/"]')).toBeVisible();
   expect(problems).toEqual([]);
 });
+
+// U21: a tool whose pricing page we could not read says why, and still says "not checked".
+test('price not checked: the reason is shown, never a guessed price', async ({ page, problems }) => {
+  await openSettled(page, '/tools/perplexity-ai/');
+  const panel = page.locator('.price-panel');
+  await expect(panel).toContainText('We have not checked prices yet. We tried on');
+  await expect(panel).not.toContainText('Checked on');
+  await page.goto('/alternatives/chatgpt/');
+  await expect(page.locator('.free-table').first()).toContainText('Not checked: ');
+  expect(problems).toEqual([]);
+});

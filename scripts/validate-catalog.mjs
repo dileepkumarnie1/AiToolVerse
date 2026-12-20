@@ -106,6 +106,23 @@ for (const [slug, note] of Object.entries(removed)) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(note.removedAt ?? '')) errors.push(`${where}: "removedAt" must be a date`);
 }
 
+// src/data/price-checks.json (U21): why a tool's price is not checked yet. Each entry must name a listed tool
+// that has no current checked offer (once its price is recorded, the entry goes), a known reason and a date.
+const PRICE_CHECKS_FILE = join(ROOT, 'src/data/price-checks.json');
+const priceChecks = existsSync(PRICE_CHECKS_FILE) ? JSON.parse(readFileSync(PRICE_CHECKS_FILE, 'utf8')) : {};
+const PRICE_REASONS = ['needs-browser', 'needs-sign-in', 'no-public-price', 'region-only', 'page-missing'];
+for (const [slug, check] of Object.entries(priceChecks)) {
+  const where = `price-checks.json "${slug}"`;
+  if (!slugs.has(slug)) { errors.push(`${where}: not a listed tool`); continue; }
+  if (!PRICE_REASONS.includes(check.reason)) errors.push(`${where}: unknown reason "${check.reason}"`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(check.tried ?? '') || Number.isNaN(Date.parse(check.tried))) errors.push(`${where}: "tried" must be a date`);
+  if (typeof check.note !== 'string' || check.note.length < 10 || check.note.length > 200 || /[<>]/.test(check.note)) errors.push(`${where}: needs a plain "note" (10 to 200 characters)`);
+  const extra = Object.keys(check).filter((k) => !['reason', 'tried', 'note'].includes(k));
+  if (extra.length) errors.push(`${where}: unknown keys ${extra.join(', ')}`);
+  const offer = readToolBySlug.get(slug)?.offer;
+  if (offer && (Date.now() - Date.parse(offer.checkedAt)) / 86_400_000 <= FRESH_DAYS) errors.push(`${where}: the tool now has a current checked offer; remove this entry`);
+}
+
 // src/data/changes.json: dated changes to verified facts (scripts/fact-changes.mjs). Every record must be
 // reviewed, unique and about a tool that is listed or was removed.
 const CHANGES_FILE = join(ROOT, 'src/data/changes.json');

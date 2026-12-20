@@ -2,6 +2,7 @@
 // better than HTML. Served at /index.md, /tools/<slug>.md and /pipelines/<slug>.md. Tool and pipeline pages
 // link theirs from <head>; the Worker serves /index.md at / to agents that ask for text/markdown.
 import {
+  priceCheckFor,
   alternativesFor,
   capabilityById,
   categories,
@@ -38,7 +39,7 @@ const FACT_LABEL: Record<keyof NonNullable<Tool['facts']>, string> = {
 };
 
 /** One price wording with its check status (U05), judged on the build date. */
-const price = (t: Tool) => priceText(priceView(t, today()), longDate);
+const price = (t: Tool) => priceText(priceView(t, today()), longDate, priceCheckFor(t.slug));
 
 // Verified plans and facts, each with its source and check date. Nothing when none have been checked.
 function offerSection(tool: Tool): string[] {

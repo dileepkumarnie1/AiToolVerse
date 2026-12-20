@@ -5,7 +5,7 @@ import ToolTile from '../../components/ToolTile';
 import SaveToolButton from '../../components/SaveToolButton';
 import { CompareToggle } from '../../components/ToolActions';
 import ShareLink from '../../components/ShareLink.astro';
-import { alternativesFor, capabilityById, categoryById, categoryOf, comparisonsWith, hasAlternativesPage, pipelinesUsingTool, pipelinesForCapability, tools } from '../../lib/catalog';
+import { priceCheckFor, alternativesFor, capabilityById, categoryById, categoryOf, comparisonsWith, hasAlternativesPage, pipelinesUsingTool, pipelinesForCapability, tools } from '../../lib/catalog';
 import { ACCESS_LABEL, SKILL_LABEL, longDate, shortName } from '../../lib/labels';
 import { describePlan, today } from '../../lib/offer';
 import { priceView, structuredOffer } from '../../lib/priceView';
@@ -48,6 +48,7 @@ const host = new URL(tool.url).hostname.replace(/^www\./, '');
 // U05: one price wording, and the verified plans only while the check is current (H05).
 const price = priceView(tool, today());
 const offer = price.verified ? tool.offer : undefined;
+const priceCheck = offer ? undefined : priceCheckFor(tool.slug);
 const limitation = tool.cons[0];
 const description = pickDescription(
   `${tool.name}: ${tool.tagline} How to get started, pros and cons, pricing and the best alternatives.`,
@@ -140,7 +141,9 @@ const title = toolTitle(tool.name, primary.label);
         <p class="mt-2 text-sm text-(--text)">
           {price.stale
             ? <>We last checked prices on {longDate(price.checked!)}, so they may be out of date. Our listing says <span class="font-semibold text-(--text-strong)">{price.label}</span>.</>
-            : <>We have not checked prices yet. Our listing says <span class="font-semibold text-(--text-strong)">{price.label}</span>.</>}
+            : priceCheck
+              ? <>We have not checked prices yet. We tried on {longDate(priceCheck.tried)}. {priceCheck.note} Our listing says <span class="font-semibold text-(--text-strong)">{price.label}</span>.</>
+              : <>We have not checked prices yet. Our listing says <span class="font-semibold text-(--text-strong)">{price.label}</span>.</>}
           {' '}Check the official site before you pay.
         </p>
       )}
