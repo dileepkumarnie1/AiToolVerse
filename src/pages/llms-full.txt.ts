@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { categories, categoryOf, pipelines, tools } from '../lib/catalog';
+import { categories, categoryOf, pipelines, priceCheckFor, tools } from '../lib/catalog';
 import { longDate } from '../lib/labels';
 import { today } from '../lib/offer';
 import { priceText, priceView } from '../lib/priceView';
@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
     .map((category) => {
       const rows = tools
         .filter((t) => categoryOf(t) === category.id)
-        .map((t) => `- [${t.name}](${SITE}/tools/${t.slug}.md): ${t.tagline} (${priceText(priceView(t, today()), longDate)})`);
+        .map((t) => `- [${t.name}](${SITE}/tools/${t.slug}.md): ${t.tagline} (${priceText(priceView(t, today()), longDate, priceCheckFor(t.slug))})`);
       return rows.length ? `## ${category.label}\n\n${category.description}\n\n${rows.join('\n')}` : '';
     })
     .filter(Boolean);

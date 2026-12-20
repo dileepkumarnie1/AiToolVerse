@@ -300,9 +300,9 @@
     "semantic_hash": "4deea2264b4f29c6451b2293dc172f21"
   },
   "scripts/validate-catalog.mjs": {
-    "mtime": 1797446794.389164,
-    "seen": 1797446924.3571062,
-    "ast_hash": "6ba119b5122ae149f55131a17db16d57",
+    "mtime": 1797787479.7648225,
+    "seen": 1797787683.6708953,
+    "ast_hash": "84fe0bc7fcf7fa97b4ed13bd84ae51da",
     "semantic_hash": ""
   },
   "scripts/visual-summary.mjs": {
@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "src/lib/catalog.ts": {
-    "mtime": 1797601797.9510872,
-    "seen": 1797602049.797135,
-    "ast_hash": "07b16f4b23d705359a93235d000e75fb",
+    "mtime": 1797787498.5993624,
+    "seen": 1797787683.670965,
+    "ast_hash": "ae11032a23b844b5746ffe135460e191",
     "semantic_hash": ""
   },
   "src/lib/firebase.ts": {
@@ -510,9 +510,9 @@
     "semantic_hash": ""
   },
   "src/lib/markdown.ts": {
-    "mtime": 1797480607.4479055,
-    "seen": 1797480974.2275538,
-    "ast_hash": "017faa7f6b026f7e7eba93abb7b29c8d",
+    "mtime": 1797787505.9066408,
+    "seen": 1797787683.6709762,
+    "ast_hash": "c721f10c23fe258a2eb76f8cb0bb3c0c",
     "semantic_hash": ""
   },
   "src/lib/match.ts": {
@@ -636,9 +636,9 @@
     "semantic_hash": ""
   },
   "src/pages/llms-full.txt.ts": {
-    "mtime": 1797480607.4481099,
-    "seen": 1797480974.2275996,
-    "ast_hash": "92a83a882395377d708a84c89df4f94b",
+    "mtime": 1797787503.6255057,
+    "seen": 1797787683.671026,
+    "ast_hash": "f68997662db95baad41c563f885cc1f4",
     "semantic_hash": ""
   },
   "src/pages/llms.txt.ts": {
@@ -738,9 +738,9 @@
     "semantic_hash": "216a02dd1b252c5726eaddca885aaedd"
   },
   "src/pages/tools/[slug].astro": {
-    "mtime": 1797615400.3452652,
-    "seen": 1797615735.870057,
-    "ast_hash": "77c473a7323b2aad1c98519c045f7e74",
+    "mtime": 1797787593.786581,
+    "seen": 1797787683.6710472,
+    "ast_hash": "0b8e6bc2dc79a2b44bae826f88c81923",
     "semantic_hash": ""
   },
   "src/pages/tools/[slug].md.ts": {
@@ -840,9 +840,9 @@
     "semantic_hash": ""
   },
   "tests/visual/smoke.spec.ts": {
-    "mtime": 1797601933.0320556,
-    "seen": 1797602049.7972405,
-    "ast_hash": "762e20a484004f90a5732f78929f8877",
+    "mtime": 1797787602.006559,
+    "seen": 1797787683.6710699,
+    "ast_hash": "a8597508606326a09702e52c52e1ea62",
     "semantic_hash": ""
   },
   "tests/visual/visual.spec.ts": {
@@ -972,9 +972,9 @@
     "semantic_hash": ""
   },
   "scripts/search-test.mjs": {
-    "mtime": 1797449304.5454621,
-    "seen": 1797449789.461393,
-    "ast_hash": "bea9ec3e829e4515c39f081a4242907f",
+    "mtime": 1797786148.3057773,
+    "seen": 1797787683.670887,
+    "ast_hash": "8f4dfa8a233362f80ff0947ec32c55a0",
     "semantic_hash": ""
   },
   "src/lib/intent.ts": {
@@ -1212,9 +1212,9 @@
     "semantic_hash": ""
   },
   "scripts/price-test.mjs": {
-    "mtime": 1797480678.2179995,
-    "seen": 1797480974.2274203,
-    "ast_hash": "7d647b2c889b78d4b0ee3fba59c3cb11",
+    "mtime": 1797787528.5973911,
+    "seen": 1797787683.6708856,
+    "ast_hash": "04c71a736a456b4b6d53eac717075e5f",
     "semantic_hash": ""
   },
   "src/components/PriceLabel.tsx": {
@@ -1224,9 +1224,9 @@
     "semantic_hash": ""
   },
   "src/lib/priceView.ts": {
-    "mtime": 1797480670.403674,
-    "seen": 1797480974.2275589,
-    "ast_hash": "ca12161864e3354fe3722da297e30c0a",
+    "mtime": 1797787498.6012769,
+    "seen": 1797787683.6709824,
+    "ast_hash": "8e955fa1cee374daccf1566003fb2dbe",
     "semantic_hash": ""
   },
   "src/scripts/altFilters.ts": {
@@ -1488,15 +1488,21 @@
     "semantic_hash": ""
   },
   "src/components/AnswerTable.astro": {
-    "mtime": 1797615365.942831,
-    "seen": 1797615735.8698268,
-    "ast_hash": "647c16f33fe829be99ca205c5a844cf6",
+    "mtime": 1797787498.6027312,
+    "seen": 1797787683.6708992,
+    "ast_hash": "339edcbda0347f59af5dec80029551c7",
     "semantic_hash": ""
   },
   "src/lib/answer.ts": {
     "mtime": 1797615340.8068302,
     "seen": 1797615735.8699272,
     "ast_hash": "1337d6459bcb3fe1709e1263d2beb38d",
+    "semantic_hash": ""
+  },
+  "src/lib/priceReason.ts": {
+    "mtime": 1797787593.7825584,
+    "seen": 1797787683.6709812,
+    "ast_hash": "bc16a8f0492046ae4e1a8caf74abe43c",
     "semantic_hash": ""
   },
   "package-lock.json": {

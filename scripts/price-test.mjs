@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { CATALOG_LABEL, lowerStart, permanentlyFree, priceText, priceView, structuredOffer } from '../src/lib/priceView.ts';
 import { facetsOf } from '../src/lib/offer.ts';
+import { PRICE_REASONS, REASON_SHORT, isPriceReason, notCheckedText } from '../src/lib/priceReason.ts';
 
 let passed = 0;
 const test = (name, fn) => {
@@ -116,6 +117,33 @@ test('lower starting price: only same currency, current checks and full coverage
   const mixed = offer({ access: 'paid', plans: [plan('Pro', 1000), plan('Pro', 90000, 'month', 'INR')] });
   const aMixed = offer({ access: 'paid', plans: [plan('Pro', 2000), plan('Pro', 50000, 'month', 'INR')] });
   assert.equal(lowerStart(aMixed, mixed, ['writing'], ['writing'], TODAY), undefined, 'a contradicting currency blocks the claim');
+});
+
+
+// U21: why a price is not checked yet.
+test('a recorded attempt words "not checked" with its reason, never as a price', () => {
+  const v = priceView({ pricing: 'freemium' }, TODAY);
+  const check = { reason: 'no-public-price', tried: '2026-12-20', note: 'The page shows no price.' };
+  assert.equal(priceText(v, long, check), 'Free plan (not checked: no public price)');
+  assert.equal(priceText(v, long), 'Free plan (not checked)');
+  assert.equal(notCheckedText(check), 'Not checked: no public price');
+  assert.equal(notCheckedText(), 'Not checked');
+});
+
+test('a checked or stale offer ignores a recorded attempt', () => {
+  const check = { reason: 'needs-browser', tried: '2026-12-20', note: 'Blocked.' };
+  const current = priceView({ pricing: 'paid', offer: offer({ access: 'paid', plans: [plan('Pro', 2000)] }) }, TODAY);
+  assert.ok(!priceText(current, long, check).includes('blocks'));
+  const stale = priceView({ pricing: 'paid', offer: offer({ access: 'paid', checkedAt: '2026-09-01' }) }, TODAY);
+  assert.ok(priceText(stale, long, check).includes('may be out of date') && !priceText(stale, long, check).includes('blocks'));
+});
+
+test('every reason has words, and src/data/price-checks.json uses only known reasons', () => {
+  for (const r of PRICE_REASONS) assert.ok(REASON_SHORT[r]?.length > 3, r);
+  const data = JSON.parse(readFileSync(new URL('../src/data/price-checks.json', import.meta.url), 'utf8'));
+  assert.ok(Object.keys(data).length > 0);
+  for (const [slug, c] of Object.entries(data)) assert.ok(isPriceReason(c.reason), `${slug}: ${c.reason}`);
+  assert.equal(isPriceReason('no'), false);
 });
 
 console.log(`${passed} price tests passed`);

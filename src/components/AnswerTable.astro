@@ -3,6 +3,8 @@ import { longDate } from '../lib/labels';
 import type { Tool } from '../lib/types';
 import { priceView } from '../lib/priceView';
 import { today } from '../lib/offer';
+import { priceCheckFor } from '../lib/catalog';
+import { notCheckedText } from '../lib/priceReason';
 
 // U17: the short table under a page's answer (best and alternatives pages): tool, what it is listed for, its
 // price as the site words it everywhere, and when the price was checked, linked to the source. Reuses the U16
@@ -15,7 +17,7 @@ interface Props {
 }
 const { tools, caption, job } = Astro.props;
 const on = today();
-const rows = tools.map((t) => ({ t, price: priceView(t, on) }));
+const rows = tools.map((t) => ({ t, price: priceView(t, on), check: priceCheckFor(t.slug) }));
 ---
 
 <table class="free-table">
@@ -30,7 +32,7 @@ const rows = tools.map((t) => ({ t, price: priceView(t, on) }));
   </thead>
   <tbody>
     {
-      rows.map(({ t, price }) => (
+      rows.map(({ t, price, check }) => (
         <tr>
           <th scope="row" data-label="Tool">
             <a href={`/tools/${t.slug}/`} class="free-tool">
@@ -46,6 +48,8 @@ const rows = tools.map((t) => ({ t, price: priceView(t, on) }));
                 {longDate(t.offer.checkedAt)}
                 <span class="sr-only"> (opens the maker's pricing page)</span>
               </a>
+            ) : check ? (
+              <span title={check.note}>{notCheckedText(check)}</span>
             ) : (
               'Not checked'
             )}

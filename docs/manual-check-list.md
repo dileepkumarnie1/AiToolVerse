@@ -386,6 +386,8 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 
 ## Browser check, 20 December 2026 (D23)
 
+The reasons below are also in `src/data/price-checks.json`, which the site shows next to "Not checked" (U21). When you record a price for one of these tools, remove its entry there too; validation fails until you do.
+
 Pricing pages opened in headless Chromium with the honest user agent, no sign-in. Recorded: Grok, Midjourney, Canva AI, Synthesia (now freemium: a $0 Basic plan), Adobe Firefly, Mistral Le Chat (now freemium: a $14.99 Pro plan), CapCut, Adobe Express, Wix, Adobe Photoshop and ChatPDF (free plan only). Still unknown, with the reason:
 
 | Tool | Reason | What happened |
