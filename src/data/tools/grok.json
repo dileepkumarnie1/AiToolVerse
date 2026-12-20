@@ -22,5 +22,34 @@
   "popularity": 90,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "unknown",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Plus",
+        "amount": 800,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Premium",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Super",
+        "amount": 10000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      }
+    ],
+    "source": "https://grok.com/plans",
+    "checkedAt": "2026-12-20"
+  }
 }

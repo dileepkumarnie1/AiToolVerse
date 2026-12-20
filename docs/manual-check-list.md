@@ -169,13 +169,13 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Runway | Monthly-billing prices, Team and Enterprise | $15, $35 and $95 appear without a label; only the annual prices ($12, $28, $76 a month) are labelled. The Team tab didn't load as text. |
 | n8n | Monthly prices, trial length, Community edition | Only annual EUR prices show. The trial needs no card but its length isn't stated. The page doesn't say the self-hosted Community edition is free, so `access` stays unknown. |
 | Udio | Paid plan prices, trial card | The pricing page shows no text without a browser. The help centre names Standard and Pro subscriptions and a 7-day Standard trial, so `pricing` is now freemium, but no current prices are stated. |
-| Perplexity | All prices | perplexity.ai/pricing is a 404; /pro shows no text without a browser. |
+| Perplexity | All prices | perplexity.ai/pricing is a 404; /pro shows no text without a browser, and on 20 Dec 2026 it refused a headless browser too (403). |
 | QuillBot, Gamma | All prices | Their pricing pages refuse automated reading (403). |
 | v0 | Plus price | Plus shows $30 with $90 struck through, with no end date, so it may be a promotion. Only the free plan is recorded; Business is $100 per user a month. |
 | Lovable, Bolt | Yearly prices | The pages say "2 months free" (Lovable) and "save up to 28%" (Bolt) yearly, but show no yearly figures as text. Only monthly prices are recorded. |
 | Notion AI | AI add-on | The page shows Notion AI as a trial on Free and Plus and included with Business; no add-on price is stated in the visible text. |
 | Leonardo, Canva, Make | All prices | Their pricing pages refuse automated reading (403). |
-| Microsoft Copilot, Adobe Firefly, GPTZero | All prices | Their pricing pages show no prices without a browser (Copilot's old pricing address is a 404). |
+| Microsoft Copilot, GPTZero | All prices | Their pricing pages show no prices without a browser (Copilot's old pricing address is a 404; on 20 Dec 2026 its Microsoft 365 pricing pages failed to load in a headless browser). Adobe Firefly was recorded on 20 Dec 2026. |
 | CapCut | All prices | The page shows first-month promotional per-second prices and "save up to 80%" offers; the regular plan prices are unclear. |
 | Elicit | All prices | The page shows two different sets of prices for the same plans (Pro $39 and $49 a month billed yearly). |
 | DeepL | Free plan, USD and monthly prices | The page served euro prices for Germany, billed yearly only; it doesn't describe the free translator's limits. |
@@ -383,3 +383,19 @@ Pricing and product facts (`offer`, `facts`; see `scripts/lib/catalog.mjs`) that
 | Claude | Prices | Only the $100 Max tier is shown as text. |
 | Superagent | Free plan | The catalog mentions a free plan, but the pricing page shows only paid plans. Owner to check. |
 | Freshdesk Freddy, Power Automate | Monthly prices | Only yearly-billed prices are recorded. |
+
+## Browser check, 20 December 2026 (D23)
+
+Pricing pages opened in headless Chromium with the honest user agent, no sign-in. Recorded: Grok, Midjourney, Canva AI, Synthesia (now freemium: a $0 Basic plan), Adobe Firefly, Mistral Le Chat (now freemium: a $14.99 Pro plan), CapCut, Adobe Express, Wix, Adobe Photoshop and ChatPDF (free plan only). Still unknown, with the reason:
+
+| Tool | Reason | What happened |
+|---|---|---|
+| Perplexity, QuillBot, Leonardo Ai, NightCafe, Poe, Character.AI, OpenAI Codex | needs-browser | The site refused the headless browser (403). Check in a normal browser. |
+| Microsoft Copilot | page-missing | The old pricing address is a 404 and the Microsoft 365 pricing pages did not load. |
+| Genspark, Kimi | needs-sign-in | Genspark's pricing address sends visitors to sign-in; Kimi's lists features but no prices without an account. |
+| Writer | no-public-price | Starter shows a 14-day free trial and no price; Enterprise is on request. |
+| Bubble, Filmora, Ahrefs | needs-browser | Prices or plan names did not render as text in the headless browser. |
+| Slack AI, Zoom AI Companion, Acrobat AI Assistant | no-public-price | The AI features are add-ons or come with several plans; the page does not say which price buys them. |
+| Freepik | page-missing | freepik.com/pricing now redirects to magnific.com/pricing. Health check: has Freepik renamed or moved? |
+| Midjourney (text) | - | Prices recorded. The catalog's con "Requires using Discord" looks out of date: the help centre lists the Midjourney website. Health check. |
+

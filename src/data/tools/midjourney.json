@@ -22,5 +22,69 @@
   "skillLevel": "beginner",
   "popularity": 93,
   "addedAt": "2026-01-01",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "paid",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Basic",
+        "amount": 1000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Standard",
+        "amount": 3000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 6000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Mega",
+        "amount": 12000,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Basic (yearly)",
+        "amount": 9600,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Standard (yearly)",
+        "amount": 28800,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (yearly)",
+        "amount": 57600,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Mega (yearly)",
+        "amount": 115200,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "source": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
+    "checkedAt": "2026-12-20"
+  }
 }

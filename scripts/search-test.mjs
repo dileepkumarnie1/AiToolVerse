@@ -65,7 +65,9 @@ const rankFn = (q) => rank(index, q, candidates, capabilities);
 const COMPARISONS = new Set(['chatgpt-vs-claude', 'fireflies-ai-vs-otter-ai', 'claude-vs-gemini']);
 const ALTERNATIVES = new Set(['chatgpt', 'otter-ai']);
 const ctx = { names: createNameIndex(TOOLS), comparisons: COMPARISONS, alternatives: ALTERNATIVES };
-const TODAY = '2026-12-16';
+// "Today" for these tests: never before the newest check in the catalog, or new checks
+// would count as not yet made (a check dated after "today" is not current).
+const TODAY = raw.reduce((max, t) => (t.offer?.checkedAt > max ? t.offer.checkedAt : max), '2026-12-16');
 const filters = (fields) => ({ ...DEFAULT_FILTERS, ...fields });
 const search = (q, fields = {}, today = TODAY) => searchTools(TOOLS, filters({ q, ...fields }), ctx, rankFn, today);
 const intentOf = (q) => parseQuery(q, ctx).intent;
