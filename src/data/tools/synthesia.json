@@ -19,11 +19,55 @@
     "voice-tts",
     "translation"
   ],
-  "pricing": "paid",
+  "pricing": "freemium",
   "openSource": false,
   "skillLevel": "beginner",
   "popularity": 96,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Basic",
+        "amount": 0,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Starter",
+        "amount": 1900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Pro",
+        "amount": 8900,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person"
+      },
+      {
+        "name": "Starter (yearly)",
+        "amount": 16800,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      },
+      {
+        "name": "Pro (yearly)",
+        "amount": 52800,
+        "currency": "USD",
+        "period": "year",
+        "unit": "person"
+      }
+    ],
+    "freeLimits": "500 credits a month; videos carry a Synthesia watermark",
+    "source": "https://www.synthesia.io/pricing",
+    "checkedAt": "2026-12-20"
+  }
 }

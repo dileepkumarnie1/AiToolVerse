@@ -25,5 +25,12 @@
   "popularity": 78,
   "addedAt": "2026-11-13",
   "reviewedAt": "2026-12-05",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "free-plan",
+    "billing": "subscription",
+    "freeLimits": "2 documents a day, no sign-up needed",
+    "source": "https://www.chatpdf.com/",
+    "checkedAt": "2026-12-20"
+  }
 }

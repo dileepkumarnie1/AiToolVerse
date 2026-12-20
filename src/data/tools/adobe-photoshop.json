@@ -26,5 +26,32 @@
   "popularity": 94,
   "addedAt": "2026-12-06",
   "reviewedAt": "2026-12-06",
-  "source": "manual"
+  "source": "manual",
+  "offer": {
+    "access": "trial",
+    "billing": "subscription",
+    "plans": [
+      {
+        "name": "Photoshop",
+        "amount": 2299,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      },
+      {
+        "name": "Creative Cloud Pro",
+        "amount": 6999,
+        "currency": "USD",
+        "period": "month",
+        "unit": "person",
+        "annualCommitment": true
+      }
+    ],
+    "trial": {
+      "days": 7
+    },
+    "source": "https://www.adobe.com/products/photoshop/plans.html",
+    "checkedAt": "2026-12-20"
+  }
 }
