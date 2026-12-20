@@ -1,0 +1,73 @@
+{
+  "slug": "2026-12-20",
+  "number": 5,
+  "date": "2026-12-20",
+  "title": "This week in AI: 20 December 2026",
+  "intro": "The AI stories people discussed most this week, and the tools at the centre of the conversation.",
+  "news": [
+    {
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "source": "twitter.com",
+      "points": 2099,
+      "discussion": "https://news.ycombinator.com/item?id=50965083"
+    },
+    {
+      "title": "Mistral 5 Nano and Flash",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "source": "mistral.ai",
+      "points": 1680,
+      "discussion": "https://news.ycombinator.com/item?id=50940325"
+    },
+    {
+      "title": "We call upon Congress to protect open source and open-weight A.I.",
+      "url": "https://openintelligence.foundation/protect-open-models/",
+      "source": "openintelligence.foundation",
+      "points": 1240,
+      "discussion": "https://news.ycombinator.com/item?id=50913048"
+    },
+    {
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "source": "simonwillison.net",
+      "points": 950,
+      "discussion": "https://news.ycombinator.com/item?id=50899404"
+    },
+    {
+      "title": "Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "source": "blog.google",
+      "points": 811,
+      "discussion": "https://news.ycombinator.com/item?id=50953587"
+    },
+    {
+      "title": "Anthropic's Rattle Language",
+      "url": "https://github.com/anthropics/rattle",
+      "source": "github.com",
+      "points": 799,
+      "discussion": "https://news.ycombinator.com/item?id=50953345"
+    },
+    {
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source": "anthropic.com",
+      "points": 761,
+      "discussion": "https://news.ycombinator.com/item?id=50960304"
+    },
+    {
+      "title": "Gemini Titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "source": "blog.google",
+      "points": 742,
+      "discussion": "https://news.ycombinator.com/item?id=50921547"
+    }
+  ],
+  "tools": [
+    "claude",
+    "gemini",
+    "deepseek-chat",
+    "mistral-le-chat",
+    "openrouter",
+    "google-antigravity"
+  ]
+}
