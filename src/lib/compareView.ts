@@ -289,7 +289,7 @@ function moreOf(model: CompareModel, rows: RowView[], w: Words, base: number, tr
   const extra = [
     factLine('access'),
     factLine('cost'),
-    `Of ${rows.length} facts in the table, ${differ} differ, ${same} match${partly ? `, ${partly} ${partly === 1 ? 'is' : 'are'} checked for only some tools` : ''} and ${unknown} ${unknown === 1 ? 'is' : 'are'} not checked yet.`,
+    `Of ${rows.length} facts in the table, ${differ} ${differ === 1 ? 'differs' : 'differ'}, ${same} ${same === 1 ? 'matches' : 'match'}${partly ? `, ${partly} ${partly === 1 ? 'is' : 'are'} checked for only some tools` : ''} and ${unknown} ${unknown === 1 ? 'is' : 'are'} not checked yet.`,
   ].filter(Boolean);
   const filler = ['Each checked fact below links to its source and the date we checked it.', 'Not checked means we have not confirmed it, not that the tool lacks it.'];
   return fitAnswer({ lead: [], extra, filler }, base);

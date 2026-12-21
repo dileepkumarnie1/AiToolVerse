@@ -1062,9 +1062,9 @@
     "semantic_hash": ""
   },
   "scripts/compare-test.mjs": {
-    "mtime": 1797831612.7220953,
-    "seen": 1797831643.6239755,
-    "ast_hash": "553180da2e698bc530b4797a280a0762",
+    "mtime": 1797831908.6857693,
+    "seen": 1797831981.3431783,
+    "ast_hash": "1fc86be61da5c2597d4d7b35dd13b3b5",
     "semantic_hash": ""
   },
   "src/lib/compare.ts": {
@@ -1392,9 +1392,9 @@
     "semantic_hash": ""
   },
   "src/lib/compareView.ts": {
-    "mtime": 1797831545.095928,
-    "seen": 1797831643.6240976,
-    "ast_hash": "100d3ea8ad0516ab6da9cc59c2eea973",
+    "mtime": 1797831908.6846685,
+    "seen": 1797831981.3433669,
+    "ast_hash": "1a4115bd97d04a329f14825e65195779",
     "semantic_hash": ""
   },
   "src/scripts/compareView.ts": {

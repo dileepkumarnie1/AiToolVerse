@@ -428,7 +428,7 @@ test('view: a partly checked row is never counted as a difference', () => {
   assert.ok(partial > 0);
   const text = [v.headline, v.tradeoff, v.more].filter(Boolean).join(' ');
   assert.ok(text.includes('facts in the table'), text);
-  assert.ok(text.includes(`${different} differ`), text);
+  assert.ok(text.includes(`${different} ${different === 1 ? 'differs' : 'differ'},`), text);
   assert.ok(text.includes('checked for only some tools'), text);
 });
 
