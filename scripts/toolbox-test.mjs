@@ -16,6 +16,8 @@ import { checkFiles, formatBytes, LIMITS } from '../src/lib/toolbox/limits.ts';
 import {
   addPageNumbers,
   addWatermark,
+  compressPdf,
+  fitSide,
   deletePages,
   everyNPages,
   extractPages,
@@ -34,6 +36,7 @@ import {
 } from '../src/lib/toolbox/pdf.ts';
 import { makeQr, qrPixels, qrSvg } from '../src/lib/toolbox/qr.ts';
 import { sniff } from '../src/lib/toolbox/sniff.ts';
+import { checkVideo, clock, parseTime, planGif, scaledSize, trimRange } from '../src/lib/toolbox/video.ts';
 import { countText } from '../src/lib/toolbox/text.ts';
 import { convertCase, dedupeLines, findReplace, searchPattern, sortLines, testRegex } from '../src/lib/toolbox/textTools.ts';
 import { cleanAiText, estimateTokens } from '../src/lib/toolbox/aiText.ts';
@@ -306,6 +309,98 @@ const makeJpeg = (w, h, { orientation, little, name = 'photo.jpg' } = {}) => {
 };
 const pageSizes = async (bytes) => (await PDFDocument.load(bytes)).getPages().map((p) => [Math.round(p.getWidth()), Math.round(p.getHeight())]);
 const apply = ([a, b, c, d, e, f], u, v) => [a * u + c * v + e, b * u + d * v + f];
+
+
+// --- PDF compress (D24) ---
+const bigJpeg = (w, h, pad = 60000) => {
+  const base = makeJpeg(w, h).bytes;
+  const com = Buffer.alloc(4 + Math.min(pad, 65000));
+  com.writeUInt16BE(0xfffe, 0);
+  com.writeUInt16BE(com.length - 2, 2);
+  return { name: 'big.jpg', bytes: new Uint8Array(Buffer.concat([Buffer.from(base.subarray(0, 2)), com, Buffer.from(base.subarray(2))])) };
+};
+const imagesIn = async (bytes) => {
+  const doc = await PDFDocument.load(bytes);
+  const out = [];
+  for (const [, o] of doc.context.enumerateIndirectObjects()) if (o instanceof PDFRawStream && o.dict.get(PDFName.of('Subtype')) === PDFName.of('Image')) out.push([o.dict.get(PDFName.of('Width')).asNumber(), o.getContents().length]);
+  return out;
+};
+
+test('fitSide caps the longest side and never enlarges', () => {
+  assert.deepEqual(fitSide(4000, 2000, 1600), { width: 1600, height: 800 });
+  assert.deepEqual(fitSide(800, 600, 1600), { width: 800, height: 600 });
+});
+
+test('compress PDF replaces a JPEG with a smaller copy and keeps the pages', async () => {
+  const src = { name: 'scan.pdf', bytes: await imagesToPdf([bigJpeg(3000, 2000), bigJpeg(2000, 3000)]) };
+  const small = makeJpeg(1600, 1067).bytes;
+  const calls = [];
+  const r = await compressPdf(src, 'medium', async (jpeg, opts) => { calls.push(opts); return { bytes: small, width: 1600, height: 1067 }; });
+  assert.equal(r.images, 2);
+  assert.equal(r.replaced, 2);
+  assert.ok(!r.unchanged && r.after < r.before / 10, `${r.before} -> ${r.after}`);
+  assert.deepEqual(calls[0], { maxSide: 1600, quality: 0.68 });
+  assert.deepEqual(await pageSizes(r.bytes), await pageSizes(src.bytes));
+  assert.deepEqual((await imagesIn(r.bytes)).map(([w, n]) => [w, n]), [[1600, small.length], [1600, small.length]]);
+});
+
+test('compress PDF keeps the original when nothing gets smaller', async () => {
+  const src = { name: 'a.pdf', bytes: await imagesToPdf([makeJpeg(40, 20)]) };
+  const r = await compressPdf(src, 'strong', async (jpeg) => ({ bytes: jpeg, width: 40, height: 20 }));
+  assert.equal(r.replaced, 0);
+  if (r.unchanged) assert.equal(r.bytes, src.bytes);
+  const failing = await compressPdf(src, 'light', async () => { throw new Error('decode failed'); });
+  assert.equal(failing.replaced, 0, 'an image the browser cannot decode is left as it is');
+});
+
+test('compress PDF refuses a file that is not a PDF', async () => {
+  await assert.rejects(compressPdf(makeJpeg(4, 2), 'light', async () => null), (e) => isToolboxError(e) && e.code === 'wrong-type');
+});
+
+
+// --- Video (D24) ---
+const ftyp = (brand) => new Uint8Array([0, 0, 0, 0x20, ...Buffer.from('ftyp'), ...Buffer.from(brand)]);
+test('video files are recognised by their bytes, not their names', () => {
+  assert.equal(sniff(ftyp('isom')), 'mp4');
+  assert.equal(sniff(ftyp('qt  ')), 'mov');
+  assert.equal(sniff(new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, 1])), 'webm');
+  assert.equal(checkVideo('a.mp4', 1000, ftyp('mp42')), 'mp4');
+  assert.throws(() => checkVideo('a.mp4', 1000, new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])), (e) => e.code === 'wrong-type' && /is a PDF, not an MP4/.test(e.message));
+  assert.throws(() => checkVideo('big.mp4', LIMITS.video.maxFileBytes + 1, ftyp('isom')), (e) => e.code === 'too-large');
+  assert.throws(() => checkVideo('e.mp4', 0, ftyp('isom')), (e) => e.code === 'empty');
+});
+
+test('times read as people type them', () => {
+  assert.equal(parseTime('65'), 65);
+  assert.equal(parseTime('1:05'), 65);
+  assert.equal(parseTime('1:02:03.5'), 3723.5);
+  assert.equal(parseTime(' 0:07.25 '), 7.25);
+  for (const bad of ['1:75', 'abc', '-3', '1::2', '']) assert.throws(() => parseTime(bad), (e) => e.code === 'bad-range', bad);
+  assert.equal(clock(65.5), '1:05.5');
+  assert.equal(clock(3725), '1:02:05');
+});
+
+test('a trim stays inside the video, and an empty end means the end', () => {
+  assert.deepEqual(trimRange('0:10', '', 60), { start: 10, end: 60 });
+  assert.deepEqual(trimRange('', '2:00', 60), { start: 0, end: 60 });
+  assert.throws(() => trimRange('0:30', '0:10', 60), (e) => e.code === 'bad-range');
+  assert.throws(() => trimRange('1:30', '', 60), (e) => e.code === 'bad-range');
+});
+
+test('compress keeps proportions, even sizes, and never enlarges', () => {
+  assert.deepEqual(scaledSize(1920, 1080, 720), { width: 1280, height: 720 });
+  assert.deepEqual(scaledSize(1080, 1920, 720), { width: 406, height: 720 });
+  assert.deepEqual(scaledSize(641, 359, 720), { width: 642, height: 360 });
+});
+
+test('a GIF plan caps length, width and frame rate', () => {
+  const p = planGif(2, 4, 1920, 1080, 10, 360);
+  assert.deepEqual([p.width, p.height, p.fps, p.delay, p.times.length], [360, 203, 10, 100, 20]);
+  assert.deepEqual(p.times.slice(0, 3), [2, 2.1, 2.2]);
+  assert.equal(planGif(0, 1, 1920, 1080, 60, 2000).fps, LIMITS.video.gifMaxFps);
+  assert.equal(planGif(0, 1, 1920, 1080, 10, 2000).width, LIMITS.video.gifMaxWidth);
+  assert.throws(() => planGif(0, LIMITS.video.gifMaxSeconds + 1, 640, 360, 10, 360), (e) => e.code === 'too-long');
+});
 
 test('JPEG orientation is read from EXIF in either byte order', () => {
   assert.equal(jpegOrientation(makeJpeg(4, 2).bytes), 1);

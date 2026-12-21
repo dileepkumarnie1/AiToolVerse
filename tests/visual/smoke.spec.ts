@@ -441,3 +441,36 @@ test('price not checked: the reason is shown, never a guessed price', async ({ p
   await expect(page.locator('.free-table').first()).toContainText('Not checked: ');
   expect(problems).toEqual([]);
 });
+
+// D24: a PDF's photos are made smaller by the browser's canvas, and a short clip becomes a GIF with WebCodecs.
+test('toolbox: compress a PDF and turn a clip into a GIF', async ({ page, problems }) => {
+  const { PDFDocument } = await import('pdf-lib');
+  await openSettled(page, '/toolbox/compress-pdf/');
+  const jpeg = await page.evaluate(async () => {
+    const c = document.createElement('canvas');
+    c.width = 2400;
+    c.height = 1600;
+    const g = c.getContext('2d')!;
+    for (let i = 0; i < 4000; i++) {
+      g.fillStyle = `hsl(${(i * 37) % 360} 70% 50%)`;
+      g.fillRect((i * 97) % 2400, (i * 61) % 1600, 40, 40);
+    }
+    const b: Blob = await new Promise((r) => c.toBlob((x) => r(x!), 'image/jpeg', 0.97));
+    return Array.from(new Uint8Array(await b.arrayBuffer()));
+  });
+  const doc = await PDFDocument.create();
+  const img = await doc.embedJpg(Uint8Array.from(jpeg));
+  doc.addPage([600, 400]).drawImage(img, { x: 0, y: 0, width: 600, height: 400 });
+  const pdf = Buffer.from(await doc.save());
+  await page.locator('input[type=file]').setInputFiles({ name: 'scan.pdf', mimeType: 'application/pdf', buffer: pdf });
+  const link = page.getByRole('link', { name: 'Download' });
+  await expect(link).toHaveAttribute('download', 'scan-compressed.pdf');
+  await expect(link).toHaveAttribute('href', /^blob:/);
+
+  await openSettled(page, '/toolbox/video-to-gif/');
+  const webm = Buffer.from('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', 'base64');
+  await page.locator('input[type=file]').setInputFiles({ name: 'clip.webm', mimeType: 'video/webm', buffer: webm });
+  await page.getByRole('button', { name: 'Make GIF' }).click();
+  await expect(page.getByRole('link', { name: 'Download' })).toHaveAttribute('download', 'clip.gif', { timeout: 30_000 });
+  expect(problems).toEqual([]);
+});

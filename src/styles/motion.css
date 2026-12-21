@@ -3347,6 +3347,9 @@ body:has(dialog[open]) .card-status {
 .tb-key-image {
   --tb-tone: var(--status-pass);
 }
+.tb-key-video {
+  --tb-tone: color-mix(in oklab, var(--status-fail) 55%, var(--accent));
+}
 .tb-key-data {
   --tb-tone: var(--logo-hi);
 }
@@ -3505,6 +3508,9 @@ body:has(dialog[open]) .card-status {
   }
   .tb-key-image:is(:hover, :focus-visible) .tb-key-art svg {
     animation: tb-zoom 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tb-key-video:is(:hover, :focus-visible) .tb-key-art svg {
+    animation: tb-slide 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .tb-key-data:is(:hover, :focus-visible) .tb-key-art svg {
     animation: tb-slide 650ms cubic-bezier(0.22, 1, 0.36, 1);

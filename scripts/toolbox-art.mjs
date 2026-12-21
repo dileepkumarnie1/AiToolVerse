@@ -5,6 +5,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const ART = {
   'merge-pdf': 'stack',
+  'compress-pdf': 'file-zip',
+  'compress-video': 'arrows-in-simple',
+  'convert-video': 'film-strip',
+  'trim-video': 'film-slate',
+  'video-to-gif': 'gif',
+  'extract-audio': 'waveform',
   'split-pdf': 'scissors',
   'extract-pdf-pages': 'file-arrow-up',
   'reorder-pdf-pages': 'arrows-down-up',

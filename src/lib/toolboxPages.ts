@@ -11,7 +11,7 @@ import { MARKDOWN_MAX_CHARS } from './toolbox/markdown';
 import { MAX_MATCHES, MAX_PATTERN } from './toolbox/textTools';
 import type { Pipeline, Tool } from './types';
 
-export type ToolboxGroup = 'pdf' | 'image' | 'data' | 'text' | 'developer' | 'ai';
+export type ToolboxGroup = 'pdf' | 'image' | 'video' | 'data' | 'text' | 'developer' | 'ai';
 
 export interface ToolboxPage {
   slug: string;
@@ -37,9 +37,9 @@ export interface ToolboxPage {
   icon: string;
 }
 
-export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', data: 'Data: CSV, JSON and YAML', text: 'Text', developer: 'Developer', ai: 'For AI text' };
+export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', video: 'Video and audio', data: 'Data: CSV, JSON and YAML', text: 'Text', developer: 'Developer', ai: 'For AI text' };
 /** The group as it reads inside a sentence: "More free PDF tools". */
-export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', data: 'data tools', text: 'text tools', developer: 'developer tools', ai: 'tools for AI text' };
+export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', video: 'video tools', data: 'data tools', text: 'text tools', developer: 'developer tools', ai: 'tools for AI text' };
 
 const pdfLimits = [
   `Up to ${formatBytes(LIMITS.pdf.maxFileBytes)} per file and ${LIMITS.pdf.maxPages.toLocaleString('en')} pages.`,
@@ -48,6 +48,12 @@ const pdfLimits = [
 const imageLimits = [
   `JPEG, PNG or WebP, up to ${formatBytes(LIMITS.image.maxFileBytes)} and ${LIMITS.image.maxPixels / 1_000_000} megapixels each.`,
   `Up to ${LIMITS.image.maxFiles} images at a time.`,
+];
+
+const videoLimits = [
+  `MP4, MOV or WebM, up to ${formatBytes(LIMITS.video.maxFileBytes)} and ${LIMITS.video.maxSeconds / 60} minutes.`,
+  'Needs a recent Chrome, Edge, Safari or Firefox: the browser itself encodes the video.',
+  'Long or 4K videos take a while, and longer on phones. Keep the tab open.',
 ];
 
 const dataLimits = [
@@ -60,6 +66,10 @@ const textLimit = `Up to ${LIMITS.text.maxChars.toLocaleString('en')} characters
 const devLimit = `Up to ${LIMITS.dev.maxChars.toLocaleString('en')} characters.`;
 
 const ICON = {
+  film: 'M4 5h16v14H4zM4 9h16M4 15h16M8 5v4M12 5v4M16 5v4M8 15v4M12 15v4M16 15v4',
+  scissors: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12',
+  waves: 'M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2',
+  gifIcon: 'M4 5h16v14H4zM9 10H7v4h2v-2M12 10v4M15 14v-4h3M15 12h2',
   tokens: 'M4 6h5v5H4zM11 6h9M11 10h6M4 14h9M4 18h6M15 14h5v5h-5z',
   sparkleClean: 'M12 3l1.6 3.9L17.5 8.5l-3.9 1.6L12 14l-1.6-3.9L6.5 8.5l3.9-1.6zM5 16l.8 1.7L7.5 18.5l-1.7.8L5 21l-.8-1.7-1.7-.8 1.7-.8zM15 17h6',
   mdPdf: 'M6 3h8l4 4v14H6zM14 3v4h4M9 17v-5l1.5 2 1.5-2v5M15 12v5m0 0-1.5-1.5M15 17l1.5-1.5',
@@ -246,6 +256,90 @@ export const TOOLBOX_PAGES: ToolboxPage[] = [
     related: ['pdf-documents', 'cybersecurity'],
     relatedLine: 'Security and privacy tools can check files and accounts more deeply.',
     icon: ICON.clean,
+  },
+  {
+    slug: 'compress-pdf',
+    group: 'pdf',
+    name: 'Compress PDF',
+    heading: 'Compress a PDF',
+    title: 'Compress PDF: make scans and photo PDFs smaller, free',
+    description: 'Make a PDF smaller by shrinking the photos and scans inside it. Text stays sharp and selectable. Free, no sign-in, no watermark, nothing uploaded.',
+    intro: 'Make a PDF smaller by shrinking the photos and scans inside it. Text stays sharp.',
+    steps: ['Pick how much to compress.', 'Choose a PDF.', 'Download the smaller copy and check it.'],
+    limits: [...pdfLimits, 'Only JPEG photos and scans are made smaller. A PDF of plain text is already small and may not shrink.'],
+    related: ['pdf-documents', 'summarization'],
+    relatedLine: 'AI PDF tools can summarise, search and answer questions about a document.',
+    icon: ICON.compress,
+  },
+  {
+    slug: 'compress-video',
+    group: 'video',
+    name: 'Compress video',
+    heading: 'Compress a video',
+    title: 'Compress video: make MP4 files smaller, free, no upload',
+    description: 'Make a video smaller to share or email: pick a size and save it as MP4 or WebM. Your browser does the work. Free, no sign-in, no watermark, nothing uploaded.',
+    intro: 'Make a video smaller to share or email. Your browser does the work.',
+    steps: ['Choose a video.', 'Pick a size and a format.', 'Download the smaller copy.'],
+    limits: videoLimits,
+    related: ['video-editing', 'video-generation'],
+    relatedLine: 'AI video editors can cut, caption and reframe videos for you.',
+    icon: ICON.compress,
+  },
+  {
+    slug: 'convert-video',
+    group: 'video',
+    name: 'Convert video',
+    heading: 'Convert a video to MP4 or WebM',
+    title: 'Convert video: MOV to MP4, MP4 to WebM, free',
+    description: 'Turn MOV, MP4 or WebM videos into MP4 or WebM, for example an iPhone MOV into an MP4. Free, no sign-in, no watermark, nothing uploaded.',
+    intro: 'Turn a MOV, MP4 or WebM video into MP4 or WebM, for example an iPhone video into an MP4.',
+    steps: ['Choose a video.', 'Pick MP4 or WebM.', 'Download the converted video.'],
+    limits: [...videoLimits, 'Saves MP4 or WebM only.'],
+    related: ['video-editing', 'video-generation'],
+    relatedLine: 'AI video editors can cut, caption and reframe videos for you.',
+    icon: ICON.film,
+  },
+  {
+    slug: 'trim-video',
+    group: 'video',
+    name: 'Trim video',
+    heading: 'Trim a video',
+    title: 'Trim video: cut the start and end of a clip, free',
+    description: 'Keep only the part of a video you need: type a start and an end time and save it as MP4 or WebM. Free, no sign-in, no watermark, nothing uploaded.',
+    intro: 'Keep only the part of a video you need, by start and end time.',
+    steps: ['Choose a video.', 'Type the start and end, like 0:12 and 1:05.', 'Download the shorter video.'],
+    limits: [...videoLimits, 'Cuts by time you type: there is no preview yet.'],
+    related: ['video-editing', 'transcription'],
+    relatedLine: 'AI video editors can find the best moments and cut by the words spoken.',
+    icon: ICON.scissors,
+  },
+  {
+    slug: 'video-to-gif',
+    group: 'video',
+    name: 'Video to GIF',
+    heading: 'Turn a video into a GIF',
+    title: 'Video to GIF: make a GIF from an MP4 clip, free',
+    description: 'Turn a few seconds of a video into a looping GIF. Pick the part, the width and the frame rate. Free, no sign-in, no watermark, nothing uploaded.',
+    intro: 'Turn a few seconds of a video into a looping GIF.',
+    steps: ['Choose a video.', 'Pick the part, the width and the frame rate.', 'Download the GIF.'],
+    limits: [`Up to ${LIMITS.video.gifMaxSeconds} seconds, ${LIMITS.video.gifMaxWidth} pixels wide and ${LIMITS.video.gifMaxFps} frames a second.`, ...videoLimits.slice(0, 2), 'GIFs have 256 colours, so photos look grainier than in the video.'],
+    related: ['video-editing', 'graphic-design'],
+    relatedLine: 'AI video tools can make short clips and animations from a prompt.',
+    icon: ICON.gifIcon,
+  },
+  {
+    slug: 'extract-audio',
+    group: 'video',
+    name: 'Extract audio',
+    heading: 'Extract the sound from a video',
+    title: 'Extract audio from video: save the sound as M4A, free',
+    description: 'Save the sound of a video on its own, as M4A (or WAV where the browser cannot write M4A). Free, no sign-in, nothing uploaded.',
+    intro: 'Save the sound of a video on its own, as an M4A audio file.',
+    steps: ['Choose a video.', 'Extract the sound.', 'Download the audio file.'],
+    limits: [...videoLimits, 'Saves M4A, or WAV (a much larger file) where the browser cannot write M4A.'],
+    related: ['transcription', 'music-production'],
+    relatedLine: 'AI transcription tools can turn the sound into text and subtitles.',
+    icon: ICON.waves,
   },
   {
     slug: 'compress-image',
@@ -756,6 +850,13 @@ const HUB_TEXT: Record<ToolboxGroup, Omit<ToolboxHub, 'group'>> = {
     description: 'Compress, resize, convert, crop and rotate images, remove photo location data and make favicons. Free, no sign-in. Your files never leave your device.',
     intro: 'Compress, convert, crop and turn images, remove hidden photo data and make favicons. Every tool runs in your browser.',
     related: 'photo-editing',
+  },
+  video: {
+    heading: 'Free video tools',
+    title: 'Free video tools: compress, convert, trim, GIF and audio',
+    description: 'Compress, convert and trim videos, make GIFs and extract the sound. Your browser does the work: free, no sign-in, no watermark, and your videos never leave your device.',
+    intro: 'Compress, convert and trim videos, make GIFs and save the sound. Every tool runs in your browser.',
+    related: 'video-editing',
   },
   data: {
     heading: 'Free data tools: CSV, JSON and YAML',

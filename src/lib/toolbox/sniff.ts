@@ -2,7 +2,7 @@
  * What a file is, read from its first bytes ("magic numbers"), never from its
  * name or the browser's guess. A PNG renamed to .pdf is still a PNG.
  */
-export type FileKind = 'pdf' | 'png' | 'jpeg' | 'webp' | 'gif' | 'unknown';
+export type FileKind = 'pdf' | 'png' | 'jpeg' | 'webp' | 'gif' | 'mp4' | 'mov' | 'webm' | 'unknown';
 
 const startsWith = (b: Uint8Array, sig: number[], at = 0) => sig.every((v, i) => b[at + i] === v);
 const ascii = (s: string) => [...s].map((c) => c.charCodeAt(0));
@@ -12,6 +12,9 @@ export function sniff(bytes: Uint8Array): FileKind {
   if (startsWith(bytes, [0xff, 0xd8, 0xff])) return 'jpeg';
   if (startsWith(bytes, ascii('RIFF')) && startsWith(bytes, ascii('WEBP'), 8)) return 'webp';
   if (startsWith(bytes, ascii('GIF87a')) || startsWith(bytes, ascii('GIF89a'))) return 'gif';
+  // Video (D24): an ISO media box "ftyp" (QuickTime when its brand is "qt  "), or a Matroska/WebM header.
+  if (startsWith(bytes, ascii('ftyp'), 4)) return startsWith(bytes, ascii('qt  '), 8) ? 'mov' : 'mp4';
+  if (startsWith(bytes, [0x1a, 0x45, 0xdf, 0xa3])) return 'webm';
   // The PDF header may follow a little junk; readers accept it within the first 1 KB.
   const head = bytes.subarray(0, 1024);
   const sig = ascii('%PDF-');
@@ -25,6 +28,9 @@ export const KIND_LABEL: Record<Exclude<FileKind, 'unknown'>, string> = {
   jpeg: 'a JPEG image',
   webp: 'a WebP image',
   gif: 'a GIF image',
+  mp4: 'an MP4 video',
+  mov: 'a QuickTime (MOV) video',
+  webm: 'a WebM or MKV video',
 };
 
 /** "x.pdf" is a PNG image, not a PDF. / "x.pdf" is not a PDF. */

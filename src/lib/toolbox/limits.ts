@@ -14,6 +14,7 @@ export const LIMITS = {
   data: { maxChars: 10_000_000 },
   qr: { maxChars: 1000 },
   dev: { maxChars: 2_000_000, maxHashBytes: 200 * MB, maxUuids: 1000 },
+  video: { maxFileBytes: 500 * MB, maxSeconds: 30 * 60, gifMaxSeconds: 15, gifMaxWidth: 480, gifMaxFps: 15 },
 } as const;
 
 export function formatBytes(n: number): string {
