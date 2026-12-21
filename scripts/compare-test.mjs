@@ -421,4 +421,15 @@ test('view: priorities put their rows first', () => {
   assert.equal(compareView(m, words).rows[0].key, 'skill');
 });
 
+test('view: a partly checked row is never counted as a difference', () => {
+  const v = viewOf([otter, tool('bare')]);
+  const partial = v.rows.filter((r) => r.status === 'partial').length;
+  const different = v.rows.filter((r) => r.status === 'different').length;
+  assert.ok(partial > 0);
+  const text = [v.headline, v.tradeoff, v.more].filter(Boolean).join(' ');
+  assert.ok(text.includes('facts in the table'), text);
+  assert.ok(text.includes(`${different} ${different === 1 ? 'differs' : 'differ'},`), text);
+  assert.ok(text.includes('checked for only some tools'), text);
+});
+
 console.log(`${passed} compare tests passed${process.exitCode ? ' (with failures)' : ''}`);

@@ -63,5 +63,19 @@
   "popularity": 93,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "facts": {
+    "trainsOnUserData": {
+      "value": "yes",
+      "note": "The terms say inputs and outputs may be used to train and improve its AI models.",
+      "source": "https://runway.com/terms-of-use",
+      "checkedAt": "2026-12-21"
+    },
+    "commercialUse": {
+      "value": "yes",
+      "note": "Runway does not claim ownership of outputs or restrict their commercial use.",
+      "source": "https://runway.com/terms-of-use",
+      "checkedAt": "2026-12-21"
+    }
+  }
 }

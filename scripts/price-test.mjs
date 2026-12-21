@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { CATALOG_LABEL, lowerStart, permanentlyFree, priceText, priceView, structuredOffer } from '../src/lib/priceView.ts';
 import { facetsOf } from '../src/lib/offer.ts';
+import { privacyRows } from '../src/lib/privacyView.ts';
 import { PRICE_REASONS, REASON_SHORT, isPriceReason, notCheckedText } from '../src/lib/priceReason.ts';
 
 let passed = 0;
@@ -144,6 +145,19 @@ test('every reason has words, and src/data/price-checks.json uses only known rea
   assert.ok(Object.keys(data).length > 0);
   for (const [slug, c] of Object.entries(data)) assert.ok(isPriceReason(c.reason), `${slug}: ${c.reason}`);
   assert.equal(isPriceReason('no'), false);
+});
+
+test('D19: privacy rows show only checked facts, in plain words', () => {
+  assert.deepEqual(privacyRows({}), []);
+  const src = 'https://example.com/terms';
+  const rows = privacyRows({ facts: {
+    commercialUse: { value: 'yes', plans: ['Pro', 'Pro (annual)', 'Max (3 seats)'], source: src, checkedAt: '2026-12-21' },
+    trainsOnUserData: { value: 'no', source: src, checkedAt: '2026-12-21' },
+    api: { value: 'yes', source: src, checkedAt: '2026-12-21' },
+  } });
+  assert.deepEqual(rows.map((r) => r.key), ['trainsOnUserData', 'commercialUse']);
+  assert.equal(rows[0].value, 'No, by default');
+  assert.equal(rows[1].value, 'Allowed on Pro, Max');
 });
 
 console.log(`${passed} price tests passed`);

@@ -71,5 +71,13 @@
     "freeLimits": "300 transcription minutes a month and 3 file imports in total",
     "source": "https://otter.ai/pricing",
     "checkedAt": "2026-12-14"
+  },
+  "facts": {
+    "trainsOnUserData": {
+      "value": "yes",
+      "note": "The privacy policy says Otter trains its AI on de-identified audio recordings and transcripts.",
+      "source": "https://otter.ai/privacy-policy",
+      "checkedAt": "2026-12-21"
+    }
   }
 }

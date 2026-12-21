@@ -53,5 +53,13 @@
     "freeLimits": "1M tokens a month, at most 300K a day; Bolt branding on sites",
     "source": "https://bolt.new/pricing",
     "checkedAt": "2026-12-16"
+  },
+  "facts": {
+    "trainsOnUserData": {
+      "value": "yes",
+      "note": "Used for training unless you opt out in settings, on any plan. Not used for accounts in the EEA, UK or Switzerland.",
+      "source": "https://stackblitz.com/terms-of-service",
+      "checkedAt": "2026-12-21"
+    }
   }
 }

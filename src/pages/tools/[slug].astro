@@ -12,6 +12,7 @@ import { priceView, structuredOffer } from '../../lib/priceView';
 import PriceLabel from '../../components/PriceLabel';
 import type { Tool } from '../../lib/types';
 import { pickDescription, toolTitle } from '../../lib/seo';
+import { privacyRows } from '../../lib/privacyView';
 import PipelineLink from '../../components/PipelineLink.astro';
 
 export function getStaticPaths() {
@@ -56,6 +57,7 @@ const description = pickDescription(
   `${tool.name}: ${tool.tagline}`,
 );
 const title = toolTitle(tool.name, primary.label);
+const privacy = privacyRows(tool);
 ---
 
 <Base
@@ -149,6 +151,21 @@ const title = toolTitle(tool.name, primary.label);
       )}
       <p class="mt-2 text-xs"><a class="muted underline underline-offset-2 hover:text-(--text-strong)" href={`/suggest/?correct=${tool.slug}`}>Report incorrect information</a></p>
     </section>
+
+    {privacy.length > 0 && (
+      <section class="price-panel mt-4" aria-labelledby="privacy">
+        <h2 id="privacy" class="text-base font-semibold text-(--text-strong)">Privacy and use</h2>
+        <dl class="privacy-facts mt-2 text-sm">
+          {privacy.map((r) => (
+            <div>
+              <dt class="text-(--text)">{r.label}</dt>
+              <dd><span class="font-semibold text-(--text-strong)">{r.value}</span>{r.note && <span class="block muted">{r.note}</span>}<span class="block text-xs muted">Checked on {longDate(r.checkedAt)} against <a class="underline underline-offset-2 hover:text-(--text-strong)" href={r.source} target="_blank" rel="noopener noreferrer nofollow">{new URL(r.source).hostname.replace(/^www\./, '')}</a>.</span></dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-2 text-xs muted">From the vendor's own terms or privacy pages. Terms change, so read them before you share anything sensitive.</p>
+      </section>
+    )}
 
     <p class="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm" data-compare-links>
       <span class="muted">Compare</span>

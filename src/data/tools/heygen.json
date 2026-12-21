@@ -70,5 +70,13 @@
   "popularity": 96,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "facts": {
+    "trainsOnUserData": {
+      "value": "yes",
+      "note": "The privacy policy says the input you provide may be used to train its models.",
+      "source": "https://www.heygen.com/privacy",
+      "checkedAt": "2026-12-21"
+    }
+  }
 }

@@ -59,5 +59,17 @@
   "popularity": 93,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "facts": {
+    "commercialUse": {
+      "value": "yes",
+      "plans": [
+        "Pro (annual)",
+        "Premier (annual)"
+      ],
+      "note": "Songs made on Pro or Premier can be used commercially; songs made on the free plan are non-commercial only.",
+      "source": "https://help.suno.com/en/articles/2416769",
+      "checkedAt": "2026-12-21"
+    }
+  }
 }

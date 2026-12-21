@@ -57,5 +57,13 @@
     "freeLimits": "100 AI prompts a month; no full-sentence rewrites or plagiarism check",
     "source": "https://www.grammarly.com/plans",
     "checkedAt": "2026-12-16"
+  },
+  "facts": {
+    "trainsOnUserData": {
+      "value": "yes",
+      "note": "Data Training is on by default for individual Free and Pro users, who can turn it off.",
+      "source": "https://support.grammarly.com/hc/en-us/articles/25555503115277-Data-Training-Control",
+      "checkedAt": "2026-12-21"
+    }
   }
 }
