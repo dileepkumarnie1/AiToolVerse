@@ -2,12 +2,12 @@
   "slug": "captions",
   "name": "Captions",
   "url": "https://captions.ai/",
-  "tagline": "AI video generator and editor that adds captions, cuts and effects to get videos ready to share.",
-  "about": "Captions edits videos for you from a few instructions: it adds captions, transitions, music and effects, and can generate videos from an idea.",
+  "tagline": "AI agent that edits videos, adds captions and makes simple designs from a description.",
+  "about": "Captions now works as an agent for creative work: you describe a video or a design and it writes, edits and adds captions, motion graphics, colour, effects and music, then you change the first version by chat or by hand. It also makes brand kits, flyers, posters and product listings.",
   "pros": [
     "Accurate auto-captions in many styles.",
-    "AI cuts silences and adds zooms.",
-    "Mobile and desktop apps."
+    "Edits videos from a description and lets you adjust the result by hand.",
+    "Works on the web and in an iPhone app."
   ],
   "cons": [
     "Watermark and limits on the free plan.",
@@ -23,7 +23,7 @@
   "skillLevel": "beginner",
   "popularity": 70,
   "addedAt": "2026-01-15",
-  "reviewedAt": "2026-12-05",
+  "reviewedAt": "2026-12-21",
   "source": "legacy",
   "offer": {
     "access": "free-plan",

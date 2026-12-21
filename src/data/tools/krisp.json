@@ -6,12 +6,12 @@
   "about": "Krisp removes background noise, voices and echo from calls in any meeting app, and its notetaker writes transcripts and summaries. It also offers accent conversion and live voice translation for call centres.",
   "pros": [
     "Strong noise cancellation in any call app.",
-    "Notes and transcripts from the same app.",
-    "Free plan available."
+    "Notes and transcripts from the same app, with no bot joining the call.",
+    "7-day free trial without a card."
   ],
   "cons": [
     "Notes are simpler than in dedicated notetakers.",
-    "Most features and minutes need a paid plan."
+    "No lasting free plan: after the trial, Core starts at $8 per person a month billed yearly."
   ],
   "capabilities": [
     "meeting-notes",
@@ -23,7 +23,7 @@
   "skillLevel": "intermediate",
   "popularity": 53,
   "addedAt": "2026-01-01",
-  "reviewedAt": "2026-12-05",
+  "reviewedAt": "2026-12-21",
   "source": "legacy",
   "offer": {
     "access": "unknown",
