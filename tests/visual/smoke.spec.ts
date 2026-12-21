@@ -474,3 +474,15 @@ test('toolbox: compress a PDF and turn a clip into a GIF', async ({ page, proble
   await expect(page.getByRole('link', { name: 'Download' })).toHaveAttribute('download', 'clip.gif', { timeout: 30_000 });
   expect(problems).toEqual([]);
 });
+
+// D19: checked privacy and use facts show on the tool page with their source; unchecked tools show no panel.
+test('tool page: privacy and use facts come with a source', async ({ page, problems }) => {
+  await openSettled(page, '/tools/chatgpt/');
+  const panel = page.getByRole('region', { name: 'Privacy and use' });
+  await expect(panel).toContainText('Trains its AI on what you put in');
+  await expect(panel).toContainText('Yes, by default');
+  await expect(panel.getByRole('link', { name: 'openai.com' })).toBeVisible();
+  await openSettled(page, '/tools/elevenlabs/');
+  await expect(page.getByRole('region', { name: 'Privacy and use' })).toContainText('Allowed on Starter');
+  expect(problems).toEqual([]);
+});

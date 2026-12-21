@@ -38,5 +38,13 @@
   "skillLevel": "beginner",
   "popularity": 50,
   "addedAt": "2026-01-01",
-  "source": "legacy"
+  "source": "legacy",
+  "facts": {
+    "commercialUse": {
+      "value": "no",
+      "note": "The terms allow output to be used only for personal, non-commercial purposes.",
+      "source": "https://www.udio.com/terms-of-service",
+      "checkedAt": "2026-12-21"
+    }
+  }
 }

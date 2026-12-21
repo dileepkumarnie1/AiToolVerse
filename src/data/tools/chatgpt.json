@@ -74,5 +74,13 @@
     "freeLimits": "Unlimited text chats; limited uploads, image creation, voice chats and deep research",
     "source": "https://chatgpt.com/pricing/",
     "checkedAt": "2026-12-14"
+  },
+  "facts": {
+    "trainsOnUserData": {
+      "value": "yes",
+      "note": "Personal plans may be used for training; you can opt out in the privacy portal or Data Controls.",
+      "source": "https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/",
+      "checkedAt": "2026-12-21"
+    }
   }
 }

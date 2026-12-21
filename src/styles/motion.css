@@ -2562,6 +2562,19 @@ body:has(dialog[open]) .card-status {
   padding-left: 1.1rem;
   list-style: disc;
 }
+.privacy-facts {
+  display: grid;
+  gap: 0.75rem;
+}
+.privacy-facts > div {
+  display: grid;
+  gap: 0.15rem 1rem;
+}
+@media (min-width: 40rem) {
+  .privacy-facts > div {
+    grid-template-columns: 15rem 1fr;
+  }
+}
 .alt-filters {
   display: grid;
   gap: 0.9rem;

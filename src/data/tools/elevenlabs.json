@@ -92,5 +92,22 @@
   "popularity": 96,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "facts": {
+    "commercialUse": {
+      "value": "yes",
+      "plans": [
+        "Starter",
+        "Starter (annual)",
+        "Creator",
+        "Creator (annual)",
+        "Pro",
+        "Scale (3 seats)",
+        "Business (10 seats)"
+      ],
+      "note": "All paid plans include a commercial license; the free plan cannot be used commercially and needs attribution.",
+      "source": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+      "checkedAt": "2026-12-21"
+    }
+  }
 }

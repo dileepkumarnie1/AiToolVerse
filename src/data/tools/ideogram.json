@@ -91,5 +91,13 @@
   "popularity": 93,
   "addedAt": "2026-01-01",
   "reviewedAt": "2026-12-05",
-  "source": "legacy"
+  "source": "legacy",
+  "facts": {
+    "commercialUse": {
+      "value": "yes",
+      "note": "Ideogram claims no ownership of outputs and does not restrict their commercial use.",
+      "source": "https://ideogram.ai/legal/tos/",
+      "checkedAt": "2026-12-21"
+    }
+  }
 }

@@ -52,5 +52,13 @@
     "freeLimits": "5 build credits a day, up to 30 a month; 20 Cloud credits a month",
     "source": "https://lovable.dev/pricing",
     "checkedAt": "2026-12-16"
+  },
+  "facts": {
+    "trainsOnUserData": {
+      "value": "yes",
+      "note": "The terms give Lovable a license to use customer data for training AI and machine learning models.",
+      "source": "https://lovable.dev/terms",
+      "checkedAt": "2026-12-21"
+    }
   }
 }

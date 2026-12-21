@@ -86,5 +86,13 @@
     ],
     "source": "https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans",
     "checkedAt": "2026-12-20"
+  },
+  "facts": {
+    "commercialUse": {
+      "value": "yes",
+      "note": "You own what you make. A company with over $1M a year in revenue needs a Pro or Mega plan.",
+      "source": "https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service",
+      "checkedAt": "2026-12-21"
+    }
   }
 }

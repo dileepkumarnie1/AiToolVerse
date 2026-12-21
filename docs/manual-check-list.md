@@ -401,3 +401,17 @@ Pricing pages opened in headless Chromium with the honest user agent, no sign-in
 | Freepik | page-missing | freepik.com/pricing now redirects to magnific.com/pricing. Health check: has Freepik renamed or moved? |
 | Midjourney (text) | - | Prices recorded. The catalog's con "Requires using Discord" looks out of date: the help centre lists the Midjourney website. Health check. |
 
+
+## Privacy and use facts (D19, 21 Dec 2026)
+
+Official privacy, terms and help pages read in headless Chromium for the 23 headline comparison tools. Recorded with source and date: ChatGPT, Grammarly, Otter, Runway, HeyGen, Lovable and Bolt (`trainsOnUserData`); Runway, ElevenLabs, Suno, Udio, Midjourney and Ideogram (`commercialUse`). These were not clear enough to record:
+
+| Tool | Fact | What happened |
+|---|---|---|
+| Claude | trainsOnUserData | The help article says chats are used only if you "choose to allow" it, but not whether that choice starts on or off. Check the privacy settings screen. |
+| Gemini | trainsOnUserData | The privacy hub says training is controlled in Gemini History, but not its default for chats (only that Live audio and video are off by default). |
+| Cursor | trainsOnUserData | The policy says inputs are not used for training unless you "explicitly agreed"; it does not say whether Privacy Mode starts on or off. |
+| GitHub Copilot | trainsOnUserData | The application card does not say whether prompts or suggestions train models. Check GitHub's Copilot privacy FAQ. |
+| Pika | commercialUse | The terms allow commercial use only "where your subscription Plan expressly permits", without naming the plans. |
+| QuillBot, Fireflies, Synthesia, Murf, Zapier | all | The privacy or terms address was a 403 or 404 in the headless browser. Find the current address. |
+| Every headline tool | accountRequired, and commercialUse for the non-media tools | Not read in this pass. Gemini and Fireflies already have accountRequired. |
