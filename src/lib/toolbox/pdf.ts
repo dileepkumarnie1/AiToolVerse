@@ -2,6 +2,7 @@ import {
   concatTransformationMatrix,
   degrees,
   drawObject,
+  PDFArray,
   PDFDict,
   PDFDocument,
   PDFName,
@@ -466,4 +467,90 @@ export async function removeMetadata(file: PdfInput): Promise<{ bytes: Uint8Arra
   ctx.trailerInfo.ID = undefined;
   const removed = [...found].filter((k) => k !== 'Trapped').sort();
   return { bytes: await save(doc), removed };
+}
+
+// --- Compress (D24) ---------------------------------------------------------------------------------------
+//
+// Most of a large PDF is usually its photos and scans. Compress re-encodes each JPEG image inside the file at a
+// smaller size and lower quality, and packs the rest into object streams. Text, links and vector drawings are
+// not touched, so text stays selectable. Images in other formats (lossless, CMYK, masks) are left as they are,
+// and an image is only replaced when the new copy is clearly smaller.
+
+export type CompressLevel = 'light' | 'medium' | 'strong';
+
+/** Longest side in pixels and JPEG quality (0 to 1) for each level. */
+export const COMPRESS_LEVELS: Record<CompressLevel, { maxSide: number; quality: number }> = {
+  light: { maxSide: 2400, quality: 0.8 },
+  medium: { maxSide: 1600, quality: 0.68 },
+  strong: { maxSide: 1100, quality: 0.5 },
+};
+
+/** A new image counts only when it saves at least this share of the old one. */
+export const MIN_SAVING = 0.1;
+
+/** Re-encodes one JPEG: the browser decodes it on a canvas (see the island); tests pass a fake. */
+export type JpegEncoder = (jpeg: Uint8Array, opts: { maxSide: number; quality: number }) => Promise<{ bytes: Uint8Array; width: number; height: number } | null>;
+
+export interface CompressResult {
+  bytes: Uint8Array;
+  before: number;
+  after: number;
+  /** JPEG images found in the file. */
+  images: number;
+  /** Images replaced with a smaller copy. */
+  replaced: number;
+  /** True when the result was not smaller and the original is returned. */
+  unchanged: boolean;
+}
+
+const nameOf = (v: unknown) => (v instanceof PDFName ? v.asString() : undefined);
+
+/** True for a plain 8-bit RGB or grey JPEG image the canvas can redraw faithfully. */
+export function isPlainJpegImage(dict: PDFDict): boolean {
+  if (nameOf(dict.get(PDFName.of('Subtype'))) !== '/Image') return false;
+  const filter = dict.get(PDFName.of('Filter'));
+  const filters = filter instanceof PDFArray ? filter.asArray().map(nameOf) : [nameOf(filter)];
+  if (filters.length !== 1 || filters[0] !== '/DCTDecode') return false;
+  const bpc = dict.get(PDFName.of('BitsPerComponent'));
+  if (bpc && String(bpc) !== '8') return false;
+  if (dict.get(PDFName.of('Decode')) || dict.get(PDFName.of('ImageMask')) || dict.get(PDFName.of('Mask'))) return false;
+  const cs = nameOf(dict.get(PDFName.of('ColorSpace')));
+  return cs === '/DeviceRGB' || cs === '/DeviceGray';
+}
+
+/** Size to draw an image at: the longest side capped at `maxSide`, never enlarged. */
+export function fitSide(width: number, height: number, maxSide: number): { width: number; height: number } {
+  const scale = Math.min(1, maxSide / Math.max(width, height));
+  return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) };
+}
+
+export async function compressPdf(file: PdfInput, level: CompressLevel, encode: JpegEncoder, onImage?: (done: number, total: number) => void): Promise<CompressResult> {
+  checkFiles([sizeOf(file)], 'pdf');
+  const doc = await open(file);
+  const opts = COMPRESS_LEVELS[level];
+  const found: [PDFRef, PDFRawStream][] = [];
+  for (const [ref, obj] of doc.context.enumerateIndirectObjects()) {
+    if (obj instanceof PDFRawStream && isPlainJpegImage(obj.dict)) found.push([ref, obj]);
+  }
+  let replaced = 0;
+  for (const [i, [ref, stream]] of found.entries()) {
+    const old = stream.getContents();
+    const next = await encode(old, opts).catch(() => null);
+    onImage?.(i + 1, found.length);
+    if (!next || next.bytes.length > old.length * (1 - MIN_SAVING)) continue;
+    const dict = stream.dict.clone(doc.context);
+    dict.set(PDFName.of('Width'), doc.context.obj(next.width));
+    dict.set(PDFName.of('Height'), doc.context.obj(next.height));
+    dict.set(PDFName.of('ColorSpace'), PDFName.of('DeviceRGB'));
+    dict.set(PDFName.of('BitsPerComponent'), doc.context.obj(8));
+    dict.set(PDFName.of('Filter'), PDFName.of('DCTDecode'));
+    dict.delete(PDFName.of('DecodeParms'));
+    dict.set(PDFName.of('Length'), doc.context.obj(next.bytes.length));
+    doc.context.assign(ref, PDFRawStream.of(dict, next.bytes));
+    replaced++;
+  }
+  const bytes = await doc.save({ useObjectStreams: true });
+  const before = file.bytes.byteLength;
+  if (bytes.byteLength >= before) return { bytes: file.bytes, before, after: before, images: found.length, replaced: 0, unchanged: true };
+  return { bytes, before, after: bytes.byteLength, images: found.length, replaced, unchanged: false };
 }
