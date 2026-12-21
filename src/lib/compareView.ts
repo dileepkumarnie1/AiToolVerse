@@ -281,13 +281,15 @@ function moreOf(model: CompareModel, rows: RowView[], w: Words, base: number, tr
     const known = row.cells.filter((c) => !c.unknown);
     return known.length ? `${row.label}: ${known.map((c) => `${w.name(c.slug)}, ${c.text.charAt(0).toLowerCase()}${c.text.slice(1)}`).join('; ')}.` : '';
   };
-  const differ = rows.filter((r) => r.status === 'different' || r.status === 'partial').length;
+  // A partly checked row is known for some tools only: it is neither a difference nor a match.
+  const differ = rows.filter((r) => r.status === 'different').length;
   const same = rows.filter((r) => r.status === 'same').length;
+  const partly = rows.filter((r) => r.status === 'partial').length;
   const unknown = rows.filter((r) => r.status === 'unknown').length;
   const extra = [
     factLine('access'),
     factLine('cost'),
-    `Of ${rows.length} facts in the table, ${differ} differ, ${same} match and ${unknown} ${unknown === 1 ? 'is' : 'are'} not checked yet.`,
+    `Of ${rows.length} facts in the table, ${differ} differ, ${same} match${partly ? `, ${partly} ${partly === 1 ? 'is' : 'are'} checked for only some tools` : ''} and ${unknown} ${unknown === 1 ? 'is' : 'are'} not checked yet.`,
   ].filter(Boolean);
   const filler = ['Each checked fact below links to its source and the date we checked it.', 'Not checked means we have not confirmed it, not that the tool lacks it.'];
   return fitAnswer({ lead: [], extra, filler }, base);

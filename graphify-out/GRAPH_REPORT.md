@@ -1,7 +1,7 @@
 # Graph Report - AiToolVerse  (2026-12-21)
 
 ## Corpus Check
-- 257 files · ~225,897 words
+- 257 files · ~225,997 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: (none) 3, .rules 1, .jsonc 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `746e75f5`
+- Built from commit: `eb4f2984`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,17 +23,17 @@
 - Discovery Decision Workflow
 - Base Layout and Weekly
 - Trends and Weekly Scripts
-- with
+- Weekly Workflow
 - Catalog Validation Scripts
 - Tool Pages
 - Trends Workflow
-- steps
+- Discovery PR Workflow
 - Tool Discovery Research
 - Health Workflow
 - OG Images
 - Search Palette
 - Agent Markdown and llms.txt
-- env
+- Discover Workflow
 - SEO and Share Links
 - Health Decision Workflow
 - Plans and Matching
@@ -54,7 +54,7 @@
 - Site Health Checks
 - Dashboard
 - CI Workflow
-- toolbox/errors.ts
+- WebMCP Tools
 - Save and Progress
 - Discover
 - Package
@@ -149,12 +149,12 @@
   scripts/search-test.mjs → src/lib/offer.ts
 - `build()` --indirect_call--> `input()`  [INFERRED]
   src/scripts/palette.ts → scripts/feed-test.mjs
+- `viewOf()` --calls--> `compareTools()`  [EXTRACTED]
+  scripts/compare-test.mjs → src/lib/compare.ts
 - `browser()` --calls--> `createShortlistStore()`  [EXTRACTED]
   scripts/shortlist-test.mjs → src/lib/shortlistStore.ts
 - `isProblem()` --calls--> `problemType()`  [EXTRACTED]
   scripts/agent-check-test.mjs → worker/errors.ts
-- `GET()` --calls--> `problemType()`  [EXTRACTED]
-  src/pages/llms.txt.ts → worker/errors.ts
 
 ## Import Cycles
 - None detected.
@@ -189,7 +189,7 @@ Nodes (36): viewOf(), ACCESS_RANK, bestBy(), catalog, CATEGORY_ROWS, Cell, cells
 Cohesion: 0.07
 Nodes (35): hostOf(), request(), search(), sleep(), storiesSince(), isExcluded(), byHost, escapeRegex() (+27 more)
 
-### Community 7 - "with"
+### Community 7 - "Weekly Workflow"
 Cohesion: 0.05
 Nodes (38): concurrency, cancel-in-progress, group, runs-on, steps, timeout-minutes, NOTIFY_EMAIL, SMTP_PASSWORD (+30 more)
 
@@ -205,7 +205,7 @@ Nodes (42): year, capabilities, categories, comparisonBySlug, comparisons, goals
 Cohesion: 0.05
 Nodes (37): concurrency, cancel-in-progress, group, NOTIFY_EMAIL, SMTP_PASSWORD, SMTP_USERNAME, jobs, refresh (+29 more)
 
-### Community 11 - "steps"
+### Community 11 - "Discovery PR Workflow"
 Cohesion: 0.06
 Nodes (34): concurrency, cancel-in-progress, group, BRANCH, GH_REPO, GH_TOKEN, NOTIFY_EMAIL, NOTIFY_KIND (+26 more)
 
@@ -229,7 +229,7 @@ Nodes (16): PipelineProgress(), key(), reset(), toggle(), SaveToolButton(), mark
 Cohesion: 0.06
 Nodes (39): zod@^4.6.7, zod, after, { all, added }, baseFiles, before, CHANGES_FILE, git() (+31 more)
 
-### Community 17 - "env"
+### Community 17 - "Discover Workflow"
 Cohesion: 0.12
 Nodes (17): steps, ANTHROPIC_API_KEY, DISCOVERY_REPORT_FILE, DISCOVERY_SLUGS_FILE, DISCOVERY_SUMMARY_FILE, GH_TOKEN, NOTIFY_EMAIL, PRODUCTHUNT_TOKEN (+9 more)
 
@@ -313,7 +313,7 @@ Nodes (43): AI_AGENTS, BLOCKED_SUFFIXES, buildReport(), textFile(), CAPTCHA_MARK
 Cohesion: 0.11
 Nodes (17): runs-on, steps, jobs, build, name, on, pull_request, push (+9 more)
 
-### Community 38 - "toolbox/errors.ts"
+### Community 38 - "WebMCP Tools"
 Cohesion: 0.10
 Nodes (26): REGEX_TIMEOUT_MS, runRegexJob(), FLAGS, RegexTester(), run(), CodeBlock(), TextInput(), where() (+18 more)
 
@@ -621,17 +621,17 @@ Nodes (4): reasonsFor(), cell(), row(), yesAlone()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `Rss.Xml` to `Auth and Header UI`, `Agent Check Worker`, `Agent Check UI and Fixes`, `OG Images`, `Search Palette`, `SEO and Share Links`, `Package Scripts`, `Package`, `toolbox/errors.ts`, `Save and Progress`, `Discover`, `Tool Explorer`, `PR Body Builder`, `Live Check`, `Site`, `Package`, `SignInDialog.tsx`, `toolboxPages.ts`, `Dashboard.tsx`, `ToolExplorer.tsx`, `AiTextTool.tsx`, `ui.ts`, `toolbox/[slug].astro`, `toolbox-test.mjs`, `CompareBuilder.tsx`?**
-  _High betweenness centrality (0.101) - this node is a cross-community bridge._
+- **Why does `react` connect `Rss.Xml` to `Auth and Header UI`, `Agent Check Worker`, `Agent Check UI and Fixes`, `OG Images`, `Search Palette`, `SEO and Share Links`, `Package Scripts`, `Package`, `WebMCP Tools`, `Save and Progress`, `Discover`, `Tool Explorer`, `PR Body Builder`, `Live Check`, `Site`, `Package`, `SignInDialog.tsx`, `toolboxPages.ts`, `Dashboard.tsx`, `ToolExplorer.tsx`, `AiTextTool.tsx`, `ui.ts`, `toolbox/[slug].astro`, `toolbox-test.mjs`, `CompareBuilder.tsx`?**
+  _High betweenness centrality (0.104) - this node is a cross-community bridge._
 - **What connects `RFC-9457`, `RFC-9457`, `RFC-9457` to the rest of the system?**
   _7 weakly-connected nodes found - possible missing edges._
 - **Should `Auth and Header UI` be split into smaller, more focused modules?**
   _Cohesion score 0.09291521486643438 - nodes in this community are weakly interconnected._
-- **Why does `notify-review.sh script` connect `Assessment` to `health-pr.yml`, `with`, `discover.yml`, `steps`, `Trends Workflow`, `Health Workflow`, `Live Check`, `Health Decision`, `Auto Merge Workflow`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
+- **Why does `notify-review.sh script` connect `Assessment` to `health-pr.yml`, `Weekly Workflow`, `discover.yml`, `Discovery PR Workflow`, `Trends Workflow`, `Health Workflow`, `Live Check`, `Health Decision`, `Auto Merge Workflow`?**
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 - **Should `Agent Check Worker` be split into smaller, more focused modules?**
   _Cohesion score 0.053946053946053944 - nodes in this community are weakly interconnected._
+- **Why does `formatBytes()` connect `Rss.Xml` to `Site`, `WebMCP Tools`, `Discover`, `Visual`, `Package`, `Tool Explorer`, `toolbox/[slug].astro`, `toolbox-test.mjs`, `toolboxPages.ts`, `Category and Capability Pages`?**
+  _High betweenness centrality (0.023) - this node is a cross-community bridge._
 - **Should `Agent Check UI and Fixes` be split into smaller, more focused modules?**
   _Cohesion score 0.10077519379844961 - nodes in this community are weakly interconnected._
-- **Should `Health Apply Decisions` be split into smaller, more focused modules?**
-  _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
