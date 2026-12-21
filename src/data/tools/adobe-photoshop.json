@@ -46,12 +46,22 @@
         "period": "month",
         "unit": "person",
         "annualCommitment": true
+      },
+      {
+        "name": "Photoshop (India)",
+        "amount": 73396,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN",
+        "annualCommitment": true,
+        "source": "https://www.adobe.com/in/creativecloud/photography/compare-plans.html"
       }
     ],
     "trial": {
       "days": 7
     },
     "source": "https://www.adobe.com/products/photoshop/plans.html",
-    "checkedAt": "2026-12-20"
+    "checkedAt": "2026-12-21"
   }
 }

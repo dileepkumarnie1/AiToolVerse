@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "adobe-express:offer.plans[Premium (India)|month|INR|IN]@2026-12-21",
+    "slug": "adobe-express",
+    "field": "offer.plans[Premium (India)|month|INR|IN]",
+    "type": "plan",
+    "from": null,
+    "to": 39884,
+    "date": "2026-12-21",
+    "source": "https://www.adobe.com/in/express/pricing",
+    "notify": false,
+    "reviewed": true
+  },
+  {
+    "id": "adobe-firefly:offer.plans[Standard (India)|month|INR|IN]@2026-12-21",
+    "slug": "adobe-firefly",
+    "field": "offer.plans[Standard (India)|month|INR|IN]",
+    "type": "plan",
+    "from": null,
+    "to": 79768,
+    "date": "2026-12-21",
+    "source": "https://www.adobe.com/in/products/firefly/plans.html",
+    "notify": false,
+    "reviewed": true
+  },
+  {
+    "id": "adobe-firefly:offer.plans[Pro (India)|month|INR|IN]@2026-12-21",
+    "slug": "adobe-firefly",
+    "field": "offer.plans[Pro (India)|month|INR|IN]",
+    "type": "plan",
+    "from": null,
+    "to": 159654,
+    "date": "2026-12-21",
+    "source": "https://www.adobe.com/in/products/firefly/plans.html",
+    "notify": false,
+    "reviewed": true
+  },
+  {
+    "id": "adobe-firefly:offer.plans[Pro Plus (India)|month|INR|IN]@2026-12-21",
+    "slug": "adobe-firefly",
+    "field": "offer.plans[Pro Plus (India)|month|INR|IN]",
+    "type": "plan",
+    "from": null,
+    "to": 399076,
+    "date": "2026-12-21",
+    "source": "https://www.adobe.com/in/products/firefly/plans.html",
+    "notify": false,
+    "reviewed": true
+  },
+  {
+    "id": "adobe-photoshop:offer.plans[Photoshop (India)|month|INR|IN]@2026-12-21",
+    "slug": "adobe-photoshop",
+    "field": "offer.plans[Photoshop (India)|month|INR|IN]",
+    "type": "plan",
+    "from": null,
+    "to": 73396,
+    "date": "2026-12-21",
+    "source": "https://www.adobe.com/in/creativecloud/photography/compare-plans.html",
+    "notify": false,
+    "reviewed": true
+  }
+]

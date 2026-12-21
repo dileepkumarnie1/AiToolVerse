@@ -3,6 +3,10 @@ import pipelinesData from '../data/pipelines.json';
 import logoSlugs from '../data/logos.json';
 import trendsData from '../data/trends.json';
 import rivals from '../data/rivals.json';
+import audienceData from '../data/audiences.json';
+import indiaData from '../data/india.json';
+import promptData from '../data/prompts.json';
+import type { Audience, IndiaData, PromptEntry } from './audiences';
 import changesData from '../data/changes.json';
 import removedData from '../data/removed-tools.json';
 import priceChecksData from '../data/price-checks.json';
@@ -254,3 +258,9 @@ export function priceCheckFor(slug: string): PriceCheck | undefined {
   return c && isPriceReason(c.reason) ? { reason: c.reason, tried: c.tried, note: c.note } : undefined;
 }
 
+
+// D20: hand-edited audience lists, India notes and prompts; `npm run validate` checks every link they hold.
+export const audiences = audienceData as Audience[];
+export const india = indiaData as IndiaData;
+export const prompts = promptData as PromptEntry[];
+export const promptById = new Map(prompts.map((p) => [p.id, p]));

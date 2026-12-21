@@ -1,7 +1,7 @@
 // Validates every catalog file and pipeline. Runs before each build and in CI.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { FRESH_DAYS, PIPELINES_FILE, RIVALS_FILE, ROOT, TAXONOMY, WEEKLY_DIR, pipelineSchema, readTools, toolSchema, weeklySchema, hostOf } from './lib/catalog.mjs';
+import { AUDIENCES_FILE, INDIA_FILE, PROMPTS_FILE, audiencesSchema, indiaSchema, promptsSchema, FRESH_DAYS, PIPELINES_FILE, RIVALS_FILE, ROOT, TAXONOMY, WEEKLY_DIR, pipelineSchema, readTools, toolSchema, weeklySchema, hostOf } from './lib/catalog.mjs';
 import { reviewFlags } from './lib/copy-rules.mjs';
 import { changeSchema } from './lib/changes.mjs';
 import { editorialTestSchema } from './lib/editorial.mjs';
@@ -50,6 +50,39 @@ for (const pair of rivals.headline) {
   if (!rivals.groups.some((g) => pair.every((t) => g.tools.slice(0, rivals.comparedPerGroup).includes(t)))) {
     errors.push(`rivals.json: headline matchup ${pair.join(' vs ')} must be two of the first ${rivals.comparedPerGroup} tools in one group`);
   }
+}
+
+// D20: audiences, India notes and prompts may only name tools, pipelines, capabilities and prompts that exist.
+{
+  const pipelineSlugs = new Set(JSON.parse(readFileSync(PIPELINES_FILE, 'utf8')).map((p) => p.slug));
+  const report = (file, result) => {
+    if (!result.success) for (const issue of result.error.issues) errors.push(`${file}: ${issue.path.join('.')}: ${issue.message}`);
+    return result.success ? result.data : null;
+  };
+  const prompts = report('prompts.json', promptsSchema.safeParse(JSON.parse(readFileSync(PROMPTS_FILE, 'utf8')))) ?? [];
+  const promptIds = new Set();
+  for (const p of prompts) {
+    if (promptIds.has(p.id)) errors.push(`prompts.json: duplicate id "${p.id}"`);
+    promptIds.add(p.id);
+    if (p.pipeline && !pipelineSlugs.has(p.pipeline)) errors.push(`prompts.json: "${p.id}" names unknown pipeline "${p.pipeline}"`);
+    for (const t of p.tools) {
+      const tool = readToolBySlug.get(t);
+      if (!tool) errors.push(`prompts.json: "${p.id}" names unknown tool "${t}"`);
+      else if (!tool.capabilities.includes(p.capability)) errors.push(`prompts.json: "${p.id}": ${t} is not listed for ${p.capability}`);
+    }
+  }
+  const audiences = report('audiences.json', audiencesSchema.safeParse(JSON.parse(readFileSync(AUDIENCES_FILE, 'utf8')))) ?? [];
+  const audienceIds = new Set();
+  for (const a of audiences) {
+    if (audienceIds.has(a.id)) errors.push(`audiences.json: duplicate id "${a.id}"`);
+    audienceIds.add(a.id);
+    for (const t of a.tools) if (!slugs.has(t)) errors.push(`audiences.json: "${a.id}" names unknown tool "${t}"`);
+    for (const t of a.pipelines) if (!pipelineSlugs.has(t)) errors.push(`audiences.json: "${a.id}" names unknown pipeline "${t}"`);
+    for (const t of a.prompts) if (!promptIds.has(t)) errors.push(`audiences.json: "${a.id}" names unknown prompt "${t}"`);
+    if (new Set(a.tools).size !== a.tools.length) errors.push(`audiences.json: "${a.id}" lists a tool twice`);
+  }
+  const india = report('india.json', indiaSchema.safeParse(JSON.parse(readFileSync(INDIA_FILE, 'utf8'))));
+  for (const { slug } of india?.tools ?? []) if (!slugs.has(slug)) errors.push(`india.json: names unknown tool "${slug}"`);
 }
 
 // public/_redirects: Cloudflare rejects the whole deploy on one malformed line, so check the format here.

@@ -204,9 +204,9 @@
     "semantic_hash": "b7391e9445a186823cfc7c743e4f8312"
   },
   "scripts/lib/catalog.mjs": {
-    "mtime": 1797401052.128953,
-    "seen": 1797401137.1063144,
-    "ast_hash": "a6ca8c798fec06f3f4bf5108e9ab1494",
+    "mtime": 1797869075.7844715,
+    "seen": 1797869421.4421835,
+    "ast_hash": "e410d31de24d1914c1e2f61d7a33d3a6",
     "semantic_hash": ""
   },
   "scripts/lib/copy-rules.mjs": {
@@ -300,9 +300,9 @@
     "semantic_hash": "4deea2264b4f29c6451b2293dc172f21"
   },
   "scripts/validate-catalog.mjs": {
-    "mtime": 1797787479.7648225,
-    "seen": 1797787683.6708953,
-    "ast_hash": "84fe0bc7fcf7fa97b4ed13bd84ae51da",
+    "mtime": 1797869161.5010126,
+    "seen": 1797869421.4422073,
+    "ast_hash": "fc723c77e6f11da8d7e7d00715e6fb1f",
     "semantic_hash": ""
   },
   "scripts/visual-summary.mjs": {
@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "src/lib/catalog.ts": {
-    "mtime": 1797787498.5993624,
-    "seen": 1797787683.670965,
-    "ast_hash": "ae11032a23b844b5746ffe135460e191",
+    "mtime": 1797869192.4870834,
+    "seen": 1797869421.442277,
+    "ast_hash": "3678717d2644f7ed23a80c064e526eb6",
     "semantic_hash": ""
   },
   "src/lib/firebase.ts": {
@@ -948,9 +948,9 @@
     "semantic_hash": ""
   },
   "scripts/catalog-test.mjs": {
-    "mtime": 1797401052.1292727,
-    "seen": 1797401137.1062984,
-    "ast_hash": "cb11fb63b33eb68b8b5c937d3f9be7b9",
+    "mtime": 1797869173.3991525,
+    "seen": 1797869421.4421601,
+    "ast_hash": "9b8666b49f74ff8988835f3e615ba417",
     "semantic_hash": ""
   },
   "src/lib/offer.ts": {
@@ -1212,9 +1212,9 @@
     "semantic_hash": ""
   },
   "scripts/price-test.mjs": {
-    "mtime": 1797831022.761122,
-    "seen": 1797831199.583215,
-    "ast_hash": "0a5bb40e46f2c454b394abdfdef234f8",
+    "mtime": 1797869192.4873607,
+    "seen": 1797869421.4421976,
+    "ast_hash": "737ef3f06679d2271071e56daee3c3af",
     "semantic_hash": ""
   },
   "src/components/PriceLabel.tsx": {
@@ -1539,6 +1539,12 @@
     "mtime": 1797831022.7608786,
     "seen": 1797831199.5833073,
     "ast_hash": "f01f3d6fd3e6aef626a02b66da9765a2",
+    "semantic_hash": ""
+  },
+  "src/lib/audiences.ts": {
+    "mtime": 1797869225.8235521,
+    "seen": 1797869421.4422739,
+    "ast_hash": "388a0b400d592884a3b8fe73e77462a3",
     "semantic_hash": ""
   },
   "package-lock.json": {

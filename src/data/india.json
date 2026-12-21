@@ -1,0 +1,12 @@
+{
+  "intro": "AI tools whose makers list prices in rupees for India, plus free tools that work well in Indian languages. Rupee prices are shown only where the vendor lists them in INR, as read on its own pricing page; we never convert from dollars, and taxes such as GST are as the vendor states them.",
+  "tools": [
+    { "slug": "chatgpt", "note": "OpenAI sells ChatGPT Go, Plus and Pro in rupees in India. Go is the lower-priced plan between Free and Plus." },
+    { "slug": "gemini", "note": "Google lists its Google AI plans in rupees on the India page. The free plan needs a Google Account." },
+    { "slug": "adobe-firefly", "note": "Adobe lists Firefly plans in rupees, including GST, on its India plans page. Each plan comes with a monthly allowance of generative credits." },
+    { "slug": "adobe-express", "note": "Adobe Express has a free plan, and Premium is listed in rupees, including GST, on the India pricing page." },
+    { "slug": "adobe-photoshop", "note": "Adobe lists Photoshop in rupees, including GST, as an annual plan billed monthly on its India plans page." },
+    { "slug": "google-translate", "note": "Free, and covers many Indian languages for text, speech, photos of signs and whole documents." },
+    { "slug": "canva-ai", "note": "Canva has a free plan with AI features. We could not read its India prices in rupees, so none are shown yet." }
+  ]
+}
