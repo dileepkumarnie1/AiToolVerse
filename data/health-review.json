@@ -1,46 +1,66 @@
 {
-  "checkedAt": "2026-12-14",
+  "checkedAt": "2026-12-21",
   "items": [
     {
-      "slug": "elicit",
+      "slug": "cline",
       "finding": "changed",
       "action": "update",
       "patch": {
-        "pricing": "freemium",
-        "about": "Elicit finds papers for a research question, summarises them and pulls key details into a table. The free Basic plan includes unlimited search across more than 138 million papers, unlimited summaries and chat with full-text papers; paid plans add systematic reviews, research reports, more data sources and API access.",
+        "about": "Cline is an open-source AI coding agent. In Plan mode it works out an approach; in Act mode it edits files and runs commands, asking before each step. Replit bought Cline in December 2026: the code stays open source under Apache 2.0, but new Cline accounts are closed and Cline Credits and ClinePass end on 15 January 2027.",
         "pros": [
-          "Finds papers without exact keyword matches.",
-          "Unlimited search, summaries and chat with papers on the free plan.",
-          "Systematic review workflow that screens thousands of papers on paid plans."
+          "Open source under Apache 2.0; you pay only your model provider.",
+          "Works with many model providers, including local models.",
+          "Asks for approval before editing files or running commands."
         ],
         "cons": [
-          "Mainly covers academic papers.",
-          "Research Agent and reports are limited on the free plan.",
-          "Paid plans are billed per user and cost more for teams."
+          "New Cline accounts closed after the Replit purchase; Cline Credits and ClinePass end on 15 January 2027.",
+          "Future updates are uncertain now that the team has joined Replit.",
+          "Needs your own API key or provider account."
         ]
       },
-      "reason": "Listed as free, but Elicit sells paid plans billed per user (Plus, Pro and Scale; Pro from $39 a month billed yearly on 16 Dec) next to a free Basic plan. Full-text chat is now on the free plan. Re-read on 16 Dec 2026.",
+      "reason": "Cline's home page now says it is joining Replit. Sign-ups closed on 16 Dec 2026 and Cline Credits and ClinePass stay usable only until 15 Jan 2027. The source code stays Apache 2.0 on GitHub.",
       "evidence": [
-        "https://elicit.com/pricing",
-        "https://elicit.com/"
+        "https://cline.bot/",
+        "https://www.replit.com/news/replit-acquires-cline"
       ]
     },
     {
-      "slug": "cogram",
+      "slug": "captions",
       "finding": "changed",
       "action": "update",
       "patch": {
-        "tagline": "AI agents for architecture and engineering firms that review drawings, answer RFIs and write meeting minutes.",
-        "about": "Cogram works on project tasks for architecture, engineering and construction teams. Its agents review drawing sets against the model and open RFIs, answer RFIs and track submittals, file project email and write meeting minutes and field reports. It connects to Outlook, Teams, Procore, Revit, Bluebeam and common file stores.",
+        "tagline": "AI agent that edits videos, adds captions and makes simple designs from a description.",
+        "about": "Captions now works as an agent for creative work: you describe a video or a design and it writes, edits and adds captions, motion graphics, colour, effects and music, then you change the first version by chat or by hand. It also makes brand kits, flyers, posters and product listings.",
         "pros": [
-          "Reviews drawing sets and marks up errors before they are built.",
-          "Meeting minutes and field reports in your template.",
-          "Files project email and tracks RFIs and submittals."
+          "Accurate auto-captions in many styles.",
+          "Edits videos from a description and lets you adjust the result by hand.",
+          "Works on the web and in an iPhone app."
         ]
       },
-      "reason": "Cogram now leads with agents that review drawing sets against the model and answer RFIs; the entry only described email filing and minutes.",
+      "reason": "The home page now presents Captions as a personal agent for video and design work, adding brand kits, flyers and posters. It lists the web and an iPhone app; no desktop app is mentioned, so the 'mobile and desktop apps' pro no longer holds.",
       "evidence": [
-        "https://cogram.com/"
+        "https://captions.ai/"
+      ]
+    },
+    {
+      "slug": "krisp",
+      "finding": "changed",
+      "action": "update",
+      "patch": {
+        "pros": [
+          "Strong noise cancellation in any call app.",
+          "Notes and transcripts from the same app, with no bot joining the call.",
+          "7-day free trial without a card."
+        ],
+        "cons": [
+          "Notes are simpler than in dedicated notetakers.",
+          "No lasting free plan: after the trial, Core starts at $8 per person a month billed yearly."
+        ]
+      },
+      "reason": "The entry says a free plan is available, but Krisp's pricing page lists only a 7-day free trial, then Core at $16 a month or $8 a month billed yearly per user. Pricing stays freemium because that label covers a free trial.",
+      "evidence": [
+        "https://krisp.ai/pricing/",
+        "https://krisp.ai/"
       ]
     }
   ]
