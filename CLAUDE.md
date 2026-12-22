@@ -72,6 +72,12 @@ Data-refresh scripts (network access, write into `src/data/` / `public/logos/`):
 - Firebase must stay on the free Spark plan; don't add features that need Gemini/Generative Language APIs, Cloud Functions, or billing. Firestore access is per-user-document only; suggestions are create-only and rate-limited in `firestore.rules`.
 - Automated discovery/weekly output lands as PRs for human review — scripts should write reviewable data files, not publish directly.
 
+## Scope of a change
+
+- **Change only what the task needs.** Every changed line traces back to the request or ticket. That includes everything the change itself requires: callers, types, tests, docs, and security fixes in the code being changed. Scope is never a reason to skip a test, check or gate.
+- **Leave the rest alone.** Unless asked, no refactors, reformatting, dependency upgrades or renames, and no removing comments, license headers or working code. Report problems you notice outside the task, security ones first, instead of fixing or ignoring them silently.
+- **Small fixes stay small.** If a small fix (a typo, one bug, a wording change) grows past about 10 files, stop and ask the owner. Planned tickets, generated files, scheduled agents and Dependabot PRs are not held to this count.
+
 ## Shipping a change (required)
 
 `main` deploys straight to aitoolverse.ai, so the owner checks every site change on a Cloudflare preview first.
