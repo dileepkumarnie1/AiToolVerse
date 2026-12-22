@@ -354,9 +354,9 @@
     "semantic_hash": ""
   },
   "src/components/Footer.astro": {
-    "mtime": 1797448246.2874136,
-    "seen": 1797448534.8666801,
-    "ast_hash": "8946d118b2afb3f02e1be691653c9f25",
+    "mtime": 1797920966.714565,
+    "seen": 1797921368.551457,
+    "ast_hash": "b32f6c01b8cebe42fdbaf762ce8385ee",
     "semantic_hash": ""
   },
   "src/components/Header.astro": {
@@ -642,9 +642,9 @@
     "semantic_hash": ""
   },
   "src/pages/llms.txt.ts": {
-    "mtime": 1797448240.976625,
-    "seen": 1797448534.8667755,
-    "ast_hash": "3722e97e9837412a367983b289b44bef",
+    "mtime": 1797920966.714822,
+    "seen": 1797921368.551594,
+    "ast_hash": "01d309902d748190eedd84790609a085",
     "semantic_hash": ""
   },
   "src/pages/og.png.ts": {
@@ -828,21 +828,21 @@
     "semantic_hash": ""
   },
   "src/styles/motion.css": {
-    "mtime": 1797830941.488449,
-    "seen": 1797831199.5834146,
-    "ast_hash": "4a058b84ef3d574759e9a987df5bca96",
+    "mtime": 1797920929.9389343,
+    "seen": 1797921368.5516348,
+    "ast_hash": "33e449a139d3b5c4af987724b442a764",
     "semantic_hash": ""
   },
   "tests/visual/pages.ts": {
-    "mtime": 1797601933.0311406,
-    "seen": 1797602049.7972388,
-    "ast_hash": "d1d99f4b3851f316c96e94aeabd28210",
+    "mtime": 1797920966.7150126,
+    "seen": 1797921368.5516365,
+    "ast_hash": "1107ea06d81799814233b734467e9bf0",
     "semantic_hash": ""
   },
   "tests/visual/smoke.spec.ts": {
-    "mtime": 1797830941.4912655,
-    "seen": 1797831199.5834186,
-    "ast_hash": "14838cb77da983017725e694e081205f",
+    "mtime": 1797921265.9602559,
+    "seen": 1797921368.5516386,
+    "ast_hash": "a315817360e99ce9522ccf520c123545",
     "semantic_hash": ""
   },
   "tests/visual/visual.spec.ts": {
@@ -1545,6 +1545,42 @@
     "mtime": 1797869225.8235521,
     "seen": 1797869421.4422739,
     "ast_hash": "388a0b400d592884a3b8fe73e77462a3",
+    "semantic_hash": ""
+  },
+  "src/components/PromptCard.astro": {
+    "mtime": 1797920929.9132059,
+    "seen": 1797921368.5514696,
+    "ast_hash": "2bbe21797a1164a2c308e9b8a172e165",
+    "semantic_hash": ""
+  },
+  "src/pages/for/[audience].astro": {
+    "mtime": 1797920891.4553049,
+    "seen": 1797921368.5515873,
+    "ast_hash": "8395d7fdc2ace29ca3bd4092ee941573",
+    "semantic_hash": ""
+  },
+  "src/pages/for/index.astro": {
+    "mtime": 1797920929.91098,
+    "seen": 1797921368.5515885,
+    "ast_hash": "db5e7af980cbb8397038cb0b0cde6937",
+    "semantic_hash": ""
+  },
+  "src/pages/india.astro": {
+    "mtime": 1797921295.1305137,
+    "seen": 1797921368.5515919,
+    "ast_hash": "4e6531056a0407a0d0d9f7c60cd73e64",
+    "semantic_hash": ""
+  },
+  "src/pages/prompts.astro": {
+    "mtime": 1797920921.0450864,
+    "seen": 1797921368.5516074,
+    "ast_hash": "6b2cdab15618aa59a2a0fb58da54155b",
+    "semantic_hash": ""
+  },
+  "src/scripts/copyPrompt.ts": {
+    "mtime": 1797920869.1883519,
+    "seen": 1797921368.5516272,
+    "ast_hash": "f19d89cf859e7a3a83dfb6ede13426e4",
     "semantic_hash": ""
   },
   "package-lock.json": {

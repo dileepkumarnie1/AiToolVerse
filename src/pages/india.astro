@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import { india, toolBySlug, capabilityById } from '../lib/catalog';
+import { rupeePlans } from '../lib/audiences';
+import { describePlan, today } from '../lib/offer';
+import { longDate } from '../lib/labels';
+
+// U18: India notes from src/data/india.json. A rupee price is only a plan the vendor lists in INR in a current
+// checked offer (rupeePlans): never converted from dollars, never typed into the notes.
+const on = today();
+const rows = india.tools
+  .map((n) => ({ n, t: toolBySlug.get(n.slug)! }))
+  .map(({ n, t }) => {
+    const plans = rupeePlans(t, on);
+    return { n, t, plans, source: plans[0]?.source ?? t.offer?.source, checkedAt: plans.length ? t.offer!.checkedAt : undefined };
+  });
+const withRupees = rows.filter((r) => r.plans.length).length;
+const year = new Date().getFullYear();
+---
+
+<Base
+  title={`AI tools with rupee prices in India (${year})`}
+  description="AI tools whose makers list prices in rupees for India, read on each maker's own pricing page. Never converted from dollars."
+  breadcrumbs={[
+    { name: 'AI tools for you', path: '/for/' },
+    { name: 'India', path: '/india/' },
+  ]}
+>
+  <section class="container-page pt-14">
+    <nav aria-label="Breadcrumb" class="text-sm muted">
+      <a href="/for/" class="hover:text-ink-900 dark:hover:text-white">AI tools for you</a>
+    </nav>
+    <h1 class="heading-lg mt-4">AI tools with rupee prices in India</h1>
+    <p class="answer mt-4">{india.intro}</p>
+    <p class="answer-checked">{withRupees} of {rows.length} tools here have rupee prices we read on the maker's India page.</p>
+
+    <div class="mt-8 max-w-5xl">
+      <table class="free-table">
+        <caption class="sr-only">AI tools and their rupee prices in India</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            <th scope="col">Rupee plans</th>
+            <th scope="col">Note</th>
+            <th scope="col">Checked</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            rows.map(({ n, t, plans, source, checkedAt }) => (
+              <tr>
+                <th scope="row" data-label="Tool">
+                  <a href={`/tools/${t.slug}/`} class="free-tool">
+                    {t.logo && <img src={`/logos/${t.slug}.webp`} alt="" width="24" height="24" loading="lazy" decoding="async" />}
+                    <span>{t.name}</span>
+                  </a>
+                  <span class="block text-xs muted">{capabilityById.get(t.capabilities[0])?.label}</span>
+                </th>
+                <td data-label="Rupee plans">
+                  {plans.length ? (
+                    <ul class="grid gap-1">{plans.map((p) => <li>{describePlan(p).replace(' (IN only)', '').replace(', IN only', '')}</li>)}</ul>
+                  ) : (
+                    'No rupee price read'
+                  )}
+                </td>
+                <td data-label="Note">{n.note}</td>
+                <td data-label="Checked">
+                  {checkedAt && source ? (
+                    <a href={source} rel="noopener noreferrer nofollow" target="_blank" class="free-source">
+                      {longDate(checkedAt)}
+                      <span class="sr-only"> (opens the maker's pricing page)</span>
+                    </a>
+                  ) : (
+                    <>
+                      <span aria-hidden="true">–</span>
+                      <span class="sr-only">No rupee price to check</span>
+                    </>
+                  )}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm muted">
+      Prices change often. Check the maker's page before you buy. Know a tool that lists rupee prices?{' '}
+      <a href="/suggest/" class="try-link">Tell us</a>.
+    </p>
+  </section>
+</Base>

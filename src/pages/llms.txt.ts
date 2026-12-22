@@ -44,6 +44,7 @@ The home page and any missing page answer in Markdown when the request prefers i
 - [Tool page](${SITE}/tools/chatgpt/): \`/tools/<slug>/\`: what the tool does, strengths, what to watch out for, pricing and alternatives
 - [All tools](${SITE}/tools/), [categories](${SITE}/categories/), [comparisons](${SITE}/compare/) (\`/compare/<a>-vs-<b>/\`, slugs in alphabetical order), [alternatives](${SITE}/alternatives/chatgpt/) (\`/alternatives/<slug>/\`)
 - [Pipelines](${SITE}/pipelines/): step-by-step paths, e.g. [start a YouTube channel](${SITE}/pipelines/start-a-youtube-channel/)
+- [AI tools for you](${SITE}/for/): hand-picked lists for students, teachers, marketers and others (\`/for/<audience>/\`), plus [rupee prices in India](${SITE}/india/) and [prompts to copy](${SITE}/prompts/)
 - [Trending](${SITE}/trending/): tools ranked by Hacker News activity over the last 30 days
 - [This week in AI](${SITE}/weekly/): a weekly round-up, also as [RSS](${SITE}/weekly/rss.xml)
 - [What changed](${SITE}/feed.xml): the same as RSS
