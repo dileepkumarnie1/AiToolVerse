@@ -264,3 +264,9 @@ export const audiences = audienceData as Audience[];
 export const india = indiaData as IndiaData;
 export const prompts = promptData as PromptEntry[];
 export const promptById = new Map(prompts.map((p) => [p.id, p]));
+/** U09b: the hand-edited audience lists that name a tool, and those that cover a capability. */
+export const audiencesForTool = (slug: string) => audiences.filter((a) => a.tools.includes(slug));
+export const audiencesForCapability = (capabilityId: string) => audiences.filter((a) => a.capabilities.includes(capabilityId));
+/** U09b: curated comparison pages between tools of one list, in list order, at most `limit`. */
+export const comparisonsAmong = (list: Tool[], limit = 6) =>
+  list.flatMap((a, i) => list.slice(i + 1).map((b) => comparisonFor(a, b))).filter((c) => c !== undefined).slice(0, limit);

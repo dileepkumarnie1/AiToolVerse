@@ -492,9 +492,9 @@
     "semantic_hash": ""
   },
   "src/lib/catalog.ts": {
-    "mtime": 1797869192.4870834,
-    "seen": 1797869421.442277,
-    "ast_hash": "3678717d2644f7ed23a80c064e526eb6",
+    "mtime": 1797935481.9234502,
+    "seen": 1797937866.8115444,
+    "ast_hash": "88dad92640b2d82c72eaaa217ea0fbfc",
     "semantic_hash": ""
   },
   "src/lib/firebase.ts": {
@@ -594,10 +594,10 @@
     "semantic_hash": ""
   },
   "src/pages/categories/[id].astro": {
-    "mtime": 1797049023.9893265,
-    "seen": 1797398898.5309086,
-    "ast_hash": "0e7384e42492f0dbfcdd8cafab5c3609",
-    "semantic_hash": "0e7384e42492f0dbfcdd8cafab5c3609"
+    "mtime": 1797935541.9614255,
+    "seen": 1797937866.811636,
+    "ast_hash": "554896bf3559cfed9a58047a57835391",
+    "semantic_hash": ""
   },
   "src/pages/categories/index.astro": {
     "mtime": 1797049023.989454,
@@ -834,15 +834,15 @@
     "semantic_hash": ""
   },
   "tests/visual/pages.ts": {
-    "mtime": 1797923293.6674414,
-    "seen": 1797923606.1099973,
-    "ast_hash": "be2c15540ca5a59cbff2dc4bd66732c6",
+    "mtime": 1797935655.0063345,
+    "seen": 1797937866.811722,
+    "ast_hash": "22e543c1339bd2838fc1d21b8da2a76b",
     "semantic_hash": ""
   },
   "tests/visual/smoke.spec.ts": {
-    "mtime": 1797923293.670896,
-    "seen": 1797923606.1099997,
-    "ast_hash": "f58e4278b603e19719e6da3bde6475bc",
+    "mtime": 1797935655.0106137,
+    "seen": 1797937866.811725,
+    "ast_hash": "f34ec6aca4e7f2f29078b87427a25866",
     "semantic_hash": ""
   },
   "tests/visual/visual.spec.ts": {
@@ -1476,9 +1476,9 @@
     "semantic_hash": ""
   },
   "src/pages/best/[capability]/index.astro": {
-    "mtime": 1797615374.2480726,
-    "seen": 1797615735.8700116,
-    "ast_hash": "70afc624ae7a34a3ced5d5e4f1f740ef",
+    "mtime": 1797935541.960608,
+    "seen": 1797937866.811634,
+    "ast_hash": "a2c740562c0639ac71ee96942eb0dd14",
     "semantic_hash": ""
   },
   "scripts/answer-test.mjs": {
@@ -1593,6 +1593,12 @@
     "mtime": 1797923396.5506287,
     "seen": 1797923606.10993,
     "ast_hash": "e298910cc3fb65ad482945352a77f426",
+    "semantic_hash": ""
+  },
+  "src/components/PickNotes.astro": {
+    "mtime": 1797935481.9305942,
+    "seen": 1797937866.8114474,
+    "ast_hash": "1672989c1bced56ea2b25a798d89409c",
     "semantic_hash": ""
   },
   "package-lock.json": {

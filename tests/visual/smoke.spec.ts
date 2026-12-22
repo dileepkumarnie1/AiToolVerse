@@ -515,3 +515,14 @@ test('changes page lists dated, labelled events', async ({ page, problems }) => 
   await expect(page.getByRole('link', { name: 'RSS' })).toHaveAttribute('href', '/feed.xml');
   expect(problems).toEqual([]);
 });
+
+// U09b: best pages say who each pick suits and how picks are made; category pages link each task.
+test('best and category pages explain their picks', async ({ page, problems }) => {
+  await openSettled(page, '/best/video-editing/');
+  await expect(page.getByRole('heading', { name: 'Who each pick suits' })).toBeVisible();
+  expect(await page.locator('#who-suits ~ div table tbody tr, section[aria-labelledby="who-suits"] tbody tr').count()).toBeGreaterThan(0);
+  await expect(page.getByRole('heading', { name: 'How we pick' })).toBeVisible();
+  await openSettled(page, '/categories/video/');
+  await expect(page.locator('nav[aria-label="Tasks"] a').first()).toHaveAttribute('href', /^#/);
+  expect(problems).toEqual([]);
+});
