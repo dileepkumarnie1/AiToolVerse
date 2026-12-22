@@ -71,6 +71,7 @@ const movement = (move: number | 'new' | undefined) => {
       added.length > 0 && (
         <>
           <h2 class="section-title mt-20">Just added</h2>
+          <p class="mt-2 text-sm muted">Added after review in the last 30 days. <a href="/changes/" class="underline">Everything that changed</a></p>
           <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {added.map((t) => <ToolTile tool={t} capabilityLabel={capabilityById.get(t.capabilities[0])?.label} />)}
           </div>

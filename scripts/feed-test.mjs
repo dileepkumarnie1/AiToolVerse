@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { BULK_DAY, buildFeed, FEED_LIMIT, feedRss, importDate } from '../src/lib/feed.ts';
 import { editorialTestSchema } from './lib/editorial.mjs';
+import { countBySource, describeChange, describeEvent, groupByDay } from '../src/lib/changesView.ts';
 
 let passed = 0;
 const test = (name, fn) => {
@@ -169,6 +170,38 @@ test('the template refuses missing evidence, unknown rubric scores, repeats and 
   assert.ok(bad({ runs: [run('otter-ai', { cost: { amount: 9.5, currency: 'USD' } }), run('fireflies-ai')] }));
   assert.ok(bad({ runs: [run('otter-ai', { plan: undefined }), run('fireflies-ai')] }), 'the plan is required');
   assert.ok(bad({ limitations: undefined }));
+});
+
+// U09a: the /changes/ page words.
+test('changes view: plan prices keep their own currency', () => {
+  const field = 'offer.plans[Premium (India)|month|INR|IN]';
+  assert.equal(describeChange({ field, type: 'plan', from: null, to: 39884 }), 'New plan: Premium (India), ₹398.84.');
+  assert.equal(describeChange({ field, type: 'plan', from: 39884, to: 49900 }), 'Premium (India): ₹398.84 → ₹499.');
+  assert.equal(describeChange({ field, type: 'plan', from: 39884, to: null }), 'Plan dropped: Premium (India).');
+  assert.equal(describeChange({ field: 'offer.plans[Pro|month|USD]', type: 'plan', from: 2000, to: 0 }), 'Pro: $20 → free.');
+  assert.equal(describeChange({ field: 'pricing', type: 'access', from: 'paid', to: 'freemium' }), 'Pricing: paid → freemium.');
+  assert.equal(describeChange({ field: 'facts.trainsOnUserData', type: 'fact', from: true, to: false }), 'Trains on user data: yes → no.');
+});
+
+test('changes view: weekly issues say they are attention, removals name the replacement', () => {
+  const names = new Map([['otter', 'Otter']]);
+  const feed = buildFeed(input(), { today: TODAY });
+  const weekly = feed.find((e) => e.source === 'weekly-issue');
+  assert.match(describeEvent(weekly, names), /Hacker News.*not a recommendation/);
+  const gone = feed.find((e) => e.source === 'health-removal');
+  assert.equal(describeEvent(gone, names), 'Shut down. Try Otter instead.');
+});
+
+test('changes view: days keep the feed order and counts skip empty kinds', () => {
+  const feed = buildFeed(input(), { today: TODAY });
+  const days = groupByDay(feed);
+  assert.deepEqual(days.map((d) => d.date), [...new Set(feed.map((e) => e.date))]);
+  assert.equal(days.flatMap((d) => d.events).length, feed.length);
+  const counts = countBySource(feed);
+  assert.ok(counts.every((c) => c.count > 0));
+  assert.equal(counts.reduce((n, c) => n + c.count, 0), feed.length);
+  const bulk = [{ id: 'import:x', source: 'catalog-added', date: '2026-12-01', name: '50 tools', path: '/tools/', count: 50 }, ...feed];
+  assert.equal(countBySource(bulk).find((c) => c.source === 'catalog-added').count, counts.find((c) => c.source === 'catalog-added').count + 50);
 });
 
 console.log(`${passed} feed and editorial tests passed${process.exitCode ? ' (with failures)' : ''}`);
