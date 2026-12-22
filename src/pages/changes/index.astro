@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import { buildFeed } from '../../lib/feed';
+import { feedInput, tools } from '../../lib/catalog';
+import { SOURCE_LABEL, countBySource, describeEvent, groupByDay } from '../../lib/changesView';
+import { today } from '../../lib/offer';
+import { longDate } from '../../lib/labels';
+
+// U09a: what changed in the catalog, from the D08 feed (the same events as /feed.xml and /data/feed.json).
+const DAYS = 90;
+const on = today();
+const events = buildFeed(feedInput(), { today: on, days: DAYS });
+const days = groupByDay(events);
+const counts = countBySource(events);
+const names = new Map(tools.map((t) => [t.slug, t.name]));
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const KIND_WORDS: Record<string, [string, string]> = {
+  'catalog-added': ['tool added', 'tools added'],
+  'verified-change': ['checked price or fact change', 'checked price or fact changes'],
+  'health-removal': ['tool removed', 'tools removed'],
+  'weekly-issue': ['weekly round-up', 'weekly round-ups'],
+};
+const has = (source: string) => counts.some((c) => c.source === source);
+const notes = [
+  has('verified-change') ? "Each price or fact change was read on the maker's own page." : '',
+  has('weekly-issue') ? 'Weekly round-ups rank Hacker News discussion, not quality.' : '',
+].filter(Boolean);
+const summary = counts.map((c) => plural(c.count, ...KIND_WORDS[c.source])).join(', ');
+---
+
+<Base
+  title="What changed in the AI tool catalog"
+  description="Tools added and removed, checked price and plan changes, and the weekly round-up, newest first, each with its date and source."
+  alternateJson="/data/feed.json"
+>
+  <section class="container-page pt-14">
+    <h1 class="heading-lg">What changed</h1>
+    <p class="answer mt-4">
+      {events.length ? [`In the last ${DAYS} days: ${summary}. Newest first, each with its date.`, ...notes].join(' ') : `Nothing changed in the last ${DAYS} days.`}
+    </p>
+    <p class="answer-checked">
+      Follow it: <a href="/feed.xml" class="try-link">RSS</a> · <a href="/data/feed.json" class="try-link">JSON</a> ·{' '}
+      <a href="/weekly/" class="try-link">This week in AI</a>
+    </p>
+
+    <ol class="mt-10 max-w-3xl">
+      {
+        days.map((d) => (
+          <li class="border-t border-(--rule) py-6">
+            <h2 class="text-sm font-semibold text-(--muted)">
+              <time datetime={d.date}>{longDate(d.date)}</time>
+            </h2>
+            <ul class="mt-3 grid gap-4">
+              {d.events.map((e) => (
+                <li class="flex gap-3">
+                  <span class={`change-kind change-${e.source}`}>{SOURCE_LABEL[e.source]}</span>
+                  <span class="min-w-0">
+                    <a href={e.path} class="font-semibold text-(--text-strong) hover:underline">{e.name}</a>
+                    <span class="block text-sm muted">
+                      {describeEvent(e, names)}
+                      {e.change?.source && (
+                        <>
+                          {' '}
+                          <a href={e.change.source} rel="noopener noreferrer nofollow" target="_blank" class="try-link">Source</a>
+                        </>
+                      )}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="mt-8 max-w-2xl text-sm muted">
+      Records we mark as not news, such as fixes to our own mistakes, are left out. Tools that were part of the first catalog import are not listed as added.{' '}
+      <a href="/about/" class="try-link">How we check tools</a>
+    </p>
+  </section>
+</Base>

@@ -505,3 +505,13 @@ test('audience, prompts and India pages', async ({ page, context, problems }) =>
   expect(await page.locator('article pre.prompt-text').count()).toBeGreaterThan(10);
   expect(problems).toEqual([]);
 });
+
+// U09a: /changes/ lists dated events, each labelled with its kind, and links to the feeds.
+test('changes page lists dated, labelled events', async ({ page, problems }) => {
+  await openSettled(page, '/changes/');
+  await expect(page.locator('h1')).toHaveText('What changed');
+  expect(await page.locator('ol time[datetime]').count()).toBeGreaterThan(0);
+  await expect(page.locator('.change-kind').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'RSS' })).toHaveAttribute('href', '/feed.xml');
+  expect(problems).toEqual([]);
+});

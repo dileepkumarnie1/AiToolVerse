@@ -3673,3 +3673,28 @@ body:has(dialog[open]) .card-status {
 .audience-logos img + img {
   margin-left: -0.5rem;
 }
+
+/* U09a: the kind of each event on /changes/, as a small label in the event's own tone. */
+.change-kind {
+  flex: none;
+  align-self: flex-start;
+  width: 8.5rem;
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.change-catalog-added {
+  color: var(--status-pass);
+}
+.change-health-removal {
+  color: var(--status-fail);
+}
+.change-verified-change {
+  color: var(--accent-ink);
+}
+@media (max-width: 30rem) {
+  .change-kind {
+    width: 6rem;
+  }
+}

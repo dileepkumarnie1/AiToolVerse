@@ -61,7 +61,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D07 | Private collections and sync | D04, D06, H01 | pending | Start with local records |
 | U08 | Dashboard, plans and personal stack | U07, D07 | pending | Connect private collections |
 | D08 | Editorial tests, updates and SEO data | D02 | active | Step 2 in review: `src/lib/feed.ts`, `/data/feed.json`, `/feed.xml`; step 1 template only (`scripts/lib/editorial.mjs`, `docs/editorial-tests.md`), the pilot needs a person to run real tools; step 3 waits for query data (Search Console or site search) |
-| U09 | Guides, trends, changes and remaining pages | U06, D08 | pending | Reuse approved components |
+| U09 | Guides, trends, changes and remaining pages | U06, D08 | active | U09a in review: `/changes/` (`src/lib/changesView.ts`), Hacker News labels on weekly, links from trending, footer and `/llms.txt`. U09b and U09c next. Reuse approved components |
 | D09 | Opt-in notification delivery | D07, D08, H02 | blocked | No provider or sending approval yet |
 | U10 | Watch preferences, notifications and digest | U08, U09, D09 | blocked | Wait for delivery proof |
 | D10 | Measurement and release review | U08, U09 | pending | Compare with pre-U01 baseline |
@@ -89,7 +89,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D18 | Rising categories in discovery | - | pending | Point the discovery agent at coding tools, agents and video tools |
 | D19 | Privacy and safety facts coverage | D01 | shipped | Check `trainsOnUserData`, `accountRequired`, `commercialUse` from official sources for headline tools; U05 shows them Batch 1 (21 Dec 2026): 14 facts for 12 headline tools from official terms and privacy pages; the rest in `docs/manual-check-list.md`. Tool pages show a "Privacy and use" panel (`src/lib/privacyView.ts`) only for checked facts. |
 | D20 | Audience, India and prompt data | D16 | shipped | About ten hand-edited audience lists, rupee prices only where vendors list INR, prompts tied to tools and pipelines Built 21 Dec 2026: 10 audiences (`src/data/audiences.json`), India notes (`india.json`) and 22 prompts (`prompts.json`), schemas in `scripts/lib/catalog.mjs`, links checked by `npm run validate`, loaders in `catalog.ts`, `rupeePlans` in `src/lib/audiences.ts`. Rupee plans read from Adobe India pages for Firefly, Express and Photoshop. |
-| U18 | Audience, India and prompt pages | U16, D20 | review | Hand-edited pages only, no generated combinations |
+| U18 | Audience, India and prompt pages | U16, D20 | shipped | Hand-edited pages only, no generated combinations |
 | D21 | In-browser AI calculators | H06 | deferred | Token counter and API cost calculator; demand is unproven, start only if H06 data shows it |
 | H08 | Earned mentions | - | pending | Owner: get AIToolVerse named on other sites' lists of AI directories and free tools; never paid |
 | D22 | Toolbox expansion, in batches | D15 | in progress | Batch 1 (PDF) shipped #179. Batch 2 (images) shipped #180. Batch 3 (data) shipped #181. Batch 4 (text) shipped #183. Batch 5 (developer) shipped #184. Batch 6 (AI text: token estimator with its method stated, clean AI text, Markdown to PDF through the browser's print window) in review, built with Opus 5.5; 61 toolbox tests. All six planned batches are then built; later batches need a new owner list. Owner backlog 2026-12-17 (after looking at nextool.ai/toolbox): about 40 more browser-only tools in batches of 6–8, highest search demand first; same no-upload rules as D15 |

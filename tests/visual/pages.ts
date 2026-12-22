@@ -16,6 +16,7 @@ export const PAGES = [
   { name: 'pipelines', path: '/pipelines/' },
   { name: 'pipeline', path: '/pipelines/start-a-youtube-channel/' },
   { name: 'trending', path: '/trending/' },
+  { name: 'changes', path: '/changes/' },
   { name: 'weekly', path: '/weekly/' },
   { name: 'weekly-archive', path: '/weekly/archive/' },
   { name: 'assessment', path: '/start/' },

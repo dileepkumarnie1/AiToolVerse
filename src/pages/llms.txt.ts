@@ -47,7 +47,7 @@ The home page and any missing page answer in Markdown when the request prefers i
 - [AI tools for you](${SITE}/for/): hand-picked lists for students, teachers, marketers and others (\`/for/<audience>/\`), plus [rupee prices in India](${SITE}/india/) and [prompts to copy](${SITE}/prompts/)
 - [Trending](${SITE}/trending/): tools ranked by Hacker News activity over the last 30 days
 - [This week in AI](${SITE}/weekly/): a weekly round-up, also as [RSS](${SITE}/weekly/rss.xml)
-- [What changed](${SITE}/feed.xml): the same as RSS
+- [What changed](${SITE}/changes/): tools added and removed, checked price changes and weekly round-ups, newest first; also as [RSS](${SITE}/feed.xml)
 - [About and methodology](${SITE}/about/): how tools are found, checked and ranked
 
 ## Toolbox
