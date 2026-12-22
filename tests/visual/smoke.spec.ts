@@ -526,3 +526,14 @@ test('best and category pages explain their picks', async ({ page, problems }) =
   await expect(page.locator('nav[aria-label="Tasks"] a').first()).toHaveAttribute('href', /^#/);
   expect(problems).toEqual([]);
 });
+
+// U09c: hidden pages carry no canonical link, and About explains how prices and facts are checked.
+test('about explains checks; hidden pages have no canonical', async ({ page, problems }) => {
+  await openSettled(page, '/about/');
+  await expect(page.locator('h2#checks')).toBeVisible();
+  await expect(page.locator('a[href="/changes/"]').first()).toBeVisible();
+  await openSettled(page, '/dashboard/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  expect(await page.locator('link[rel="canonical"]').count()).toBe(0);
+  expect(problems).toEqual([]);
+});
