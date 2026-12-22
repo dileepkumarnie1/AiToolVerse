@@ -10,6 +10,7 @@ export const PAGES = [
   { name: 'best', path: '/best/video-editing/' },
   { name: 'best-free', path: '/best/chat-assistant/free/' },
   { name: 'categories', path: '/categories/' },
+  { name: 'category', path: '/categories/video/' },
   { name: 'compare', path: '/compare/' },
   { name: 'compare-pair', path: '/compare/chatgpt-vs-claude/' },
   { name: 'compare-custom', path: '/compare/custom/' },

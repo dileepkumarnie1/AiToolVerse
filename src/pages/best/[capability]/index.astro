@@ -4,10 +4,12 @@ import ToolTile from '../../../components/ToolTile';
 import PipelineTile from '../../../components/PipelineTile';
 import FreeTable from '../../../components/FreeTable.astro';
 import AnswerTable from '../../../components/AnswerTable.astro';
+import PickNotes from '../../../components/PickNotes.astro';
+import PromptCard from '../../../components/PromptCard.astro';
 import { bestAnswer } from '../../../lib/answer';
 import { priceView } from '../../../lib/priceView';
 import { today } from '../../../lib/offer';
-import { capabilities, categoryById, freeListFor, pipelinesForCapability, toolsWithCapability, toPipelineIndexEntry } from '../../../lib/catalog';
+import { audiencesForCapability, capabilities, categoryById, comparisonsAmong, freeListFor, pipelinesForCapability, prompts, toolsWithCapability, toPipelineIndexEntry } from '../../../lib/catalog';
 import type { Capability } from '../../../lib/types';
 import { longDate, midSentence } from '../../../lib/labels';
 import { pickTitle } from '../../../lib/seo';
@@ -33,6 +35,9 @@ const answer = bestAnswer(midSentence(capability.label), {
   free: checkedTools.filter((t) => ['free', 'free-plan'].includes(priceView(t, on).kind)).length,
 });
 const lastChecked = checkedTools.map((t) => t.offer!.checkedAt).sort().at(-1);
+const jobPrompts = prompts.filter((p) => p.capability === capability.id);
+const pairs = comparisonsAmong(top);
+const who = audiencesForCapability(capability.id);
 const capLabel = (id: string) => capabilities.find((c) => c.id === id)?.label ?? id;
 ---
 
@@ -86,6 +91,14 @@ const capLabel = (id: string) => capabilities.find((c) => c.id === id)?.label ??
       </aside>
     </div>
 
+    <section class="mt-16" aria-labelledby="who-suits">
+      <h2 id="who-suits" class="section-title">Who each pick suits</h2>
+      <p class="mt-2 max-w-2xl text-sm muted">From each tool's listing: how technical it is, the audience lists we picked it for, its main strength and its main catch.</p>
+      <div class="mt-5 max-w-5xl">
+        <PickNotes tools={list.slice(0, 5)} caption={`Who the top AI tools for ${midSentence(capability.label)} suit`} />
+      </div>
+    </section>
+
     {
       free.entries.length > 0 && (
         <section class="mt-16" aria-labelledby="free-plans">
@@ -102,6 +115,38 @@ const capLabel = (id: string) => capabilities.find((c) => c.id === id)?.label ??
                 {free.entries.length > FREE_SHOWN ? `All ${free.entries.length} free tools for ${midSentence(capability.label)}` : `Best free tools for ${midSentence(capability.label)}`} →
               </a>
             </p>
+          )}
+        </section>
+      )
+    }
+
+    {
+      jobPrompts.length > 0 && (
+        <section class="mt-16" aria-labelledby="prompts">
+          <h2 id="prompts" class="section-title">Prompts to copy</h2>
+          <div class="mt-5 grid gap-4 lg:grid-cols-2">{jobPrompts.map((p) => <PromptCard prompt={p} />)}</div>
+        </section>
+      )
+    }
+
+    {
+      (pairs.length > 0 || who.length > 0) && (
+        <section class="mt-16 grid gap-10 md:grid-cols-2" aria-label="Compare and explore">
+          {pairs.length > 0 && (
+            <div>
+              <h2 class="section-title">Compare the top picks</h2>
+              <ul class="mt-4 grid gap-2 text-sm">
+                {pairs.map((c) => <li><a href={`/compare/${c!.slug}/`} class="try-link">{c!.a.name} vs {c!.b.name}</a></li>)}
+              </ul>
+            </div>
+          )}
+          {who.length > 0 && (
+            <div>
+              <h2 class="section-title">Lists for people who do this</h2>
+              <ul class="mt-4 grid gap-2 text-sm">
+                {who.map((a) => <li><a href={`/for/${a.id}/`} class="try-link">AI tools for {midSentence(a.label)}</a></li>)}
+              </ul>
+            </div>
           )}
         </section>
       )
@@ -126,5 +171,17 @@ const capLabel = (id: string) => capabilities.find((c) => c.id === id)?.label ??
         </section>
       )
     }
+    <section class="mt-16 max-w-2xl" aria-labelledby="how-we-pick">
+      <h2 id="how-we-pick" class="section-title">How we pick</h2>
+      <p class="mt-3 text-sm muted">
+        Each tool here lists {midSentence(capability.label)} as one of its jobs, and tools are ordered by popularity in our catalog. No listing or
+        ranking is paid for. A price shows as checked only when we read it on the maker's own site in the last 60 days, with the date and a link.{' '}
+        <a href="/about/" class="try-link">How we check tools</a>
+      </p>
+    </section>
   </section>
 </Base>
+
+<script>
+  import '../../../scripts/copyPrompt.ts';
+</script>
