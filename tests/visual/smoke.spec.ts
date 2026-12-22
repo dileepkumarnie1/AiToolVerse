@@ -486,3 +486,22 @@ test('tool page: privacy and use facts come with a source', async ({ page, probl
   await expect(page.getByRole('region', { name: 'Privacy and use' })).toContainText('Allowed on Starter');
   expect(problems).toEqual([]);
 });
+
+// U18: audience pages list hand-picked tools with prompts to copy; the India page shows rupee prices with a source.
+test('audience, prompts and India pages', async ({ page, context, problems }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await openSettled(page, '/for/students/');
+  await expect(page.getByRole('heading', { name: 'The picks', exact: true })).toBeVisible();
+  const copy = page.locator('button[data-copy-prompt]').first();
+  await copy.click();
+  await expect(copy).toHaveText(/Copied|Select the text/);
+
+  await openSettled(page, '/india/');
+  const table = page.locator('table.free-table');
+  await expect(table).toContainText('₹');
+  await expect(table.locator('a.free-source').first()).toHaveAttribute('href', /^https:\/\//);
+
+  await openSettled(page, '/prompts/');
+  expect(await page.locator('article pre.prompt-text').count()).toBeGreaterThan(10);
+  expect(problems).toEqual([]);
+});

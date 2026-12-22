@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PromptCard from '../components/PromptCard.astro';
+import { capabilityById, prompts } from '../lib/catalog';
+
+// U18: every hand-written prompt in src/data/prompts.json, grouped by the job it is for.
+const groups = [...new Set(prompts.map((p) => p.capability))].map((id) => ({ c: capabilityById.get(id)!, list: prompts.filter((p) => p.capability === id) }));
+---
+
+<Base
+  title="AI prompts to copy, with the tools they suit"
+  description={`${prompts.length} ready-made AI prompts for studying, research, writing, marketing, code and more. Each names the tools it works in.`}
+  breadcrumbs={[
+    { name: 'AI tools for you', path: '/for/' },
+    { name: 'Prompts', path: '/prompts/' },
+  ]}
+>
+  <section class="container-page pt-14">
+    <nav aria-label="Breadcrumb" class="text-sm muted">
+      <a href="/for/" class="hover:text-ink-900 dark:hover:text-white">AI tools for you</a>
+    </nav>
+    <h1 class="heading-lg mt-4">Prompts to copy</h1>
+    <p class="answer mt-4">
+      {prompts.length} prompts written by hand for everyday jobs. Fill in the words in square brackets, then paste the prompt into one of the
+      tools named under it.
+    </p>
+    <nav aria-label="Jobs" class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      {groups.map(({ c }) => <a href={`#${c.id}`} class="try-link">{c.label}</a>)}
+    </nav>
+
+    {
+      groups.map(({ c, list }) => (
+        <section class="mt-14" aria-labelledby={c.id}>
+          <h2 id={c.id} class="section-title">{c.label}</h2>
+          <div class="mt-5 grid gap-4 lg:grid-cols-2">{list.map((p) => <PromptCard prompt={p} />)}</div>
+          <p class="mt-3 text-sm"><a href={`/best/${c.id}/`} class="try-link">Best AI tools for this →</a></p>
+        </section>
+      ))
+    }
+  </section>
+</Base>
+
+<script>
+  import '../scripts/copyPrompt.ts';
+</script>

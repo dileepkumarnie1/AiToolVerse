@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import ToolTile from '../../components/ToolTile';
+import PipelineTile from '../../components/PipelineTile';
+import AnswerTable from '../../components/AnswerTable.astro';
+import PromptCard from '../../components/PromptCard.astro';
+import { audiences, capabilityById, comparisonFor, pipelineBySlug, promptById, toolBySlug, toPipelineIndexEntry } from '../../lib/catalog';
+import type { Audience } from '../../lib/audiences';
+import { priceView } from '../../lib/priceView';
+import { today } from '../../lib/offer';
+import { longDate, midSentence } from '../../lib/labels';
+import { pickTitle } from '../../lib/seo';
+
+// U18: one hand-edited page per audience in src/data/audiences.json. No page per tool × audience.
+export function getStaticPaths() {
+  return audiences.map((audience) => ({ params: { audience: audience.id }, props: { audience } }));
+}
+
+const { audience } = Astro.props as { audience: Audience };
+const who = midSentence(audience.label);
+const list = audience.tools.map((s) => toolBySlug.get(s)).filter((t) => t !== undefined);
+const flows = audience.pipelines.map((s) => pipelineBySlug.get(s)).filter((p) => p !== undefined).map(toPipelineIndexEntry);
+const prompts = audience.prompts.map((id) => promptById.get(id)).filter((p) => p !== undefined);
+const jobs = audience.capabilities.map((id) => capabilityById.get(id)).filter((c) => c !== undefined);
+const pairs = list.flatMap((a, i) => list.slice(i + 1).map((b) => comparisonFor(a, b))).filter((c) => c !== undefined).slice(0, 6);
+const on = today();
+const lastChecked = list.filter((t) => priceView(t, on).verified).map((t) => t.offer!.checkedAt).sort().at(-1);
+const year = new Date().getFullYear();
+const others = audiences.filter((a) => a.id !== audience.id);
+const jobOf = (slug: string) => capabilityById.get(toolBySlug.get(slug)!.capabilities[0])?.label ?? '';
+---
+
+<Base
+  title={pickTitle(`Best AI tools for ${who} (${year})`, `Best AI tools for ${who}`)}
+  description={`${list.length} AI tools picked for ${who}, with checked prices, step-by-step workflows and prompts you can copy.`}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Best AI tools for ${who}`,
+    numberOfItems: list.length,
+    itemListElement: list.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `https://aitoolverse.ai/tools/${t.slug}/` })),
+  }}
+  breadcrumbs={[
+    { name: 'AI tools for you', path: '/for/' },
+    { name: audience.label, path: `/for/${audience.id}/` },
+  ]}
+>
+  <section class="container-page pt-14">
+    <nav aria-label="Breadcrumb" class="text-sm muted">
+      <a href="/for/" class="hover:text-ink-900 dark:hover:text-white">AI tools for you</a>
+    </nav>
+    <h1 class="heading-lg mt-4">Best AI tools for {who}</h1>
+    <p class="answer mt-4">{audience.intro}</p>
+    <p class="answer-checked">
+      {lastChecked ? `Prices last checked ${longDate(lastChecked)}.` : 'No prices checked yet.'}{' '}
+      <a href="/start/" class="font-semibold text-brand-700 hover:underline dark:text-brand-300">Get picks tailored to you</a>
+    </p>
+    <div class="mt-6 max-w-4xl">
+      <AnswerTable tools={list.slice(0, 5)} caption={`Top AI tools for ${who}`} job={(t) => jobOf(t.slug)} />
+    </div>
+
+    <section class="mt-16" aria-labelledby="picks">
+      <h2 id="picks" class="section-title">The picks</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map((t) => <ToolTile tool={t} />)}</div>
+    </section>
+
+    {
+      flows.length > 0 && (
+        <section class="mt-16" aria-labelledby="workflows">
+          <h2 id="workflows" class="section-title">Step-by-step workflows</h2>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{flows.map((p) => <PipelineTile pipeline={p} />)}</div>
+        </section>
+      )
+    }
+
+    {
+      prompts.length > 0 && (
+        <section class="mt-16" aria-labelledby="prompts">
+          <h2 id="prompts" class="section-title">Prompts to copy</h2>
+          <p class="mt-2 max-w-2xl text-sm muted">Fill in the words in square brackets, then paste into one of the tools named.</p>
+          <div class="mt-6 grid gap-4 lg:grid-cols-2">{prompts.map((p) => <PromptCard prompt={p} />)}</div>
+          <p class="mt-4 text-sm"><a href="/prompts/" class="try-link">All prompts →</a></p>
+        </section>
+      )
+    }
+
+    <section class="mt-16 grid gap-10 md:grid-cols-2" aria-label="More to explore">
+      {
+        pairs.length > 0 && (
+          <div>
+            <h2 class="section-title">Compare the picks</h2>
+            <ul class="mt-4 grid gap-2 text-sm">
+              {pairs.map((c) => (
+                <li><a href={`/compare/${c!.slug}/`} class="try-link">{c!.a.name} vs {c!.b.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      <div>
+        <h2 class="section-title">Best tools by job</h2>
+        <ul class="mt-4 grid gap-2 text-sm">
+          {jobs.map((c) => <li><a href={`/best/${c.id}/`} class="try-link">Best AI tools for {midSentence(c.label)}</a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="mt-16" aria-labelledby="others">
+      <h2 id="others" class="section-title">AI tools for others</h2>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        {others.map((a) => <li><a href={`/for/${a.id}/`} class="try-link">{a.label}</a></li>)}
+        <li><a href="/india/" class="try-link">India: rupee prices</a></li>
+      </ul>
+    </section>
+  </section>
+</Base>
+
+<script>
+  import '../../scripts/copyPrompt.ts';
+</script>
