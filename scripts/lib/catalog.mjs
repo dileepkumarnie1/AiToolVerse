@@ -274,3 +274,62 @@ export const inferCapabilities = (texts) => {
     .sort((a, b) => b.hits - a.hits)
     .map((m) => m.id);
 };
+
+// ---------- Audiences, India notes and prompts (D20) ----------
+// Hand-edited lists that point at tools, pipelines and capabilities that exist; validate-catalog.mjs checks the
+// links. No prices live here: a rupee price is only ever read from a tool's offer, where the vendor lists INR.
+export const AUDIENCES_FILE = join(ROOT, 'src/data/audiences.json');
+export const INDIA_FILE = join(ROOT, 'src/data/india.json');
+export const PROMPTS_FILE = join(ROOT, 'src/data/prompts.json');
+
+const idSlug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+const capabilityId = z.string().refine((c) => capabilityIds.includes(c), 'must be a capability id from taxonomy.json');
+/** Prices come only from checked offers, so free text may not carry one. */
+const noPrice = (min, max) =>
+  plainText(min, max).refine((s) => !/[₹$€£]|\b(?:INR|Rs\.?|USD|rupees?)\s*\d/i.test(s), 'must not state a price; prices come from offers');
+
+export const audiencesSchema = z
+  .array(
+    z
+      .object({
+        id: idSlug,
+        /** Who it is for, as a plural noun: "Teachers". */
+        label: plainText(3, 40),
+        /** Why these picks: plain words, no prices. */
+        intro: noPrice(60, 400),
+        capabilities: z.array(capabilityId).min(1).max(6),
+        tools: z.array(idSlug).min(5).max(12),
+        pipelines: z.array(idSlug).max(4),
+        prompts: z.array(idSlug).max(6),
+      })
+      .strict(),
+  )
+  .min(1)
+  .max(20);
+
+export const indiaSchema = z
+  .object({
+    intro: noPrice(60, 500),
+    tools: z
+      .array(z.object({ slug: idSlug, note: noPrice(20, 240) }).strict())
+      .min(1)
+      .max(30),
+  })
+  .strict();
+
+export const promptsSchema = z
+  .array(
+    z
+      .object({
+        id: idSlug,
+        title: plainText(5, 80),
+        capability: capabilityId,
+        /** Copy-paste text; [square brackets] mark what to fill in. */
+        prompt: plainText(40, 800),
+        tools: z.array(idSlug).min(1).max(4),
+        pipeline: idSlug.optional(),
+      })
+      .strict(),
+  )
+  .min(1)
+  .max(100);

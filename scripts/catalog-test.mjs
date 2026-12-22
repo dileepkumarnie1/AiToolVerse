@@ -3,7 +3,7 @@
 // reading each source. Run with `npm run test:catalog`.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { FACT_KEYS, FRESH_DAYS as SCRIPT_FRESH_DAYS, toolSchema } from './lib/catalog.mjs';
+import { FACT_KEYS, FRESH_DAYS as SCRIPT_FRESH_DAYS, audiencesSchema, indiaSchema, promptsSchema, toolSchema } from './lib/catalog.mjs';
 import { changeSchema, diffTool, mergeChanges } from './lib/changes.mjs';
 import { budgetPlans, daysSince, describePlan, facetsOf, formatPrice, FRESH_DAYS, isCurrent } from '../src/lib/offer.ts';
 
@@ -195,5 +195,23 @@ test('the record schema refuses a no-change record and an undated one', () => {
 });
 accepts('a plan priced on its own page', { offer: offer({ plans: [plan({ source: 'https://help.example.com/plus' })] }) });
 rejects('a plan source that is not https', { offer: offer({ plans: [plan({ source: 'http://help.example.com/plus' })] }) }, /plans\.0\.source/);
+
+// D20: hand-edited lists never carry a price, and only name real capabilities.
+const audience = (o = {}) => ({ id: 'teachers', label: 'Teachers', intro: 'Save time on planning while you stay in charge of what students see in class.', capabilities: ['education-tutor'], tools: ['a', 'b', 'c', 'd', 'e'], pipelines: [], prompts: [], ...o });
+test('D20: a plain audience list passes', () => assert.ok(audiencesSchema.safeParse([audience()]).success));
+test('D20: an audience intro with a price fails', () => assert.equal(audiencesSchema.safeParse([audience({ intro: 'Save time on planning for under ₹500 a month while you stay in charge of the class.' })]).success, false));
+test('D20: an unknown capability fails', () => assert.equal(audiencesSchema.safeParse([audience({ capabilities: ['mind-reading'] })]).success, false));
+test('D20: an India note with a rupee price fails', () => {
+  const india = (note) => indiaSchema.safeParse({ intro: 'AI tools whose makers list prices in rupees for India, read on their own pricing pages.', tools: [{ slug: 'chatgpt', note }] }).success;
+  assert.ok(india('Sold in rupees in India, with a lower-priced Go plan.'));
+  assert.equal(india('Go costs Rs 399 a month in India, billed monthly.'), false);
+  assert.equal(india('Go costs INR 399 a month in India, billed monthly.'), false);
+});
+test('D20: a prompt needs a real capability and a slug id', () => {
+  const prompt = (o = {}) => promptsSchema.safeParse([{ id: 'make-a-quiz', title: 'Make a quiz', capability: 'study-tools', prompt: 'Write 10 questions on [topic] that test understanding, with answers at the end.', tools: ['knowt'], ...o }]).success;
+  assert.ok(prompt());
+  assert.equal(prompt({ id: 'Make A Quiz' }), false);
+  assert.equal(prompt({ capability: 'nope' }), false);
+});
 
 console.log(`${passed} tests passed${process.exitCode ? ', some failed' : ''}.`);

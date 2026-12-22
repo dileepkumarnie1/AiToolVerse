@@ -62,6 +62,33 @@
         "currency": "USD",
         "period": "month",
         "unit": "person"
+      },
+      {
+        "name": "Standard (India)",
+        "amount": 79768,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN",
+        "source": "https://www.adobe.com/in/products/firefly/plans.html"
+      },
+      {
+        "name": "Pro (India)",
+        "amount": 159654,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN",
+        "source": "https://www.adobe.com/in/products/firefly/plans.html"
+      },
+      {
+        "name": "Pro Plus (India)",
+        "amount": 399076,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN",
+        "source": "https://www.adobe.com/in/products/firefly/plans.html"
       }
     ],
     "freeLimits": "Limited free daily generations for images and video",

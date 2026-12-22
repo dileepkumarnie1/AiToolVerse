@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { CATALOG_LABEL, lowerStart, permanentlyFree, priceText, priceView, structuredOffer } from '../src/lib/priceView.ts';
 import { facetsOf } from '../src/lib/offer.ts';
 import { privacyRows } from '../src/lib/privacyView.ts';
+import { rupeePlans } from '../src/lib/audiences.ts';
 import { PRICE_REASONS, REASON_SHORT, isPriceReason, notCheckedText } from '../src/lib/priceReason.ts';
 
 let passed = 0;
@@ -158,6 +159,14 @@ test('D19: privacy rows show only checked facts, in plain words', () => {
   assert.deepEqual(rows.map((r) => r.key), ['trainsOnUserData', 'commercialUse']);
   assert.equal(rows[0].value, 'No, by default');
   assert.equal(rows[1].value, 'Allowed on Pro, Max');
+});
+
+test('D20: rupee prices come only from current INR plans, cheapest first', () => {
+  const plan = (name, amount, currency) => ({ name, amount, currency, period: 'month', unit: 'person' });
+  const tool = (checkedAt) => ({ offer: { access: 'free-plan', billing: 'subscription', source: 'https://example.com/p', checkedAt, plans: [plan('Plus', 2000, 'USD'), plan('Pro', 199900, 'INR'), plan('Go', 39900, 'INR')] } });
+  assert.deepEqual(rupeePlans(tool('2026-12-20'), '2026-12-21').map((p) => p.name), ['Go', 'Pro']);
+  assert.deepEqual(rupeePlans(tool('2026-01-01'), '2026-12-21'), [], 'a stale offer shows no rupee price');
+  assert.deepEqual(rupeePlans({}, '2026-12-21'), []);
 });
 
 console.log(`${passed} price tests passed`);

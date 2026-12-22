@@ -43,6 +43,15 @@
         "currency": "USD",
         "period": "month",
         "unit": "person"
+      },
+      {
+        "name": "Premium (India)",
+        "amount": 39884,
+        "currency": "INR",
+        "period": "month",
+        "unit": "person",
+        "region": "IN",
+        "source": "https://www.adobe.com/in/express/pricing"
       }
     ],
     "trial": {
