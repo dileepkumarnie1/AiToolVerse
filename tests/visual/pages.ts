@@ -23,6 +23,7 @@ export const PAGES = [
   { name: 'assessment', path: '/start/' },
   { name: 'dashboard', path: '/dashboard/' },
   { name: 'about', path: '/about/' },
+  { name: 'connector', path: '/connector/' },
   { name: 'audience', path: '/for/students/' },
   { name: 'india', path: '/india/' },
   { name: 'prompts', path: '/prompts/' },

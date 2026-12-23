@@ -1,0 +1,19 @@
+// The read-only MCP connector (D17, owner decision H07): its own Worker, separate from the site's (../wrangler.jsonc).
+// Deploy from the repository root: `npx wrangler deploy --config mcp/wrangler.jsonc`. Workers Builds for this Worker
+// uses that as its deploy command and `npx wrangler versions upload --config mcp/wrangler.jsonc` for branches.
+{
+  "name": "aitoolverse-mcp",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-11-01",
+  // Served only at mcp.aitoolverse.ai; the first deploy creates the custom domain on the aitoolverse.ai zone.
+  "routes": [{ "pattern": "mcp.aitoolverse.ai", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": true,
+  "previews": {},
+  // The connector reads the catalog's public JSON files from the site.
+  "vars": { "DATA_ORIGIN": "https://aitoolverse.ai" },
+  // About 60 calls a minute per visitor (mcp/server.ts).
+  "ratelimits": [{ "name": "MCP_LIMIT", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } }],
+  // Nothing from requests is logged or kept.
+  "observability": { "enabled": false }
+}

@@ -26,6 +26,13 @@
         { "href": "https://aitoolverse.ai/llms.txt", "type": "text/plain" },
         { "href": "https://aitoolverse.ai/agent-ready/", "type": "text/html" }
       ]
+    },
+    {
+      "anchor": "https://mcp.aitoolverse.ai/mcp",
+      "service-doc": [
+        { "href": "https://aitoolverse.ai/connector/", "type": "text/html" },
+        { "href": "https://aitoolverse.ai/llms.txt", "type": "text/plain" }
+      ]
     }
   ]
 }
