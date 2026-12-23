@@ -51,10 +51,10 @@ const current = (href: string) => path === href ? 'page' : path.startsWith(href)
           <svg aria-hidden="true" class="hidden @xl:block" viewBox="0 0 24 24"><path d={compare.icon} /></svg>
           {compare.label}
         </a>
-        <a href="/tools/" data-search-open class="search-trigger" aria-label="Search" title="Search">
+        <a href="/tools/" data-search-open class="search-trigger" title="Search" aria-keyshortcuts="Control+K">
           <svg aria-hidden="true" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"></circle><path d="m16 16 5 5"></path></svg>
-          <span class="hidden @[44rem]:inline">Search</span>
-          <kbd class="hidden @[48rem]:inline" data-shortcut>Ctrl K</kbd>
+          <span class="sr-only @[44rem]:not-sr-only">Search</span>
+          <kbd class="hidden @[48rem]:inline" data-shortcut aria-hidden="true">Ctrl K</kbd>
         </a>
         <button type="button" class="header-icon js-only hidden @[59rem]:inline-flex" data-theme-toggle aria-pressed="true" aria-label="Dark look" title="Switch between the dark and light look">
           <svg aria-hidden="true" class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>

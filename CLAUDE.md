@@ -16,6 +16,7 @@ npm run build      # validate, then astro build to dist/
 npm run preview    # serve dist/
 npm run test:visual           # smoke tests + screenshot comparison against dist/ (Playwright; run after a build)
 npm run test:visual:baseline  # record screenshots of the current dist/ as the baseline
+npm run review     # D10 release review after a build: writes docs/reviews/<date>.md (freshness, weight, accessibility, audit)
 ```
 
 CI (`.github/workflows/ci.yml`) runs `npm run validate`, `npx astro check`, `npx astro build`. Node 24 (`.node-version`).
