@@ -80,13 +80,13 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D15 | Browser toolbox logic (files never leave the device) | - | shipped | #136: `src/lib/toolbox/`, 21 tests (`npm run test:toolbox`), checked offline in Chromium. U14 should load the PDF code (about 200 KB gzip) only on PDF pages |
 | U14 | Browser toolbox pages | D15, U02 | shipped | Owner backlog 2026-12-16; built with Opus 5.5 |
 | U15 | "Suggest a correction" on tool pages | U02 | shipped | Small; prefilled `/suggest/`, no new data store; built with Opus 5.5 |
-| H06 | Search Console and Bing access | - | pending | Traffic report 2026-12-16: share Search Console data and register the site in Bing Webmaster Tools; decides order inside D16, U16, U17 and D18 |
+| H06 | Search Console and Bing access | - | decided | Owner decision 2026-12-23: verify a Domain property in Google Search Console by DNS TXT in Cloudflare, import it into Bing Webmaster Tools, turn on Cloudflare Crawler Hints (IndexNow); share data as a monthly CSV export (queries and pages, last 3 months) uploaded to the session, never committed. Waiting on the first export |
 | D16 | Verified free-plan lists | D02 | shipped | Data for "free" and "best free" lists per category, only from current verified offers |
 | U16 | Free and best-free list pages | U02, D16 | shipped | Answer on top, table, check dates; reuse `/best/` before new routes |
 | U17 | Answer-first pass and unique titles | U02 | shipped | 40–60 word answer, table, "last checked" date and year on best, compare and alternatives pages; unique titles on tool pages; "AI tools list" title on `/tools/` |
 | H07 | Read-only connector and directory listings | - | pending | Owner: separate Worker on the free plan, and whether to accept Claude and ChatGPT directory terms |
 | D17 | Read-only MCP connector | H07, D12 | pending | Search tools, one tool, pipelines; reuses `/data/*`; own Worker with caching |
-| D18 | Rising categories in discovery | - | review | `docs/discovery-agent.md` step 3 scouts about half from the rising categories (coding tools, AI agents, video tools) and the rest from the thinnest; ties go to rising ones. Same exclusions, review gate and 8-tool cap; never padded |
+| D18 | Rising categories in discovery | - | shipped | `docs/discovery-agent.md` step 3 scouts about half from the rising categories (coding tools, AI agents, video tools) and the rest from the thinnest; ties go to rising ones. Same exclusions, review gate and 8-tool cap; never padded |
 | D19 | Privacy and safety facts coverage | D01 | shipped | Check `trainsOnUserData`, `accountRequired`, `commercialUse` from official sources for headline tools; U05 shows them Batch 1 (21 Dec 2026): 14 facts for 12 headline tools from official terms and privacy pages; the rest in `docs/manual-check-list.md`. Tool pages show a "Privacy and use" panel (`src/lib/privacyView.ts`) only for checked facts. |
 | D20 | Audience, India and prompt data | D16 | shipped | About ten hand-edited audience lists, rupee prices only where vendors list INR, prompts tied to tools and pipelines Built 21 Dec 2026: 10 audiences (`src/data/audiences.json`), India notes (`india.json`) and 22 prompts (`prompts.json`), schemas in `scripts/lib/catalog.mjs`, links checked by `npm run validate`, loaders in `catalog.ts`, `rupeePlans` in `src/lib/audiences.ts`. Rupee plans read from Adobe India pages for Firefly, Express and Photoshop. |
 | U18 | Audience, India and prompt pages | U16, D20 | shipped | Hand-edited pages only, no generated combinations |
@@ -499,6 +499,13 @@ How each idea in the report maps to the plan:
 ### H06 — Search Console and Bing access (owner)
 
 Share Search Console data (an export of queries and pages is enough) and register the site in Bing Webmaster Tools. The top queries decide the order inside D16, U16, U17 and D18, and whether D21 starts. No new tracker.
+
+**Decided 2026-12-23 (owner):**
+- **Verify:** a Domain property in Google Search Console (`aitoolverse.ai`, every subdomain and page), verified with Google's TXT record in Cloudflare DNS. No change to the site's code.
+- **Bing:** Bing Webmaster Tools, "Import from Google Search Console". Sitemap: `https://aitoolverse.ai/sitemap-index.xml`.
+- **IndexNow:** Cloudflare Crawler Hints on (Caching, Configuration), so IndexNow search engines hear about changed pages.
+- **Data:** once a month the owner exports Performance (Queries and Pages, last 3 months) as CSV and uploads it to the working session. Raw queries and numbers never go into Git; only conclusions do (ticket order, whether D21 starts, D10 notes). No API key is stored.
+- **Next:** the first export decides whether D21 starts and the order of SEO work in D08.
 
 ### D16 — Verified free-plan lists
 
