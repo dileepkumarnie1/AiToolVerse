@@ -572,3 +572,46 @@ test('about explains checks; hidden pages have no canonical', async ({ page, pro
   expect(await page.locator('link[rel="canonical"]').count()).toBe(0);
   expect(problems).toEqual([]);
 });
+
+// Audit fixes (U22): a failed search load stays said while typing, focus comes back, wrong files are named at once.
+test('search box: a failed load stays said while typing, and focus returns on close', async ({ page, problems }, info) => {
+  test.skip(info.project.name === 'mobile', 'keyboard shortcut is a desktop feature');
+  await page.route('**/data/search.json', (route) => route.fulfill({ status: 503, body: '' }));
+  await openSettled(page, '/');
+  const start = page.locator('main a').first();
+  await start.focus();
+  await page.keyboard.press('Control+k');
+  const palette = page.locator('dialog.palette');
+  await expect(palette.getByText('Search could not load.')).toBeVisible();
+  await page.keyboard.type('chat');
+  await expect(palette.getByText('Search could not load.')).toBeVisible();
+  await expect(palette.getByRole('button', { name: 'Try again' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(start).toBeFocused();
+  // The refused data file is this test's doing, not a site fault.
+  expect(problems.filter((p) => !p.includes('/data/search.json'))).toEqual([]);
+});
+
+test('toolbox: an empty or wrong file is named when picked, before any work', async ({ page, problems }) => {
+  await openSettled(page, '/toolbox/compress-image/');
+  await page.locator('input[type=file]').setInputFiles({ name: 'notes.png', mimeType: 'image/png', buffer: Buffer.from('just some text, not a picture') });
+  await expect(page.locator('.tb-status')).toContainText('"notes.png" is not a JPEG, PNG or WebP image.');
+  await expect(page.getByRole('button', { name: /Compress/ })).toHaveCount(0);
+  await openSettled(page, '/toolbox/crop-image/');
+  await page.locator('input[type=file]').setInputFiles({ name: 'empty.png', mimeType: 'image/png', buffer: Buffer.alloc(0) });
+  await expect(page.locator('.tb-status')).toContainText('"empty.png" is empty.');
+  expect(problems).toEqual([]);
+});
+
+test('without JavaScript, pages that need it say so and hide dead buttons', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto('/start/');
+  // Chromium's test mode keeps parsing <noscript> as text, so its content is checked rather than its look.
+  expect(await page.locator('main noscript').first().textContent()).toContain('These five questions need JavaScript.');
+  await expect(page.locator('main .js-only').first()).toBeHidden();
+  await page.goto('/tools/chatgpt/');
+  await expect(page.locator('button[aria-pressed]').filter({ hasText: /^Save/ })).toBeHidden();
+  await expect(page.locator('[data-theme-toggle]').first()).toBeHidden();
+  await context.close();
+});

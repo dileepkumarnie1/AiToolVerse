@@ -11,6 +11,7 @@
 // sees them. Signing out or deleting the account removes that account's records (clearScope).
 // When storage is blocked or full, the store keeps working in memory for this page (`persistent: false`).
 import { addPick, cleanList, cleanSearch, clearPicks, COMPARE_MAX, movePick, pushRecent, pushSearch, reconcile, RECENT_MAX, removePick, replacePick, SEARCHES_MAX, type ListResult } from './shortlist.ts';
+import { COMPARE_MERGED } from './compareEvents.ts';
 
 const VERSION = 1;
 const PREFIX = { compare: 'atv_compare_v1:', recent: 'atv_recent_v1:', searches: 'atv_searches_v1:' } as const;
@@ -189,7 +190,10 @@ export function createShortlistStore(storage: StorageLike | null, events: Events
       if (!UID.test(uid)) return;
       const guest = load(GUEST);
       const account = load(uid);
-      const compare = cleanList([...account.compare, ...guest.compare], COMPARE_MAX).list;
+      const merged = cleanList([...account.compare, ...guest.compare], COMPARE_MAX);
+      const compare = merged.list;
+      // Never dropped silently: the tray says how many of this browser's picks did not fit.
+      if (merged.extra > 0 && typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(COMPARE_MERGED, { detail: { dropped: merged.extra } }));
       const recent = cleanList([...account.recent, ...guest.recent], RECENT_MAX).list;
       for (const key of SHORTLIST_KEYS) write(key + GUEST, undefined);
       memory.set(GUEST, EMPTY);

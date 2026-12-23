@@ -4,7 +4,7 @@
 // On a phone it collapses to the count and the Compare action, and expands for edits.
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import ToolAvatar from './ToolAvatar';
-import { COMPARE_ACK, COMPARE_FULL } from '../lib/compareEvents';
+import { COMPARE_ACK, COMPARE_FULL, COMPARE_MERGED } from '../lib/compareEvents';
 import { compareHref } from '../lib/shortlist';
 import { shortlist } from '../lib/shortlistStore';
 
@@ -51,11 +51,17 @@ export default function CompareTray() {
   useEffect(() => {
     const onFull = (e: Event) => setReplacing((e as CustomEvent<{ slug: string; name: string }>).detail);
     const onAck = () => setAck((n) => n + 1);
+    const onMerged = (e: Event) => {
+      const n = (e as CustomEvent<{ dropped: number }>).detail?.dropped ?? 0;
+      if (n > 0) setNotice(`Your account already had picks, so ${n} from before you signed in did not fit. The tray holds four.`);
+    };
     window.addEventListener(COMPARE_FULL, onFull);
     window.addEventListener(COMPARE_ACK, onAck);
+    window.addEventListener(COMPARE_MERGED, onMerged);
     return () => {
       window.removeEventListener(COMPARE_FULL, onFull);
       window.removeEventListener(COMPARE_ACK, onAck);
+      window.removeEventListener(COMPARE_MERGED, onMerged);
     };
   }, []);
 
@@ -115,7 +121,8 @@ export default function CompareTray() {
           <span key={ack} className="ctray-n">
             {n}
           </span>{' '}
-          {n === 1 ? 'tool' : 'tools'} to compare
+          {n === 1 ? 'tool' : 'tools'}
+          <span className="ctray-count-more"> to compare</span>
         </p>
         <ul className="ctray-list" id="ctray-list">
           {picks.map((slug) => (

@@ -432,4 +432,14 @@ test('view: a partly checked row is never counted as a difference', () => {
   assert.ok(text.includes('checked for only some tools'), text);
 });
 
+test('address: keeps up to four spare tools to fill a gone pick, and names ignored sort choices', () => {
+  const a = readCompareAddress('?tools=a,b,c,d,e,f,g,h,i,j&care=cost,colour,nope,platforms');
+  assert.deepEqual(a.slugs, ['a', 'b', 'c', 'd']);
+  assert.deepEqual(a.overflow, ['e', 'f', 'g', 'h']);
+  assert.deepEqual(a.unknownCare, ['colour', 'nope']);
+  assert.deepEqual(readCompareAddress('?tools=a,b').unknownCare, []);
+  // Junk is not echoed back to the visitor.
+  assert.deepEqual(readCompareAddress('?care=<script>').unknownCare, []);
+});
+
 console.log(`${passed} compare tests passed${process.exitCode ? ' (with failures)' : ''}`);

@@ -15,7 +15,8 @@ export type ToolboxErrorCode =
   | 'unsupported'
   | 'bad-pattern'
   | 'too-different'
-  | 'timeout';
+  | 'timeout'
+  | 'cancelled';
 
 export class ToolboxError extends Error {
   readonly code: ToolboxErrorCode;

@@ -5,6 +5,12 @@ import Assessment from '../../components/Assessment';
 
 <Base title="Find your AI tools in 60 seconds" description="Answer five quick questions and get a personal AI toolkit and step-by-step pipelines for your goals.">
   <section class="container-page pt-14">
-    <Assessment client:load />
+    <div class="js-only">
+      <Assessment client:load />
+    </div>
+    <noscript>
+      <h1 class="heading-lg">Find your AI tools</h1>
+      <p class="mt-2 max-w-2xl muted">These five questions need JavaScript. Without it, browse <a href="/tools/" class="try-link">all tools</a>, <a href="/best/" class="try-link">the best tools for each task</a> or <a href="/pipelines/" class="try-link">step-by-step pipelines</a>.</p>
+    </noscript>
   </section>
 </Base>

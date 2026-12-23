@@ -65,6 +65,18 @@ interface DropZoneProps {
 /** A large file picker that also takes dropped files. The real <input> stays reachable by keyboard. */
 export function DropZone({ accept, multiple = false, label, hint, disabled, onFiles }: DropZoneProps) {
   const [over, setOver] = useState(false);
+  // A file dropped just outside the zone would otherwise open in the tab and lose the work on the page.
+  useEffect(() => {
+    const keep = (e: globalThis.DragEvent) => {
+      if (e.dataTransfer?.types.includes('Files')) e.preventDefault();
+    };
+    window.addEventListener('dragover', keep);
+    window.addEventListener('drop', keep);
+    return () => {
+      window.removeEventListener('dragover', keep);
+      window.removeEventListener('drop', keep);
+    };
+  }, []);
   return (
     <label
       className={`tb-drop${over ? ' is-over' : ''}${disabled ? ' is-disabled' : ''}`}

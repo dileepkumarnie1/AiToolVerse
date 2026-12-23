@@ -3,3 +3,5 @@
 export const COMPARE_FULL = 'atv-compare-full';
 /** A pick was added. detail: { slug } */
 export const COMPARE_ACK = 'atv-compare-ack';
+/** After sign-in, the account and this browser held more than four picks together. detail: { dropped } */
+export const COMPARE_MERGED = 'atv-compare-merged';

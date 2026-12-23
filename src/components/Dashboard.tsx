@@ -104,12 +104,14 @@ export default function Dashboard() {
   const [dataError, setDataError] = useState('');
 
   useEffect(() => {
-    Promise.all([fetch('/data/tools.json').then((r) => r.json()), fetch('/data/pipelines.json').then((r) => r.json())])
+    const ok = (r: Response) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status))));
+    Promise.all([fetch('/data/tools.json').then(ok), fetch('/data/pipelines.json').then(ok)])
       .then(([t, p]) => {
+        setError('');
         setTools(t);
         setPipelines(p);
       })
-      .catch(() => setError('Could not load tools. Please refresh.'));
+      .catch(() => setError('Could not load the tools.'));
   }, []);
 
   useEffect(() => {
@@ -194,13 +196,30 @@ export default function Dashboard() {
     () =>
       tools
         ? saved
-            .filter((s) => removedNotes[s] && !tools.some((t) => t.slug === s))
-            .map((s) => ({ slug: s, ...removedNotes[s], instead: tools.find((t) => t.slug === removedNotes[s].replacement) }))
+            // Every saved tool no longer in the catalog stays visible with a Remove button, with or without a note.
+            .filter((s) => !tools.some((t) => t.slug === s))
+            .map((s) => {
+              const note: Partial<RemovedNote> = removedNotes[s] ?? {};
+              return { slug: s, name: note.name ?? s, capability: note.capability, instead: tools.find((t) => t.slug === note.replacement) };
+            })
         : [],
     [tools, saved],
   );
 
-  if (error) return <p className="card p-6 text-rose-600">{error}</p>;
+  if (error)
+    return (
+      <div className="card p-6" role="alert">
+        <p className="text-rose-600 dark:text-rose-400">{error} Check your connection.</p>
+        <button
+          type="button"
+          className="btn-secondary mt-4"
+          // Tools or saved data: loading the page again retries both.
+          onClick={() => window.location.reload()}
+        >
+          Try again
+        </button>
+      </div>
+    );
   if (!loaded || !tools) return <div className="h-64 animate-pulse rounded-2xl bg-ink-100 dark:bg-white/5" aria-label="Loading" />;
 
   const name = user?.displayName?.split(' ')[0];
@@ -227,7 +246,7 @@ export default function Dashboard() {
                   Try {g.instead.name}
                 </a>
               ) : (
-                <a href={`/best/${g.capability}/`} className="font-semibold text-(--accent-ink) hover:underline">
+                <a href={g.capability ? `/best/${g.capability}/` : '/tools/'} className="font-semibold text-(--accent-ink) hover:underline">
                   See alternatives
                 </a>
               )}
@@ -338,7 +357,7 @@ export default function Dashboard() {
             ))}
           </div>
         </Section>
-        {(user || savedTools.length > 0) && dataSection}
+        {(user || savedTools.length > 0 || goneSaved.length > 0 || progress.length > 0) && dataSection}
       </div>
     );
   }

@@ -14,9 +14,14 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export interface CompareAddress {
   /** Well-formed, unique, in the order given; at most MAX_TOOLS. */
   slugs: string[];
-  /** Slugs past MAX_TOOLS, dropped so the page can say so. */
+  /**
+   * Slugs past MAX_TOOLS, in order (up to MAX_TOOLS more). The page uses them to fill the place of a pick the
+   * catalog no longer lists, and names the rest as left out.
+   */
   overflow: string[];
   priorities: RowKey[];
+  /** ?care= values that are not a row a visitor can put first, so the page can say they were ignored. */
+  unknownCare: string[];
 }
 
 const list = (raw: string | null) =>
@@ -29,8 +34,10 @@ const list = (raw: string | null) =>
 export function readCompareAddress(search: string): CompareAddress {
   const params = new URLSearchParams(search);
   const slugs = [...new Set(list(params.get('tools')).filter((s) => SLUG.test(s) && s.length <= 60))];
-  const priorities = [...new Set(list(params.get('care')))].filter((k): k is RowKey => (PRIORITY_KEYS as string[]).includes(k)).slice(0, MAX_PRIORITIES);
-  return { slugs: slugs.slice(0, MAX_TOOLS), overflow: slugs.slice(MAX_TOOLS), priorities };
+  const care = [...new Set(list(params.get('care')))];
+  const priorities = care.filter((k): k is RowKey => (PRIORITY_KEYS as string[]).includes(k)).slice(0, MAX_PRIORITIES);
+  const unknownCare = care.filter((k) => !(PRIORITY_KEYS as string[]).includes(k) && /^[a-z0-9-]{1,30}$/.test(k)).slice(0, 5);
+  return { slugs: slugs.slice(0, MAX_TOOLS), overflow: slugs.slice(MAX_TOOLS, MAX_TOOLS * 2), priorities, unknownCare };
 }
 
 /**

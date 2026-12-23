@@ -38,7 +38,9 @@ export function checkFiles(files: Sized[], tool: 'pdf' | 'image', minFiles = 1):
   for (const f of files) {
     if (f.size === 0) throw new ToolboxError('empty', `"${f.name}" is empty.`);
     if (f.size > cap.maxFileBytes) {
-      throw new ToolboxError('too-large', `"${f.name}" is ${formatBytes(f.size)}. The limit is ${formatBytes(cap.maxFileBytes)} per file.`);
+      // Rounded, a file just over the limit would read "30 MB. The limit is 30 MB".
+      const size = formatBytes(f.size) === formatBytes(cap.maxFileBytes) ? `just over ${formatBytes(cap.maxFileBytes)}` : formatBytes(f.size);
+      throw new ToolboxError('too-large', `"${f.name}" is ${size}. The limit is ${formatBytes(cap.maxFileBytes)} per file.`);
     }
   }
   if (tool === 'pdf') {

@@ -20,6 +20,12 @@ export function isCurrent(checkedAt: string | undefined, today: string): boolean
 
 /** Today as YYYY-MM-DD (UTC). */
 export const today = () => new Date().toISOString().slice(0, 10);
+/**
+ * The date a page's prices are judged on. In the browser it is the page's build date (<html data-built>), so an
+ * island that renders again in the browser says the same as the HTML around it, even when an offer passed its
+ * 60 days since the build. On the server it is today, which is the build date.
+ */
+export const pageDate = () => (typeof document !== 'undefined' && /^\d{4}-\d{2}-\d{2}$/.test(document.documentElement.dataset.built ?? '') ? document.documentElement.dataset.built! : today());
 
 /**
  * Plans that may back a budget claim or a saving: from a current offer, priced, recurring (month or year),

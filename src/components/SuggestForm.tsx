@@ -37,7 +37,7 @@ function useCorrectionTarget(): { checking: boolean; target: Target | null } {
 
 export default function SuggestForm() {
   const { ready, user, signInAvailable } = useAuthUser();
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'limit'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'limit' | 'invalid' | 'offline' | 'verify'>('idle');
   const [confirmed, setConfirmed] = useState(false);
   const { checking, target } = useCorrectionTarget();
 
@@ -104,25 +104,48 @@ export default function SuggestForm() {
     const name = target ? target.name : String(form.get('name') || '').trim();
     const raw = String(form.get('note') || '').trim();
     const note = target ? `${PREFIX}${raw}`.slice(0, NOTE_MAX) : raw;
+    // The same checks as the rule, so a mistake is said here rather than sent and refused.
+    if (!/^https:\/\/[^\s<>"]+$/.test(url) || url.length > 300 || !name || name.length > 80) {
+      setStatus('invalid');
+      return;
+    }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setStatus('offline');
+      return;
+    }
     setStatus('sending');
     try {
       const fb = await getFirebase();
       if (!fb) throw new Error('unavailable');
       const { doc, setDoc, serverTimestamp } = await import('firebase/firestore');
-      const day = Math.floor(Date.now() / 86400000);
-      // Rules allow MAX_PER_DAY create-only slots per user per day; a taken slot fails, so try the next.
-      for (let n = 0; n < MAX_PER_DAY; n += 1) {
-        try {
-          await setDoc(doc(fb.db, 'suggestions', `${user.uid}_${day}_${n}`), { url, name, note, uid: user.uid, createdAt: serverTimestamp() });
-          setStatus('sent');
-          return;
-        } catch {
-          // slot taken or rejected; try next
+      // An unconfirmed email address is refused by the rule whatever the slot: say so instead of "limit".
+      if (fb.auth.currentUser?.providerData.every((p) => p.providerId === 'password') && !fb.auth.currentUser.emailVerified) {
+        setStatus('verify');
+        return;
+      }
+      // The rule counts days in UTC by the server's clock. Within 15 minutes of midnight UTC, a visitor's clock
+      // a little off could aim at the wrong day, so the day on the other side of midnight is tried too.
+      const DAY = 86400000;
+      const now = Math.floor(Date.now() / DAY);
+      const sinceMidnight = Date.now() - now * DAY;
+      const near = 15 * 60 * 1000;
+      const days = sinceMidnight < near ? [now, now - 1] : DAY - sinceMidnight < near ? [now, now + 1] : [now];
+      // Rules allow MAX_PER_DAY create-only slots per user per day; a taken slot is refused, so try the next.
+      // Any refusal other than permission-denied (offline, quota) stops at once: it is not a full day.
+      for (const day of days) {
+        for (let n = 0; n < MAX_PER_DAY; n += 1) {
+          try {
+            await setDoc(doc(fb.db, 'suggestions', `${user.uid}_${day}_${n}`), { url, name, note, uid: user.uid, createdAt: serverTimestamp() });
+            setStatus('sent');
+            return;
+          } catch (err) {
+            if ((err as { code?: string })?.code !== 'permission-denied') throw err;
+          }
         }
       }
       setStatus('limit');
-    } catch {
-      setStatus('error');
+    } catch (err) {
+      setStatus((err as { code?: string })?.code === 'unavailable' ? 'offline' : 'error');
     }
   };
 
@@ -155,8 +178,11 @@ export default function SuggestForm() {
           </div>
         </>
       )}
-      {status === 'error' && <p className="text-sm text-rose-600">Something went wrong. Please try again.</p>}
-      {status === 'limit' && <p className="text-sm text-rose-600">You have reached today's limit of {MAX_PER_DAY} suggestions and corrections.</p>}
+      {status === 'error' && <p className="text-sm text-rose-600" role="alert">Something went wrong. Please try again.</p>}
+      {status === 'invalid' && <p className="text-sm text-rose-600" role="alert">Check the website: it should start with https:// and have no spaces. The name can be up to 80 characters.</p>}
+      {status === 'offline' && <p className="text-sm text-rose-600" role="alert">You seem to be offline. Nothing was sent. Connect and try again.</p>}
+      {status === 'verify' && <p className="text-sm text-rose-600" role="alert">Confirm your email address first, using the link we sent you, then send this again.</p>}
+      {status === 'limit' && <p className="text-sm text-rose-600" role="alert">You have reached today's limit of {MAX_PER_DAY} suggestions and corrections.</p>}
       <button type="submit" className="btn-primary" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : target ? 'Send correction' : 'Submit for review'}
       </button>
