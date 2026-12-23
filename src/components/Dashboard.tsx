@@ -8,7 +8,7 @@ import ConfirmEmailNotice from './ConfirmEmailNotice';
 import ShareButton from './ShareButton';
 import { planPath } from '../lib/planLink';
 import { recommendPipelines, recommendTools, toolkitByCapability } from '../lib/match';
-import { cachedUserData, deleteMyData, loadUserData, onUserDataChange, toggleSavedTool, useAuthUser } from '../lib/userData';
+import { cachedUserData, deleteMyData, loadUserData, onUserDataChange, RecentSignInNeeded, toggleSavedTool, useAuthUser } from '../lib/userData';
 import removedTools from '../data/removed-tools.json';
 import { shortName } from '../lib/labels';
 import type { PipelineIndexEntry, Profile, ToolIndexEntry } from '../lib/types';
@@ -100,6 +100,8 @@ export default function Dashboard() {
   const [since] = useState(previousVisit);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState('');
+  // Account and data problems show next to the delete button, not instead of the whole dashboard.
+  const [dataError, setDataError] = useState('');
 
   useEffect(() => {
     Promise.all([fetch('/data/tools.json').then((r) => r.json()), fetch('/data/pipelines.json').then((r) => r.json())])
@@ -233,8 +235,8 @@ export default function Dashboard() {
                 type="button"
                 className="muted hover:underline"
                 onClick={() =>
-                  toggleSavedTool(g.slug)
-                    .then(() => setSaved((list) => list.filter((s) => s !== g.slug)))
+                  toggleSavedTool(g.slug, false)
+                    .then((r) => setSaved(r.savedTools))
                     .catch(() => setError('Could not update your saved tools. Please try again.'))
                 }
               >
@@ -260,16 +262,38 @@ export default function Dashboard() {
         className="mt-4 text-sm font-semibold text-rose-600 hover:underline"
         onClick={async () => {
           if (!window.confirm('Delete your answers, saved tools, progress' + (user ? ' and your account' : '') + '? This cannot be undone.')) return;
+          setDataError('');
           try {
-            await deleteMyData();
+            try {
+              await deleteMyData();
+            } catch (e) {
+              if (!(e instanceof RecentSignInNeeded)) throw e;
+              // Nothing is deleted yet. Confirm it is really this person, then delete.
+              const { reauthenticate } = await import('../lib/auth');
+              // A closed or blocked window counts as "not confirmed": still nothing deleted.
+              if (!(await reauthenticate().catch(() => false))) {
+                setDataError('For your safety, sign out and sign in again, then delete within a few minutes. Nothing was deleted.');
+                return;
+              }
+              await deleteMyData();
+            }
             window.location.assign('/');
           } catch {
-            setError('For security, please sign out and sign in again, then retry deleting your account.');
+            setDataError(
+              navigator.onLine
+                ? 'Could not finish deleting your data. Please try again.'
+                : 'You seem to be offline. Nothing was deleted. Connect and try again.',
+            );
           }
         }}
       >
         Delete my data{user ? ' and account' : ''}
       </button>
+      {dataError && (
+        <p className="mt-2 text-sm text-rose-600 dark:text-rose-400" role="alert">
+          {dataError}
+        </p>
+      )}
     </details>
   );
 

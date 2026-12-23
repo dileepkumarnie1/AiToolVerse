@@ -7,9 +7,23 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isStringList(v, maxItems, maxLen) {
+    // Every item is checked, not only the first: the list is joined and matched as one string. A map or
+    // list item makes join() fail; splitting again must give back the same number of items, so no item
+    // can hide commas (and grow without limit); the joined text is capped too.
+    function joinedMatches(v, maxItems, maxLen, pattern) {
       return v is list && v.size() <= maxItems
-        && (v.size() == 0 || (v[0] is string && v[0].size() <= maxLen));
+        && (v.size() == 0 || (
+          v.join(',').size() <= maxItems * (maxLen + 1)
+          && v.join(',').split(',').size() == v.size()
+          && v.join(',').matches(pattern)));
+    }
+
+    function isSlugList(v, maxItems) {
+      return joinedMatches(v, maxItems, 60, '[a-z0-9-]{1,60}(,[a-z0-9-]{1,60})*');
+    }
+
+    function isStepList(v, maxItems) {
+      return joinedMatches(v, maxItems, 63, '[a-z0-9-]{1,60}:[0-9]{1,2}(,[a-z0-9-]{1,60}:[0-9]{1,2})*');
     }
 
     function validProfile(p) {
@@ -29,8 +43,8 @@ service cloud.firestore {
     function validUserDoc(d) {
       return d.keys().hasOnly(['profile', 'savedTools', 'progress', 'updatedAt'])
         && (!('profile' in d) || validProfile(d.profile))
-        && (!('savedTools' in d) || isStringList(d.savedTools, 300, 60))
-        && (!('progress' in d) || isStringList(d.progress, 400, 64))
+        && (!('savedTools' in d) || isSlugList(d.savedTools, 300))
+        && (!('progress' in d) || isStepList(d.progress, 400))
         && d.updatedAt == request.time;
     }
 
