@@ -4,7 +4,7 @@
 import type { AuthCredential, AuthProvider, User, UserCredential } from 'firebase/auth';
 import { holdAccount, isHeld, releaseAccount, whileChecking } from './ageStep';
 import { getFirebaseAuth, isFirebaseConfigured, warmUpPopup } from './firebase';
-import { clearAccountCache, syncLocalToAccount } from './userData';
+import { clearAccountCache, notifyUserDataChange, syncLocalToAccount } from './userData';
 
 export type ProviderId = 'google' | 'microsoft' | 'github' | 'email';
 const ALL_PROVIDERS: ProviderId[] = ['google', 'microsoft', 'github', 'email'];
@@ -244,6 +244,23 @@ export const signOutUser = async () => {
   window.google?.accounts.id.disableAutoSelect();
   const { signOut } = await import('firebase/auth');
   await signOut(fb.auth);
+  // Save buttons and progress on this page drop the account's state at once.
+  notifyUserDataChange();
+};
+
+/**
+ * Asks the signed-in person to confirm it is them again, in a sign-in window, before a sensitive step
+ * such as deleting the account. False when the account has only a password, which the site never holds:
+ * the person then signs out and in again.
+ */
+export const reauthenticate = async (): Promise<boolean> => {
+  const user = (await getFirebaseAuth())?.auth.currentUser;
+  if (!user) return false;
+  const id = linkedProviders(user).find((p): p is Exclude<ProviderId, 'email'> => p !== 'email');
+  if (!id) return false;
+  const { reauthenticateWithPopup } = await import('firebase/auth');
+  await reauthenticateWithPopup(user, await providerFor(id));
+  return true;
 };
 
 const errorCode = (e: unknown) => (typeof e === 'object' && e && 'code' in e ? String((e as { code: unknown }).code) : '');
