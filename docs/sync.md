@@ -39,7 +39,7 @@ A page can stay open, or be cached, for hours after a release. So:
 
 - [x] The owner has published the rules from `main` (Firebase console, Firestore, Rules), or the deploy workflow has run. Done 23 Dec 2026.
 - [ ] Fresh guest, existing guest, legacy account, an existing account without the new fields, a round trip, an interrupted save, two accounts on one device, storage full and account deletion have been checked with synthetic data.
-- [ ] The owner has signed in on a real browser and saved, reloaded and deleted a comparison, a workflow and a stack. This happens on U08's preview, which switches `COLLECTION_WRITES` on with the buttons.
+- [ ] The owner has signed in on a real browser and saved, reloaded and deleted a comparison, a workflow and a stack. This happens on U08a's preview, which switches `COLLECTION_WRITES` on with the buttons; U08a merges only after that.
 
 ## Rollback
 

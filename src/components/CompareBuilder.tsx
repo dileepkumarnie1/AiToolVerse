@@ -14,6 +14,8 @@ import { pageDate } from '../lib/offer';
 import type { ToolCompareEntry, ToolIndexEntry } from '../lib/types';
 import CompareView from './compare/CompareView';
 import ShareButton from './ShareButton';
+import CollectionSaveButton from './CollectionSaveButton';
+import { removeComparison, saveComparison, useCollections } from '../lib/userData';
 import ToolAvatar from './ToolAvatar';
 
 interface Props {
@@ -44,6 +46,7 @@ export default function CompareBuilder({ capabilityLabels, capabilityKeywords, c
   const [editing, setEditing] = useState(true);
   const [diffOnly, setDiffOnly] = useState(false);
   const [ready, setReady] = useState(false);
+  const saved = useCollections();
   const inputRef = useRef<HTMLInputElement>(null);
   const editRef = useRef<HTMLButtonElement>(null);
 
@@ -251,6 +254,24 @@ export default function CompareBuilder({ capabilityLabels, capabilityKeywords, c
             {view && (
               <>
                 <ShareButton url={shareUrl} title={`${title}: compared on AIToolVerse`} label="Share" />
+                {(() => {
+                  // Only the tools that loaded are saved, in the order shown; a tool no longer listed is left out.
+                  const tools = picked.filter((s) => details[s] && details[s] !== 'failed');
+                  const key = tools.join(',');
+                  const earlier = saved.collections.compares.find((c) => c.tools.join(',') === key);
+                  const state = !earlier ? 'new' : earlier.care.join(',') === priorities.join(',') ? 'saved' : 'changed';
+                  return (
+                    <CollectionSaveButton
+                      field="compares"
+                      state={state}
+                      labels={{ new: 'Save comparison', changed: 'Update saved comparison', saved: 'Saved' }}
+                      name={title}
+                      disabled={!saved.ready || tools.length < 2}
+                      save={() => saveComparison({ tools, care: priorities })}
+                      remove={() => removeComparison(tools)}
+                    />
+                  );
+                })()}
                 <button type="button" className="btn-secondary" onClick={() => window.print()}>
                   Print or PDF
                 </button>

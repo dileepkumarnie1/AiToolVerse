@@ -615,3 +615,50 @@ test('without JavaScript, pages that need it say so and hide dead buttons', asyn
   await expect(page.locator('[data-theme-toggle]').first()).toBeHidden();
   await context.close();
 });
+
+// U08: a comparison, a workflow's choices and a stack tool are saved, listed on the dashboard, reopen and remove.
+test('saved collections: save on three pages, open and remove on the dashboard', async ({ page, problems }) => {
+  await openSettled(page, '/compare/custom/?tools=otter-ai,fathom&care=cost');
+  await page.getByRole('button', { name: /^Save comparison/ }).click();
+  await expect(page.getByText('Saved to your dashboard.')).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Saved/ })).toHaveAttribute('aria-pressed', 'true');
+
+  await openSettled(page, '/pipelines/start-a-youtube-channel/');
+  await page.locator('#step-1 select.wf-select').selectOption('claude');
+  await page.getByRole('button', { name: /^Save my choices/ }).click();
+  await expect(page.getByText('Saved to your dashboard.')).toBeVisible();
+
+  await openSettled(page, '/tools/chatgpt/');
+  await page.getByRole('button', { name: /^I use this/ }).click();
+  await expect(page.getByRole('button', { name: /^In my stack/ })).toHaveAttribute('aria-pressed', 'true');
+
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('atv_guest_collections_v1') || 'null'));
+  expect(stored).toEqual({ compares: ['otter-ai,fathom|cost'], workflows: ['start-a-youtube-channel|chat-assistant:claude'], stack: ['chatgpt'], watched: [] });
+
+  await openSettled(page, '/dashboard/');
+  const compares = page.locator('section[aria-labelledby="saved-compares"]');
+  await expect(compares.getByRole('link', { name: /^Open/ })).toHaveAttribute('href', '/compare/custom/?tools=otter-ai,fathom&care=cost');
+  await expect(page.locator('section[aria-labelledby="saved-workflows"]').getByRole('link', { name: /^Open/ })).toHaveAttribute('href', /picks=chat-assistant%3Aclaude/);
+  await expect(page.locator('section[aria-labelledby="stack"]')).toContainText('ChatGPT');
+
+  await compares.getByRole('button', { name: /^Remove/ }).click();
+  await expect(compares).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('section[aria-labelledby="saved-compares"]')).toHaveCount(0);
+  await expect(page.locator('section[aria-labelledby="stack"]')).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
+// U08: a full list refuses a new item and says so; nothing is pushed out to make room.
+test('saved collections: a full list refuses and says so', async ({ page, problems }) => {
+  await page.addInitScript(() => {
+    const compares = Array.from({ length: 20 }, (_, i) => `tool-${i},other`);
+    localStorage.setItem('atv_guest_collections_v1', JSON.stringify({ compares, workflows: [], stack: [], watched: [] }));
+  });
+  await openSettled(page, '/compare/custom/?tools=otter-ai,fathom');
+  await page.getByRole('button', { name: /^Save comparison/ }).click();
+  await expect(page.getByText('Your saved comparisons are full (20).')).toBeVisible();
+  const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('atv_guest_collections_v1')!).compares.length);
+  expect(kept).toBe(20);
+  expect(problems).toEqual([]);
+});

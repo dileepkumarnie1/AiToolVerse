@@ -177,11 +177,11 @@ export function mergeCollections(account: Collections, guest: Collections): { me
 // ---- Changes (D07b) ----
 
 /**
- * Account and browser writes of the collections stay off until the page that saves them ships (U08) and
- * the owner has tried it signed in on its preview (docs/sync.md, "Gate before writes are switched on").
- * Reading and keeping them is always on.
+ * Account and browser writes of the collections. U08 switched them on with the buttons that call them,
+ * after the owner tried them signed in on its preview (docs/sync.md). Set back to false to stop every
+ * write at once; reading and keeping the lists stays on either way.
  */
-export const COLLECTION_WRITES = false;
+export const COLLECTION_WRITES = true;
 
 /** What a change did. `full` and `invalid` change nothing: the page says so; nothing is dropped to make room. */
 export type CollectionOutcome = 'saved' | 'removed' | 'unchanged' | 'full' | 'invalid';

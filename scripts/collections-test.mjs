@@ -22,6 +22,7 @@ import {
   readCollections,
   writeCollection,
 } from '../src/lib/collections.ts';
+import { saveMessage } from '../src/lib/collectionsView.ts';
 import * as compareUrl from '../src/lib/compareUrl.ts';
 import * as compare from '../src/lib/compare.ts';
 
@@ -163,6 +164,16 @@ test('stack and watched: add to the top, remove, and refuse past the cap', () =>
   const full = { ...EMPTY_COLLECTIONS, watched: Array.from({ length: 100 }, (_, i) => `t${i}`) };
   assert.equal(setInList(full, 'watched', 'new', true).outcome, 'full');
   assert.equal(setInList(full, 'watched', 't1', false).outcome, 'removed');
+});
+
+test('save wording: full, a browser that keeps nothing, and a failure never read as saved', () => {
+  assert.equal(saveMessage('compares', { outcome: 'saved', kept: true }), 'Saved to your dashboard.');
+  assert.match(saveMessage('compares', { outcome: 'saved', kept: false }), /this visit only/);
+  assert.equal(saveMessage('compares', { outcome: 'full', kept: true }), 'Your saved comparisons are full (20). Remove one on your dashboard, then save again.');
+  assert.match(saveMessage('stack', { outcome: 'full', kept: true }), /^Your stack is full \(50\)/);
+  const failed = saveMessage('workflows', { failed: true });
+  assert.match(failed, /Nothing changed/);
+  assert.doesNotMatch(failed, /Saved/);
 });
 
 // The rules check the same shapes; a change to one must change the other.

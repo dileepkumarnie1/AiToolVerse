@@ -4,7 +4,7 @@
 // - Save goes to the saved tools in userData.ts (this browser for guests, the account when signed in), loaded
 //   only on pages that have a Save button. Saved and compared stay independent.
 // - Buttons added later (more results, the dashboard) are found by a MutationObserver and given their state.
-import { COMPARE_ACK, COMPARE_FULL } from '../lib/compareEvents';
+import { COLLECTIONS_DROPPED, COMPARE_ACK, COMPARE_FULL } from '../lib/compareEvents';
 import { shortlist } from '../lib/shortlistStore';
 
 const store = shortlist();
@@ -121,6 +121,12 @@ document.addEventListener('click', (e) => {
 });
 
 store.subscribe(() => paint());
+
+// After sign-in, things saved while signed out that did not fit the account's lists are named, not lost silently.
+window.addEventListener(COLLECTIONS_DROPPED, (e) => {
+  const n = (e as CustomEvent<number>).detail;
+  status(`${n} ${n === 1 ? 'item' : 'items'} saved before you signed in did not fit your account's lists, so ${n === 1 ? 'it was' : 'they were'} not added.`);
+});
 
 let saveStarted = false;
 const startSave = () => {

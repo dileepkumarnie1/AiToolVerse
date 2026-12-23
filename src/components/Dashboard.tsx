@@ -8,7 +8,25 @@ import ConfirmEmailNotice from './ConfirmEmailNotice';
 import ShareButton from './ShareButton';
 import { planPath } from '../lib/planLink';
 import { recommendPipelines, recommendTools, toolkitByCapability } from '../lib/match';
-import { cachedUserData, deleteMyData, loadUserData, onUserDataChange, RecentSignInNeeded, toggleSavedTool, useAuthUser } from '../lib/userData';
+import {
+  cachedUserData,
+  deleteMyData,
+  loadUserData,
+  onCollectionsDropped,
+  onUserDataChange,
+  RecentSignInNeeded,
+  removeComparison,
+  removeWorkflowChoices,
+  setStackTool,
+  toggleSavedTool,
+  useAuthUser,
+  type CollectionSave,
+} from '../lib/userData';
+import { EMPTY_COLLECTIONS, type Collections } from '../lib/collections';
+import { writeCompareAddress } from '../lib/compareUrl';
+import { writeWorkflowAddress } from '../lib/workflowView';
+import type { RowKey } from '../lib/compare';
+import { ROW_LABEL } from '../lib/compareView';
 import removedTools from '../data/removed-tools.json';
 import { shortName } from '../lib/labels';
 import type { PipelineIndexEntry, Profile, ToolIndexEntry } from '../lib/types';
@@ -97,6 +115,9 @@ export default function Dashboard() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [saved, setSaved] = useState<string[]>([]);
   const [progress, setProgress] = useState<string[]>([]);
+  const [collections, setCollections] = useState<Collections>(EMPTY_COLLECTIONS);
+  // A failed removal or a merge that did not fit: said once at the top, never instead of the dashboard.
+  const [notice, setNotice] = useState('');
   const [since] = useState(previousVisit);
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState('');
@@ -122,6 +143,7 @@ export default function Dashboard() {
       setProfile(cached.profile);
       setSaved(cached.savedTools);
       setProgress(cached.progress);
+      setCollections(cached.collections);
       setLoaded(true);
     }
     const refresh = () =>
@@ -130,6 +152,7 @@ export default function Dashboard() {
           setProfile(d.profile);
           setSaved(d.savedTools);
           setProgress(d.progress);
+          setCollections(d.collections);
         })
         .catch(() => {
           if (!cached) setError('Could not load your saved data.');
@@ -138,6 +161,14 @@ export default function Dashboard() {
     refresh();
     return onUserDataChange(refresh);
   }, [ready, user]);
+
+  useEffect(
+    () =>
+      onCollectionsDropped((n) =>
+        setNotice(`${n} ${n === 1 ? 'item' : 'items'} saved before you signed in did not fit your account's lists, so ${n === 1 ? 'it was' : 'they were'} not added.`),
+      ),
+    [],
+  );
 
   const plan = useMemo(() => {
     if (!tools || !profile) return null;
@@ -206,6 +237,15 @@ export default function Dashboard() {
     [tools, saved],
   );
 
+  const toolName = (slug: string) => tools?.find((t) => t.slug === slug)?.name ?? removedNotes[slug]?.name ?? slug;
+  const listed = (slug: string) => Boolean(tools?.some((t) => t.slug === slug));
+  const change = (job: Promise<CollectionSave>) => {
+    setNotice('');
+    job
+      .then((r) => setCollections(r.collections))
+      .catch(() => setNotice(navigator.onLine ? 'Could not remove it. Please try again.' : 'You seem to be offline. Nothing was removed.'));
+  };
+
   if (error)
     return (
       <div className="card p-6" role="alert">
@@ -268,19 +308,121 @@ export default function Dashboard() {
     </Section>
   );
 
+  const removeButton = (what: string, job: () => Promise<CollectionSave>) => (
+    <button type="button" className="text-sm muted hover:underline" onClick={() => change(job())}>
+      Remove<span className="sr-only"> {what}</span>
+    </button>
+  );
+
+  const workflowsSection = collections.workflows.length > 0 && (
+    <Section id="saved-workflows" title="Your saved workflows">
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {collections.workflows.map((w) => {
+          const p = pipelines.find((x) => x.slug === w.pipeline);
+          const title = p?.title ?? w.pipeline;
+          const n = Object.keys(w.picks).length;
+          const q = writeWorkflowAddress('', { picks: w.picks, dropped: [] }, w.free);
+          return (
+            <li key={w.pipeline} className="card flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold text-(--text-strong)">{title}</span>
+                <span className="block text-xs muted">
+                  {p ? [n > 0 && `${n} ${n === 1 ? 'tool' : 'tools'} chosen`, w.free && 'free tools only'].filter(Boolean).join(' · ') : 'This pipeline is no longer listed.'}
+                </span>
+              </span>
+              {p && (
+                <a href={`/pipelines/${w.pipeline}/${q}`} className="text-sm font-semibold text-(--accent-ink) hover:underline">
+                  Open<span className="sr-only"> {title}</span>
+                </a>
+              )}
+              {removeButton(title, () => removeWorkflowChoices(w.pipeline))}
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+
+  const comparesSection = collections.compares.length > 0 && (
+    <Section id="saved-compares" title="Saved comparisons" more={{ href: '/compare/custom/', text: 'New comparison →' }}>
+      <ul className="grid gap-3 sm:grid-cols-2">
+        {collections.compares.map((c) => {
+          const title = c.tools.map(toolName).join(' vs ');
+          const gone = c.tools.filter((t) => !listed(t));
+          return (
+            <li key={c.tools.join(',')} className="card flex flex-wrap items-center gap-x-4 gap-y-2 p-4">
+              <span className="min-w-0 flex-1">
+                <span className="flex gap-1" aria-hidden="true">
+                  {c.tools.map((t) => {
+                    const tool = tools.find((x) => x.slug === t);
+                    return tool ? <ToolAvatar key={t} slug={t} name={tool.name} logo={tool.logo} size="sm" /> : null;
+                  })}
+                </span>
+                <span className="mt-2 block font-semibold text-(--text-strong)">{title}</span>
+                {c.care.length > 0 && (
+                  <span className="block text-xs muted">Shown first: {c.care.map((k) => ROW_LABEL[k as RowKey].toLowerCase()).join(', ')}</span>
+                )}
+                {gone.length > 0 && <span className="block text-xs muted">{gone.map(toolName).join(', ')} no longer listed, so left out when opened.</span>}
+              </span>
+              <a href={`/compare/custom/${writeCompareAddress('', c.tools, c.care as RowKey[])}`} className="text-sm font-semibold text-(--accent-ink) hover:underline">
+                Open<span className="sr-only"> {title}</span>
+              </a>
+              {removeButton(title, () => removeComparison(c.tools))}
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+
+  const stackSection = collections.stack.length > 0 && (
+    <Section id="stack" title="My AI stack">
+      <ul className={chipGrid}>
+        {collections.stack.map((slug) => {
+          const tool = tools.find((t) => t.slug === slug);
+          return (
+            <li key={slug} className="card flex items-center gap-3 p-3">
+              {tool && <ToolAvatar slug={slug} name={tool.name} logo={tool.logo} />}
+              <span className="min-w-0 flex-1">
+                {tool ? (
+                  <a href={`/tools/${slug}/`} className="block truncate text-sm font-semibold text-(--text-strong) hover:underline">
+                    {shortName(tool.name)}
+                  </a>
+                ) : (
+                  <span className="block truncate text-sm font-semibold text-(--text-strong)">{toolName(slug)}</span>
+                )}
+                <span className="block truncate text-xs muted">{tool ? label(tool.capabilities[0]) : 'No longer listed'}</span>
+              </span>
+              {removeButton(toolName(slug), () => setStackTool(slug, false))}
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+
+  const noticeLine = notice && (
+    <p className="mt-6 text-sm text-rose-600 dark:text-rose-400" role="alert">
+      {notice}
+    </p>
+  );
+  const hasCollections = collections.workflows.length + collections.compares.length + collections.stack.length > 0;
+
   // Account settings are needed rarely, so they stay folded away at the bottom.
   const dataSection = (
     <details className="group mt-14 border-t border-(--rule) pt-6">
       <summary className="cursor-pointer list-none text-sm font-semibold text-(--text-strong) [&::-webkit-details-marker]:hidden">
         Account and data <span className="font-normal muted group-open:hidden">(show)</span>
       </summary>
-      <p className="mt-3 text-sm muted">We store only your answers, saved tools and pipeline progress{user ? ' in your account' : ' in this browser'}.</p>
+      <p className="mt-3 text-sm muted">
+        We store only your answers, saved tools, pipeline progress, saved comparisons and workflows, and your stack{user ? ' in your account' : ' in this browser'}.
+      </p>
       {user && <SignInOptions user={user} />}
       <button
         type="button"
         className="mt-4 text-sm font-semibold text-rose-600 hover:underline"
         onClick={async () => {
-          if (!window.confirm('Delete your answers, saved tools, progress' + (user ? ' and your account' : '') + '? This cannot be undone.')) return;
+          if (!window.confirm('Delete your answers, saved tools, progress, saved comparisons, workflows and stack' + (user ? ' and your account' : '') + '? This cannot be undone.')) return;
           setDataError('');
           try {
             try {
@@ -348,7 +490,11 @@ export default function Dashboard() {
           <p className="mt-2 max-w-xl muted">Five quick questions, then the tools and step-by-step paths that fit you.</p>
           <a href="/start/" className="btn-primary mt-6">Start the assessment</a>
         </div>
+        {noticeLine}
         {progressSection}
+        {workflowsSection}
+        {comparesSection}
+        {stackSection}
         {(savedTools.length > 0 || goneSaved.length > 0) && savedSection}
         <Section id="popular" title="Popular right now" more={{ href: '/trending/', text: 'Trending →' }}>
           <div className={chipGrid}>
@@ -357,7 +503,7 @@ export default function Dashboard() {
             ))}
           </div>
         </Section>
-        {(user || savedTools.length > 0 || goneSaved.length > 0 || progress.length > 0) && dataSection}
+        {(user || savedTools.length > 0 || goneSaved.length > 0 || progress.length > 0 || hasCollections) && dataSection}
       </div>
     );
   }
@@ -393,7 +539,12 @@ export default function Dashboard() {
         </div>
       )}
 
+      {noticeLine}
       {progressSection}
+      {workflowsSection}
+      {comparesSection}
+      {stackSection}
+      {(savedTools.length > 0 || goneSaved.length > 0) && savedSection}
 
       <Section id="picks" title="Your top tools">
         <div className={chipGrid}>
@@ -446,7 +597,7 @@ export default function Dashboard() {
         </Section>
       )}
 
-      {savedSection}
+      {savedTools.length === 0 && goneSaved.length === 0 && savedSection}
       {dataSection}
     </div>
   );
