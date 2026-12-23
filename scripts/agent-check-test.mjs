@@ -4,7 +4,7 @@
 // scan real sites with the honest user agent and print a summary.
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { docsHostOf, hostingFrom, htmlFacts, isAllowed, normalizeTarget, parseRobots } from '../worker/analyze.ts';
+import { docsHostOf, hostingFrom, htmlFacts, isAllowed, normalizeTarget, PAGE_CAP, parseRobots, ruleMatches } from '../worker/analyze.ts';
 import { API_ERRORS, problemType } from '../worker/errors.ts';
 import worker from '../worker/index.ts';
 import { chooseVariant } from '../worker/negotiate.ts';
@@ -514,6 +514,88 @@ if (existsSync(new URL('index.md', dist))) {
 }
 globalThis.fetch = realFetch;
 
+// Hostile input: robots.txt and page readers stay fast (audit: a backtracking RegExp took minutes).
+const oldRuleMatches = (pattern, path) =>
+  Boolean(pattern) &&
+  new RegExp(`^${pattern.split('').map((ch) => (ch === '*' ? '.*' : ch === '$' ? '$' : ch.replace(/[.+?^{}()|[\]\\]/g, '\\$&'))).join('')}`).test(path);
+await test('robots rules match as before (wildcards and $)', () => {
+  const patterns = ['/', '/private', '/*.pdf$', '/a*b', '/a*b$', '/*/x/', '/p$', '/x*', '*', '/a*a*b', '/docs/*/edit$', '/fish*.php', '/$'];
+  const paths = ['/', '/private/x', '/file.pdf', '/file.pdf?x=1', '/ab', '/axxb', '/axxbc', '/q/x/1', '/p', '/pq', '/x', '/aab', '/docs/1/edit', '/docs/1/edit/2', '/fish.php', '/fishheads/catfish.php?id=1', ''];
+  for (const pattern of patterns) for (const path of paths) assert.equal(ruleMatches(pattern, path), oldRuleMatches(pattern, path), `${pattern} vs ${path}`);
+});
+await test('a hostile robots pattern is checked in milliseconds', () => {
+  const started = performance.now();
+  ruleMatches(`/${'a*'.repeat(40)}b`, `/${'a'.repeat(5000)}`);
+  assert.ok(performance.now() - started < 50);
+});
+for (const [name, html] of [
+  ['unclosed links', '<a href=x>'.repeat(PAGE_CAP / 10)],
+  ['unclosed tags without ">"', '<a '.repeat(PAGE_CAP / 3)],
+  ['unclosed scripts', '<script>'.repeat(PAGE_CAP / 8)],
+  ['unclosed comments', '<!--'.repeat(PAGE_CAP / 4)],
+  ['unclosed aria labels', `<button>${'aria-label="'.repeat(PAGE_CAP / 12)}</button>`],
+  ['unclosed titles', '<title'.repeat(PAGE_CAP / 6)],
+  ['many divs', '<div id=x>'.repeat(PAGE_CAP / 10)],
+]) {
+  await test(`a crafted page (${name}) is read quickly`, () => {
+    const started = performance.now();
+    htmlFacts(html, new URL('https://example.com/'));
+    const ms = performance.now() - started;
+    assert.ok(ms < 300, `${Math.round(ms)} ms`);
+  });
+  await test(`a whole scan of a crafted page (${name}) stays quick`, async () => {
+    const fetcher = async (url) =>
+      new URL(url).pathname === '/' ? new Response(html, { headers: { 'content-type': 'text/html' } }) : new Response('', { status: 404 });
+    const started = performance.now();
+    await scanSite(fetcher, normalizeTarget('example.com'));
+    const ms = performance.now() - started;
+    assert.ok(ms < 1500, `${Math.round(ms)} ms`);
+  });
+}
+await test('page readers keep their meaning', () => {
+  const f = htmlFacts(
+    '<html lang="en"><head><title>Hi &amp; bye</title><meta name="description" content="D"></head><body><!-- c --><script>var a="<a href=/no>x</a>"</script><nav><a href="/docs">Docs</a><a href="/pricing">Pricing</a></nav><h1>T</h1><button aria-label="Go"></button><button></button><div id="root"></div></body></html>',
+    new URL('https://example.com/'),
+  );
+  assert.equal(f.title, 'Hi & bye');
+  assert.equal(f.lang, 'en');
+  assert.equal(f.h1Count, 1);
+  assert.equal(f.unnamedControls, 1);
+  assert.deepEqual(f.navLinks.map((l) => l.text), ['Docs', 'Pricing']);
+});
+
+await test('IPv6 visitors are limited by their /64, IPv4 by address', async () => {
+  const { rateKey } = await import('../worker/analyze.ts');
+  assert.equal(rateKey('203.0.113.9'), '203.0.113.9');
+  assert.equal(rateKey('2001:db8:1:2:aaaa::1'), '2001:db8:1:2::/64');
+  assert.equal(rateKey('2001:db8:1:2:bbbb:cccc:dddd:eeee'), '2001:db8:1:2::/64');
+  assert.equal(rateKey('2001:DB8::5'), '2001:db8:0:0::/64');
+  assert.equal(rateKey('2001:0db8:0001:0002::'), '2001:db8:1:2::/64');
+});
+await test('a query string neither changes the check nor skips the cache', async () => {
+  const seen = [];
+  const realFetch2 = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    seen.push(String(url));
+    return new URL(url).pathname === '/' ? new Response('<html><body>hi</body></html>', { headers: { 'content-type': 'text/html' } }) : new Response('', { status: 404 });
+  };
+  try {
+    const store = new Map();
+    globalThis.caches = { default: { match: async (r) => store.get(r.url)?.clone(), put: async (r, res) => void store.set(r.url, res) } };
+    const env = { ASSETS: { fetch: () => new Response('', { status: 404 }) } };
+    const waits = [];
+    const ctx = { waitUntil: (p) => waits.push(p) };
+    const first = await worker.fetch(new Request('https://aitoolverse.ai/api/agent-check?url=example.org/%3Fx%3D1'), env, ctx);
+    assert.equal(first.status, 200);
+    await Promise.all(waits);
+    assert.ok(!seen.some((u) => u.includes('x=1')), 'the query is not fetched');
+    const second = await worker.fetch(new Request('https://aitoolverse.ai/api/agent-check?url=example.org/%3Fx%3D2'), env, ctx);
+    assert.equal(second.headers.get('x-agent-check-cache'), 'hit');
+  } finally {
+    globalThis.fetch = realFetch2;
+    delete globalThis.caches;
+  }
+});
 console.log(`${passed} tests passed${process.exitCode ? ', some failed' : ''}.`);
 
 // Live scans: npm run test:agent-check -- --live aitoolverse.ai example.com
