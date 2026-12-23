@@ -72,6 +72,21 @@ Data-refresh scripts (network access, write into `src/data/` / `public/logos/`):
 - Firebase must stay on the free Spark plan; don't add features that need Gemini/Generative Language APIs, Cloud Functions, or billing. Firestore access is per-user-document only; suggestions are create-only and rate-limited in `firestore.rules`.
 - Automated discovery/weekly output lands as PRs for human review — scripts should write reviewable data files, not publish directly.
 
+## Legal safeguards
+
+Owner decision, 22 Dec 2026: check these on every change to this site, and on every new site. Each one applies only if the site has that feature. General information, not legal advice.
+
+| If the site has | Do |
+|---|---|
+| Sign-up | Accounts for 18 and over only (`src/lib/ageStep.ts`): India counts everyone under 18 as a child, with duties from 13 May 2027. Never ask for or store a birth date. People can delete their own account. |
+| Fonts or outside scripts | Serve fonts from the site. Load maps, videos and sign-in scripts only after the visitor asks for them (Google One Tap stays off; `warmUpPopup` in `src/lib/firebase.ts`). |
+| Analytics or session replay | No session replay. If it is ever needed, ask first and mask every typed field. Page counts stay cookie-free. |
+| Marketing email | Opt-in only, an unsubscribe link in every email (act within 10 business days) and a postal address. |
+| Subscriptions | Price, renewal and how to cancel right by the pay button, a separate yes to the renewal (keep proof for 3 years), a confirmation, and online cancelling. |
+| Public user uploads | A registered DMCA agent (renew every 3 years), its details on the site, and quick removal of reported copies. |
+| Other people's logos or images | Use them only to identify the product, and say in the terms how an owner can report one. |
+| Any personal data | Keep the privacy page true: what is collected, why, who gets it, how to delete it and where to complain. |
+
 ## Scope of a change
 
 - **Change only what the task needs.** Every changed line traces back to the request or ticket. That includes everything the change itself requires: callers, types, tests, docs, and security fixes in the code being changed. Scope is never a reason to skip a test, check or gate.

@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { PROVIDER_LABELS, connectProvider, isCancelled, linkedProviders, signInErrorMessage, signInProviders, type ProviderId } from '../lib/auth';
+import { warmUpPopup } from '../lib/firebase';
 import { PROVIDERS } from './SignInDialog';
 
 /** Dashboard list of the sign-in options on this account, with buttons to connect the others. */
@@ -10,6 +11,12 @@ export default function SignInOptions({ user }: { user: User }) {
   const [error, setError] = useState('');
 
   const available = signInProviders.filter((p): p is Exclude<ProviderId, 'email'> => p !== 'email' && !linked.includes(p));
+
+  // Members can connect another option here, so its window must open at once on phones and Safari.
+  const canConnect = available.length > 0;
+  useEffect(() => {
+    if (canConnect) void warmUpPopup().catch(() => {});
+  }, [canConnect]);
 
   const connect = async (id: Exclude<ProviderId, 'email'>) => {
     setBusy(true);

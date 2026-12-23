@@ -1,8 +1,9 @@
-// Sign-in for every page: Google One Tap (signs returning visitors in automatically), the sign-in
-// dialog's providers (Google, Microsoft, GitHub) and email with a password.
+// Sign-in for every page: Google One Tap (signs returning visitors in automatically; off, see .env.production),
+// the sign-in dialog's providers (Google, Microsoft, GitHub) and email with a password.
 // All of it no-ops when Firebase is not configured (see firebase.ts).
-import type { AuthCredential, AuthProvider, User } from 'firebase/auth';
-import { getFirebaseAuth, isFirebaseConfigured } from './firebase';
+import type { AuthCredential, AuthProvider, User, UserCredential } from 'firebase/auth';
+import { holdAccount, isHeld, releaseAccount, whileChecking } from './ageStep';
+import { getFirebaseAuth, isFirebaseConfigured, warmUpPopup } from './firebase';
 import { clearAccountCache, syncLocalToAccount } from './userData';
 
 export type ProviderId = 'google' | 'microsoft' | 'github' | 'email';
@@ -88,6 +89,43 @@ const afterSignIn = async () => {
   void syncLocalToAccount().catch((e) => console.warn('Could not copy browser data to the account', e));
 };
 
+/** 'age': the account is new and waits for the 18-and-over step. 'done': signed in. */
+export type SignInResult = 'age' | 'done';
+
+/** Signs in through a provider and holds the account if it was just created. */
+const signInAndHoldNew = async (signIn: () => Promise<UserCredential>): Promise<SignInResult> => {
+  const { getAdditionalUserInfo } = await import('firebase/auth');
+  const uid = await whileChecking(async () => {
+    const result = await signIn();
+    if (getAdditionalUserInfo(result)?.isNewUser) holdAccount(result.user.uid);
+    return result.user.uid;
+  });
+  if (isHeld(uid)) return 'age';
+  await afterSignIn();
+  return 'done';
+};
+
+/** The person confirmed they are 18 or over: the held account becomes a normal one. */
+export const confirmAge = async () => {
+  releaseAccount();
+  await afterSignIn();
+};
+
+/** The person is under 18 or closed the step: the account made a moment ago is deleted, and nothing was stored in it. */
+export const declineAge = async () => {
+  const user = (await getFirebaseAuth())?.auth.currentUser;
+  if (!user || !isHeld(user.uid)) return;
+  const { deleteUser } = await import('firebase/auth');
+  try {
+    await deleteUser(user);
+    releaseAccount();
+  } catch (e) {
+    // Offline, or signed in too long ago: sign out and keep the hold, so the step comes back at the next sign-in.
+    console.warn('Could not remove the unconfirmed account', e);
+    await signOutUser();
+  }
+};
+
 const providerFor = async (id: Exclude<ProviderId, 'email'>): Promise<AuthProvider> => {
   const { GoogleAuthProvider, GithubAuthProvider, OAuthProvider } = await import('firebase/auth');
   if (id === 'google') return new GoogleAuthProvider();
@@ -105,12 +143,13 @@ const credentialFromError = async (id: Exclude<ProviderId, 'email'>, e: unknown)
   return OAuthProvider.credentialFromError(error);
 };
 
-export const signInWithProvider = async (id: Exclude<ProviderId, 'email'>) => {
+export const signInWithProvider = async (id: Exclude<ProviderId, 'email'>): Promise<SignInResult> => {
   const fb = await getFirebaseAuth();
-  if (!fb) return;
+  if (!fb) return 'done';
   const { signInWithPopup } = await import('firebase/auth');
   try {
-    await signInWithPopup(fb.auth, await providerFor(id));
+    const provider = await providerFor(id);
+    return await signInAndHoldNew(() => signInWithPopup(fb.auth, provider));
   } catch (e) {
     if (errorCode(e) !== 'auth/account-exists-with-different-credential') throw e;
     const credential = await credentialFromError(id, e);
@@ -119,7 +158,6 @@ export const signInWithProvider = async (id: Exclude<ProviderId, 'email'>) => {
     pendingLink = { credential, email, provider: id };
     throw new LinkRequiredError(email, id);
   }
-  await afterSignIn();
 };
 
 /** Sign-in options already connected to the signed-in account. */
@@ -250,7 +288,7 @@ export const signInErrorMessage = (e: unknown) => {
 };
 
 // The sign-in dialog (SignInDialog.tsx, mounted once by Base.astro) registers itself here, so any island can open it.
-type Opener = () => Promise<boolean>;
+type Opener = (step?: 'age') => Promise<boolean>;
 let opener: Opener | null = null;
 export const registerSignInDialog = (open: Opener) => {
   opener = open;
@@ -261,10 +299,15 @@ export const registerSignInDialog = (open: Opener) => {
 
 /** Opens the sign-in options. Resolves true once signed in, false if the visitor closes it. */
 export const requestSignIn = async (): Promise<boolean> => {
+  // Asking to sign in is what lets Google's script load; a failure here shows up when the option is pressed.
+  void warmUpPopup().catch(() => {});
+  // A new account whose age step was left half-way goes straight back to it.
+  const waiting = (await getFirebaseAuth())?.auth.currentUser;
+  if (opener && waiting && isHeld(waiting.uid)) return opener('age');
   const only = signInProviders.length === 1 ? signInProviders[0] : null;
   if (opener && only !== 'google') return opener();
   try {
-    await signInWithProvider('google');
+    if ((await signInWithProvider('google')) === 'age') return opener ? opener('age') : false;
     return true;
   } catch (e) {
     if (isCancelled(e)) return false;
@@ -321,8 +364,8 @@ export const startOneTap = async () => {
     callback: async ({ credential }: { credential: string }) => {
       try {
         const { OAuthProvider, signInWithCredential } = await import('firebase/auth');
-        await signInWithCredential(fb.auth, new OAuthProvider('google.com').credential({ idToken: credential, rawNonce }));
-        await afterSignIn();
+        const result = await signInAndHoldNew(() => signInWithCredential(fb.auth, new OAuthProvider('google.com').credential({ idToken: credential, rawNonce })));
+        if (result === 'age') await opener?.('age');
       } catch (e) {
         console.warn('One Tap sign-in failed', e);
       }

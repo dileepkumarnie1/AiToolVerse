@@ -3,7 +3,9 @@ import {
   LinkRequiredError,
   PROVIDER_LABELS,
   clearPendingLink,
+  confirmAge,
   createEmailAccount,
+  declineAge,
   isCancelled,
   registerSignInDialog,
   sendPasswordReset,
@@ -12,9 +14,10 @@ import {
   signInWithEmail,
   signInWithProvider,
   type ProviderId,
+  type SignInResult,
 } from '../lib/auth';
 
-type Mode = 'signin' | 'create' | 'reset' | 'confirm';
+type Mode = 'signin' | 'create' | 'reset' | 'confirm' | 'age';
 
 const GoogleIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4">
@@ -44,7 +47,7 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'email'>, { label: string; Ic
   github: { label: 'Continue with GitHub', Icon: GithubIcon },
 };
 
-const TITLES: Record<Mode, string> = { signin: 'Sign in', create: 'Create an account', reset: 'Reset your password', confirm: 'Check your inbox' };
+const TITLES: Record<Mode, string> = { signin: 'Sign in', create: 'Create an account', reset: 'Reset your password', confirm: 'Check your inbox', age: 'One last step' };
 
 /** Sign-in options in a modal. Mounted once by Base.astro after <main>; any island opens it with requestSignIn(). */
 export default function SignInDialog() {
@@ -60,8 +63,12 @@ export default function SignInDialog() {
   const [createdEmail, setCreatedEmail] = useState('');
   const [emailSent, setEmailSent] = useState(true);
   const signedIn = useRef(false);
+  // A new account waits for the 18-and-over step. Closing the dialog then removes it.
+  const ageOpen = useRef(false);
 
   const finish = (requested: boolean) => {
+    if (ageOpen.current && !requested) void declineAge().catch((e) => console.warn('Could not close the age step', e));
+    ageOpen.current = false;
     setEmailSent(true);
     const ok = requested || signedIn.current;
     signedIn.current = false;
@@ -74,14 +81,15 @@ export default function SignInDialog() {
   useEffect(
     () =>
       registerSignInDialog(
-        () =>
+        (step) =>
           new Promise<boolean>((resolve) => {
             resolver.current?.(false);
             resolver.current = resolve;
             clearPendingLink();
             setLink(null);
             signedIn.current = false;
-            setMode('signin');
+            ageOpen.current = step === 'age';
+            setMode(step ?? 'signin');
             setError('');
             setNotice('');
             ref.current?.showModal();
@@ -90,13 +98,15 @@ export default function SignInDialog() {
     [],
   );
 
-  const run = async (action: () => Promise<void>, closeAfter = true) => {
+  const run = async (action: () => Promise<SignInResult | void>, closeAfter = true) => {
     setBusy(true);
     setError('');
     setNotice('');
     try {
-      await action();
-      if (closeAfter) finish(true);
+      if ((await action()) === 'age') {
+        ageOpen.current = true;
+        setMode('age');
+      } else if (closeAfter) finish(true);
     } catch (e) {
       if (e instanceof LinkRequiredError) {
         setLink({ email: e.email, provider: e.provider });
@@ -133,11 +143,25 @@ export default function SignInDialog() {
 
   const oauth = signInProviders.filter((p): p is Exclude<ProviderId, 'email'> => p !== 'email' && p !== link?.provider);
   const withEmail = signInProviders.includes('email');
+  const under18 = () =>
+    run(async () => {
+      ageOpen.current = false;
+      await declineAge();
+      setMode('signin');
+      setNotice('No account was made. You can use the whole site without one, and your plan and saved tools stay in this browser.');
+    }, false);
   const switchTo = (next: Mode) => {
     setMode(next);
     setError('');
     setNotice('');
   };
+
+  const adultTick = (
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+      <input type="checkbox" name="adult" required className="size-5 shrink-0 accent-(--accent)" />
+      I am 18 or older
+    </label>
+  );
 
   return (
     <dialog
@@ -159,7 +183,9 @@ export default function SignInDialog() {
                 connect {PROVIDER_LABELS[link.provider]} to it, so you can use either from now on.
               </p>
             ) : (
-              <p className="mt-1 text-sm muted">Keep your plan and saved tools on every device.</p>
+              <p className="mt-1 text-sm muted">
+                {mode === 'age' ? 'Accounts are for people aged 18 and over. Everything else on the site works without one.' : 'Keep your plan and saved tools on every device.'}
+              </p>
             )}
           </div>
           <button type="button" className="header-icon inline-flex shrink-0 hover:bg-(--paper-3)" aria-label="Close" onClick={() => finish(false)}>
@@ -203,7 +229,25 @@ export default function SignInDialog() {
           </div>
         )}
 
-        {withEmail && mode !== 'confirm' && (
+        {mode === 'age' && (
+          <form
+            className="mt-5 space-y-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void run(confirmAge);
+            }}
+          >
+            {adultTick}
+            <button type="submit" className="btn-primary w-full" disabled={busy}>
+              {busy ? 'Please wait…' : 'Create account'}
+            </button>
+            <button type="button" className="btn-secondary w-full" disabled={busy} onClick={under18}>
+              I am under 18
+            </button>
+          </form>
+        )}
+
+        {withEmail && mode !== 'confirm' && mode !== 'age' && (
           <>
             {mode !== 'reset' && oauth.length > 0 && (
               <div className="my-5 flex items-center gap-3 text-xs muted">
@@ -255,6 +299,7 @@ export default function SignInDialog() {
                   {mode === 'create' && <p className="mt-1 text-xs muted">At least 8 characters.</p>}
                 </div>
               )}
+              {mode === 'create' && adultTick}
               <button type="submit" className="btn-primary w-full" disabled={busy}>
                 {busy ? 'Please wait…' : mode === 'create' ? 'Create account' : mode === 'reset' ? 'Send reset link' : 'Sign in with email'}
               </button>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
+import { isHeld, onAgeStepChange } from './ageStep';
 import { getFirebase, getFirebaseAuth, isFirebaseConfigured } from './firebase';
 import { isValidProfile } from './match';
 import { adoptGuestShortlist, clearShortlistScope } from './shortlistStore';
@@ -90,22 +91,33 @@ export const clearAccountCache = (uid: string) => {
   clearShortlistScope(uid);
 };
 
-/** The signed-in person, once Firebase has restored any saved session. */
+/** The signed-in person, once Firebase has restored any saved session. Nobody while a new account waits for its age step. */
 const signedInUser = async () => {
   const fb = await getFirebaseAuth();
   if (!fb) return null;
   await fb.auth.authStateReady();
-  return fb.auth.currentUser;
+  const user = fb.auth.currentUser;
+  return user && !isHeld(user.uid) ? user : null;
 };
 
 export const useAuthUser = (): UserState => {
   const [state, setState] = useState<UserState>({ ready: !isFirebaseConfigured, user: null, signInAvailable: isFirebaseConfigured });
   useEffect(() => {
     let unsubscribe = () => {};
+    let current: User | null = null;
+    const show = () => setState({ ready: true, user: current && !isHeld(current.uid) ? current : null, signInAvailable: true });
     getFirebaseAuth().then(async (fb) => {
       if (!fb) return setState({ ready: true, user: null, signInAvailable: false });
       const { onAuthStateChanged } = await import('firebase/auth');
-      unsubscribe = onAuthStateChanged(fb.auth, (user) => setState({ ready: true, user, signInAvailable: true }));
+      const stopAuth = onAuthStateChanged(fb.auth, (user) => {
+        current = user;
+        show();
+      });
+      const stopAge = onAgeStepChange(show);
+      unsubscribe = () => {
+        stopAuth();
+        stopAge();
+      };
     });
     return () => unsubscribe();
   }, []);

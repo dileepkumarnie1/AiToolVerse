@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 
 const newsletter = Boolean(import.meta.env.PUBLIC_NEWSLETTER_ACTION);
 const newsletterProvider = (import.meta.env.PUBLIC_NEWSLETTER_PROVIDER as string | undefined) || 'our email provider';
+const oneTap = Boolean(import.meta.env.PUBLIC_GOOGLE_CLIENT_ID);
 const analytics = Boolean(import.meta.env.PUBLIC_CF_ANALYTICS_SITE);
 ---
 
@@ -19,7 +20,7 @@ const analytics = Boolean(import.meta.env.PUBLIC_CF_ANALYTICS_SITE);
     <p>"Share my plan" creates a link that contains your answers (tasks, goals, interests, experience and budget) and nothing else: no name, email or account. Anyone you send it to can see those answers. The link is only created when you choose to share it.</p>
 
     <h2>With an account</h2>
-    <p>You can sign in with Google, Microsoft or GitHub, or with any email address and a password, depending on the options shown when you sign in.</p>
+    <p>Accounts are for people aged 18 and over, and we ask you to confirm this when you create one. We do not ask for your date of birth or keep your answer. You can sign in with Google, Microsoft or GitHub, or with any email address and a password, depending on the options shown when you sign in.</p>
     <ul>
       <li><strong>Sign-in data:</strong> your email address and, if you sign in through Google, Microsoft or GitHub, the name and profile photo that service shares. Firebase Authentication holds this to keep you signed in. If you use a password, Firebase stores it in hashed form; we never see it.</li>
       <li><strong>Your plan:</strong> your assessment answers (goals, tasks, interests, experience, budget), saved tools and pipeline progress, stored in our database so they sync across devices.</li>
@@ -42,8 +43,19 @@ const analytics = Boolean(import.meta.env.PUBLIC_CF_ANALYTICS_SITE);
     <h2>Free browser tools</h2>
     <p>The <a class="text-brand-700 underline dark:text-brand-300" href="/toolbox/">free browser tools</a> (PDF, image, video, data and text tools) work entirely in your browser. The files and text you give them are never uploaded, sent to our server or stored by us; closing the page discards them.</p>
 
-    <h2>Automatic sign-in with Google</h2>
-    <p>If you are not signed in, pages load Google's sign-in script so Google can offer a one-click sign-in, and sign you back in automatically if you used it before. Google can see that you visited the page; it shares nothing with us unless you choose to sign in. Signing out stops the automatic sign-in on that browser.</p>
+    {
+      oneTap ? (
+        <>
+          <h2>Automatic sign-in with Google</h2>
+          <p>If you are not signed in, pages load Google's sign-in script so Google can offer a one-click sign-in, and sign you back in automatically if you used it before. Google can see that you visited the page; it shares nothing with us unless you choose to sign in. Signing out stops the automatic sign-in on that browser.</p>
+        </>
+      ) : (
+        <>
+          <h2>When Google's scripts load</h2>
+          <p>Sign-in runs on Google Firebase. Google's sign-in scripts load only after you press "Sign in", or once you are signed in. If you never sign in, our pages do not contact Google.</p>
+        </>
+      )
+    }
 
     <h2>Security and abuse prevention</h2>
     <p>We use Firebase App Check with Google reCAPTCHA to make sure requests come from our real website. reCAPTCHA is subject to Google's Privacy Policy and Terms of Service.</p>
@@ -68,11 +80,12 @@ const analytics = Boolean(import.meta.env.PUBLIC_CF_ANALYTICS_SITE);
 
     <h2>Your rights</h2>
     <p>You can view and change your answers any time, and delete your data and account from your dashboard ("Delete my data and account"). You can also email <a class="text-brand-700 underline dark:text-brand-300" href="mailto:support@aitoolverse.ai">support@aitoolverse.ai</a> to request access, correction or deletion. We respond within 30 days, in line with applicable laws such as India's Digital Personal Data Protection Act and the GDPR.</p>
+    <p>You can withdraw your consent at any time by deleting your account. If you are in India and we do not resolve your concern, you can complain to the Data Protection Board of India once the Act's rules on complaints apply, from 13 May 2027. If you are in the EU or the UK, you can complain to your local data protection authority.</p>
 
     <h2>Retention</h2>
     <p>Account data is kept until you delete it. Inactive accounts may be removed after 24 months.</p>
 
     <h2>Children</h2>
-    <p>AIToolVerse is not intended for children under 13, and we do not knowingly collect their data.</p>
+    <p>Anyone can read AIToolVerse without an account, but accounts are for people aged 18 and over. We do not knowingly collect personal data from anyone under 18. If you think a child has an account, email <a class="text-brand-700 underline dark:text-brand-300" href="mailto:support@aitoolverse.ai">support@aitoolverse.ai</a> and we will delete it.</p>
   </article>
 </Base>
