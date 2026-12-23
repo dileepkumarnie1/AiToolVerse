@@ -1,5 +1,5 @@
 import type { FirebaseApp } from 'firebase/app';
-import type { Auth } from 'firebase/auth';
+import type { Auth, PopupRedirectResolver } from 'firebase/auth';
 import type { Firestore } from 'firebase/firestore';
 
 const config = {
@@ -21,6 +21,32 @@ export interface FirebaseServices extends FirebaseAuthServices {
   db: Firestore;
 }
 
+// Firebase's popup helper loads Google's script on every page view on phones and in Safari. Here it waits until someone
+// opens a sign-in option (warmUpPopup). Both hooks are Firebase internals: the smoke test "Google loads only after
+// Sign in is pressed" fails if an upgrade changes them.
+interface PopupHelper {
+  _initialize?: (auth: Auth) => Promise<unknown>;
+}
+let popupHelper: PopupHelper | null = null;
+const onDemand = (resolver: PopupRedirectResolver): PopupRedirectResolver => {
+  const Base = resolver as unknown as new () => PopupHelper;
+  return class extends Base {
+    constructor() {
+      super();
+      popupHelper = this;
+    }
+    get _shouldInitProactively() {
+      return false;
+    }
+  } as unknown as PopupRedirectResolver;
+};
+
+/** Gets the sign-in window ready, so phones and Safari don't block it as a late pop-up. Call it once a person asks to sign in. */
+export const warmUpPopup = async () => {
+  const fb = await getFirebaseAuth();
+  if (fb) await popupHelper?._initialize?.(fb.auth);
+};
+
 let authServices: Promise<FirebaseAuthServices | null> | null = null;
 let services: Promise<FirebaseServices | null> | null = null;
 
@@ -28,9 +54,15 @@ let services: Promise<FirebaseServices | null> | null = null;
 export const getFirebaseAuth = () => {
   if (!isFirebaseConfigured || typeof window === 'undefined') return Promise.resolve(null);
   authServices ??= (async () => {
-    const [{ initializeApp }, { getAuth }] = await Promise.all([import('firebase/app'), import('firebase/auth')]);
+    const [{ initializeApp }, { browserLocalPersistence, browserPopupRedirectResolver, browserSessionPersistence, indexedDBLocalPersistence, initializeAuth }] =
+      await Promise.all([import('firebase/app'), import('firebase/auth')]);
     const app = initializeApp(config as Required<typeof config>);
-    return { app, auth: getAuth(app) };
+    // The same set-up as getAuth(), except that the popup helper loads on demand.
+    const auth = initializeAuth(app, {
+      popupRedirectResolver: onDemand(browserPopupRedirectResolver),
+      persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence],
+    });
+    return { app, auth };
   })();
   return authServices;
 };

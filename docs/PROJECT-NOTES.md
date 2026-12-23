@@ -19,6 +19,7 @@ What earlier Claude sessions learned while working with the owner, carried into 
 ## Sign-in and Firebase
 
 - Google (with One Tap), GitHub and email + password (#38–#42). Microsoft is deferred by the owner. Email-link sign-in was rejected: the Spark plan allows only 5 link emails a day.
+- One Tap is off and new accounts confirm they are 18 or over since 23 December 2026 (`CLAUDE.md`, Legal safeguards). Firebase's own popup helper also loaded Google's script on every page on phones and in Safari; it now waits for a press on "Sign in".
 - Public Firebase settings live in the committed `.env.production`, because Cloudflare preview builds never received dashboard variables.
 - The owner publishes `firestore.rules` by hand in the Firebase console. A PR that changes the rules needs them published **before** merging.
 - Headless browsers fail App Check, so signed-in dashboard features must be checked by the owner in a real browser. Repeated test sign-ups hit Firebase's `TOO_MANY_ATTEMPTS_TRY_LATER`.

@@ -45,6 +45,45 @@ test('dismissing sign-in returns to the header button', async ({ page, problems 
   expect(problems).toEqual([]);
 });
 
+// Legal safeguards (CLAUDE.md): a visitor who has not asked to sign in never contacts Google, on phones either.
+test('Google loads only after Sign in is pressed', async ({ page, problems }) => {
+  const google: string[] = [];
+  page.on('request', (req) => {
+    if (/(^|\.)(google|googleapis|gstatic)\.com$/.test(new URL(req.url()).hostname)) google.push(req.url());
+  });
+  await openSettled(page, '/');
+  const header = page.getByRole('banner');
+  test.skip(await header.getByRole('link', { name: 'My tools' }).isVisible(), 'sign-in is not configured');
+  const signIn = header.getByRole('button', { name: 'Sign in' });
+  await expect(signIn).toBeVisible();
+  // The old automatic sign-in started after Firebase had settled, so give a late request time to show.
+  await page.waitForTimeout(1500);
+  expect(google).toEqual([]);
+  // The press gets the sign-in window ready, so phones don't block it as a late pop-up.
+  await signIn.click();
+  await expect.poll(() => google.length).toBeGreaterThan(0);
+  expect(problems).toEqual([]);
+});
+
+test('creating an account asks for 18 or older', async ({ page, problems }) => {
+  await openSettled(page, '/');
+  const header = page.getByRole('banner');
+  test.skip(await header.getByRole('link', { name: 'My tools' }).isVisible(), 'sign-in is not configured');
+  await header.getByRole('button', { name: 'Sign in' }).click();
+  const dialog = page.getByRole('dialog');
+  const tick = dialog.getByRole('checkbox', { name: 'I am 18 or older' });
+  await expect(tick).toBeHidden();
+  await dialog.getByRole('button', { name: 'Create an account' }).click();
+  await expect(tick).toBeVisible();
+  await dialog.getByLabel('Email').fill('someone@example.com');
+  await dialog.getByLabel('Password').fill('not-a-real-password');
+  // Without the tick the browser stops the form, so no account is made.
+  await dialog.getByRole('button', { name: 'Create account' }).click();
+  await expect(dialog.getByRole('heading', { name: 'Create an account' })).toBeVisible();
+  expect(await tick.evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
+  expect(problems).toEqual([]);
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
