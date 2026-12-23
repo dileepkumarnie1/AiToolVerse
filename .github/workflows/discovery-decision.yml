@@ -114,7 +114,8 @@ jobs:
             git push origin "HEAD:${{ steps.pr.outputs.branch }}"
           fi
           # Merge on GitHub only: --delete-branch would also try to switch this shallow checkout to main.
-          gh pr merge "$PR" --squash
+          # Only the commit checked (and just pushed) here may be merged: a later push makes GitHub refuse.
+          gh pr merge "$PR" --squash --match-head-commit "$(git rev-parse HEAD)"
           gh api -X DELETE "repos/$GH_REPO/git/refs/heads/${{ steps.pr.outputs.branch }}" || true
           gh pr comment "$PR" --body "$(cat "$RUNNER_TEMP/result.md") Merged; Cloudflare deploys the site from \`main\` in a few minutes."
 
