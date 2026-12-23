@@ -115,7 +115,7 @@ test('caps: empty, too many, too large per file and in total', () => {
   throwsCode(() => checkFiles([{ name: 'a.pdf', size: 0 }], 'pdf'), 'empty');
   throwsCode(() => checkFiles(Array.from({ length: 21 }, (_, i) => ({ name: `${i}.pdf`, size: 10 })), 'pdf'), 'too-many');
   const big = throwsCode(() => checkFiles([{ name: 'big.pdf', size: LIMITS.pdf.maxFileBytes + 1 }], 'pdf'), 'too-large');
-  assert.match(big.message, /"big\.pdf" is 50 MB\. The limit is 50 MB per file\./);
+  assert.match(big.message, /"big\.pdf" is just over 50 MB\. The limit is 50 MB per file\./);
   throwsCode(() => checkFiles(Array.from({ length: 5 }, (_, i) => ({ name: `${i}.pdf`, size: 45 * 1024 * 1024 })), 'pdf'), 'too-large');
   assert.equal(formatBytes(512), '512 B');
   assert.equal(formatBytes(2048), '2 KB');

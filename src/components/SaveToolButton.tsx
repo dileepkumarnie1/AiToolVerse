@@ -27,7 +27,7 @@ export default function SaveToolButton({ slug }: { slug: string }) {
     <>
       <button
         type="button"
-        className="btn-secondary"
+        className="btn-secondary js-only"
         aria-pressed={saved}
         disabled={!ready || busy}
         onClick={async () => {

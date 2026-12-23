@@ -61,7 +61,11 @@ export interface ConvertOptions {
   audioBitrate?: number;
   trim?: { start: number; end: number };
   onProgress?: (share: number) => void;
+  /** Stops the job: the conversion is cancelled and the call throws a ToolboxError with code 'cancelled'. */
+  signal?: AbortSignal;
 }
+
+const stopped = () => new ToolboxError('cancelled', 'Stopped. Nothing was saved.');
 
 /** Why a conversion cannot run, in plain words, from Mediabunny's discarded tracks. */
 function cannot(conversion: Conversion): string {
@@ -71,10 +75,20 @@ function cannot(conversion: Conversion): string {
   return 'This video could not be converted in this browser.';
 }
 
-async function run(conversion: Conversion, onProgress?: (share: number) => void) {
+async function run(conversion: Conversion, onProgress?: (share: number) => void, signal?: AbortSignal) {
   if (!conversion.isValid) throw new ToolboxError('unsupported', cannot(conversion));
+  if (signal?.aborted) throw stopped();
   if (onProgress) conversion.onProgress = (p) => onProgress(p);
-  await conversion.execute();
+  const stop = () => void conversion.cancel();
+  signal?.addEventListener('abort', stop, { once: true });
+  try {
+    await conversion.execute();
+  } catch (e) {
+    if (signal?.aborted) throw stopped();
+    throw e;
+  } finally {
+    signal?.removeEventListener('abort', stop);
+  }
 }
 
 export async function convertVideo(file: File, o: ConvertOptions): Promise<Blob> {
@@ -93,7 +107,7 @@ export async function convertVideo(file: File, o: ConvertOptions): Promise<Blob>
       audio: o.audioBitrate ? { bitrate: o.audioBitrate } : {},
       ...(o.trim ? { trim: o.trim } : {}),
     });
-    await run(conversion, o.onProgress);
+    await run(conversion, o.onProgress, o.signal);
     const buffer = output.target.buffer;
     if (!buffer) throw new ToolboxError('unreadable', 'The video could not be written.');
     return new Blob([buffer], { type: o.format === 'webm' ? 'video/webm' : 'video/mp4' });
@@ -103,7 +117,7 @@ export async function convertVideo(file: File, o: ConvertOptions): Promise<Blob>
 }
 
 /** The sound track on its own: an .m4a when the browser can write one, else a .wav (no encoder needed). */
-export async function extractAudio(file: File, onProgress?: (share: number) => void): Promise<{ blob: Blob; ext: 'm4a' | 'wav' }> {
+export async function extractAudio(file: File, onProgress?: (share: number) => void, signal?: AbortSignal): Promise<{ blob: Blob; ext: 'm4a' | 'wav' }> {
   for (const ext of ['m4a', 'wav'] as const) {
     const input = open(file);
     const output = new Output({ format: ext === 'm4a' ? new Mp4OutputFormat({ fastStart: 'in-memory' }) : new WavOutputFormat(), target: new BufferTarget() });
@@ -111,7 +125,7 @@ export async function extractAudio(file: File, onProgress?: (share: number) => v
       if (!(await input.getPrimaryAudioTrack())) throw new ToolboxError('unsupported', `"${file.name}" has no sound to extract.`);
       const conversion = await Conversion.init({ input, output, tracks: 'primary', showWarnings: false, video: { discard: true } });
       if (!conversion.isValid && ext === 'm4a') continue;
-      await run(conversion, onProgress);
+      await run(conversion, onProgress, signal);
       const buffer = output.target.buffer;
       if (!buffer) break;
       return { blob: new Blob([buffer], { type: ext === 'm4a' ? 'audio/mp4' : 'audio/wav' }), ext };
@@ -126,7 +140,7 @@ export async function extractAudio(file: File, onProgress?: (share: number) => v
 // under `default`, the browser bundle sees them directly.
 const gifenc = (('GIFEncoder' in gifencModule ? gifencModule : (gifencModule as unknown as { default: typeof gifencModule }).default) as typeof gifencModule);
 
-export async function videoToGif(file: File, plan: GifPlan, onProgress?: (share: number) => void): Promise<Blob> {
+export async function videoToGif(file: File, plan: GifPlan, onProgress?: (share: number) => void, signal?: AbortSignal): Promise<Blob> {
   const input = open(file);
   try {
     const track = await input.getPrimaryVideoTrack();
@@ -137,6 +151,7 @@ export async function videoToGif(file: File, plan: GifPlan, onProgress?: (share:
     const gif = GIFEncoder();
     let i = 0;
     for await (const frame of sink.canvasesAtTimestamps(plan.times)) {
+      if (signal?.aborted) throw stopped();
       i++;
       if (!frame) continue;
       const ctx = frame.canvas.getContext('2d') as CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;

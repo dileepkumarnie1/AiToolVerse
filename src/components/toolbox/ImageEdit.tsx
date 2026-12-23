@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { editImage, type CropAnchor, type CropRatio, type DrawPlan, type ImageType } from '../../lib/toolbox/image';
+import { checkImage, editImage, type CropAnchor, type CropRatio, type DrawPlan, type ImageType } from '../../lib/toolbox/image';
 import { formatBytes } from '../../lib/toolbox/limits';
 import { Downloads, DropZone, messageOf, outName, Status, useSaved, type Phase } from './shared';
 
@@ -50,9 +50,19 @@ export default function ImageEdit({ mode }: { mode: Mode }) {
     if (preview) URL.revokeObjectURL(preview);
   }, [preview]);
 
-  const pick = (files: File[]) => {
+  const pick = async (files: File[]) => {
     clear();
     const f = files[0];
+    try {
+      await checkImage(f);
+    } catch (e) {
+      // Empty, too large or not an image: said at once, before any work.
+      setFile(null);
+      setPreview('');
+      setPhase('error');
+      setMessage(messageOf(e));
+      return;
+    }
     setFile(f);
     setPreview(URL.createObjectURL(f));
     setTurn(0);

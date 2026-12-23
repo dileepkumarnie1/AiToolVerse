@@ -48,6 +48,7 @@ export default function VideoTool({ mode }: { mode: VideoMode }) {
   const { saved, add, clear } = useSaved();
   const busy = phase === 'working';
   const job = useRef(0);
+  const abort = useRef<AbortController | null>(null);
 
   const reset = () => {
     job.current++;
@@ -89,17 +90,21 @@ export default function VideoTool({ mode }: { mode: VideoMode }) {
     setPhase('working');
     setMessage('Working… Keep this tab open.');
     const onProgress = (share: number) => id === job.current && setProgress(Math.round(share * 100));
+    abort.current?.abort();
+    const controller = new AbortController();
+    abort.current = controller;
+    const signal = controller.signal;
     try {
       const v = videoJob;
       if (mode === 'extract-audio') {
         checkDuration(info.duration);
-        const { blob, ext } = await v.extractAudio(file, onProgress);
+        const { blob, ext } = await v.extractAudio(file, onProgress, signal);
         if (id !== job.current) return;
         add(blob, outName(file.name, '', ext), ext === 'wav' ? 'WAV: this browser cannot write M4A' : undefined);
       } else if (mode === 'video-to-gif') {
         const range = trimRange(start, end || clock(Math.min(info.duration, 5)), info.duration);
         const plan = planGif(range.start, range.end, info.width, info.height, fps, gifWidth);
-        const blob = await v.videoToGif(file, plan, onProgress);
+        const blob = await v.videoToGif(file, plan, onProgress, signal);
         if (id !== job.current) return;
         setGifUrl(add(blob, outName(file.name, '', 'gif'), `${plan.times.length} frames, ${plan.width} × ${plan.height}`));
       } else {
@@ -113,6 +118,7 @@ export default function VideoTool({ mode }: { mode: VideoMode }) {
           ...(preset ? { bitrate: preset.bitrate, audioBitrate: preset.audioBitrate } : {}),
           ...(range ? { trim: range } : {}),
           onProgress,
+          signal,
         });
         if (id !== job.current) return;
         const suffix = mode === 'compress-video' ? '-small' : mode === 'trim-video' ? '-trimmed' : '';
@@ -127,6 +133,11 @@ export default function VideoTool({ mode }: { mode: VideoMode }) {
       setMessage('Done. Save the file below.');
     } catch (e) {
       if (id !== job.current) return;
+      if (signal.aborted) {
+        setPhase('idle');
+        setMessage('Stopped. Nothing was saved.');
+        return;
+      }
       setPhase('error');
       setMessage(messageOf(e));
     }
@@ -223,9 +234,15 @@ export default function VideoTool({ mode }: { mode: VideoMode }) {
             <button type="button" className="btn-primary" onClick={run} disabled={busy}>
               {ACTION[mode]}
             </button>
-            <button type="button" className="btn-secondary" onClick={reset} disabled={busy}>
-              Start over
-            </button>
+            {busy ? (
+              <button type="button" className="btn-secondary" onClick={() => abort.current?.abort()}>
+                Cancel
+              </button>
+            ) : (
+              <button type="button" className="btn-secondary" onClick={reset}>
+                Start over
+              </button>
+            )}
           </div>
         </>
       )}

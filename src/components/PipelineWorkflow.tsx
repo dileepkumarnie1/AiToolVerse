@@ -3,9 +3,9 @@ import { createPortal } from 'react-dom';
 import ShareButton from './ShareButton';
 import ToolAvatar from './ToolAvatar';
 import PriceLabel from './PriceLabel';
-import { formatPrice, today } from '../lib/offer';
+import { formatPrice, pageDate } from '../lib/offer';
 import type { Offer, Pipeline } from '../lib/types';
-import { decodeWorkflow, resolveWorkflow, stepIds, validatePicks, type Picks, type WorkflowTool } from '../lib/workflow';
+import { decodeWorkflow, resolveWorkflow, SHARE_VERSION, stepIds, validatePicks, type Picks, type WorkflowTool } from '../lib/workflow';
 import { readFreeOnly, workflowCost, writeWorkflowAddress } from '../lib/workflowView';
 
 export interface FlowTool extends WorkflowTool {
@@ -44,13 +44,17 @@ export default function PipelineWorkflow({ pipeline, alternatives, tools, titles
   useEffect(() => {
     const shared = validatePicks(pipeline as Pipeline, decodeWorkflow(location.search), map, alternatives);
     const lost = shared.dropped.filter((d) => d.why !== 'default');
-    setNotes(
-      lost.map((d) => {
+    // A link from a newer or older version of this page: its picks cannot be read, so say so instead of ignoring it.
+    const params = new URLSearchParams(location.search);
+    const oldLink = params.has('picks') && params.get('v') !== String(SHARE_VERSION);
+    setNotes([
+      ...(oldLink ? ['This link was made by a different version of this page, so its choices could not be read. The first pick is shown for each step.'] : []),
+      ...lost.map((d) => {
         const i = ids.indexOf(d.stepId);
         const name = map.get(d.slug)?.name ?? d.slug;
         return i === -1 ? `${name} was chosen for a step this pipeline no longer has, so it is left out.` : `${name} is no longer offered for step ${i + 1}, so the first pick is shown.`;
       }),
-    );
+    ]);
     setPicks(shared.picks);
     setFreeOnly(readFreeOnly(location.search));
     setSlots({
@@ -62,7 +66,7 @@ export default function PipelineWorkflow({ pipeline, alternatives, tools, titles
 
   const validated = useMemo(() => validatePicks(pipeline as Pipeline, picks, map, alternatives), [pipeline, picks, map, alternatives]);
   const resolved = useMemo(() => resolveWorkflow(pipeline as Pipeline, validated.picks, map, alternatives, { freeOnly }), [pipeline, validated, map, alternatives, freeOnly]);
-  const cost = useMemo(() => workflowCost(resolved, map, today()), [resolved, map]);
+  const cost = useMemo(() => workflowCost(resolved, map, pageDate()), [resolved, map]);
 
   useEffect(() => {
     if (!ready) return;

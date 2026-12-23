@@ -1,5 +1,5 @@
 import { priceView, type PriceInput } from '../lib/priceView';
-import { today } from '../lib/offer';
+import { pageDate } from '../lib/offer';
 import { longDate } from '../lib/labels';
 
 /**
@@ -7,7 +7,7 @@ import { longDate } from '../lib/labels';
  * (its date for screen readers and on hover); a catalog label stands alone.
  */
 export default function PriceLabel({ tool, from = false }: { tool: PriceInput; from?: boolean }) {
-  const v = priceView(tool, today());
+  const v = priceView(tool, pageDate());
   const text = from && v.from ? `${v.label}, ${v.from}` : v.label;
   if (!v.verified) return <span>{text}</span>;
   return (

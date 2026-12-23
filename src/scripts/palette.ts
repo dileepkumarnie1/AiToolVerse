@@ -247,7 +247,9 @@ const render = () => {
     list.append(item);
   });
   const count = query && search ? entries.length - 1 : entries.length;
-  if (!search && loading) status.textContent = query ? 'Loading the catalog…' : '';
+  // The catalog failed to load: keep saying so (with Try again) while the visitor types, instead of an empty list.
+  if (!search && failed) showFailure();
+  else if (!search && loading) status.textContent = query ? 'Loading the catalog…' : '';
   else status.textContent = query && search && count === 0 ? `No tools, comparisons or pipelines match “${query}”. Try fewer words, or see all tools.` : '';
   setActive(0);
 };
@@ -257,12 +259,15 @@ const remember = (query: string) => {
   if (query) shortlist().searches.add(query);
 };
 
+let failed = false;
 const showFailure = () => {
+  failed = true;
   status.replaceChildren();
   status.append(el('span', '', 'Search could not load. '));
   const retry = el('button', 'palette-retry', 'Try again');
   retry.type = 'button';
   retry.addEventListener('click', () => {
+    failed = false;
     status.textContent = 'Loading the catalog…';
     load().then(render, showFailure);
     input.focus();
@@ -333,12 +338,19 @@ const build = () => {
   });
   // A click on the dimmed area around the box closes the search.
   dialog.addEventListener('click', (event) => event.target === dialog && dialog?.close());
+  dialog.addEventListener('close', () => {
+    if (opener?.isConnected) opener.focus();
+    opener = null;
+  });
   document.body.append(dialog);
 };
 
+let opener: HTMLElement | null = null;
 export const openPalette = (query = '') => {
   if (!dialog) build();
   if (!dialog || dialog.open) return;
+  // Opened with Ctrl/⌘K, the browser would send focus to the page itself on close: return it where it was.
+  opener = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
   input.value = query;
   dialog.showModal();
   render();

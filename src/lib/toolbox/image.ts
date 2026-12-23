@@ -128,7 +128,8 @@ export const browserImageEnv = (): ImageEnv => ({
   },
 });
 
-async function openImage(file: Blob & { name?: string }, env: ImageEnv) {
+/** Checks a picked file is a JPEG, PNG or WebP image within the caps (read from its content), and returns its type. */
+export async function checkImage(file: Blob & { name?: string }): Promise<ImageType> {
   const name = file.name ?? 'image';
   checkFiles([{ name, size: file.size }], 'image');
   const kind = sniff(new Uint8Array(await file.slice(0, 1024).arrayBuffer()));
@@ -136,6 +137,12 @@ async function openImage(file: Blob & { name?: string }, env: ImageEnv) {
   if (!inputType) {
     throw new ToolboxError('wrong-type', kind === 'gif' ? `"${name}" is a GIF. Use a JPEG, PNG or WebP image.` : notA(name, kind, 'a JPEG, PNG or WebP image'));
   }
+  return inputType;
+}
+
+async function openImage(file: Blob & { name?: string }, env: ImageEnv) {
+  const name = file.name ?? 'image';
+  const inputType = await checkImage(file);
   let img;
   try {
     img = await env.decode(file);

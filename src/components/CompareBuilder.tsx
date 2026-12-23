@@ -10,7 +10,7 @@ import { compareTools, MAX_TOOLS, type Pick, type RowKey } from '../lib/compare'
 import { compareView, ROW_LABEL } from '../lib/compareView';
 import { MAX_PRIORITIES, move, PRIORITY_KEYS, readCompareAddress, writeCompareAddress } from '../lib/compareUrl';
 import { longDate, shortName } from '../lib/labels';
-import { today } from '../lib/offer';
+import { pageDate } from '../lib/offer';
 import type { ToolCompareEntry, ToolIndexEntry } from '../lib/types';
 import CompareView from './compare/CompareView';
 import ShareButton from './ShareButton';
@@ -58,15 +58,27 @@ export default function CompareBuilder({ capabilityLabels, capabilityKeywords, c
       })
       .catch(() => setCatalog('failed'));
   }, []);
+  // Tools past the fourth in a link: they fill the place of a pick the catalog no longer lists, then the rest are named.
+  const spare = useRef<string[] | null>(null);
   useEffect(() => {
     const address = readCompareAddress(window.location.search);
     setPicked(address.slugs);
     setPriorities(address.priorities);
     setEditing(address.slugs.length < 2);
-    if (address.overflow.length) setNotices([`We compare up to ${MAX_TOOLS} tools, so ${address.overflow.join(', ')} ${address.overflow.length === 1 ? 'was' : 'were'} left out.`]);
+    spare.current = address.overflow;
+    if (address.unknownCare.length) setNotices([`${address.unknownCare.join(', ')} ${address.unknownCare.length === 1 ? 'is' : 'are'} not something we can put first, so ${address.unknownCare.length === 1 ? 'it was' : 'they were'} ignored.`]);
     setReady(true);
     loadCatalog();
   }, [loadCatalog]);
+
+  const leftOut = (names: string[]) => `We compare up to ${MAX_TOOLS} tools, so ${listNames(names)} ${names.length === 1 ? 'was' : 'were'} left out.`;
+  // Without the catalog we cannot tell which spare tools exist, so the ones past four are just named.
+  useEffect(() => {
+    if (catalog !== 'failed' || !spare.current?.length) return;
+    const names = spare.current;
+    spare.current = [];
+    setNotices((n) => [...n, leftOut(names)]);
+  }, [catalog]);
 
   const bySlug = useMemo(() => new Map((all ?? []).map((t) => [t.slug, t])), [all]);
 
@@ -74,9 +86,17 @@ export default function CompareBuilder({ capabilityLabels, capabilityKeywords, c
   useEffect(() => {
     if (!all) return;
     const gone = picked.filter((s) => !bySlug.has(s));
-    if (!gone.length) return;
-    setNotices((n) => [...n, `${listNames(gone)} ${gone.length === 1 ? 'is' : 'are'} not in our catalog now, so ${gone.length === 1 ? 'it was' : 'they were'} left out of this comparison.`]);
-    setPicked((p) => p.filter((s) => bySlug.has(s)));
+    const extra = spare.current ?? [];
+    if (!gone.length && !extra.length) return;
+    spare.current = [];
+    const kept = picked.filter((s) => bySlug.has(s));
+    const fill = extra.filter((s) => bySlug.has(s) && !kept.includes(s)).slice(0, MAX_TOOLS - kept.length);
+    const rest = extra.filter((s) => !fill.includes(s));
+    const next: string[] = [];
+    if (gone.length) next.push(`${listNames(gone)} ${gone.length === 1 ? 'is' : 'are'} not in our catalog now, so ${gone.length === 1 ? 'it was' : 'they were'} left out of this comparison.`);
+    if (rest.length) next.push(leftOut(rest));
+    if (next.length) setNotices((n) => [...n, ...next]);
+    if (gone.length || fill.length) setPicked([...kept, ...fill]);
   }, [all, bySlug, picked]);
 
   // Keep the address shareable, keeping any other parameter such as ?theme=.
@@ -161,7 +181,7 @@ export default function CompareBuilder({ capabilityLabels, capabilityKeywords, c
   const view = useMemo(() => {
     if (picked.length < 2 || loading.length) return null;
     const picks: Pick[] = picked.map((s) => (details[s] === 'failed' ? { slug: s, failed: true } : (details[s] as ToolCompareEntry)));
-    const model = compareTools(picks, { today: today(), priorities });
+    const model = compareTools(picks, { today: pageDate(), priorities });
     return compareView(model, { capability: (id) => capabilityLabels[id] ?? id, date: longDate, name: nameOf });
     // nameOf only reads details and bySlug, both listed.
   }, [picked, details, priorities, loading.length, capabilityLabels, bySlug]);

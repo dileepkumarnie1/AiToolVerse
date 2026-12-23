@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { compressImage, DEFAULT_QUALITY, type ImageType } from '../../lib/toolbox/image';
+import { checkImage, compressImage, DEFAULT_QUALITY, type ImageType } from '../../lib/toolbox/image';
 import { formatBytes, LIMITS } from '../../lib/toolbox/limits';
 import { DropZone, messageOf, outName, Status, useSaved, type Phase } from './shared';
 
@@ -35,17 +35,30 @@ export default function ImageTool({ mode }: { mode: Mode }) {
   const { add, clear } = useSaved();
   const busy = phase === 'working';
 
-  const pick = (list: File[]) => {
+  const pick = async (list: File[]) => {
     clear();
     setDone([]);
-    const next = [...files, ...list].slice(0, LIMITS.image.maxFiles);
+    // Empty, too large or not an image: said at once, before any work, and left out.
+    const problems: string[] = [];
+    const good: File[] = [];
+    for (const f of list) {
+      try {
+        await checkImage(f);
+        good.push(f);
+      } catch (e) {
+        problems.push(messageOf(e));
+      }
+    }
+    const next = [...files, ...good].slice(0, LIMITS.image.maxFiles);
     setFiles(next);
-    setPhase('idle');
-    setMessage(
-      list.length + files.length > LIMITS.image.maxFiles
+    setPhase(problems.length && !next.length ? 'error' : 'idle');
+    const summary =
+      good.length + files.length > LIMITS.image.maxFiles
         ? `Only the first ${LIMITS.image.maxFiles} images were added.`
-        : `${next.length} ${next.length === 1 ? 'image' : 'images'}, ${formatBytes(next.reduce((s, f) => s + f.size, 0))} in all.`,
-    );
+        : next.length
+          ? `${next.length} ${next.length === 1 ? 'image' : 'images'}, ${formatBytes(next.reduce((s, f) => s + f.size, 0))} in all.`
+          : '';
+    setMessage([...problems, summary].filter(Boolean).join(' '));
   };
 
   const size = (v: string) => {

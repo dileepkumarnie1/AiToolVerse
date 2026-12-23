@@ -6,6 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { THEME_COLORS, THEME_SCRIPT } from '../lib/theme.mjs';
 import { fullTitle as withBrand } from '../lib/seo';
+import { today } from '../lib/offer';
 
 interface Props {
   title: string;
@@ -41,7 +42,7 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-built={today()}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -75,6 +75,7 @@ const capLabel = (id: string) => capabilities.find((c) => c.id === id)?.label ??
       <AnswerTable tools={list.slice(0, 5)} caption={`Top AI tools for ${midSentence(capability.label)}`} job={(t) => capLabel(t.capabilities[0])} />
     </div>
 
+    <h2 class="sr-only">The picks</h2>
     <div class="mt-10 grid gap-8 lg:grid-cols-3">
       <div class="grid gap-4 sm:grid-cols-2 lg:col-span-2">
         {top.map((t) => <ToolTile tool={t} />)}

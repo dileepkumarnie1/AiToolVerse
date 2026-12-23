@@ -2367,9 +2367,13 @@ html[data-tray] .card-status {
   color: var(--accent-ink);
 }
 
-/* The tray: fixed at the bottom, centred; on a phone it spans the width and collapses to the count and Compare. */
+/* The tray: fixed at the bottom, centred; on a phone it spans the width and collapses to the count and Compare.
+   The page keeps room for it, and focus never lands under it: a link reached with Tab scrolls clear of the tray. */
 html[data-tray] body {
   padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+html[data-tray] {
+  scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
 }
 .ctray {
   position: fixed;
@@ -2481,7 +2485,10 @@ body:has(dialog[open]) .card-status {
 }
 @media (max-width: 40rem) {
   html[data-tray] body {
-    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+  html[data-tray] {
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
   .ctray {
     left: 0;
@@ -3696,5 +3703,15 @@ body:has(dialog[open]) .card-status {
 @media (max-width: 30rem) {
   .change-kind {
     width: 6rem;
+  }
+}
+
+/* The smallest phones: the tray stays one row ("3 tools", Edit, Compare 3) instead of wrapping over the page. */
+@media (max-width: 23.5rem) {
+  .ctray-count-more {
+    display: none;
+  }
+  .ctray-actions {
+    gap: 0.375rem;
   }
 }
