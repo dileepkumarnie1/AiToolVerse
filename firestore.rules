@@ -26,6 +26,28 @@ service cloud.firestore {
       return joinedMatches(v, maxItems, 63, '[a-z0-9-]{1,60}:[0-9]{1,2}(,[a-z0-9-]{1,60}:[0-9]{1,2})*');
     }
 
+    // D07 collections (docs/sync.md): items hold commas, so they are joined with ";" instead; the same
+    // checks apply (no item can hide a ";", every item matches, the joined text is capped).
+    function semiJoinedMatches(v, maxItems, maxLen, item) {
+      return v is list && v.size() <= maxItems
+        && (v.size() == 0 || (
+          v.join(';').size() <= maxItems * (maxLen + 1)
+          && v.join(';').split(';').size() == v.size()
+          && v.join(';').matches(item + '(;' + item + ')*')));
+    }
+
+    // A saved comparison: 2 to 4 tool slugs in order, then up to 3 rows to put first.
+    function isCompareList(v) {
+      return semiJoinedMatches(v, 20, 300,
+        '[a-z0-9-]{1,60}(,[a-z0-9-]{1,60}){1,3}([|](cost|access|trial|skill|platforms|account|open-source|api|offline)(,(cost|access|trial|skill|platforms|account|open-source|api|offline)){0,2})?');
+    }
+
+    // A pipeline's choices: "pipeline|step:tool,..." with up to 12 steps, and "|free" when free-only is on.
+    function isWorkflowList(v) {
+      return semiJoinedMatches(v, 30, 1600,
+        '[a-z0-9-]{1,60}[|]([a-z0-9-]{1,60}:[a-z0-9-]{1,60}(,[a-z0-9-]{1,60}:[a-z0-9-]{1,60}){0,11})?([|]free)?');
+    }
+
     function validProfile(p) {
       return p is map
         && p.keys().hasOnly(['goals', 'tasks', 'interests', 'skill', 'budget'])
@@ -40,11 +62,16 @@ service cloud.firestore {
     }
 
     // progress: finished pipeline steps, each "pipeline-slug:step-index".
+    // compares, workflows, stack, watched: D07 collections, optional (docs/sync.md).
     function validUserDoc(d) {
-      return d.keys().hasOnly(['profile', 'savedTools', 'progress', 'updatedAt'])
+      return d.keys().hasOnly(['profile', 'savedTools', 'progress', 'compares', 'workflows', 'stack', 'watched', 'updatedAt'])
         && (!('profile' in d) || validProfile(d.profile))
         && (!('savedTools' in d) || isSlugList(d.savedTools, 300))
         && (!('progress' in d) || isStepList(d.progress, 400))
+        && (!('compares' in d) || isCompareList(d.compares))
+        && (!('workflows' in d) || isWorkflowList(d.workflows))
+        && (!('stack' in d) || isSlugList(d.stack, 50))
+        && (!('watched' in d) || isSlugList(d.watched, 100))
         && d.updatedAt == request.time;
     }
 
