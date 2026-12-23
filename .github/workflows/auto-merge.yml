@@ -90,9 +90,12 @@ jobs:
           node-version: 24
           cache: npm
       - name: Check the data builds
+        id: checked
         if: steps.decision.outputs.action == 'approve' && steps.pr.outputs.ok == 'true'
         run: |
           git fetch --no-tags origin "pull/$PR/head"
+          # The exact commit checked here is the only one that may be merged (see Publish).
+          echo "sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
           xargs git checkout FETCH_HEAD -- < "$RUNNER_TEMP/files.txt"
           npm ci
           npm run validate
@@ -107,8 +110,11 @@ jobs:
 
       - name: Publish
         if: steps.decision.outputs.action == 'approve' && steps.pr.outputs.ok == 'true'
+        env:
+          CHECKED: ${{ steps.checked.outputs.sha }}
         run: |
-          gh pr merge "$PR" --squash --delete-branch
+          # A push after the check makes GitHub refuse the merge instead of publishing unchecked content.
+          gh pr merge "$PR" --squash --delete-branch --match-head-commit "$CHECKED"
           gh pr comment "$PR" --body "Published. Cloudflare deploys the site from \`main\` in a few minutes."
 
       - name: Report a failed check
