@@ -30,6 +30,10 @@ export function normalizeTarget(input: string): URL | { error: string } {
   return isPublicHostname(url.hostname) ? (url.hash = '', url) : { error: 'Only public websites can be checked, not IP addresses or local network names.' };
 }
 
+// This refuses addresses written as IPs and local names. It cannot see what a public name resolves to
+// (127.0.0.1.nip.io and similar point at private addresses): that is safe only because a Cloudflare Worker's
+// fetch() cannot reach private networks or metadata endpoints. If this code ever runs elsewhere (Node, a
+// tunnel or a VPC binding), resolve the name first and refuse private results.
 export function isPublicHostname(hostname: string): boolean {
   const host = hostname.toLowerCase().replace(/\.$/, '');
   if (!host || host.length > 253 || !host.includes('.')) return false;
@@ -77,15 +81,26 @@ export function parseRobots(text: string): Robots {
   return robots;
 }
 
-const ruleMatches = (pattern: string, path: string) => {
+/**
+ * Whether a robots.txt rule matches a path: a prefix match where "*" stands for any run of characters and a
+ * final "$" anchors the end. Matched piece by piece with indexOf, never through a RegExp built from the
+ * file, so a hostile robots.txt cannot make the check run for minutes (each piece is searched once).
+ */
+export const ruleMatches = (pattern: string, path: string) => {
   if (!pattern) return false;
-  const regex = new RegExp(
-    `^${pattern
-      .split('')
-      .map((ch) => (ch === '*' ? '.*' : ch === '$' ? '$' : ch.replace(/[.+?^{}()|[\]\\]/g, '\\$&')))
-      .join('')}`,
-  );
-  return regex.test(path);
+  const anchored = pattern.endsWith('$');
+  const parts = (anchored ? pattern.slice(0, -1) : pattern).split('*');
+  if (!path.startsWith(parts[0])) return false;
+  let pos = parts[0].length;
+  if (parts.length === 1) return !anchored || pos === path.length;
+  for (let k = 1; k < parts.length - 1; k += 1) {
+    const at = path.indexOf(parts[k], pos);
+    if (at === -1) return false;
+    pos = at + parts[k].length;
+  }
+  const last = parts[parts.length - 1];
+  if (!anchored) return path.indexOf(last, pos) !== -1;
+  return path.length - last.length >= pos && path.endsWith(last);
 };
 
 /** Whether robots.txt lets this agent (a product token such as "GPTBot") fetch this path. */
@@ -141,10 +156,141 @@ export const decodeEntities = (s: string) =>
   });
 const safeChar = (n: number, fallback: string) => (Number.isFinite(n) && n > 0 && n < 0x110000 ? String.fromCodePoint(n) : fallback);
 
-const tags = (html: string, name: string) => [...html.matchAll(new RegExp(`<${name}\\b[^>]*>`, 'gi'))].map((m) => m[0]);
-const blocks = (html: string, name: string) =>
-  [...html.matchAll(new RegExp(`<${name}\\b([^>]*)>([\\s\\S]*?)</${name}\\s*>`, 'gi'))].map((m) => ({ open: `<${name}${m[1]}>`, inner: m[2] }));
-const plainText = (html: string) => decodeEntities(html.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
+// The readers below go through the page once, with indexOf, instead of with regular expressions such as
+// /<a\b[^>]*>[\s\S]*?<\/a>/: on a crafted page (thousands of tags never closed) those scan to the end again
+// for every tag and take seconds, far beyond a Worker's CPU time. Each reader also stops after MAX_TAGS.
+const MAX_TAGS = 3000;
+const MAX_TAG_LENGTH = 4000;
+const isWordChar = (c: number) => (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95;
+
+interface Tag {
+  start: number;
+  end: number;
+  /** Everything between the name and ">". */
+  attrs: string;
+}
+/** Opening tags <name ...>, in order. A "<name" whose ">" is far away (or missing) is not a tag. */
+function openTags(html: string, name: string, lower = html.toLowerCase()): Tag[] {
+  const needle = `<${name}`;
+  const out: Tag[] = [];
+  let i = 0;
+  while (out.length < MAX_TAGS && (i = lower.indexOf(needle, i)) !== -1) {
+    const after = i + needle.length;
+    if (after < lower.length && isWordChar(lower.charCodeAt(after))) {
+      i = after;
+      continue;
+    }
+    const end = html.indexOf('>', after);
+    if (end === -1) break; // no ">" anywhere after: no later tag can close either
+    if (end - after > MAX_TAG_LENGTH) {
+      i = after;
+      continue;
+    }
+    out.push({ start: i, end: end + 1, attrs: html.slice(after, end) });
+    i = end + 1;
+  }
+  return out;
+}
+/** Start and end of every closing tag </name>, </name  >, in order. */
+function closeTags(lower: string, name: string): { start: number; end: number }[] {
+  const needle = `</${name}`;
+  const out: { start: number; end: number }[] = [];
+  let i = 0;
+  while ((i = lower.indexOf(needle, i)) !== -1) {
+    let k = i + needle.length;
+    while (k < lower.length && /\s/.test(lower[k])) k += 1;
+    if (lower[k] === '>') out.push({ start: i, end: k + 1 });
+    i = k;
+  }
+  return out;
+}
+const tags = (html: string, name: string) => openTags(html, name).map((t) => html.slice(t.start, t.end));
+/** Every opening tag of any element, up to MAX_TAGS, read the same way as openTags. */
+function anyOpenTags(html: string): string[] {
+  const out: string[] = [];
+  let i = 0;
+  while (out.length < MAX_TAGS && (i = html.indexOf('<', i)) !== -1) {
+    const c = html.charCodeAt(i + 1) | 32;
+    if (c < 97 || c > 122) {
+      i += 1;
+      continue;
+    }
+    const end = html.indexOf('>', i + 1);
+    if (end === -1) break;
+    if (end - i > MAX_TAG_LENGTH) {
+      i += 1;
+      continue;
+    }
+    out.push(html.slice(i, end + 1));
+    i = end + 1;
+  }
+  return out;
+}
+/** A WebMCP form (<form toolname=…>) or a script that registers tools with the browser. */
+export const hasWebMcpMarkup = (html: string) =>
+  tags(html, 'form').some((t) => /\btoolname\s*=/i.test(t)) || /modelContext\s*\.\s*registerTool/i.test(html);
+/** <name ...>inner</name> pairs, each closed by the first closing tag after it (like a lazy match). */
+function blocks(html: string, name: string) {
+  const lower = html.toLowerCase();
+  const closes = closeTags(lower, name);
+  const out: { open: string; inner: string; start: number; end: number }[] = [];
+  let c = 0;
+  let from = 0;
+  for (const t of openTags(html, name, lower)) {
+    if (t.start < from) continue;
+    while (c < closes.length && closes[c].start < t.end) c += 1;
+    if (c >= closes.length) break;
+    out.push({ open: `<${name}${t.attrs}>`, inner: html.slice(t.end, closes[c].start), start: t.start, end: closes[c].end });
+    from = closes[c].end;
+  }
+  return out;
+}
+/** The page without the given elements (script, style…) and comments, each replaced by a space. */
+function withoutElements(html: string, names: string[]) {
+  let out = html;
+  for (const name of names) {
+    const found = blocks(out, name);
+    if (!found.length) continue;
+    let next = '';
+    let at = 0;
+    for (const b of found) {
+      next += out.slice(at, b.start) + ' ';
+      at = b.end;
+    }
+    out = next + out.slice(at);
+  }
+  let next = '';
+  let at = 0;
+  for (let i = out.indexOf('<!--'); i !== -1; i = out.indexOf('<!--', at)) {
+    const end = out.indexOf('-->', i + 4);
+    if (end === -1) break;
+    next += out.slice(at, i) + ' ';
+    at = end + 3;
+  }
+  return next + out.slice(at);
+}
+/** Text with every tag replaced by a space. */
+const plainText = (html: string) => {
+  let text = '';
+  let at = 0;
+  for (let i = html.indexOf('<'); i !== -1; i = html.indexOf('<', at)) {
+    const end = html.indexOf('>', i + 1);
+    if (end === -1) break;
+    text += html.slice(at, i) + ' ';
+    at = end + 1;
+  }
+  return decodeEntities(text + html.slice(at)).replace(/\s+/g, ' ').trim();
+};
+/** An aria-label="…" with something in it, found without a regular expression that could rescan. */
+const hasAriaLabel = (html: string) => {
+  const lower = html.toLowerCase();
+  for (let i = lower.indexOf('aria-label="'); i !== -1; i = lower.indexOf('aria-label="', i + 1)) {
+    const close = lower.indexOf('"', i + 12);
+    if (close === -1) return false;
+    if (close > i + 12) return true;
+  }
+  return false;
+};
 
 export interface HtmlFacts {
   title: string;
@@ -192,7 +338,9 @@ const CAPTCHA_MARKERS: [RegExp, string][] = [
 // such as a security policy that allows a CAPTCHA provider, is not a CAPTCHA.
 function captchaWidgets(html: string): string[] {
   const sources = [...tags(html, 'script'), ...tags(html, 'iframe')].map((t) => parseAttrs(t).src ?? '').join(' ');
-  const widgets = (html.match(/<[a-z]+\b[^>]*\bclass=["'][^"']*\b(g-recaptcha|h-captcha|cf-turnstile)\b[^>]*>/gi) ?? []).join(' ');
+  const widgets = anyOpenTags(html)
+    .filter((t) => /captcha|turnstile/i.test(t) && /\b(g-recaptcha|h-captcha|cf-turnstile)\b/i.test(parseAttrs(t).class ?? ''))
+    .join(' ');
   return CAPTCHA_MARKERS.filter(([re]) => re.test(sources) || re.test(widgets)).map(([, name]) => name);
 }
 
@@ -214,10 +362,10 @@ export function htmlFacts(html: string, pageUrl: URL): HtmlFacts {
   const head = html.slice(0, 200_000);
   const metas = tags(head, 'meta').map(parseAttrs);
   const meta = (key: string) => metas.find((m) => (m.name ?? m.property ?? '').toLowerCase() === key)?.content?.trim() ?? '';
-  const titleMatch = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(head);
-  const withoutCode = html.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1\s*>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
-  const bodyMatch = /<body\b[^>]*>([\s\S]*)/i.exec(withoutCode);
-  const text = plainText(bodyMatch ? bodyMatch[1] : withoutCode);
+  const title = blocks(head, 'title')[0]?.inner;
+  const withoutCode = withoutElements(html, ['script', 'style', 'svg', 'template']);
+  const body = openTags(withoutCode, 'body')[0];
+  const text = plainText(body ? withoutCode.slice(body.end) : withoutCode);
 
   const jsonLdTypes = new Set<string>();
   for (const block of blocks(html, 'script')) {
@@ -243,7 +391,7 @@ export function htmlFacts(html: string, pageUrl: URL): HtmlFacts {
     const a = parseAttrs(open);
     if (a['aria-label']?.trim() || a['aria-labelledby'] || a.title?.trim()) return true;
     if (plainText(inner)) return true;
-    return tags(inner, 'img').some((img) => parseAttrs(img).alt?.trim()) || /aria-label="[^"]+"/i.test(inner);
+    return tags(inner, 'img').some((img) => parseAttrs(img).alt?.trim()) || hasAriaLabel(inner);
   };
   // Controls hidden from people and agents (aria-hidden="true" or hidden) need no name.
   const shown = (b: { open: string }) => {
@@ -283,12 +431,12 @@ export function htmlFacts(html: string, pageUrl: URL): HtmlFacts {
   }
 
   return {
-    title: titleMatch ? plainText(titleMatch[1]).slice(0, 200) : '',
+    title: title !== undefined ? plainText(title).slice(0, 200) : '',
     description: (meta('description') || meta('og:description')).slice(0, 400),
     siteName: (meta('og:site_name') || meta('application-name')).slice(0, 100),
-    lang: (parseAttrs(/<html\b[^>]*>/i.exec(head)?.[0] ?? '<html>').lang ?? '').slice(0, 20),
+    lang: (parseAttrs(tags(head, 'html')[0] ?? '<html>').lang ?? '').slice(0, 20),
     textLength: text.length,
-    appShell: text.length < 200 && /<div[^>]+id=["'](root|app|__next|__nuxt|svelte)["']/i.test(html),
+    appShell: text.length < 200 && tags(html, 'div').some((d) => /^(root|app|__next|__nuxt|svelte)$/i.test(parseAttrs(d).id ?? '')),
     h1Count: tags(withoutCode, 'h1').length,
     jsonLdTypes: [...jsonLdTypes].slice(0, 12),
     microdata: /\bitemscope\b/i.test(withoutCode),
@@ -301,7 +449,7 @@ export function htmlFacts(html: string, pageUrl: URL): HtmlFacts {
     passwordField: fields.some((f) => (f.type ?? '').toLowerCase() === 'password'),
     oneTimeCodeField: fields.some((f) => /one-time-code/i.test(f.autocomplete ?? '') || /\botp\b|one[-_]?time/i.test(`${f.name ?? ''} ${f.id ?? ''}`)),
     captcha: captchaWidgets(html),
-    webmcp: /<form\b[^>]*\btoolname\s*=/i.test(html) || /modelContext\s*\.\s*registerTool/.test(html),
+    webmcp: hasWebMcpMarkup(html),
     navLinks,
     docsHost,
     platform: PLATFORMS.find(([re]) => re.test(html))?.[1],
@@ -346,9 +494,11 @@ export interface Fetched {
 /** The page's own script files (same site), at most `limit`: WebMCP tools are often registered from one. */
 export function scriptSources(html: string, pageUrl: URL, limit = 3): string[] {
   const urls: string[] = [];
-  for (const m of html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)) {
+  for (const tag of tags(html, 'script')) {
+    const src = parseAttrs(tag).src;
+    if (!src) continue;
     try {
-      const url = new URL(decodeEntities(m[1]), pageUrl);
+      const url = new URL(src, pageUrl);
       if (url.hostname === pageUrl.hostname && /^https?:$/.test(url.protocol) && !urls.includes(url.href)) urls.push(url.href);
     } catch {
       /* not an address */
@@ -603,4 +753,17 @@ export function sitemapUrls(xml: string, hostname: string): string[] {
     if (urls.length >= 200) break;
   }
   return urls;
+}
+
+/**
+ * The rate-limit key for a visitor: the IPv4 address, or the first 64 bits of an IPv6 one. One IPv6 connection
+ * usually holds a whole /64, so keying by the full address would give one visitor endless fresh limits.
+ */
+export function rateKey(ip: string): string {
+  if (!ip.includes(':')) return ip;
+  const [head, tail = ''] = ip.toLowerCase().split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const groups = ip.includes('::') ? [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right] : left;
+  return `${groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '')).join(':')}::/64`;
 }
