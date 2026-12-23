@@ -5,13 +5,11 @@ import { planPath } from '../lib/planLink';
 import { browserKeepsData, loadUserData, saveProfile, useAuthUser } from '../lib/userData';
 import type { Choice, Pricing, Profile, SkillLevel } from '../lib/types';
 
-type StepId = 'goals' | 'tasks' | 'interests' | 'skill' | 'budget';
+// Two steps to a first result (U08c): what to do with AI, then level and budget. Goals and interests are optional extras.
+type StepId = 'tasks' | 'about';
 const STEPS: { id: StepId; title: string; hint: string }[] = [
-  { id: 'goals', title: 'What brings you here?', hint: 'Pick all that apply.' },
-  { id: 'tasks', title: 'What do you want AI to help with?', hint: 'Pick up to five. This shapes your recommendations most.' },
-  { id: 'interests', title: 'Any hobbies or passions?', hint: 'Optional. We will add pipelines for them.' },
-  { id: 'skill', title: 'How comfortable are you with AI tools?', hint: 'We will avoid tools that are too technical.' },
-  { id: 'budget', title: 'What is your budget?', hint: 'You can always change this later.' },
+  { id: 'tasks', title: 'What do you want AI to help with?', hint: 'Pick up to five. This shapes your picks most.' },
+  { id: 'about', title: 'A bit about you', hint: 'Change these any time on your plan.' },
 ];
 
 const SKILLS: { id: SkillLevel; label: string; description: string }[] = [
@@ -60,7 +58,7 @@ export default function Assessment() {
     });
   };
 
-  const canContinue = current.id === 'goals' ? profile.goals.length > 0 : current.id === 'tasks' ? profile.tasks.length > 0 : true;
+  const canContinue = current.id === 'tasks' ? profile.tasks.length > 0 : true;
 
   const finish = async (withSignIn: boolean) => {
     setSaving(true);
@@ -145,11 +143,27 @@ export default function Assessment() {
       <p className="mt-2 muted">{current.hint}</p>
 
       <div className="mt-8">
-        {current.id === 'goals' && multi('goals', taxonomy.goals)}
         {current.id === 'tasks' && multi('tasks', taxonomy.tasks)}
-        {current.id === 'interests' && multi('interests', taxonomy.interests)}
-        {current.id === 'skill' && single(profile.skill, SKILLS, (skill) => setProfile((p) => ({ ...p, skill })))}
-        {current.id === 'budget' && single(profile.budget, BUDGETS, (budget) => setProfile((p) => ({ ...p, budget })))}
+        {current.id === 'about' && (
+          <div className="grid gap-8">
+            <fieldset>
+              <legend className="font-medium text-(--text-strong)">How comfortable are you with AI tools?</legend>
+              <div className="mt-3">{single(profile.skill, SKILLS, (skill) => setProfile((p) => ({ ...p, skill })))}</div>
+            </fieldset>
+            <fieldset>
+              <legend className="font-medium text-(--text-strong)">What is your budget?</legend>
+              <div className="mt-3">{single(profile.budget, BUDGETS, (budget) => setProfile((p) => ({ ...p, budget })))}</div>
+            </fieldset>
+            <details className="card p-4" open={profile.goals.length + profile.interests.length > 0}>
+              <summary className="cursor-pointer font-medium text-(--text-strong)">Anything else? (optional)</summary>
+              <p className="mt-3 text-sm muted">Why you are here and your hobbies add a few picks and pipelines.</p>
+              <h3 className="mt-4 text-sm font-semibold text-(--text-strong)">What brings you here?</h3>
+              <div className="mt-2">{multi('goals', taxonomy.goals)}</div>
+              <h3 className="mt-6 text-sm font-semibold text-(--text-strong)">Any hobbies or passions?</h3>
+              <div className="mt-2">{multi('interests', taxonomy.interests)}</div>
+            </details>
+          </div>
+        )}
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3">

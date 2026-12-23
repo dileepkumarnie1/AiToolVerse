@@ -106,3 +106,22 @@ export const isValidProfile = (value: unknown): value is Profile => {
     ['free', 'freemium', 'paid'].includes(p.budget as string)
   );
 };
+
+/**
+ * "Why this fits" (U08c): up to three short reasons a pick fits the answers, from the same signals the score uses.
+ * Only true statements: the task or interest it serves, a free start when the budget asked for one, and an easy
+ * start for someone new. Popularity is never a reason, as /about/ says.
+ */
+export const whyFits = (tool: Pick<ToolIndexEntry, 'capabilities' | 'pricing' | 'skillLevel'>, profile: Profile): string[] => {
+  const reasons: string[] = [];
+  const serves = (list: { id: string; label: string; capabilities: string[] }[], ids: string[]) =>
+    list.find((c) => ids.includes(c.id) && c.capabilities.includes(tool.capabilities[0])) ??
+    list.find((c) => ids.includes(c.id) && tool.capabilities.some((cap) => c.capabilities.includes(cap)));
+  const task = serves(taxonomy.tasks, profile.tasks);
+  const interest = serves(taxonomy.interests, profile.interests);
+  if (task) reasons.push(`For ${task.label}`);
+  if (interest) reasons.push(`For ${interest.label}`);
+  if (profile.budget !== 'paid' && tool.pricing !== 'paid') reasons.push(tool.pricing === 'free' ? 'Free' : 'Free plan');
+  if (profile.skill === 'beginner' && tool.skillLevel === 'beginner') reasons.push('Easy to start');
+  return reasons.slice(0, 3);
+};

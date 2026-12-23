@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import SharedStack from '../../components/SharedStack';
+// A shared stack lives in the link's query string (?tools=…), so every shared stack is this one page; it stays out of search results.
+---
+
+<Base
+  title="A shared AI stack"
+  description="The AI tools someone uses, shared as a list: open each tool, compare them, or make your own toolkit."
+  noindex
+>
+  <section class="container-page pt-14">
+    <SharedStack client:load />
+    <noscript><p class="mt-6 muted">This list needs JavaScript. Without it, browse <a href="/tools/" class="try-link">all tools</a>.</p></noscript>
+  </section>
+</Base>

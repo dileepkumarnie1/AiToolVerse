@@ -8,7 +8,7 @@ import ConfirmEmailNotice from './ConfirmEmailNotice';
 import ShareButton from './ShareButton';
 import StackPanel from './StackPanel';
 import { planPath } from '../lib/planLink';
-import { recommendPipelines, recommendTools, toolkitByCapability } from '../lib/match';
+import { recommendPipelines, recommendTools, toolkitByCapability, whyFits } from '../lib/match';
 import {
   cachedUserData,
   deleteMyData,
@@ -16,6 +16,7 @@ import {
   onCollectionsDropped,
   onUserDataChange,
   RecentSignInNeeded,
+  saveProfile,
   removeComparison,
   removeWorkflowChoices,
   setStackTool,
@@ -30,7 +31,7 @@ import type { RowKey } from '../lib/compare';
 import { ROW_LABEL } from '../lib/compareView';
 import removedTools from '../data/removed-tools.json';
 import { shortName } from '../lib/labels';
-import type { PipelineIndexEntry, Profile, ToolIndexEntry } from '../lib/types';
+import type { PipelineIndexEntry, Pricing, Profile, SkillLevel, ToolIndexEntry } from '../lib/types';
 
 const capLabel = new Map(taxonomy.capabilities.map((c) => [c.id, c.label]));
 const label = (id: string) => capLabel.get(id) ?? id;
@@ -56,7 +57,18 @@ const previousVisit = (): string | null => {
 type ToolLite = Pick<ToolIndexEntry, 'slug' | 'name' | 'logo' | 'capabilities'>;
 
 /** A small tile: logo and name, with what it is for underneath. The tool page has the details. */
-function ToolChip({ tool }: { tool: ToolLite }) {
+const SKILL_OPTIONS: { id: SkillLevel; label: string }[] = [
+  { id: 'beginner', label: 'New to AI' },
+  { id: 'intermediate', label: 'Comfortable' },
+  { id: 'advanced', label: 'Power user' },
+];
+const BUDGET_OPTIONS: { id: Pricing; label: string }[] = [
+  { id: 'free', label: 'Free only' },
+  { id: 'freemium', label: 'Mostly free' },
+  { id: 'paid', label: 'Paid is fine' },
+];
+
+function ToolChip({ tool, reason }: { tool: ToolLite; reason?: string }) {
   return (
     <div className="card card-hover tool-tile group flex items-center gap-3 p-3">
       <ToolAvatar slug={tool.slug} name={tool.name} logo={tool.logo} />
@@ -65,6 +77,7 @@ function ToolChip({ tool }: { tool: ToolLite }) {
           {shortName(tool.name)}
         </a>
         <span className="block truncate text-xs muted">{label(tool.capabilities[0])}</span>
+        {reason && <span className="block text-xs text-(--text)">{reason}</span>}
       </span>
       <CompareToggle slug={tool.slug} name={tool.name} />
     </div>
@@ -490,6 +503,17 @@ export default function Dashboard() {
   }
 
   const taskLabels = profile.tasks.map((t) => taxonomy.tasks.find((x) => x.id === t)?.label).filter(Boolean);
+  // Level and budget change the picks at once; the answers are saved the same way as the assessment's.
+  const changeAnswer = (patch: Partial<Profile>) => {
+    const before = profile;
+    const next = { ...profile, ...patch };
+    setProfile(next);
+    setNotice('');
+    saveProfile(next).catch(() => {
+      setProfile(before);
+      setNotice(navigator.onLine ? 'Could not save that change. Please try again.' : 'You seem to be offline. Nothing was changed.');
+    });
+  };
 
   return (
     <div>
@@ -504,6 +528,24 @@ export default function Dashboard() {
               ))}
             </ul>
           )}
+          <div className="plan-answers mt-3">
+            <label className="stack-field">
+              Level
+              <select value={profile.skill} onChange={(e) => changeAnswer({ skill: e.target.value as SkillLevel })}>
+                {SKILL_OPTIONS.map((o) => (
+                  <option key={o.id} value={o.id}>{o.label}</option>
+                ))}
+              </select>
+            </label>
+            <label className="stack-field">
+              Budget
+              <select value={profile.budget} onChange={(e) => changeAnswer({ budget: e.target.value as Pricing })}>
+                {BUDGET_OPTIONS.map((o) => (
+                  <option key={o.id} value={o.id}>{o.label}</option>
+                ))}
+              </select>
+            </label>
+          </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <ShareButton url={planPath(profile)} title="My AI toolkit on AIToolVerse" label="Share" />
@@ -527,10 +569,10 @@ export default function Dashboard() {
       {stackSection}
       {(savedTools.length > 0 || goneSaved.length > 0) && savedSection}
 
-      <Section id="picks" title="Your top tools">
+      <Section id="picks" title="Your top tools, and why they fit">
         <div className={chipGrid}>
           {plan?.picks.map((t) => (
-            <ToolChip key={t.slug} tool={t} />
+            <ToolChip key={t.slug} tool={t} reason={whyFits(t, profile).join(' · ')} />
           ))}
         </div>
       </Section>

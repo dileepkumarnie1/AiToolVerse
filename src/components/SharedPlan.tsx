@@ -3,7 +3,7 @@ import taxonomy from '../data/taxonomy.json';
 import ToolTile from './ToolTile';
 import PipelineTile from './PipelineTile';
 import ShareButton from './ShareButton';
-import { recommendPipelines, recommendTools } from '../lib/match';
+import { recommendPipelines, recommendTools, whyFits } from '../lib/match';
 import { planFromSearch, planPath } from '../lib/planLink';
 import { loadUserData, saveProfile } from '../lib/userData';
 import type { PipelineIndexEntry, Profile, ToolIndexEntry } from '../lib/types';
@@ -73,7 +73,7 @@ export default function SharedPlan() {
 
       <div className="card mt-8 flex flex-col items-start justify-between gap-4 border-brand-200 bg-brand-50/60 p-5 sm:flex-row sm:items-center dark:bg-brand-500/5">
         <p className="text-sm text-ink-700 dark:text-ink-200">
-          <strong className="text-(--text-strong)">Someone shared this plan with you.</strong> Answer five quick questions to get one picked for you, or start
+          <strong className="text-(--text-strong)">Someone shared this plan with you.</strong> Answer two quick steps to get one picked for you, or start
           from this one.
         </p>
         <div className="flex shrink-0 flex-wrap gap-2">
@@ -96,7 +96,7 @@ export default function SharedPlan() {
               key={t.slug}
               tool={t}
               capabilityLabel={label(t.capabilities[0])}
-              reason={`Matches: ${t.capabilities.slice(0, 2).map(label).join(' · ')}`}
+              reason={`Why it fits: ${(whyFits(t, plan).join(' · ') || t.capabilities.slice(0, 2).map(label).join(' · '))}`}
             />
           ))}
         </div>
