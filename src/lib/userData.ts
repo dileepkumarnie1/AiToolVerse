@@ -4,6 +4,7 @@ import { isHeld, onAgeStepChange } from './ageStep';
 import { getFirebase, getFirebaseAuth, isFirebaseConfigured } from './firebase';
 import { isValidProfile } from './match';
 import { adoptGuestShortlist, clearShortlistScope } from './shortlistStore';
+import { COLLECTIONS_DROPPED } from './compareEvents';
 import {
   COLLECTION_FIELDS,
   COLLECTION_WRITES,
@@ -45,7 +46,7 @@ const LEGACY_SAVED_KEY = 'atv_saved_tools_v1';
 const MAX_SAVED = 300;
 const MAX_PROGRESS = 400;
 const SYNC_EVENT = 'atv-user-data';
-const DROPPED_EVENT = 'atv-collections-dropped';
+const DROPPED_EVENT = COLLECTIONS_DROPPED;
 
 export interface UserState {
   ready: boolean;
@@ -463,6 +464,28 @@ export const deleteMyData = () =>
     clearShortlistScope(null);
     notifyUserDataChange();
   });
+
+/**
+ * The visitor's saved comparisons, workflow choices, stack and watched tools. Signed in, this browser's copy
+ * of the account is read first, so browsing does not touch the database; the account is read only without one.
+ */
+export const useCollections = () => {
+  const { ready, user } = useAuthUser();
+  const [collections, setCollections] = useState<Collections | null>(null);
+  useEffect(() => {
+    if (!ready) return;
+    const refresh = () => {
+      const cached = user ? cachedUserData(user.uid) : null;
+      if (cached) return setCollections(cached.collections);
+      loadUserData()
+        .then((d) => setCollections(d.collections))
+        .catch(() => setCollections((c) => c ?? readCollections(null)));
+    };
+    refresh();
+    return onUserDataChange(refresh);
+  }, [ready, user]);
+  return { ready: collections !== null, collections: collections ?? readCollections(null), signedIn: Boolean(user) };
+};
 
 export const onUserDataChange = (cb: () => void) => {
   window.addEventListener(SYNC_EVENT, cb);

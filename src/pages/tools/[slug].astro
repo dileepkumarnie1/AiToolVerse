@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ToolAvatar from '../../components/ToolAvatar';
 import ToolTile from '../../components/ToolTile';
 import SaveToolButton from '../../components/SaveToolButton';
+import StackToolButton from '../../components/StackToolButton';
 import { CompareToggle } from '../../components/ToolActions';
 import ShareLink from '../../components/ShareLink.astro';
 import { priceCheckFor, alternativesFor, capabilityById, categoryById, categoryOf, comparisonsWith, hasAlternativesPage, pipelinesUsingTool, pipelinesForCapability, tools } from '../../lib/catalog';
@@ -103,6 +104,7 @@ const privacy = privacyRows(tool);
         <a href={tool.url} target="_blank" rel="noopener noreferrer nofollow" class="btn-primary">Visit {host} ↗</a>
         <SaveToolButton client:visible slug={tool.slug} />
         <CompareToggle slug={tool.slug} name={tool.name} size="page" />
+        <StackToolButton client:visible slug={tool.slug} name={tool.name} />
         <ShareLink />
       </div>
     </header>

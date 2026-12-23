@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import ShareButton from './ShareButton';
+import CollectionSaveButton from './CollectionSaveButton';
+import { removeWorkflowChoices, saveWorkflowChoices, useCollections } from '../lib/userData';
+import { encodeWorkflow as encodeSaved } from '../lib/collections';
 import ToolAvatar from './ToolAvatar';
 import PriceLabel from './PriceLabel';
 import { formatPrice, pageDate } from '../lib/offer';
@@ -39,6 +42,7 @@ export default function PipelineWorkflow({ pipeline, alternatives, tools, titles
   const [ready, setReady] = useState(false);
   const [slots, setSlots] = useState<{ choose: HTMLElement[]; copy: HTMLElement[] }>({ choose: [], copy: [] });
   const [copied, setCopied] = useState(-1);
+  const saved = useCollections();
 
   // Read the address first, then write it back on every change.
   useEffect(() => {
@@ -168,6 +172,24 @@ export default function PipelineWorkflow({ pipeline, alternatives, tools, titles
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <ShareButton url={ready ? shareUrl() : ''} title={`${pipeline.title}: my workflow`} label="Share this workflow" />
+          {(() => {
+            // Saved choices are the address's choices: picks that differ from each step's first tool, and free-only.
+            const earlier = saved.collections.workflows.find((w) => w.pipeline === pipeline.slug);
+            const mine = { pipeline: pipeline.slug, picks: validated.picks, free: freeOnly };
+            if (!earlier && !changed) return null;
+            const state = !earlier ? 'new' : encodeSaved(earlier) === encodeSaved(mine) ? 'saved' : 'changed';
+            return (
+              <CollectionSaveButton
+                field="workflows"
+                state={state}
+                labels={{ new: 'Save my choices', changed: changed ? 'Update saved choices' : 'Remove saved choices', saved: 'Saved' }}
+                name={pipeline.title}
+                disabled={!ready || !saved.ready}
+                save={() => saveWorkflowChoices(mine)}
+                remove={() => removeWorkflowChoices(pipeline.slug)}
+              />
+            );
+          })()}
           {changed && (
             <button
               type="button"
