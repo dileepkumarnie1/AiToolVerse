@@ -29,11 +29,22 @@ If the sandbox can't reach the Hacker News API (the list is empty or the command
 read https://news.ycombinator.com/show and https://news.ycombinator.com/ with your web tools and pick AI
 products posted in the last two weeks.
 
-## 3. Scout the thin categories
+## 3. Scout the rising and thin categories
 
-Launches alone rarely give 8 good everyday tools. Use web search to find up to **8** well-regarded AI tools
-in the `thinCategories` that many ordinary people use for everyday or work tasks, with independent reviews
-from the last year, a working public site, and preferably a free plan or trial.
+Launches alone rarely give 8 good everyday tools. Use web search to find up to **8** well-regarded AI tools that many
+ordinary people use for everyday or work tasks, with independent reviews from the last year, a working public site,
+and preferably a free plan or trial. Split the search (owner decision D18, from the traffic report):
+
+- **About half from the rising categories**, where people are searching most right now:
+  - **Coding tools** (capability `code-assistant`): AI code editors, coding assistants and app builders that people
+    sign up for or install.
+  - **AI agents** (`agents`, and `browser` for agents that use a web browser): tools that carry out tasks for you.
+  - **Video tools** (`video-generation`, `video-editing`, `avatar-video`).
+- **The rest from `thinCategories`**, so the catalog keeps filling its gaps.
+
+The exclusions in step 4 still apply to every category, rising ones included: no libraries, SDKs, frameworks,
+developer infrastructure, demos or waitlists. If the rising categories have no tool that passes, scout more in the thin
+ones: **never pad** with a weak tool to keep the split.
 
 Before keeping a suggestion, check it isn't listed already (match the domain, not just the name):
 
@@ -55,6 +66,7 @@ remain. For each:
    useful for real everyday or work tasks. **Exclude** libraries, frameworks, SDKs, developer infrastructure,
    command-line or server tools, agencies, directories, newsletters, demos, waitlist-only products and anything
    you can't verify. When in doubt, exclude: a few excellent tools beat many weak ones. **Never pad** to reach 8.
+   Between two tools of the same quality, keep the one in a rising category (step 3).
 4. If it belongs, write its entry to the rules in `.claude/skills/add-tool/SKILL.md` (read it first; it is the
    same guide used for adding tools by hand). In short: a plain one-sentence tagline under 140 characters
    ending in a full stop, not starting with the name; an about of one to three sentences (no prices);
