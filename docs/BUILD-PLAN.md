@@ -65,7 +65,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D09 | Opt-in notification delivery | D07, D08, H02 | blocked | No provider or sending approval yet |
 | U10 | Watch preferences, notifications and digest | U08, U09, D09 | blocked | Wait for delivery proof |
 | D10 | Measurement and release review | U08, U09 | pending | Compare with pre-U01 baseline |
-| H01 | Persistence scope | - | pending | Owner confirms local-only or staged account sync before D07 |
+| H01 | Persistence scope | - | decided | Account sync (owner, 23 Dec 2026). First the audit fixes: saved-data safety, Agent check hardening, user experience, workflows |
 | H02 | Email scope | - | pending | Owner confirms provider, privacy, costs, unsubscribe and sending path |
 | D11 | Maker and collection publishing | H03 | deferred | Moderation and evidence policy first |
 | U11 | Optional community and install features | U09, H03 | deferred | D11 also required for publishing features |

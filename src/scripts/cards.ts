@@ -90,11 +90,12 @@ async function toggleSave(slug: string, name: string, undoing = false) {
   paint();
   try {
     const { toggleSavedTool } = await import('../lib/userData');
-    const now = await toggleSavedTool(slug);
-    saved ??= new Set();
-    if (now) saved.add(slug);
-    else saved.delete(slug);
-    if (!undoing) status(now ? `Saved ${name}.` : `Removed ${name} from saved tools.`, () => void toggleSave(slug, name, true));
+    // Ask for the state the button offered, so a change made meanwhile in another tab is not undone.
+    const result = await toggleSavedTool(slug, !saved?.has(slug));
+    saved = new Set(result.savedTools);
+    const now = result.saved;
+    if (!result.kept) status(`${now ? `Saved ${name}` : `Removed ${name}`} for this visit only. Your browser is not keeping data.`);
+    else if (!undoing) status(now ? `Saved ${name}.` : `Removed ${name} from saved tools.`, () => void toggleSave(slug, name, true));
   } catch {
     status(`Could not update saved tools for ${name}. Check your connection and try again.`);
   } finally {
@@ -151,7 +152,13 @@ const followAccount = () =>
     .then(async (fb) => {
       if (!fb) return;
       const { onAuthStateChanged } = await import('firebase/auth');
-      onAuthStateChanged(fb.auth, (user) => store.setScope(user?.uid ?? null));
+      onAuthStateChanged(fb.auth, (user) => {
+        // Signed out (here, in another tab, or because the session ended elsewhere): leave nothing of that
+        // account behind in this browser, and let Save buttons drop its state.
+        const was = store.getSnapshot().scope;
+        if (!user && was !== 'guest') void import('../lib/userData').then(({ forgetAccount }) => forgetAccount(was));
+        store.setScope(user?.uid ?? null);
+      });
     })
     .catch(() => {});
 if ('requestIdleCallback' in window) requestIdleCallback(followAccount, { timeout: 2000 });

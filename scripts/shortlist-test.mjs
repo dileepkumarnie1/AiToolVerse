@@ -225,4 +225,19 @@ test('an invalid account id falls back to the guest scope', () => {
   assert.equal(store.getSnapshot().scope, 'guest');
 });
 
+test('a reload while signed in starts in the account, so early views never reach the guest', () => {
+  const w = browser();
+  const first = w.tab();
+  first.store.setScope('uidA');
+  const reload = w.tab();
+  assert.equal(reload.store.getSnapshot().scope, 'uidA');
+  reload.store.recent.view('chatgpt');
+  reload.store.setScope('uidA');
+  assert.deepEqual(reload.store.getSnapshot().recent, ['chatgpt']);
+  reload.store.clearScope('uidA');
+  const guest = w.tab();
+  assert.equal(guest.store.getSnapshot().scope, 'guest');
+  assert.deepEqual(guest.store.getSnapshot().recent, []);
+});
+
 console.log(`${passed} tests passed.`);

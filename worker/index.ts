@@ -3,7 +3,7 @@
 //
 // GET /api/agent-check?url=<address>: the agent-ready checker (docs/research/Agent-ready checker.md).
 // GET / and addresses with no static file: HTML or Markdown by the Accept header (worker/pages.ts).
-import { normalizeTarget } from './analyze.ts';
+import { normalizeTarget, rateKey } from './analyze.ts';
 import { API_ERRORS, problemType, RATE_LIMIT_PERIOD_SECONDS, type ApiErrorCode } from './errors.ts';
 import { homePage, missingPage } from './pages.ts';
 import { scanSite, UnreachableError, type Fetcher } from './scan.ts';
@@ -42,6 +42,9 @@ async function agentCheck(request: Request, env: Env, ctx: Context): Promise<Res
   if (request.method !== 'GET') return fail('method-not-allowed', 'This endpoint only answers GET requests.', { allow: 'GET' });
   const target = normalizeTarget(new URL(request.url).searchParams.get('url') ?? '');
   if ('error' in target) return fail('invalid-url', target.error);
+  // The check is about the site and the page, not a query string: dropping it means a random "?x=…" can neither
+  // skip the cache nor make the Worker load the other site again.
+  target.search = '';
 
   // Same address within the hour: answer from the cache, so repeated checks don't load the other site.
   const cache = (globalThis.caches as unknown as { default?: Cache } | undefined)?.default;
@@ -50,7 +53,7 @@ async function agentCheck(request: Request, env: Env, ctx: Context): Promise<Res
   if (cached) return json(await cached.json(), 200, { 'x-agent-check-cache': 'hit' });
 
   if (env.SCAN_LIMIT) {
-    const visitor = request.headers.get('cf-connecting-ip') ?? 'unknown';
+    const visitor = rateKey(request.headers.get('cf-connecting-ip') ?? 'unknown');
     const { success } = await env.SCAN_LIMIT.limit({ key: visitor }).catch(() => ({ success: true }));
     if (!success) return fail('rate-limited', 'Too many checks in a minute. Please wait a moment and try again.', { 'retry-after': String(RATE_LIMIT_PERIOD_SECONDS) });
   }

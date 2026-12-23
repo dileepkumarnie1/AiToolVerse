@@ -17,6 +17,10 @@ const VERSION = 1;
 const PREFIX = { compare: 'atv_compare_v1:', recent: 'atv_recent_v1:', searches: 'atv_searches_v1:' } as const;
 export const SHORTLIST_KEYS = Object.values(PREFIX);
 const GUEST = 'guest';
+// The account signed in when this browser last checked. Firebase restores a session only after the page has
+// loaded, so without this the first views and picks of a signed-in person would land in the guest's records
+// (and later be shown to the next guest). Removed on sign-out; it holds nothing but the account id.
+const SCOPE_KEY = 'atv_scope_v1';
 const UID = /^[A-Za-z0-9_-]{1,128}$/;
 
 export interface ShortlistSnapshot {
@@ -54,8 +58,25 @@ interface Records {
 const EMPTY: Records = { compare: [], recent: [], searchHistory: false, searches: [] };
 
 export function createShortlistStore(storage: StorageLike | null, events: EventsLike | null) {
-  let scope = GUEST;
   let persistent = storage !== null;
+  const hinted = (() => {
+    try {
+      const value = storage?.getItem(SCOPE_KEY);
+      return value && UID.test(value) ? value : GUEST;
+    } catch {
+      return GUEST;
+    }
+  })();
+  let scope = hinted;
+  const remember = (s: string) => {
+    if (!storage) return;
+    try {
+      if (s === GUEST) storage.removeItem(SCOPE_KEY);
+      else storage.setItem(SCOPE_KEY, s);
+    } catch {
+      // storage blocked: the scope is then found only once the account is known
+    }
+  };
   // Memory copy per scope: the source of truth when storage fails, and what is written when it works.
   const memory = new Map<string, Records>();
   let removed: string[] = [];
@@ -155,6 +176,7 @@ export function createShortlistStore(storage: StorageLike | null, events: Events
     /** Switches to the signed-in account (uid) or back to the guest (null). */
     setScope(uid: string | null) {
       const next = uid && UID.test(uid) ? uid : GUEST;
+      remember(next);
       if (next === scope) return;
       scope = next;
       removed = [];
@@ -176,6 +198,7 @@ export function createShortlistStore(storage: StorageLike | null, events: Events
       for (const key of SHORTLIST_KEYS) write(key + GUEST, undefined);
       memory.set(GUEST, EMPTY);
       scope = uid;
+      remember(uid);
       memory.set(uid, account);
       save({ compare, recent });
     },
@@ -185,7 +208,10 @@ export function createShortlistStore(storage: StorageLike | null, events: Events
       for (const key of SHORTLIST_KEYS) write(key + s, undefined);
       memory.set(s, EMPTY);
       if (s === scope) {
-        if (uid) scope = GUEST;
+        if (uid) {
+          scope = GUEST;
+          remember(GUEST);
+        }
         publish(load(scope));
       }
     },
