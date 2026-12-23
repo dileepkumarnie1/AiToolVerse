@@ -4,6 +4,7 @@ import { isHeld, onAgeStepChange } from './ageStep';
 import { getFirebase, getFirebaseAuth, isFirebaseConfigured } from './firebase';
 import { isValidProfile } from './match';
 import { adoptGuestShortlist, clearShortlistScope } from './shortlistStore';
+import { COLLECTION_FIELDS, EMPTY_COLLECTIONS, isPreviousSiteDoc, readCollections, writeCollection, type Collections } from './collections';
 import type { Profile } from './types';
 
 // Where things are kept:
@@ -97,8 +98,13 @@ const readGuest = (): UserData => {
     profile: readLocal(GUEST_PROFILE_KEY, isValidProfile),
     savedTools: keep(readRaw(GUEST_SAVED_KEY), MAX_SAVED, SLUG),
     progress: keep(readRaw(GUEST_PROGRESS_KEY), MAX_PROGRESS, STEP),
+    // D07: collections are kept only with an account for now; a guest has none.
+    collections: EMPTY_COLLECTIONS,
   };
 };
+
+/** The stored form of the collections: lists of short strings, as the account and the rules hold them. */
+const storedCollections = (c: Collections) => Object.fromEntries(COLLECTION_FIELDS.map((f) => [f, writeCollection(f, c)]));
 
 /** The account's plan, saved tools and progress as last seen in this browser, for an instant first paint. */
 export const cachedUserData = (uid: string): UserData | null => {
@@ -109,9 +115,12 @@ export const cachedUserData = (uid: string): UserData | null => {
     savedTools: keep(raw.savedTools, MAX_SAVED, SLUG),
     // Caches written before progress existed have no progress field.
     progress: keep(raw.progress, MAX_PROGRESS, STEP),
+    // Caches written before collections existed have none.
+    collections: readCollections(raw as Record<string, unknown>),
   };
 };
-const writeCache = (uid: string, data: UserData) => writeLocal(CACHE_PREFIX + uid, data);
+const writeCache = (uid: string, data: UserData) =>
+  writeLocal(CACHE_PREFIX + uid, { profile: data.profile, savedTools: data.savedTools, progress: data.progress, ...storedCollections(data.collections) });
 /** Removes this browser's copy of an account's data (on sign-out and account deletion), Compare tray and history included. */
 export const clearAccountCache = (uid: string) => {
   removeLocal(CACHE_PREFIX + uid);
@@ -177,9 +186,10 @@ export interface UserData {
   profile: Profile | null;
   savedTools: string[];
   progress: string[];
+  /** D07: saved comparisons, workflow choices, stack and watched tools. Read and kept; not written yet. */
+  collections: Collections;
 }
 
-const CURRENT_FIELDS = ['profile', 'savedTools', 'progress', 'updatedAt'];
 
 /** How the previous site derived a tool id from its name. */
 const legacyToolId = (name: string) =>
@@ -200,7 +210,7 @@ const fromLegacyFavorites = async (ids: unknown): Promise<string[]> => {
  */
 const readAccount = async (d: Doc) => {
   const data = (await d.firestore.getDoc(d.ref)).data();
-  if (!data || Object.keys(data).every((k) => CURRENT_FIELDS.includes(k))) return data;
+  if (!data || !isPreviousSiteDoc(data)) return data;
   const savedTools = await fromLegacyFavorites(data.favoriteToolIds);
   await d.firestore.setDoc(d.ref, { savedTools, updatedAt: d.firestore.serverTimestamp() });
   return { savedTools };
@@ -215,6 +225,7 @@ const fromAccount = (data: Record<string, unknown> | undefined): UserData => ({
   profile: isValidProfile(data?.profile) ? data.profile : null,
   savedTools: keep(data?.savedTools, MAX_SAVED, SLUG),
   progress: keep(data?.progress, MAX_PROGRESS, STEP),
+  collections: readCollections(data),
 });
 
 export const loadUserData = async (): Promise<UserData> => {
@@ -241,7 +252,9 @@ const inTurn = <T,>(job: () => Promise<T>): Promise<T> => {
   return run;
 };
 
-type Change = (current: UserData) => Partial<UserData>;
+// A change patches only the fields it names (merge), so fields it does not name, collections included and
+// any field a newer release adds, stay as they are in the account.
+type Change = (current: UserData) => Partial<Omit<UserData, 'collections'>>;
 const migrated = new Set<string>();
 
 const changeAccount = async (d: Doc, change: Change) => {
