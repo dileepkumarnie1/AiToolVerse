@@ -35,6 +35,10 @@ A page can stay open, or be cached, for hours after a release. So:
    - **Deleting the account** removes the document, the guest key and this browser's copy.
 4. **The rules allow the new fields before any page writes them.** The rules in this repository already list them. The rules deploy workflow runs only when its three repository variables are set (`GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT`, `FIREBASE_PROJECT_ID`); until then the owner publishes `firestore.rules` from the Firebase console.
 
+## What is never synced
+
+The stack's private details (U08b): the plan chosen, seats, what the visitor really pays and when the plan started. They live only in this browser under `atv_stack_private_v1:<uid|guest>`, are removed on sign-out and account deletion, and move from the guest key to the account's key on sign-in. The rules have no field for them.
+
 ## Gate before writes are switched on
 
 - [x] The owner has published the rules from `main` (Firebase console, Firestore, Rules), or the deploy workflow has run. Done 23 Dec 2026.

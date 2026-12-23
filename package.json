@@ -24,6 +24,7 @@
     "test:free": "node scripts/free-test.mjs",
     "test:answer": "node scripts/answer-test.mjs",
     "test:collections": "node scripts/collections-test.mjs",
+    "test:stack": "node scripts/stack-test.mjs",
     "changes": "node scripts/fact-changes.mjs",
     "migrate": "node scripts/migrate-catalog.mjs",
     "discover": "node scripts/discover.mjs",

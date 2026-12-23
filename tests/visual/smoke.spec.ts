@@ -662,3 +662,33 @@ test('saved collections: a full list refuses and says so', async ({ page, proble
   expect(kept).toBe(20);
   expect(problems).toEqual([]);
 });
+
+// U08b: the stack's cost comes from the plan chosen, per currency, and never counts an unchosen plan as free.
+test('my stack: choose a plan and seats, monthly and yearly, private details stay in this browser', async ({ page, problems }) => {
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem('seeded')) {
+      localStorage.setItem('atv_guest_collections_v1', JSON.stringify({ compares: [], workflows: [], stack: ['chatgpt', 'claude'], watched: [] }));
+      sessionStorage.setItem('seeded', '1');
+    }
+  });
+  await openSettled(page, '/dashboard/');
+  const panel = page.locator('section[aria-labelledby="stack"]');
+  await expect(panel.getByText(/Not counted until you choose a plan: ChatGPT, Claude/)).toBeVisible();
+  const chatgpt = panel.locator('[data-stack-item="chatgpt"]');
+  await chatgpt.getByLabel('Plan').selectOption({ label: 'Plus: $20/month per person' });
+  await expect(panel.locator('.stack-total')).toHaveText(/\$20\s+a month/);
+  await chatgpt.getByLabel('Seats').fill('2');
+  await expect(panel.locator('.stack-total')).toHaveText(/\$40\s+a month/);
+  await panel.getByRole('button', { name: 'Yearly' }).click();
+  await expect(panel.locator('.stack-total')).toHaveText(/\$480\s+a year/);
+  await expect(panel.getByText(/Not counted until you choose a plan: Claude\./)).toBeVisible();
+
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('atv_stack_private_v1:guest') || 'null'));
+  expect(stored.chatgpt).toEqual({ plan: 'Plus|USD|', seats: 2 });
+  const synced = await page.evaluate(() => localStorage.getItem('atv_guest_collections_v1') || '');
+  expect(synced, 'the private details are not in the synced lists').not.toContain('Plus');
+
+  await page.reload();
+  await expect(page.locator('section[aria-labelledby="stack"] .stack-total')).toHaveText(/\$40\s+a month/);
+  expect(problems).toEqual([]);
+});

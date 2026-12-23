@@ -39,6 +39,9 @@ const GUEST_SAVED_KEY = 'atv_guest_saved_v2';
 const GUEST_PROGRESS_KEY = 'atv_guest_progress_v1';
 const GUEST_COLLECTIONS_KEY = 'atv_guest_collections_v1';
 const CACHE_PREFIX = 'atv_account_cache_v1:';
+// U08b: the stack's private details (plan, seats, what the visitor pays, start date). Only in this browser,
+// per account or guest: never written to the account, a share link or a public page.
+const STACK_PRIVATE_PREFIX = 'atv_stack_private_v1:';
 // Before Dec 2026 the site wrote these for signed-in people too, so on a shared browser they may
 // hold another person's account data. They are never shown or copied, only removed.
 const LEGACY_PROFILE_KEY = 'atv_profile_v1';
@@ -145,8 +148,16 @@ const writeCache = (uid: string, data: UserData) =>
   writeLocal(CACHE_PREFIX + uid, { profile: data.profile, savedTools: data.savedTools, progress: data.progress, ...storedCollections(data.collections) });
 /** Removes this browser's copy of an account's data (on sign-out and account deletion), Compare tray and history included. */
 export const clearAccountCache = (uid: string) => {
-  removeLocal(CACHE_PREFIX + uid);
+  removeLocal(CACHE_PREFIX + uid, STACK_PRIVATE_PREFIX + uid);
   clearShortlistScope(uid);
+};
+
+/** The stack's private details for an account (uid) or the guest (null), as stored; stackView.readPrivate checks them. */
+export const readStackPrivate = (uid: string | null): unknown => readRaw(STACK_PRIVATE_PREFIX + (uid ?? 'guest'));
+/** Saves them in this browser only. `kept` is false when the browser keeps nothing. */
+export const writeStackPrivate = (uid: string | null, details: Record<string, unknown>) => {
+  writeLocal(STACK_PRIVATE_PREFIX + (uid ?? 'guest'), details);
+  return browserKeepsData();
 };
 
 /** Tells every Save button, progress bar and dashboard on the page to read the data again. */
@@ -432,8 +443,14 @@ export const syncLocalToAccount = () =>
       const result = fromAccount(await readAccount(d));
       if (await stillSignedIn(d.user.uid)) writeCache(d.user.uid, result);
     }
+    // The guest's private stack details follow the stack to this account's key in this browser; the account's own win.
+    const guestPrivate = readRaw(STACK_PRIVATE_PREFIX + 'guest');
+    if (guestPrivate && typeof guestPrivate === 'object') {
+      const mine = readRaw(STACK_PRIVATE_PREFIX + d.user.uid);
+      writeLocal(STACK_PRIVATE_PREFIX + d.user.uid, { ...(guestPrivate as object), ...(mine && typeof mine === 'object' ? mine : {}) });
+    }
     // Removed only once the account has them.
-    removeLocal(GUEST_PROFILE_KEY, GUEST_SAVED_KEY, GUEST_PROGRESS_KEY, GUEST_COLLECTIONS_KEY);
+    removeLocal(GUEST_PROFILE_KEY, GUEST_SAVED_KEY, GUEST_PROGRESS_KEY, GUEST_COLLECTIONS_KEY, STACK_PRIVATE_PREFIX + 'guest');
     notifyUserDataChange();
     // What did not fit is said, never lost silently; it cannot stay in the browser for the next person.
     if (dropped > 0) window.dispatchEvent(new CustomEvent(DROPPED_EVENT, { detail: dropped }));
@@ -460,7 +477,7 @@ export const deleteMyData = () =>
       await deleteUser(d.user);
       clearAccountCache(d.user.uid);
     }
-    removeLocal(GUEST_PROFILE_KEY, GUEST_SAVED_KEY, GUEST_PROGRESS_KEY, GUEST_COLLECTIONS_KEY, LEGACY_PROFILE_KEY, LEGACY_SAVED_KEY);
+    removeLocal(GUEST_PROFILE_KEY, GUEST_SAVED_KEY, GUEST_PROGRESS_KEY, GUEST_COLLECTIONS_KEY, STACK_PRIVATE_PREFIX + 'guest', LEGACY_PROFILE_KEY, LEGACY_SAVED_KEY);
     clearShortlistScope(null);
     notifyUserDataChange();
   });

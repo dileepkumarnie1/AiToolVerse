@@ -14,7 +14,7 @@ const analytics = Boolean(import.meta.env.PUBLIC_CF_ANALYTICS_SITE);
     <p>AIToolVerse helps you find AI tools. We collect as little as possible and never sell your data or show ads.</p>
 
     <h2>Without an account</h2>
-    <p>Your assessment answers, saved tools, pipeline progress (which steps you have marked as done), saved comparisons, saved workflow choices and the tools you mark as your stack are stored only in your browser's local storage. They are not sent to us. Clearing your browser data removes them.</p>
+    <p>Your assessment answers, saved tools, pipeline progress (which steps you have marked as done), saved comparisons, saved workflow choices, the tools you mark as your stack and any plan, seats, cost or start date you add to them are stored only in your browser's local storage. They are not sent to us. Clearing your browser data removes them.</p>
 
     <h2>Sharing your plan</h2>
     <p>"Share my plan" creates a link that contains your answers (tasks, goals, interests, experience and budget) and nothing else: no name, email or account. Anyone you send it to can see those answers. The link is only created when you choose to share it.</p>
@@ -23,7 +23,7 @@ const analytics = Boolean(import.meta.env.PUBLIC_CF_ANALYTICS_SITE);
     <p>Accounts are for people aged 18 and over, and we ask you to confirm this when you create one. We do not ask for your date of birth or keep your answer. You can sign in with Google, Microsoft or GitHub, or with any email address and a password, depending on the options shown when you sign in.</p>
     <ul>
       <li><strong>Sign-in data:</strong> your email address and, if you sign in through Google, Microsoft or GitHub, the name and profile photo that service shares. Firebase Authentication holds this to keep you signed in. If you use a password, Firebase stores it in hashed form; we never see it.</li>
-      <li><strong>Your plan:</strong> your assessment answers (goals, tasks, interests, experience, budget), saved tools, pipeline progress, saved comparisons (the tools and which rows to show first), saved workflow choices and the tools you mark as your stack, stored in our database so they sync across devices. These are only names of public catalog entries you chose: no prices, notes or other text.</li>
+      <li><strong>Your plan:</strong> your assessment answers (goals, tasks, interests, experience, budget), saved tools, pipeline progress, saved comparisons (the tools and which rows to show first), saved workflow choices and the tools you mark as your stack, stored in our database so they sync across devices. These are only names of public catalog entries you chose: no prices, notes or other text. If you add a plan, seats, what you pay or a start date to a tool in your stack, those stay in this browser only: they are not sent to us or saved to your account, and signing out removes them.</li>
       <li><strong>Suggestions:</strong> if you suggest a tool, we store the link, name and note with your user ID.</li>
     </ul>
     <p>We use this data only to show your recommendations and to review suggestions.</p>

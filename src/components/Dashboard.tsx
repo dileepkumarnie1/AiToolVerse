@@ -6,6 +6,7 @@ import ToolAvatar from './ToolAvatar';
 import SignInOptions from './SignInOptions';
 import ConfirmEmailNotice from './ConfirmEmailNotice';
 import ShareButton from './ShareButton';
+import StackPanel from './StackPanel';
 import { planPath } from '../lib/planLink';
 import { recommendPipelines, recommendTools, toolkitByCapability } from '../lib/match';
 import {
@@ -377,27 +378,7 @@ export default function Dashboard() {
 
   const stackSection = collections.stack.length > 0 && (
     <Section id="stack" title="My AI stack">
-      <ul className={chipGrid}>
-        {collections.stack.map((slug) => {
-          const tool = tools.find((t) => t.slug === slug);
-          return (
-            <li key={slug} className="card flex items-center gap-3 p-3">
-              {tool && <ToolAvatar slug={slug} name={tool.name} logo={tool.logo} />}
-              <span className="min-w-0 flex-1">
-                {tool ? (
-                  <a href={`/tools/${slug}/`} className="block truncate text-sm font-semibold text-(--text-strong) hover:underline">
-                    {shortName(tool.name)}
-                  </a>
-                ) : (
-                  <span className="block truncate text-sm font-semibold text-(--text-strong)">{toolName(slug)}</span>
-                )}
-                <span className="block truncate text-xs muted">{tool ? label(tool.capabilities[0]) : 'No longer listed'}</span>
-              </span>
-              {removeButton(toolName(slug), () => setStackTool(slug, false))}
-            </li>
-          );
-        })}
-      </ul>
+      <StackPanel stack={collections.stack} index={tools} uid={user?.uid ?? null} onChange={change} />
     </Section>
   );
 

@@ -581,7 +581,7 @@ kbd {
   border: 0;
   background: transparent;
   padding: 0;
-  color: inherit;
+  color: var(--muted);
 }
 .palette::backdrop {
   background: var(--scrim);
@@ -3714,4 +3714,46 @@ body:has(dialog[open]) .card-status {
   .ctray-actions {
     gap: 0.375rem;
   }
+}
+
+/* U08b: My AI stack on the dashboard (StackPanel.tsx). Fields wrap; nothing is wider than a phone. */
+.stack-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.stack-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.stack-field select,
+.stack-field input {
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--text-strong);
+  font-size: 0.875rem;
+}
+.stack-field select option {
+  color: initial;
+}
+.stack-field-short input {
+  width: 7rem;
+}
+.stack-own {
+  flex-basis: 100%;
+}
+.stack-cheaper {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--accent-ink);
+  border-radius: 0.25rem;
 }
