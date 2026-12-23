@@ -60,7 +60,11 @@ const openSearch = () => {
   palette.then((module) => module.openPalette()).catch(() => location.assign('/tools/'));
 };
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
-if (isMac) document.querySelectorAll('[data-shortcut]').forEach((el) => (el.textContent = '⌘K'));
+if (isMac) {
+  document.querySelectorAll('[data-shortcut]').forEach((el) => (el.textContent = '⌘K'));
+  // The hint is hidden from screen readers; the shortcut itself is announced through aria-keyshortcuts.
+  document.querySelectorAll('[aria-keyshortcuts="Control+K"]').forEach((el) => el.setAttribute('aria-keyshortcuts', 'Meta+K'));
+}
 
 document.addEventListener('click', (event) => {
   const trigger = event.target instanceof Element ? event.target.closest('[data-search-open]') : null;
