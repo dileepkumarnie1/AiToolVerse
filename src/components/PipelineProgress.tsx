@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import SignInNudge, { shouldNudge } from './SignInNudge';
-import { cachedUserData, loadUserData, onUserDataChange, saveProgress, useAuthUser } from '../lib/userData';
+import { browserKeepsData, cachedUserData, loadUserData, onUserDataChange, resetPipeline, setStepDone, useAuthUser } from '../lib/userData';
 
 /**
  * Progress through one pipeline: a summary above the steps, plus a "Mark as done" button inside each step
@@ -42,22 +42,28 @@ export default function PipelineProgress({ slug, stepCount, titles = [] }: { slu
 
   const toggle = async (i: number) => {
     const previous = all;
-    const next = done[i] ? all.filter((k) => k !== key(i)) : [...all, key(i)];
-    setAll(next);
+    const want = !done[i];
+    setAll(want ? [...all, key(i)] : all.filter((k) => k !== key(i)));
     setError('');
     try {
-      await saveProgress(next);
-      if (!user && signInAvailable && !done[i] && shouldNudge('progress')) setNudge(true);
+      setAll(await setStepDone(key(i), want));
+      if (!user && signInAvailable && want && browserKeepsData() && shouldNudge('progress')) setNudge(true);
     } catch {
       setAll(previous);
-      setError('Could not save your progress. Please try again.');
+      setError(user ? 'Could not save your progress. Check your connection and try again.' : 'Could not save your progress. Please try again.');
     }
   };
 
   const reset = () => {
-    const next = all.filter((k) => !k.startsWith(`${slug}:`));
-    setAll(next);
-    saveProgress(next).catch(() => setAll(all));
+    const previous = all;
+    setAll(all.filter((k) => !k.startsWith(`${slug}:`)));
+    setError('');
+    resetPipeline(slug)
+      .then(setAll)
+      .catch(() => {
+        setAll(previous);
+        setError('Could not start over. Check your connection and try again.');
+      });
   };
 
   return (
@@ -74,7 +80,7 @@ export default function PipelineProgress({ slug, stepCount, titles = [] }: { slu
           </div>
           <p className="mt-2 text-xs muted">
             {count === 0 ? 'Mark each step as you finish it. ' : ''}
-            {user ? 'Saved to your account.' : 'Saved in this browser.'}
+            {user ? 'Saved to your account.' : browserKeepsData() ? 'Saved in this browser.' : 'Your browser is not keeping data, so this lasts only while the page is open.'}
           </p>
           {count > 0 && next !== -1 && (
             <p className="mt-2 text-sm">

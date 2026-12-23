@@ -220,6 +220,41 @@ test('cards: compare picks fill the tray, survive a reload and ask before replac
   expect(problems).toEqual([]);
 });
 
+// Audit fix: two quick saves keep both, and a browser that keeps nothing is told so instead of "Saved".
+test('cards: quick saves keep both; blocked storage is said, not hidden', async ({ page, problems }) => {
+  await page.route('**/logos/**', (route) => route.fulfill({ status: 204 }));
+  await openSettled(page, '/tools/');
+  await fullCatalog(page);
+  const save = page.locator('.tx-grid [data-save-tool]');
+  await save.nth(0).click();
+  await save.nth(1).click();
+  await expect(save.nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await expect(save.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  const slugs = [await save.nth(0).getAttribute('data-save-tool'), await save.nth(1).getAttribute('data-save-tool')];
+  const kept: string[] = await page.evaluate(() => JSON.parse(localStorage.getItem('atv_guest_saved_v2') || '[]'));
+  expect(kept).toEqual(expect.arrayContaining(slugs));
+  expect(problems).toEqual([]);
+});
+
+test('cards: with storage blocked, Save says it lasts only for this visit', async ({ page, problems }) => {
+  await page.addInitScript(() => {
+    const deny = () => {
+      throw new DOMException('blocked', 'SecurityError');
+    };
+    Storage.prototype.setItem = deny;
+    Storage.prototype.getItem = deny;
+    Storage.prototype.removeItem = deny;
+  });
+  await page.route('**/logos/**', (route) => route.fulfill({ status: 204 }));
+  await openSettled(page, '/tools/');
+  await fullCatalog(page);
+  const save = page.locator('.tx-grid [data-save-tool]').first();
+  await save.click();
+  await expect(page.locator('.card-status')).toContainText('for this visit only');
+  await expect(save).toHaveAttribute('aria-pressed', 'true');
+  expect(problems).toEqual([]);
+});
+
 // D22: images become a PDF in the browser, a page each, with nothing sent anywhere.
 test('toolbox: images to PDF makes a file to download', async ({ page, problems }) => {
   await openSettled(page, '/toolbox/images-to-pdf/');

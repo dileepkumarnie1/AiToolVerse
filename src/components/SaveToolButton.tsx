@@ -7,6 +7,7 @@ export default function SaveToolButton({ slug }: { slug: string }) {
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
   const [nudge, setNudge] = useState(false);
+  const [note, setNote] = useState('');
 
   useEffect(() => {
     if (!ready) return;
@@ -32,14 +33,15 @@ export default function SaveToolButton({ slug }: { slug: string }) {
         disabled={!ready || busy}
         onClick={async () => {
           setBusy(true);
+          setNote('');
           try {
-            const nowSaved = await toggleSavedTool(slug);
-            setSaved(nowSaved);
+            const result = await toggleSavedTool(slug, !saved);
+            setSaved(result.saved);
+            if (!result.kept) setNote('Your browser is not keeping data, so this lasts only while the page is open.');
             // A guest's third save is when keeping them in one browser starts to matter.
-            if (nowSaved && !user && signInAvailable && shouldNudge('saved')) {
-              const { savedTools } = await loadUserData();
-              if (savedTools.length >= 3) setNudge(true);
-            }
+            else if (result.saved && !user && signInAvailable && shouldNudge('saved') && result.savedTools.length >= 3) setNudge(true);
+          } catch {
+            setNote('Could not update your saved tools. Check your connection and try again.');
           } finally {
             setBusy(false);
           }
@@ -55,6 +57,11 @@ export default function SaveToolButton({ slug }: { slug: string }) {
         </svg>
         {saved ? 'Saved' : 'Save'}
       </button>
+      {note && (
+        <p className="basis-full text-sm muted" role="status">
+          {note}
+        </p>
+      )}
       {nudge && (
         <SignInNudge kind="saved" message="You have saved 3 tools in this browser. Sign in to keep them on every device." onClose={() => setNudge(false)} />
       )}

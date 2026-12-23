@@ -1,7 +1,8 @@
 import { requestSignIn } from '../lib/auth';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import taxonomy from '../data/taxonomy.json';
-import { loadUserData, saveProfile, useAuthUser } from '../lib/userData';
+import { planPath } from '../lib/planLink';
+import { browserKeepsData, loadUserData, saveProfile, useAuthUser } from '../lib/userData';
 import type { Choice, Pricing, Profile, SkillLevel } from '../lib/types';
 
 type StepId = 'goals' | 'tasks' | 'interests' | 'skill' | 'budget';
@@ -31,11 +32,15 @@ export default function Assessment() {
   const [step, setStep] = useState(0);
   const [profile, setProfile] = useState<Profile>({ goals: [], tasks: [], interests: [], skill: 'beginner', budget: 'freemium' });
   const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const touched = useRef(false);
 
   useEffect(() => {
     if (!ready) return;
     loadUserData()
       .then(({ profile: existing }) => {
+        // Answers that arrive after the visitor started ticking never overwrite their choices.
+        if (touched.current) return;
         const goal = new URLSearchParams(window.location.search).get('goal');
         const preset = goal && taxonomy.goals.some((g) => g.id === goal) ? [goal] : [];
         if (existing) setProfile({ ...existing, goals: [...new Set([...existing.goals, ...preset])] });
@@ -45,27 +50,32 @@ export default function Assessment() {
   }, [ready, user]);
 
   const current = STEPS[step];
-  const toggle = (key: 'goals' | 'tasks' | 'interests', id: string) =>
+  const toggle = (key: 'goals' | 'tasks' | 'interests', id: string) => {
+    touched.current = true;
     setProfile((p) => {
       const list = p[key];
       if (list.includes(id)) return { ...p, [key]: list.filter((x) => x !== id) };
       if (key === 'tasks' && list.length >= MAX_TASKS) return p;
       return { ...p, [key]: [...list, id] };
     });
+  };
 
   const canContinue = current.id === 'goals' ? profile.goals.length > 0 : current.id === 'tasks' ? profile.tasks.length > 0 : true;
 
   const finish = async (withSignIn: boolean) => {
     setSaving(true);
+    setError('');
     try {
       if (withSignIn && !(await requestSignIn())) {
         setSaving(false);
         return;
       }
       await saveProfile(profile);
-      window.location.assign('/dashboard/');
+      // A browser that keeps nothing would show an empty dashboard: open the plan from its link instead.
+      window.location.assign(!withSignIn && !user && !browserKeepsData() ? planPath(profile) : '/dashboard/');
     } catch (e) {
       console.warn(e);
+      setError('Could not save your answers. Check your connection and try again.');
       setSaving(false);
     }
   };
@@ -102,7 +112,10 @@ export default function Assessment() {
           type="button"
           role="radio"
           aria-checked={value === o.id}
-          onClick={() => set(o.id)}
+          onClick={() => {
+            touched.current = true;
+            set(o.id);
+          }}
           className={`rounded-xl border p-4 text-left transition-colors duration-150 ${
             value === o.id
               ? 'border-ink-950 bg-(--paper-2) ring-1 ring-ink-950 dark:border-brand-300 dark:bg-(--paper-3) dark:ring-brand-300'
@@ -167,6 +180,11 @@ export default function Assessment() {
           </div>
         )}
       </div>
+      {error && (
+        <p className="mt-3 text-sm text-rose-600 dark:text-rose-400" role="alert">
+          {error}
+        </p>
+      )}
       <p className="mt-8 text-xs muted">
         Your answers are only used to recommend tools. Without an account they stay in this browser. With an account they are stored privately
         and you can delete them any time.
