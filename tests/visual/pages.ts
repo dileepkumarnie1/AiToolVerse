@@ -70,13 +70,9 @@ export const test = base.extend<{ problems: string[] }>({
         localStorage.setItem('atv_guest_saved_v2', JSON.stringify(['chatgpt', 'canva']));
       } catch {}
     }, GUEST_PROFILE);
-    // On the plain-http test server, Chrome aborts the cross-page fade (`@view-transition`) when a link click
-    // opens the next page, and reports it as an uncaught error. Over https, on the live site and the Cloudflare
-    // preview, the same build fades without it (checked 18 Dec 2026), so the local run ignores only this message.
-    page.on('pageerror', (err) => {
-      if (SITE === null && /^Transition was aborted because of invalid state/.test(err.message)) return;
-      problems.push(`Uncaught error: ${err.message}`);
-    });
+    // A cancelled page fade ("Transition was aborted") is handled by the site itself (THEME_SCRIPT in src/lib/theme.mjs),
+    // so it is no longer ignored here: if it shows again, that is a real error, locally and on the live site.
+    page.on('pageerror', (err) => problems.push(`Uncaught error: ${err.message}`));
     page.on('console', (msg) => {
       if (msg.type() !== 'error') return;
       const where = msg.location().url;
