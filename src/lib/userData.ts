@@ -4,18 +4,39 @@ import { isHeld, onAgeStepChange } from './ageStep';
 import { getFirebase, getFirebaseAuth, isFirebaseConfigured } from './firebase';
 import { isValidProfile } from './match';
 import { adoptGuestShortlist, clearShortlistScope } from './shortlistStore';
-import { COLLECTION_FIELDS, EMPTY_COLLECTIONS, isPreviousSiteDoc, readCollections, writeCollection, type Collections } from './collections';
+import {
+  COLLECTION_FIELDS,
+  COLLECTION_WRITES,
+  isPreviousSiteDoc,
+  mergeCollections,
+  readCollections,
+  removeCompare,
+  removeWorkflow,
+  saveCompare,
+  saveWorkflow,
+  setInList,
+  writeCollection,
+  type CollectionField,
+  type CollectionOutcome,
+  type CollectionResult,
+  type Collections,
+  type SavedCompare,
+  type SavedWorkflow,
+} from './collections';
 import type { Profile } from './types';
 
 // Where things are kept:
 // - Signed out: the plan and saved tools live only in this browser (the GUEST keys).
 // - Signed in: they live in the account (Firestore). A copy is cached in this browser under the
 //   account's id so the dashboard opens instantly; signing out removes that copy.
+// - Saved comparisons, workflow choices, stack and watched tools (D07) follow the same rules, under one
+//   guest key; their writes stay off until COLLECTION_WRITES is switched on (docs/sync.md).
 // - On sign-in, guest data made while signed out moves into the account and leaves the browser,
 //   so the next person to sign in on a shared browser never receives it.
 const GUEST_PROFILE_KEY = 'atv_guest_profile_v2';
 const GUEST_SAVED_KEY = 'atv_guest_saved_v2';
 const GUEST_PROGRESS_KEY = 'atv_guest_progress_v1';
+const GUEST_COLLECTIONS_KEY = 'atv_guest_collections_v1';
 const CACHE_PREFIX = 'atv_account_cache_v1:';
 // Before Dec 2026 the site wrote these for signed-in people too, so on a shared browser they may
 // hold another person's account data. They are never shown or copied, only removed.
@@ -24,6 +45,7 @@ const LEGACY_SAVED_KEY = 'atv_saved_tools_v1';
 const MAX_SAVED = 300;
 const MAX_PROGRESS = 400;
 const SYNC_EVENT = 'atv-user-data';
+const DROPPED_EVENT = 'atv-collections-dropped';
 
 export interface UserState {
   ready: boolean;
@@ -98,8 +120,7 @@ const readGuest = (): UserData => {
     profile: readLocal(GUEST_PROFILE_KEY, isValidProfile),
     savedTools: keep(readRaw(GUEST_SAVED_KEY), MAX_SAVED, SLUG),
     progress: keep(readRaw(GUEST_PROGRESS_KEY), MAX_PROGRESS, STEP),
-    // D07: collections are kept only with an account for now; a guest has none.
-    collections: EMPTY_COLLECTIONS,
+    collections: readCollections(readRaw(GUEST_COLLECTIONS_KEY) as Record<string, unknown> | null),
   };
 };
 
@@ -186,7 +207,7 @@ export interface UserData {
   profile: Profile | null;
   savedTools: string[];
   progress: string[];
-  /** D07: saved comparisons, workflow choices, stack and watched tools. Read and kept; not written yet. */
+  /** D07: saved comparisons, workflow choices, stack and watched tools (docs/sync.md). */
   collections: Collections;
 }
 
@@ -216,9 +237,10 @@ const readAccount = async (d: Doc) => {
   return { savedTools };
 };
 
+const hasCollections = (c: Collections) => COLLECTION_FIELDS.some((f) => c[f].length > 0);
 const hasGuestData = () => {
   const g = readGuest();
-  return Boolean(g.profile || g.savedTools.length || g.progress.length);
+  return Boolean(g.profile || g.savedTools.length || g.progress.length || hasCollections(g.collections));
 };
 
 const fromAccount = (data: Record<string, unknown> | undefined): UserData => ({
@@ -252,9 +274,23 @@ const inTurn = <T,>(job: () => Promise<T>): Promise<T> => {
   return run;
 };
 
-// A change patches only the fields it names (merge), so fields it does not name, collections included and
-// any field a newer release adds, stay as they are in the account.
-type Change = (current: UserData) => Partial<Omit<UserData, 'collections'>>;
+// A change patches only the fields it names (merge), so fields it does not name, each collection it does
+// not touch and any field a newer release adds, stay as they are in the account.
+type Patch = Partial<Omit<UserData, 'collections'>> & { collections?: Partial<Collections> };
+type Change = (current: UserData) => Patch;
+
+/** The stored fields of a patch: a collection goes as its stored list, and only the ones it names. */
+const storedPatch = (patch: Patch) => {
+  const { collections, ...rest } = patch;
+  const lists = Object.keys(collections ?? {}) as CollectionField[];
+  const full = { ...({} as Collections), ...collections } as Collections;
+  return { ...rest, ...Object.fromEntries(lists.map((f) => [f, writeCollection(f, full)])) };
+};
+const applyPatch = (current: UserData, patch: Patch): UserData => ({
+  ...current,
+  ...patch,
+  collections: { ...current.collections, ...patch.collections },
+});
 const migrated = new Set<string>();
 
 const changeAccount = async (d: Doc, change: Change) => {
@@ -266,8 +302,8 @@ const changeAccount = async (d: Doc, change: Change) => {
   const result = await d.firestore.runTransaction(d.db, async (tx) => {
     const current = fromAccount((await tx.get(d.ref)).data());
     const patch = change(current);
-    tx.set(d.ref, { ...patch, updatedAt: d.firestore.serverTimestamp() }, { merge: true });
-    return { ...current, ...patch };
+    tx.set(d.ref, { ...storedPatch(patch), updatedAt: d.firestore.serverTimestamp() }, { merge: true });
+    return applyPatch(current, patch);
   });
   if (await stillSignedIn(d.user.uid)) writeCache(d.user.uid, result);
   return result;
@@ -279,7 +315,9 @@ const changeGuest = (change: Change) => {
   if (patch.profile) writeLocal(GUEST_PROFILE_KEY, patch.profile);
   if (patch.savedTools) writeLocal(GUEST_SAVED_KEY, patch.savedTools);
   if (patch.progress) writeLocal(GUEST_PROGRESS_KEY, patch.progress);
-  return { ...current, ...patch };
+  const next = applyPatch(current, patch);
+  if (patch.collections) writeLocal(GUEST_COLLECTIONS_KEY, storedCollections(next.collections));
+  return next;
 };
 
 const update = (change: Change) =>
@@ -317,6 +355,54 @@ export const toggleSavedTool = (slug: string, want?: boolean) =>
     return { savedTools: next ? [slug, ...c.savedTools].slice(0, MAX_SAVED) : c.savedTools.filter((s) => s !== slug) };
   }).then((r) => ({ saved: r.data.savedTools.includes(slug), kept: r.signedIn || browserKeepsData(), savedTools: r.data.savedTools }));
 
+/** Collection writes are switched off (COLLECTION_WRITES): nothing was saved. */
+export class CollectionWritesOff extends Error {
+  code = 'atv/collection-writes-off';
+}
+
+/**
+ * The result of a collection change. `outcome` says what happened: `full` and `invalid` saved nothing, and
+ * nothing was dropped to make room. `kept` is false for a guest whose browser keeps nothing. A failed
+ * account save rejects instead, and the browser copy is left as it was, so a page never says "saved" for it.
+ */
+export interface CollectionSave {
+  outcome: CollectionOutcome;
+  kept: boolean;
+  signedIn: boolean;
+  collections: Collections;
+}
+
+const changeCollections = (step: (c: Collections) => CollectionResult): Promise<CollectionSave> => {
+  if (!COLLECTION_WRITES) return Promise.reject(new CollectionWritesOff());
+  // A transaction can run its change more than once; the outcome of the run that was written counts.
+  let outcome: CollectionOutcome = 'unchanged';
+  return update((current) => {
+    const r = step(current.collections);
+    outcome = r.outcome;
+    if (r.outcome !== 'saved' && r.outcome !== 'removed') return {};
+    return { collections: { [r.field]: r.collections[r.field] } as Partial<Collections> };
+  }).then((r) => ({ outcome, kept: r.signedIn || browserKeepsData(), signedIn: r.signedIn, collections: r.data.collections }));
+};
+
+/** Saves a comparison (its tools in order and up to three rows to put first) at the top of the list. */
+export const saveComparison = (item: SavedCompare) => changeCollections((c) => saveCompare(c, item));
+/** Removes the saved comparison of these tools, in this order. */
+export const removeComparison = (tools: string[]) => changeCollections((c) => removeCompare(c, tools));
+/** Saves a pipeline's chosen tools and free-only switch; the pipeline's defaults remove the entry. */
+export const saveWorkflowChoices = (w: SavedWorkflow) => changeCollections((c) => saveWorkflow(c, w));
+/** Removes a pipeline's saved choices. */
+export const removeWorkflowChoices = (pipeline: string) => changeCollections((c) => removeWorkflow(c, pipeline));
+/** Adds a tool to, or takes it out of, the visitor's stack or watched list, as `want` says. */
+export const setStackTool = (slug: string, want: boolean) => changeCollections((c) => setInList(c, 'stack', slug, want));
+export const setWatchedTool = (slug: string, want: boolean) => changeCollections((c) => setInList(c, 'watched', slug, want));
+
+/** Fires when items saved while signed out did not fit the account's lists after sign-in. */
+export const onCollectionsDropped = (cb: (dropped: number) => void) => {
+  const listener = (e: Event) => cb((e as CustomEvent<number>).detail);
+  window.addEventListener(DROPPED_EVENT, listener);
+  return () => window.removeEventListener(DROPPED_EVENT, listener);
+};
+
 /**
  * After sign-in, moves anything the visitor set up while signed out into the account, then removes
  * it from the browser. Data under the legacy keys may belong to someone else, so it is dropped.
@@ -328,12 +414,17 @@ export const syncLocalToAccount = () =>
     adoptGuestShortlist(d.user.uid);
     removeLocal(LEGACY_PROFILE_KEY, LEGACY_SAVED_KEY);
     const guest = readGuest();
-    if (guest.profile || guest.savedTools.length || guest.progress.length) {
+    let dropped = 0;
+    if (guest.profile || guest.savedTools.length || guest.progress.length || hasCollections(guest.collections)) {
       await changeAccount(d, (c) => {
-        const patch: Partial<UserData> = {};
+        const patch: Patch = {};
         if (!c.profile && guest.profile) patch.profile = guest.profile;
         if (guest.savedTools.some((slug) => !c.savedTools.includes(slug))) patch.savedTools = [...new Set([...c.savedTools, ...guest.savedTools])].slice(0, MAX_SAVED);
         if (guest.progress.some((k) => !c.progress.includes(k))) patch.progress = [...new Set([...c.progress, ...guest.progress])].slice(0, MAX_PROGRESS);
+        const joined = mergeCollections(c.collections, guest.collections);
+        dropped = joined.dropped;
+        const lists = COLLECTION_FIELDS.filter((f) => joined.merged[f].length !== c.collections[f].length);
+        if (lists.length) patch.collections = Object.fromEntries(lists.map((f) => [f, joined.merged[f]])) as Partial<Collections>;
         return patch;
       });
     } else {
@@ -341,8 +432,10 @@ export const syncLocalToAccount = () =>
       if (await stillSignedIn(d.user.uid)) writeCache(d.user.uid, result);
     }
     // Removed only once the account has them.
-    removeLocal(GUEST_PROFILE_KEY, GUEST_SAVED_KEY, GUEST_PROGRESS_KEY);
+    removeLocal(GUEST_PROFILE_KEY, GUEST_SAVED_KEY, GUEST_PROGRESS_KEY, GUEST_COLLECTIONS_KEY);
     notifyUserDataChange();
+    // What did not fit is said, never lost silently; it cannot stay in the browser for the next person.
+    if (dropped > 0) window.dispatchEvent(new CustomEvent(DROPPED_EVENT, { detail: dropped }));
   });
 
 /** Firebase deletes a sign-in only within a few minutes of signing in; older sign-ins must confirm again first. */
@@ -366,7 +459,7 @@ export const deleteMyData = () =>
       await deleteUser(d.user);
       clearAccountCache(d.user.uid);
     }
-    removeLocal(GUEST_PROFILE_KEY, GUEST_SAVED_KEY, GUEST_PROGRESS_KEY, LEGACY_PROFILE_KEY, LEGACY_SAVED_KEY);
+    removeLocal(GUEST_PROFILE_KEY, GUEST_SAVED_KEY, GUEST_PROGRESS_KEY, GUEST_COLLECTIONS_KEY, LEGACY_PROFILE_KEY, LEGACY_SAVED_KEY);
     clearShortlistScope(null);
     notifyUserDataChange();
   });

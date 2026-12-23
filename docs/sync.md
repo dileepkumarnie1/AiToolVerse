@@ -27,17 +27,22 @@ A page can stay open, or be cached, for hours after a release. So:
 
 1. **Readers ship first (D07a).** Every page reads the four new lists and keeps them in its browser copy. A save patches only the fields it changes (a transaction with `merge`), so fields it does not name stay as they are.
 2. **Old data is rewritten only when the previous site wrote it.** A document is the previous site's when it holds `favoriteToolIds`, or holds fields the rules reject and no `updatedAt`. Every write by this site sets `updatedAt`, so a document this site wrote is never rewritten on read, and a field added by a newer release survives an older page.
-3. **Writers ship second (D07b), switched off.** The code that writes the new lists stays behind a switch until the owner has published the rules and checked signed-in flows in a real browser.
+3. **Writers ship second (D07b), switched off.** `src/lib/userData.ts` has the writers (`saveComparison`, `removeComparison`, `saveWorkflowChoices`, `removeWorkflowChoices`, `setStackTool`, `setWatchedTool`), built on the pure changes in `collections.ts`. They stay behind `COLLECTION_WRITES` (false), which U08 turns on with the buttons that call them, after the owner has tried those buttons signed in on U08's preview.
+   - **Guests** keep the lists in this browser under `atv_guest_collections_v1`, in the same stored form. When storage is blocked they last only while the page is open, and the result says so (`kept: false`).
+   - **Signed in**, a change is one transaction that reads the latest document and sends only the list it touched. The browser copy is written only after the account accepts, and a failed save rejects, so a page never says "saved" for it.
+   - **Full lists** refuse a new item (`outcome: 'full'`); nothing is dropped to make room.
+   - **On sign-in**, the browser's lists are merged into the account's (`mergeCollections`): the account's come first. What doesn't fit is counted and announced (`onCollectionsDropped`), then the guest key is removed, so the next person on a shared browser never receives it.
+   - **Deleting the account** removes the document, the guest key and this browser's copy.
 4. **The rules allow the new fields before any page writes them.** The rules in this repository already list them. The rules deploy workflow runs only when its three repository variables are set (`GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_SERVICE_ACCOUNT`, `FIREBASE_PROJECT_ID`); until then the owner publishes `firestore.rules` from the Firebase console.
 
 ## Gate before writes are switched on
 
-- [ ] The owner has published the rules from `main` (Firebase console, Firestore, Rules), or the deploy workflow has run.
+- [x] The owner has published the rules from `main` (Firebase console, Firestore, Rules), or the deploy workflow has run. Done 23 Dec 2026.
 - [ ] Fresh guest, existing guest, legacy account, an existing account without the new fields, a round trip, an interrupted save, two accounts on one device, storage full and account deletion have been checked with synthetic data.
-- [ ] The owner has signed in on a real browser and saved, reloaded and deleted a comparison, a workflow and a stack.
+- [ ] The owner has signed in on a real browser and saved, reloaded and deleted a comparison, a workflow and a stack. This happens on U08's preview, which switches `COLLECTION_WRITES` on with the buttons.
 
 ## Rollback
 
-- **Code:** revert the writer PR. Readers keep the stored lists untouched, so nothing is lost.
+- **Code:** set `COLLECTION_WRITES` back to false, or revert the writer PR. Readers keep the stored lists untouched, so nothing is lost.
 - **Rules:** keep the new fields in the rules after a code rollback. Removing them would make every later save of a document that holds them fail.
 - **Data:** a visitor who wants the lists gone deletes their data from the dashboard ("Delete my data and account"), which deletes the whole document.
