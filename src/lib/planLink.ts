@@ -2,7 +2,7 @@
  * Shareable plans: a plan is just the assessment answers, so it fits in a link (/plan/?t=…&g=…).
  * Only taxonomy ids go in the link, never anything about the person. Unknown ids are dropped on read.
  */
-import taxonomy from '../data/taxonomy.json';
+import taxonomy from '../data/taxonomy.json' with { type: 'json' };
 import type { Pricing, Profile, SkillLevel } from './types';
 
 const SKILLS: SkillLevel[] = ['beginner', 'intermediate', 'advanced'];

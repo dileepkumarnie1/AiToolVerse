@@ -33,6 +33,7 @@ jobs:
       - run: npm run test:answer
       - run: npm run test:collections
       - run: npm run test:stack
+      - run: npm run test:plan
       - run: npm run test:agent-check
       - run: npx astro check
       - run: npx astro build

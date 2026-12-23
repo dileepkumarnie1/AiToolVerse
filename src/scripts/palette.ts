@@ -37,7 +37,7 @@ interface Entry {
 
 const PRICING: Record<string, string> = { free: 'Free', freemium: 'Free plan', paid: 'Paid' };
 const SHORTCUTS: Entry[] = [
-  { group: 'Go to', href: '/start/', title: 'Get my personal plan', detail: 'Answer five questions' },
+  { group: 'Go to', href: '/start/', title: 'Get my personal plan', detail: 'Answer two quick steps' },
   { group: 'Go to', href: '/tools/', title: 'All tools', detail: 'Search and filter' },
   { group: 'Go to', href: '/compare/', title: 'Compare tools', detail: 'Side by side' },
   { group: 'Go to', href: '/pipelines/', title: 'Pipelines', detail: 'Step-by-step paths' },

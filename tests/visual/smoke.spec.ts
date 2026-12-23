@@ -608,7 +608,7 @@ test('without JavaScript, pages that need it say so and hide dead buttons', asyn
   const page = await context.newPage();
   await page.goto('/start/');
   // Chromium's test mode keeps parsing <noscript> as text, so its content is checked rather than its look.
-  expect(await page.locator('main noscript').first().textContent()).toContain('These five questions need JavaScript.');
+  expect(await page.locator('main noscript').first().textContent()).toContain('These two steps need JavaScript.');
   await expect(page.locator('main .js-only').first()).toBeHidden();
   await page.goto('/tools/chatgpt/');
   await expect(page.locator('button[aria-pressed]').filter({ hasText: /^Save/ })).toBeHidden();
@@ -690,5 +690,59 @@ test('my stack: choose a plan and seats, monthly and yearly, private details sta
 
   await page.reload();
   await expect(page.locator('section[aria-labelledby="stack"] .stack-total')).toHaveText(/\$40\s+a month/);
+  expect(problems).toEqual([]);
+});
+
+// U08c: two steps to a plan, "Why this fits" on each pick, and level and budget changed on the plan itself.
+test('assessment: two steps to a plan, why each pick fits, budget changed in place', async ({ page, problems }) => {
+  // The fixture seeds a saved plan on every load: start empty, and keep the answers this test gives across pages.
+  await page.addInitScript(() => {
+    const key = 'atv_guest_profile_v2';
+    const set = Storage.prototype.setItem;
+    const mine = sessionStorage.getItem('mine');
+    if (mine) set.call(localStorage, key, mine);
+    else localStorage.removeItem(key);
+    Storage.prototype.setItem = function (k: string, v: string) {
+      set.call(this, k, v);
+      if (this === localStorage && k === key) set.call(sessionStorage, 'mine', v);
+    };
+  });
+  await openSettled(page, '/start/');
+  await expect(page.getByText('Step 1 of 2')).toBeVisible();
+  await page.getByRole('button', { name: /^Write & communicate/ }).click();
+  await page.getByRole('button', { name: 'Continue' }).click();
+  await expect(page.getByText('Step 2 of 2')).toBeVisible();
+  await page.getByRole('radio', { name: /^Free only/ }).click();
+  await page.getByRole('button', { name: /^(See my plan|Continue without account)$/ }).click();
+  await page.waitForURL('**/dashboard/');
+  const picks = page.locator('section[aria-labelledby="picks"]');
+  await expect(page.getByRole('heading', { name: 'Your top tools, and why they fit' })).toBeVisible();
+  await expect(picks.getByText(/For Write & communicate/).first()).toBeVisible();
+  await page.getByLabel('Budget').selectOption({ label: 'Paid is fine' });
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('atv_guest_profile_v2') || '{}').budget)).toBe('paid');
+  expect(problems).toEqual([]);
+});
+
+// U08c: sharing a stack shows the names first; only ticked tools go in the link, and the shared page reads only those.
+test('my stack: share shows a preview of names only, and the shared page lists them', async ({ page, problems }) => {
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem('seeded')) {
+      localStorage.setItem('atv_guest_collections_v1', JSON.stringify({ compares: [], workflows: [], stack: ['chatgpt', 'claude'], watched: [] }));
+      sessionStorage.setItem('seeded', '1');
+    }
+  });
+  await openSettled(page, '/dashboard/');
+  const panel = page.locator('section[aria-labelledby="stack"]');
+  await panel.getByRole('button', { name: 'Share my stack' }).click();
+  await expect(panel.getByText(/Never plans, prices, seats, dates/)).toBeVisible();
+  await panel.getByRole('checkbox', { name: 'Claude' }).uncheck();
+  await expect(panel.getByRole('button', { name: 'Share 1 tool' })).toBeVisible();
+  await panel.getByRole('checkbox', { name: 'ChatGPT' }).uncheck();
+  await expect(panel.getByText('Tick at least one tool to make a link.')).toBeVisible();
+
+  await openSettled(page, '/stack/?tools=chatgpt,claude,not-a-tool');
+  await expect(page.getByRole('heading', { name: 'A shared AI stack' })).toBeVisible();
+  await expect(page.getByText(/1 more was left out/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Compare them' })).toHaveAttribute('href', '/compare/custom/?tools=chatgpt,claude');
   expect(problems).toEqual([]);
 });

@@ -38,7 +38,7 @@ export default defineConfig({
   // Render pages in parallel; the social preview images (src/pages/og/) make the build CPU-bound.
   build: { concurrency: 4 },
   integrations: [react(), sitemap({
-      filter: (page) => !/\/(dashboard|suggest|plan)\//.test(page),
+      filter: (page) => !/\/(dashboard|suggest|plan|stack)\//.test(page),
       serialize: (item) => {
         const lastmod = lastmodByPath.get(new URL(item.url).pathname);
         return lastmod ? { ...item, lastmod: new Date(`${lastmod}T00:00:00Z`).toISOString() } : item;

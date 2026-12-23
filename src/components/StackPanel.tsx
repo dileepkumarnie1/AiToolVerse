@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import taxonomy from '../data/taxonomy.json';
 import ToolAvatar from './ToolAvatar';
+import ShareButton from './ShareButton';
+import { stackPath } from '../lib/stackLink';
 import { describePlan, formatPrice, pageDate } from '../lib/offer';
 import { shortName } from '../lib/labels';
 import type { StackTool } from '../lib/costs';
@@ -50,6 +52,8 @@ export default function StackPanel({ stack, index, uid, onChange }: Props) {
   const [kept, setKept] = useState(true);
   const [view, setView] = useState<'month' | 'year'>('month');
   const [cheaper, setCheaper] = useState<Record<string, CheaperOption | null> | 'loading' | null>(null);
+  // Sharing (U08c): a preview of the public tool names first; only the ticked ones go in the link.
+  const [sharing, setSharing] = useState<string[] | null>(null);
 
   useEffect(() => setDetails(readPrivate(readStackPrivate(uid), stack)), [uid, stack]);
   useEffect(() => {
@@ -183,6 +187,44 @@ export default function StackPanel({ stack, index, uid, onChange }: Props) {
           Plans, seats, what you pay and start dates stay in this browser only. They are not saved to your account or shared.
           {!kept && ' Your browser is not keeping data, so they last only while this page is open.'}
         </p>
+        {sharing === null ? (
+          <button type="button" className="btn-secondary mt-3" onClick={() => setSharing(stack.filter((s) => index.some((t) => t.slug === s)))}>
+            Share my stack
+          </button>
+        ) : (
+          <div className="mt-4 grid gap-3 border-t border-(--rule) pt-4" role="group" aria-labelledby="share-stack-title">
+            <h3 id="share-stack-title" className="text-sm font-semibold text-(--text-strong)">
+              Share my stack: check what the link shows
+            </h3>
+            <p className="text-sm muted">
+              The link lists only the tool names you tick. Never plans, prices, seats, dates or anything about your account.
+            </p>
+            <div className="share-picks">
+              {stack
+                .filter((s) => index.some((t) => t.slug === s))
+                .map((slug) => (
+                  <label key={slug}>
+                    <input
+                      type="checkbox"
+                      checked={sharing.includes(slug)}
+                      onChange={(e) => setSharing((list) => (list ? (e.target.checked ? stack.filter((s) => s === slug || list.includes(s)) : list.filter((s) => s !== slug)) : list))}
+                    />
+                    {nameOf(slug)}
+                  </label>
+                ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {sharing.length > 0 ? (
+                <ShareButton url={stackPath(sharing)} title="My AI stack on AIToolVerse" label={`Share ${sharing.length} ${sharing.length === 1 ? 'tool' : 'tools'}`} className="btn-primary" />
+              ) : (
+                <p className="text-sm muted">Tick at least one tool to make a link.</p>
+              )}
+              <button type="button" className="btn-secondary" onClick={() => setSharing(null)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       <ul className="mt-3 grid gap-3">
