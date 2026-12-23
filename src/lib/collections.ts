@@ -173,3 +173,83 @@ export function mergeCollections(account: Collections, guest: Collections): { me
     dropped,
   };
 }
+
+// ---- Changes (D07b) ----
+
+/**
+ * Account and browser writes of the collections stay off until the page that saves them ships (U08) and
+ * the owner has tried it signed in on its preview (docs/sync.md, "Gate before writes are switched on").
+ * Reading and keeping them is always on.
+ */
+export const COLLECTION_WRITES = false;
+
+/** What a change did. `full` and `invalid` change nothing: the page says so; nothing is dropped to make room. */
+export type CollectionOutcome = 'saved' | 'removed' | 'unchanged' | 'full' | 'invalid';
+export interface CollectionResult {
+  collections: Collections;
+  outcome: CollectionOutcome;
+  /** The collection the change touched, so a write sends only that field. */
+  field: CollectionField;
+}
+
+const compareKey = (tools: string[]) => tools.join(',');
+
+/**
+ * Saves a comparison at the top of the list. The same tools in the same order are one comparison: saving
+ * it again updates its rows to put first and moves it to the top.
+ */
+export function saveCompare(c: Collections, item: SavedCompare): CollectionResult {
+  const done = (collections: Collections, outcome: CollectionOutcome): CollectionResult => ({ collections, outcome, field: 'compares' });
+  const encoded = encodeCompare(item);
+  if (encoded === null) return done(c, 'invalid');
+  const clean = decodeCompare(encoded)!;
+  const key = compareKey(clean.tools);
+  const rest = c.compares.filter((x) => compareKey(x.tools) !== key);
+  if (c.compares[0] && encodeCompare(c.compares[0]) === encoded) return done(c, 'unchanged');
+  if (rest.length === c.compares.length && rest.length >= CAPS.compares) return done(c, 'full');
+  return done({ ...c, compares: [clean, ...rest] }, 'saved');
+}
+
+/** Removes the comparison of these tools, in this order. */
+export function removeCompare(c: Collections, tools: string[]): CollectionResult {
+  const key = compareKey(tools);
+  const compares = c.compares.filter((x) => compareKey(x.tools) !== key);
+  return { collections: { ...c, compares }, outcome: compares.length < c.compares.length ? 'removed' : 'unchanged', field: 'compares' };
+}
+
+/**
+ * Saves a pipeline's choices at the top of the list, replacing any earlier ones for that pipeline. Choices
+ * with no picked tool and the free-only switch off are the pipeline's defaults: saving them removes the entry.
+ */
+export function saveWorkflow(c: Collections, w: SavedWorkflow): CollectionResult {
+  const done = (collections: Collections, outcome: CollectionOutcome): CollectionResult => ({ collections, outcome, field: 'workflows' });
+  if (!isSlug(w.pipeline)) return done(c, 'invalid');
+  if (Object.keys(w.picks).length === 0 && !w.free) return removeWorkflow(c, w.pipeline);
+  const encoded = encodeWorkflow(w);
+  if (encoded === null) return done(c, 'invalid');
+  const clean = decodeWorkflow(encoded)!;
+  const rest = c.workflows.filter((x) => x.pipeline !== w.pipeline);
+  if (c.workflows[0] && encodeWorkflow(c.workflows[0]) === encoded) return done(c, 'unchanged');
+  if (rest.length === c.workflows.length && rest.length >= CAPS.workflows) return done(c, 'full');
+  return done({ ...c, workflows: [clean, ...rest] }, 'saved');
+}
+
+/** Removes a pipeline's saved choices. */
+export function removeWorkflow(c: Collections, pipeline: string): CollectionResult {
+  const workflows = c.workflows.filter((x) => x.pipeline !== pipeline);
+  return { collections: { ...c, workflows }, outcome: workflows.length < c.workflows.length ? 'removed' : 'unchanged', field: 'workflows' };
+}
+
+/**
+ * Adds a tool to the top of the stack or the watched list, or takes it out. `want` is the state the visitor
+ * asked for, so a change made meanwhile in another tab is not undone.
+ */
+export function setInList(c: Collections, field: 'stack' | 'watched', slug: string, want: boolean): CollectionResult {
+  const done = (collections: Collections, outcome: CollectionOutcome): CollectionResult => ({ collections, outcome, field });
+  if (!isSlug(slug)) return done(c, 'invalid');
+  const has = c[field].includes(slug);
+  if (has === want) return done(c, 'unchanged');
+  if (!want) return done({ ...c, [field]: c[field].filter((s) => s !== slug) }, 'removed');
+  if (c[field].length >= CAPS[field]) return done(c, 'full');
+  return done({ ...c, [field]: [slug, ...c[field]] }, 'saved');
+}

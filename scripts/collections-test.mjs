@@ -13,6 +13,12 @@ import {
   MAX_TOOLS,
   PRIORITY_KEYS,
   mergeCollections,
+  removeCompare,
+  removeWorkflow,
+  saveCompare,
+  saveWorkflow,
+  setInList,
+  EMPTY_COLLECTIONS,
   readCollections,
   writeCollection,
 } from '../src/lib/collections.ts';
@@ -106,6 +112,57 @@ test('the copied comparison limits match the comparison code', () => {
   assert.equal(MAX_TOOLS, compare.MAX_TOOLS);
   assert.equal(MAX_PRIORITIES, compareUrl.MAX_PRIORITIES);
   assert.deepEqual(PRIORITY_KEYS, compareUrl.PRIORITY_KEYS);
+});
+
+test('saving a comparison: top of the list, one per tool order, never past the cap', () => {
+  let r = saveCompare(EMPTY_COLLECTIONS, { tools: ['claude', 'chatgpt'], care: [] });
+  assert.equal(r.outcome, 'saved');
+  assert.equal(r.field, 'compares');
+  r = saveCompare(r.collections, { tools: ['a', 'b'], care: [] });
+  r = saveCompare(r.collections, { tools: ['claude', 'chatgpt'], care: ['cost'] });
+  assert.equal(r.outcome, 'saved', 'new rows to put first update it');
+  assert.deepEqual(r.collections.compares.map((c) => c.tools.join(',')), ['claude,chatgpt', 'a,b'], 'moved to the top, not doubled');
+  assert.equal(saveCompare(r.collections, { tools: ['claude', 'chatgpt'], care: ['cost'] }).outcome, 'unchanged');
+  assert.equal(saveCompare(r.collections, { tools: ['chatgpt', 'claude'], care: [] }).collections.compares.length, 3, 'another order is another comparison');
+  assert.equal(saveCompare(r.collections, { tools: ['solo'], care: [] }).outcome, 'invalid');
+  const full = { ...EMPTY_COLLECTIONS, compares: Array.from({ length: 20 }, (_, i) => ({ tools: [`t${i}`, 'x'], care: [] })) };
+  const f = saveCompare(full, { tools: ['new', 'x'], care: [] });
+  assert.equal(f.outcome, 'full');
+  assert.equal(f.collections, full, 'nothing is dropped to make room');
+  assert.equal(saveCompare(full, { tools: ['t5', 'x'], care: ['api'] }).outcome, 'saved', 'updating one is fine when full');
+  assert.equal(removeCompare(r.collections, ['a', 'b']).outcome, 'removed');
+  assert.equal(removeCompare(r.collections, ['b', 'a']).outcome, 'unchanged');
+});
+
+test('saving workflow choices: one per pipeline, defaults remove it, never past the cap', () => {
+  let r = saveWorkflow(EMPTY_COLLECTIONS, { pipeline: 'make-a-video', picks: { script: 'claude' }, free: false });
+  assert.equal(r.outcome, 'saved');
+  r = saveWorkflow(r.collections, { pipeline: 'make-a-video', picks: { script: 'chatgpt' }, free: true });
+  assert.equal(r.collections.workflows.length, 1);
+  assert.deepEqual(r.collections.workflows[0], { pipeline: 'make-a-video', picks: { script: 'chatgpt' }, free: true });
+  assert.equal(saveWorkflow(r.collections, { pipeline: 'make-a-video', picks: { script: 'chatgpt' }, free: true }).outcome, 'unchanged');
+  const back = saveWorkflow(r.collections, { pipeline: 'make-a-video', picks: {}, free: false });
+  assert.equal(back.outcome, 'removed', 'back to the defaults');
+  assert.equal(back.collections.workflows.length, 0);
+  assert.equal(saveWorkflow(r.collections, { pipeline: 'Bad Slug', picks: { a: 'b' }, free: false }).outcome, 'invalid');
+  const full = { ...EMPTY_COLLECTIONS, workflows: Array.from({ length: 30 }, (_, i) => ({ pipeline: `p${i}`, picks: { a: 'b' }, free: false })) };
+  assert.equal(saveWorkflow(full, { pipeline: 'new', picks: { a: 'b' }, free: false }).outcome, 'full');
+  assert.equal(saveWorkflow(full, { pipeline: 'p3', picks: { a: 'c' }, free: false }).outcome, 'saved');
+  assert.equal(removeWorkflow(full, 'p3').collections.workflows.length, 29);
+});
+
+test('stack and watched: add to the top, remove, and refuse past the cap', () => {
+  let r = setInList(EMPTY_COLLECTIONS, 'stack', 'claude', true);
+  assert.equal(r.outcome, 'saved');
+  assert.equal(r.field, 'stack');
+  r = setInList(r.collections, 'stack', 'chatgpt', true);
+  assert.deepEqual(r.collections.stack, ['chatgpt', 'claude']);
+  assert.equal(setInList(r.collections, 'stack', 'claude', true).outcome, 'unchanged', 'asked state already holds');
+  assert.deepEqual(setInList(r.collections, 'stack', 'claude', false).collections.stack, ['chatgpt']);
+  assert.equal(setInList(r.collections, 'watched', 'Not OK', true).outcome, 'invalid');
+  const full = { ...EMPTY_COLLECTIONS, watched: Array.from({ length: 100 }, (_, i) => `t${i}`) };
+  assert.equal(setInList(full, 'watched', 'new', true).outcome, 'full');
+  assert.equal(setInList(full, 'watched', 't1', false).outcome, 'removed');
 });
 
 // The rules check the same shapes; a change to one must change the other.
