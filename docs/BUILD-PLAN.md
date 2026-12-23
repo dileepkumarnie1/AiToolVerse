@@ -84,8 +84,8 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D16 | Verified free-plan lists | D02 | shipped | Data for "free" and "best free" lists per category, only from current verified offers |
 | U16 | Free and best-free list pages | U02, D16 | shipped | Answer on top, table, check dates; reuse `/best/` before new routes |
 | U17 | Answer-first pass and unique titles | U02 | shipped | 40–60 word answer, table, "last checked" date and year on best, compare and alternatives pages; unique titles on tool pages; "AI tools list" title on `/tools/` |
-| H07 | Read-only connector and directory listings | - | pending | Owner: separate Worker on the free plan, and whether to accept Claude and ChatGPT directory terms |
-| D17 | Read-only MCP connector | H07, D12 | pending | Search tools, one tool, pipelines; reuses `/data/*`; own Worker with caching |
+| H07 | Read-only connector and directory listings | - | decided | Owner decision 2026-12-23: Worker `aitoolverse-mcp` on custom domain `mcp.aitoolverse.ai` (free plan, separate from the site Worker); prepare listings for the Claude Connectors Directory and the ChatGPT app directory after the security review; support contact = the one in `/.well-known/security.txt`. The owner accepts each directory's terms |
+| D17 | Read-only MCP connector | H07, D12 | ready | Search tools, one tool, pipelines; reuses `/data/*`; own Worker with caching |
 | D18 | Rising categories in discovery | - | shipped | `docs/discovery-agent.md` step 3 scouts about half from the rising categories (coding tools, AI agents, video tools) and the rest from the thinnest; ties go to rising ones. Same exclusions, review gate and 8-tool cap; never padded |
 | D19 | Privacy and safety facts coverage | D01 | shipped | Check `trainsOnUserData`, `accountRequired`, `commercialUse` from official sources for headline tools; U05 shows them Batch 1 (21 Dec 2026): 14 facts for 12 headline tools from official terms and privacy pages; the rest in `docs/manual-check-list.md`. Tool pages show a "Privacy and use" panel (`src/lib/privacyView.ts`) only for checked facts. |
 | D20 | Audience, India and prompt data | D16 | shipped | About ten hand-edited audience lists, rupee prices only where vendors list INR, prompts tied to tools and pipelines Built 21 Dec 2026: 10 audiences (`src/data/audiences.json`), India notes (`india.json`) and 22 prompts (`prompts.json`), schemas in `scripts/lib/catalog.mjs`, links checked by `npm run validate`, loaders in `catalog.ts`, `rupeePlans` in `src/lib/audiences.ts`. Rupee plans read from Adobe India pages for Firefly, Express and Photoshop. |
@@ -522,6 +522,13 @@ On best, compare and alternatives pages: a short answer at the top (40–60 word
 ### H07 — Read-only connector and directory listings (owner)
 
 Decide: a separate Cloudflare Worker (so the main Worker's free daily limit is not touched), its name, and whether to accept the Claude Connectors Directory and ChatGPT app directory terms. Directories ask for a docs page, a privacy policy, a support contact and an icon.
+
+**Decided 2026-12-23 (owner):**
+- **Worker:** `aitoolverse-mcp`, its own Worker on the free plan, so the site Worker's daily limit is never touched.
+- **Address:** `https://mcp.aitoolverse.ai/`, a custom domain the owner adds once in Cloudflare (Workers, aitoolverse-mcp, Settings, Domains).
+- **Directories:** prepare listings for the **Claude Connectors Directory** and the **ChatGPT app directory**, only after D17's security review passes. The owner reads and accepts each directory's terms and submits the listing.
+- **Support contact:** the contact already published in `/.well-known/security.txt`, shown on the connector's docs page and in both listings.
+- **Listing kit** (built with D17): a docs page on the site, the privacy page updated for the connector, the site icon, and a short description of the three read-only tools.
 
 ### D17 — Read-only MCP connector
 
