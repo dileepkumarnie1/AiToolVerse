@@ -8,7 +8,7 @@
     {"label":"AI website builders","tools":["wix","webflow","framer-ai"]},
     {"label":"AI image generators","tools":["midjourney","dall-e-3","ideogram","adobe-firefly","leonardo-ai","stable-diffusion","flux","freepik","recraft","nightcafe","reve"]},
     {"label":"AI video generators","tools":["runway","pika","kling-ai","luma-dream-machine","google-veo","google-flow","hailuo-ai","higgsfield","pixverse","dreamina","invideo","wan","vidu"]},
-    {"label":"AI avatar video tools","tools":["synthesia","heygen","d-id","colossyan","tavus","captions","argil","arcads"]},
+    {"label":"AI avatar video tools","tools":["synthesia","heygen","d-id","colossyan","tavus","captions","argil","arcads","spokesx"]},
     {"label":"AI voice generators","tools":["elevenlabs","murf-ai","wellsaid-labs","resemble-ai","speechify","naturalreader","cartesia","hume-ai"]},
     {"label":"AI music generators","tools":["suno-ai","udio","aiva","soundraw","boomy","mubert","mureka","beatoven-ai"]},
     {"label":"AI meeting assistants","tools":["otter-ai","fireflies-ai","fathom","granola","tl-dv","read-ai","zoom-ai-companion","krisp","avoma","circleback","jamie","bluedot"]},
