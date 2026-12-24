@@ -24,6 +24,26 @@
   Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
   Cache-Control: public, max-age=3600
 
+# Markdown copies of pages, for agents. Each names its HTML page as canonical, so search engines
+# fold the copy into the page instead of judging the two as duplicates. Keep one rule per kind of
+# .md page (scripts/agent-check-test.mjs checks every src/pages/**/*.md.ts route has one).
+/index.md
+  Link: <https://aitoolverse.ai/>; rel="canonical"
+
+/tools/:slug.md
+  Link: <https://aitoolverse.ai/tools/:slug/>; rel="canonical"
+
+/pipelines/:slug.md
+  Link: <https://aitoolverse.ai/pipelines/:slug/>; rel="canonical"
+
+/toolbox/:slug.md
+  Link: <https://aitoolverse.ai/toolbox/:slug/>; rel="canonical"
+
+# /toolbox/index.md also matches the rule above, so it drops the Link header it built and sets the whole one.
+/toolbox/index.md
+  ! Link
+  Link: </llms.txt>; rel="describedby"; type="text/plain", </.well-known/api-catalog>; rel="api-catalog", <https://aitoolverse.ai/toolbox/>; rel="canonical"
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
