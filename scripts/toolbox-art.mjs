@@ -53,6 +53,13 @@ const ART = {
   'json-validator': 'seal-check',
   'json-diff': 'arrows-left-right',
   'yaml-to-json': 'brackets-square',
+  'password-generator': 'password',
+  'color-converter': 'palette',
+  'image-color-picker': 'eyedropper',
+  'qr-code-scanner': 'scan',
+  'lorem-ipsum-generator': 'paragraph',
+  'random-number-generator': 'dice-five',
+  'slug-generator': 'link',
 };
 
 const out = {};
