@@ -3,7 +3,7 @@
 // TypeScript directly). `npm run test:agent-check` runs the offline tests; add `-- --live <site> ...` to also
 // scan real sites with the honest user agent and print a summary.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { docsHostOf, hostingFrom, htmlFacts, isAllowed, normalizeTarget, PAGE_CAP, parseRobots, ruleMatches } from '../worker/analyze.ts';
 import { API_ERRORS, problemType } from '../worker/errors.ts';
 import worker from '../worker/index.ts';
@@ -451,6 +451,25 @@ await test('the site headers match the "/*" block of public/_headers', () => {
   const block = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8').split(/\n(?=\S)/)[0];
   const fromFile = Object.fromEntries(block.split('\n').slice(1).filter((l) => l.trim()).map((l) => l.trim().split(/:\s(.*)/s).slice(0, 2)).map(([k, v]) => [k.toLowerCase(), v]));
   assert.deepEqual(fromFile, SITE_HEADERS);
+});
+await test('every Markdown page route has a canonical rule in public/_headers', () => {
+  const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+  const pagesDir = new URL('../src/pages/', import.meta.url);
+  const routes = readdirSync(pagesDir, { recursive: true })
+    .map((f) => String(f).replaceAll('\\', '/'))
+    .filter((f) => f.endsWith('.md.ts'))
+    .map((f) => '/' + f.slice(0, -'.md.ts'.length).replace(/\[(\w+)\]/g, ':$1') + '.md');
+  assert.ok(routes.length >= 4, 'found the Markdown routes');
+  const blocks = new Map(headers.split(/\n(?=\S)/).map((b) => [b.split('\n')[0].trim(), b]));
+  for (const route of routes) {
+    const html = route === '/index.md' ? '/' : route.replace(/\/index\.md$/, '/').replace(/\.md$/, '/');
+    const block = blocks.get(route) ?? '';
+    assert.ok(block.includes(`<https://aitoolverse.ai${html}>; rel="canonical"`), `public/_headers needs a ${route} rule naming ${html} as canonical`);
+    // An index copy beside a :slug rule matches both, so it must drop the inherited Link header or carry two canonicals.
+    if (route.endsWith('/index.md') && routes.includes(route.replace(/index\.md$/, ':slug.md'))) {
+      assert.match(block, /^\s+! Link$/m, `${route} must detach the Link header of ${route.replace(/index\.md$/, ':slug.md')}`);
+    }
+  }
 });
 await test('/ for Markdown: the Markdown file, text/markdown; charset=utf-8, Vary: Accept, site headers', async () => {
   const res = await page('/', 'text/markdown');
