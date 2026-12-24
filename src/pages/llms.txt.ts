@@ -62,6 +62,8 @@ Search (\`/tools/?q=\`) and the personal assessment (\`/start/\`) run in the bro
 
 Pages register three read-only WebMCP tools where the browser supports it: \`search_ai_tools\` (query, optional pricing), \`get_ai_tool\` (slug) and \`find_ai_pipelines\` (goal). They read the JSON files above and change nothing. An API catalog (RFC 9727) is at [/.well-known/api-catalog](${SITE}/.well-known/api-catalog).
 
+The same three tools are available to any MCP client as a read-only remote connector at \`https://mcp.aitoolverse.ai/mcp\` (Streamable HTTP, no sign-in): [connector docs](${SITE}/connector/).
+
 ## API
 
 - [OpenAPI description](${SITE}/openapi.json): the agent-ready checker and the JSON files above, OpenAPI 3.1

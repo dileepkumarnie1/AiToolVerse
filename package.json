@@ -26,6 +26,7 @@
     "test:collections": "node scripts/collections-test.mjs",
     "test:stack": "node scripts/stack-test.mjs",
     "test:plan": "node scripts/plan-test.mjs",
+    "test:mcp": "node scripts/mcp-test.mjs",
     "review": "node scripts/release-review.mjs",
     "changes": "node scripts/fact-changes.mjs",
     "migrate": "node scripts/migrate-catalog.mjs",

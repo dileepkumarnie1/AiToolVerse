@@ -1,0 +1,48 @@
+---
+// Docs for the read-only MCP connector (D17, owner decision H07). The support contact is the one published in
+// /.well-known/security.txt, read at build time so it lives in one place.
+import { readFileSync } from 'node:fs';
+import Base from '../../layouts/Base.astro';
+import { AGENT_TOOLS } from '../../lib/agentTools';
+import { tools, pipelines } from '../../lib/catalog';
+
+const ENDPOINT = 'https://mcp.aitoolverse.ai/mcp';
+const securityTxt = readFileSync(new URL('../../../public/.well-known/security.txt', import.meta.url), 'utf8');
+const contact = securityTxt.match(/^Contact:\s*mailto:(\S+)$/m)?.[1];
+const link = 'text-brand-700 underline dark:text-brand-300';
+---
+
+<Base title="AIToolVerse connector for AI assistants (MCP)" description="Add the read-only AIToolVerse connector to Claude, ChatGPT or any MCP client to search AI tools, read checked prices and facts, and find step-by-step pipelines.">
+  <article class="container-page max-w-3xl space-y-5 pt-14 leading-relaxed text-ink-700 dark:text-ink-200 [&_h2]:mt-10 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-ink-950 dark:[&_h2]:text-white">
+    <h1 class="heading-lg">Connector for AI assistants</h1>
+    <p>Add AIToolVerse to Claude, ChatGPT or any assistant that supports the Model Context Protocol (MCP). Your assistant can then search {tools.length.toLocaleString('en')} AI tools, read their checked prices and facts with sources and dates, and find {pipelines.length} step-by-step pipelines. It only reads the public catalog. It cannot change anything.</p>
+
+    <h2 id="address">Address</h2>
+    <p><code class="rounded bg-ink-100 px-1.5 py-0.5 break-all dark:bg-ink-800">{ENDPOINT}</code></p>
+    <p>No sign-in and no key. It uses Streamable HTTP and answers each request on its own, with no session.</p>
+
+    <h2 id="add">How to add it</h2>
+    <ul class="list-disc space-y-2 pl-5">
+      <li><strong>Claude:</strong> open Settings, then Connectors, choose "Add custom connector" and paste the address.</li>
+      <li><strong>ChatGPT:</strong> in Settings, open Apps and Connectors (developer mode where your plan asks for it), add a connector and paste the address.</li>
+      <li><strong>Other MCP clients:</strong> add a remote server with the address above.</li>
+    </ul>
+
+    <h2 id="tools">What it can do</h2>
+    <ul class="list-disc space-y-2 pl-5">
+      {AGENT_TOOLS.map((t) => (
+        <li><code>{t.name}</code>: {t.description}</li>
+      ))}
+    </ul>
+    <p>Every tool is read-only. A missing price or fact means we have not checked it, never "no". See <a class={link} href="/about/#checks">how prices and facts are checked</a>.</p>
+
+    <h2 id="privacy">Privacy and limits</h2>
+    <p>The connector does not store your questions or keep any logs of them. It sets no cookies and needs no account. Each visitor can make about 60 requests a minute; the limit uses your IP address, which is not kept. More in the <a class={link} href="/privacy/#connector">privacy notice</a>.</p>
+
+    <h2 id="support">Support</h2>
+    <p>
+      Something wrong or not working? {contact ? <>Write to <a class={link} href={`mailto:${contact}`}>{contact}</a>, or </> : null}
+      <a class={link} href="/suggest/">send a correction</a>.
+    </p>
+  </article>
+</Base>
