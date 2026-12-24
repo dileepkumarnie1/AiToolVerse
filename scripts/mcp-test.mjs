@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { AGENT_TOOLS, MAX_RESULTS, SLUG } from '../src/lib/agentTools.ts';
-import { connector as worker, INSTRUCTIONS, MAX_BODY, PROTOCOL_VERSIONS, toolList } from '../mcp/server.ts';
+import { connector as worker, ICONS, INSTRUCTIONS, MAX_BODY, PROTOCOL_VERSIONS, readCapped, toolList } from '../mcp/server.ts';
 import entry from '../mcp/worker.ts';
 
 let passed = 0;
@@ -61,6 +61,10 @@ await test('initialize agrees a protocol version and names the server', async ()
   assert.deepEqual(r.result.capabilities, { tools: { listChanged: false } });
   assert.equal(r.result.serverInfo.name, 'aitoolverse');
   assert.equal(r.result.instructions, INSTRUCTIONS);
+  assert.equal(r.result.serverInfo.websiteUrl, 'https://aitoolverse.ai/');
+  assert.deepEqual(r.result.serverInfo.icons, ICONS);
+  for (const icon of ICONS) assert.ok(existsSync(new URL(`../public/${new URL(icon.src).pathname.slice(1)}`, import.meta.url)), `${icon.src} is in public/`);
+  assert.match(INSTRUCTIONS, /how to use it/);
   const unknown = await rpc('initialize', { protocolVersion: '1999-01-01' });
   assert.equal(unknown.result.protocolVersion, PROTOCOL_VERSIONS[0]);
 });
@@ -145,12 +149,25 @@ await test('JSON-RPC errors: parse, batch, method, tool, bad id', async () => {
   assert.deepEqual((await rpc('ping')).result, {});
 });
 
+await test('readCapped keeps small bodies and refuses big ones', async () => {
+  const s = (text) => new Response(text).body;
+  assert.equal(await readCapped(s('héllo'), 64), 'héllo');
+  assert.equal(await readCapped(s('x'.repeat(65)), 64), undefined);
+  assert.equal(await readCapped(null, 64), '');
+});
+
 await test('HTTP rules: POST only, body cap, origin check, CORS, rate limit', async () => {
   const get = await worker.fetch(new Request('https://mcp.test/mcp'), env);
   assert.equal(get.status, 405);
   assert.match(get.headers.get('allow'), /POST/);
   const big = await post({ jsonrpc: '2.0', id: 1, method: 'ping', params: { pad: 'x'.repeat(MAX_BODY) } });
   assert.equal(big.status, 413);
+  // A body with no Content-Length (streamed) is still stopped at the cap, without being read whole.
+  let pulled = 0;
+  const endless = new ReadableStream({ pull(c) { pulled += 1; c.enqueue(new Uint8Array(16 * 1024)); } });
+  const streamed = await worker.fetch(new Request('https://mcp.test/mcp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: endless, duplex: 'half' }), env);
+  assert.equal(streamed.status, 413);
+  assert.ok(pulled <= MAX_BODY / (16 * 1024) + 2, `read ${pulled} chunks`);
   assert.equal((await post({ jsonrpc: '2.0', id: 1, method: 'ping' }, { origin: 'http://192.168.0.1' })).status, 403);
   assert.equal((await post({ jsonrpc: '2.0', id: 1, method: 'ping' }, { origin: 'null' })).status, 403);
   assert.equal((await post({ jsonrpc: '2.0', id: 1, method: 'ping' }, { origin: 'https://claude.ai' })).status, 200);

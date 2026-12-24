@@ -24,8 +24,20 @@ const link = 'text-brand-700 underline dark:text-brand-300';
     <h2 id="add">How to add it</h2>
     <ul class="list-disc space-y-2 pl-5">
       <li><strong>Claude:</strong> open Settings, then Connectors, choose "Add custom connector" and paste the address.</li>
-      <li><strong>ChatGPT:</strong> in Settings, open Apps and Connectors (developer mode where your plan asks for it), add a connector and paste the address.</li>
+      <li>
+        <strong>ChatGPT:</strong> open Plugins, choose Add, then "Add custom MCP server" (some plans call it Apps and Connectors, in developer mode). Paste the address as the Server URL and set <strong>Authentication to "No authentication"</strong>: the connector has no sign-in, so "OAuth" fails with "Couldn't discover OAuth settings". Tick "I understand", create it, then press Connect.
+        For the icon, choose <a class={link} href="/connector-icon.png" download>this logo</a> (PNG, 7 KB).
+      </li>
       <li><strong>Other MCP clients:</strong> add a remote server with the address above.</li>
+    </ul>
+
+    <h2 id="ask">What to ask</h2>
+    <p>Once it is connected, ask your assistant in plain words. For example:</p>
+    <ul class="list-disc space-y-2 pl-5">
+      <li>"Find a free AI tool for podcast editing."</li>
+      <li>"What does ChatGPT cost, and when was that checked?"</li>
+      <li>"Give me a step-by-step pipeline to launch a podcast."</li>
+      <li>"What is the AIToolVerse connector and how do I use it?"</li>
     </ul>
 
     <h2 id="tools">What it can do</h2>

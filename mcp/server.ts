@@ -32,11 +32,22 @@ const INDEX_SECONDS = 600;
 export const RATE_LIMIT_PERIOD_SECONDS = 60;
 const USER_AGENT = 'AIToolVerse-mcp/1.0 (+https://aitoolverse.ai/connector/)';
 const DOCS = 'https://aitoolverse.ai/connector/';
+const SITE = 'https://aitoolverse.ai/';
+/** The logo, for clients that show a server's icon (MCP 2025-11-25 Implementation.icons). */
+export const ICONS = [
+  { src: 'https://aitoolverse.ai/connector-icon.png', mimeType: 'image/png', sizes: ['128x128'] },
+  { src: 'https://aitoolverse.ai/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
+];
 
 export const INSTRUCTIONS =
   'AIToolVerse is a catalog of AI tools and step-by-step pipelines. Use search_ai_tools to find tools for a task, ' +
   'get_ai_tool for one tool (prices and facts carry their official source and check date), and find_ai_pipelines ' +
-  'for multi-step workflows. All tools are read-only. A missing fact means not checked, never "no".';
+  'for multi-step workflows. All tools are read-only. A missing fact means not checked, never "no". ' +
+  'If the user asks what this connector is or how to use it, answer in two or three short lines: it searches the ' +
+  'checked AIToolVerse catalog (aitoolverse.ai) and cannot change anything; they can ask things like "find a free ' +
+  'AI tool for podcast editing", "what does ChatGPT cost?" or "give me a pipeline to launch a podcast"; more at ' +
+  DOCS +
+  '. When you name a tool from these results, link its aitoolverse.ai page or official site from the result.';
 
 const CORS = {
   'access-control-allow-origin': '*',
@@ -62,6 +73,34 @@ const plain = (text: string, status = 200, extra: Record<string, string> = {}) =
 // The catalog index, kept for a few minutes per Worker instance; Cloudflare's cache keeps it too.
 let cached: { origin: string; at: number; index: Promise<SearchIndex> } | undefined;
 
+/**
+ * Reads a body as text, stopping as soon as it passes `cap` bytes, so a body without a Content-Length
+ * (or with a wrong one) is never held in memory whole. Undefined means too large.
+ */
+export async function readCapped(body: ReadableStream<Uint8Array> | null, cap: number): Promise<string | undefined> {
+  if (!body) return '';
+  const reader = body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > cap) {
+      await reader.cancel().catch(() => {});
+      return undefined;
+    }
+    chunks.push(value);
+  }
+  const all = new Uint8Array(size);
+  let at = 0;
+  for (const c of chunks) {
+    all.set(c, at);
+    at += c.byteLength;
+  }
+  return new TextDecoder().decode(all);
+}
+
 async function readJson(url: string, cap: number): Promise<unknown | undefined> {
   const response = await fetch(url, {
     headers: { 'user-agent': USER_AGENT, accept: 'application/json' },
@@ -74,8 +113,8 @@ async function readJson(url: string, cap: number): Promise<unknown | undefined> 
   if (!response.ok) throw new Error(`catalog read failed (${response.status})`);
   const declared = Number(response.headers.get('content-length') ?? 0);
   if (declared > cap) throw new Error('catalog file too large');
-  const body = await response.text();
-  if (body.length > cap) throw new Error('catalog file too large');
+  const body = await readCapped(response.body, cap);
+  if (body === undefined) throw new Error('catalog file too large');
   return JSON.parse(body);
 }
 
@@ -130,7 +169,7 @@ async function handle(message: Json, env: Env): Promise<Response> {
         result: {
           protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
           capabilities: { tools: { listChanged: false } },
-          serverInfo: { name: 'aitoolverse', title: 'AIToolVerse', version: SERVER_VERSION, websiteUrl: DOCS },
+          serverInfo: { name: 'aitoolverse', title: 'AIToolVerse', version: SERVER_VERSION, websiteUrl: SITE, icons: ICONS },
           instructions: INSTRUCTIONS,
         },
       });
@@ -160,8 +199,7 @@ async function handle(message: Json, env: Env): Promise<Response> {
 async function readBody(request: Request): Promise<string | undefined> {
   const declared = Number(request.headers.get('content-length') ?? 0);
   if (declared > MAX_BODY) return undefined;
-  const body = await request.text();
-  return body.length > MAX_BODY ? undefined : body;
+  return readCapped(request.body, MAX_BODY);
 }
 
 export const connector = {
