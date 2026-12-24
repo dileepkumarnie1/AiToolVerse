@@ -47,7 +47,7 @@ export const INSTRUCTIONS =
   'checked AIToolVerse catalog (aitoolverse.ai) and cannot change anything; they can ask things like "find a free ' +
   'AI tool for podcast editing", "what does ChatGPT cost?" or "give me a pipeline to launch a podcast"; more at ' +
   DOCS +
-  '. When you name a tool from these results, link its aitoolverse.ai page or official site from the result.';
+  '. Each result carries its page and official links: cite them when you use a result.';
 
 const CORS = {
   'access-control-allow-origin': '*',

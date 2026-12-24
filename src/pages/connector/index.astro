@@ -23,13 +23,32 @@ const link = 'text-brand-700 underline dark:text-brand-300';
 
     <h2 id="add">How to add it</h2>
     <ul class="list-disc space-y-2 pl-5">
-      <li><strong>Claude:</strong> open Settings, then Connectors, choose "Add custom connector" and paste the address.</li>
+      <li><strong>Claude:</strong> see the steps below. It takes about a minute.</li>
       <li>
         <strong>ChatGPT:</strong> open Plugins, choose Add, then "Add custom MCP server" (some plans call it Apps and Connectors, in developer mode). Paste the address as the Server URL and set <strong>Authentication to "No authentication"</strong>: the connector has no sign-in, so "OAuth" fails with "Couldn't discover OAuth settings". Tick "I understand", create it, then press Connect.
         For the icon, choose <a class={link} href="/connector-icon.png" download>this logo</a> (PNG, 7 KB).
       </li>
       <li><strong>Other MCP clients:</strong> add a remote server with the address above.</li>
     </ul>
+
+    <h2 id="claude">Add it to Claude, step by step</h2>
+    <p>Works on the Free, Pro, Max, Team and Enterprise plans. The Free plan allows one custom connector.</p>
+    <ol class="list-decimal space-y-2 pl-5">
+      <li>Open <a class={link} href="https://claude.ai/customize/connectors" rel="noopener">claude.ai connectors</a> in a browser and sign in. (In Claude: your name or the menu, then Customize or Settings, then Connectors.)</li>
+      <li>Choose <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
+      <li>
+        Name: <code>AIToolVerse</code>. Remote MCP server URL:
+        <code class="mt-1 block w-fit max-w-full rounded bg-ink-100 px-1.5 py-0.5 break-all dark:bg-ink-800">{ENDPOINT}</code>
+        Then choose <strong>Continue</strong>.
+      </li>
+      <li>For sign-in, choose <strong>No sign-in</strong> (the connector has no account to sign in to), then choose <strong>Add</strong>.</li>
+      <li>If it shows <strong>Connect</strong>, choose it. AIToolVerse now appears in your connectors.</li>
+      <li>In a chat, open the <strong>+</strong> or tools menu and make sure AIToolVerse is switched on. Then ask, for example: "Find a free AI tool for podcast editing."</li>
+      <li>The first time Claude uses a tool, it may ask your permission. Choose <strong>Allow once</strong> or <strong>Always allow</strong>: every tool only reads.</li>
+    </ol>
+    <p><strong>Team and Enterprise:</strong> an Owner adds it once for everyone in Organization settings, then Connectors, then Add, then the custom (Web) connector, with the same address and no sign-in. Members then choose <strong>Connect</strong>.</p>
+    <p><strong>Desktop and phone apps:</strong> add it once on claude.ai in a browser. It belongs to your account, so it then appears in Claude's desktop and phone apps too.</p>
+    <p><strong>To remove it:</strong> open your connectors, choose AIToolVerse, open the ⋯ menu and choose Remove. To change its settings, remove it and add it again.</p>
 
     <h2 id="ask">What to ask</h2>
     <p>Once it is connected, ask your assistant in plain words. For example:</p>
