@@ -158,24 +158,55 @@
     grid-area: connect;
     justify-self: start;
     align-self: start;
-    margin: 0.85rem 0 0;
+    width: 14.5rem;
+    max-width: none;
+    margin: 0.6rem 0 0;
+  }
+  .hero-find > .hero-tiles {
+    width: 14.5rem;
+  }
+  .hero-connect-go {
+    display: none;
   }
 }
-/* A quiet text link to the MCP connector, under the hero tiles. */
+/* The MCP connector: a slim key in the tiles' style, with an accent tint so it reads as new. */
 .hero-connect {
-  display: block;
-  width: fit-content;
-  margin: 0.9rem auto 0;
-  padding: 0.35rem 0.25rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--accent-ink);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
-  text-underline-offset: 3px;
+  width: 100%;
+  max-width: 21.75rem;
+  margin: 0.75rem auto 0;
+  text-align: left;
 }
-.hero-connect:hover {
-  text-decoration-color: currentColor;
+.hero-tile.hero-connect {
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--rule));
+  background: linear-gradient(120deg, color-mix(in oklab, var(--accent) 16%, var(--paper-2)), var(--paper-2) 70%);
+}
+.hero-connect .hero-tile-text {
+  flex: 1;
+}
+.hero-tile.hero-connect .hero-tile-line {
+  display: block;
+  font-size: 0.75rem;
+}
+.hero-connect .hero-tile-name {
+  white-space: nowrap;
+}
+.hero-connect-tag {
+  display: inline-block;
+  margin-right: 0.3rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--btn-ink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  vertical-align: 0.08em;
+}
+.hero-connect-go {
+  flex-shrink: 0;
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 .hero-tile {
   display: flex;
