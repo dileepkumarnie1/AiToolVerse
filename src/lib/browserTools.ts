@@ -40,6 +40,9 @@ const ALSO: Record<string, string[]> = {
   reduce: ['compress'],
   count: ['count', 'estimate'],
   counter: ['count', 'estimate'],
+  colour: ['color'],
+  checker: ['check'],
+  reader: ['read', 'scan'],
 };
 
 /** A query word matches a text word when it starts it ("comp" matches "compress"), or equals it once a plural s is dropped. */

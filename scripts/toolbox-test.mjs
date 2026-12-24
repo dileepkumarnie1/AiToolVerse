@@ -44,6 +44,31 @@ import { base64ToBytes, decodeBase64, decodeJwt, decodeUrl, encodeBase64, encode
 import { diffAsText, textDiff } from '../src/lib/toolbox/textDiff.ts';
 import { matchBrowserTools } from '../src/lib/browserTools.ts';
 import { decodeEntities, markdownToHtml, safeHref } from '../src/lib/toolbox/markdown.ts';
+import {
+  AMBIGUOUS,
+  contrast,
+  listItems,
+  makeLorem,
+  makePassword,
+  makePasswords,
+  paletteOf,
+  parseColor,
+  passwordStrength,
+  PASSWORD_SETS,
+  pickFromList,
+  pixelAt,
+  randomBelow,
+  randomIntegers,
+  readableOn,
+  readQrPayload,
+  rgbToHsl,
+  shuffle,
+  slugify,
+  slugifyLines,
+  toHex,
+  toHslString,
+  toRgbString,
+} from '../src/lib/toolbox/utility.ts';
 
 // --- Network guard: every browser way to send data out counts as a failure. ---
 let outbound = 0;
@@ -1057,6 +1082,181 @@ test('clean AI text can strip Markdown marks', () => {
   assert.equal(cleanAiText(md, { markdown: true }).text, 'Plan\n\nBold and italic and this and code.\nquoted\n- done\nSee the docs.\n\nsnake_case_name stays');
 });
 
+
+// --- D22 batch 7: everyday utilities ---
+// A fixed "random" source for repeatable tests: counts up from a seed.
+const counting = (seed = 0) => {
+  let v = seed;
+  return (n) => Uint32Array.from({ length: n }, () => (v = (v + 2654435761) >>> 0));
+};
+
+test('randomBelow has no bias: values past the last full block are drawn again', () => {
+  const seq = [2 ** 32 - 1, 5];
+  let i = 0;
+  const rand = (n) => Uint32Array.from({ length: n }, () => seq[i++]);
+  // 2^32 - 1 lies past the last full block of 3, so it is drawn again and 5 % 3 = 2 is used.
+  assert.equal(randomBelow(3, rand), 2);
+  assert.equal(i, 2);
+  for (let k = 0; k < 200; k++) {
+    const v = randomBelow(7);
+    assert.ok(Number.isInteger(v) && v >= 0 && v < 7);
+  }
+  assert.throws(() => randomBelow(0), isToolboxError);
+});
+
+test('shuffle keeps every item exactly once', () => {
+  const list = Array.from({ length: 50 }, (_, i) => i);
+  const out = shuffle(list, counting(3));
+  assert.deepEqual([...out].sort((a, b) => a - b), list);
+  assert.notDeepEqual(out, list);
+});
+
+test('passwords: length, one of each kind, ambiguous characters left out', () => {
+  for (let k = 0; k < 50; k++) {
+    const pw = makePassword({ length: 12, sets: ['lower', 'upper', 'digits', 'symbols'], avoidAmbiguous: true });
+    assert.equal(pw.length, 12);
+    for (const set of ['lower', 'upper', 'digits', 'symbols']) assert.ok([...pw].some((c) => PASSWORD_SETS[set].includes(c)), `${pw} lacks ${set}`);
+    assert.ok(![...pw].some((c) => AMBIGUOUS.includes(c)), pw);
+  }
+  assert.match(makePassword({ length: 20, sets: ['digits'] }), /^\d{20}$/);
+  assert.equal(makePasswords({ length: 16, sets: ['lower'] }, 5).length, 5);
+  assert.equal(new Set(makePasswords({ length: 32, sets: ['lower', 'upper', 'digits'] }, 20)).size, 20);
+  assert.throws(() => makePassword({ length: 7, sets: ['lower'] }), isToolboxError);
+  assert.throws(() => makePassword({ length: 129, sets: ['lower'] }), isToolboxError);
+  assert.throws(() => makePassword({ length: 12, sets: [] }), isToolboxError);
+  assert.throws(() => makePasswords({ length: 12, sets: ['lower'] }, 21), isToolboxError);
+});
+
+test('password strength measures the settings in bits', () => {
+  const s = passwordStrength({ length: 16, sets: ['lower', 'upper', 'digits', 'symbols'] });
+  assert.equal(s.pool, 87);
+  assert.equal(s.bits, Math.round(16 * Math.log2(87)));
+  assert.equal(s.strength, 'very-strong');
+  assert.equal(passwordStrength({ length: 8, sets: ['digits'] }).strength, 'weak');
+  assert.equal(passwordStrength({ length: 12, sets: ['lower', 'upper'] }).strength, 'fair');
+  assert.equal(passwordStrength({ length: 14, sets: ['lower', 'upper', 'digits'] }).strength, 'strong');
+});
+
+test('colours: hex, rgb and hsl read and write the same colour', () => {
+  const blue = { r: 30, g: 144, b: 255, a: 1 };
+  for (const input of ['#1e90ff', '1E90FF', 'rgb(30, 144, 255)', 'rgb(30 144 255)', 'rgba(30,144,255,1)', 'hsl(210 100% 56%)', 'hsl(210, 100%, 56%)']) {
+    const c = parseColor(input);
+    assert.ok(Math.abs(c.r - blue.r) <= 1 && Math.abs(c.g - blue.g) <= 2 && Math.abs(c.b - blue.b) <= 1, `${input} → ${JSON.stringify(c)}`);
+  }
+  assert.deepEqual(parseColor('#fff'), { r: 255, g: 255, b: 255, a: 1 });
+  assert.equal(parseColor('#ff000080').a, 0.502);
+  assert.equal(parseColor('rgb(255 0 0 / 50%)').a, 0.5);
+  assert.equal(toHex(blue), '#1e90ff');
+  assert.equal(toHex({ r: 255, g: 0, b: 0, a: 0.5 }), '#ff000080');
+  assert.equal(toRgbString(blue), 'rgb(30 144 255)');
+  assert.equal(toHslString(blue), 'hsl(210 100% 56%)');
+  assert.deepEqual(rgbToHsl({ r: 128, g: 128, b: 128, a: 1 }), { h: 0, s: 0, l: 50, a: 1 });
+  for (const badInput of ['', 'blue-ish', '#12', 'rgb(1,2)', 'hsl(x 1% 1%)', 'x'.repeat(100)]) assert.throws(() => parseColor(badInput), isToolboxError, badInput);
+});
+
+test('contrast follows WCAG 2 and never overstates a pass', () => {
+  const black = parseColor('#000');
+  const white = parseColor('#fff');
+  assert.equal(contrast(black, white).ratio, 21);
+  assert.equal(contrast(white, white).ratio, 1);
+  const grey = contrast(parseColor('#767676'), white);
+  assert.equal(grey.ratio, 4.54);
+  assert.ok(grey.aa && !grey.aaa);
+  const lighter = contrast(parseColor('#777777'), white);
+  assert.equal(lighter.ratio, 4.47);
+  assert.ok(!lighter.aa && lighter.aaLarge);
+  // Half see-through black on white reads as mid grey.
+  assert.ok(contrast(parseColor('rgb(0 0 0 / 50%)'), white).ratio < 5);
+  assert.equal(readableOn(parseColor('#ffeb3b')), '#000000');
+  assert.equal(readableOn(parseColor('#1a237e')), '#ffffff');
+});
+
+test('image colours: a pixel, and the main colours with their shares', () => {
+  const w = 10;
+  const data = new Uint8ClampedArray(w * 10 * 4);
+  for (let p = 0; p < 100; p++) {
+    const red = p < 70;
+    data.set(red ? [220, 20, 30, 255] : [20, 40, 200, 255], p * 4);
+  }
+  data.set([0, 0, 0, 0], 99 * 4); // one clear pixel is skipped
+  assert.deepEqual(pixelAt(data, w, 0, 0), { r: 220, g: 20, b: 30, a: 1 });
+  assert.throws(() => pixelAt(data, w, 0, 10), isToolboxError);
+  const pal = paletteOf(data);
+  assert.equal(pal.length, 2);
+  assert.deepEqual(pal[0].color, { r: 220, g: 20, b: 30, a: 1 });
+  assert.equal(pal[0].share, 71);
+  assert.deepEqual(paletteOf(new Uint8ClampedArray(16)), []);
+});
+
+test('QR contents: links, Wi-Fi and the rest are told apart; only web links get an address', () => {
+  const link = readQrPayload(' https://example.org/a?b=1 ');
+  assert.equal(link.kind, 'link');
+  assert.equal(link.host, 'example.org');
+  assert.equal(link.url, 'https://example.org/a?b=1');
+  const wifi = readQrPayload('WIFI:T:WPA;S:Home\\;Net;P:pa\\:ss;H:true;;');
+  assert.deepEqual(wifi.wifi, { ssid: 'Home;Net', security: 'WPA', password: 'pa:ss', hidden: true });
+  assert.equal(readQrPayload('mailto:a@example.org').kind, 'email');
+  assert.equal(readQrPayload('tel:+911234').kind, 'phone');
+  assert.equal(readQrPayload('BEGIN:VCARD\nFN:A\nEND:VCARD').kind, 'contact');
+  for (const t of ['javascript:alert(1)', 'data:text/html,hi', 'ftp://example.org/x', 'hello world', 'example.org']) {
+    const r = readQrPayload(t);
+    assert.equal(r.kind, 'text', t);
+    assert.equal(r.url, undefined, t);
+  }
+});
+
+test('lorem ipsum: counts, the classic start, and caps', () => {
+  const p = makeLorem('paragraphs', 3);
+  assert.equal(p.split('\n\n').length, 3);
+  assert.ok(p.startsWith('Lorem ipsum dolor sit amet, consectetur adipiscing elit.'));
+  const s = makeLorem('sentences', 5, false, counting(1));
+  assert.equal((s.match(/\./g) ?? []).length, 5);
+  assert.ok(!s.startsWith('Lorem ipsum dolor'));
+  const w = makeLorem('words', 30);
+  assert.equal(w.split(' ').length, 30);
+  assert.ok(w.startsWith('Lorem ipsum dolor sit amet consectetur adipiscing elit'));
+  assert.equal(makeLorem('words', 2), 'Lorem ipsum.');
+  assert.throws(() => makeLorem('paragraphs', 51), isToolboxError);
+  assert.throws(() => makeLorem('words', 0), isToolboxError);
+});
+
+test('random numbers stay in range, unique ones never repeat', () => {
+  const nums = randomIntegers(1, 6, 1000);
+  assert.ok(nums.every((n) => n >= 1 && n <= 6));
+  assert.equal(new Set(nums).size, 6);
+  const draw = randomIntegers(1, 49, 6, true);
+  assert.equal(new Set(draw).size, 6);
+  assert.deepEqual(randomIntegers(1, 10, 10, true).sort((a, b) => a - b), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.deepEqual(randomIntegers(-5, -5, 3), [-5, -5, -5]);
+  assert.throws(() => randomIntegers(1, 5, 6, true), isToolboxError);
+  assert.throws(() => randomIntegers(5, 1, 1), isToolboxError);
+  assert.throws(() => randomIntegers(0, 2 ** 40, 1), isToolboxError);
+  assert.throws(() => randomIntegers(1.5, 3, 1), isToolboxError);
+  assert.throws(() => randomIntegers(1, 3, 1001), isToolboxError);
+});
+
+test('list picks: trimmed items, a fair draw without repeats', () => {
+  assert.deepEqual(listItems(' Asha \n\n Ben\r\nChen \n'), ['Asha', 'Ben', 'Chen']);
+  const picked = pickFromList('Asha\nBen\nChen\nDev', 4);
+  assert.deepEqual([...picked].sort(), ['Asha', 'Ben', 'Chen', 'Dev']);
+  assert.equal(pickFromList('a\nb', 5, false).length, 5);
+  assert.throws(() => pickFromList('a\nb', 3), isToolboxError);
+  assert.throws(() => pickFromList(' \n ', 1), isToolboxError);
+  assert.throws(() => listItems(Array.from({ length: 10_001 }, (_, i) => `x${i}`).join('\n')), isToolboxError);
+});
+
+test('slugs: accents, &, apostrophes, separators, length and other scripts', () => {
+  assert.equal(slugify('  Héllo, Wörld! Café & Bar  '), 'hello-world-cafe-and-bar');
+  assert.equal(slugify("Don't Stop — Believin'"), 'dont-stop-believin');
+  assert.equal(slugify('Best AI tools 2026', { separator: '_' }), 'best_ai_tools_2026');
+  assert.equal(slugify('Keep Case', { lowercase: false }), 'Keep-Case');
+  assert.equal(slugify('the quick brown fox jumps', { maxLength: 16 }), 'the-quick-brown');
+  assert.equal(slugify('supercalifragilistic', { maxLength: 5 }), 'super');
+  assert.equal(slugify('नमस्ते दुनिया'), '');
+  assert.ok(slugify('नमस्ते दुनिया', { keepUnicode: true }).includes('-'));
+  assert.deepEqual(slugifyLines('One Two\nThree'), ['one-two', 'three']);
+});
+
 // --- Nothing leaves the device ---
 test('toolbox source and its page islands use no network API and load no remote code', () => {
   // The logic (D15) and the page islands (U14) alike: files are processed in the tab and never sent anywhere.
@@ -1099,6 +1299,18 @@ test('browser tools: name matches come first, and at most three', () => {
   assert.deepEqual(names('json'), ['JSON formatter', 'CSV to JSON']);
   const many = Array.from({ length: 6 }, (_, i) => ({ ...BT[0], slug: `p${i}`, name: `PDF tool ${i}` }));
   assert.equal(matchBrowserTools('pdf', many).length, 3);
+});
+
+test('browser tools: colour, checker and reader reach the toolbox words', () => {
+  const extra = [
+    ...BT,
+    { slug: 'color-converter', name: 'Color converter', group: 'Developer', intro: 'Convert a color between HEX, RGB and HSL, and check whether text on it is easy to read.', words: 'Convert colors and check contrast' },
+    { slug: 'qr-code-scanner', name: 'QR code scanner', group: 'Images', intro: 'Read a QR code from a photo or screenshot.', words: 'Read a QR code from a picture' },
+  ];
+  const find = (q) => matchBrowserTools(q, extra).map((t) => t.slug);
+  assert.deepEqual(find('colour converter'), ['color-converter']);
+  assert.deepEqual(find('contrast checker'), ['color-converter']);
+  assert.deepEqual(find('qr code reader'), ['qr-code-scanner']);
 });
 
 test('browser tools: AI and filler searches bring up none', () => {

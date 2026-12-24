@@ -23,6 +23,13 @@ import AiTextTool from '../../components/toolbox/AiTextTool';
 import MarkdownPdf from '../../components/toolbox/MarkdownPdf';
 import PdfCompress from '../../components/toolbox/PdfCompress';
 import VideoTool, { type VideoMode } from '../../components/toolbox/VideoTool';
+import PasswordTool from '../../components/toolbox/PasswordTool';
+import ColorTool from '../../components/toolbox/ColorTool';
+import ColorPicker from '../../components/toolbox/ColorPicker';
+import QrScan from '../../components/toolbox/QrScan';
+import LoremTool from '../../components/toolbox/LoremTool';
+import RandomTool from '../../components/toolbox/RandomTool';
+import SlugTool from '../../components/toolbox/SlugTool';
 import { capabilityById } from '../../lib/catalog';
 import { GROUP_LABEL, GROUP_PHRASE, hubFor, PRIVACY_LINE, relatedPipelines, relatedTools, TOOLBOX_PAGES, type ToolboxPage } from '../../lib/toolboxPages';
 
@@ -116,6 +123,13 @@ const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
       {page.slug === 'markdown-to-pdf' && <MarkdownPdf client:load />}
       {page.slug === 'compress-pdf' && <PdfCompress client:load />}
       {page.group === 'video' && <VideoTool client:load mode={page.slug as VideoMode} />}
+      {page.slug === 'password-generator' && <PasswordTool client:load />}
+      {page.slug === 'color-converter' && <ColorTool client:load />}
+      {page.slug === 'image-color-picker' && <ColorPicker client:load />}
+      {page.slug === 'qr-code-scanner' && <QrScan client:load />}
+      {page.slug === 'lorem-ipsum-generator' && <LoremTool client:load />}
+      {page.slug === 'random-number-generator' && <RandomTool client:load />}
+      {page.slug === 'slug-generator' && <SlugTool client:load />}
     </div>
 
     <div class="tb-facts mt-10">
