@@ -15,6 +15,10 @@ import {
   WebMOutputFormat,
 } from 'mediabunny';
 import * as gifencModule from 'gifenc';
+// Mediabunny starts small helper workers (for example to split or merge a video's transparency). By default it
+// builds them from blob: addresses, which the site's CSP refuses; its standalone worker file, served from this
+// site, runs the same helpers within the CSP. The package does not export the file, hence the path.
+import mediabunnyWorkerUrl from '../../../node_modules/mediabunny/dist/bundles/mediabunny.worker.js?url';
 import { ToolboxError } from '../../lib/toolbox/errors';
 import type { GifPlan } from '../../lib/toolbox/video';
 
@@ -27,7 +31,9 @@ export interface VideoInfo {
   audioCodec: string | null;
 }
 
-const open = (file: File) => new Input({ formats: ALL_FORMATS, source: new BlobSource(file) });
+(globalThis as Record<symbol, unknown>)[Symbol.for('mediabunny:workerUrl')] = mediabunnyWorkerUrl;
+
+export const open = (file: File) => new Input({ formats: ALL_FORMATS, source: new BlobSource(file) });
 
 export async function probe(file: File): Promise<VideoInfo> {
   const input = open(file);
@@ -65,7 +71,7 @@ export interface ConvertOptions {
   signal?: AbortSignal;
 }
 
-const stopped = () => new ToolboxError('cancelled', 'Stopped. Nothing was saved.');
+export const stopped = () => new ToolboxError('cancelled', 'Stopped. Nothing was saved.');
 
 /** Why a conversion cannot run, in plain words, from Mediabunny's discarded tracks. */
 function cannot(conversion: Conversion): string {
@@ -75,7 +81,7 @@ function cannot(conversion: Conversion): string {
   return 'This video could not be converted in this browser.';
 }
 
-async function run(conversion: Conversion, onProgress?: (share: number) => void, signal?: AbortSignal) {
+export async function run(conversion: Conversion, onProgress?: (share: number) => void, signal?: AbortSignal) {
   if (!conversion.isValid) throw new ToolboxError('unsupported', cannot(conversion));
   if (signal?.aborted) throw stopped();
   if (onProgress) conversion.onProgress = (p) => onProgress(p);

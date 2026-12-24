@@ -15,6 +15,9 @@ export const LIMITS = {
   qr: { maxChars: 1000 },
   dev: { maxChars: 2_000_000, maxHashBytes: 200 * MB, maxUuids: 1000 },
   video: { maxFileBytes: 500 * MB, maxSeconds: 30 * 60, gifMaxSeconds: 15, gifMaxWidth: 480, gifMaxFps: 15 },
+  // D22 batch 8. Merging and mixing hold the decoded sound in memory (about 23 MB a minute), so they have shorter caps.
+  media: { audioMaxBytes: 200 * MB, audioMaxSeconds: 60 * 60, mergeMaxFiles: 10, mergeMaxSeconds: 10 * 60, mixMaxSeconds: 10 * 60, recordMaxSeconds: 30 * 60 },
+  pdfImage: { maxPages: 100, maxPixels: 40_000_000 },
 } as const;
 
 export function formatBytes(n: number): string {

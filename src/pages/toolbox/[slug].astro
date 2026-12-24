@@ -24,6 +24,9 @@ import MarkdownPdf from '../../components/toolbox/MarkdownPdf';
 import PdfCompress from '../../components/toolbox/PdfCompress';
 import VideoTool, { type VideoMode } from '../../components/toolbox/VideoTool';
 import PasswordTool from '../../components/toolbox/PasswordTool';
+import MediaTool, { type MediaMode } from '../../components/toolbox/MediaTool';
+import ScreenRecorder from '../../components/toolbox/ScreenRecorder';
+import PdfToImage from '../../components/toolbox/PdfToImage';
 import ColorTool from '../../components/toolbox/ColorTool';
 import ColorPicker from '../../components/toolbox/ColorPicker';
 import QrScan from '../../components/toolbox/QrScan';
@@ -60,6 +63,8 @@ const devModes = ['base64-encode-decode', 'url-encode-decode', 'uuid-generator',
 const textModes = ['case-converter', 'remove-duplicate-lines', 'sort-lines', 'find-and-replace'] as const;
 const dataModes = ['csv-to-json', 'json-to-csv', 'csv-cleaner', 'json-validator', 'json-diff'] as const;
 const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
+const videoModes = { 'compress-video': 1, 'convert-video': 1, 'trim-video': 1, 'video-to-gif': 1, 'extract-audio': 1 };
+const mediaModes = { 'trim-audio': 1, 'convert-audio': 1, 'merge-videos': 1, 'add-audio-to-video': 1 };
 ---
 
 <Base
@@ -122,7 +127,11 @@ const url = `https://aitoolverse.ai/toolbox/${page.slug}/`;
       {(page.slug === 'token-estimator' || page.slug === 'clean-ai-text') && <AiTextTool client:load mode={page.slug} />}
       {page.slug === 'markdown-to-pdf' && <MarkdownPdf client:load />}
       {page.slug === 'compress-pdf' && <PdfCompress client:load />}
-      {page.group === 'video' && <VideoTool client:load mode={page.slug as VideoMode} />}
+      {page.slug in videoModes && <VideoTool client:load mode={page.slug as VideoMode} />}
+      {page.slug in mediaModes && <MediaTool client:load mode={page.slug as MediaMode} />}
+      {page.slug === 'screen-recorder' && <ScreenRecorder client:load />}
+      {/* pdf.js needs browser APIs at load, so this island is drawn in the browser only. */}
+      {page.slug === 'pdf-to-image' && <PdfToImage client:only="react" />}
       {page.slug === 'password-generator' && <PasswordTool client:load />}
       {page.slug === 'color-converter' && <ColorTool client:load />}
       {page.slug === 'image-color-picker' && <ColorPicker client:load />}
