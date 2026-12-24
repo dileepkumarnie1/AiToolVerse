@@ -79,6 +79,15 @@ test('home: hero tiles open Agent check and the browser tools', async ({ page, p
   await expect(tiles.nth(1)).toHaveAttribute('href', '/toolbox/');
   await expect(tiles.nth(0)).toContainText('Agent check');
   await expect(tiles.nth(1)).toContainText('Browser tools');
+  // A slim key for the MCP connector sits under the tiles.
+  const connect = page.locator('.hero-connect');
+  await expect(connect).toHaveAttribute('href', '/connector/');
+  const link = (await connect.boundingBox())!;
+  const lastTile = (await tiles.nth(1).boundingBox())!;
+  expect(link.y).toBeGreaterThanOrEqual(lastTile.y + lastTile.height - 1);
+  expect(link.height).toBeLessThan(80);
+  await expect(connect).toContainText('MCP');
+  await expect(page.locator('footer a[href="/connector/"]')).toHaveCount(1);
   // The search stays the main action: the tiles sit beside it on wide screens and under it on narrow ones, never above.
   const search = (await page.locator('.hero-search').boundingBox())!;
   const first = (await tiles.nth(0).boundingBox())!;
