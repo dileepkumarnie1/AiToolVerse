@@ -43,6 +43,12 @@ const ALSO: Record<string, string[]> = {
   colour: ['color'],
   checker: ['check'],
   reader: ['read', 'scan'],
+  cut: ['cut', 'trim'],
+  cutter: ['trim'],
+  mp3: ['audio', 'mp3'],
+  wav: ['audio', 'wav'],
+  m4a: ['audio', 'm4a'],
+  music: ['music', 'audio'],
 };
 
 /** A query word matches a text word when it starts it ("comp" matches "compress"), or equals it once a plural s is dropped. */
@@ -62,7 +68,14 @@ export function matchBrowserTools(query: string, tools: BrowserTool[], limit = 3
       // The group label is not searched: "image" alone should not bring up every tool in Images.
       const all = [...name, ...wordsOf(`${t.intro} ${t.words}`)];
       if (!words.every((w) => hits(w, all))) return null;
-      const score = words.filter((w) => hits(w, name)).length * 2 + words.length;
+      // Name words count most. Words the tool's own text uses count a little more than synonyms ("mp3" beats a
+      // tool that only says "audio"), and name words in the query's order break ties ("pdf to image" is not
+      // "images to pdf"), as does a name that starts with the query's first word.
+      const direct = words.filter((w) => hitsOne(w, all)).length;
+      const at = words.map((w) => name.findIndex((n) => hitsOne(w, [n]))).filter((x) => x >= 0);
+      const inOrder = at.length > 1 && at.every((x, k) => k === 0 || x > at[k - 1]);
+      const leads = name.length > 0 && hitsOne(words[0], [name[0]]); // "pdf to png" suits "PDF to image"
+      const score = words.filter((w) => hits(w, name)).length * 2 + words.length + direct * 0.5 + (inOrder ? 1 : 0) + (leads ? 0.5 : 0);
       return { t, score, i };
     })
     .filter((x): x is { t: BrowserTool; score: number; i: number } => x !== null)

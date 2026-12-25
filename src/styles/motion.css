@@ -2786,6 +2786,35 @@ body:has(dialog[open]) .card-status {
   max-height: 22rem;
   object-fit: contain;
 }
+.tb-preview video {
+  max-width: 100%;
+  max-height: 22rem;
+  border-radius: 0.5rem;
+  background: #000;
+}
+/* PDF to image (D22 batch 8): the first pages, as small framed thumbnails. */
+.tb-page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tb-page-grid li {
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+}
+.tb-page-grid img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 0.375rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
 .tb-preview img {
   /* Mirror first (transform), then turn (rotate), as the saved image is drawn. */
   transition: rotate 0.2s ease, transform 0.2s ease;

@@ -37,6 +37,8 @@ import {
 import { makeQr, qrPixels, qrSvg } from '../src/lib/toolbox/qr.ts';
 import { sniff } from '../src/lib/toolbox/sniff.ts';
 import { checkVideo, clock, parseTime, planGif, scaledSize, trimRange } from '../src/lib/toolbox/video.ts';
+import { AUDIO_FORMATS, checkAudio, checkAudioDuration, checkMerge, checkPageCount, clampVolume, mergeSize, pageFileName, pageRenderSize, pickRecorderType, soundStarts } from '../src/lib/toolbox/media.ts';
+import { crc32 as zipCrc32, makeZip } from '../src/lib/toolbox/zip.ts';
 import { countText } from '../src/lib/toolbox/text.ts';
 import { convertCase, dedupeLines, findReplace, searchPattern, sortLines, testRegex } from '../src/lib/toolbox/textTools.ts';
 import { cleanAiText, estimateTokens } from '../src/lib/toolbox/aiText.ts';
@@ -1258,6 +1260,97 @@ test('slugs: accents, &, apostrophes, separators, length and other scripts', () 
 });
 
 // --- Nothing leaves the device ---
+// --- Media and PDF to image (D22 batch 8) ---
+test('sound files are recognised by their bytes, and an M4A is not taken for a video', () => {
+  const b = (...xs) => new Uint8Array(xs.flatMap((x) => (typeof x === 'string' ? [...Buffer.from(x)] : [x])));
+  assert.equal(sniff(b('ID3', 4, 0)), 'mp3');
+  assert.equal(sniff(b(0xff, 0xfb, 0x90)), 'mp3');
+  assert.equal(sniff(b(0xff, 0xf1, 0x50)), 'aac');
+  assert.equal(sniff(b('RIFF', 0, 0, 0, 0, 'WAVE')), 'wav');
+  assert.equal(sniff(b('RIFF', 0, 0, 0, 0, 'WEBP')), 'webp');
+  assert.equal(sniff(b('OggS', 0)), 'ogg');
+  assert.equal(sniff(b('fLaC', 0)), 'flac');
+  assert.equal(sniff(ftyp('M4A ')), 'm4a');
+  assert.equal(sniff(b(0xff, 0xd8, 0xff, 0xe0)), 'jpeg', 'a JPEG is not an MP3 frame');
+  assert.equal(checkAudio('song.mp3', 1000, b('ID3', 4)), 'mp3');
+  assert.equal(checkAudio('memo.m4a', 1000, ftyp('M4A ')), 'm4a');
+  assert.equal(checkAudio('clip.mp4', 1000, ftyp('isom')), 'mp4', 'the sound of a video is accepted');
+  throwsCode(() => checkVideo('memo.m4a', 1000, ftyp('M4A ')), 'wrong-type');
+  const e = throwsCode(() => checkAudio('x.mp3', 1000, PNG), 'wrong-type');
+  assert.match(e.message, /is a PNG image, not a sound file/);
+  throwsCode(() => checkAudio('big.wav', LIMITS.media.audioMaxBytes + 1, b('RIFF', 0, 0, 0, 0, 'WAVE')), 'too-large');
+  throwsCode(() => checkAudio('e.mp3', 0, b('ID3')), 'empty');
+  throwsCode(() => checkAudioDuration(LIMITS.media.audioMaxSeconds + 1), 'too-long');
+  assert.deepEqual(Object.keys(AUDIO_FORMATS), ['m4a', 'ogg', 'wav'], 'MP3 is never offered: browsers cannot encode it');
+});
+
+test('merging checks the clips and keeps the first video’s shape in even numbers', () => {
+  const v = (name, duration, width = 1280, height = 720) => ({ name, duration, width, height });
+  throwsCode(() => checkMerge([v('a', 10)]), 'too-few');
+  throwsCode(() => checkMerge(Array.from({ length: LIMITS.media.mergeMaxFiles + 1 }, (_, i) => v(`v${i}`, 1))), 'too-many');
+  throwsCode(() => checkMerge([v('a', 10), v('song', 10, 0, 0)]), 'unsupported');
+  throwsCode(() => checkMerge([v('a', LIMITS.media.mergeMaxSeconds), v('b', 1)]), 'too-long');
+  checkMerge([v('a', 10), v('b', 20, 1080, 1920)]);
+  assert.deepEqual(mergeSize({ width: 1280, height: 720 }), { width: 1280, height: 720 });
+  assert.deepEqual(mergeSize({ width: 3840, height: 2160 }), { width: 1920, height: 1080 });
+  assert.deepEqual(mergeSize({ width: 1080, height: 1920 }), { width: 608, height: 1080 }, 'a phone video stays upright');
+  assert.deepEqual(mergeSize({ width: 641, height: 361 }), { width: 642, height: 362 });
+});
+
+test('added sound is placed once or repeated to cover the video, and volume stays in range', () => {
+  assert.deepEqual(soundStarts(10, 4, false), [0]);
+  assert.deepEqual(soundStarts(10, 4, true), [0, 4, 8]);
+  assert.deepEqual(soundStarts(10, 12, true), [0]);
+  assert.deepEqual(soundStarts(10, 0, true), []);
+  assert.ok(soundStarts(3600, 0.001, true).length <= 10_000, 'a tiny sound cannot make millions of copies');
+  assert.equal(clampVolume(1.5), 1);
+  assert.equal(clampVolume(-1), 0);
+  assert.equal(clampVolume(Number.NaN), 1);
+});
+
+test('the screen recorder prefers MP4, falls back to WebM and says when it cannot record', () => {
+  assert.deepEqual(pickRecorderType((m) => m.startsWith('video/webm')), { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' });
+  assert.equal(pickRecorderType(() => true).ext, 'mp4');
+  assert.equal(pickRecorderType(() => false), null);
+});
+
+test('PDF pages are sized by resolution, capped in pixels, limited in number and named in page order', () => {
+  const a4 = pageRenderSize(595, 842, 150);
+  assert.deepEqual([a4.width, a4.height, a4.reduced], [1239, 1754, false]);
+  const poster = pageRenderSize(2384, 3370, 300);
+  assert.ok(poster.reduced && poster.width * poster.height <= LIMITS.pdfImage.maxPixels, 'a poster at 300 dpi is drawn smaller');
+  checkPageCount(Array.from({ length: LIMITS.pdfImage.maxPages }, (_, i) => i));
+  throwsCode(() => checkPageCount(Array.from({ length: LIMITS.pdfImage.maxPages + 1 }, (_, i) => i)), 'too-many');
+  assert.equal(pageFileName('report.pdf', 3, 120, 'png'), 'report-page-003.png');
+  assert.equal(pageFileName('a:b?.pdf', 1, 9, 'jpg'), 'a-b--page-1.jpg');
+});
+
+test('the ZIP writer makes a valid stored archive with UTF-8 names', () => {
+  assert.equal(zipCrc32(new TextEncoder().encode('123456789')), 0xcbf43926);
+  const files = [
+    { name: 'page-1.png', data: new Uint8Array([1, 2, 3]) },
+    { name: 'café.jpg', data: new Uint8Array(1000).fill(7) },
+  ];
+  const zip = makeZip(files, new Date(2026, 11, 24, 10, 30, 0));
+  const view = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+  const endAt = zip.length - 22;
+  assert.equal(view.getUint32(endAt, true), 0x06054b50);
+  assert.equal(view.getUint16(endAt + 10, true), 2);
+  let at = view.getUint32(endAt + 16, true);
+  for (const f of files) {
+    assert.equal(view.getUint32(at, true), 0x02014b50);
+    assert.equal(view.getUint16(at + 8, true) & 0x0800, 0x0800, 'UTF-8 flag');
+    assert.equal(view.getUint32(at + 16, true), zipCrc32(f.data));
+    const nameLength = view.getUint16(at + 28, true);
+    assert.equal(new TextDecoder().decode(zip.subarray(at + 46, at + 46 + nameLength)), f.name);
+    const local = view.getUint32(at + 42, true);
+    assert.equal(view.getUint32(local, true), 0x04034b50);
+    const dataAt = local + 30 + view.getUint16(local + 26, true);
+    assert.deepEqual([...zip.subarray(dataAt, dataAt + f.data.length)], [...f.data]);
+    at += 46 + nameLength;
+  }
+});
+
 test('toolbox source and its page islands use no network API and load no remote code', () => {
   // The logic (D15) and the page islands (U14) alike: files are processed in the tab and never sent anywhere.
   for (const path of ['../src/lib/toolbox/', '../src/components/toolbox/']) {
@@ -1293,6 +1386,24 @@ test('browser tools: everyday words reach the toolbox name', () => {
   assert.deepEqual(names('combine pdfs'), ['Merge PDF']);
   assert.deepEqual(names('resize photo'), ['Resize image']);
   assert.deepEqual(names('token count'), ['Token estimator']);
+});
+
+test('browser tools: word order and the tool’s own words break ties (D22 batch 8)', () => {
+  const list = [
+    { slug: 'images-to-pdf', name: 'Images to PDF', group: 'PDF', intro: 'Put JPEG and PNG images into one PDF, a page each, in the order you choose.', words: 'Turn images into a PDF' },
+    { slug: 'convert-image', name: 'Convert image', group: 'Images', intro: 'Change an image to JPEG, PNG or WebP.', words: 'Convert images between JPG, PNG and WebP' },
+    { slug: 'extract-audio', name: 'Extract audio', group: 'Video', intro: 'Save the sound of a video as an M4A audio file.', words: 'Extract the audio' },
+    { slug: 'convert-audio', name: 'Convert audio', group: 'Video', intro: 'Change MP3, WAV, FLAC and other sound files to M4A, Ogg or WAV.', words: 'Convert a sound file' },
+    { slug: 'trim-audio', name: 'Trim audio', group: 'Video', intro: 'Keep only the part of a song you need.', words: 'Trim a sound file' },
+    { slug: 'pdf-to-image', name: 'PDF to image', group: 'PDF', intro: 'Save each page of a PDF as a JPG or PNG image.', words: 'Turn PDF pages into JPG or PNG images' },
+  ];
+  const first = (q) => matchBrowserTools(q, list)[0]?.name;
+  assert.equal(first('pdf to image'), 'PDF to image');
+  assert.equal(first('pdf to png'), 'PDF to image');
+  assert.equal(first('image to pdf'), 'Images to PDF');
+  assert.equal(first('png to jpg'), 'Convert image', 'a list-order tie still goes to the image tool');
+  assert.equal(first('mp3 to wav'), 'Convert audio', 'the tool that names MP3 and WAV beats one that only says audio');
+  assert.equal(first('mp3 cutter'), 'Trim audio');
 });
 
 test('browser tools: name matches come first, and at most three', () => {
