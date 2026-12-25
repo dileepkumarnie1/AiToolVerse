@@ -2958,6 +2958,12 @@ body:has(dialog[open]) .card-status {
 .tb-grow {
   flex: 1 1 16rem;
 }
+.tb-answer {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text-strong);
+}
 .tb-times {
   display: grid;
   gap: 0.4rem;

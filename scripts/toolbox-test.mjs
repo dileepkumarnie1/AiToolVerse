@@ -46,6 +46,15 @@ import { base64ToBytes, decodeBase64, decodeJwt, decodeUrl, encodeBase64, encode
 import { diffAsText, textDiff } from '../src/lib/toolbox/textDiff.ts';
 import { matchBrowserTools } from '../src/lib/browserTools.ts';
 import { decodeEntities, markdownToHtml, safeHref } from '../src/lib/toolbox/markdown.ts';
+import { formatXml } from '../src/lib/toolbox/xml.ts';
+import { configToJson, guessConfigFormat } from '../src/lib/toolbox/config.ts';
+import { convertBase, groupDigits, BASE_MAX_CHARS } from '../src/lib/toolbox/dev.ts';
+import { describeCron, nextCronRuns, parseCron } from '../src/lib/toolbox/cron.ts';
+import { formatSql } from '../src/lib/toolbox/sql.ts';
+import { guessLanguage } from '../src/lib/toolbox/code.ts';
+import { beautifyCode } from '../src/lib/toolbox/codeFormat.ts';
+import { minifyCode } from '../src/lib/toolbox/codeMinify.ts';
+import { htmlToMarkdown } from '../src/lib/toolbox/htmlMarkdown.ts';
 import {
   AMBIGUOUS,
   contrast,
@@ -1438,6 +1447,174 @@ test('every toolbox page has a picture', async () => {
     assert.ok(art && art.front.length > 0, `no picture for ${slug}: add it to scripts/toolbox-art.mjs and run it`);
     for (const d of [...art.back, ...art.front]) assert.match(d, /^[MmLlHhVvCcSsQqTtAaZz0-9.,\s-]+$/);
   }
+});
+
+
+// ---- D22 batch 9: developer and data tools ----
+
+const xmlOpts = { indent: 2, minify: false, removeComments: false };
+test('xml: formats one tag a line and keeps text and mixed content exactly', () => {
+  const r = formatXml('<?xml version="1.0"?><r a="1"><i>Tom &amp; Ann</i><p>Mixed <b>bold</b>  text</p><!-- c --><e/><l><x>1</x></l></r>', xmlOpts);
+  assert.ok(r.ok);
+  assert.equal(r.text, '<?xml version="1.0"?>\n<r a="1">\n  <i>Tom &amp; Ann</i>\n  <p>Mixed <b>bold</b>  text</p>\n  <!-- c -->\n  <e/>\n  <l>\n    <x>1</x>\n  </l>\n</r>\n');
+  const min = formatXml('<r>\n  <!-- c -->\n  <x> keep </x>\n  <y xml:space="preserve">  <z/>  </y>\n</r>', { indent: 2, minify: true, removeComments: true });
+  assert.equal(min.text, '<r><x> keep </x><y xml:space="preserve">  <z/>  </y></r>');
+  assert.equal(formatXml('<a>\n<b/>\n</a>', { ...xmlOpts, indent: 'tab' }).text, '<a>\n\t<b/>\n</a>\n');
+});
+
+test('xml: finds mistakes with their line and column', () => {
+  const cases = [
+    ['<a>\n  <b></a>', 2, 6, /does not match <b>/],
+    ['<a x=1/>', 1, 6, /in quotes/],
+    ['<a>&bad</a>', 1, 4, /entity/],
+    ['<a/><b/>', 1, 5, /second root/],
+    ['<a x="1" x="2"/>', 1, 10, /twice/],
+    ['<a>', 1, 1, /never closed/],
+    ['<a><!-- x -- y --></a>', 1, 4, /"--"/],
+    ['<a>1 < 2</a>', 1, 6, /&lt;/],
+    ['<a x="<"/>', 1, 7, /not allowed/],
+    ['  <?xml version="1.0"?><a/>', 1, 3, /must come first/],
+    ['', 1, 1, /no root/],
+  ];
+  for (const [text, line, column, msg] of cases) {
+    const r = formatXml(text, xmlOpts);
+    assert.equal(r.ok, false, text);
+    assert.equal(r.line, line, text);
+    assert.equal(r.column, column, text);
+    assert.match(r.message, msg, text);
+  }
+  // A DOCTYPE with an internal subset is kept, never read.
+  assert.ok(formatXml('<!DOCTYPE r [<!ENTITY e "x">]><r>&e;</r>', xmlOpts).ok);
+});
+
+test('xml: deep nesting is refused cleanly, and a long flat file is fast', () => {
+  const deep = '<a>'.repeat(LIMITS.json.maxDepth + 1) + '</a>'.repeat(LIMITS.json.maxDepth + 1);
+  const r = formatXml(deep, xmlOpts);
+  assert.equal(r.ok, false);
+  assert.match(r.message, /nested more than/);
+  const flat = '<r>' + '<i n="1">x</i>'.repeat(100_000) + '</r>';
+  const t = performance.now();
+  assert.ok(formatXml(flat, xmlOpts).ok);
+  assert.ok(performance.now() - t < 3000);
+});
+
+test('config: .env follows dotenv, notes skipped lines and repeated keys', () => {
+  const r = configToJson('# top\nexport A=1\nB="line\\none"\nC=\'raw $X\' \nD=plain # note\nE="two\nlines"\nURL=a=b\nA=2\nnot a setting\n9X=bad\n', 'auto', { typed: false });
+  assert.equal(r.format, 'env');
+  assert.deepEqual(JSON.parse(r.json), { A: '2', B: 'line\none', C: 'raw $X', D: 'plain', E: 'two\nlines', URL: 'a=b' });
+  assert.equal(r.keys, 6);
+  assert.equal(r.warnings.length, 3);
+  assert.match(r.warnings[0], /Line 9: A was already set on line 2/);
+  assert.match(r.warnings[1], /Line 10: no "="/);
+  assert.match(r.warnings[2], /Line 11: "9X" is not a usable name/);
+  assert.deepEqual(JSON.parse(configToJson('N=5\nT=true\nQ="5"\nZ=null\nF=1.50\nBIG=12345678901234567890\n', 'env', { typed: true }).json), { N: 5, T: true, Q: '5', Z: null, F: 1.5, BIG: '12345678901234567890' });
+});
+
+test('config: INI sections, lists, quotes and comments', () => {
+  const text = 'name = top\n; comment\n# also\n[db]\nhost = "localhost"\nport: 5432\nhosts[] = a\nhosts[] = b\n[db]\nuser=me\nport = 6543\n[empty]\n';
+  assert.equal(guessConfigFormat(text), 'ini');
+  const r = configToJson(text, 'auto', { typed: true });
+  assert.deepEqual(JSON.parse(r.json), { name: 'top', db: { host: 'localhost', port: 6543, hosts: ['a', 'b'], user: 'me' }, empty: {} });
+  assert.match(r.warnings.join(' '), /port was already set on line 6 in \[db\]/);
+  assert.throws(() => configToJson('   \n', 'auto', { typed: false }), /Paste/);
+  assert.throws(() => configToJson('just words\n', 'env', { typed: false }), /No settings/);
+});
+
+test('number bases: exact for any length, prefixes, separators and clear errors', () => {
+  const r = convertBase('0xFF_FF', 'auto', [2, 8, 10, 16, 36]);
+  assert.equal(r.from, 16);
+  assert.deepEqual(r.out.map((o) => o.text), ['1111111111111111', '177777', '65535', 'ffff', '1ekf']);
+  assert.equal(convertBase('0b1010', 'auto', [10]).out[0].text, '10');
+  assert.equal(convertBase('0o17', 'auto', [10]).out[0].text, '15');
+  assert.equal(convertBase('-ff', 16, [10]).out[0].text, '-255');
+  assert.equal(convertBase('1 000 000', 10, [16]).out[0].text, 'f4240');
+  const big = '9'.repeat(200);
+  assert.equal(convertBase(convertBase(big, 10, [36]).out[0].text, 36, [10]).out[0].text, big, 'round trip is exact');
+  assert.throws(() => convertBase('0x10', 10, [10]), /"x" is not a digit in base 10/, 'a 0x prefix is only read when the base allows it');
+  for (const [input, base, msg] of [['1.5', 10, /Whole numbers/], ['8', 8, /not a digit in base 8/], ['g', 16, /not a digit in base 16/], ['', 10, /Type a number/], ['0x', 'auto', /after the prefix/], ['1', 40, /2 to 36/]]) {
+    assert.throws(() => convertBase(input, base, [10]), msg, `${input} in ${base}`);
+  }
+  assert.throws(() => convertBase('1'.repeat(BASE_MAX_CHARS + 1), 2, [10]), /more than/);
+  assert.equal(groupDigits('-11111111', 4), '-1111 1111');
+  assert.equal(groupDigits('1234567', 3, ','), '1,234,567');
+});
+
+test('cron: reads fields as Vixie cron does, and refuses what it cannot run', () => {
+  const s = parseCron('0 9 * * MON-FRI');
+  assert.deepEqual([...s.weekdays].sort(), [1, 2, 3, 4, 5]);
+  assert.deepEqual([...parseCron('* * * * 7').weekdays], [0], '7 is Sunday');
+  assert.deepEqual([...parseCron('* * * * mon-sun').weekdays].sort(), [0, 1, 2, 3, 4, 5, 6]);
+  assert.deepEqual([...parseCron('5/20 * * * *').minutes], [5, 25, 45]);
+  assert.deepEqual([...parseCron('0 0 1-10/3 * *').days], [1, 4, 7, 10]);
+  assert.deepEqual([...parseCron('0 0 * JAN,jul *').months], [1, 7]);
+  assert.deepEqual(parseCron('@weekly').fields, ['0', '0', '*', '*', '0']);
+  for (const [expr, msg] of [['* * *', /5 fields/], ['0 0 * * * *', /6 fields/], ['60 * * * *', /out of range/], ['* * * * FRI-MON', /backwards/], ['*/0 * * * *', /above 0/], ['@reboot', /no times/], ['@often', /not a cron shortcut/], ['1,,2 * * * *', /empty item/], ['', /Type a cron/]]) {
+    assert.throws(() => parseCron(expr), msg, expr);
+  }
+  assert.equal(describeCron('*/15 * * * *'), 'Every 15 minutes');
+  assert.equal(describeCron('0 9 * * 1-5'), 'At 09:00, Monday through Friday');
+});
+
+test('cron: next runs in UTC, with the either-day rule and impossible dates', () => {
+  const from = new Date(Date.UTC(2026, 11, 25, 3, 0)); // a Friday
+  const iso = (expr, n = 3) => nextCronRuns(parseCron(expr), from, n, 'utc').map((d) => d.toISOString().slice(0, 16));
+  assert.deepEqual(iso('*/15 * * * *'), ['2026-12-25T03:15', '2026-12-25T03:30', '2026-12-25T03:45'], 'strictly after now');
+  assert.deepEqual(iso('0 9 * * MON-FRI'), ['2026-12-25T09:00', '2026-12-28T09:00', '2026-12-29T09:00']);
+  assert.deepEqual(iso('0 12 13 * 5', 2), ['2026-12-25T12:00', '2027-01-01T12:00'], 'day 13 or any Friday');
+  assert.deepEqual(iso('0 0 */2 * 5', 2), ['2027-01-01T00:00', '2027-01-08T00:00'], 'a day field starting with * does not widen the days');
+  assert.deepEqual(iso('0 0 29 2 *', 1), ['2028-02-29T00:00']);
+  assert.deepEqual(iso('0 0 30 2 *'), [], '30 February never comes');
+});
+
+test('sql: lays out queries per dialect and explains what it cannot read', () => {
+  const out = formatSql("select a, b from t where x = 1 and y in (select id from u) order by a; insert into t values (1,'select')", { dialect: 'postgresql', indent: 2, keywordCase: 'upper' });
+  assert.match(out, /^SELECT\n  a,\n  b\nFROM\n  t\nWHERE\n  x = 1\n  AND y IN \(/);
+  assert.match(out, /'select'/, 'strings stay as written');
+  assert.match(out, /;\n\nINSERT INTO/);
+  assert.match(formatSql('SELECT a FROM t', { dialect: 'mysql', indent: 'tab', keywordCase: 'lower' }), /^select\n\ta\nfrom\n\tt\n$/);
+  assert.throws(() => formatSql('select from where (', { dialect: 'sql', indent: 2, keywordCase: 'upper' }), /could not read this near line 1/);
+  assert.throws(() => formatSql('  ', { dialect: 'sql', indent: 2, keywordCase: 'upper' }), /Paste some SQL/);
+});
+
+test('code: guesses the language and beautifies HTML, CSS and JavaScript', () => {
+  assert.deepEqual(['<div>', '.a { color: red }', 'function f(){}', '@media (x) {}', 'body,html{margin:0}', 'const a = {b: 1}'].map(guessLanguage), ['html', 'css', 'js', 'css', 'css', 'js']);
+  assert.equal(beautifyCode('function f(a){if(a){return 1}}', 'js', 2), 'function f(a) {\n  if (a) {\n    return 1\n  }\n}\n');
+  assert.equal(beautifyCode('a{color:red}', 'css', 4), 'a {\n    color: red\n}\n');
+  assert.equal(beautifyCode('<ul><li>a</li></ul>', 'html', 'tab'), '<ul>\n\t<li>a</li>\n</ul>\n');
+  assert.equal(beautifyCode('var s = "\\x41";', 'js', 2), 'var s = "\\x41";\n', 'escapes are not unpacked');
+});
+
+test('code: minifies JavaScript, CSS and HTML safely', async () => {
+  const js = await minifyCode('function add(first, second) {\n  // sum\n  return first + second;\n}\nconsole.log(add(1, 2));\n', 'js');
+  assert.equal(js.text, 'function add(d,n){return d+n}console.log(add(1,2));');
+  assert.ok(js.after < js.before);
+  assert.match((await minifyCode('import x from "./x.js";\nexport const y = x;\n', 'js')).text, /^import/);
+  await assert.rejects(minifyCode('function (', 'js'), /Line 1, column 10/);
+  assert.equal((await minifyCode('a {\n  color: #ff0000;\n}\n/* c */\nb { }\n', 'css')).text, 'a{color:red}');
+  const html = await minifyCode('<!-- drop -->\n<p  class="a"   >Hello\n  world&nbsp; \u00a0x</p>\n<!--[if IE]>old<![endif]-->\n<pre>  keep\n  me </pre><textarea> a  b </textarea>\n<style> a { color: red } </style><script> var a = 1 ; </script><script type="text/x-template"> <b> </script><script>not ( js</script><br />\n', 'html');
+  assert.equal(html.text, '<p class="a">Hello world&nbsp; \u00a0x</p> <!--[if IE]>old<![endif]--> <pre>  keep\n  me </pre><textarea> a  b </textarea> <style>a{color:red}</style><script>var a=1;</script><script type="text/x-template"> <b> </script><script>not ( js</script><br/>\n');
+  assert.equal(html.notes.length, 1);
+});
+
+test('html to markdown: headings, links, lists, tables and code; scripts and styles dropped', () => {
+  const md = htmlToMarkdown('<head><title>T</title><script>alert(1)</script></head><h1>Title</h1><p>Some <strong>bold</strong>, <em>it</em> and <a href="/x/">a link</a>.</p><ul><li>one</li><li>two</li></ul><ol start="3"><li>c</li></ol><table><tr><th>A</th></tr><tr><td>1</td></tr></table><pre><code>x = 1</code></pre><style>p{}</style><form><input value="secret"></form><p><del>gone</del></p>', { headings: 'atx', bullet: '-' });
+  assert.equal(md, '# Title\n\nSome **bold**, _it_ and [a link](/x/).\n\n- one\n- two\n\n3. c\n\n| A |\n| --- |\n| 1 |\n\n```\nx = 1\n```\n\n~~gone~~\n');
+  assert.match(htmlToMarkdown('<h2>Hi</h2>', { headings: 'setext', bullet: '*' }), /^Hi\n-+\n$/);
+  assert.throws(() => htmlToMarkdown('<script>x</script>', { headings: 'atx', bullet: '-' }), /no text/);
+});
+
+test('browser tools: a two-letter word matches whole words only, so "js" never finds JSON (D22 batch 9)', () => {
+  const list = [
+    { slug: 'json-formatter', name: 'JSON formatter', group: 'Data', intro: 'Format, check and minify JSON.', words: 'Format and minify JSON' },
+    { slug: 'code-minifier', name: 'Code minifier', group: 'Developer', intro: 'Make HTML, CSS and JavaScript smaller.', words: 'Minify HTML, CSS and JavaScript' },
+    { slug: 'code-beautifier', name: 'Code beautifier', group: 'Developer', intro: 'Re-indent HTML, CSS and JavaScript.', words: 'Beautify HTML, CSS and JavaScript' },
+    { slug: 'qr-code-generator', name: 'QR code generator', group: 'Images', intro: 'Make a QR code.', words: 'Make a QR code' },
+  ];
+  const names = (q) => matchBrowserTools(q, list).map((t) => t.name);
+  assert.deepEqual(names('minify js'), ['Code minifier']);
+  assert.deepEqual(names('js beautifier'), ['Code beautifier']);
+  assert.deepEqual(names('qr'), ['QR code generator']);
+  assert.deepEqual(names('json'), ['JSON formatter']);
 });
 
 for (const [name, fn] of tests) {

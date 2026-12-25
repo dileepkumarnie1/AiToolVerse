@@ -230,3 +230,64 @@ export function relativeTime(ms: number, now = Date.now()): string {
   const unit = steps.find(([limit]) => abs < limit)![1];
   return new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(Math.round(diff / size[unit]), unit);
 }
+
+// ---- Number bases (D22 batch 9) ----
+
+/** Longest number read, in characters: BigInt work on longer text gets slow, and nobody converts more by hand. */
+export const BASE_MAX_CHARS = 4096;
+const DIGITS = '0123456789abcdefghijklmnopqrstuvwxyz';
+const PREFIX: Record<string, number> = { '0x': 16, '0b': 2, '0o': 8 };
+
+export interface BaseReading {
+  /** The base the input was read in. */
+  from: number;
+  value: bigint;
+  /** The number written in each base asked for. */
+  out: { base: number; text: string }[];
+}
+
+/** Puts a separator every `size` digits, counting from the right, keeping a minus sign in front. */
+export function groupDigits(text: string, size: number, sep = ' '): string {
+  const neg = text.startsWith('-');
+  const digits = neg ? text.slice(1) : text;
+  const parts: string[] = [];
+  for (let end = digits.length; end > 0; end -= size) parts.unshift(digits.slice(Math.max(0, end - size), end));
+  return (neg ? '-' : '') + parts.join(sep);
+}
+
+/**
+ * Reads a whole number in base 2 to 36 ('auto' reads 0x, 0b and 0o prefixes, else decimal) and writes it in each
+ * of `to`. Spaces and underscores between digits are ignored. Fractions are refused rather than rounded.
+ */
+export function convertBase(input: string, from: number | 'auto', to: readonly number[]): BaseReading {
+  let s = input.trim().replace(/[\s_]/g, '');
+  if (!s) throw new ToolboxError('empty', 'Type a number first.');
+  if (s.length > BASE_MAX_CHARS) throw new ToolboxError('too-long', `That is more than ${BASE_MAX_CHARS.toLocaleString('en')} characters.`);
+  let neg = false;
+  if (s[0] === '-' || s[0] === '+') {
+    neg = s[0] === '-';
+    s = s.slice(1);
+  }
+  let base = from === 'auto' ? 10 : from;
+  const prefix = PREFIX[s.slice(0, 2).toLowerCase()];
+  if (prefix && (from === 'auto' || from === prefix)) {
+    base = prefix;
+    s = s.slice(2);
+  }
+  if (!Number.isInteger(base) || base < 2 || base > 36) throw new ToolboxError('unsupported', 'Choose a base from 2 to 36.');
+  if (/[.,]/.test(s)) throw new ToolboxError('unsupported', 'Whole numbers only: this converter does not read fractions.');
+  if (!s) throw new ToolboxError('empty', 'Type some digits after the prefix.');
+  const allowed = DIGITS.slice(0, base);
+  let value = 0n;
+  const big = BigInt(base);
+  for (const ch of s.toLowerCase()) {
+    const d = allowed.indexOf(ch);
+    if (d === -1) {
+      const what = base <= 10 ? `0 to ${base - 1}` : `0 to 9 and a to ${DIGITS[base - 1]}`;
+      throw new ToolboxError('unsupported', `"${ch}" is not a digit in base ${base}, which uses ${what}.`);
+    }
+    value = value * big + BigInt(d);
+  }
+  if (neg) value = -value;
+  return { from: base, value, out: to.map((b) => ({ base: b, text: value.toString(b) })) };
+}
