@@ -122,14 +122,18 @@ export async function convertVideo(file: File, o: ConvertOptions): Promise<Blob>
   }
 }
 
-/** The sound track on its own: an .m4a when the browser can write one, else a .wav (no encoder needed). */
+/**
+ * The sound track on its own: an .m4a when the browser can write AAC (or the video's sound already is AAC), else a
+ * .wav (no encoder needed). M4A always means AAC: without `codec: 'aac'` a browser with only an Opus encoder would put
+ * Opus in an .m4a, which many players refuse.
+ */
 export async function extractAudio(file: File, onProgress?: (share: number) => void, signal?: AbortSignal): Promise<{ blob: Blob; ext: 'm4a' | 'wav' }> {
   for (const ext of ['m4a', 'wav'] as const) {
     const input = open(file);
     const output = new Output({ format: ext === 'm4a' ? new Mp4OutputFormat({ fastStart: 'in-memory' }) : new WavOutputFormat(), target: new BufferTarget() });
     try {
       if (!(await input.getPrimaryAudioTrack())) throw new ToolboxError('unsupported', `"${file.name}" has no sound to extract.`);
-      const conversion = await Conversion.init({ input, output, tracks: 'primary', showWarnings: false, video: { discard: true } });
+      const conversion = await Conversion.init({ input, output, tracks: 'primary', showWarnings: false, video: { discard: true }, ...(ext === 'm4a' ? { audio: { codec: 'aac' } } : {}) });
       if (!conversion.isValid && ext === 'm4a') continue;
       await run(conversion, onProgress, signal);
       const buffer = output.target.buffer;
