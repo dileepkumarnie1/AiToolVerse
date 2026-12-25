@@ -315,3 +315,19 @@ export function TextInput({ id, label, value, onChange, accept, placeholder, max
 
 /** Where a JSON mistake is, in words. */
 export const where = (e: JsonError) => `Line ${e.line}, column ${e.column}${e.path ? ` (at ${e.path})` : ''}: ${e.message}`;
+
+export type Indent = 2 | 4 | 'tab';
+
+/** "Indent with 2 spaces, 4 spaces or tabs", shared by the code, SQL and XML formatters (D22 batch 9). */
+export function IndentSelect({ value, onChange }: { value: Indent; onChange: (v: Indent) => void }) {
+  return (
+    <label className="tb-field">
+      <span className="text-sm">Indent with</span>
+      <select className="input" value={String(value)} onChange={(e) => onChange(e.target.value === 'tab' ? 'tab' : (Number(e.target.value) as 2 | 4))}>
+        <option value="2">2 spaces</option>
+        <option value="4">4 spaces</option>
+        <option value="tab">Tabs</option>
+      </select>
+    </label>
+  );
+}

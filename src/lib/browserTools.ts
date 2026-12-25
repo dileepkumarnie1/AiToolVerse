@@ -49,10 +49,30 @@ const ALSO: Record<string, string[]> = {
   wav: ['audio', 'wav'],
   m4a: ['audio', 'm4a'],
   music: ['music', 'audio'],
+  prettify: ['beautify', 'format'],
+  pretty: ['beautify', 'format'],
+  formatter: ['format', 'beautify'],
+  uglify: ['minify'],
+  compressor: ['minify', 'compress'],
+  crontab: ['cron'],
+  schedule: ['cron'],
+  hex: ['hexadecimal'],
+  binary: ['binary'],
+  dotenv: ['env'],
+  config: ['env', 'ini'],
+  md: ['markdown'],
+  js: ['javascript', 'js'],
+  beautifier: ['beautify'],
+  minifier: ['minify'],
+  validator: ['check'],
+  validate: ['check'],
 };
 
-/** A query word matches a text word when it starts it ("comp" matches "compress"), or equals it once a plural s is dropped. */
-const hitsOne = (q: string, text: string[]) => text.some((w) => w.startsWith(q) || (q.length > 3 && q.endsWith('s') && w === q.slice(0, -1)));
+/**
+ * A query word matches a text word when it starts it ("comp" matches "compress"), or equals it once a plural s is
+ * dropped. A word of one or two letters must match a whole word, so "js" never finds "json".
+ */
+const hitsOne = (q: string, text: string[]) => text.some((w) => (q.length <= 2 ? w === q : w.startsWith(q)) || (q.length > 3 && q.endsWith('s') && w === q.slice(0, -1)));
 const hits = (q: string, text: string[]) => hitsOne(q, text) || (ALSO[q] ?? []).some((a) => hitsOne(a, text));
 
 /**

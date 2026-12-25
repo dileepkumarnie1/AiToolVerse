@@ -27,6 +27,14 @@ import PasswordTool from '../../components/toolbox/PasswordTool';
 import MediaTool, { type MediaMode } from '../../components/toolbox/MediaTool';
 import ScreenRecorder from '../../components/toolbox/ScreenRecorder';
 import PdfToImage from '../../components/toolbox/PdfToImage';
+import CodeTool from '../../components/toolbox/CodeTool';
+import MinifyTool from '../../components/toolbox/MinifyTool';
+import SqlTool from '../../components/toolbox/SqlTool';
+import CronTool from '../../components/toolbox/CronTool';
+import BaseTool from '../../components/toolbox/BaseTool';
+import HtmlMarkdownTool from '../../components/toolbox/HtmlMarkdownTool';
+import XmlTool from '../../components/toolbox/XmlTool';
+import ConfigTool from '../../components/toolbox/ConfigTool';
 import ColorTool from '../../components/toolbox/ColorTool';
 import ColorPicker from '../../components/toolbox/ColorPicker';
 import QrScan from '../../components/toolbox/QrScan';
@@ -133,6 +141,14 @@ const mediaModes = { 'trim-audio': 1, 'convert-audio': 1, 'merge-videos': 1, 'ad
       {/* pdf.js needs browser APIs at load, so this island is drawn in the browser only. */}
       {page.slug === 'pdf-to-image' && <PdfToImage client:only="react" />}
       {page.slug === 'password-generator' && <PasswordTool client:load />}
+      {page.slug === 'code-beautifier' && <CodeTool client:load />}
+      {page.slug === 'code-minifier' && <MinifyTool client:load />}
+      {page.slug === 'sql-formatter' && <SqlTool client:load />}
+      {page.slug === 'cron-expression-explainer' && <CronTool client:load />}
+      {page.slug === 'number-base-converter' && <BaseTool client:load />}
+      {page.slug === 'html-to-markdown' && <HtmlMarkdownTool client:load />}
+      {page.slug === 'xml-formatter' && <XmlTool client:load />}
+      {page.slug === 'env-to-json' && <ConfigTool client:load />}
       {page.slug === 'color-converter' && <ColorTool client:load />}
       {page.slug === 'image-color-picker' && <ColorPicker client:load />}
       {page.slug === 'qr-code-scanner' && <QrScan client:load />}
