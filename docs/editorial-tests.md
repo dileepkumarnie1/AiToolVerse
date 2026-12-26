@@ -4,6 +4,8 @@ An editorial test runs several tools on **the same task with the same brief**, r
 
 A test is one file, `src/data/tests/<slug>.json`. The schema is `editorialTestSchema` in `scripts/lib/editorial.mjs`, and `npm run validate` checks every file.
 
+The first pilot is ready to run: `docs/tests/chat-summary-pilot/` has the article, the brief, the rubric with its answer key, and a run sheet.
+
 ## Before you start
 
 - Pick one capability, for example `meeting-notes`. Every tool you test must be listed for it in the catalog.
