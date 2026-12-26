@@ -3547,6 +3547,9 @@ body:has(dialog[open]) .card-status {
 .tb-key-ai {
   --tb-tone: var(--status-warn);
 }
+.tb-key-everyday {
+  --tb-tone: color-mix(in oklab, var(--status-pass) 50%, var(--logo-hi));
+}
 .tb-keys {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.875rem;
@@ -3708,6 +3711,9 @@ body:has(dialog[open]) .card-status {
   }
   .tb-key-ai:is(:hover, :focus-visible) .tb-key-art svg {
     animation: tb-glow 650ms ease-out;
+  }
+  .tb-key-everyday:is(:hover, :focus-visible) .tb-key-art svg {
+    animation: tb-turn 650ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 @keyframes tb-flip {
@@ -3944,4 +3950,29 @@ body:has(dialog[open]) .card-status {
   width: 1.125rem;
   height: 1.125rem;
   accent-color: var(--accent-ink);
+}
+
+/* Time zone converter (D22 batch 10): one row per city, the time on the right; the row wraps on phones. */
+.tb-zones {
+  display: grid;
+  gap: 0.6rem;
+}
+.tb-zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.75rem;
+}
+.tb-zone > :first-child {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.tb-zone-time {
+  text-align: right;
+}
+.tb-zone-remove {
+  min-height: 2.25rem;
 }

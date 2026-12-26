@@ -12,6 +12,7 @@ export type ToolboxErrorCode =
   | 'encrypted'
   | 'unreadable'
   | 'bad-range'
+  | 'bad-input'
   | 'unsupported'
   | 'bad-pattern'
   | 'too-different'

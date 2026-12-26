@@ -12,7 +12,7 @@ import { MAX_MATCHES, MAX_PATTERN } from './toolbox/textTools';
 import { LIST_MAX, LOREM_MAX, PASSWORD_COUNT_MAX, PASSWORD_MAX, PASSWORD_MIN, RANDOM_COUNT_MAX, SLUG_MAX_LINES } from './toolbox/utility';
 import type { Pipeline, Tool } from './types';
 
-export type ToolboxGroup = 'pdf' | 'image' | 'video' | 'data' | 'text' | 'developer' | 'ai';
+export type ToolboxGroup = 'pdf' | 'image' | 'video' | 'data' | 'text' | 'developer' | 'ai' | 'everyday';
 
 export interface ToolboxPage {
   slug: string;
@@ -38,9 +38,9 @@ export interface ToolboxPage {
   icon: string;
 }
 
-export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', video: 'Video and audio', data: 'Data: CSV, JSON and YAML', text: 'Text', developer: 'Developer', ai: 'For AI text' };
+export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', video: 'Video and audio', data: 'Data: CSV, JSON and YAML', text: 'Text', developer: 'Developer', ai: 'For AI text', everyday: 'Everyday' };
 /** The group as it reads inside a sentence: "More free PDF tools". */
-export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', video: 'video tools', data: 'data tools', text: 'text tools', developer: 'developer tools', ai: 'tools for AI text' };
+export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', video: 'video tools', data: 'data tools', text: 'text tools', developer: 'developer tools', ai: 'tools for AI text', everyday: 'everyday calculators' };
 
 const pdfLimits = [
   `Up to ${formatBytes(LIMITS.pdf.maxFileBytes)} per file and ${LIMITS.pdf.maxPages.toLocaleString('en')} pages.`,
@@ -139,6 +139,12 @@ const ICON = {
   turn: 'M4 4h10v10H4zM18 8a6 6 0 0 1-6 12M18 8l-2 3m2-3 3 2',
   pin: 'M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10zM12 9h.01M4 4l16 16',
   favicon: 'M4 4h16v16H4zM8 8h8v8H8z',
+  globe: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18',
+  ruler: 'M3 17 17 3l4 4L7 21zM7 13l2 2M10 10l2 2M13 7l2 2',
+  percent: 'M19 5 5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  cake: 'M4 21h16M5 21v-7h14v7M5 17c2 1 3-1 4.7 0s3.2 1 4.6 0 3 1 4.7 0M12 14v-4M12 7a1.5 1.5 0 0 0 1.5-1.5C13.5 4 12 3 12 3s-1.5 1-1.5 2.5A1.5 1.5 0 0 0 12 7z',
+  calendarPlus: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M12 13v5M9.5 15.5h5',
   base64: 'M7 8l-4 4 4 4M17 8l4 4-4 4M14 5l-4 14',
 };
 
@@ -1174,6 +1180,104 @@ export const TOOLBOX_PAGES: ToolboxPage[] = [
     relatedLine: 'AI PDF tools can read the text in the pages, summarise them and answer questions.',
     icon: ICON.pdfImage,
   },
+  {
+    slug: 'time-zone-converter',
+    group: 'everyday',
+    name: 'Time zone converter',
+    heading: 'Convert a time between time zones',
+    title: 'Time zone converter: what time is it there? Free',
+    description: 'Pick a date and time in one city and see it in others, with daylight saving time worked out. Free, no sign-in, and nothing leaves your browser.',
+    intro: 'See a date and time from one city in other time zones, daylight saving included.',
+    steps: ['Pick the date, time and its time zone.', 'Add the cities you want to see.', 'Read each time, and whether it is the day before or after.'],
+    limits: [
+      'Time zones and daylight saving dates come from your browser, so keep it up to date.',
+      'A time skipped when clocks go forward is refused. A time that happens twice when clocks go back is read as the first one, and marked.',
+    ],
+    related: ['scheduling', 'travel'],
+    relatedLine: 'AI scheduling assistants can find a meeting time that suits everyone.',
+    icon: ICON.globe,
+  },
+  {
+    slug: 'unit-converter',
+    group: 'everyday',
+    name: 'Unit converter',
+    heading: 'Convert units: length, weight, temperature and more',
+    title: 'Unit converter: length, weight, temperature, volume, free',
+    description: 'Convert length, weight, temperature, volume, area, speed, file size and time between metric and US or UK units. Free, no sign-in, works in your browser.',
+    intro: 'Convert length, weight, temperature, volume, area, speed, file size and time.',
+    steps: ['Pick what to convert, like length or weight.', 'Type a number and pick its unit.', 'Read it in every other unit, and copy the one you need.'],
+    limits: [
+      'Answers show up to 10 significant digits.',
+      'Cups, spoons, pints and gallons are US measures, except the UK gallon. A kilobyte here is 1,000 bytes; a kibibyte is 1,024.',
+    ],
+    related: ['study-tools', 'cooking'],
+    relatedLine: 'AI study tools can explain the maths behind a conversion step by step.',
+    icon: ICON.ruler,
+  },
+  {
+    slug: 'percentage-calculator',
+    group: 'everyday',
+    name: 'Percentage calculator',
+    heading: 'Work out percentages',
+    title: 'Percentage calculator: % of a number, change, increase, free',
+    description: 'Find a percentage of a number, what percent one number is of another, the percentage change, or add and take off a percentage. Free, with the working shown.',
+    intro: 'Find a percentage of a number, a percentage change, or add and take off a percentage.',
+    steps: ['Pick the question, like "What is X% of Y?".', 'Type the two numbers.', 'Read the answer and how it was worked out.'],
+    limits: ['Answers show up to 10 significant digits.', 'A change from 0 has no percentage, so it is refused.'],
+    related: ['finance', 'data-analysis'],
+    relatedLine: 'AI finance and data tools can work through bigger sums and spreadsheets.',
+    icon: ICON.percent,
+  },
+  {
+    slug: 'date-difference-calculator',
+    group: 'everyday',
+    name: 'Days between dates',
+    heading: 'Count the days between two dates',
+    title: 'Days between dates: count days, weeks and months, free',
+    description: 'Count the days, weeks, months and years between two dates, and the working days (Monday to Friday). Free, no sign-in, works in your browser.',
+    intro: 'Count the days, weeks, months and working days between two dates.',
+    steps: ['Pick the start and end dates.', 'Choose whether to count the end day too.', 'Read the time between them in years, months and days, and as totals.'],
+    limits: [
+      'Dates are counted on the calendar in use today (Gregorian), from the year 1 to 9999.',
+      'Working days are Monday to Friday. Public holidays are not taken off, because they differ by country.',
+      'A month is counted from a day to the same day next month; 31 January to 28 February is one month.',
+    ],
+    related: ['scheduling', 'finance'],
+    relatedLine: 'AI scheduling assistants can plan the days between, around your calendar.',
+    icon: ICON.calendar,
+  },
+  {
+    slug: 'age-calculator',
+    group: 'everyday',
+    name: 'Age calculator',
+    heading: 'Work out an age',
+    title: 'Age calculator: age in years, months and days, free',
+    description: 'Find an age in years, months and days on any date, the total days and weeks lived, and how long until the next birthday. Free, and the date is never stored.',
+    intro: 'Find an age in years, months and days, and the days to the next birthday.',
+    steps: ['Pick the birth date.', 'Keep today, or pick another day to count to.', 'Read the age and the next birthday.'],
+    limits: ['Dates are counted on the calendar in use today (Gregorian), from the year 1 to 9999.', 'Someone born on 29 February has their birthday on 28 February in other years.', 'The birth date stays on this page. It is never sent or saved.'],
+    related: ['health-fitness', 'finance'],
+    relatedLine: 'AI health and finance tools can plan ahead from an age, like a pension or a training plan.',
+    icon: ICON.cake,
+  },
+  {
+    slug: 'date-calculator',
+    group: 'everyday',
+    name: 'Date calculator',
+    heading: 'Add or subtract days from a date',
+    title: 'Date calculator: add or subtract days, weeks, months, free',
+    description: 'Add or subtract days, weeks, months or years from a date, or count working days only, and see the day of the week. Free, works in your browser.',
+    intro: 'Add or subtract days, weeks, months or years, or working days only.',
+    steps: ['Pick the start date.', 'Type the years, months, weeks and days, and choose add or subtract.', 'Read the new date and its day of the week.'],
+    limits: [
+      'Dates are counted on the calendar in use today (Gregorian), from the year 1 to 9999.',
+      'Months are added first, then weeks and days. 31 January plus one month is the last day of February.',
+      'Working days are Monday to Friday. Public holidays are not taken off.',
+    ],
+    related: ['scheduling', 'legal'],
+    relatedLine: 'AI scheduling assistants can turn a deadline into a plan on your calendar.',
+    icon: ICON.calendarPlus,
+  },
 ];
 
 export const toolboxPageBySlug = new Map(TOOLBOX_PAGES.map((p) => [p.slug, p]));
@@ -1234,6 +1338,13 @@ const HUB_TEXT: Record<ToolboxGroup, Omit<ToolboxHub, 'group'>> = {
     description: 'Estimate prompt tokens, clean text copied from AI chats and save AI answers as PDFs. Free, no sign-in. Your text never leaves your device.',
     intro: 'Estimate tokens, clean up AI text and save answers as PDFs. Every tool runs in your browser.',
     related: 'prompt-tools',
+  },
+  everyday: {
+    heading: 'Free everyday calculators',
+    title: 'Free everyday calculators: time zones, units, percentages, dates, age',
+    description: 'Convert time zones and units, work out percentages, count days between dates, find an age and add days to a date. Free, no sign-in, works in your browser.',
+    intro: 'Time zones, units, percentages, dates and ages. Every calculator runs in your browser.',
+    related: 'scheduling',
   },
   text: {
     heading: 'Free text tools',

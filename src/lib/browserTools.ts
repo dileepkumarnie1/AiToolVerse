@@ -15,7 +15,7 @@ export interface BrowserTool {
 }
 
 /** Words that say nothing about which tool is wanted; they never have to match. */
-const FILLER = new Set(['a', 'an', 'and', 'the', 'to', 'for', 'of', 'in', 'on', 'my', 'me', 'with', 'online', 'free', 'tool', 'tools', 'app', 'ai', 'best', 'how', 'can', 'i', 'browser', 'file', 'files']);
+const FILLER = new Set(['a', 'an', 'and', 'the', 'to', 'for', 'of', 'in', 'on', 'my', 'me', 'with', 'online', 'free', 'tool', 'tools', 'app', 'ai', 'best', 'how', 'can', 'i', 'browser', 'file', 'files', 'many', 'am', 'is', 'it', 'what']);
 
 const norm = (s: string) =>
   s
@@ -66,6 +66,32 @@ const ALSO: Record<string, string[]> = {
   minifier: ['minify'],
   validator: ['check'],
   validate: ['check'],
+  timezone: ['time', 'zone'],
+  timezones: ['time', 'zone'],
+  kg: ['weight'],
+  lb: ['weight'],
+  lbs: ['weight'],
+  pounds: ['weight'],
+  grams: ['weight'],
+  ounces: ['weight'],
+  cm: ['length'],
+  mm: ['length'],
+  inch: ['length'],
+  inches: ['length'],
+  feet: ['length'],
+  ft: ['length'],
+  km: ['length'],
+  miles: ['length'],
+  metres: ['length'],
+  meters: ['length'],
+  celsius: ['temperature'],
+  fahrenheit: ['temperature'],
+  litres: ['volume'],
+  liters: ['volume'],
+  gallons: ['volume'],
+  calculate: ['calculator', 'work'],
+  old: ['age'],
+  birthday: ['age', 'birthday'],
 };
 
 /**

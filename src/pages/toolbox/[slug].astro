@@ -40,6 +40,7 @@ import ColorPicker from '../../components/toolbox/ColorPicker';
 import QrScan from '../../components/toolbox/QrScan';
 import LoremTool from '../../components/toolbox/LoremTool';
 import RandomTool from '../../components/toolbox/RandomTool';
+import EverydayTool, { type EverydayMode } from '../../components/toolbox/EverydayTool';
 import SlugTool from '../../components/toolbox/SlugTool';
 import { capabilityById } from '../../lib/catalog';
 import { GROUP_LABEL, GROUP_PHRASE, hubFor, PRIVACY_LINE, relatedPipelines, relatedTools, TOOLBOX_PAGES, type ToolboxPage } from '../../lib/toolboxPages';
@@ -67,6 +68,7 @@ const pdfMode = {
 const hub = hubFor(page.group);
 const imageMode = { 'compress-image': 'compress', 'resize-image': 'resize' } as const;
 const editMode = { 'convert-image': 'convert', 'crop-image': 'crop', 'rotate-image': 'rotate' } as const;
+const everydayModes: readonly string[] = ['time-zone-converter', 'unit-converter', 'percentage-calculator', 'date-difference-calculator', 'age-calculator', 'date-calculator'];
 const devModes = ['base64-encode-decode', 'url-encode-decode', 'uuid-generator', 'hash-generator', 'jwt-decoder', 'timestamp-converter'] as const;
 const textModes = ['case-converter', 'remove-duplicate-lines', 'sort-lines', 'find-and-replace'] as const;
 const dataModes = ['csv-to-json', 'json-to-csv', 'csv-cleaner', 'json-validator', 'json-diff'] as const;
@@ -154,6 +156,7 @@ const mediaModes = { 'trim-audio': 1, 'convert-audio': 1, 'merge-videos': 1, 'ad
       {page.slug === 'qr-code-scanner' && <QrScan client:load />}
       {page.slug === 'lorem-ipsum-generator' && <LoremTool client:load />}
       {page.slug === 'random-number-generator' && <RandomTool client:load />}
+      {everydayModes.includes(page.slug as EverydayMode) && <EverydayTool client:load mode={page.slug as EverydayMode} />}
       {page.slug === 'slug-generator' && <SlugTool client:load />}
     </div>
 
