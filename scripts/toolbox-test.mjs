@@ -35,6 +35,7 @@ import {
   splitPdf,
 } from '../src/lib/toolbox/pdf.ts';
 import { makeQr, qrPixels, qrSvg } from '../src/lib/toolbox/qr.ts';
+import { addBusinessDays, ageOn, allZones, between, convertUnits, currentZone, dayNumber, UNIT_KINDS, isoDay, longDay, momentIn, parseDay, percent, readNumber, readZones, shiftDay, showNumber, spanText, zoneOffset } from '../src/lib/toolbox/everyday.ts';
 import { sniff } from '../src/lib/toolbox/sniff.ts';
 import { checkVideo, clock, parseTime, planGif, scaledSize, trimRange } from '../src/lib/toolbox/video.ts';
 import { AUDIO_FORMATS, checkAudio, checkAudioDuration, checkMerge, checkPageCount, clampVolume, mergeSize, pageFileName, pageRenderSize, pickRecorderType, soundStarts } from '../src/lib/toolbox/media.ts';
@@ -1615,6 +1616,118 @@ test('browser tools: a two-letter word matches whole words only, so "js" never f
   assert.deepEqual(names('js beautifier'), ['Code beautifier']);
   assert.deepEqual(names('qr'), ['QR code generator']);
   assert.deepEqual(names('json'), ['JSON formatter']);
+});
+
+// --- D22 batch 10: everyday calculators ---
+
+test('dates: month ends, leap years, both directions and working days', () => {
+  const D = (t) => parseDay(t);
+  assert.equal(spanText(between(D('2024-01-31'), D('2024-02-29'))), '1 month');
+  assert.equal(spanText(between(D('2023-01-31'), D('2023-03-01'))), '1 month and 1 day');
+  assert.equal(spanText(between(D('2026-01-01'), D('2026-01-01'))), '0 days');
+  const back = between(D('2026-12-25'), D('2026-12-18'));
+  assert.equal(back.backwards, true);
+  assert.equal(back.totalDays, 7);
+  assert.equal(between(D('2026-12-21'), D('2026-12-28')).workingDays, 5);
+  assert.equal(between(D('2026-01-01'), D('2026-12-31'), true).totalDays, 365);
+  assert.equal(longDay(D('2026-12-25')), 'Friday, 25 December 2026');
+  assert.equal(longDay(D('0001-01-01')), 'Monday, 1 January 1');
+  assert.equal(dayNumber(D('1970-01-01')), 0);
+  assert.throws(() => parseDay('2026-02-29'), /does not exist/);
+  assert.throws(() => parseDay(''), /missing/);
+});
+
+test('age: years, months and days; 29 February birthdays fall on 28 February', () => {
+  const a = ageOn(parseDay('1990-06-15'), parseDay('2026-12-25'));
+  assert.equal(spanText(a), '36 years, 6 months and 10 days');
+  assert.equal(isoDay(a.nextBirthday), '2027-06-15');
+  assert.equal(a.daysToBirthday, 172);
+  assert.equal(a.turns, 37);
+  const leap = ageOn(parseDay('2000-02-29'), parseDay('2001-02-28'));
+  assert.equal(spanText(leap), '1 year');
+  assert.equal(leap.daysToBirthday, 0);
+  assert.throws(() => ageOn(parseDay('2030-01-01'), parseDay('2026-01-01')), /after/);
+});
+
+test('date calculator: months clamp to the month end; working days skip weekends', () => {
+  const none = { years: 0, months: 0, weeks: 0, days: 0, workingDays: false };
+  assert.equal(isoDay(shiftDay(parseDay('2026-01-31'), { ...none, months: 1 }, 1)), '2026-02-28');
+  assert.equal(isoDay(shiftDay(parseDay('2026-03-31'), { ...none, months: 1 }, -1)), '2026-02-28');
+  assert.equal(isoDay(shiftDay(parseDay('2026-12-25'), { ...none, days: 5, workingDays: true }, 1)), '2027-01-01');
+  assert.equal(isoDay(addBusinessDays(parseDay('2026-12-28'), -1)), '2026-12-25');
+  assert.equal(isoDay(shiftDay(parseDay('2026-12-25'), { ...none, years: 1, weeks: 2 }, 1)), '2028-01-08');
+  assert.throws(() => shiftDay(parseDay('2026-01-01'), { ...none, days: 1.5 }, 1), /whole number/);
+  assert.throws(() => shiftDay(parseDay('9999-12-01'), { ...none, months: 1 }, 1), /outside/);
+});
+
+test('percentages: five questions, the working shown, no division by 0', () => {
+  assert.equal(percent('of', 15, 200).sentence, '15% of 200 is 30.');
+  assert.equal(percent('what', 30, 120).value, 25);
+  assert.equal(percent('change', 80, 100).sentence, 'From 80 to 100 is an increase of 25%.');
+  assert.equal(percent('change', 100, 80).sentence, 'From 100 to 80 is a decrease of 20%.');
+  assert.equal(percent('increase', 10, 50).value, 55);
+  assert.equal(percent('decrease', 20, 50).value, 40);
+  assert.throws(() => percent('what', 1, 0), /cannot be 0/);
+  assert.throws(() => percent('change', 0, 5), /from 0/);
+  assert.equal(readNumber('1,234.5'), 1234.5);
+  assert.equal(readNumber(' 12% '), 12);
+  assert.throws(() => readNumber('12abc'), /not a number/);
+  assert.equal(showNumber(0.1 + 0.2), '0.3');
+  assert.equal(showNumber(123456789.123), '123,456,789.1');
+});
+
+test('units: exact definitions, temperature offsets, absolute zero refused', () => {
+  const at = (kind, v, from, to) => convertUnits(kind, v, from).find((r) => r.unit.id === to).value;
+  assert.equal(showNumber(at('length', 1, 'mi', 'km')), '1.609344');
+  assert.equal(showNumber(at('length', 1, 'ft', 'in')), '12');
+  assert.equal(showNumber(at('mass', 1, 'kg', 'lb')), '2.204622622');
+  assert.equal(showNumber(at('volume', 1, 'gal', 'l')), '3.785411784');
+  assert.equal(showNumber(at('volume', 1, 'cup', 'tbsp')), '16');
+  assert.equal(showNumber(at('area', 1, 'acre', 'm2')), '4,046.856422');
+  assert.equal(showNumber(at('temperature', 100, 'c', 'f')), '212');
+  assert.equal(showNumber(at('temperature', 32, 'f', 'k')), '273.15');
+  assert.equal(showNumber(at('data', 1, 'gib', 'mb')), '1,073.741824');
+  assert.throws(() => convertUnits('temperature', -300, 'c'), /absolute zero/);
+  for (const k of UNIT_KINDS) assert.ok(k.pair.every((id) => k.units.some((u) => u.id === id)), k.id);
+});
+
+test('time zones: offsets, the day before, skipped and repeated clock times', () => {
+  const m = momentIn('Asia/Kolkata', { y: 2026, m: 12, d: 25, h: 9, mi: 0 });
+  assert.equal(new Date(m.ms).toISOString(), '2026-12-25T03:30:00.000Z');
+  const [utc, ny, adl] = readZones(m.ms, ['UTC', 'America/New_York', 'Australia/Adelaide'], { y: 2026, m: 12, d: 25 });
+  assert.deepEqual([utc.time, utc.offset], ['03:30', 'UTC']);
+  assert.deepEqual([ny.time, ny.offset, ny.dayShift], ['22:30', 'UTC−5', -1]);
+  assert.deepEqual([adl.time, adl.offset], ['14:00', 'UTC+10:30']);
+  assert.equal(zoneOffset('America/New_York', Date.UTC(2026, 6, 1)), -240);
+  assert.throws(() => momentIn('America/New_York', { y: 2026, m: 3, d: 8, h: 2, mi: 30 }), /does not exist/);
+  const twice = momentIn('America/New_York', { y: 2026, m: 11, d: 1, h: 1, mi: 30 });
+  assert.equal(twice.repeated, true);
+  assert.equal(new Date(twice.ms).toISOString(), '2026-11-01T05:30:00.000Z');
+  assert.throws(() => momentIn('Mars/Olympus', { y: 2026, m: 1, d: 1, h: 0, mi: 0 }), /does not know/);
+  assert.equal(currentZone('Asia/Calcutta'), 'Asia/Kolkata');
+  assert.equal(currentZone('Europe/Paris'), 'Europe/Paris');
+  const zones = allZones();
+  assert.ok(zones.length > 300 && !zones.includes('Asia/Calcutta') && !zones.includes('Asia/Kolkata') && new Set(zones).size === zones.length);
+});
+
+test('browser tools: everyday questions find the calculators (D22 batch 10)', () => {
+  const list = [
+    { slug: 'time-zone-converter', name: 'Time zone converter', group: 'Everyday', intro: 'See a date and time from one city in other time zones, daylight saving included.', words: 'Convert a time between time zones' },
+    { slug: 'unit-converter', name: 'Unit converter', group: 'Everyday', intro: 'Convert length, weight, temperature, volume, area, speed, file size and time.', words: 'Convert units: length, weight, temperature and more' },
+    { slug: 'percentage-calculator', name: 'Percentage calculator', group: 'Everyday', intro: 'Find a percentage of a number, a percentage change, or add and take off a percentage.', words: 'Work out percentages' },
+    { slug: 'date-difference-calculator', name: 'Days between dates', group: 'Everyday', intro: 'Count the days, weeks, months and working days between two dates.', words: 'Count the days between two dates' },
+    { slug: 'age-calculator', name: 'Age calculator', group: 'Everyday', intro: 'Find an age in years, months and days, and the days to the next birthday.', words: 'Work out an age' },
+    { slug: 'timestamp-converter', name: 'Unix timestamp converter', group: 'Developer', intro: 'Turn a Unix timestamp into a date, or a date into a timestamp.', words: 'Convert a Unix timestamp' },
+  ];
+  const first = (q) => matchBrowserTools(q, list)[0]?.slug;
+  assert.equal(first('timezone converter'), 'time-zone-converter');
+  assert.equal(first('kg to lbs'), 'unit-converter');
+  assert.equal(first('celsius to fahrenheit'), 'unit-converter');
+  assert.equal(first('percent'), 'percentage-calculator');
+  assert.equal(first('how many days between dates'), 'date-difference-calculator');
+  assert.equal(first('how old am i'), 'age-calculator');
+  assert.equal(first('calculate age'), 'age-calculator');
+  assert.equal(first('unix timestamp'), 'timestamp-converter');
 });
 
 for (const [name, fn] of tests) {
