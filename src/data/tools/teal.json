@@ -1,0 +1,27 @@
+{
+  "slug": "teal",
+  "name": "Teal",
+  "url": "https://www.tealhq.com/",
+  "tagline": "Resume builder and job tracker that tailors your resume to each job description with AI.",
+  "about": "Teal helps you make an applicant-tracking-friendly resume and a version for every job you apply to, highlighting the keywords a posting asks for. A Chrome extension saves jobs from over 40 job boards into one tracker, and AI writes resume bullets, summaries and cover letters.",
+  "pros": [
+    "Free plan includes unlimited resumes and job tracking.",
+    "Keyword matching against each job description.",
+    "Chrome extension saves jobs from many job boards."
+  ],
+  "cons": [
+    "AI writing is limited to a few credits on the free plan.",
+    "Paid plan is billed weekly, which adds up over a long search."
+  ],
+  "capabilities": [
+    "resume-career",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 72,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "wanderlog",
+  "name": "Wanderlog",
+  "url": "https://wanderlog.com/",
+  "tagline": "Trip planner that puts your itinerary and map in one view, with AI suggestions and route planning.",
+  "about": "Wanderlog builds a day-by-day itinerary with every place on a map, lets friends edit the plan together, imports flight and hotel bookings, and suggests things to do. Pro adds offline maps, route optimisation, automatic import from Gmail, export to Google Maps and unlimited AI help.",
+  "pros": [
+    "Itinerary and map side by side.",
+    "Free plan includes live collaboration with friends.",
+    "Route optimisation for road trips on Pro."
+  ],
+  "cons": [
+    "Offline access and route optimisation need Pro.",
+    "AI help is limited on the free plan."
+  ],
+  "capabilities": [
+    "travel",
+    "scheduling"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 68,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "jobscan",
+  "name": "Jobscan",
+  "url": "https://www.jobscan.co/",
+  "tagline": "Resume checker that compares your resume with a job posting and the applicant tracking system screening it.",
+  "about": "Jobscan scores how well your resume matches a job description, lists missing skills and keywords, and tailors its advice to the applicant tracking system the employer uses. Paid plans add AI rewrites, cover letters, LinkedIn profile advice, job matching and a few automatic applications.",
+  "pros": [
+    "Match report shows missing skills and keywords.",
+    "Advice tailored to the specific applicant tracking system.",
+    "Free plan includes a few scans each month."
+  ],
+  "cons": [
+    "Free plan allows only 5 scans a month.",
+    "Premium costs more than most resume builders."
+  ],
+  "capabilities": [
+    "resume-career",
+    "hr-recruiting"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 68,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

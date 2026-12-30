@@ -1,0 +1,30 @@
+{
+  "slug": "monica",
+  "name": "Monica",
+  "url": "https://monica.im/",
+  "tagline": "All-in-one AI assistant that brings several leading chat models to a browser sidebar, desktop and phone.",
+  "about": "Monica lets you chat with models from OpenAI, Anthropic, Google and others in one place, and adds a browser sidebar and a toolbar that explains, translates or summarises text you select on any page. It also writes and rewrites text, searches, generates images and video, and has apps for Mac, Windows, iOS and Android.",
+  "pros": [
+    "Several leading models in one subscription.",
+    "Sidebar and selection toolbar work on any web page.",
+    "Free plan with a daily allowance of basic models."
+  ],
+  "cons": [
+    "The best models and image or video tools need a paid plan.",
+    "Many features overlap with what ChatGPT or Gemini offer directly."
+  ],
+  "capabilities": [
+    "chat-assistant",
+    "browser",
+    "summarization",
+    "translation",
+    "writing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 72,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

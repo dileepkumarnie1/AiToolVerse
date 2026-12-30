@@ -102,6 +102,11 @@ News from the round-ups that touches tools already listed. The weekly health che
 | Augment Code | /tools/augment-code/ | Its agent products (Cosmos, Auggie CLI, Context Engine) were sold to Harness on 8 October 2026. | Check what the site still offers. |
 | Howie | /tools/howie/ | Bought by Google Labs (16 November 2026). | Check the site. |
 
+## Progress
+
+- 30 Dec 2026: added iLovePDF, Turnitin, Monica, Sider, Teal, Jobscan, Mindtrip and Wanderlog. Skipped: remove.bg (its site now redirects to Canva's background remover; Canva is listed), Hedra (now a model-inference company, no longer an avatar video app), Final Round AI (its main product suggests answers privately during live interviews; owner decided on 30 Dec 2026 to leave it out, so don't suggest it again). Copyleaks, Gauth, TurboScribe and Merlin block automated browsers: check them in a normal browser.
+- 30 Dec 2026: removed Reve, Vellum and Sweep (#251).
+
 ## Suggested next step
 
 1. Recheck the eight entries above (the next health review, or a small manual update).

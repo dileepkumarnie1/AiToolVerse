@@ -1,0 +1,29 @@
+{
+  "slug": "sider",
+  "name": "Sider",
+  "url": "https://sider.ai/",
+  "tagline": "AI sidebar and browser agent that summarises pages and carries out tasks across websites.",
+  "about": "Sider adds an AI sidebar to Chrome and other browsers. Chat summarises, explains and translates web pages, PDFs and YouTube videos; Hand is a browser agent that researches, compares and fills in information across real websites; Code changes how a site looks and remembers it. Paid plans add a cloud computer so the agent can keep working.",
+  "pros": [
+    "Chat with many leading models from any page.",
+    "Browser agent can compare and collect information across sites.",
+    "Apps for Mac, Windows, iOS and Android as well as the extension."
+  ],
+  "cons": [
+    "Most features run on credits from paid plans.",
+    "A browser agent acting on real sites needs care with what it can reach."
+  ],
+  "capabilities": [
+    "browser",
+    "agents",
+    "chat-assistant",
+    "summarization"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 70,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}
