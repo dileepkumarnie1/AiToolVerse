@@ -1,0 +1,28 @@
+{
+  "slug": "msty-studio",
+  "name": "Msty Studio",
+  "url": "https://msty.ai/products/studio/",
+  "tagline": "Desktop app for chatting with local and online AI models side by side, with personas and your own documents.",
+  "about": "Msty Studio runs on macOS, Windows and Linux. It brings local engines such as Ollama, llama.cpp and MLX together with hosted providers, so you can compare models in split chats and build reusable personas and workflows. The free version is for personal, non-commercial use.",
+  "pros": [
+    "Runs local models next to online ones in the same chat.",
+    "Free for personal use on Mac, Windows and Linux.",
+    "Lifetime licence available instead of a subscription."
+  ],
+  "cons": [
+    "Free version is for non-commercial use only.",
+    "More settings than a simple chat app."
+  ],
+  "capabilities": [
+    "private-ai",
+    "chat-assistant",
+    "agents"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 60,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "tactiq",
+  "name": "Tactiq",
+  "url": "https://tactiq.io/",
+  "tagline": "Browser extension that transcribes and summarises Google Meet, Zoom and Teams calls without a bot joining.",
+  "about": "Tactiq runs in your browser during Google Meet, Zoom and Microsoft Teams calls and writes a live transcript without adding a bot or recording. After the call it produces notes, action items and summaries, and you can ask questions about past meetings.",
+  "pros": [
+    "No bot joins the call.",
+    "Free to start, no card needed.",
+    "Exports to Google Docs, Notion and Slack."
+  ],
+  "cons": [
+    "Needs the Chrome extension running during the call.",
+    "Advanced AI features need a paid plan."
+  ],
+  "capabilities": [
+    "meeting-notes",
+    "transcription",
+    "summarization"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

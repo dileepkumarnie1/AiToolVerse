@@ -1,0 +1,25 @@
+{
+  "slug": "lensa",
+  "name": "Lensa",
+  "url": "https://lensa.app/",
+  "tagline": "Phone photo editor with one-tap AI effects, portrait retouching and background removal.",
+  "about": "Lensa edits selfies and portraits on your phone: AI effects and presets, skin and face retouching, background blur and removal, and an eraser for unwanted objects. It is free to download with a paid subscription for more features.",
+  "pros": [
+    "One-tap effects and portrait retouching.",
+    "Background removal and object eraser built in."
+  ],
+  "cons": [
+    "Many features need a subscription.",
+    "Aimed at selfies and social posts rather than general photo editing."
+  ],
+  "capabilities": [
+    "photo-editing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

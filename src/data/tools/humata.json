@@ -1,0 +1,27 @@
+{
+  "slug": "humata",
+  "name": "Humata",
+  "url": "https://www.humata.ai/",
+  "tagline": "Ask questions across your PDFs and documents and get answers with citations to the source.",
+  "about": "Humata lets you upload many documents and ask questions across them, summarise and compare papers, and see cited links back to the source text. It can also be embedded in a web page to answer questions from your documents.",
+  "pros": [
+    "Answers cite the passage they come from.",
+    "Works across many files at once.",
+    "Can be embedded on your own site."
+  ],
+  "cons": [
+    "Free plan covers only 60 pages.",
+    "Team features need a paid plan."
+  ],
+  "capabilities": [
+    "pdf-documents",
+    "research-search"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "venice",
+  "name": "Venice",
+  "url": "https://venice.ai/",
+  "tagline": "Private chat, image and video app that runs open models without storing your conversations on its servers.",
+  "about": "Venice gives access to open-source and leading AI models for text, images, video and code, with privacy as its focus. Every plan, including the free one, includes its unrestricted models; paid plans add more daily use and credits for video and music.",
+  "pros": [
+    "Privacy-first: models are run privately or anonymised.",
+    "Free plan with daily text and image prompts.",
+    "One app for chat, images, video and an API."
+  ],
+  "cons": [
+    "Free plan is limited to base models and 10 text prompts a day.",
+    "Video and music need credits on top of a plan."
+  ],
+  "capabilities": [
+    "private-ai",
+    "chat-assistant",
+    "image-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

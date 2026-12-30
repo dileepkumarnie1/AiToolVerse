@@ -1,0 +1,26 @@
+{
+  "slug": "synthflow",
+  "name": "Synthflow",
+  "url": "https://synthflow.ai/",
+  "tagline": "AI voice agents that answer and make calls inside contact-centre phone systems.",
+  "about": "Synthflow sells AI voice agents to contact centres, outsourcers and multi-location brands. The agents resolve routine requests and update the CRM, and connect to systems such as Five9, Genesys, RingCentral and Zoom.",
+  "pros": [
+    "Connects to major contact-centre platforms.",
+    "Agents update your CRM during calls."
+  ],
+  "cons": [
+    "Enterprise only: no free plan, trial or public prices.",
+    "Every deployment starts with a sales call."
+  ],
+  "capabilities": [
+    "phone-answering",
+    "customer-support"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 62,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

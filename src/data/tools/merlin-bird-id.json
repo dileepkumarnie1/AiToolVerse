@@ -1,0 +1,25 @@
+{
+  "slug": "merlin-bird-id",
+  "name": "Merlin Bird ID",
+  "url": "https://merlin.allaboutbirds.org/",
+  "tagline": "Free app from the Cornell Lab of Ornithology that identifies birds from a photo, a recorded song or a few questions.",
+  "about": "Merlin identifies birds you see or hear: upload a photo, record a singing bird, answer simple questions or browse birds in a region. It draws on eBird, a large database of sightings, sounds and photos, and adds range maps, ID tips and a list of your sightings.",
+  "pros": [
+    "Free, from a respected research lab.",
+    "Identifies birds by sound as well as by photo.",
+    "Works for birds anywhere in the world."
+  ],
+  "cons": [
+    "Only for birds."
+  ],
+  "capabilities": [
+    "identify"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 62,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

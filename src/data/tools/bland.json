@@ -1,0 +1,28 @@
+{
+  "slug": "bland",
+  "name": "Bland",
+  "url": "https://www.bland.ai/",
+  "tagline": "Platform for building AI phone agents that handle inbound and outbound calls for regulated industries.",
+  "about": "Bland builds voice agents that answer and make phone calls, send texts and work on the web, running on its own models and infrastructure. It targets healthcare, insurance and financial services, and charges per call minute with no platform fee on its starter plan.",
+  "pros": [
+    "Pay-per-minute starter plan with no platform fee.",
+    "Runs its own models, aimed at regulated industries.",
+    "Agents work over phone, SMS and web."
+  ],
+  "cons": [
+    "Building agents takes developer work.",
+    "Higher plans add a monthly platform fee."
+  ],
+  "capabilities": [
+    "phone-answering",
+    "customer-support",
+    "agents"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "advanced",
+  "popularity": 64,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

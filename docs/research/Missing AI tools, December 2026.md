@@ -106,6 +106,7 @@ News from the round-ups that touches tools already listed. The weekly health che
 
 - 30 Dec 2026: added iLovePDF, Turnitin, Monica, Sider, Teal, Jobscan, Mindtrip and Wanderlog. Skipped: remove.bg (its site now redirects to Canva's background remover; Canva is listed), Hedra (now a model-inference company, no longer an avatar video app), Final Round AI (its main product suggests answers privately during live interviews; owner decided on 30 Dec 2026 to leave it out, so don't suggest it again). Copyleaks, Gauth, TurboScribe and Merlin block automated browsers: check them in a normal browser.
 - 30 Dec 2026: removed Reve, Vellum and Sweep (#251).
+- 30 Dec 2026, medium batch: added 21 (Venice, Msty Studio, TypingMind, Bland, Synthflow, Envision, Lookout, Merlin Bird ID, Mindgrasp, Humata, PDF.ai, Tripo, Nomi, Lensa, FaceApp, Readwise Reader, Tactiq, Eightify, Durable, 10Web, Hostinger Website Builder). Formula Bot is already listed under its new name, Better Analyst. Skipped: Tabnine (its site now redirects to Tricentis), Gemini Code Assist (Google ended the free individual plan on 18 Jun 2026 and moved users to Antigravity, which is listed), Continue (acquired by Cursor; site closed), Roo Code (its site now redirects to Roomote, a different product), Flowise (archived on GitHub), SuperCook (recipe search with no AI).
 
 ## Suggested next step
 

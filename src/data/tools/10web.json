@@ -1,0 +1,27 @@
+{
+  "slug": "10web",
+  "name": "10Web",
+  "url": "https://10web.io/",
+  "tagline": "AI builder for websites, online stores and apps on WordPress, with hosting included.",
+  "about": "10Web builds websites, stores and apps from a prompt, your files or links, on a real WordPress backend with hosting and an online store included. Agencies can white-label it.",
+  "pros": [
+    "Free to build; hosting and a store included.",
+    "Sites run on WordPress, so they can be extended.",
+    "White-label option for agencies."
+  ],
+  "cons": [
+    "Plans limit AI credits and projects.",
+    "WordPress sites need upkeep."
+  ],
+  "capabilities": [
+    "app-builder",
+    "ecommerce"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

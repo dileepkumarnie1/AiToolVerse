@@ -1,0 +1,27 @@
+{
+  "slug": "lookout",
+  "name": "Lookout",
+  "url": "https://support.google.com/accessibility/android/answer/9031274",
+  "tagline": "Free Android app from Google that reads text and identifies objects for people with low vision or blindness.",
+  "about": "Lookout uses the phone camera and generative AI to read text and documents, find and identify objects, describe images, read food labels and money, and more. It was built with the blind and low-vision community and works in over 30 languages.",
+  "pros": [
+    "Free, from Google.",
+    "Several modes, including documents, food labels and currency.",
+    "Works in over 30 languages."
+  ],
+  "cons": [
+    "Android only.",
+    "Some modes work only in certain languages or countries."
+  ],
+  "capabilities": [
+    "accessibility",
+    "identify"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

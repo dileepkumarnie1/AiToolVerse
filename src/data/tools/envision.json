@@ -1,0 +1,26 @@
+{
+  "slug": "envision",
+  "name": "Envision",
+  "url": "https://www.letsenvision.com/app",
+  "tagline": "Free phone app that reads text aloud and describes surroundings for people who are blind or have low vision.",
+  "about": "The Envision app uses the phone camera to read printed and handwritten text in over 60 languages, describe scenes and objects, and answer questions about them through Ask Envision. The company also sells smart glasses that run the same software.",
+  "pros": [
+    "The phone app is free on iOS and Android.",
+    "Reads handwriting and text in over 60 languages.",
+    "Ask questions about the text or scene it describes."
+  ],
+  "cons": [
+    "Hands-free use needs its smart glasses, sold separately."
+  ],
+  "capabilities": [
+    "accessibility",
+    "identify"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "nomi",
+  "name": "Nomi",
+  "url": "https://nomi.ai/",
+  "tagline": "AI companion app with long-term memory, role-play and image generation.",
+  "about": "Nomi is a companion chat app: each Nomi has its own personality and remembers things about you over time. You can chat, role-play, create group chats and generate images. It is on the web and in the app stores, with in-app purchases.",
+  "pros": [
+    "Remembers details from earlier conversations.",
+    "Group chats and image generation."
+  ],
+  "cons": [
+    "A companion app, not a work assistant.",
+    "Extra features need in-app purchases."
+  ],
+  "capabilities": [
+    "chat-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}
