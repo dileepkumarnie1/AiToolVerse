@@ -1,0 +1,27 @@
+{
+  "slug": "mindgrasp",
+  "name": "Mindgrasp",
+  "url": "https://www.mindgrasp.ai/",
+  "tagline": "Study tool that turns lectures, readings and videos into notes, flashcards, quizzes and an AI tutor.",
+  "about": "Mindgrasp takes your course material, such as lecture recordings and documents, and builds a study session from it with notes, a summary, flashcards, quizzes and a tutor you can ask questions.",
+  "pros": [
+    "Builds notes, flashcards and quizzes from one upload.",
+    "Handles lecture recordings as well as documents."
+  ],
+  "cons": [
+    "Full use needs a paid plan.",
+    "Its pricing page could not be read when checked."
+  ],
+  "capabilities": [
+    "study-tools",
+    "summarization",
+    "transcription"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 60,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

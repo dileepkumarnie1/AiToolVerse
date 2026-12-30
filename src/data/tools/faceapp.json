@@ -1,0 +1,25 @@
+{
+  "slug": "faceapp",
+  "name": "FaceApp",
+  "url": "https://www.faceapp.com/",
+  "tagline": "Phone app that edits faces in photos with filters for age, hair, make-up, smiles and backgrounds.",
+  "about": "FaceApp applies photorealistic face filters and edits to selfies, such as ageing, hairstyles, make-up, beards and backgrounds, in one tap. It is free with ads and some filters behind a paid Pro plan.",
+  "pros": [
+    "Realistic face edits in one tap.",
+    "Many free filters."
+  ],
+  "cons": [
+    "Ads in the free version.",
+    "Several filters need the Pro plan."
+  ],
+  "capabilities": [
+    "photo-editing"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 68,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

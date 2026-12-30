@@ -1,0 +1,26 @@
+{
+  "slug": "hostinger-website-builder",
+  "name": "Hostinger Website Builder",
+  "url": "https://www.hostinger.com/website-builder",
+  "tagline": "Drag-and-drop website builder with AI site generation, sold with hosting, a domain and email.",
+  "about": "Hostinger's website builder can create a site with AI or start from a template, then lets you edit it by drag and drop. Plans include hosting, a domain and email, with a 30-day money-back guarantee.",
+  "pros": [
+    "Low-priced plans that include hosting, domain and email.",
+    "AI site generation or templates.",
+    "30-day money-back guarantee."
+  ],
+  "cons": [
+    "No free plan.",
+    "Introductory prices rise at renewal."
+  ],
+  "capabilities": [
+    "app-builder"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

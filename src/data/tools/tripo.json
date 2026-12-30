@@ -1,0 +1,26 @@
+{
+  "slug": "tripo",
+  "name": "Tripo",
+  "url": "https://www.tripo3d.ai/",
+  "tagline": "Makes 3D models from an image or a text description, ready for games, printing and design.",
+  "about": "Tripo generates 3D models online from images or text, with tools for texturing, rigging and exporting to 3D printing, games, animation and product design. Plans give monthly credits; the free plan includes enough for a few models.",
+  "pros": [
+    "Free plan with monthly credits.",
+    "Works from a single image or a text prompt.",
+    "Exports for 3D printing and game engines."
+  ],
+  "cons": [
+    "Credits run out quickly on the free plan.",
+    "Complex models still need cleanup in a 3D editor."
+  ],
+  "capabilities": [
+    "gaming-3d"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

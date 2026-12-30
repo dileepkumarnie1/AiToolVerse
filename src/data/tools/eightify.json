@@ -1,0 +1,26 @@
+{
+  "slug": "eightify",
+  "name": "Eightify",
+  "url": "https://eightify.app/",
+  "tagline": "Browser extension and phone app that summarises YouTube videos into key ideas with timestamps.",
+  "about": "Eightify adds summaries to YouTube: key ideas, timestamped sections, a transcript and an overview of the top comments, in over 40 languages. It works as a Chrome extension and on iOS and Android.",
+  "pros": [
+    "Timestamped summaries inside YouTube.",
+    "Summaries and translations in 40+ languages."
+  ],
+  "cons": [
+    "Only a 7-day free trial, then a subscription.",
+    "Only for YouTube videos."
+  ],
+  "capabilities": [
+    "summarization",
+    "browser"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 58,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "readwise-reader",
+  "name": "Readwise Reader",
+  "url": "https://readwise.io/read",
+  "tagline": "Read-later app for articles, PDFs, newsletters, RSS and YouTube, with highlighting and an AI reading assistant.",
+  "about": "Reader collects everything you want to read in one place, including web articles, PDFs, EPUBs, email newsletters, RSS feeds, YouTube transcripts and X threads. Ghostreader, its AI assistant, answers questions and defines terms as you read, and it can read text aloud.",
+  "pros": [
+    "One inbox for articles, PDFs, newsletters, RSS and video transcripts.",
+    "AI assistant and text to speech while reading.",
+    "Exports highlights to many note apps."
+  ],
+  "cons": [
+    "No free plan after the 30-day trial.",
+    "Many features to learn."
+  ],
+  "capabilities": [
+    "notes-knowledge",
+    "summarization"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 64,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

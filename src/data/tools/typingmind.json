@@ -1,0 +1,27 @@
+{
+  "slug": "typingmind",
+  "name": "TypingMind",
+  "url": "https://www.typingmind.com/",
+  "tagline": "Chat interface for ChatGPT, Claude, Gemini and other models that uses your own API keys and keeps chats on your device.",
+  "about": "TypingMind is a front end for many AI models in one place. You bring your own API keys and pay the providers only for what you use, and your chats are stored locally. It adds projects, agents and plugins, and sells a one-time licence plus a team version.",
+  "pros": [
+    "One-time licence rather than a monthly fee.",
+    "Switch between models from different providers in one chat.",
+    "Chats are stored on your own device."
+  ],
+  "cons": [
+    "Needs your own API keys from each provider.",
+    "You pay the providers' usage costs separately."
+  ],
+  "capabilities": [
+    "chat-assistant",
+    "private-ai"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 62,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}
