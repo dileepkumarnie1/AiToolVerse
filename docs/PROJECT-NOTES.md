@@ -55,4 +55,5 @@ What earlier Claude sessions learned while working with the owner, carried into 
 
 - `docs/research/Features for repeat visits and revenue.md` (December 2026) is the plan for growth. Its top five: Save & watch with real price data, compare rebuilt as a decision tool, a personal weekly email, "My AI stack", and free maker claim-and-verify. It also covers design changes and trust-safe revenue. Suggested order: the analytics key, then step one of Save & watch.
 - `docs/research/AI tools to fill catalog gaps.md` was used for #73–#75.
+- `docs/research/Missing AI tools, December 2026.md`: which major tools are still missing, ordered by audience and thin category, plus closed tools not to add and listed tools hit by shutdowns or takeovers.
 - The notes behind each report are in `docs/research/notes/`.
