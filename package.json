@@ -39,12 +39,12 @@
     "test:visual:baseline": "playwright test tests/visual/visual.spec.ts --update-snapshots=all"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.10",
+    "@astrojs/react": "^7.1.11",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/funnel-display": "^5.3.1",
     "@fontsource-variable/funnel-sans": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "cronstrue": "^3.71.0",
     "csso": "^5.0.5",
     "diff": "^9.0.0",
@@ -52,9 +52,9 @@
     "gifenc": "^1.0.3",
     "js-beautify": "^2.0.3",
     "jsqr": "^1.4.0",
-    "marked": "^18.4.2",
+    "marked": "^18.4.4",
     "mediabunny": "^1.66.8",
-    "minisearch": "^7.2.0",
+    "minisearch": "^7.3.0",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
@@ -68,7 +68,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^1.23.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@astrojs/check": "^0.9.12",
     "@fontsource/funnel-display": "^5.3.1",
     "@fontsource/funnel-sans": "^5.3.1",
