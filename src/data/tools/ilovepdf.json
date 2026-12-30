@@ -1,0 +1,29 @@
+{
+  "slug": "ilovepdf",
+  "name": "iLovePDF",
+  "url": "https://www.ilovepdf.com/",
+  "tagline": "Online PDF toolkit to merge, split, compress, convert, sign and translate documents, with an AI summariser.",
+  "about": "iLovePDF puts dozens of PDF tools in one web app: merging, splitting, compressing, converting to and from Word, PowerPoint, Excel and images, OCR, signing, watermarks and passwords. Its PDF Intelligence tools add an AI summariser and PDF translation that keeps the layout. It also has desktop and mobile apps.",
+  "pros": [
+    "Covers almost every everyday PDF job in one place.",
+    "PDF translation keeps fonts and layout.",
+    "Free plan for occasional use; students can get Premium free for a year."
+  ],
+  "cons": [
+    "The free plan limits how much you can process.",
+    "AI features use credits that come with Premium.",
+    "Files are uploaded to its servers to be processed."
+  ],
+  "capabilities": [
+    "pdf-documents",
+    "summarization",
+    "translation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 78,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

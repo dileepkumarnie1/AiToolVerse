@@ -1,0 +1,27 @@
+{
+  "slug": "turnitin",
+  "name": "Turnitin",
+  "url": "https://www.turnitin.com/",
+  "tagline": "Plagiarism and AI-writing checker that schools and universities use to review student work.",
+  "about": "Turnitin checks student submissions against a large academic database for similarity and flags text that was likely written or paraphrased by AI, including text run through humanizer tools. It plugs into learning management systems and is sold to institutions, along with tools for secure exams and grading such as Gradescope and ExamSoft.",
+  "pros": [
+    "Used by more than 16,000 institutions, so students meet it in class.",
+    "Checks similarity and likely AI writing in one report.",
+    "Works inside learning management systems."
+  ],
+  "cons": [
+    "Sold to schools and universities, not to individuals.",
+    "AI-writing scores are estimates; Turnitin publishes its own false-positive research."
+  ],
+  "capabilities": [
+    "ai-detection",
+    "education-tutor"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 80,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}

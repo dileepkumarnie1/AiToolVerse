@@ -1,0 +1,27 @@
+{
+  "slug": "mindtrip",
+  "name": "Mindtrip",
+  "url": "https://mindtrip.ai/",
+  "tagline": "AI travel assistant that plans trips, finds flights, stays and restaurants, and watches for price drops.",
+  "about": "Mindtrip is a personal travel assistant that learns how you like to travel, suggests flights, stays, restaurants and experiences that fit, and lets you book on Mindtrip or elsewhere. It keeps an eye on price drops, flight changes and restaurant availability during a trip. It has a website and mobile apps.",
+  "pros": [
+    "Remembers your preferences across trips.",
+    "Plans and books flights, stays and restaurants in one place.",
+    "Alerts for price drops and flight changes."
+  ],
+  "cons": [
+    "Recommendations lean on places it can book or partner with.",
+    "Works best for destinations with plenty of listings."
+  ],
+  "capabilities": [
+    "travel",
+    "agents"
+  ],
+  "pricing": "free",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 66,
+  "addedAt": "2026-12-30",
+  "reviewedAt": "2026-12-30",
+  "source": "research"
+}
