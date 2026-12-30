@@ -113,79 +113,30 @@
   font-size: 1.25rem;
 }
 
-/* U20: two of the site's own free features as small raised keys with a shaded picture. On wide screens they stand
-   in a column beside the search (the grid below); on narrower ones they sit under the examples.
-   The search stays the main action. The key's depth follows the primary button (motion.css): a lit top edge,
-   a darker base it sits on, a little lift under the pointer and a press when clicked. */
+/* U20: the site's own free features (Agent check, the browser tools and the MCP connector) as small raised keys with
+   a shaded picture, in one row right under the search and exactly as wide (owner, 30 Dec 2026). The search stays the
+   main action. Every key is the same width and height; on phones each one stacks its picture over its words.
+   The key's depth follows the primary button (motion.css): a lit top edge, a darker base it sits on, a little lift
+   under the pointer and a press when clicked. */
 .hero-tiles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: 1.35rem auto 0;
+  max-width: 42rem;
+  margin: 1.25rem auto 0;
   text-align: left;
 }
-@media (width >= 72rem) {
-  .hero-find {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 42rem) minmax(0, 1fr);
-    grid-template-areas:
-      '. search tiles'
-      '. examples connect';
-    column-gap: 1.5rem;
-  }
-  .hero-find > .hero-search {
-    grid-area: search;
-    align-self: center;
-    width: 100%;
-  }
-  .hero-find > .home-examples {
-    grid-area: examples;
-  }
-  .hero-find > .hero-tiles {
-    grid-area: tiles;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-self: center;
-    justify-self: start;
-    gap: 0.6rem;
-    margin: 2.25rem 0 0;
-  }
-  .hero-tiles .hero-tile {
-    width: 100%;
-  }
-  .hero-find > .hero-connect {
-    grid-area: connect;
-    justify-self: start;
-    align-self: start;
-    width: 14.5rem;
-    max-width: none;
-    margin: 0.6rem 0 0;
-  }
-  .hero-find > .hero-tiles {
-    width: 14.5rem;
-  }
-  .hero-connect-go {
-    display: none;
-  }
+.hero-tiles > li {
+  display: flex;
+  min-width: 0;
 }
-/* The MCP connector: a slim key in the tiles' style, with an accent tint so it reads as new. */
-.hero-connect {
+.hero-tiles .hero-tile {
   width: 100%;
-  max-width: 21.75rem;
-  margin: 0.75rem auto 0;
-  text-align: left;
 }
+/* The MCP connector: the same key, with an accent tint and tag so it reads as new. */
 .hero-tile.hero-connect {
   border-color: color-mix(in oklab, var(--accent) 45%, var(--rule));
   background: linear-gradient(120deg, color-mix(in oklab, var(--accent) 16%, var(--paper-2)), var(--paper-2) 70%);
-}
-.hero-connect .hero-tile-text {
-  flex: 1;
-}
-.hero-tile.hero-connect .hero-tile-line {
-  display: block;
-  font-size: 0.75rem;
 }
 .hero-connect .hero-tile-name {
   white-space: nowrap;
@@ -202,11 +153,6 @@
   letter-spacing: 0.04em;
   line-height: 1.45;
   vertical-align: 0.08em;
-}
-.hero-connect-go {
-  flex-shrink: 0;
-  color: var(--accent-ink);
-  font-weight: 600;
 }
 .hero-tile {
   display: flex;
@@ -313,17 +259,15 @@
 }
 @media (width < 40rem) {
   .hero-tiles {
-    flex-wrap: nowrap;
-    gap: 0.625rem;
-    margin-top: 1.25rem;
-  }
-  .hero-tiles > li {
-    flex: 1 1 0;
-    min-width: 0;
+    gap: 0.5rem;
+    margin-top: 1rem;
   }
   .hero-tile {
-    gap: 0.5rem;
-    padding: 0.4rem 0.625rem 0.4rem 0.4rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.35rem 0.6rem;
+    text-align: center;
   }
   .hero-art {
     width: 2.25rem;
@@ -332,14 +276,23 @@
   .hero-tile-name {
     font-size: 0.8125rem;
   }
+  .hero-connect-tag {
+    margin-right: 0.2rem;
+    padding: 0 0.3rem;
+    font-size: 0.625rem;
+  }
   .hero-tile-line {
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
+    line-height: 1.3;
   }
 }
 
 @media (width < 24rem) {
   .hero-tile-line {
     display: none;
+  }
+  .hero-connect .hero-tile-name {
+    white-space: normal;
   }
 }
 
