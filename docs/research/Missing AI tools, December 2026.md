@@ -104,7 +104,7 @@ News from the round-ups that touches tools already listed. The weekly health che
 
 ## Progress
 
-- 30 Dec 2026: added iLovePDF, Turnitin, Monica, Sider, Teal, Jobscan, Mindtrip and Wanderlog. Skipped: remove.bg (its site now redirects to Canva's background remover; Canva is listed), Hedra (now a model-inference company, no longer an avatar video app), Final Round AI (its main product suggests answers privately during live interviews; owner to decide). Copyleaks, Gauth, TurboScribe and Merlin block automated browsers: check them in a normal browser.
+- 30 Dec 2026: added iLovePDF, Turnitin, Monica, Sider, Teal, Jobscan, Mindtrip and Wanderlog. Skipped: remove.bg (its site now redirects to Canva's background remover; Canva is listed), Hedra (now a model-inference company, no longer an avatar video app), Final Round AI (its main product suggests answers privately during live interviews; owner decided on 30 Dec 2026 to leave it out, so don't suggest it again). Copyleaks, Gauth, TurboScribe and Merlin block automated browsers: check them in a normal browser.
 - 30 Dec 2026: removed Reve, Vellum and Sweep (#251).
 
 ## Suggested next step
