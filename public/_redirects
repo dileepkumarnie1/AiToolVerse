@@ -729,6 +729,14 @@
 /alternatives/fellou                    /tools/perplexity-comet/                      301
 /alternatives/fellou/                   /tools/perplexity-comet/                      301
 
+# 2026-12-30: reve, vellum, sweep
+/alternatives/reve                      /tools/ideogram/                              301
+/alternatives/reve/                     /tools/ideogram/                              301
+/alternatives/vellum                    /tools/openclaw/                              301
+/alternatives/vellum/                   /tools/openclaw/                              301
+/alternatives/sweep                     /tools/jetbrains-ai-assistant/                301
+/alternatives/sweep/                    /tools/jetbrains-ai-assistant/                301
+
 # Wildcard rules stay at the very end. Cloudflare counts every rule after the first wildcard as
 # "dynamic" and allows only 100 of those, so new redirects go above this block.
 # Anything else under the old sections

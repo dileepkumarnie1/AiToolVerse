@@ -13,6 +13,27 @@
     "removedAt": "2026-12-09",
     "reason": "playground.com now redirects to playgroundai.com, the Playground AI design tool that the catalog already lists as Playground AI. The Playground v2 entry is now a duplicate of it."
   },
+  "reve": {
+    "name": "Reve",
+    "replacement": "ideogram",
+    "capability": "image-generation",
+    "removedAt": "2026-12-30",
+    "reason": "Reve ended image generation on reve.com on 27 September 2026 and closed library exports on 31 October; its API ended on 14 August. reve.com now only redirects to a sign-in page. Ideogram covers the same job: images from a prompt, strong text in images and editing."
+  },
+  "sweep": {
+    "name": "Sweep",
+    "replacement": "jetbrains-ai-assistant",
+    "capability": "code-assistant",
+    "removedAt": "2026-12-30",
+    "reason": "Sweep looks abandoned: sweep.dev and its docs no longer load, its JetBrains plugin has had no release since 5 February 2026 and does not support current IDE versions (users ask when it will), and news trackers report the service offline since early November 2026."
+  },
+  "vellum": {
+    "name": "Vellum",
+    "replacement": "openclaw",
+    "capability": "chat-assistant",
+    "removedAt": "2026-12-30",
+    "reason": "Vellum shut down its Personal Assistant Platform: hosted assistants were turned off from 7 November 2026, paid plans cancelled on 2 November, and logins and data ended on 13 December. Only the open-source version remains, no longer maintained. OpenClaw is a maintained open-source personal assistant."
+  },
   "zeekit": {
     "name": "Zeekit",
     "replacement": "doji",
