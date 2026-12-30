@@ -5,6 +5,7 @@ import { AUDIENCES_FILE, INDIA_FILE, PROMPTS_FILE, audiencesSchema, indiaSchema,
 import { reviewFlags } from './lib/copy-rules.mjs';
 import { changeSchema } from './lib/changes.mjs';
 import { editorialTestSchema } from './lib/editorial.mjs';
+import { catalogPages, shadowedPages } from './lib/redirects.mjs';
 
 // Tools added on or after this date must meet the house copy rules (scripts/lib/copy-rules.mjs),
 // including a check against the tool's own site (reviewedAt). A tool that breaks them fails the
@@ -107,6 +108,8 @@ redirectLines.forEach((raw, i) => {
   const target = to.match(/^\/tools\/([a-z0-9-]+)\/$/);
   if (target && !slugs.has(target[1])) errors.push(`${where}: redirects to unknown tool "${target[1]}"`);
 });
+// A rule whose source is a page the build creates would hide that page on the live site.
+errors.push(...shadowedPages(redirectLines.join('\n'), catalogPages([...readToolBySlug.values()], rivals)));
 if (redirectRules > 2000) errors.push(`_redirects has ${redirectRules} rules; Cloudflare allows 2000`);
 if (dynamicRules > 100) errors.push(`_redirects has ${dynamicRules} rules from the first wildcard on; Cloudflare allows 100. Move wildcard rules to the end of the file`);
 

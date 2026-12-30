@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { FACT_KEYS, FRESH_DAYS as SCRIPT_FRESH_DAYS, audiencesSchema, indiaSchema, promptsSchema, toolSchema } from './lib/catalog.mjs';
 import { changeSchema, diffTool, mergeChanges } from './lib/changes.mjs';
+import { catalogPages, shadowedPages } from './lib/redirects.mjs';
 import { budgetPlans, daysSince, describePlan, facetsOf, formatPrice, FRESH_DAYS, isCurrent } from '../src/lib/offer.ts';
 
 let passed = 0;
@@ -213,5 +214,34 @@ test('D20: a prompt needs a real capability and a slug id', () => {
   assert.equal(prompt({ id: 'Make A Quiz' }), false);
   assert.equal(prompt({ capability: 'nope' }), false);
 });
+
+// _redirects runs before static files: a rule on a page the build creates hides it (sider, 30 Dec 2026).
+{
+  const tools = [
+    { slug: 'sider', url: 'https://sider.ai/' },
+    { slug: 'alpha', url: 'https://alpha.example.com/' },
+    { slug: 'alpha-pro', url: 'https://www.alpha.example.com' },
+    { slug: 'beta', url: 'https://beta.example.com/' },
+    { slug: 'gamma', url: 'https://gamma.example.com/' },
+  ];
+  const rivals = { comparedPerGroup: 2, groups: [{ label: 'G', tools: ['alpha', 'alpha-pro', 'beta', 'gamma'] }] };
+  const shadowed = (rules) => shadowedPages(rules, catalogPages(tools, rivals));
+  test('redirects: a rule on a tool page fails, with or without the slash, naming its line', () => {
+    const errors = shadowed('# old site\n/tools/sider /best/browser/ 301\n/tools/sider/ /best/browser/ 301\n');
+    assert.equal(errors.length, 2);
+    assert.match(errors[0], /^_redirects line 2: .*sider.*Remove this rule now that the page exists/);
+    assert.match(errors[1], /^_redirects line 3: /);
+  });
+  test('redirects: alternatives, Markdown and current comparison pages count', () => {
+    assert.equal(shadowed('/alternatives/beta /x/ 301').length, 1);
+    assert.equal(shadowed('/tools/beta.md /x/ 301').length, 1);
+    // alpha-pro shares alpha's website, so the pair built is alpha and beta.
+    assert.equal(shadowed('/compare/alpha-vs-beta/ /x/ 301').length, 1);
+    assert.deepEqual(shadowed('/compare/alpha-vs-alpha-pro/ /x/ 301\n/compare/beta-vs-gamma/ /x/ 301'), []);
+  });
+  test('redirects: rules for pages that are gone pass', () => {
+    assert.deepEqual(shadowed('/tools/old-tool/ /best/chat/ 301\n/tools/sider-old/ /tools/sider/ 301\n/tools /tools/ 301'), []);
+  });
+}
 
 console.log(`${passed} tests passed${process.exitCode ? ', some failed' : ''}.`);
