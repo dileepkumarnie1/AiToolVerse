@@ -70,35 +70,34 @@ test('task cards: one line per card, no overlap at 200% text', async ({ page, pr
   expect(problems).toEqual([]);
 });
 
-// U20: two tiles under the search lead to Agent check and the free browser tools.
-test('home: hero tiles open Agent check and the browser tools', async ({ page, problems }) => {
+// U20: three tiles in one row under the search, as wide as it (owner, 30 Dec 2026): Agent check, the free browser
+// tools and the MCP connector.
+test('home: hero tiles open Agent check, the browser tools and the connector', async ({ page, problems }) => {
   await openSettled(page, '/');
   const tiles = page.locator('.hero-tiles a');
-  await expect(tiles).toHaveCount(2);
+  await expect(tiles).toHaveCount(3);
   await expect(tiles.nth(0)).toHaveAttribute('href', '/agent-ready/');
   await expect(tiles.nth(1)).toHaveAttribute('href', '/toolbox/');
+  await expect(tiles.nth(2)).toHaveAttribute('href', '/connector/');
   await expect(tiles.nth(0)).toContainText('Agent check');
   await expect(tiles.nth(1)).toContainText('Browser tools');
-  // A slim key for the MCP connector sits under the tiles.
-  const connect = page.locator('.hero-connect');
-  await expect(connect).toHaveAttribute('href', '/connector/');
-  const link = (await connect.boundingBox())!;
-  const lastTile = (await tiles.nth(1).boundingBox())!;
-  expect(link.y).toBeGreaterThanOrEqual(lastTile.y + lastTile.height - 1);
-  expect(link.height).toBeLessThan(80);
-  await expect(connect).toContainText('MCP');
+  await expect(tiles.nth(2)).toContainText('MCP');
   await expect(page.locator('footer a[href="/connector/"]')).toHaveCount(1);
-  // The search stays the main action: the tiles sit beside it on wide screens and under it on narrow ones, never above.
+  // The search stays the main action: the row sits under it, above the examples, with the same left and right edges,
+  // and every tile is the same size.
   const search = (await page.locator('.hero-search').boundingBox())!;
-  const first = (await tiles.nth(0).boundingBox())!;
-  const second = (await tiles.nth(1).boundingBox())!;
-  if (first.x >= search.x + search.width) {
-    expect(second.y).toBeGreaterThan(first.y); // one column beside the search
-    expect(first.y).toBeLessThan(search.y + search.height);
-    expect(second.y + second.height).toBeGreaterThan(search.y);
-  } else {
-    expect(search.y).toBeLessThan(first.y);
+  const examples = (await page.locator('.home-examples').boundingBox())!;
+  const boxes = [];
+  for (let i = 0; i < 3; i++) boxes.push((await tiles.nth(i).boundingBox())!);
+  for (const box of boxes) {
+    expect(box.y).toBeGreaterThan(search.y + search.height);
+    expect(box.y + box.height).toBeLessThan(examples.y + 1);
+    expect(Math.abs(box.y - boxes[0].y)).toBeLessThan(1);
+    expect(Math.abs(box.width - boxes[0].width)).toBeLessThan(1);
+    expect(Math.abs(box.height - boxes[0].height)).toBeLessThan(1);
   }
+  expect(Math.abs(boxes[0].x - search.x)).toBeLessThan(2);
+  expect(Math.abs(boxes[2].x + boxes[2].width - (search.x + search.width))).toBeLessThan(2);
   await tiles.nth(1).click();
   await expect(page).toHaveURL(/\/toolbox\/$/);
   expect(problems).toEqual([]);
