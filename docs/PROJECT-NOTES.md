@@ -37,6 +37,10 @@ What earlier Claude sessions learned while working with the owner, carried into 
 - Bot PRs (trending, weekly, discovery, health) send review emails through `scripts/notify-review.sh` (Gmail SMTP secrets). Sent from the owner's Gmail to itself, they arrive already read, which once looked like "no mail".
 - The scheduled agents run on the owner's Pro subscription, not the API, until the site earns money. The cloud environment "Default" needs **Full** network access, or the agents can't reach tool sites.
 - A `gh` token in a session usually can't start workflows (403): ask the owner to press "Run workflow".
+- `npm audit --omit=dev` lists 8 advisories (4 high, 4 moderate), checked 30 Dec 2026. None reaches visitors or the live site, so leave them:
+  - `domutils`, `css-select`, `svgo` (and `astro`, `@astrojs/react` above them): astro's optional SVG optimiser, only loaded when `svgoOptimizer` is turned on in `astro.config.mjs`. It isn't, so this code never runs, not even at build.
+  - `minimatch`, `glob`, `editorconfig` (and `js-beautify` above them): only js-beautify's command-line tool uses them. The code beautifier page bundles the formatter alone.
+  - npm's suggested fix downgrades astro and js-beautify a major version. The patched versions are majors svgo and js-beautify don't support yet. The real fix arrives through Dependabot when they update. Look again only if the list grows, or if the site turns on `svgoOptimizer` or uses js-beautify outside the browser.
 
 ## Catalog history
 
@@ -51,4 +55,5 @@ What earlier Claude sessions learned while working with the owner, carried into 
 
 - `docs/research/Features for repeat visits and revenue.md` (December 2026) is the plan for growth. Its top five: Save & watch with real price data, compare rebuilt as a decision tool, a personal weekly email, "My AI stack", and free maker claim-and-verify. It also covers design changes and trust-safe revenue. Suggested order: the analytics key, then step one of Save & watch.
 - `docs/research/AI tools to fill catalog gaps.md` was used for #73–#75.
+- `docs/research/Missing AI tools, December 2026.md`: which major tools are still missing, ordered by audience and thin category, plus closed tools not to add and listed tools hit by shutdowns or takeovers.
 - The notes behind each report are in `docs/research/notes/`.
