@@ -18,9 +18,71 @@
   navigation: auto;
 }
 
+/* Stand-ins with the web fonts' proportions. The page paints at once in a font the device already has, scaled so its
+   lines run as long and sit as high as Zalando's; when the web fonts arrive the letters change and nothing moves.
+   Arial (or its metric twins on Linux and ChromeOS) on most devices, Roboto on Android. The numbers are measured on
+   the site's own text in a browser: size-adjust is Zalando's line length over the stand-in's (body at weight 400 and
+   600, headings at 500), then set where the fewest elements change their number of lines on real pages (about 3 in
+   1,000 do); the overrides are Zalando's ascent (0.964) and descent (0.25) over that scale. Only the
+   characters the pages use from the Latin files (letters, common punctuation, arrows, the minus and euro signs), so
+   any other character falls through to the system font as before. Re-measure if the
+   typefaces change. */
+@font-face {
+  font-family: 'Zalando Sans Fallback';
+  font-weight: 100 549;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 104.75%;
+  ascent-override: 92%;
+  descent-override: 23.9%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: 'Zalando Sans Fallback';
+  font-weight: 550 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
+  size-adjust: 100%;
+  ascent-override: 96.4%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: 'Zalando Sans Fallback Android';
+  font-weight: 100 900;
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 105.5%;
+  ascent-override: 91.4%;
+  descent-override: 23.7%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: 'Zalando Sans SemiExpanded Fallback';
+  font-weight: 100 900;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 114%;
+  ascent-override: 84.6%;
+  descent-override: 21.9%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: 'Zalando Sans SemiExpanded Fallback Android';
+  font-weight: 100 900;
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 114.5%;
+  ascent-override: 84.2%;
+  descent-override: 21.8%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190-2193, U+2212;
+}
+
 @theme {
-  --font-sans: 'Zalando Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Zalando Sans SemiExpanded Variable', 'Zalando Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Zalando Sans Variable', 'Zalando Sans Fallback', 'Zalando Sans Fallback Android', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'Zalando Sans SemiExpanded Variable', 'Zalando Sans SemiExpanded Fallback', 'Zalando Sans SemiExpanded Fallback Android', 'Zalando Sans Variable', ui-sans-serif, system-ui,
+    sans-serif;
 
   /* Day (light): cool neutrals with a trace of teal. The night look re-points these below. */
   --color-ink-50: oklch(97.5% 0.005 195);

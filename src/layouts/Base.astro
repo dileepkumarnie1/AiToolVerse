@@ -8,8 +8,6 @@ import { THEME_COLORS, THEME_SCRIPT } from '../lib/theme.mjs';
 import { fullTitle as withBrand } from '../lib/seo';
 import { today } from '../lib/offer';
 // The two faces every page shows first. Preloading them stops the headline and text from re-flowing when they arrive.
-import fontDisplay from '@fontsource-variable/zalando-sans-semiexpanded/files/zalando-sans-semiexpanded-latin-wght-normal.woff2?url';
-import fontSans from '@fontsource-variable/zalando-sans/files/zalando-sans-latin-wght-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -56,8 +54,6 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content={THEME_COLORS.dark} />
     <script is:inline set:html={THEME_SCRIPT} />
-    <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={fontSans} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title="This week in AI" href="/weekly/rss.xml" />
     {alternateJson && <link rel="alternate" type="application/json" href={alternateJson} />}
