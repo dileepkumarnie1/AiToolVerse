@@ -703,15 +703,16 @@ html.verse-on .verse-hits {
   }
 }
 /* Below a laptop's width the globe is a horizon: it rises along the hero's bottom edge, under the examples. The room
-   for it is kept from the first paint (wherever scripts run), given back if the scene cannot start, and kept if it
-   started and then stood down (so nothing jumps under a reader). */
+   for it is kept from the first paint wherever the scene may run (THEME_SCRIPT marks the page verse-off before it
+   paints where it will not), and it stays for this page if the scene then cannot start or stands down: giving it
+   back moved the whole page up under a reader about a second after it appeared. */
 @media (width < 68rem) {
   .home-hero {
     --globe: max(135vw, 34rem);
     min-height: 0;
   }
   html[data-js]:not(.verse-off) .home-hero,
-  html.verse-ran .home-hero {
+  html.verse-room .home-hero {
     padding-bottom: 10.5rem;
   }
   .verse-planet {

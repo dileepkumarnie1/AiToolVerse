@@ -8,6 +8,7 @@
  */
 import type { Verse } from './engine';
 import type { ToolHit, ToolSearch } from '../palette';
+import { VERSE_PLAIN_KEY } from '../../lib/theme.mjs';
 
 /** `/data/scene.json` (src/lib/scene.ts): a tool's place in `tools` is its tile in the atlas. */
 interface SceneIndex {
@@ -19,6 +20,9 @@ interface SceneIndex {
 }
 
 const root = document.documentElement;
+// THEME_SCRIPT (src/lib/theme.mjs) marks the page plain before first paint where the scene will not run: the browser
+// asks to save data, the device has little memory, or the scene could not run earlier in this tab.
+const plainAtPaint = root.classList.contains('verse-off');
 const $ = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector);
 const form = $<HTMLFormElement>('#verse-search');
 const input = $<HTMLInputElement>('#verse-q');
@@ -196,6 +200,8 @@ function wireSearch() {
 // ---------- the scene ----------
 function sceneOff() {
   root.classList.remove('verse-on');
+  // On a narrow screen the room for the globe was painted with the page: it stays for this page, so nothing jumps.
+  if (!plainAtPaint) root.classList.add('verse-room');
   root.classList.add('verse-off');
   if (tip) tip.hidden = true;
   if (pause) pause.hidden = true;
@@ -212,7 +218,7 @@ function wireScene(started: Verse, index: SceneIndex) {
   verse = started;
   index.tools.forEach(([slug], i) => tileOf.set(slug, i));
   started.onFail = (why) => {
-    if (why === 'slow') rememberSlow();
+    if (why === 'slow') rememberPlain();
     sceneOff();
   };
   if (planet) {
@@ -309,27 +315,19 @@ function playDemo() {
  * small screens before most visitors see it.
  */
 const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
-// A device that drew the scene too slowly is not asked again in this tab: the next home page starts plain. The
-// mark is one fixed word, kept only until the tab closes, and is never sent anywhere.
-const SLOW_KEY = 'atv_verse_slow_v1';
-function wasSlow(): boolean {
+// A device that cannot draw the scene, or drew it too slowly, is not asked again in this tab: the next home page
+// starts plain before it paints (THEME_SCRIPT reads this mark). The mark is one fixed word, kept only until the tab
+// closes, and is never sent anywhere.
+function rememberPlain() {
   try {
-    return sessionStorage.getItem(SLOW_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-function rememberSlow() {
-  try {
-    sessionStorage.setItem(SLOW_KEY, '1');
+    sessionStorage.setItem(VERSE_PLAIN_KEY, '1');
   } catch {
     // Storage is blocked: the scene is tried again on the next visit, and stands down again.
   }
 }
 function graphics(): WebGL2RenderingContext | null {
-  if (!canvas || !('WebGL2RenderingContext' in window) || wasSlow()) return null;
-  const device = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
-  if (device.connection?.saveData || (device.deviceMemory !== undefined && device.deviceMemory <= 2)) return null;
+  // Save-Data, little memory and this tab's own mark were read before first paint (plainAtPaint).
+  if (plainAtPaint || !canvas || !('WebGL2RenderingContext' in window)) return null;
   try {
     const context = canvas.getContext('webgl2', { alpha: false, antialias: true, depth: true, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
     if (!context) return null;
@@ -362,8 +360,7 @@ async function startScene(context: WebGL2RenderingContext) {
     const counts = index.categories.map(() => 0);
     for (const tool of index.tools) counts[tool[2]] += 1;
     // The canvas needs its size before the scene reads it.
-    // 'verse-ran' stays if the scene later stands down, so the room kept for it stays too and nothing jumps.
-    root.classList.add('verse-on', 'verse-ran');
+    root.classList.add('verse-on');
     const started = engine.createVerse(canvas, context, { tools: index.tools.map((tool) => ({ c: tool[2] })), cats: counts.map((n) => ({ n })), cols: index.cols, cell: index.cell }, atlas);
     if (!started) return sceneOff();
     wireScene(started, index);
@@ -374,8 +371,10 @@ async function startScene(context: WebGL2RenderingContext) {
 
 wireSearch();
 const context = graphics();
-if (!context) sceneOff();
-else {
+if (!context) {
+  sceneOff();
+  rememberPlain();
+} else {
   // The scene itself waits until the page has loaded and the browser is idle, so it never competes with the first paint.
   const whenIdle = () => ('requestIdleCallback' in window ? requestIdleCallback(() => void startScene(context), { timeout: 1200 }) : setTimeout(() => void startScene(context), 150));
   if (document.readyState === 'complete') whenIdle();

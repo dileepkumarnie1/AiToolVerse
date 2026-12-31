@@ -53,18 +53,42 @@ test('home: without graphics the scene stands down and the page is whole', async
   await expect(page.locator('.verse-canvas')).toBeHidden();
   await expect(page.locator('.verse-planet')).toBeHidden();
   await expect(page.locator('#verse-pause')).toBeHidden();
-  // No room is kept for a globe that is not coming.
-  const gap = await page.evaluate(() => {
-    const hero = document.querySelector('.home-hero')!.getBoundingClientRect();
-    const last = document.querySelector('.home-examples')!.getBoundingClientRect();
-    return hero.bottom - last.bottom;
-  });
-  if (page.viewportSize()!.width < 1088) expect(gap).toBeLessThan(80);
+  // On a narrow screen the room for the globe was painted with the page, so it stays for this page: nothing jumps.
+  const narrow = page.viewportSize()!.width < 1088;
+  const gap = () =>
+    page.evaluate(() => {
+      const hero = document.querySelector('.home-hero')!.getBoundingClientRect();
+      const last = document.querySelector('.home-examples')!.getBoundingClientRect();
+      return hero.bottom - last.bottom;
+    });
+  if (narrow) expect(await gap()).toBeGreaterThan(120);
   // Results show each tool's own logo file, never an empty seat waiting for a 3D tile.
   await page.getByRole('searchbox', { name: 'Describe the job, or name a tool' }).fill('logo design');
   await expect(page.locator('#verse-hits .verse-seat').first()).toBeVisible();
   await expect(page.locator('#verse-hits [data-tile]')).toHaveCount(0);
   expect(await page.locator('#verse-hits .verse-seat :is(img, .verse-seat-letter)').count()).toBe(await page.locator('#verse-hits .verse-seat').count());
+  // The same tab does not ask again: the next home page is marked plain before it paints, with no room kept for a
+  // globe that is not coming.
+  await openSettled(page, '/');
+  await expect(page.locator('html')).toHaveClass(/verse-off/);
+  await expect(page.locator('html')).not.toHaveClass(/verse-room/);
+  if (narrow) expect(await gap()).toBeLessThan(80);
+  expect(problems).toEqual([]);
+});
+
+// Where the browser asks to save data, the page is plain from its first paint: no room for the globe, nothing moves.
+test('home: with Save-Data the page starts plain', async ({ page, problems }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { configurable: true, value: { saveData: true } }));
+  await openSettled(page, '/');
+  const html = page.locator('html');
+  await expect(html).toHaveClass(/verse-off/);
+  await expect(html).not.toHaveClass(/verse-room/);
+  if (page.viewportSize()!.width < 1088) {
+    const gap = await page.evaluate(() => document.querySelector('.home-hero')!.getBoundingClientRect().bottom - document.querySelector('.home-examples')!.getBoundingClientRect().bottom);
+    expect(gap).toBeLessThan(80);
+  }
+  await page.getByRole('searchbox', { name: 'Describe the job, or name a tool' }).fill('logo design');
+  await expect(page.locator('#verse-hits .verse-hit')).toHaveCount(4);
   expect(problems).toEqual([]);
 });
 
