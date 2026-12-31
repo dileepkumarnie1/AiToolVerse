@@ -100,7 +100,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U22 | Hero tiles in one row under the search | U20 | shipped #249 | Owner, 29 Dec 2026, high priority for the first build on 30 Dec: Agent check, Browser tools and the MCP connector side by side directly under the search bar, the row's edges lined up with the search bar's, above the "Try" links; nothing beside the search on wide screens. Same icons, words and links; equal widths and heights; on phones each key stacks its picture over its words. Layout only. |
 | D24 | Toolbox: PDF compress and video tools | D22, U19 | shipped | PDF compress, and video compress, convert, trim, video to GIF and audio extract, loaded only on use, in a worker, with size caps; one reviewed CSP change for WebAssembly (owner backlog 2026-12-18) Built (owner chose the browser engine, 21 Dec 2026): Mediabunny (MPL-2.0) on WebCodecs for video, gifenc (MIT) for GIFs, the canvas for PDF photos; static imports on those pages only, no CSP change, no GPL, no WebAssembly. Outputs MP4 or WebM; no in-page video preview (media-src has no blob:). |
 | H09 | Redesign direction: The Verse | - | decided 2026-12-31 | Owner approved the live 3D prototype and chose: the new look on every page first, then the 3D home; keep dark and light; leave the Learn AI block out until Learn AI exists. See "Owner decision 2026-12-31" below |
-| U23 | The new look on every page | H09 | pending | New colours, fonts, top bar and footer on all pages, dark and light. No page layout changes |
+| U23 | The new look on every page | H09 | in review (#258) | New colours, fonts, top bar and footer on all pages, dark and light. No page layout changes |
 | D25 | Scene data for the 3D home | H09 | pending | Build-time logo atlas and a compact scene index, with tests and a size budget |
 | U24 | The 3D home | U23, D25 | pending | The tile globe, glass search, job chart, pipeline chain and compare pair on `/`, with every fallback |
 | U25 | Tool page in the new design | U23 | pending | Facts first, tinted by the tool's logo colour, same data as today |
@@ -639,10 +639,10 @@ The owner wants two of the site's own features to be visible from the first scre
 
 | Earlier rule | Now |
 |---|---|
-| Funnel Display and Funnel Sans | Zalando Sans SemiExpanded for heads, Zalando Sans for text, Azeret Mono for code and figures in data. All three are SIL OFL and served from the site |
+| Funnel Display and Funnel Sans | Zalando Sans SemiExpanded for heads, Zalando Sans for text. Both are SIL OFL and served from the site. Prompts and code keep the system mono face; a mono web font (Azeret Mono) is added only with a screen that needs it (U24) |
 | The existing static water light | The tile scene on the home. Inner pages get a still, quiet ground |
 | No autoplay | On the home the globe turns slowly and the search plays one example by itself. Both stop on any input. A visible Pause control stays. Neither runs under reduced motion |
-| No repetitive glass panels | Glass on two controls only: the top bar and the home search |
+| No repetitive glass panels | Glass on floating controls only: the top bar, the search box and the Compare tray. Never on cards |
 | No global catalog preload | The home may load scene data (one logo atlas and one compact index) after first paint, within the U24 budget, and never before the text is readable |
 
 **Hard limits for every ticket below.**
@@ -659,9 +659,9 @@ The owner wants two of the site's own features to be visible from the first scre
 
 1. Record phone and desktop references of the 18 key pages in both looks from `main`.
 2. Map the prototype's tokens onto the site's tokens: night ground, ink, rule, one jade accent that means "checked at the source"; a light look with the same roles. Check every text and control pair for AA contrast.
-3. Serve the three font families from `public/fonts/` with `font-display: swap`, preload only the two used above the fold, and remove the Funnel files once nothing uses them.
+3. Serve the two font families from the build through `@fontsource-variable` (local files, `font-display: swap`), preload only the two Latin files every page shows first, and remove the Funnel packages once nothing uses them.
 4. Top bar: one floating bar with the wordmark, the main links, search and "Get my plan"; a labelled Menu button on phones. Footer in the same language.
-5. Update `DESIGN.md`: colour, type, the two glass controls and the motion rule above.
+5. Update `DESIGN.md`: colour, type and the glass rule. The motion rule changes with U24, when the home scene arrives.
 
 **Check:** all 18 key pages, phone and desktop, dark and light, 200% zoom, keyboard only, no JavaScript. The Visual check will list every screenshot as changed: label each as the intended new look or fix it. Record transferred font bytes before and after.
 
