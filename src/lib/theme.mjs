@@ -10,6 +10,6 @@
 // When the new page is drawn before its fade rule is read, Chrome cancels the fade inside the new page with no event to
 // reach it, so only that one rejection ("Transition was aborted", InvalidStateError) is marked handled; others still show.
 export const THEME_KEY = 'atv_theme';
-export const THEME_COLORS = { light: '#faf9f5', dark: '#0e1017' };
+export const THEME_COLORS = { light: '#f3f7f5', dark: '#050c0c' };
 
 export const THEME_SCRIPT = `(()=>{var t;try{t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')localStorage.setItem('${THEME_KEY}',t);else t=localStorage.getItem('${THEME_KEY}')}catch(e){}if(t!=='light')t='dark';document.documentElement.dataset.theme=t;document.documentElement.dataset.js='';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'${THEME_COLORS.dark}':'${THEME_COLORS.light}';var q=function(e){var v=e.viewTransition;if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){if(p)p.catch(function(){})})};addEventListener('pageswap',q);addEventListener('pagereveal',q);addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.name==='InvalidStateError'&&/^Transition was aborted/.test(r.message))e.preventDefault()})})()`;

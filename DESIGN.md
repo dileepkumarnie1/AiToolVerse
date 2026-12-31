@@ -1,51 +1,51 @@
 # AIToolVerse design system
 
-The site is a **field guide in two lights**: by day, sunlit white plaster and pool-blue ink (**Refract**); at dusk, slate and smoked glass with one periwinkle signal (**Dusk**). It helps someone pick an AI tool for a goal and shows them the steps. Nothing on the page is decoration for its own sake. Tool logos are the only imagery.
+The site is a **field guide in two lights**: at night, a teal-black ground with cool white ink (**Night**, the default); by day, a pale paper with near-black ink (**Day**). One jade signal marks what was checked at the source. The tools' own logos bring the colour. It helps someone pick an AI tool for a goal and shows them the steps. Nothing on the page is decoration for its own sake. Tool logos are the only imagery.
 
 The source of truth is [`src/styles/global.css`](src/styles/global.css) (tokens and utilities) and [`src/styles/motion.css`](src/styles/motion.css) (components and motion). This file explains the rules behind them. If the two disagree, fix whichever is wrong.
 
 ## Colour
 
-**Which look:** the visitor's own choice from the light/dark switch (remembered), or `?theme=light|dark`; otherwise dark (Dusk), the default. The device's light/dark setting is not used. Without JavaScript the page renders dark. The logic is `THEME_SCRIPT` in `src/lib/theme.mjs` (before first paint) and the switch in `src/scripts/ui.ts`.
+**Which look:** the visitor's own choice from the light/dark switch (remembered), or `?theme=light|dark`; otherwise dark (Night), the default. The device's light/dark setting is not used. Without JavaScript the page renders dark. The logic is `THEME_SCRIPT` in `src/lib/theme.mjs` (before first paint) and the switch in `src/scripts/ui.ts`.
 
-Use the role variables in components, not raw scale values, so both looks work. Values are in `global.css` (`:root` is Refract, `[data-theme='dark']` is Dusk):
+Use the role variables in components, not raw scale values, so both looks work. Values are in `global.css` (`:root` is Day, `[data-theme='dark']` is Night):
 
-| Variable | Light (Refract) | Dark (Dusk) | Use |
+| Variable | Light (Day) | Dark (Night) | Use |
 |---|---|---|---|
-| `--paper` | warm white `oklch(98.2% 0.006 95)` | slate `oklch(17.5% 0.014 268)` | page background |
-| `--paper-2` | white | slate +1 step | cards, inputs, raised surfaces |
-| `--paper-3` | pale water `oklch(94.5% 0.012 215)` | slate +2 steps | monogram tiles, wells |
-| `--rule` / `--rule-strong` | cool grey hairlines | slate hairlines | borders |
-| `--control-line` | cool slate `62%` | pale slate `58%` | input and secondary button outlines, distinct from decorative dividers |
-| `--text` / `--text-strong` | blue-black ink | bone `oklch(96% 0.006 75)` | body / headings |
-| `--muted` | `oklch(50% 0.025 240)` | `oklch(70% 0.016 262)` | secondary text |
-| `--accent` / `--accent-ink` | pool blue `oklch(50% 0.12 234)` / `44%` for text | periwinkle `oklch(77% 0.1 274)` / `80%` for text | the one signal; links, step numbers, active state |
-| `--btn`, `--btn-ink`, `--btn-*` | pool blue, white label | periwinkle, dark label | the primary button and its depth |
-| `--logo-*` | blue, lit from the top left | periwinkle | the mark's shading |
-| `--glass`, `--glass-strong` | paper at 72–86% | slate at 60–78% | header and search box behind a blur |
-| `--card-shadow`, `--card-lift` | water-tinted shadows falling down-right | a lit top edge and a deep drop | cards at rest and on hover |
-| `--sky-1…3` | none | dusk tints at the top of the page | Dusk's sky |
+| `--paper` | pale paper `oklch(97.3% 0.005 165)` | teal-black `oklch(14.5% 0.012 195)` | page background |
+| `--paper-2` | near-white | ground +1 step | cards, inputs, raised surfaces |
+| `--paper-3` | `oklch(94.2% 0.008 165)` | ground +2 steps | monogram tiles, wells |
+| `--rule` / `--rule-strong` | cool grey hairlines | teal-grey hairlines | borders |
+| `--control-line` | `56%` | `58%` | input and secondary button outlines, distinct from decorative dividers (3:1 against the ground) |
+| `--text` / `--text-strong` | near-black teal ink | cool white `oklch(96% 0.005 195)` | body / headings |
+| `--muted` | `oklch(46% 0.012 195)` | `oklch(70% 0.012 195)` | secondary text |
+| `--accent` / `--accent-ink` | dark jade `oklch(44% 0.11 165)` / `40%` for text | bright jade `oklch(83% 0.14 165)` | the one signal: checked at the source, links, step numbers, active state, focus |
+| `--btn`, `--btn-ink`, `--btn-*` | ink key, pale label | white key, dark label | the primary button and its depth |
+| `--logo-*` | jade, lit from the top left | bright jade | the mark's shading |
+| `--glass`, `--glass-strong` | paper at 78–90% | ground at 72–86% | the floating top bar and the search box behind a blur |
+| `--card-shadow`, `--card-lift` | soft neutral shadows | a lit top edge and a deep drop | cards at rest and on hover |
+| `--sky-1…3` | none | none | kept for older rules; no coloured sky in this look |
 
-Scales for Tailwind classes: `ink-50…950` (neutrals) and `brand-50…900` (the signal; `brand-300` is the light tint used on dark fills, `brand-700` is signal text on paper). Dusk re-points both scales, so `text-brand-700`, `bg-ink-950` and friends follow the look.
+Scales for Tailwind classes: `ink-50…950` (neutrals) and `brand-50…900` (the signal; `brand-300` is the light tint used on dark fills, `brand-700` is signal text on paper). Night re-points both scales, so `text-brand-700`, `bg-ink-950` and friends follow the look.
 
 Rules:
-- **One signal per look.** Pool blue by day, periwinkle at dusk. No second accent, no coloured words in headings.
-- **Gradients only where they mean light:** the button's sheen, the mark's shading, Dusk's sky. Never on text or as decoration.
-- **Sunlit water** behind the top of every page: one still picture of light through water, drawn once by a small WebGL shader (`src/scripts/water.ts`, colours `--water-shade` / `--water-light` in [`backgrounds.css`](src/styles/backgrounds.css)). It never moves, fades out before the fold and is faint behind the headline. No image file; without WebGL or JavaScript the page keeps its plain paper.
-- Contrast must pass WCAG AA in both looks (checked on every visible text element when this palette was set; lowest is muted text on `--paper-3` at 5.1:1). Check both looks whenever you put `--muted` or `--accent-ink` on a new surface.
+- **One signal: jade.** Dark jade by day, bright jade at night. It marks what was checked at the source, the current page and focus. No second accent, no coloured words in headings. The primary button is ink, not jade.
+- **Gradients only where they mean light:** the button's sheen and the mark's shading. Never on text or as decoration.
+- **A quiet light** behind the top of every page: one still picture of light through water, drawn once by a small WebGL shader (`src/scripts/water.ts`, colours `--water-shade` / `--water-light` in [`backgrounds.css`](src/styles/backgrounds.css)). It never moves, fades out before the fold and is faint behind the headline. No image file; without WebGL or JavaScript the page keeps its plain paper.
+- Contrast must pass WCAG AA in both looks (computed for every role pair when this palette was set; lowest text pair is muted on `--paper-3` at 6.0:1 by day and 6.3:1 at night; `--control-line` is at least 4.3:1 against the grounds). Check both looks whenever you put `--muted` or `--accent-ink` on a new surface.
 
 ## Type
 
-- **One family in both looks:** **Funnel Display** for headings (`h1`/`h2`, `heading-display`, `heading-xl`, `heading-lg`, `section-title`, `.hero-title`, `.wordmark`, `.pipe-num`, `.vs`) and **Funnel Sans** for everything else. Switching light/dark changes colour, never type.
-- Both are self-hosted through `@fontsource-variable`. Never load fonts from a CDN (CSP `font-src 'self'`; Vite is also told never to inline a font as a `data:` URL).
-- A heading set `font-semibold`/`font-bold` is a small label (card title, sidebar head) and renders in Funnel Sans automatically.
+- **One family, three cuts, in both looks:** **Zalando Sans SemiExpanded** for headings (`h1`/`h2`, `heading-display`, `heading-xl`, `heading-lg`, `section-title`, `.hero-title`, `.wordmark`, `.pipe-num`, `.vs`) and **Zalando Sans** for everything else. Switching light/dark changes colour, never type.
+- Both are SIL OFL, self-hosted through `@fontsource-variable`; `Base.astro` preloads the two Latin files every page shows first. Never load fonts from a CDN (CSP `font-src 'self'`; Vite is also told never to inline a font as a `data:` URL). Do not set `tabular-nums` on the display face: its tabular figures change shape. Prompts and code use the system mono stack (`font-mono`); a mono web font is added only with a screen that needs it (U24).
+- A heading set `font-semibold`/`font-bold` is a small label (card title, sidebar head) and renders in Zalando Sans automatically.
 - Eyebrows (`eyebrow`) are plain sentence case: no capitals, no letter-spacing.
 - Headings `text-wrap: balance`, paragraphs `pretty`, reading width about 65ch.
 - **A short type scale.** Body and UI text use only `text-xs` (0.75rem), `text-sm` (0.875rem), `text-base` (1rem), `text-lg` and `text-xl`; in `motion.css` write those rem values, not in-between ones like 0.8rem. Display sizes live only in the heading utilities above and in named classes. Need another size? Reuse one of these.
-- **Weights:** body 400; display headings 400 (never bold); small labels (card titles, sidebar heads, step numbers) 500–600.
-- **No italics in headings** (Funnel has no italic; the browser would fake one).
-- **Letter spacing tightens as type grows:** headings -0.02em, the largest (`heading-display`, `heading-xl`, `.hero-title`) -0.032em, body text normal. Line height about 1.0–1.08 on display headings.
-- **Card titles stay smaller than section headings**, and in Funnel Sans, so a page reads in one clear order.
+- **Weights:** body 400; display headings 500 (never bold); small labels (card titles, sidebar heads, step numbers) 500–600.
+- **No italics in headings.**
+- **Letter spacing tightens as type grows:** headings -0.03em, the largest (`heading-display`, `heading-xl`, `.hero-title`) -0.038em, body text normal. Line height about 1.0–1.08 on display headings.
+- **Card titles stay smaller than section headings**, and in Zalando Sans, so a page reads in one clear order.
 
 ## Restraint (what keeps pages from looking generated)
 
@@ -60,7 +60,7 @@ Rules:
 Defined in `global.css` (`@utility`): `container-page`, `card`, `card-hover`, `btn`, `btn-primary`, `btn-secondary`, `icon-btn`, `chip`, `eyebrow`, `heading-display`, `heading-xl`, `heading-lg`, `muted`, `input`.
 
 Defined in `motion.css`:
-- Layout: `.rule-top` (hairline section divider), `.fact-row` (label/value facts on tool pages), `.note` (tip box), `.glass` (a solid raised sheet; the name is historical). The real glass is `.site-header` and `.palette-box` (blur over `--glass`), plus Dusk's `.card`.
+- Layout: `.rule-top` (hairline section divider), `.fact-row` (label/value facts on tool pages), `.note` (tip box), `.glass` (a solid raised sheet; the name is historical). The real glass is the floating top bar (`.site-header`), the search box (`.palette-box`) and the Compare tray (`.ctray`), each a blur over `--glass`. Cards are solid.
 - Depth: `.btn-primary` (sheen, lit top edge, a base it presses into), `.logo-mark` with `.logo-stop-*` (the shaded mark; `Logo.astro` needs a unique `id` per instance for its gradients).
 - Pipelines (the signature element): `.steps` / `.step`, `.pipe-step` / `.pipe-num` (numbered steps with real tool logos), `.flow`.
 - Lists: `.plus-list` / `.minus-list` (pros and cons), `.cat-index` / `.cat-link`, `.try-link`.
@@ -78,7 +78,7 @@ Reuse these before writing new styles. A new pattern goes into `motion.css` with
 
 ### Shared navigation and controls
 
-- Keep the sticky bar one row high (4rem plus a hairline). Tools, Compare and Pipelines are primary. **More** groups categories, trending, weekly, Agent check and methodology. With less than 59rem inside the bar, keep Compare, search, account and Menu visible. The wordmark yields to the constellation mark before controls collide. Never stack another fixed bar under it.
+- The top bar is one floating glass bar, one row high (3.5rem inside a 4rem row), as wide as the page column. It is drawn behind the row (`::before`), so the row's container queries keep their sizes. Tools, Compare and Pipelines are primary. **More** groups categories, trending, weekly, Agent check and methodology. With less than 59rem inside the bar, keep Compare, search, account and Menu visible. The wordmark yields to the constellation mark before controls collide. Never stack another fixed bar under it.
 - Use native `details` disclosures with an opaque, height-limited panel. Mark the exact page with `aria-current="page"` and descendants with `location`. An accent underline or inset edge identifies the current section without relying on colour alone. Escape returns to the trigger; Tab out, an outside click or opening search dismisses the menu. Keep the directory link and menus usable without scripting.
 - Align brand and footer to the page grid. Group exploration, categories and account/site links above a separate legal row and Back to top link. On phones keep two index columns and give the last group a full row. Keep the star atlas and task panel exclusive to home.
 - Use 2.75rem minimum targets in the bar, navigation panels and footer. Shared action buttons and form fields use the same minimum height and `--radius-lg` corners. Keep primary actions raised and secondary actions flat. Use `--control-line` for fields, `--focus` for the 2px keyboard outline with a 2px gap. Disabled actions retain their label and do not lift. Reserve the account slot while loading.
@@ -118,7 +118,7 @@ Plain, specific, calm. Say what something does and for whom. No hype words (the 
 
 ## Social image
 
-Share cards (1200×630) are drawn at build time by `src/lib/og.ts` (satori + sharp) for the home page (`/og.png`) and every tool, comparison, pipeline and "best" page (`/og/...`). They use the Dusk palette (a dark card reads best in feeds) and Funnel Display/Sans from the static `@fontsource/funnel-*` packages (satori needs .woff, not .woff2). Change the colours or layout there and look at a few results in `dist/og/` after a build. `public/favicon.svg` carries the same shaded mark on slate.
+Share cards (1200×630) are drawn at build time by `src/lib/og.ts` (satori + sharp) for the home page (`/og.png`) and every tool, comparison, pipeline and "best" page (`/og/...`). They use the Night palette (a dark card reads best in feeds) and Zalando Sans SemiExpanded / Zalando Sans from the static `@fontsource/zalando-*` 5.x packages (the 6.x ones ship no `.woff`) (satori needs .woff, not .woff2). Change the colours or layout there and look at a few results in `dist/og/` after a build. `public/favicon.svg` carries the same shaded mark on slate.
 
 ## Design audit (Hallmark)
 
@@ -132,8 +132,9 @@ node .claude/skills/hallmark/scripts/sloplint.mjs src/styles/global.css src/styl
 ```
 
 Known findings to ignore:
-- Gate 29 (glass) is waived on purpose: header, search box and Dusk's cards.
-- Gate 41 "dark surface sets no text colour" on Dusk panels: they inherit `--text`, which is light in the dark look.
+- Gate 29 (glass) is waived on purpose: the floating top bar, the search box and the Compare tray (owner decision H09, 31 Dec 2026). Never on cards.
+- F7 "pill radius on non-control selectors": the floating bar and the links inside it are controls. Cards and media keep the card radius.
+- Gate 41 "dark surface sets no text colour" on Night panels: they inherit `--text`, which is light in the dark look.
 - Pre-existing, working as intended: the search palette width uses `min()` against the viewport.
 - "missing stamp", `overflow-x` and `:active`/`:disabled` warnings: these rules live in the compiled CSS, which the linter does not read.
 - En dashes in ranges such as "1–2 days": correct usage.
