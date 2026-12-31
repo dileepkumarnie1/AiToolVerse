@@ -404,6 +404,11 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
   let chartInfo: ChartInfo | null = null;
   let last = 0;
   let dead = false;
+  // Speed guard: at most two device pixels per CSS pixel, and fewer when most frames run long (see watch()).
+  let pixelCap = 2;
+  let warmUp = 30;
+  let counted = 0;
+  let slow = 0;
 
   const tmpM = new Matrix4();
   const tmpP = new Vector3();
@@ -653,7 +658,7 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
   function resize() {
     W = canvas.clientWidth || window.innerWidth;
     H = canvas.clientHeight || window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, pixelCap);
     if (W * H * dpr * dpr > 5.2e6) dpr = Math.max(1, Math.sqrt(5.2e6 / (W * H)));
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
@@ -884,10 +889,37 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     fail();
   });
 
+  /**
+   * When more than half of sixty frames take over 40 ms, the scene draws fewer pixels: first 1.5 device pixels
+   * per CSS pixel, then 1. It only ever steps down, and one slow frame (a scroll, a tab coming back) changes nothing.
+   */
+  function watch(took: number) {
+    if (warmUp > 0) {
+      warmUp--;
+      return;
+    }
+    counted++;
+    if (took > 40) slow++;
+    if (counted < 60) return;
+    if (slow > 30 && pixelCap > 1 && (window.devicePixelRatio || 1) > 1) {
+      pixelCap = pixelCap > 1.5 ? 1.5 : 1;
+      warmUp = 30;
+      resize();
+    }
+    counted = 0;
+    slow = 0;
+  }
+
   function draw(now: number) {
-    const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
+    const took = now - last;
+    const dt = Math.min(0.05, Math.max(0.001, took / 1000));
     last = now;
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden) {
+      // Frames skipped while out of sight say nothing about speed.
+      warmUp = Math.max(warmUp, 5);
+      return;
+    }
+    watch(took);
     if (canvas.clientWidth !== W || canvas.clientHeight !== H) resize();
     if (running && !reduceMq.matches) tAnim += dt;
     updatePlanet(dt);
