@@ -99,6 +99,13 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U21 | Say why a price is not checked | D23 | shipped | Replace a bare "Not checked" with a short reason from the manual-check list, such as "Pricing page needs a browser" or "No public price page", on tool, best, alternatives and compare pages (owner backlog 2026-12-18) |
 | U22 | Hero tiles in one row under the search | U20 | shipped #249 | Owner, 29 Dec 2026, high priority for the first build on 30 Dec: Agent check, Browser tools and the MCP connector side by side directly under the search bar, the row's edges lined up with the search bar's, above the "Try" links; nothing beside the search on wide screens. Same icons, words and links; equal widths and heights; on phones each key stacks its picture over its words. Layout only. |
 | D24 | Toolbox: PDF compress and video tools | D22, U19 | shipped | PDF compress, and video compress, convert, trim, video to GIF and audio extract, loaded only on use, in a worker, with size caps; one reviewed CSP change for WebAssembly (owner backlog 2026-12-18) Built (owner chose the browser engine, 21 Dec 2026): Mediabunny (MPL-2.0) on WebCodecs for video, gifenc (MIT) for GIFs, the canvas for PDF photos; static imports on those pages only, no CSP change, no GPL, no WebAssembly. Outputs MP4 or WebM; no in-page video preview (media-src has no blob:). |
+| H09 | Redesign direction: The Verse | - | decided 2026-12-31 | Owner approved the live 3D prototype and chose: the new look on every page first, then the 3D home; keep dark and light; leave the Learn AI block out until Learn AI exists. See "Owner decision 2026-12-31" below |
+| U23 | The new look on every page | H09 | pending | New colours, fonts, top bar and footer on all pages, dark and light. No page layout changes |
+| D25 | Scene data for the 3D home | H09 | pending | Build-time logo atlas and a compact scene index, with tests and a size budget |
+| U24 | The 3D home | U23, D25 | pending | The tile globe, glass search, job chart, pipeline chain and compare pair on `/`, with every fallback |
+| U25 | Tool page in the new design | U23 | pending | Facts first, tinted by the tool's logo colour, same data as today |
+| U26 | Lists and hubs in the new design | U23 | pending | `/tools/`, categories, best, alternatives, compare and pipeline lists |
+| U27 | Motion and speed pass | U24 | pending | Frame rate on real phones and laptops, weight per route, `npm run review` |
 
 ### Handoff that survives a token limit
 
@@ -617,3 +624,76 @@ The owner wants two of the site's own features to be visible from the first scre
 - **Community stacks:** D11 validates public slugs only and a review/removal process; U11 builds explicit publish preview, attribution and report/remove controls. Default private. No public free-text reviews or star ratings until the owner has sufficient participation and moderation capacity. Test a shared link without sign-in and removal after withdrawal.
 - **Installable experience:** if repeat use justifies it, the U lane implements manifest, local icons and install affordance; D11 handles any separately approved cache policy. Start with static shell assets only. Never cache personal data, auth, changing price facts or API responses as authoritative offline results. Test offline fallback, upgrade and uninstall. Do not add push prompts or service workers by default.
 - **Owner checkpoint:** choose one experiment at a time, add its own ticket and prerequisites above, establish a success measure and rollback before coding. None authorizes a new vendor, billing plan, data collection or production deployment.
+
+### Owner decision 2026-12-31 — redesign: The Verse
+
+**What happened.** The owner asked for a full redesign ("modern, professional, clean, with neat graphics, animations or 3D"). Five static concept boards were rejected as generic. One live prototype was then approved: **The Verse**. Every tool in the catalog is one lit 3D tile with its real logo. The tiles form a globe. Typing a job makes the matching tiles fly into the results. Scrolling re-sorts the tiles into a chart of the fourteen kinds of work, a pipeline and a comparison. The prototype is a private artifact page, not site code; its link is in the PR that added this section.
+
+**Owner's choices, 31 Dec 2026 (H09).**
+
+1. **Rollout: the look first, then the home.** U23 gives every page the new colours, fonts, top bar and footer. U24 adds the 3D home. The tool page (U25) and the lists (U26) follow. The site never looks half old and half new.
+2. **Keep both looks.** Dark stays the default. The light look, its switch and `?theme=light` keep working. Every ticket designs and checks both.
+3. **Leave Learn AI out** of the live home until Learn AI exists. The prototype's sample lesson is not shipped.
+
+**Rules this approval replaces.** Only these lines of "Quality bar for every UI ticket" change. Everything else there, the release gate, the strict CSP and the legal safeguards still hold.
+
+| Earlier rule | Now |
+|---|---|
+| Funnel Display and Funnel Sans | Zalando Sans SemiExpanded for heads, Zalando Sans for text, Azeret Mono for code and figures in data. All three are SIL OFL and served from the site |
+| The existing static water light | The tile scene on the home. Inner pages get a still, quiet ground |
+| No autoplay | On the home the globe turns slowly and the search plays one example by itself. Both stop on any input. A visible Pause control stays. Neither runs under reduced motion |
+| No repetitive glass panels | Glass on two controls only: the top bar and the home search |
+| No global catalog preload | The home may load scene data (one logo atlas and one compact index) after first paint, within the U24 budget, and never before the text is readable |
+
+**Hard limits for every ticket below.**
+
+- No new outside request. three.js is bundled from npm and served by the site. Fonts are local files. The CSP gets no new origin and no inline style or script.
+- Text first. The headline, the search and every link work before the scene loads, without WebGL, with reduced motion and without JavaScript.
+- No new data is collected or stored. The scene reads only catalog facts that are already public.
+- A price keeps its one wording (`priceView.ts`). The scene never shows a price label of its own.
+- Phone first: 320 and 390 px before desktop, 44 px touch targets, no sideways scroll.
+
+#### U23 — The new look on every page
+
+**Scope.** `src/styles/global.css` tokens for both looks, local font files, the top bar, the footer and `DESIGN.md`. No change to what a page contains or where its parts sit.
+
+1. Record phone and desktop references of the 18 key pages in both looks from `main`.
+2. Map the prototype's tokens onto the site's tokens: night ground, ink, rule, one jade accent that means "checked at the source"; a light look with the same roles. Check every text and control pair for AA contrast.
+3. Serve the three font families from `public/fonts/` with `font-display: swap`, preload only the two used above the fold, and remove the Funnel files once nothing uses them.
+4. Top bar: one floating bar with the wordmark, the main links, search and "Get my plan"; a labelled Menu button on phones. Footer in the same language.
+5. Update `DESIGN.md`: colour, type, the two glass controls and the motion rule above.
+
+**Check:** all 18 key pages, phone and desktop, dark and light, 200% zoom, keyboard only, no JavaScript. The Visual check will list every screenshot as changed: label each as the intended new look or fix it. Record transferred font bytes before and after.
+
+#### D25 — Scene data for the 3D home
+
+**Scope.** A build script and pure helpers, no layout.
+
+1. `scripts/scene-atlas.mjs` packs `public/logos/*.webp` into one atlas (a monogram tile for a tool without a logo) and writes it with its cell map. It runs in `npm run build` and fails when a tool has no cell.
+2. `/data/scene.json`: per tool only what the scene needs (slug, name, category index, popularity order, atlas cell). Prices and facts stay in `/data/search.json` and `/data/tool/<slug>.json`, which the page already loads on demand.
+3. Tests: every catalog tool has exactly one cell; no removed tool appears; the files stay under budget (atlas 900 KB, index 60 KB gzipped). Add both files to `/openapi.json` only if they are meant for agents; otherwise mark them as internal in `public/_headers`.
+
+#### U24 — The 3D home
+
+**Scope.** `/` only. Sections, in order: hero with the globe and glass search; fourteen kinds of work; a pipeline; a comparison; the toolbox with one tool running; the machine twin for agents; the closing call. The current home's working parts (search box behaviour, hero tiles for Agent check, browser tools and the connector) keep working or get an equal place.
+
+1. Engine as one module in `src/scripts/` built on `three` from npm, imported only by the home, started after first paint and only when WebGL is present and `Save-Data` is off. Positions are set through the CSSOM and classes, never inline style attributes.
+2. The fallbacks from the prototype, each with a smoke test: no WebGL (logos as plain images, the jobs as a list), reduced motion (no turning, no flights, no self-playing search), no JavaScript (all text and links), a lost graphics context (falls back without a reload).
+3. Search results in the hero come from the site's own ranking (`src/lib/search.ts`, `intent.ts`) and price wording, not from the prototype's stand-in matcher.
+4. Both looks. Phone layout: the chart becomes one row for each kind of work with its eight best-known tools.
+5. Budget, recorded in the PR before and after: three.js chunk at most 190 KB gzipped, loaded only on `/`; LCP element is text; no layout shift when the scene starts.
+
+**Check:** the release gate's sizes, both looks, keyboard only, touch, reduced motion, no JavaScript, WebGL off, and one real phone and one real laptop from the owner for frame rate (U27 records the numbers).
+
+#### U25 — Tool page in the new design
+
+Facts first: limitation, Visit, Save and Compare, then "What it costs", "Privacy and use" and the comparison links, in the new type and spacing, tinted by the tool's logo colour (a build-time hue, no script). Same data, same JSON-LD, same Markdown twin. Check ten tools: a free one, a paid one, one with no checked offer, one with a long name, one without a logo.
+
+#### U26 — Lists and hubs in the new design
+
+`/tools/`, categories, best, alternatives, compare, pipelines, `/for/`, `/india/`, `/prompts/`, `/changes/`, the toolbox and Agent check: cards, tables and filters in the new language. One PR per group of page types, never all at once.
+
+#### U27 — Motion and speed pass
+
+Frame rate on a mid-range Android phone, an iPhone and a laptop without a separate graphics card; scene weight per route; `npm run review`. Lower the tile count or the pixel ratio on slow devices before removing any effect for everyone.
+

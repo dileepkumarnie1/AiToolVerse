@@ -15,6 +15,7 @@ What earlier Claude sessions learned while working with the owner, carried into 
 - Editorial field-guide look (#27–#29), then Refract (light) and Dusk (dark) in Funnel Display/Sans (#81). **Dark is the default for everyone**, not the OS setting (#84). Rules are in `DESIGN.md`.
 - The owner favours usefulness on phones over decoration. Declined so far: hover-run cards, goal-tile fan-out and hero autoplay. Rejected for a catalog site: stock or AI photos.
 - The Hallmark design skill is in `.claude/skills/hallmark/`. Use it only when the owner names it or asks for a new design.
+- **Redesign, 31 Dec 2026.** Five static concept boards were rejected in one message ("average website designed by AI"). A live, working prototype with real 3D and real catalog data was approved the same day. Lesson: for a look-and-feel decision show a working page, never boards. The approval replaces the earlier "no hero autoplay" for the home only: the globe turns and the search plays one example, and both stop on any input. The approved direction, the owner's three choices and the tickets are in `docs/BUILD-PLAN.md` ("Owner decision 2026-12-31").
 
 ## Sign-in and Firebase
 
