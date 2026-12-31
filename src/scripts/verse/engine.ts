@@ -67,7 +67,8 @@ export interface Verse {
   onHoverMove?: (index: number) => void;
   onPick?: (index: number) => void;
   onChart?: (info: ChartInfo) => void;
-  onFail?: () => void;
+  /** The scene has stopped for good: the graphics context was lost, or the device drew it too slowly. */
+  onFail?: (why: 'lost' | 'slow') => void;
   /** Call after adding or removing `data-tile` elements. */
   refreshDocks(): void;
   /** Tiles to lift while the rest dim, or null for none. */
@@ -404,11 +405,14 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
   let chartInfo: ChartInfo | null = null;
   let last = 0;
   let dead = false;
-  // Speed guard: at most two device pixels per CSS pixel, and fewer when most frames run long (see watch()).
+  // Speed guard (see watch()): at most two device pixels per CSS pixel, fewer when most frames run long, and the
+  // page without the scene when even the fewest are too many.
+  const STEPS = [1.5, 1, 0.75];
   let pixelCap = 2;
-  let warmUp = 30;
-  let counted = 0;
-  let slow = 0;
+  let settle = 400; // milliseconds of frames left out after a start, a resize or a return to view
+  let spanMs = 0;
+  let spanFrames = 0;
+  let spanSlow = 0;
 
   const tmpM = new Matrix4();
   const tmpP = new Vector3();
@@ -659,7 +663,7 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     W = canvas.clientWidth || window.innerWidth;
     H = canvas.clientHeight || window.innerHeight;
     dpr = Math.min(window.devicePixelRatio || 1, pixelCap);
-    if (W * H * dpr * dpr > 5.2e6) dpr = Math.max(1, Math.sqrt(5.2e6 / (W * H)));
+    if (W * H * dpr * dpr > 5.2e6) dpr = Math.max(Math.min(1, dpr), Math.sqrt(5.2e6 / (W * H)));
     renderer.setPixelRatio(dpr);
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
@@ -876,38 +880,57 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     return c;
   }
 
-  function fail() {
+  function fail(why: 'lost' | 'slow' = 'lost') {
     if (dead) return;
     dead = true;
     verse.ok = false;
     io.disconnect();
     window.removeEventListener('resize', resize);
-    verse.onFail?.();
+    verse.onFail?.(why);
   }
   canvas.addEventListener('webglcontextlost', (e) => {
     e.preventDefault();
     fail();
   });
+  /** The device cannot draw the scene fast enough: stop for good and give its graphics memory back. */
+  function tooSlow() {
+    fail('slow');
+    try {
+      renderer.dispose();
+      renderer.forceContextLoss();
+    } catch {
+      // The context may already be gone.
+    }
+  }
 
   /**
-   * When more than half of sixty frames take over 40 ms, the scene draws fewer pixels: first 1.5 device pixels
-   * per CSS pixel, then 1. It only ever steps down, and one slow frame (a scroll, a tab coming back) changes nothing.
+   * The scene must never make the page slow. Frames are judged in spans of sixty frames or two seconds, whichever
+   * ends first. When more than half the frames of a span take over 40 ms (under 25 a second), the scene draws
+   * fewer pixels: a step from STEPS, chosen by how slow the span was. It only ever steps down, and one long frame
+   * (a scroll, a tab coming back) changes nothing. When a span at the lowest step is slow too, the scene stops
+   * and the page shows without it: a weak graphics chip costs a visitor a few seconds, never the visit.
    */
   function watch(took: number) {
-    if (warmUp > 0) {
-      warmUp--;
+    if (took <= 0) return;
+    if (settle > 0) {
+      settle -= Math.min(took, 200);
       return;
     }
-    counted++;
-    if (took > 40) slow++;
-    if (counted < 60) return;
-    if (slow > 30 && pixelCap > 1 && (window.devicePixelRatio || 1) > 1) {
-      pixelCap = pixelCap > 1.5 ? 1.5 : 1;
-      warmUp = 30;
-      resize();
-    }
-    counted = 0;
-    slow = 0;
+    spanMs += Math.min(took, 1000);
+    spanFrames++;
+    if (took > 40) spanSlow++;
+    if (spanFrames < 60 && (spanMs < 2000 || spanFrames < 4)) return;
+    const slow = spanSlow > spanFrames / 2;
+    const each = spanMs / spanFrames;
+    spanMs = spanFrames = spanSlow = 0;
+    if (!slow) return;
+    // If pixels are the cost, this many per CSS pixel would give about thirty frames a second.
+    const want = Math.max(STEPS[STEPS.length - 1], dpr / Math.sqrt(each / 33));
+    const next = STEPS.find((step) => step < dpr - 0.01 && step <= want + 0.01);
+    if (next === undefined) return tooSlow();
+    pixelCap = next;
+    settle = 400;
+    resize();
   }
 
   function draw(now: number) {
@@ -916,7 +939,8 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     last = now;
     if (!visible || document.hidden) {
       // Frames skipped while out of sight say nothing about speed.
-      warmUp = Math.max(warmUp, 5);
+      settle = Math.max(settle, 200);
+      spanMs = spanFrames = spanSlow = 0;
       return;
     }
     watch(took);

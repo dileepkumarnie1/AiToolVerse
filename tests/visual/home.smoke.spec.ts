@@ -244,3 +244,32 @@ sceneTest.describe('home: the 3D scene', () => {
     await expect(page.locator('#verse-hits .verse-hit')).toHaveCount(4);
   });
 });
+
+sceneTest.describe('home: a device too slow for the 3D scene', () => {
+  // The scene sees five frames a second, whatever this machine can draw.
+  sceneTest.use({ scene: 'slow' });
+  sceneTest.slow();
+
+  sceneTest('the scene stands down, the plain page works, and the next visit starts plain', async ({ page, problems }) => {
+    await page.goto('/', { waitUntil: 'load' });
+    const html = page.locator('html');
+    await expect(html).toHaveClass(/verse-(on|off)/, { timeout: 30_000 });
+    sceneTest.skip(!(await html.evaluate((node) => node.classList.contains('verse-on'))), 'This browser has no WebGL 2, even in software.');
+    // It first draws fewer pixels, then gives the page back: a few dozen frames in all.
+    await expect(html).toHaveClass(/verse-off/, { timeout: 90_000 });
+    await expect(html).not.toHaveClass(/verse-on/);
+    await expect(page.locator('.verse-canvas')).toBeHidden();
+    await expect(page.locator('#verse-pause')).toBeHidden();
+    const field = page.getByRole('searchbox', { name: 'Describe the job, or name a tool' });
+    await field.fill('meeting notes');
+    await expect(page.locator('#verse-hits .verse-hit')).toHaveCount(4);
+    await expect(page.locator('#verse-hits [data-tile]')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    // The same tab does not try again: the home page opens plain, with no wait.
+    await page.reload({ waitUntil: 'load' });
+    await expect(html).toHaveClass(/verse-off/);
+    await page.waitForTimeout(3000);
+    await expect(html).not.toHaveClass(/verse-on/);
+    expect(problems).toEqual([]);
+  });
+});

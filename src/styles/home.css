@@ -703,13 +703,15 @@ html.verse-on .verse-hits {
   }
 }
 /* Below a laptop's width the globe is a horizon: it rises along the hero's bottom edge, under the examples. The room
-   for it is kept from the first paint (wherever scripts run), and given back if the scene cannot start. */
+   for it is kept from the first paint (wherever scripts run), given back if the scene cannot start, and kept if it
+   started and then stood down (so nothing jumps under a reader). */
 @media (width < 68rem) {
   .home-hero {
     --globe: max(135vw, 34rem);
     min-height: 0;
   }
-  html[data-js]:not(.verse-off) .home-hero {
+  html[data-js]:not(.verse-off) .home-hero,
+  html.verse-ran .home-hero {
     padding-bottom: 10.5rem;
   }
   .verse-planet {
@@ -722,12 +724,14 @@ html.verse-on .verse-hits {
   .verse-pause {
     bottom: 1rem;
   }
-  /* Results are part of the page here: they push the horizon down and never run over the next section. */
-  .verse-hits {
+  /* Results are part of the page here: they push the horizon down and never run over the next section. The field's
+     own demo is the exception: nobody asked for it, so its results lie over the keys and the horizon, as on wide
+     screens, and the page does not move. */
+  .home-hero:not(.is-demo) .verse-hits {
     position: static;
     margin-top: 0.5rem;
   }
-  .home-hero.is-searching :is(.hero-tiles, .home-examples) {
+  .home-hero.is-searching:not(.is-demo) :is(.hero-tiles, .home-examples) {
     display: none;
   }
   .home-hero.is-searching .verse-pause {

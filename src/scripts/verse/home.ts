@@ -211,7 +211,10 @@ function sceneOff() {
 function wireScene(started: Verse, index: SceneIndex) {
   verse = started;
   index.tools.forEach(([slug], i) => tileOf.set(slug, i));
-  started.onFail = sceneOff;
+  started.onFail = (why) => {
+    if (why === 'slow') rememberSlow();
+    sceneOff();
+  };
   if (planet) {
     planet.removeAttribute('aria-hidden');
     planet.setAttribute('role', 'img');
@@ -268,9 +271,13 @@ function playDemo() {
     if (done) return;
     done = true;
     timers.forEach((id) => window.clearTimeout(id));
+    const hero = input.closest('.home-hero');
     if (playing && clear) {
       input.value = '';
-      void run(true);
+      // The results close first, then the demo's own layout goes: in that order nothing on the page moves.
+      void run(true).then(() => hero?.classList.remove('is-demo'));
+    } else {
+      hero?.classList.remove('is-demo');
     }
     playing = false;
     for (const name of events) window.removeEventListener(name, yieldNow, true);
@@ -283,6 +290,8 @@ function playDemo() {
   later(() => {
     if (done || input.value || window.scrollY > 40 || document.hidden || !verse?.ok) return stop(false);
     playing = true;
+    // Nobody asked for this search, so it may not push the page: its results lie over the hero on every screen.
+    input.closest('.home-hero')?.classList.add('is-demo');
     for (let k = 1; k <= text.length; k++) {
       later(() => {
         input.value = text.slice(0, k);
@@ -300,8 +309,25 @@ function playDemo() {
  * small screens before most visitors see it.
  */
 const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+// A device that drew the scene too slowly is not asked again in this tab: the next home page starts plain. The
+// mark is one fixed word, kept only until the tab closes, and is never sent anywhere.
+const SLOW_KEY = 'atv_verse_slow_v1';
+function wasSlow(): boolean {
+  try {
+    return sessionStorage.getItem(SLOW_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+function rememberSlow() {
+  try {
+    sessionStorage.setItem(SLOW_KEY, '1');
+  } catch {
+    // Storage is blocked: the scene is tried again on the next visit, and stands down again.
+  }
+}
 function graphics(): WebGL2RenderingContext | null {
-  if (!canvas || !('WebGL2RenderingContext' in window)) return null;
+  if (!canvas || !('WebGL2RenderingContext' in window) || wasSlow()) return null;
   const device = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
   if (device.connection?.saveData || (device.deviceMemory !== undefined && device.deviceMemory <= 2)) return null;
   try {
@@ -336,7 +362,8 @@ async function startScene(context: WebGL2RenderingContext) {
     const counts = index.categories.map(() => 0);
     for (const tool of index.tools) counts[tool[2]] += 1;
     // The canvas needs its size before the scene reads it.
-    root.classList.add('verse-on');
+    // 'verse-ran' stays if the scene later stands down, so the room kept for it stays too and nothing jumps.
+    root.classList.add('verse-on', 'verse-ran');
     const started = engine.createVerse(canvas, context, { tools: index.tools.map((tool) => ({ c: tool[2] })), cats: counts.map((n) => ({ n })), cols: index.cols, cell: index.cell }, atlas);
     if (!started) return sceneOff();
     wireScene(started, index);
