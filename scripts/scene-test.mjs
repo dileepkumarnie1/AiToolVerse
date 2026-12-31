@@ -278,6 +278,27 @@ if (existsSync(new URL('data/scene.json', dist))) {
     assert.deepEqual(blank, [], 'tiles with nothing drawn on them');
   });
 
+  // U24: the scene's code. One chunk holds the 3D library, only the home page's script asks for it, and it is
+  // asked for late (a dynamic import), never named in a page's own HTML.
+  test('built scene code: under budget, and loaded only by the home page', () => {
+    const SCENE_CODE_BUDGET_GZIP = 190_000;
+    const assets = new URL('_astro/', dist);
+    const scripts = readdirSync(assets).filter((name) => name.endsWith('.js'));
+    const engine = scripts.filter((name) => readFileSync(new URL(name, assets), 'utf8').includes('WebGLRenderer'));
+    assert.equal(engine.length, 1, `one chunk holds the 3D library, found ${engine.join(', ') || 'none'}`);
+    const size = gzipSync(readFileSync(new URL(engine[0], assets)), { level: 9 }).length;
+    assert.ok(size <= SCENE_CODE_BUDGET_GZIP, `the 3D chunk is ${size} bytes gzipped, over the ${SCENE_CODE_BUDGET_GZIP} budget`);
+    const importers = scripts.filter((name) => name !== engine[0] && readFileSync(new URL(name, assets), 'utf8').includes(engine[0]));
+    assert.equal(importers.length, 1, `one script loads the 3D chunk, found ${importers.join(', ')}`);
+    const home = readFileSync(new URL('index.html', dist), 'utf8');
+    assert.ok(home.includes(importers[0]), 'the home page loads the script that starts the scene');
+    assert.ok(!home.includes(engine[0]), 'the home page does not name the 3D chunk: it is fetched only when the scene starts');
+    for (const page of ['tools/index.html', 'tools/chatgpt/index.html', 'compare/index.html', 'toolbox/index.html']) {
+      const html = readFileSync(new URL(page, dist), 'utf8');
+      assert.ok(!html.includes(importers[0]) && !html.includes(engine[0]), `${page} loads no scene code`);
+    }
+  });
+
   test('built files are marked as the site\'s own, not an API', () => {
     const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
     for (const path of ['/data/scene.json', '/data/scene-atlas.webp']) assert.match(headers, new RegExp(`\\n${path.replaceAll('.', '\\.')}\\n  X-Robots-Tag: noindex\\n`), path);

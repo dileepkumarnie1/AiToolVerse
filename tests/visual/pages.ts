@@ -61,7 +61,27 @@ const cloudflareNoise = (text: string) =>
  * Every test gets a page that never leaves the local server (no Google sign-in, no analytics), with a saved plan,
  * and that records its own errors: uncaught exceptions, console errors and failed local requests.
  */
-export const test = base.extend<{ problems: string[] }>({
+export const test = base.extend<{ problems: string[]; scene: boolean }>({
+  // The home page's 3D scene (U24) is off unless a test asks for it, so every machine draws the same page, with or
+  // without graphics hardware. Off, the browser answers as one with no WebGL 2. On, software graphics are allowed:
+  // the page itself refuses them (they would stutter for a real visitor), so the renderer's name is kept from it.
+  scene: [false, { option: true }],
+  page: async ({ page, scene }, use) => {
+    await page.addInitScript((on) => {
+      const get = HTMLCanvasElement.prototype.getContext as (this: HTMLCanvasElement, type: string, options?: object) => unknown;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, options?: object) {
+        if (type !== 'webgl2') return get.call(this, type, options);
+        if (!on) return null;
+        const context = get.call(this, type, { ...options, failIfMajorPerformanceCaveat: false }) as WebGL2RenderingContext | null;
+        if (context) {
+          const extension = context.getExtension.bind(context);
+          context.getExtension = ((name: string) => (name === 'WEBGL_debug_renderer_info' ? null : extension(name))) as WebGL2RenderingContext['getExtension'];
+        }
+        return context;
+      } as HTMLCanvasElement['getContext'];
+    }, scene);
+    await use(page);
+  },
   problems: async ({ page }, use) => {
     const problems: string[] = [];
     await page.route('**/*', (route) => (isLocal(route.request().url()) ? route.continue() : route.abort('blockedbyclient')));

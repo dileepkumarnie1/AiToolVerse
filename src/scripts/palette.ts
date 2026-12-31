@@ -73,6 +73,23 @@ let toolBySlug = new Map<string, Entry>();
 let search: ((query: string) => Entry[]) | null = null;
 let loading: Promise<void> | null = null;
 
+/** One ranked tool, for a page that lists results itself (the home page's hero, U24). */
+export interface ToolHit {
+  slug: string;
+  name: string;
+  tagline: string;
+  /** The catalog's price label, worded as in the search box. */
+  price: string;
+  hasLogo: boolean;
+}
+export interface ToolSearch {
+  /** The comparison or alternatives page the query names outright, if any. */
+  best: { href: string; title: string; detail: string } | null;
+  /** Every matching tool, best first. */
+  tools: ToolHit[];
+}
+let toolSearch: ((query: string) => ToolSearch) | null = null;
+
 const toolEntry = (row: ToolRow): Entry => ({
   group: 'Tools',
   href: `/tools/${row[0]}/`,
@@ -149,6 +166,11 @@ const load = () =>
         );
         return [...(best ? [best] : []), ...found, ...browser].sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
       };
+      const hits = new Map(index.tools.map((row): [string, ToolHit] => [`t:${row[0]}`, { slug: row[0], name: row[1], tagline: row[2], price: PRICING[row[4]] ?? '', hasLogo: row[5] === 1 }]));
+      toolSearch = (query) => ({
+        best: direct(query, ctx),
+        tools: rank(mini, query, candidates, capabilities).flatMap((id) => hits.get(id) ?? []),
+      });
     })
     .catch((err) => {
       // Let a later open try again.
@@ -344,6 +366,12 @@ const build = () => {
   });
   document.body.append(dialog);
 };
+
+/**
+ * The search box's own ranking without its window: the same index, the same order. The home page's hero lists
+ * these in the page (U24). Rejects when the index cannot be loaded.
+ */
+export const searchTools = (query: string): Promise<ToolSearch> => load().then(() => toolSearch!(query.slice(0, MAX_QUERY)));
 
 let opener: HTMLElement | null = null;
 export const openPalette = (query = '') => {

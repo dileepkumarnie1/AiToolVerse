@@ -1,18 +1,86 @@
 import { expect, openSettled, test } from './pages';
 
 // The visual check runs these against the PR build. The live dry run targets pre-merge production.
-test('home search and compare are in reach on first load', async ({ page, problems }) => {
+// U24: the hero's search is a real field. Its results show in the page, in the order the search box (Ctrl K) gives.
+test('home: the search field is in reach and lists results in the page', async ({ page, problems }) => {
   await openSettled(page, '/');
-  const search = page.locator('main [data-search-open]');
+  const field = page.getByRole('searchbox', { name: 'Describe the job, or name a tool' });
   const compare = page.getByRole('link', { name: 'Compare tools', exact: true });
-  await expect(search).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
+  await expect(field).toBeInViewport({ ratio: 1 });
   await expect(compare).toBeInViewport({ ratio: 1 });
-  await search.click();
-  await expect(page.getByRole('combobox', { name: 'Search' })).toBeFocused();
-  await page.keyboard.press('Escape');
-  await expect(search).toBeFocused();
   await expect(compare).toHaveAttribute('href', '/compare/');
+
+  await field.fill('meeting notes');
+  const hits = page.locator('#verse-hits');
+  await expect(hits.locator('.verse-hit')).toHaveCount(4);
+  const first = await hits.locator('.verse-hit').first().getAttribute('href');
+  expect(first).toMatch(/^\/tools\/[a-z0-9-]+\/$/);
+  await expect(hits.getByRole('link', { name: /^See all results/ })).toHaveAttribute('href', '/tools/?q=meeting%20notes');
+  await expect(page.getByRole('status').filter({ hasText: 'results shown for meeting notes' })).toHaveCount(1);
+  // The results stay inside the hero, clear of the section below, and nothing scrolls sideways.
+  const panel = (await hits.boundingBox())!;
+  const hero = (await page.locator('.home-hero').boundingBox())!;
+  expect(panel.y + panel.height).toBeLessThanOrEqual(hero.y + hero.height);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  // The keys and examples make way for the results, and come back when the field is cleared.
+  await expect(page.locator('.hero-tiles')).toBeHidden();
+  await field.press('Escape');
+  await expect(hits).toBeHidden();
+  await expect(page.locator('.hero-tiles')).toBeVisible();
+  // The search box gives the same first tool.
+  await page.keyboard.press('Control+k');
+  const box = page.getByRole('combobox', { name: 'Search' });
+  await box.fill('meeting notes');
+  await expect(page.locator('dialog [role="option"][href^="/tools/"]').first()).toHaveAttribute('href', first!);
+  await page.keyboard.press('Escape');
+
+  // An example fills the field. A query that names a comparison opens that page on Enter.
+  await page.locator('.home-examples a[data-try]').first().click();
+  await expect(field).toHaveValue('meeting notes');
+  await expect(field).toBeFocused();
+  await field.fill('chatgpt vs claude');
+  await expect(hits.locator('.verse-hit-page')).toHaveAttribute('href', '/compare/chatgpt-vs-claude/');
+  await field.press('Enter');
+  await expect(page).toHaveURL(/\/compare\/chatgpt-vs-claude\/$/);
   expect(problems).toEqual([]);
+});
+
+// U24: the hero is whole without the 3D scene. These browsers answer as one with no WebGL 2 (tests/visual/pages.ts).
+test('home: without graphics the scene stands down and the page is whole', async ({ page, problems }) => {
+  await openSettled(page, '/');
+  await expect(page.locator('html')).toHaveClass(/verse-off/);
+  await expect(page.locator('.verse-canvas')).toBeHidden();
+  await expect(page.locator('.verse-planet')).toBeHidden();
+  await expect(page.locator('#verse-pause')).toBeHidden();
+  // No room is kept for a globe that is not coming.
+  const gap = await page.evaluate(() => {
+    const hero = document.querySelector('.home-hero')!.getBoundingClientRect();
+    const last = document.querySelector('.home-examples')!.getBoundingClientRect();
+    return hero.bottom - last.bottom;
+  });
+  if (page.viewportSize()!.width < 1088) expect(gap).toBeLessThan(80);
+  // Results show each tool's own logo file, never an empty seat waiting for a 3D tile.
+  await page.getByRole('searchbox', { name: 'Describe the job, or name a tool' }).fill('logo design');
+  await expect(page.locator('#verse-hits .verse-seat').first()).toBeVisible();
+  await expect(page.locator('#verse-hits [data-tile]')).toHaveCount(0);
+  expect(await page.locator('#verse-hits .verse-seat :is(img, .verse-seat-letter)').count()).toBe(await page.locator('#verse-hits .verse-seat').count());
+  expect(problems).toEqual([]);
+});
+
+test.describe('home without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('the headline, the keys and the search form work', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.locator('.verse-canvas')).toBeHidden();
+    await expect(page.locator('.verse-planet')).toBeHidden();
+    await expect(page.locator('.hero-tiles a')).toHaveCount(3);
+    const field = page.getByRole('searchbox', { name: 'Describe the job, or name a tool' });
+    await field.fill('meeting notes');
+    await field.press('Enter');
+    await expect(page).toHaveURL(/\/tools\/\?q=meeting\+notes$/);
+  });
 });
 
 test('a task changes the shortlist, comparison and workflow together', async ({ page, problems }) => {
@@ -101,4 +169,78 @@ test('home: hero tiles open Agent check, the browser tools and the connector', a
   await tiles.nth(1).click();
   await expect(page).toHaveURL(/\/toolbox\/$/);
   expect(problems).toEqual([]);
+});
+
+// U24: the 3D scene itself, on software graphics. A browser that cannot give those is skipped, not failed: the
+// tests above already prove the page without the scene.
+const SOFTWARE_GL = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'];
+const sceneTest = test.extend({
+  launchOptions: [
+    async ({ launchOptions }, use) => {
+      await use({ ...launchOptions, args: [...(launchOptions.args ?? []), ...SOFTWARE_GL] });
+    },
+    { scope: 'worker' },
+  ],
+});
+sceneTest.describe('home: the 3D scene', () => {
+  sceneTest.use({ scene: true });
+  sceneTest.slow();
+
+  /** Opens the home page and waits for the scene. Skips the test where the browser has no WebGL 2 at all. */
+  const openScene = async (page: Parameters<typeof openSettled>[0]) => {
+    await page.goto('/', { waitUntil: 'load' });
+    const html = page.locator('html');
+    await expect(html).toHaveClass(/verse-(on|off)/, { timeout: 30_000 });
+    sceneTest.skip(!(await html.evaluate((node) => node.classList.contains('verse-on'))), 'This browser has no WebGL 2, even in software.');
+  };
+
+  sceneTest('starts, keeps still for reduced motion, and gives results their tiles', async ({ page, problems }) => {
+    await openScene(page);
+    await expect(page.locator('.verse-canvas')).toBeVisible();
+    await expect(page.getByRole('img', { name: /^A globe of tiles/ })).toBeVisible();
+    // Reduced motion (set for every test): nothing turns, so there is nothing to pause, and the field never types by itself.
+    await expect(page.locator('#verse-pause')).toBeHidden();
+    const field = page.getByRole('searchbox', { name: 'Describe the job, or name a tool' });
+    await page.waitForTimeout(4500);
+    await expect(field).toHaveValue('');
+    await field.fill('meeting notes');
+    const seats = page.locator('#verse-hits .verse-seat');
+    await expect(seats).toHaveCount(4);
+    await expect(page.locator('#verse-hits .verse-seat[data-tile]')).toHaveCount(4);
+    await expect(page.locator('#verse-hits .verse-seat img')).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    expect(problems).toEqual([]);
+  });
+
+  sceneTest('with motion allowed: the globe can be paused, and the demo hands the field back', async ({ page, problems }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await openScene(page);
+    const pause = page.getByRole('button', { name: 'Pause the globe' });
+    await expect(pause).toBeVisible();
+    // A few seconds in, the field types a job by itself, once. Any key hands it back empty.
+    const field = page.getByRole('searchbox', { name: 'Describe the job, or name a tool' });
+    await expect(field).toHaveValue('meeting notes', { timeout: 20_000 });
+    await expect(page.locator('#verse-hits .verse-hit')).toHaveCount(4);
+    await expect(field).not.toBeFocused();
+    await page.keyboard.press('Shift');
+    await expect(field).toHaveValue('');
+    await expect(page.locator('#verse-hits')).toBeHidden();
+    await pause.click();
+    await expect(page.getByRole('button', { name: 'Play the globe' })).toHaveAttribute('aria-pressed', 'true');
+    expect(problems).toEqual([]);
+  });
+
+  sceneTest('a lost graphics context leaves the plain page', async ({ page }) => {
+    await openScene(page);
+    const field = page.getByRole('searchbox', { name: 'Describe the job, or name a tool' });
+    await field.fill('meeting notes');
+    await expect(page.locator('#verse-hits .verse-seat[data-tile]')).toHaveCount(4);
+    await page.locator('.verse-canvas').evaluate((canvas: HTMLCanvasElement) => canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext());
+    await expect(page.locator('html')).toHaveClass(/verse-off/);
+    await expect(page.locator('.verse-canvas')).toBeHidden();
+    // The results on screen swap their 3D tiles for logo files, and the search still answers.
+    await expect(page.locator('#verse-hits [data-tile]')).toHaveCount(0);
+    await field.fill('logo design');
+    await expect(page.locator('#verse-hits .verse-hit')).toHaveCount(4);
+  });
 });
