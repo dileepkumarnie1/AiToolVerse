@@ -50,6 +50,13 @@
 /data/*
   Cache-Control: public, max-age=3600
 
+# The 3D home's own files (D25): a logo atlas and its index. Not an API, so search engines skip them.
+/data/scene.json
+  X-Robots-Tag: noindex
+
+/data/scene-atlas.webp
+  X-Robots-Tag: noindex
+
 /openapi.json
   Cache-Control: public, max-age=3600
 
