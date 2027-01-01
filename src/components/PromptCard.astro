@@ -1,5 +1,6 @@
 ---
 import { capabilityById, pipelineBySlug, toolBySlug } from '../lib/catalog';
+import ToolAvatar from './ToolAvatar';
 import type { PromptEntry } from '../lib/audiences';
 
 // U18: one hand-written prompt from src/data/prompts.json, with the tools it suits and its pipeline.
@@ -12,21 +13,23 @@ const Heading = headingLevel;
 const tools = prompt.tools.map((s) => toolBySlug.get(s)).filter((t) => t !== undefined);
 const pipeline = prompt.pipeline ? pipelineBySlug.get(prompt.pipeline) : undefined;
 const capability = capabilityById.get(prompt.capability);
+// The words to fill in, [like this], stand out from the rest of the prompt.
+const pieces = prompt.prompt.split(/(\[[^\]]+\])/);
 ---
 
 <article class="card flex h-full flex-col p-5" id={prompt.id}>
   <Heading class="text-base font-semibold text-(--text-strong)">{prompt.title}</Heading>
   {capability && <p class="mt-1 text-xs muted">For <a href={`/best/${capability.id}/`} class="try-link">{capability.label.toLowerCase()}</a></p>}
-  <pre class="prompt-text mt-3">{prompt.prompt}</pre>
+  <pre class="prompt-text mt-3">{pieces.map((s) => (s.startsWith('[') ? <mark>{s}</mark> : s))}</pre>
   <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
     <button type="button" class="btn-secondary js-only" data-copy-prompt data-prompt={prompt.prompt} aria-live="polite">Copy prompt</button>
-    <span class="muted">
-      Try it in{' '}
-      {tools.map((t, i) => (
-        <>
-          <a href={`/tools/${t.slug}/`} class="try-link">{t.name}</a>
-          {i < tools.length - 1 ? (i === tools.length - 2 ? ' or ' : ', ') : ''}
-        </>
+    <span class="prompt-tools">
+      <span class="muted">Try it in</span>
+      {tools.map((t) => (
+        <a href={`/tools/${t.slug}/`} class="prompt-tool">
+          <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />
+          <span>{t.name}</span>
+        </a>
       ))}
     </span>
     {pipeline && <a href={`/pipelines/${pipeline.slug}/`} class="try-link">Full workflow: {pipeline.title} →</a>}

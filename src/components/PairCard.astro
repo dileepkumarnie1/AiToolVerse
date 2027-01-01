@@ -1,0 +1,18 @@
+---
+// One comparison as a row: both tools' tiles and "A vs B" (U26). Used on the compare hub and the audience pages.
+import ToolAvatar from './ToolAvatar';
+import { shortName } from '../lib/labels';
+import type { Tool } from '../lib/types';
+interface Props {
+  a: Pick<Tool, 'slug' | 'name' | 'logo'>;
+  b: Pick<Tool, 'slug' | 'name' | 'logo'>;
+  slug: string;
+}
+const { a, b, slug } = Astro.props;
+---
+
+<a href={`/compare/${slug}/`} class="card card-hover flex items-center gap-3 p-3">
+  <ToolAvatar slug={a.slug} name={a.name} logo={a.logo} size="sm" />
+  <ToolAvatar slug={b.slug} name={b.name} logo={b.logo} size="sm" />
+  <span class="min-w-0 truncate text-sm font-medium text-(--text-strong)">{shortName(a.name)} vs {shortName(b.name)}</span>
+</a>
