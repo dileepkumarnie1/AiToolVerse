@@ -1,4 +1,4 @@
-/* Hallmark · waive 29 · blur on the header, the search box and Dusk's cards over its sky, never on Refract's cards · the owner asked for glassmorphism when choosing the theme (PR #79) */
+/* Components and motion. The design stamp and the glass waiver (gate 29) are at the top of global.css. */
 /* Surfaces, header, search and home-page pieces. These rules are unlayered on purpose so they apply on top of
    Tailwind's utilities. The site's security policy blocks inline styles, so every width here is a class.
    Motion: hover, press and focus feedback (150 to 250 ms), one settle on the hero and one scroll reveal, all off under
@@ -21,25 +21,53 @@ main {
 }
 
 /* ---------- Header ---------- */
+/* One floating bar, as wide as the page column. The bar is drawn behind the row (::before), so the row keeps its
+   size and its container queries. Glass: the page shows through as it scrolls under; solid where blur isn't supported. */
 .site-header {
   view-transition-name: site-header;
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper);
+  top: 0.625rem;
+  margin-bottom: 0.625rem;
 }
-/* Glass: the page shows through the bar as it scrolls under it. A solid bar where blur isn't supported. */
+.site-header .container-page > div {
+  isolation: isolate;
+}
+/* Content fades as it passes under the bar, so no line of text shows sharp in the gap above it. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: -0.625rem 0 0;
+  z-index: -1;
+  background: linear-gradient(var(--paper), transparent 72%);
+  pointer-events: none;
+}
+.site-header .container-page > div::before {
+  content: '';
+  position: absolute;
+  inset: 0.25rem -0.875rem;
+  z-index: -1;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  box-shadow: 0 1rem 2rem -1.25rem var(--scrim);
+}
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  .site-header {
+  .site-header .container-page > div::before {
     background: var(--glass);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    backdrop-filter: blur(28px) saturate(140%);
+  }
+}
+@media (width < 40rem) {
+  .site-header .container-page > div::before {
+    inset-inline: -0.5rem;
   }
 }
 .wordmark {
   font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 400;
+  font-size: 1.2rem;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
   color: var(--text-strong);
 }
 .wordmark span {
@@ -65,7 +93,7 @@ main {
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
-  border-radius: var(--radius-lg);
+  border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text);
@@ -107,7 +135,7 @@ main {
     gap: 0.25rem;
   }
   .site-header .wordmark {
-    font-size: 1.125rem;
+    font-size: 1.05rem;
   }
 }
 @container (width < 22rem) {
@@ -265,8 +293,8 @@ kbd {
   .search-trigger {
     gap: 0.625rem;
     padding-inline: 0.875rem;
-    background: var(--paper-2);
-    border: 1px solid var(--rule-strong);
+    background: color-mix(in oklab, var(--text-strong) 6%, transparent);
+    border: 1px solid var(--rule);
   }
   .search-trigger kbd {
     margin-left: 0.75rem;
@@ -276,16 +304,18 @@ kbd {
 /* ---------- Footer index ---------- */
 .site-footer {
   border-top: 1px solid var(--rule);
-  background: var(--paper-2);
   font-size: 0.875rem;
   color: var(--muted);
+}
+.site-footer .wordmark {
+  font-size: 1.5rem;
 }
 .site-footer h2 {
   display: flex;
   align-items: center;
   min-height: 2.75rem;
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: normal;
   color: var(--text-strong);
 }
@@ -339,7 +369,7 @@ kbd {
 .section-title {
   font-family: var(--font-display);
   font-size: 2.1rem;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.08;
   color: var(--text-strong);
 }
@@ -392,6 +422,7 @@ kbd {
 .goal-name {
   flex: 1;
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1.6rem;
   line-height: 1.1;
   color: var(--text-strong);
@@ -471,6 +502,7 @@ kbd {
   place-items: center;
   padding: 0 0.5rem;
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1.5rem;
   line-height: 1;
   color: var(--text);
@@ -804,7 +836,7 @@ kbd {
 a:hover > .logo-mark {
   transform: perspective(240px) rotateX(12deg) rotateY(-14deg) translateY(-1px);
 }
-/* Dusk: a sky at the turn of the light held at the top of the page; cards are smoked glass over it. */
+/* The sky tints are transparent in the Night look, so this paints the plain ground. The rule stays for the tokens. */
 [data-theme='dark'] body {
   background:
     radial-gradient(60rem 28rem at 85% -6rem, var(--sky-1), transparent 70%),
@@ -812,13 +844,6 @@ a:hover > .logo-mark {
     radial-gradient(40rem 30rem at 50% 4rem, var(--sky-3), transparent 75%),
     var(--paper);
   background-repeat: no-repeat;
-}
-@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-  [data-theme='dark'] .card {
-    background: var(--card-fill);
-    -webkit-backdrop-filter: blur(18px) saturate(130%);
-    backdrop-filter: blur(18px) saturate(130%);
-  }
 }
 
 /* ---------- Motion that responds to the page, only for visitors who have not asked for less ---------- */
@@ -955,6 +980,7 @@ a:hover > .logo-mark {
 }
 .pipe-num {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 2.5rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -984,6 +1010,7 @@ a:hover > .logo-mark {
   background: var(--paper);
   padding: 0.35rem 0;
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1.5rem;
   line-height: 1;
   color: var(--text);
@@ -1115,6 +1142,7 @@ a:hover > .logo-mark {
   border-radius: 999px;
   border: 1px solid var(--rule-strong);
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 0.875rem;
   color: var(--accent-ink);
   transition:
@@ -1132,9 +1160,10 @@ a:hover > .logo-mark {
 }
 .ar-stage-score {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1.75rem;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--st);
 }
 .ar-stage-bar {
@@ -1202,9 +1231,10 @@ a:hover > .logo-mark {
   justify-content: center;
   padding-top: 2.6rem;
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 2.75rem;
   line-height: 1;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.038em;
   color: var(--text-strong);
 }
 .ar-ring-value.is-full {
@@ -1238,9 +1268,10 @@ a:hover > .logo-mark {
 
 .ar-h2 {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1.5rem;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--text-strong);
 }
 .ar-error {
@@ -1586,9 +1617,10 @@ details[open] .ar-chevron {
    primary action, and the same hairline lists as the rest of the site. Errors reuse the status colour. */
 .tb-h2 {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1.5rem;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--text-strong);
   text-wrap: balance;
 }
@@ -1887,6 +1919,7 @@ details[open] .ar-chevron {
 }
 .tb-stat-value {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1.5rem;
   line-height: 1.2;
   color: var(--text-strong);
@@ -2015,6 +2048,7 @@ details[open] .ar-chevron {
 }
 .tb-big-result {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(2rem, 8vw, 3.5rem);
   line-height: 1.1;
   color: var(--text-strong);
@@ -3118,6 +3152,7 @@ body:has(dialog[open]) .card-status {
 .cmp-headline {
   margin-top: 0.4rem;
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1.5rem;
   line-height: 1.2;
   color: var(--text-strong);
@@ -3535,6 +3570,7 @@ body:has(dialog[open]) .card-status {
   flex-shrink: 0;
   width: 1.5rem;
   font-family: var(--font-display);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--accent-ink);
   text-align: center;

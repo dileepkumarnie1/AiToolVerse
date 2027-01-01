@@ -13,7 +13,7 @@
 // When the new page is drawn before its fade rule is read, Chrome cancels the fade inside the new page with no event to
 // reach it, so only that one rejection ("Transition was aborted", InvalidStateError) is marked handled; others still show.
 export const THEME_KEY = 'atv_theme';
-export const THEME_COLORS = { light: '#faf9f5', dark: '#0e1017' };
+export const THEME_COLORS = { light: '#f3f7f5', dark: '#050c0c' };
 /** FILTER_PARAMS of src/lib/searchState.ts, plus the layout (`view`). `npm run test:search` keeps the two equal. */
 export const SEARCH_PARAMS = ['q', 'category', 'pricing', 'skill', 'access', 'under', 'platform', 'offline', 'noaccount', 'opensource', 'sort', 'view'];
 

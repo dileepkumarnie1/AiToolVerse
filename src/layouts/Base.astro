@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import { THEME_COLORS, THEME_SCRIPT } from '../lib/theme.mjs';
 import { fullTitle as withBrand } from '../lib/seo';
 import { today } from '../lib/offer';
+// The two faces every page shows first. Preloading them stops the headline and text from re-flowing when they arrive.
 
 interface Props {
   title: string;

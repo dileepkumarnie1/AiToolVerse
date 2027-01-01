@@ -1,10 +1,10 @@
-/* Hallmark · shape: catalog + guide · genre: atmospheric · theme: refract (light, default) + dusk (dark), user's pick · redesign: restyle · job: help someone pick an AI tool for a goal and see the steps · idea: "A field guide: a plain promise, real paths, no hype" · vibe: "clear, sunlit, calm by day; slate and glass at dusk"
- * paper: oklch(98.2% 0.006 95) light / oklch(17.5% 0.014 268) dark · accent: pool blue oklch(50% 0.12 234) light / periwinkle oklch(77% 0.1 274) dark · display: Funnel Display · body: Funnel Sans (one family in both looks) · hero: centered search in a still star atlas · nav: three paths, direct Compare on phones · footer: grouped index · imagery: tool logos only · signature: task shortlists linked to comparisons and pipelines
- * axes: warm-white-and-slate/grotesk-display/one-signal-per-look · posture: calm reference · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · shape: catalog + guide · genre: atmospheric · theme: custom, night (dark, default) + day (light), user's pick · redesign: restyle · job: help someone pick an AI tool for a goal and see the steps · idea: "the catalog is one object that sorts itself to answer you; the tools' own logos bring the colour"
+ * paper: oklch(97.3% 0.005 165) day / oklch(14.5% 0.012 195) night · accent: jade oklch(44% 0.11 165) day / oklch(83% 0.14 165) night · display: Zalando Sans SemiExpanded · body: Zalando Sans · nav: one floating glass bar · footer: link index on the page's own ground
+ * axes: teal-black-and-cool-white/grotesk-sans/one-jade-signal · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: keep Compare visible alongside search and account at 320px without a second sticky bar. */
-/* Hallmark · waive 29 · backdrop blur on the header, search box and Dusk's cards over its sky · glassmorphism requested by the owner (PR #79 comparison) */
-@import '@fontsource-variable/funnel-display';
-@import '@fontsource-variable/funnel-sans';
+/* Hallmark · waive 29 · backdrop blur on the floating bar, the search box and the Compare tray · the glass is the approved look (owner decision H09, 31 Dec 2026): floating controls only, never on cards */
+@import '@fontsource-variable/zalando-sans-semiexpanded';
+@import '@fontsource-variable/zalando-sans';
 @import 'tailwindcss';
 @import './motion.css';
 @import './backgrounds.css';
@@ -18,192 +18,218 @@
   navigation: auto;
 }
 
-/* Stand-ins for the two web fonts while they load, so lines keep their breaks and nothing below them moves when the
-   real font arrives. Arial, or its metric twin on Linux and ChromeOS, is scaled to the measured width of each Funnel
-   face (size-adjust) and given its height (ascent 100%, descent 25%, no line gap, each divided by the scale). Funnel
-   Sans hardly widens with weight, so bold text takes a narrowed Arial Bold. Only characters both fonts have are named:
-   the rest (arrows, the rupee sign) go to the system font as before. Where no such font is installed the rule is
-   skipped and the system font shows, as before. */
+/* Stand-ins with the web fonts' proportions. The page paints at once in a font the device already has, scaled so its
+   lines run as long and sit as high as Zalando's; when the web fonts arrive the letters change and nothing moves.
+   Arial (or its metric twins on Linux and ChromeOS) on most devices, Roboto on Android. The numbers are measured on
+   the site's own text in a browser: size-adjust is Zalando's line length over the stand-in's (body at weight 400 and
+   600, headings at 500), then set where the fewest elements change their number of lines on real pages (about 3 in
+   1,000 do); the overrides are Zalando's ascent (0.964) and descent (0.25) over that scale. Only the
+   characters the pages use from the Latin files (letters, common punctuation, arrows, the minus and euro signs), so
+   any other character falls through to the system font as before. Re-measure if the
+   typefaces change. */
 @font-face {
-  font-family: 'Funnel Sans Fallback';
-  font-weight: 300 500;
-  src: local('Arial'), local('Liberation Sans'), local('Arimo');
-  size-adjust: 99.8%;
-  ascent-override: 100.2%;
-  descent-override: 25.05%;
+  font-family: 'Zalando Sans Fallback';
+  font-weight: 100 549;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 104.75%;
+  ascent-override: 92%;
+  descent-override: 23.9%;
   line-gap-override: 0%;
-  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190-2193, U+2212;
 }
 @font-face {
-  font-family: 'Funnel Sans Fallback';
-  font-weight: 600 800;
-  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Arimo Bold');
-  size-adjust: 94.5%;
-  ascent-override: 105.8%;
-  descent-override: 26.45%;
+  font-family: 'Zalando Sans Fallback';
+  font-weight: 550 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
+  size-adjust: 100%;
+  ascent-override: 96.4%;
+  descent-override: 25%;
   line-gap-override: 0%;
-  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190-2193, U+2212;
 }
 @font-face {
-  font-family: 'Funnel Display Fallback';
-  font-weight: 300 800;
-  src: local('Arial'), local('Liberation Sans'), local('Arimo');
-  size-adjust: 105.2%;
-  ascent-override: 95.05%;
-  descent-override: 23.75%;
+  font-family: 'Zalando Sans Fallback Android';
+  font-weight: 100 900;
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 105.5%;
+  ascent-override: 91.4%;
+  descent-override: 23.7%;
   line-gap-override: 0%;
-  unicode-range: U+0000-00FF, U+2013-2014, U+2018-201D, U+2022, U+2026;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: 'Zalando Sans SemiExpanded Fallback';
+  font-weight: 100 900;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 114%;
+  ascent-override: 84.6%;
+  descent-override: 21.9%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190-2193, U+2212;
+}
+@font-face {
+  font-family: 'Zalando Sans SemiExpanded Fallback Android';
+  font-weight: 100 900;
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 114.5%;
+  ascent-override: 84.2%;
+  descent-override: 21.8%;
+  line-gap-override: 0%;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190-2193, U+2212;
 }
 
 @theme {
-  --font-sans: 'Funnel Sans Variable', 'Funnel Sans Fallback', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Funnel Display Variable', 'Funnel Display Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Zalando Sans Variable', 'Zalando Sans Fallback', 'Zalando Sans Fallback Android', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'Zalando Sans SemiExpanded Variable', 'Zalando Sans SemiExpanded Fallback', 'Zalando Sans SemiExpanded Fallback Android', 'Zalando Sans Variable', ui-sans-serif, system-ui,
+    sans-serif;
 
-  /* Refract (light): cool neutrals pulled toward pool blue. The dark look re-points these below. */
-  --color-ink-50: oklch(98% 0.03 240);
-  --color-ink-100: oklch(95% 0.03 240);
-  --color-ink-200: oklch(90% 0.03 240);
-  --color-ink-300: oklch(83% 0.03 240);
-  --color-ink-400: oklch(70% 0.03 240);
-  --color-ink-500: oklch(55% 0.03 240);
-  --color-ink-600: oklch(44% 0.03 240);
-  --color-ink-700: oklch(36% 0.03 240);
-  --color-ink-800: oklch(30% 0.03 240);
-  --color-ink-900: oklch(26% 0.03 240);
-  --color-ink-950: oklch(23% 0.03 240);
+  /* Day (light): cool neutrals with a trace of teal. The night look re-points these below. */
+  --color-ink-50: oklch(97.5% 0.005 195);
+  --color-ink-100: oklch(94.5% 0.007 195);
+  --color-ink-200: oklch(89% 0.009 195);
+  --color-ink-300: oklch(82% 0.011 195);
+  --color-ink-400: oklch(69% 0.012 195);
+  --color-ink-500: oklch(54% 0.012 195);
+  --color-ink-600: oklch(44% 0.012 195);
+  --color-ink-700: oklch(36% 0.012 195);
+  --color-ink-800: oklch(29% 0.012 195);
+  --color-ink-900: oklch(24% 0.012 195);
+  --color-ink-950: oklch(19% 0.012 195);
 
-  /* One signal per look. 300 is the light tint (a fill under dark ink, or text on it); 700 is text on paper. */
-  --color-brand-50: oklch(97% 0.025 222);
-  --color-brand-100: oklch(94% 0.025 222);
-  --color-brand-200: oklch(90% 0.05 222);
-  --color-brand-300: oklch(84% 0.09 212);
-  --color-brand-400: oklch(70% 0.1 222);
-  --color-brand-500: oklch(62% 0.1 222);
-  --color-brand-600: oklch(54% 0.1 222);
-  --color-brand-700: oklch(44% 0.12 236);
-  --color-brand-800: oklch(40% 0.1 222);
-  --color-brand-900: oklch(32% 0.1 222);
+  /* One signal: jade. It marks what was checked at the source, the current page and focus. 300 is the light tint
+     (a fill under dark ink, or text on the night ground); 700 is text on the day ground. */
+  --color-brand-50: oklch(97% 0.02 165);
+  --color-brand-100: oklch(94% 0.035 165);
+  --color-brand-200: oklch(89% 0.06 165);
+  --color-brand-300: oklch(83% 0.11 165);
+  --color-brand-400: oklch(72% 0.13 165);
+  --color-brand-500: oklch(62% 0.13 165);
+  --color-brand-600: oklch(52% 0.12 165);
+  --color-brand-700: oklch(41% 0.1 165);
+  --color-brand-800: oklch(35% 0.085 165);
+  --color-brand-900: oklch(28% 0.065 165);
 
   /* No pure white or black anywhere, including Tailwind's text-white / bg-white. */
-  --color-white: oklch(99.7% 0.004 95);
-  --color-black: oklch(23% 0.035 245);
+  --color-white: oklch(99.4% 0.003 165);
+  --color-black: oklch(19% 0.012 195);
 
   --radius-sm: 0.5rem;
   --radius-md: 0.625rem;
   --radius-lg: 0.75rem;
-  --radius-xl: 1.375rem;
-  --radius-2xl: 1.375rem;
-  --radius-3xl: 1.625rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
 }
 
-/* Surfaces and text by role. Refract: sunlit white plaster, pool-blue ink, clear panels with water-tinted shadows. */
+/* Surfaces and text by role. Day: a pale, faintly green paper, near-black teal ink, one dark jade signal. */
 :root {
-  --paper: oklch(98.2% 0.006 95);
-  --paper-2: oklch(99.7% 0.004 95);
-  --paper-3: oklch(94.5% 0.012 215);
-  --rule: oklch(90% 0.01 230);
-  --rule-strong: oklch(82% 0.02 228);
-  --control-line: oklch(62% 0.025 235);
-  --text: oklch(36% 0.035 245);
-  --text-strong: oklch(23% 0.035 245);
-  --muted: oklch(50% 0.025 240);
-  --accent: oklch(50% 0.12 234);
-  --accent-ink: oklch(44% 0.12 236);
-  --focus: oklch(56% 0.14 234);
-  --scrim: oklch(23% 0.035 245 / 0.4);
+  --paper: oklch(97.3% 0.005 165);
+  --paper-2: oklch(99.4% 0.003 165);
+  --paper-3: oklch(94.2% 0.008 165);
+  --rule: oklch(88% 0.009 175);
+  --rule-strong: oklch(80% 0.011 185);
+  --control-line: oklch(56% 0.012 195);
+  --text: oklch(33% 0.012 195);
+  --text-strong: oklch(19% 0.012 195);
+  --muted: oklch(46% 0.012 195);
+  --accent: oklch(44% 0.11 165);
+  --accent-ink: oklch(40% 0.1 165);
+  --focus: oklch(44% 0.15 165);
+  --scrim: oklch(19% 0.012 195 / 0.42);
 
-  /* The primary button: a raised key with a lit top edge and a darker base it presses into. */
-  --btn: oklch(50% 0.12 234);
-  --btn-hover: oklch(46% 0.12 236);
-  --btn-ink: oklch(99% 0.003 95);
-  --btn-sheen: oklch(100% 0 0 / 0.16);
-  --btn-hi: oklch(100% 0 0 / 0.3);
-  --btn-edge: oklch(36% 0.1 240);
-  --btn-glow: oklch(50% 0.12 234 / 0.35);
+  /* The primary button: a raised key in ink, with a lit top edge and a darker base it presses into. */
+  --btn: oklch(21% 0.012 195);
+  --btn-hover: oklch(28% 0.014 195);
+  --btn-ink: oklch(98% 0.004 165);
+  --btn-sheen: oklch(100% 0 0 / 0.1);
+  --btn-hi: oklch(100% 0 0 / 0.22);
+  --btn-edge: oklch(9% 0.01 195);
+  --btn-glow: oklch(19% 0.012 195 / 0.32);
 
   /* The mark: lit from the top left, with a short extrusion under it. */
-  --logo-hi: oklch(78% 0.1 215);
-  --logo-mid: oklch(52% 0.12 234);
-  --logo-base: oklch(36% 0.1 240);
-  --logo-edge: oklch(30% 0.08 242 / 0.55);
-  --logo-shadow: oklch(40% 0.08 230 / 0.3);
+  --logo-hi: oklch(74% 0.13 165);
+  --logo-mid: oklch(50% 0.12 165);
+  --logo-base: oklch(35% 0.085 165);
+  --logo-edge: oklch(28% 0.06 170 / 0.55);
+  --logo-shadow: oklch(38% 0.06 170 / 0.28);
 
-  --glass: oklch(98.2% 0.006 95 / 0.72);
-  --glass-strong: oklch(99.7% 0.004 95 / 0.86);
-  --card-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.9), 18px 28px 48px -26px oklch(52% 0.09 220 / 0.38), 2px 3px 6px -2px oklch(40% 0.05 230 / 0.12);
-  --card-lift: inset 0 1px 0 oklch(100% 0 0 / 0.9), 28px 40px 70px -30px oklch(60% 0.11 212 / 0.45), 2px 3px 6px -2px oklch(40% 0.05 230 / 0.12);
+  --glass: oklch(97.3% 0.005 165 / 0.78);
+  --glass-strong: oklch(99.4% 0.003 165 / 0.9);
+  --card-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.9), 0 24px 48px -30px oklch(30% 0.02 195 / 0.3), 0 2px 5px -2px oklch(30% 0.02 195 / 0.1);
+  --card-lift: inset 0 1px 0 oklch(100% 0 0 / 0.9), 0 34px 64px -30px oklch(30% 0.02 195 / 0.38), 0 2px 5px -2px oklch(30% 0.02 195 / 0.12);
   --card-fill: var(--paper-2);
   --sky-1: transparent;
   --sky-2: transparent;
   --sky-3: transparent;
   /* Check results only (agent-ready check): passed, could be better, needs fixing. */
-  --status-pass: oklch(50% 0.12 155);
-  --status-warn: oklch(55% 0.13 65);
+  --status-pass: oklch(48% 0.12 155);
+  --status-warn: oklch(52% 0.13 65);
   --status-fail: oklch(53% 0.18 25);
 }
 
-/* Dusk: slate at the turn of the light, warm bone ink, smoked glass with a lit top edge, one periwinkle signal. */
+/* Night (the default): a teal-black ground, cool white ink, one jade signal. Tool logos bring the colour. */
 [data-theme='dark'] {
-  --paper: oklch(17.5% 0.014 268);
-  --paper-2: oklch(21% 0.016 268);
-  --paper-3: oklch(25% 0.017 268);
-  --rule: oklch(30% 0.016 266);
-  --rule-strong: oklch(38% 0.02 266);
-  --control-line: oklch(58% 0.02 266);
-  --text: oklch(85% 0.01 262);
-  --text-strong: oklch(96% 0.006 75);
-  --muted: oklch(70% 0.016 262);
-  --accent: oklch(77% 0.1 274);
-  --accent-ink: oklch(80% 0.1 274);
-  --focus: oklch(80% 0.1 274);
-  --scrim: oklch(10% 0.022 268 / 0.6);
+  --paper: oklch(14.5% 0.012 195);
+  --paper-2: oklch(18.5% 0.013 195);
+  --paper-3: oklch(23% 0.014 195);
+  --rule: oklch(29% 0.014 195);
+  --rule-strong: oklch(37% 0.015 195);
+  --control-line: oklch(58% 0.014 195);
+  --text: oklch(86% 0.008 195);
+  --text-strong: oklch(96% 0.005 195);
+  --muted: oklch(70% 0.012 195);
+  --accent: oklch(83% 0.14 165);
+  --accent-ink: oklch(83% 0.14 165);
+  --focus: oklch(83% 0.18 165);
+  --scrim: oklch(8% 0.012 195 / 0.66);
 
-  --color-ink-50: oklch(96% 0.016 266);
-  --color-ink-100: oklch(92% 0.016 266);
-  --color-ink-200: oklch(85% 0.016 266);
-  --color-ink-300: oklch(78% 0.016 266);
-  --color-ink-400: oklch(70% 0.016 266);
-  --color-ink-500: oklch(55% 0.016 266);
-  --color-ink-600: oklch(42% 0.016 266);
-  --color-ink-700: oklch(34% 0.016 266);
-  --color-ink-800: oklch(25% 0.016 266);
-  --color-ink-900: oklch(21% 0.016 266);
-  --color-ink-950: oklch(19% 0.016 266);
-  --color-brand-50: oklch(97% 0.025 274);
-  --color-brand-100: oklch(94% 0.025 274);
-  --color-brand-200: oklch(90% 0.05 274);
-  --color-brand-300: oklch(77% 0.1 274);
-  --color-brand-400: oklch(70% 0.1 274);
-  --color-brand-500: oklch(62% 0.1 274);
-  --color-brand-600: oklch(54% 0.1 274);
-  --color-brand-700: oklch(48% 0.13 274);
-  --color-brand-800: oklch(40% 0.1 274);
-  --color-brand-900: oklch(32% 0.1 274);
-  --color-white: oklch(96% 0.006 75);
-  --color-black: oklch(10% 0.022 268);
+  --color-ink-50: oklch(96% 0.005 195);
+  --color-ink-100: oklch(92% 0.007 195);
+  --color-ink-200: oklch(86% 0.008 195);
+  --color-ink-300: oklch(78% 0.01 195);
+  --color-ink-400: oklch(70% 0.012 195);
+  --color-ink-500: oklch(58% 0.013 195);
+  --color-ink-600: oklch(43% 0.014 195);
+  --color-ink-700: oklch(33% 0.014 195);
+  --color-ink-800: oklch(23% 0.014 195);
+  --color-ink-900: oklch(18.5% 0.013 195);
+  --color-ink-950: oklch(16% 0.012 195);
+  --color-brand-50: oklch(97% 0.02 165);
+  --color-brand-100: oklch(94% 0.035 165);
+  --color-brand-200: oklch(90% 0.07 165);
+  --color-brand-300: oklch(83% 0.14 165);
+  --color-brand-400: oklch(74% 0.14 165);
+  --color-brand-500: oklch(64% 0.13 165);
+  --color-brand-600: oklch(54% 0.12 165);
+  --color-brand-700: oklch(46% 0.11 165);
+  --color-brand-800: oklch(38% 0.09 165);
+  --color-brand-900: oklch(30% 0.07 165);
+  --color-white: oklch(96% 0.005 195);
+  --color-black: oklch(8% 0.012 195);
 
-  --btn: oklch(77% 0.1 274);
-  --btn-hover: oklch(82% 0.09 274);
-  --btn-ink: oklch(19% 0.035 274);
-  --btn-sheen: oklch(100% 0 0 / 0.22);
-  --btn-hi: oklch(100% 0 0 / 0.4);
-  --btn-edge: oklch(52% 0.12 274);
-  --btn-glow: oklch(77% 0.1 274 / 0.28);
+  --btn: oklch(96% 0.005 195);
+  --btn-hover: oklch(99% 0.003 195);
+  --btn-ink: oklch(14.5% 0.012 195);
+  --btn-sheen: oklch(100% 0 0 / 0.5);
+  --btn-hi: oklch(100% 0 0 / 0.85);
+  --btn-edge: oklch(62% 0.014 195);
+  --btn-glow: oklch(96% 0.005 195 / 0.14);
 
-  --logo-hi: oklch(93% 0.05 274);
-  --logo-mid: oklch(78% 0.1 274);
-  --logo-base: oklch(55% 0.13 274);
-  --logo-edge: oklch(8% 0.02 268 / 0.8);
-  --logo-shadow: oklch(77% 0.1 274 / 0.3);
+  --logo-hi: oklch(94% 0.07 165);
+  --logo-mid: oklch(83% 0.14 165);
+  --logo-base: oklch(58% 0.13 165);
+  --logo-edge: oklch(8% 0.012 195 / 0.8);
+  --logo-shadow: oklch(83% 0.14 165 / 0.22);
 
-  --glass: oklch(17.5% 0.014 268 / 0.6);
-  --glass-strong: oklch(22% 0.018 268 / 0.78);
-  --card-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.07), 0 30px 60px -36px oklch(8% 0.02 268 / 0.8);
-  --card-lift: inset 0 1px 0 oklch(100% 0 0 / 0.1), 0 40px 80px -32px oklch(8% 0.02 268 / 0.9);
-  --card-fill: oklch(22% 0.018 268 / 0.58);
-  --sky-1: oklch(70% 0.12 330 / 0.16);
-  --sky-2: oklch(83% 0.095 62 / 0.12);
-  --sky-3: oklch(77% 0.1 274 / 0.14);
+  --glass: oklch(14.5% 0.012 195 / 0.72);
+  --glass-strong: oklch(18.5% 0.013 195 / 0.86);
+  --card-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.06), 0 30px 60px -36px oklch(6% 0.01 195 / 0.85);
+  --card-lift: inset 0 1px 0 oklch(100% 0 0 / 0.09), 0 40px 80px -32px oklch(6% 0.01 195 / 0.92);
+  --card-fill: var(--paper-2);
+  --sky-1: transparent;
+  --sky-2: transparent;
+  --sky-3: transparent;
   --status-pass: oklch(80% 0.12 155);
   --status-warn: oklch(83% 0.12 80);
   --status-fail: oklch(76% 0.13 25);
@@ -212,7 +238,7 @@
 @layer base {
   html {
     color-scheme: light;
-    scroll-padding-top: 4.75rem;
+    scroll-padding-top: 5.75rem;
     -webkit-font-smoothing: antialiased;
   }
   html[data-theme='dark'] {
@@ -229,9 +255,9 @@
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 500;
     font-synthesis: none;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     overflow-wrap: break-word;
     min-width: 0;
     text-wrap: balance;
@@ -260,6 +286,11 @@
     outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
+  /* The display face is always set at medium weight, also where a class asks for it outside a heading. */
+  .font-display {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
 }
 
 @utility container-page {
@@ -275,7 +306,7 @@
 }
 
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors duration-150 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 /* The one action per section. Its raised, pressable look (sheen, lit edge, base) lives in motion.css (.btn-primary). */
@@ -298,11 +329,11 @@
 
 @utility heading-xl {
   /* The largest type sits a little tighter than other headings (-0.02em). */
-  @apply tracking-[-0.032em] font-display text-5xl leading-[1.04] font-normal text-(--text-strong) sm:text-6xl md:text-7xl;
+  @apply tracking-[-0.038em] font-display text-5xl leading-[1.04] font-medium text-(--text-strong) sm:text-6xl md:text-7xl;
 }
 
 @utility heading-lg {
-  @apply font-display text-4xl leading-[1.05] font-normal text-(--text-strong) sm:text-[3.5rem];
+  @apply font-display text-4xl leading-[1.05] font-medium text-(--text-strong) sm:text-[3.5rem];
 }
 
 @utility muted {
@@ -320,7 +351,7 @@
 
 @utility heading-display {
   /* The largest type sits a little tighter than other headings (-0.02em). */
-  @apply tracking-[-0.032em] font-display text-[2.75rem] leading-[1.02] font-normal text-(--text-strong) sm:text-6xl lg:text-[5rem];
+  @apply tracking-[-0.038em] font-display text-[2.75rem] leading-[1.02] font-medium text-(--text-strong) sm:text-6xl lg:text-[5rem];
 }
 
 @utility icon-btn {

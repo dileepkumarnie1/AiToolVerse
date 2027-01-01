@@ -11,24 +11,24 @@ const require = createRequire(import.meta.url);
 const font = (pkg: string) => readFileSync(require.resolve(pkg));
 
 const FONTS = [
-  { name: 'Display', data: font('@fontsource/funnel-display/files/funnel-display-latin-400-normal.woff'), weight: 400 as const },
-  { name: 'Display', data: font('@fontsource/funnel-display/files/funnel-display-latin-ext-400-normal.woff'), weight: 400 as const },
-  { name: 'Sans', data: font('@fontsource/funnel-sans/files/funnel-sans-latin-400-normal.woff'), weight: 400 as const },
-  { name: 'Sans', data: font('@fontsource/funnel-sans/files/funnel-sans-latin-ext-400-normal.woff'), weight: 400 as const },
-  { name: 'Sans', data: font('@fontsource/funnel-sans/files/funnel-sans-latin-600-normal.woff'), weight: 600 as const },
+  { name: 'Display', data: font('@fontsource/zalando-sans-semiexpanded/files/zalando-sans-semiexpanded-latin-500-normal.woff'), weight: 500 as const },
+  { name: 'Display', data: font('@fontsource/zalando-sans-semiexpanded/files/zalando-sans-semiexpanded-latin-ext-500-normal.woff'), weight: 500 as const },
+  { name: 'Sans', data: font('@fontsource/zalando-sans/files/zalando-sans-latin-400-normal.woff'), weight: 400 as const },
+  { name: 'Sans', data: font('@fontsource/zalando-sans/files/zalando-sans-latin-ext-400-normal.woff'), weight: 400 as const },
+  { name: 'Sans', data: font('@fontsource/zalando-sans/files/zalando-sans-latin-600-normal.woff'), weight: 600 as const },
 ];
 
-// Dusk, the site's dark look: share cards sit in feeds, where a dark card reads best.
-const INK = '#0e1017';
-const TEXT = '#f4f1ed';
-const MUTED = '#999fa9';
-const RULE = '#2a2e36';
-const ACCENT = '#a9b9ff';
-const PAPER_3 = '#1e212a';
+// Night, the site's dark look: share cards sit in feeds, where a dark card reads best.
+const INK = '#050c0c';
+const TEXT = '#eef3f3';
+const MUTED = '#96a1a1';
+const RULE = '#232e2d';
+const ACCENT = '#5ce4b1';
+const PAPER_3 = '#151f1f';
 
 // The mark with the same depth as src/components/Logo.astro: strokes lit from above, stars shaded as spheres.
 const MARK = `data:image/svg+xml;base64,${Buffer.from(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 3 24 25" fill="none"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dde6ff"/><stop offset="0.45" stop-color="#a3b3f8"/><stop offset="1" stop-color="#5b69bd"/></linearGradient><radialGradient id="s" cx="0.36" cy="0.32" r="0.72"><stop offset="0" stop-color="#dde6ff"/><stop offset="0.55" stop-color="#a3b3f8"/><stop offset="1" stop-color="#5b69bd"/></radialGradient></defs><path d="M16 7.5 8.4 24.5M16 7.5l7.6 17M11.6 17.3h8.8" stroke="url(#l)" stroke-width="2.3" stroke-linecap="round"/><circle cx="16" cy="7.5" r="3" fill="url(#s)"/><circle cx="8.4" cy="24.5" r="2.5" fill="url(#s)"/><circle cx="23.6" cy="24.5" r="2.5" fill="url(#s)"/></svg>',
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 3 24 25" fill="none"><defs><linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0fbe0"/><stop offset="0.45" stop-color="#5ce4b1"/><stop offset="1" stop-color="#009267"/></linearGradient><radialGradient id="s" cx="0.36" cy="0.32" r="0.72"><stop offset="0" stop-color="#c0fbe0"/><stop offset="0.55" stop-color="#5ce4b1"/><stop offset="1" stop-color="#009267"/></radialGradient></defs><path d="M16 7.5 8.4 24.5M16 7.5l7.6 17M11.6 17.3h8.8" stroke="url(#l)" stroke-width="2.3" stroke-linecap="round"/><circle cx="16" cy="7.5" r="3" fill="url(#s)"/><circle cx="8.4" cy="24.5" r="2.5" fill="url(#s)"/><circle cx="23.6" cy="24.5" r="2.5" fill="url(#s)"/></svg>',
 ).toString('base64')}`;
 
 type Node = { type: string; props: Record<string, unknown> };
@@ -70,6 +70,7 @@ const monogram = (name: string) =>
       alignItems: 'center',
       justifyContent: 'center',
       fontFamily: 'Display',
+      fontWeight: 500,
       fontSize: 60,
       color: TEXT,
     },
@@ -102,8 +103,8 @@ const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0
 
 export async function renderOg(card: OgCard): Promise<Buffer> {
   const title = clip(card.title, 70);
-  // Funnel Display runs wider than a serif: smaller steps keep long titles to two lines.
-  const titleSize = title.length > 44 ? 60 : title.length > 26 ? 72 : 96;
+  // The display face runs wide: smaller steps keep long titles to two lines.
+  const titleSize = title.length > 44 ? 54 : title.length > 26 ? 64 : 88;
   const logos = card.logos?.length ? await Promise.all(card.logos.map(logoNode)) : [];
 
   // satori sizes boxes without their padding, so the outer box is the canvas minus its padding.
@@ -115,7 +116,7 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
       display: 'flex',
       flexDirection: 'column',
       background: INK,
-      backgroundImage: 'radial-gradient(900px 420px at 85% -120px, #4c2f49, transparent), radial-gradient(700px 360px at 10% -140px, #422e1d, transparent)',
+      backgroundImage: 'radial-gradient(900px 420px at 85% -120px, #12352f, transparent), radial-gradient(700px 360px at 10% -140px, #0d2628, transparent)',
       padding: '64px 80px',
       fontFamily: 'Sans',
       color: TEXT,
@@ -123,7 +124,7 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
     [
       h('div', { display: 'flex', alignItems: 'center', gap: 16 }, [
         h('img', { width: 40, height: 42 }, undefined, { src: MARK, width: 40, height: 42 }),
-        h('div', { display: 'flex', fontFamily: 'Display', fontSize: 38 }, [h('span', { color: TEXT }, 'AI'), h('span', { color: MUTED }, 'ToolVerse')]),
+        h('div', { display: 'flex', fontFamily: 'Display', fontWeight: 500, fontSize: 36, letterSpacing: -1.2 }, [h('span', { color: TEXT }, 'AI'), h('span', { color: MUTED }, 'ToolVerse')]),
         h(
           'div',
           { display: 'flex', marginLeft: 'auto', fontSize: 26, fontWeight: 600, color: ACCENT },
@@ -136,16 +137,16 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
               h(
                 'div',
                 { display: 'flex', alignItems: 'center', gap: 20 },
-                logos.length === 2 ? [logos[0], h('span', { fontFamily: 'Display', fontSize: 44, color: MUTED }, 'vs'), logos[1]] : logos,
+                logos.length === 2 ? [logos[0], h('span', { fontFamily: 'Display', fontWeight: 500, fontSize: 44, color: MUTED }, 'vs'), logos[1]] : logos,
               ),
             ]
           : []),
-        h('div', { display: 'flex', fontFamily: 'Display', fontSize: titleSize, lineHeight: 1.02, letterSpacing: -titleSize * 0.03, color: TEXT }, title),
+        h('div', { display: 'flex', fontFamily: 'Display', fontWeight: 500, fontSize: titleSize, lineHeight: 1.04, letterSpacing: -titleSize * 0.035, color: TEXT }, title),
         ...(card.subtitle ? [h('div', { display: 'flex', fontSize: 30, lineHeight: 1.35, color: MUTED, maxWidth: 1000 }, clip(card.subtitle, 150))] : []),
       ]),
       h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: `1px solid ${RULE}`, paddingTop: 28 }, [
         h('div', { display: 'flex', fontSize: 26, color: MUTED }, card.footer ?? ''),
-        h('div', { display: 'flex', background: ACCENT, color: '#0f1223', fontSize: 26, fontWeight: 600, padding: '12px 28px', borderRadius: 999, boxShadow: '0 4px 0 #5462ad' }, 'aitoolverse.ai'),
+        h('div', { display: 'flex', background: TEXT, color: INK, fontSize: 26, fontWeight: 600, padding: '12px 28px', borderRadius: 999, boxShadow: '0 4px 0 #7d8989' }, 'aitoolverse.ai'),
       ]),
     ],
   );
