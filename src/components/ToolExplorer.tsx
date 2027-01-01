@@ -291,7 +291,7 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
 
   return (
     <div className="tx-root">
-      <div className="card tx-bar">
+      <div className="tx-bar">
         <form
           className="tx-search"
           role="search"
@@ -319,6 +319,9 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
             placeholder="Search tools or tasks"
             className="input tx-input"
           />
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="tx-icon">
+            <path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM15.5 15.5 20 20" />
+          </svg>
         </form>
         <div className="tx-desktop-filters">{field(filters, (f) => apply(f), true)}</div>
         <button type="button" className="btn-secondary tx-filters-btn" onClick={openSheet} aria-haspopup="dialog">

@@ -1,3 +1,5 @@
+import { monogramLetter } from '../lib/scene';
+
 interface Props {
   slug: string;
   name: string;
@@ -6,23 +8,21 @@ interface Props {
   logo?: boolean;
 }
 
-/** The tool's logo from our own /logos folder, or a plain monogram in the display face when there is none. No third-party requests. */
+const SIZES = { sm: 'logo-tile-row', md: 'logo-tile-md', lg: 'logo-tile-lg' };
+
+/**
+ * The tool's logo as a tile, from our own /logos folder, or its first letter when there is none. No third-party
+ * requests. Stored logos are solid squares (scripts/fetch-logos.mjs gives a see-through icon its ground), so the
+ * file fills the tile. Styles: src/styles/tiles.css.
+ */
 export default function ToolAvatar({ slug, name, size = 'md', logo = false }: Props) {
-  const sizes = { sm: 'h-8 w-8 text-sm rounded-lg', md: 'h-11 w-11 text-base rounded-xl', lg: 'h-16 w-16 text-2xl rounded-2xl' };
-  if (logo) {
-    return (
-      <span aria-hidden="true" className={`inline-flex shrink-0 overflow-hidden bg-white ring-1 ring-(--rule) ${sizes[size]}`}>
-        <img src={`/logos/${slug}.webp`} alt="" width={96} height={96} loading="lazy" decoding="async" draggable={false} className="h-full w-full object-contain" />
-      </span>
-    );
-  }
-  const initial = (name.match(/[A-Za-z0-9]/)?.[0] ?? '?').toUpperCase();
   return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center border border-(--rule-strong) bg-(--paper-3) font-display text-(--text-strong) ${sizes[size]}`}
-    >
-      {initial}
+    <span aria-hidden="true" className={`logo-tile ${SIZES[size]}${logo ? '' : ' logo-tile-dark'}`}>
+      {logo ? (
+        <img src={`/logos/${slug}.webp`} alt="" width={96} height={96} loading="lazy" decoding="async" draggable={false} />
+      ) : (
+        <span className="logo-tile-letter">{monogramLetter(name)}</span>
+      )}
     </span>
   );
 }
