@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import ToolTile from '../../components/ToolTile';
 import PipelineTile from '../../components/PipelineTile';
 import AnswerTable from '../../components/AnswerTable.astro';
+import PairCard from '../../components/PairCard.astro';
+import TileShelf from '../../components/TileShelf.astro';
 import PromptCard from '../../components/PromptCard.astro';
 import { audiences, capabilityById, comparisonFor, pipelineBySlug, promptById, toolBySlug, toPipelineIndexEntry } from '../../lib/catalog';
 import type { Audience } from '../../lib/audiences';
@@ -49,12 +51,17 @@ const jobOf = (slug: string) => capabilityById.get(toolBySlug.get(slug)!.capabil
     <nav aria-label="Breadcrumb" class="text-sm muted">
       <a href="/for/" class="hover:text-ink-900 dark:hover:text-white">AI tools for you</a>
     </nav>
+    <div class="hub-head">
+      <div>
     <h1 class="heading-lg mt-4">Best AI tools for {who}</h1>
     <p class="answer mt-4">{audience.intro}</p>
     <p class="answer-checked">
       {lastChecked ? `Prices last checked ${longDate(lastChecked)}.` : 'No prices checked yet.'}{' '}
       <a href="/start/" class="font-semibold text-brand-700 hover:underline dark:text-brand-300">Get picks tailored to you</a>
     </p>
+      </div>
+      <TileShelf tools={list} />
+    </div>
     <div class="mt-6 max-w-4xl">
       <AnswerTable tools={list.slice(0, 5)} caption={`Top AI tools for ${who}`} job={(t) => jobOf(t.slug)} />
     </div>
@@ -89,11 +96,7 @@ const jobOf = (slug: string) => capabilityById.get(toolBySlug.get(slug)!.capabil
         pairs.length > 0 && (
           <div>
             <h2 class="section-title">Compare the picks</h2>
-            <ul class="mt-4 grid gap-2 text-sm">
-              {pairs.map((c) => (
-                <li><a href={`/compare/${c!.slug}/`} class="try-link">{c!.a.name} vs {c!.b.name}</a></li>
-              ))}
-            </ul>
+            <ul class="mt-4 grid gap-2">{pairs.map((c) => <li><PairCard a={c.a} b={c.b} slug={c.slug} /></li>)}</ul>
           </div>
         )
       }

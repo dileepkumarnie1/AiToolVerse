@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PairCard from '../../components/PairCard.astro';
 import ToolAvatar from '../../components/ToolAvatar';
 import { comparisons, headlineComparisons, tools } from '../../lib/catalog';
 import { shortName } from '../../lib/labels';
@@ -62,11 +63,7 @@ const groups = [...groupOf].map(([label, items]) => ({ label, items, id: label.t
           <ul class="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {g.items.map((c) => (
               <li data-cmp-item={`${c.a.name} ${c.b.name}`}>
-                <a href={`/compare/${c.slug}/`} class="card card-hover flex items-center gap-3 p-3">
-                  <ToolAvatar slug={c.a.slug} name={c.a.name} logo={c.a.logo} size="sm" />
-                  <ToolAvatar slug={c.b.slug} name={c.b.name} logo={c.b.logo} size="sm" />
-                  <span class="min-w-0 truncate text-sm font-medium text-(--text-strong)">{shortName(c.a.name)} vs {shortName(c.b.name)}</span>
-                </a>
+                <PairCard a={c.a} b={c.b} slug={c.slug} />
               </li>
             ))}
           </ul>

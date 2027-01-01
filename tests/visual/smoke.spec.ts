@@ -696,12 +696,21 @@ test('audience, prompts and India pages', async ({ page, context, problems }) =>
   await expect(copy).toHaveText(/Copied|Select the text/);
 
   await openSettled(page, '/india/');
-  const table = page.locator('table.free-table');
-  await expect(table).toContainText('₹');
-  await expect(table.locator('a.free-source').first()).toHaveAttribute('href', /^https:\/\//);
+  // U26c: a card per tool. Every card with rupee plans names its source; one without says so.
+  const cards = page.locator('.rupee-card');
+  const priced = cards.filter({ has: page.locator('.rupee-plans') });
+  expect(await priced.count()).toBeGreaterThan(0);
+  for (const card of await priced.all()) {
+    await expect(card.locator('dd').first()).toContainText('₹');
+    await expect(card.locator('a.free-source')).toHaveAttribute('href', /^https:\/\//);
+  }
+  expect((await priced.count()) + (await cards.filter({ hasText: 'No rupee price read' }).count())).toBe(await cards.count());
 
   await openSettled(page, '/prompts/');
   expect(await page.locator('article pre.prompt-text').count()).toBeGreaterThan(10);
+  // The words to fill in are marked; the text on the page is still exactly what the button copies.
+  const card = page.locator('article').filter({ has: page.locator('mark') }).first();
+  expect(await card.locator('pre').textContent()).toBe(await card.locator('button').getAttribute('data-prompt'));
   expect(problems).toEqual([]);
 });
 

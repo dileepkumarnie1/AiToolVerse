@@ -1,18 +1,19 @@
 ---
 // A still patch of the home page's globe beside a hub's heading (U26): ten of the page's own tools in rows of three,
-// four and three. Decoration only, on wide screens only. Lazy images in a hidden box are never fetched.
+// four and three, or seven in rows of two, three and two when it has fewer. Decoration only, on wide screens only. Lazy images in a hidden box are never fetched.
 import ToolAvatar from './ToolAvatar';
 interface Props {
   tools: { slug: string; name: string; logo?: boolean }[];
 }
-const COUNT = 10;
-const picked = Astro.props.tools.slice(0, COUNT);
-// The best known sit in the middle row.
-const rows = [picked.slice(4, 7), picked.slice(0, 4), picked.slice(7, 10)];
+// The first ones sit in the middle row.
+const side = Astro.props.tools.length >= 10 ? 3 : 2;
+const mid = side + 1;
+const picked = Astro.props.tools.slice(0, mid + 2 * side);
+const rows = [picked.slice(mid, mid + side), picked.slice(0, mid), picked.slice(mid + side)];
 ---
 
 {
-  picked.length === COUNT && (
+  picked.length === mid + 2 * side && (
     <div class="tile-shelf" aria-hidden="true">
       {rows.map((row) => <div class="tile-shelf-row">{row.map((t) => <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="lg" />)}</div>)}
     </div>

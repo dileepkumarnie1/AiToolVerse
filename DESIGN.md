@@ -88,7 +88,7 @@ The homepage has its own [stylesheet](src/styles/home.css). Its hero (U24) is th
 
 ## Lists and hubs (U26)
 
-- **Hub head** (`.hub-head` with `TileShelf.astro`): on category, best and alternatives pages from 68rem, ten of the page's own tools stand beside the heading as a still patch of the globe. Decoration only: hidden from assistive tools, absent on phones (its images are never fetched there) and on a page with fewer than ten tools. Not on `/tools/`, where the results come first.
+- **Hub head** (`.hub-head` with `TileShelf.astro`): on category, best and alternatives pages from 68rem, ten of the page's own tools (seven when it has fewer than ten) stand beside the heading as a still patch of the globe. Decoration only: hidden from assistive tools, absent on phones (its images are never fetched there) and on a page with fewer than seven tools. Not on `/tools/`, where the results come first.
 - **Category cell** (`/categories/`): the name, the count and the five best-known tools as tiles are one link; the tasks are links under it.
 - **The filter bar** (`.tx-bar`) floats over the results, so it is glass like the top bar. Cards stay solid.
 - Save and Compare on cards are 2.75rem tall on phones.
@@ -99,6 +99,13 @@ The homepage has its own [stylesheet](src/styles/home.css). Its hero (U24) is th
 - **Pair head** (`.duel`): two large tiles and names; "vs" sits in a gap of the hairline, never on a box of the page colour.
 - **Short answer** (`.cmp-verdict`): the comparison's one raised panel.
 - **Chain** (`.flow-chain`): a pipeline card's tools as tiles joined by a hairline across the card, first step to last; pointed at, they rise in order.
+
+## Audience, India, prompts and changes (U26c)
+
+- **/for/ cards**: each list's first four tools as tiles (three on phones, two cards a row), then who it is for.
+- **Rupee card** (`.rupee-card`): a tool's plans as a price list, name left and price right, then the note and the dated source.
+- **Prompt** (`PromptCard.astro`): the words to fill in are marked in a faint jade wash, the tools it suits are tiles. On `/prompts/` the job stands beside its prompts on wide screens.
+- **Change record** (`.change-day`): the day on the left, staying in view, its events beside it, each with the tool's tile and its kind in words. A removed tool, an import and a weekly issue get a letter or number tile.
 
 ## The tool page (U25)
 
