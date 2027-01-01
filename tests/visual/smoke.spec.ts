@@ -256,6 +256,58 @@ test('live check identifies itself', async ({ page }) => {
   expect((await request).headers()['user-agent']).toContain('AIToolVerse-catalog-check');
 });
 
+// U25: the tool page shows the logo as a tile, takes its hue, and lists plans and comparisons as rows.
+test('tool page: the tile, the plans and the comparisons', async ({ page, problems }) => {
+  await openSettled(page, '/tools/otter-ai/');
+  const tile = page.locator('.tool-hero .logo-tile-hero');
+  await expect(tile).toBeVisible();
+  await expect(tile.locator('img')).toHaveAttribute('src', '/logos/otter-ai.webp');
+  // A page with a hue carries it from the build: the styles, not a script, turn it into the page's light.
+  const { hue, toolHue } = await page.evaluate(() => ({
+    hue: document.documentElement.dataset.hue,
+    toolHue: getComputedStyle(document.documentElement).getPropertyValue('--tool-h').trim(),
+  }));
+  if (hue !== undefined) expect(toolHue).toBe(hue);
+  // Each plan is a row: its name, then its price.
+  const plans = page.locator('.price-panel .price-plans tbody tr');
+  expect(await plans.count()).toBeGreaterThan(1);
+  for (const row of await plans.all()) {
+    await expect(row.locator('th[scope="row"]')).not.toBeEmpty();
+    await expect(row.locator('td')).toHaveText(/free|\d/);
+  }
+  await expect(page.locator('.price-panel').first()).toContainText(/Checked on \d+ \w+ \d{4} against/);
+  // Each comparison is a row with the other tool's tile, and leads to its page.
+  const rows = page.locator('[data-compare-links] li a');
+  expect(await rows.count()).toBeGreaterThan(0);
+  for (const row of await rows.all()) {
+    await expect(row).toHaveAttribute('href', /^\/compare\/[a-z0-9-]+-vs-[a-z0-9-]+\/$/);
+    await expect(row.locator('.logo-tile')).toBeVisible();
+    expect((await row.boundingBox())!.height, 'a comparison row is a comfortable target').toBeGreaterThanOrEqual(44);
+  }
+  expect(problems).toEqual([]);
+});
+
+// U25: the longest names, and the longest single word in a name, fit beside the tile on the narrowest phone.
+test('tool page: long names fit on a 320px phone', async ({ page, problems }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const slug of ['presentations-ai', 'azure-ai-studio']) {
+    await openSettled(page, `/tools/${slug}/`);
+    const fit = await page.evaluate(() => {
+      const name = document.querySelector<HTMLElement>('.tool-name')!;
+      const range = document.createRange();
+      range.selectNodeContents(name);
+      const words = (name.textContent ?? '').trim().split(/\s+/).length;
+      // One box for each line of text: more lines than words means a word was broken in two.
+      const lines = new Set([...range.getClientRects()].map((rect) => Math.round(rect.top))).size;
+      return { sideways: document.documentElement.scrollWidth - window.innerWidth, lines, words, right: name.getBoundingClientRect().right };
+    });
+    expect(fit.sideways, `${slug}: the page scrolls sideways`).toBeLessThanOrEqual(1);
+    expect(fit.lines, `${slug}: a word of the name is broken in two`).toBeLessThanOrEqual(fit.words);
+    expect(fit.right, `${slug}: the name runs off the screen`).toBeLessThanOrEqual(320);
+  }
+  expect(problems).toEqual([]);
+});
+
 // U15: a quiet link on every tool page opens the suggestion flow for that tool.
 test('tool page: "Suggest a correction" opens the form for that tool', async ({ page, problems }) => {
   await openSettled(page, '/tools/chatgpt/');

@@ -95,6 +95,11 @@ export interface TileFace {
   face: Rgb;
   /** The logo's own hue in degrees (0 to 359), or -1 when it has no clear colour (black, white or grey marks). */
   hue: number;
+  /**
+   * The hue a page about this tool may take (U25), or -1. It asks for less than `hue`: a clearly coloured mark
+   * on a plain card is enough, where the tile's face needs colour over most of the logo.
+   */
+  tint: number;
 }
 
 /** A dark mark needs a light face to stay readable; everything else sits on a dark one. */
@@ -105,6 +110,9 @@ const DARK_FACE: Rgb = [30, 31, 36];
  * Chooses a tile's face from a logo's pixels. `rgba` holds LOGO_SIDE × LOGO_SIDE pixels, four bytes each, not
  * premultiplied. The same picture always gives the same face.
  */
+/** How far a logo's strong colours must agree (0 to 1) before a page takes their hue. Two neighbours on the wheel pass; a rainbow does not. */
+const ONE_COLOUR = 0.6;
+
 export function logoFace(rgba: Uint8Array | Uint8ClampedArray): TileFace {
   const W = LOGO_SIDE;
   if (rgba.length !== W * W * 4) throw new Error(`scene: a logo must be ${W}×${W} RGBA, got ${rgba.length} bytes`);
@@ -133,6 +141,10 @@ export function logoFace(rgba: Uint8Array | Uint8ClampedArray): TileFace {
   let sb = 0;
   let lum = 0;
   let satSum = 0;
+  let strong = 0; // pixels in a strong colour
+  let turnX = 0; // where those pixels point on the colour wheel, added up
+  let turnY = 0;
+  let turnW = 0;
   for (let o = 0; o < rgba.length; o += 4) {
     const a = rgba[o + 3];
     if (a > 200) solid++;
@@ -149,18 +161,32 @@ export function logoFace(rgba: Uint8Array | Uint8ClampedArray): TileFace {
     sg += g * w;
     sb += b * w;
     satSum += sat;
+    if (sat >= 0.3) {
+      strong++;
+      const angle = Math.atan2(Math.sqrt(3) * (g - b), 2 * r - g - b);
+      turnX += Math.cos(angle) * sat;
+      turnY += Math.sin(angle) * sat;
+      turnW += sat;
+    }
     lum += (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
   }
   let hue = -1;
+  let tint = -1;
   if (seen) {
     const dominant = rgbToOklch([sr / weight, sg / weight, sb / weight]);
     // A clear colour needs enough of it: a small dot of colour on a large plain card does not count.
     if (dominant.c > 0.045 && satSum / seen > 0.1) hue = Math.round(dominant.h) % 360;
+    // A page's tint: the tile's hue, or one strong colour on at least 3% of the logo (a blue word on a white card).
+    // It must be one colour. Strong pixels that point the same way on the colour wheel add up to nearly 1; a logo in
+    // four colours, or in two opposite ones, adds up to little, and then the page takes none.
+    const oneColour = turnW > 0 && Math.hypot(turnX, turnY) / turnW >= ONE_COLOUR;
+    const clear = hue >= 0 || (dominant.c > 0.07 && strong / seen >= 0.03);
+    if (clear && oneColour) tint = Math.round(dominant.h) % 360;
   }
-  if (corners.every((c) => c[3] >= 250)) return { mode: 'full', face: meanRgb(corners), hue };
-  if (solid / (W * W) > 0.8 && mids.every((m) => m[3] > 200)) return { mode: 'edge', face: meanRgb(mids), hue };
+  if (corners.every((c) => c[3] >= 250)) return { mode: 'full', face: meanRgb(corners), hue, tint };
+  if (solid / (W * W) > 0.8 && mids.every((m) => m[3] > 200)) return { mode: 'edge', face: meanRgb(mids), hue, tint };
   const meanLum = seen ? lum / seen : 1;
-  return { mode: 'mark', face: meanLum < 0.33 ? LIGHT_FACE : hue >= 0 ? oklchToRgb(0.25, 0.04, hue) : DARK_FACE, hue };
+  return { mode: 'mark', face: meanLum < 0.33 ? LIGHT_FACE : hue >= 0 ? oklchToRgb(0.25, 0.04, hue) : DARK_FACE, hue, tint };
 }
 
 /** The face of a tool without a logo: a quiet colour that is always the same for the same slug. Its tile shows the name's first letter. */
@@ -168,11 +194,35 @@ export function monogramFace(slug: string): TileFace {
   let sum = 0;
   for (const ch of slug) sum += ch.codePointAt(0) ?? 0;
   const hue = (sum * 37) % 360;
-  return { mode: 'mark', face: oklchToRgb(0.27, 0.03, hue), hue: -1 };
+  return { mode: 'mark', face: oklchToRgb(0.27, 0.03, hue), hue: -1, tint: -1 };
 }
 
 /** The letter on a monogram tile. */
 export const monogramLetter = (name: string) => (name.match(/[\p{L}\p{N}]/u)?.[0] ?? '?').toUpperCase();
+
+// ---------- a tool's own page (U25) ----------
+
+/** A tool page takes the colour of its logo in steps of this many degrees, so the styles hold one rule for each step. */
+export const HUE_STEP = 15;
+
+/** The nearest hue step (0, 15 … 345) to a logo's hue, or -1 when the logo has no clear colour. */
+export const hueStep = (hue: number) => (hue < 0 ? -1 : (Math.round(hue / HUE_STEP) * HUE_STEP) % 360);
+
+/** How a logo sits on a tile in the page, and the page's tint. All of it comes from the logo's own pixels. */
+export interface TileLook {
+  /** The page's hue step, or -1: then the page keeps the site's own light. */
+  hue: number;
+  /** The logo is a shape on a see-through ground: it is shown smaller, on a plain face. */
+  mark: boolean;
+  /** That face: light under a dark mark, dark under any other. */
+  ground: 'light' | 'dark';
+}
+
+export function tileLook(face: TileFace): TileLook {
+  const [r, g, b] = face.face;
+  const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  return { hue: hueStep(face.tint), mark: face.mode === 'mark', ground: lum > 0.6 ? 'light' : 'dark' };
+}
 
 // ---------- the index ----------
 

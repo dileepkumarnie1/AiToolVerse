@@ -1,0 +1,24 @@
+---
+// A tool's logo as a lit tile (U25): the same tile the 3D home shows, still, in a page. The logo file fills the
+// tile; a mark on a see-through ground sits smaller on a light or dark face, chosen from its own pixels at build
+// time (src/lib/toolLook.ts), so a white mark is never lost on white. A tool without a logo shows its first letter.
+import { monogramLetter, type TileLook } from '../lib/scene';
+interface Props {
+  tool: { slug: string; name: string; logo?: boolean };
+  look?: TileLook;
+  /** `hero` is the page's own tile, lit in the page's hue; `row` is a small tile beside a link. */
+  size?: 'hero' | 'row';
+}
+const { tool, look, size = 'row' } = Astro.props;
+const mark = tool.logo ? look?.mark : true;
+---
+
+<span class:list={['logo-tile', `logo-tile-${size}`, mark && 'logo-tile-mark', mark && `logo-tile-${tool.logo ? (look?.ground ?? 'light') : 'dark'}`]} aria-hidden="true">
+  {
+    tool.logo ? (
+      <img src={`/logos/${tool.slug}.webp`} alt="" width="96" height="96" loading={size === 'hero' ? 'eager' : 'lazy'} decoding="async" draggable="false" />
+    ) : (
+      <span class="logo-tile-letter">{monogramLetter(tool.name)}</span>
+    )
+  }
+</span>

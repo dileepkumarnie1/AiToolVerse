@@ -23,9 +23,11 @@ interface Props {
   /** Social preview image path (1200×630), from src/pages/og/. Defaults to the site-wide one. */
   ogImage?: string;
   ogImageAlt?: string;
+  /** A tool page's own hue step (U25), from its logo at build time: the light behind the top of the page takes it. */
+  hue?: number;
 }
 
-const { title, description, noindex = false, jsonLd, breadcrumbs, alternateJson, alternateMarkdown, ogImage = '/og.png', ogImageAlt = 'AIToolVerse: find the right AI tool, and the steps to use it.' } = Astro.props;
+const { title, description, noindex = false, jsonLd, breadcrumbs, alternateJson, alternateMarkdown, ogImage = '/og.png', ogImageAlt = 'AIToolVerse: find the right AI tool, and the steps to use it.', hue } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Cloudflare Web Analytics: counts page views without cookies. Off unless the site key is set (see .env.example).
 const analyticsSite = import.meta.env.PUBLIC_CF_ANALYTICS_SITE;
@@ -43,7 +45,7 @@ const structured = [...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark" data-built={today()}>
+<html lang="en" data-theme="dark" data-built={today()} data-hue={hue}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

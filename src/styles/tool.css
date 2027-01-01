@@ -1,0 +1,387 @@
+/* The tool page (U25): facts first, on the site's quiet ground, lit in the hue of the tool's own logo.
+   The hue is read from the logo's pixels at build time (src/lib/toolLook.ts) and set as html[data-hue]:
+   the water light behind the top of the page takes it (tool-hues.css, generated), and so does the shadow
+   under the page's tile. Jade stays the one signal: the hue is light, never a label, a link or a status. */
+@import './tool-hues.css';
+
+/* The tile's light. --tool-c is 1 on a page with a hue and 0 on one without: then the tile is lit in plain grey. */
+:root {
+  --tile-hi: oklch(100% 0 0 / 0.7);
+  --tile-line: oklch(30% 0.012 195 / 0.16);
+  --tile-edge: oklch(72% calc(0.012 + 0.06 * var(--tool-c, 0)) var(--tool-h, 195));
+  --tile-cast: oklch(45% calc(0.02 + 0.1 * var(--tool-c, 0)) var(--tool-h, 195) / 0.3);
+  --tile-face-light: oklch(95% 0.004 100);
+  --tile-face-dark: oklch(25% 0.008 270);
+  --tile-face-own: oklch(25% calc(0.008 + 0.032 * var(--tool-c, 0)) var(--tool-h, 270));
+  --tile-letter: oklch(90% 0.004 270);
+}
+html[data-hue] {
+  --tool-c: 1;
+}
+[data-theme='dark'] {
+  --tile-hi: oklch(100% 0 0 / 0.4);
+  --tile-line: oklch(100% 0 0 / 0.12);
+  --tile-edge: oklch(38% calc(0.014 + 0.06 * var(--tool-c, 0)) var(--tool-h, 195));
+  --tile-cast: oklch(74% calc(0.13 * var(--tool-c, 0)) var(--tool-h, 195) / 0.24);
+}
+
+/* ---------- a logo as a tile (LogoTile.astro) ---------- */
+.logo-tile {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  inline-size: var(--tile-size);
+  block-size: var(--tile-size);
+  border-radius: 24%;
+  background-color: var(--tile-face-light);
+}
+.logo-tile img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+/* A mark on a see-through ground sits smaller, on a face that keeps it readable. */
+.logo-tile-mark img {
+  inline-size: 70%;
+  block-size: 70%;
+  object-fit: contain;
+}
+.logo-tile-dark {
+  background-color: var(--tile-face-dark);
+}
+.logo-tile-letter {
+  font-family: var(--font-display);
+  font-size: calc(var(--tile-size) * 0.46);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--tile-letter);
+}
+.logo-tile-row {
+  --tile-size: 2rem;
+}
+.logo-tile::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--tile-line);
+  pointer-events: none;
+  content: '';
+}
+/* The page's own tile: a lit top edge, a base under it and a soft shadow in its own colour. */
+.logo-tile-hero {
+  --tile-size: 4.5rem;
+  box-shadow:
+    0 0.3rem 0 -1px var(--tile-edge),
+    0 1.4rem 2.2rem -0.9rem var(--tile-cast);
+}
+.logo-tile-hero::after {
+  box-shadow:
+    inset 0 1px 0 var(--tile-hi),
+    inset 0 0 0 1px var(--tile-line);
+}
+.logo-tile-hero.logo-tile-dark {
+  background-color: var(--tile-face-own);
+}
+
+/* ---------- the head of the page ---------- */
+.tool-page {
+  padding-top: 3rem;
+}
+.tool-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+.tool-hero > .logo-tile {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+.tool-name {
+  grid-area: 1 / 2;
+  align-self: center;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-strong);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+/* A long name steps down, so it takes two lines and not four; on the narrowest phones a little more, so a
+   sixteen-letter word still fits beside the tile. */
+.tool-name-long {
+  font-size: clamp(1.375rem, 7vw, 1.625rem);
+  line-height: 1.12;
+}
+.tool-line,
+.tool-watch,
+.tool-page-actions {
+  grid-column: 1 / -1;
+}
+.tool-line {
+  max-width: 40rem;
+  margin-top: 1.1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.tool-watch {
+  max-width: 40rem;
+  margin-top: 0.75rem;
+  color: var(--text);
+  text-wrap: pretty;
+}
+.tool-watch b {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+/* On a phone: the one way out across the row, the four things to do with the tool in two even columns, so a
+   label that changes ("Saved", "Comparing") never moves its neighbour. */
+.tool-page-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.tool-page-actions > :first-child {
+  grid-column: 1 / -1;
+}
+/* "I use this" carries a line for what happened under it. Empty, it takes no room, so the buttons stay level. */
+.tool-page-actions > astro-island > span {
+  display: grid;
+  gap: 0;
+}
+.tool-page-actions [role='status']:not(:empty) {
+  margin-top: 0.25rem;
+}
+@media (min-width: 48rem) {
+  .tool-hero {
+    column-gap: 1.75rem;
+  }
+  .tool-hero > .logo-tile {
+    grid-row: 1 / span 4;
+    align-self: start;
+  }
+  .logo-tile-hero {
+    --tile-size: 6rem;
+  }
+  .tool-name {
+    font-size: clamp(2.75rem, 2rem + 2.2vw, 3.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.038em;
+  }
+  .tool-name-long {
+    font-size: clamp(2.1rem, 1.6rem + 1.4vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+  .tool-line,
+  .tool-watch {
+    grid-column: 2;
+  }
+  .tool-line {
+    margin-top: 0.75rem;
+    font-size: 1.25rem;
+  }
+  /* On a tablet: the way out at its own width, then the four in one even row across the page. */
+  .tool-page-actions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 1.5rem;
+  }
+  .tool-page-actions > :first-child {
+    justify-self: start;
+  }
+}
+@media (min-width: 64rem) {
+  .tool-page-actions {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+  }
+  /* One width for the four, wide enough for the longer label each can take ("Saved", "Comparing", "In my stack"):
+     a tool that is already saved or compared never pushes its neighbours when the page's script says so. */
+  .tool-page-actions .btn-secondary {
+    min-width: 9.5rem;
+  }
+}
+
+/* ---------- facts: what it costs, privacy and use, comparisons ---------- */
+.tool-ledger,
+.tool-body {
+  display: grid;
+  gap: 1rem;
+}
+.tool-ledger {
+  margin-top: 2rem;
+}
+.tool-ledger-side {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+@media (min-width: 64rem) {
+  .tool-ledger,
+  .tool-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    column-gap: 3rem;
+    align-items: start;
+  }
+}
+/* A quiet raised box for checked facts: a hairline, no stripe, no shadow. */
+.price-panel {
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--paper-2);
+  padding: 1.25rem 1.25rem 1rem;
+  color: var(--text);
+}
+.price-panel h2,
+.tool-compare h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-strong);
+}
+/* Where and when a fact was read. The tick is the site's one signal: checked at the source. */
+.panel-checked {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.panel-checked svg {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.3em;
+  vertical-align: -0.1em;
+  color: var(--accent-ink);
+}
+.panel-checked a,
+.panel-foot a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.panel-checked a:hover,
+.panel-foot a:hover {
+  color: var(--text-strong);
+}
+.price-access {
+  margin-top: 0.9rem;
+}
+.price-access b {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+/* Plans as a ledger: the plan on the left, its price on the right, one hairline a row. */
+.price-plans {
+  width: 100%;
+  margin-top: 0.9rem;
+  border-collapse: collapse;
+}
+.price-plans th,
+.price-plans td {
+  border-top: 1px solid var(--rule);
+  padding: 0.6rem 0;
+  vertical-align: baseline;
+}
+.price-plans th {
+  padding-right: 1rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text-strong);
+}
+.price-plans td {
+  text-align: right;
+  /* On a narrow phone a price takes two even lines: the amount, then "per person". */
+  text-wrap: balance;
+}
+.plan-note {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.panel-foot {
+  border-top: 1px solid var(--rule);
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.price-plans + .panel-foot {
+  margin-top: 0;
+}
+.privacy-facts {
+  margin-top: 0.9rem;
+}
+.privacy-facts > div {
+  display: grid;
+  gap: 0.15rem 1.5rem;
+  border-top: 1px solid var(--rule);
+  padding: 0.7rem 0;
+}
+.privacy-facts dd b {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+.privacy-facts dd span {
+  display: block;
+  color: var(--muted);
+}
+.privacy-facts dd .fact-source {
+  font-size: 0.75rem;
+}
+/* Comparisons with this tool: the other tool's tile, then the pair by name. */
+.tool-compare {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.25rem;
+}
+.tool-compare ul {
+  margin-top: 0.6rem;
+}
+.tool-compare li a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  border-bottom: 1px solid var(--rule);
+  padding-block: 0.45rem;
+  font-weight: 500;
+  color: var(--text-strong);
+  transition: color 150ms ease;
+}
+.tool-compare li a:hover {
+  color: var(--accent-ink);
+}
+.tool-compare-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-compare li a {
+    transition: none;
+  }
+}
+
+/* ---------- the rest of the page ---------- */
+.tool-body {
+  row-gap: 3rem;
+  margin-top: 3.5rem;
+}
+.tool-lead {
+  max-width: 65ch;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text);
+  text-wrap: pretty;
+}

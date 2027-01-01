@@ -12,11 +12,14 @@ import {
   monogramLetter,
   oklchToRgb,
   rgbToOklch,
+  HUE_STEP,
+  hueStep,
   SCENE_CELL,
   SCENE_MAX_SIDE,
   sceneCell,
   sceneIndex,
   sceneLayout,
+  tileLook,
 } from '../src/lib/scene.ts';
 
 let passed = 0;
@@ -180,6 +183,76 @@ const TOOLS = [
   { slug: 'claude', name: 'Claude', category: 'writing' },
 ];
 
+// U25: a tool's page takes the colour of its logo, and its tile shows the logo as the globe does.
+test('a page takes its logo\'s hue in steps, and none when the logo has no clear colour', () => {
+  assert.equal(hueStep(-1), -1);
+  assert.equal(hueStep(0), 0);
+  assert.equal(hueStep(7), 0);
+  assert.equal(hueStep(8), 15);
+  assert.equal(hueStep(352), 345);
+  assert.equal(hueStep(353), 0, 'the last half step wraps to 0, never 360');
+  for (let hue = 0; hue < 360; hue++) {
+    const step = hueStep(hue);
+    assert.ok(step >= 0 && step < 360 && step % HUE_STEP === 0, `hue ${hue} gives step ${step}`);
+  }
+});
+
+test('a tile in a page: a dark mark on a light face, a light or coloured mark on a dark one, a full logo on neither', () => {
+  const W = LOGO_SIDE;
+  const picture = (paint) => {
+    const rgba = new Uint8Array(W * W * 4);
+    for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) rgba.set(paint(x, y), (y * W + x) * 4);
+    return rgba;
+  };
+  const disc = (colour) => picture((x, y) => (Math.hypot(x - W / 2, y - W / 2) < W * 0.3 ? [...colour, 255] : [0, 0, 0, 0]));
+  assert.deepEqual(tileLook(logoFace(disc([20, 20, 24]))), { hue: -1, mark: true, ground: 'light' });
+  assert.deepEqual(tileLook(logoFace(disc([250, 250, 250]))), { hue: -1, mark: true, ground: 'dark' });
+  const blue = tileLook(logoFace(disc([40, 110, 255])));
+  assert.equal(blue.mark, true);
+  assert.equal(blue.ground, 'dark');
+  assert.ok(blue.hue >= 240 && blue.hue <= 285 && blue.hue % HUE_STEP === 0, `a blue mark gives a blue step, got ${blue.hue}`);
+  const full = tileLook(logoFace(picture(() => [230, 60, 40, 255])));
+  assert.equal(full.mark, false);
+  assert.ok(full.hue >= 15 && full.hue <= 45, `a red square gives a red step, got ${full.hue}`);
+});
+
+test('a page\'s tint asks for less colour than a tile\'s face, but not for a dot or a rainbow', () => {
+  const W = LOGO_SIDE;
+  const picture = (paint) => {
+    const rgba = new Uint8Array(W * W * 4);
+    for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) rgba.set(paint(x, y), (y * W + x) * 4);
+    return rgba;
+  };
+  const white = [255, 255, 255, 255];
+  // A blue word on a white card: about 8% of the logo.
+  const word = logoFace(picture((x, y) => (y > 40 && y < 56 && x > 24 && x < 72 ? [30, 90, 240, 255] : white)));
+  assert.equal(word.hue, -1, 'too little colour for the tile\'s face');
+  assert.ok(word.tint >= 250 && word.tint <= 275, `but the page is blue, got ${word.tint}`);
+  // A dot of 2% is not the logo's colour.
+  const dot = logoFace(picture((x, y) => (Math.hypot(x - 48, y - 48) < 8 ? [230, 30, 30, 255] : white)));
+  assert.equal(dot.tint, -1);
+  // Four strong colours in equal parts average to grey.
+  const four = [[234, 67, 53], [52, 168, 83], [66, 133, 244], [251, 188, 5]];
+  const rainbow = logoFace(picture((x, y) => (y > 36 && y < 60 ? [...four[Math.floor(x / 24)], 255] : white)));
+  assert.equal(rainbow.tint, -1);
+  // Where the tile has a hue, the page has the same one.
+  const disc = logoFace(picture((x, y) => (Math.hypot(x - 48, y - 48) < 30 ? [16, 163, 127, 255] : [0, 0, 0, 0])));
+  assert.equal(disc.tint, disc.hue);
+  assert.equal(monogramFace('zapier').tint, -1);
+});
+
+test('the styles hold one rule for each hue step in both looks, as the generator writes them', async () => {
+  const { toolHuesCss, TOOL_HUES_FILE } = await import('./tool-hues.mjs');
+  const css = readFileSync(TOOL_HUES_FILE, 'utf8');
+  assert.equal(css, toolHuesCss(), 'src/styles/tool-hues.css is out of date: run node scripts/tool-hues.mjs');
+  for (let hue = 0; hue < 360; hue += HUE_STEP) {
+    assert.ok(css.includes(`html[data-hue='${hue}'] { --tool-h: ${hue}; --water-shade: rgb(`), `day rule for hue ${hue}`);
+    assert.ok(css.includes(`html[data-theme='dark'][data-hue='${hue}'] { --water-shade: rgb(`), `night rule for hue ${hue}`);
+  }
+  // The water light reads plain rgb values only.
+  assert.ok(!/oklch|var\(/.test(css.replace(/\/\*[^]*?\*\//g, '')), 'only plain rgb values');
+});
+
 test('the index keeps the given order, which is also the tile order', () => {
   const index = sceneIndex(TOOLS, CATS, 'abc123');
   assert.deepEqual(index, {
@@ -297,6 +370,29 @@ if (existsSync(new URL('data/scene.json', dist))) {
       const html = readFileSync(new URL(page, dist), 'utf8');
       assert.ok(!html.includes(importers[0]) && !html.includes(engine[0]), `${page} loads no scene code`);
     }
+  });
+
+  // U25: a tool's page carries its logo's hue step from the build, and a tool without a logo carries none.
+  test('built tool pages: a hue step only where the logo has one colour, and the tile on every page', () => {
+    const logos = new Set(JSON.parse(readFileSync(new URL('../src/data/logos.json', import.meta.url), 'utf8')));
+    let tinted = 0;
+    for (const tool of catalog) {
+      const html = readFileSync(new URL(`tools/${tool.slug}/index.html`, dist), 'utf8');
+      const hue = html.slice(0, 400).match(/<html[^>]* data-hue="(\d+)"/)?.[1];
+      if (hue !== undefined) {
+        tinted++;
+        assert.ok(Number(hue) % HUE_STEP === 0 && Number(hue) < 360, `${tool.slug}: hue ${hue} is not a step`);
+        assert.ok(logos.has(tool.slug), `${tool.slug} has a hue but no logo`);
+      }
+      assert.ok(html.includes('logo-tile logo-tile-hero'), `${tool.slug}: the page shows its tile`);
+      assert.ok(logos.has(tool.slug) ? html.includes(`src="/logos/${tool.slug}.webp"`) : html.includes('logo-tile-letter'), `${tool.slug}: the tile shows the logo, or a letter without one`);
+    }
+    assert.ok(tinted > catalog.length / 3, `only ${tinted} of ${catalog.length} tool pages have a hue`);
+    const styles = readdirSync(new URL('_astro/', dist)).filter((name) => name.endsWith('.css'));
+    const home = readFileSync(new URL('index.html', dist), 'utf8');
+    const toolCss = styles.filter((name) => readFileSync(new URL(`_astro/${name}`, dist), 'utf8').includes('[data-hue'));
+    assert.ok(toolCss.length >= 1, 'a built stylesheet holds the hue rules');
+    for (const name of toolCss) assert.ok(!home.includes(name), `the home page does not load ${name}`);
   });
 
   test('built files are marked as the site\'s own, not an API', () => {
