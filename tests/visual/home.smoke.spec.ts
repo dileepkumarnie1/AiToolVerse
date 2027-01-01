@@ -305,6 +305,17 @@ sceneTest.describe('home: the 3D scene', () => {
     expect(problems).toEqual([]);
   });
 
+  sceneTest('/?speed shows frame rates on the screen; the plain address shows nothing', async ({ page, problems }) => {
+    await page.goto('/?speed', { waitUntil: 'load' });
+    const box = page.getByRole('region', { name: 'Speed readout' });
+    await expect(box).toContainText(/3D scene: (on|off)/);
+    await expect(box).toContainText(/(Globe|Plain page) +\d+ +\d+ ms/, { timeout: 30_000 });
+    await page.goto('/', { waitUntil: 'load' });
+    await page.waitForTimeout(500);
+    await expect(box).toHaveCount(0);
+    expect(problems).toEqual([]);
+  });
+
   sceneTest('with motion allowed: the globe can be paused, and the demo hands the field back', async ({ page, problems }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await openScene(page);

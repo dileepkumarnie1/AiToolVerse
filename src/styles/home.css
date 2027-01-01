@@ -1213,3 +1213,24 @@ html[data-js]:not(.verse-off) .verse-cell-tiles > * {
     column-gap: 0.625rem;
   }
 }
+
+/* The speed readout for testing on a real device (/?speed, src/scripts/verse/speed.ts). */
+.verse-speed {
+  position: fixed;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 60;
+  display: grid;
+  gap: 0.6rem;
+  max-width: calc(100% - 1.5rem);
+  padding: 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--text-strong);
+}
+.verse-speed pre {
+  overflow: auto;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
