@@ -13,7 +13,7 @@
       { "title": "Record or generate the voiceover", "description": "Record yourself, or generate a natural voiceover if you prefer to stay off-camera.", "capability": "voice-tts", "tools": ["elevenlabs", "murf-ai"] },
       { "title": "Edit by editing text", "description": "Edit the video like a document: delete filler words, add b-roll and captions automatically.", "capability": "video-editing", "tools": ["descript", "veed-io"] },
       { "title": "Design a click-worthy thumbnail", "description": "Create a bold thumbnail with a face or object, 3–4 words max and high contrast.", "capability": "graphic-design", "tools": ["canva-ai", "ideogram"] },
-      { "title": "Repurpose into Shorts", "description": "Let AI find the best moments and turn them into vertical clips with captions.", "capability": "video-editing", "tools": ["opus-clip"] }
+      { "title": "Repurpose into Shorts", "description": "Let AI find the best moments and turn them into vertical clips with captions.", "capability": "video-editing", "tools": ["opus-clip", "klap"] }
     ]
   },
   {
@@ -28,7 +28,7 @@
     "steps": [
       { "title": "Batch-write scripts", "description": "Turn one topic into seven 30-second scripts, each with a hook, one insight and a call to action.", "capability": "writing", "tools": ["chatgpt", "claude"] },
       { "title": "Generate the visuals", "description": "Create short cinematic clips for each scene, or use stock-style footage generated from text.", "capability": "video-generation", "tools": ["runway", "kling-ai", "luma-dream-machine"] },
-      { "title": "Add a voice", "description": "Generate a consistent voice for your channel so every video sounds on-brand.", "capability": "voice-tts", "tools": ["elevenlabs"] },
+      { "title": "Add a voice", "description": "Generate a consistent voice for your channel so every video sounds on-brand.", "capability": "voice-tts", "tools": ["elevenlabs", "fish-audio"] },
       { "title": "Edit and caption", "description": "Assemble clips, add music and word-by-word captions sized for mobile.", "capability": "video-editing", "tools": ["veed-io", "clipchamp"] },
       { "title": "Schedule the week", "description": "Queue posts at your audience's peak times across platforms.", "capability": "social-media", "tools": ["buffer-ai-assistant", "later-ai"] }
     ]

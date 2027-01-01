@@ -1,0 +1,28 @@
+{
+  "slug": "fish-audio",
+  "name": "Fish Audio",
+  "url": "https://fish.audio/",
+  "tagline": "Text-to-speech and voice cloning platform with emotion tags, a large voice library and 68 languages.",
+  "about": "Fish Audio turns text into speech and clones a voice from a short sample, with tags to control emotion and effects like sighs or pauses. It has a library of community voices, speech-to-text, a voice changer and audio translation, plus a pay-as-you-go API. Its Fish Speech models are published on GitHub.",
+  "pros": [
+    "Emotion and effect tags such as whispering, laughing and long pauses.",
+    "Its top model covers 68 languages.",
+    "Huge community voice library to pick from.",
+    "Open-source Fish Speech models for those who want to run them."
+  ],
+  "cons": [
+    "The free plan is for personal, non-commercial use only.",
+    "Only clone voices you have permission to use; the library includes community uploads."
+  ],
+  "capabilities": [
+    "voice-tts",
+    "transcription"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2027-01-01",
+  "reviewedAt": "2027-01-01",
+  "source": "research"
+}

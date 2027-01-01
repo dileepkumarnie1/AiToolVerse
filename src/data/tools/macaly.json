@@ -1,0 +1,28 @@
+{
+  "slug": "macaly",
+  "name": "Macaly",
+  "url": "https://www.macaly.com/",
+  "tagline": "Website and web app builder that turns a prompt into a hosted site with forms, sign-ins and payments.",
+  "about": "Macaly builds full websites and simple web apps from a description, then hosts them on a free address or your own domain. It includes a database for forms, orders and bookings, sign-in, Stripe payments, cookie-free visitor counts and an SEO and security check after each publish. You can also build and edit sites from Claude, ChatGPT or Grok.",
+  "pros": [
+    "Hosting, database, sign-in and payments come built in.",
+    "Runs an SEO audit and a security check after every publish.",
+    "Can turn a PDF, Airbnb listing or Google Maps link into a site.",
+    "Free plan publishes one project on a Macaly address."
+  ],
+  "cons": [
+    "A young product with few independent reviews so far.",
+    "The free plan has no custom domain and one published project."
+  ],
+  "capabilities": [
+    "app-builder",
+    "code-assistant"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2027-01-01",
+  "reviewedAt": "2027-01-01",
+  "source": "research"
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "tasklet",
+  "name": "Tasklet",
+  "url": "https://tasklet.ai/",
+  "tagline": "Agent platform for handing ongoing work roles, such as invoicing or support follow-ups, to AI agents that use your apps.",
+  "about": "Tasklet lets a team set up AI agents that each take on a role, run on a schedule or when something happens, and work through connected apps such as Gmail, Slack, HubSpot and QuickBooks. You talk to an agent by chat, email or text, can require a person to approve actions like payments or customer emails, and can read a step-by-step log of what it did.",
+  "pros": [
+    "Approval rules stop an agent before it pays, refunds or emails a customer.",
+    "Step-by-step run logs show what each agent read and did.",
+    "Connects to many common work apps and MCP servers.",
+    "Spending caps per agent, with no per-seat fees."
+  ],
+  "cons": [
+    "Usage-based credits make monthly costs hard to predict.",
+    "Built for company workflows rather than personal errands."
+  ],
+  "capabilities": [
+    "agents",
+    "automation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "intermediate",
+  "popularity": 56,
+  "addedAt": "2027-01-01",
+  "reviewedAt": "2027-01-01",
+  "source": "research"
+}
