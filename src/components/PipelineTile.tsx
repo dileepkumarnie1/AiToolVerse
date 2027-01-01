@@ -10,11 +10,11 @@ export default function PipelineTile({ pipeline }: Props) {
   return (
     <a href={`/pipelines/${pipeline.slug}/`} className="card card-hover group flex h-full flex-col p-6">
       {flow.length > 0 ? (
-        <span className="flow" aria-hidden="true">
+        <span className="flow flow-chain" aria-hidden="true">
           {flow.map((t, i) => (
             <span key={`${t.slug}-${i}`} className="contents">
               {i > 0 && <span className="flow-link" />}
-              <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />
+              <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} />
             </span>
           ))}
         </span>
