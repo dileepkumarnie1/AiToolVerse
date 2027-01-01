@@ -1,5 +1,6 @@
 /**
- * The home page's hero (U24a): a real search field whose results show in the page, and the 3D scene behind it.
+ * The home page (U24): a real search field whose results show in the page, the chain's Swap buttons, and the 3D
+ * scene behind them: the globe in the hero, then the chart, the chain and the pair as the page scrolls.
  *
  * Text first. The field, the results and every link work before the scene loads and without it: with no
  * JavaScript the form opens the tool list. The scene starts after the page has loaded, only where WebGL 2 runs on
@@ -9,6 +10,7 @@
 import type { Verse } from './engine';
 import type { ToolHit, ToolSearch } from '../palette';
 import { VERSE_PLAIN_KEY } from '../../lib/theme.mjs';
+import { encodeWorkflow, type Picks } from '../../lib/workflow';
 
 /** `/data/scene.json` (src/lib/scene.ts): a tool's place in `tools` is its tile in the atlas. */
 interface SceneIndex {
@@ -37,6 +39,8 @@ const pause = $<HTMLButtonElement>('#verse-pause');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const SHOWN = 4;
 const LIFTED = 80;
+/** How long the scene keeps still for a page that is leaving, before it takes the page to have stayed. */
+const REST_MS = 4000;
 
 let verse: Verse | null = null;
 const tileOf = new Map<string, number>();
@@ -181,7 +185,7 @@ function wireSearch() {
     const query = input.value.trim();
     if (last && last.query === query && last.found.best) {
       event.preventDefault();
-      location.assign(last.found.best.href);
+      leaveFor(last.found.best.href);
     }
   });
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-try]')) {
@@ -197,11 +201,88 @@ function wireSearch() {
   if (input.value.trim()) void run();
 }
 
+// ---------- the chain: Swap moves a step to the next of its tools ----------
+/** The pipeline link carries the choices made here, in the pipeline page's own link format (src/lib/workflow.ts). */
+function carryChoices(panel: HTMLElement) {
+  const link = panel.querySelector<HTMLAnchorElement>('a[data-open]');
+  if (!link || !panel.dataset.chain) return;
+  const picks: Picks = {};
+  for (const step of panel.querySelectorAll<HTMLElement>('.verse-step')) {
+    const choices = [...step.querySelectorAll<HTMLElement>('.verse-choice')];
+    const chosen = choices.find((choice) => !choice.hidden);
+    // A step left on its first tool needs no mention: the pipeline page starts there too.
+    if (chosen && chosen !== choices[0] && step.dataset.step && chosen.dataset.slug) picks[step.dataset.step] = chosen.dataset.slug;
+  }
+  const query = encodeWorkflow({ picks, dropped: [] });
+  link.href = `/pipelines/${panel.dataset.chain}/${query ? `?${query}` : ''}`;
+}
+
+function wireSwaps() {
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-swap]')) {
+    const step = button.closest<HTMLElement>('.verse-step');
+    const panel = button.closest<HTMLElement>('.verse-panel');
+    if (!step || !panel) continue;
+    const choices = [...step.querySelectorAll<HTMLElement>('.verse-choice')];
+    if (choices.length < 2) continue;
+    const name = (k: number) => choices[k % choices.length].dataset.name ?? '';
+    button.addEventListener('click', () => {
+      const next = (choices.findIndex((choice) => !choice.hidden) + 1) % choices.length;
+      choices.forEach((choice, k) => (choice.hidden = k !== next));
+      button.setAttribute('aria-label', `Swap ${name(next)} for ${name(next + 1)}`);
+      carryChoices(panel);
+      if (status) status.textContent = `${name(next)} is now the tool for this step.`;
+    });
+    button.disabled = false;
+  }
+}
+
 // ---------- the scene ----------
+/**
+ * Seats and chart cells in the page's HTML name a tool or a kind of work. Their tile numbers come from the scene's
+ * own index, read here, so a page never seats a tile by a number from another build.
+ */
+function seatTiles(index: SceneIndex) {
+  for (const seat of document.querySelectorAll<HTMLElement>('.verse-seat[data-tool]')) {
+    const tile = tileOf.get(seat.dataset.tool ?? '');
+    if (tile !== undefined) seat.dataset.tile = String(tile);
+  }
+  const kinds = new Map(index.categories.map(([id], k) => [id, k]));
+  for (const cell of document.querySelectorAll<HTMLElement>('[data-kind]')) {
+    const kind = kinds.get(cell.dataset.kind ?? '');
+    if (kind !== undefined) cell.dataset.cell = String(kind);
+  }
+}
+
+/**
+ * Opens another page. The scene stops drawing first, so its frames never hold that page up on a slow device.
+ * It draws again if the reader comes back to this page as it was, or if the page never left.
+ */
+let restTimer = 0;
+function wake() {
+  window.clearTimeout(restTimer);
+  verse?.rest(false);
+}
+function leaveFor(href: string) {
+  if (verse) {
+    verse.rest(true);
+    window.clearTimeout(restTimer);
+    restTimer = window.setTimeout(wake, REST_MS);
+  }
+  location.assign(href);
+}
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) wake();
+});
+
 function sceneOff() {
   root.classList.remove('verse-on');
+  delete root.dataset.verseStage;
   // On a narrow screen the room for the globe was painted with the page: it stays for this page, so nothing jumps.
   if (!plainAtPaint) root.classList.add('verse-room');
+  // The chart's room is given back while the chart is still below the screen, where that moves nothing a reader
+  // sees. Once the chart has been on screen, its room stays for this page.
+  const chart = $('.verse-chart');
+  if (!plainAtPaint && chart && chart.getBoundingClientRect().top < window.innerHeight) root.classList.add('verse-chart-room');
   root.classList.add('verse-off');
   if (tip) tip.hidden = true;
   if (pause) pause.hidden = true;
@@ -216,7 +297,10 @@ function sceneOff() {
 
 function wireScene(started: Verse, index: SceneIndex) {
   verse = started;
-  index.tools.forEach(([slug], i) => tileOf.set(slug, i));
+  // The section the scene shows. The styles use it: the chart's section is solid ground until the chart is up.
+  started.onStage = (name) => {
+    root.dataset.verseStage = name;
+  };
   started.onFail = (why) => {
     if (why === 'slow') rememberPlain();
     sceneOff();
@@ -246,7 +330,7 @@ function wireScene(started: Verse, index: SceneIndex) {
   started.onHoverMove = place;
   started.onPick = (i) => {
     const tool = index.tools[i];
-    if (tool) location.assign(`/tools/${tool[0]}/`);
+    if (tool) leaveFor(`/tools/${tool[0]}/`);
   };
   if (pause && !reduced.matches) {
     pause.hidden = false;
@@ -359,6 +443,8 @@ async function startScene(context: WebGL2RenderingContext) {
     await atlas.decode();
     const counts = index.categories.map(() => 0);
     for (const tool of index.tools) counts[tool[2]] += 1;
+    index.tools.forEach(([slug], i) => tileOf.set(slug, i));
+    seatTiles(index);
     // The canvas needs its size before the scene reads it.
     root.classList.add('verse-on');
     const started = engine.createVerse(canvas, context, { tools: index.tools.map((tool) => ({ c: tool[2] })), cats: counts.map((n) => ({ n })), cols: index.cols, cell: index.cell }, atlas);
@@ -370,6 +456,7 @@ async function startScene(context: WebGL2RenderingContext) {
 }
 
 wireSearch();
+wireSwaps();
 const context = graphics();
 if (!context) {
   sceneOff();

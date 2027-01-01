@@ -1,0 +1,15 @@
+---
+// A logo's seat on the home page (U24). With the 3D scene on, the tool's own tile flies in and lands here
+// (src/scripts/verse/home.ts finds the tile by `data-tool`); without the scene, the seat shows the tool's logo file.
+import { monogramLetter } from '../lib/scene';
+
+interface Props {
+  tool: { slug: string; name: string; logo?: boolean };
+  size?: 'lg' | 'xl';
+}
+const { tool, size } = Astro.props;
+---
+
+<span class:list={['verse-seat', size && `verse-seat-${size}`]} data-tool={tool.slug} aria-hidden="true">
+  {tool.logo ? <img src={`/logos/${tool.slug}.webp`} alt="" width="96" height="96" loading="lazy" decoding="async" draggable="false" /> : <span class="verse-seat-letter">{monogramLetter(tool.name)}</span>}
+</span>
