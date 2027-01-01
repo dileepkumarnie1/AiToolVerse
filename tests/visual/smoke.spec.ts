@@ -62,7 +62,46 @@ test('tool explorer lists tools', async ({ page, problems }) => {
 
 // U03: D03's search examples, in the browser.
 const fullCatalog = (page: import('@playwright/test').Page) =>
-  page.waitForFunction(() => !document.querySelector('.tx-results-bar p')?.textContent?.includes('first'));
+  page.waitForFunction(() => {
+    // The count line is not there while a search from the address waits for the catalog.
+    const count = document.querySelector('.tx-results-bar p');
+    return !!count && !count.textContent?.includes('first');
+  });
+
+// A first load moves nothing on the Tools page: not when its script starts, and not when the full catalog arrives.
+// Chrome reports each movement as a "layout-shift"; their sum is the page's cumulative layout shift (CLS).
+for (const [name, path] of [
+  ['no filters', '/tools/'],
+  ['a shared search', '/tools/?q=meeting%20notes&skill=beginner'],
+  ['the list layout', '/tools/?view=list'],
+] as const) {
+  // `problems` is asked for because it keeps the page on this site; it is not checked, since the fonts are stopped here.
+  test(`tools page: nothing moves while it loads (${name})`, async ({ page, problems: _ }) => {
+    // Without the web fonts, so the result does not depend on which fonts this machine has to stand in for them.
+    await page.route('**/*.woff2', (route) => route.abort());
+    // As on a slow connection: the server's HTML is on screen before the page's script starts, and the catalog
+    // arrives well after that. Each step is a moment when the page used to move. The script waits more than half a
+    // second because Chrome leaves out movement in the 500 ms after the viewport is sized, which is how a phone test starts.
+    const late = (ms: number) => async (route: import('@playwright/test').Route) => {
+      await new Promise((done) => setTimeout(done, ms));
+      await route.continue();
+    };
+    await page.route('**/_astro/ToolExplorer.*.js', late(800));
+    await page.route('**/data/tools.json', late(600));
+    await page.addInitScript(() => {
+      const w = window as unknown as { __moved: number };
+      w.__moved = 0;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!entry.hadRecentInput) w.__moved += entry.value;
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    await page.goto(path);
+    await fullCatalog(page);
+    await page.waitForTimeout(300);
+    const moved = await page.evaluate(() => (window as unknown as { __moved: number }).__moved);
+    expect(moved, 'cumulative layout shift (0.1 is the most a good page has; this page has none to speak of)').toBeLessThan(0.02);
+  });
+}
 
 test('search box: Enter on "a vs b" opens the comparison', async ({ page, problems }, info) => {
   test.skip(info.project.name === 'mobile', 'keyboard shortcut is a desktop feature');
