@@ -27,7 +27,7 @@ const current = (href: string) => path === href ? 'page' : path.startsWith(href)
         <Logo id="logo-header" class="h-7 w-7 shrink-0" />
         <span class="wordmark hidden @[20.5rem]:inline">AI<span>ToolVerse</span></span>
       </a>
-      <nav aria-label="Main" class="hidden items-center @[59rem]:flex">
+      <nav aria-label="Main" class="mx-auto hidden items-center @[59rem]:flex">
         {primary.map(({ href, label }) => (
           <a href={href} class="nav-link" aria-current={current(href)}>{label}</a>
         ))}
@@ -46,7 +46,7 @@ const current = (href: string) => path === href ? 'page' : path.startsWith(href)
           </div>
         </details>
       </nav>
-      <div class="flex shrink-0 items-center @xl:gap-2">
+      <div class="header-end flex shrink-0 items-center @xl:gap-2">
         <a href={compare.href} class="header-compare inline-flex @[59rem]:hidden" aria-current={current(compare.href)}>
           <svg aria-hidden="true" class="hidden @xl:block" viewBox="0 0 24 24"><path d={compare.icon} /></svg>
           {compare.label}

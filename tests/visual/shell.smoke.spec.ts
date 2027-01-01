@@ -98,6 +98,19 @@ test.describe('without JavaScript', () => {
   });
 });
 
+// U27: the browser can draw the bar before its last parts have arrived. Taking them away again shows the same moment:
+// the links must already stand where they end up, and a half-built button group stays out of sight.
+test('top bar: the links keep their place while the bar arrives', async ({ page }) => {
+  await page.goto('/pipelines/', { waitUntil: 'load' });
+  const spot = () => page.evaluate(() => Math.round(document.querySelector('.site-header nav[aria-label="Main"]')!.getBoundingClientRect().left));
+  const place = await spot();
+  await page.evaluate(() => document.querySelector('.header-end > [data-site-menu]')!.remove());
+  await expect(page.locator('.header-end')).toBeHidden();
+  expect(Math.abs((await spot()) - place)).toBeLessThanOrEqual(2);
+  await page.evaluate(() => document.querySelector('.header-end')!.remove());
+  expect(Math.abs((await spot()) - place)).toBeLessThanOrEqual(2);
+});
+
 // U13: the first heading in every key page's HTML is its H1 (a closed dialog or menu must not come first).
 test.describe('first heading, without JavaScript', () => {
   test.use({ javaScriptEnabled: false });

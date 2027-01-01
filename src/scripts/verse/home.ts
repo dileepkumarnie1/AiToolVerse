@@ -457,6 +457,8 @@ async function startScene(context: WebGL2RenderingContext) {
 
 wireSearch();
 wireSwaps();
+// /?speed: frame rates on the screen, for testing on a real device (speed.ts). Nothing is stored or sent.
+if (new URLSearchParams(location.search).has('speed')) void import('./speed').then(({ showSpeed }) => showSpeed(canvas));
 const context = graphics();
 if (!context) {
   sceneOff();

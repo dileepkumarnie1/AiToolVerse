@@ -62,6 +62,23 @@ main {
     inset-inline: -0.5rem;
   }
 }
+/* The browser may draw the page while the bar is still arriving (it pauses at the sign-in button's scripts). Until the
+   bar's last part, the phone menu, is there, its buttons stay out of sight and, where the links show, their room
+   (27.95rem signed out) is kept, so nothing slides into place. */
+.header-end:not(:has(> [data-site-menu])) {
+  visibility: hidden;
+}
+@media (min-width: 64rem) {
+  .header-end:not(:has(> [data-site-menu])) {
+    width: 27.95rem;
+  }
+  /* A spacer, not padding: padding would narrow the bar and switch it to its phone layout. */
+  .site-header .container-page > div:not(:has(> .header-end))::after {
+    content: '';
+    flex: none;
+    width: 27.95rem;
+  }
+}
 .wordmark {
   font-family: var(--font-display);
   font-size: 1.2rem;

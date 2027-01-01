@@ -21,6 +21,7 @@ import {
   sceneLayout,
   tileLook,
 } from '../src/lib/scene.ts';
+import { summary } from '../src/scripts/verse/speedMath.ts';
 
 let passed = 0;
 const pending = [];
@@ -405,6 +406,14 @@ if (existsSync(new URL('data/scene.json', dist))) {
 } else {
   console.log('dist/data/scene.json not found: built-file checks skipped (run after npm run build).');
 }
+
+test('speed readout: frames a second and the slow tail', () => {
+  assert.deepEqual(summary([]), { fps: 0, slow: 0 });
+  assert.deepEqual(summary(Array(60).fill(1000 / 60)), { fps: 60, slow: 17 });
+  const mixed = [...Array(90).fill(16), ...Array(10).fill(100)];
+  assert.equal(summary(mixed).slow, 100);
+  assert.equal(summary(mixed).fps, 41);
+});
 
 await Promise.all(pending);
 console.log(`${passed} scene tests passed.`);
