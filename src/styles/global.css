@@ -154,6 +154,12 @@
   --logo-edge: oklch(28% 0.06 170 / 0.55);
   --logo-shadow: oklch(38% 0.06 170 / 0.28);
 
+  /* The 3D home (U24): the globe's core in shade and in light, how grey a tile outside the answer goes (0 to 1),
+     and how dark the shadow under a sheet of glass is (0 to 1). */
+  --verse-core: oklch(89% 0.012 175);
+  --verse-core-lit: oklch(96% 0.006 165);
+  --verse-grey: 0.12;
+  --verse-glass-shade: 0.14;
   --glass: oklch(97.3% 0.005 165 / 0.78);
   --glass-strong: oklch(99.4% 0.003 165 / 0.9);
   --card-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.9), 0 24px 48px -30px oklch(30% 0.02 195 / 0.3), 0 2px 5px -2px oklch(30% 0.02 195 / 0.1);
@@ -222,6 +228,10 @@
   --logo-edge: oklch(8% 0.012 195 / 0.8);
   --logo-shadow: oklch(83% 0.14 165 / 0.22);
 
+  --verse-core: oklch(20% 0.016 195);
+  --verse-core-lit: oklch(30% 0.02 195);
+  --verse-grey: 0.22;
+  --verse-glass-shade: 0.34;
   --glass: oklch(14.5% 0.012 195 / 0.72);
   --glass-strong: oklch(18.5% 0.013 195 / 0.86);
   --card-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.06), 0 30px 60px -36px oklch(6% 0.01 195 / 0.85);
