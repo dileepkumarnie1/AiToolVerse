@@ -2122,13 +2122,51 @@ details[open] .ar-chevron {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 1.25rem;
+  background: var(--glass-strong);
+  box-shadow: var(--card-shadow);
+}
+/* It floats over the results, so it is glass, as the top bar is. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tx-bar {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    backdrop-filter: blur(18px) saturate(1.2);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .tx-bar {
+    background: var(--paper-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .tx-search {
+  position: relative;
   flex: 1;
   min-width: 0;
 }
+.tx-search > .tx-icon {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 0.85rem;
+  color: var(--muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
 .tx-input {
   padding-block: 0.5rem;
+}
+/* On a phone the field is short: its words need the room more than the sign does. */
+@media (min-width: 40rem) {
+  .tx-search > .tx-icon {
+    display: block;
+  }
+  .tx-input {
+    padding-left: 2.6rem;
+  }
 }
 .tx-desktop-filters {
   display: none;
@@ -2571,6 +2609,9 @@ html:not([data-js]) .js-only {
   flex: none;
 }
 @media (max-width: 40rem) {
+  .tool-act {
+    min-height: 2.75rem;
+  }
   .tx-row {
     flex-wrap: wrap;
   }

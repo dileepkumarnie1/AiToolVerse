@@ -308,6 +308,24 @@ test('tool page: long names fit on a 320px phone', async ({ page, problems }) =>
   expect(problems).toEqual([]);
 });
 
+// U26: lists show logos as the globe's squared tiles; a category cell is one link with its best-known tools.
+test('lists and hubs: logo tiles, category cells and the hub head', async ({ page, problems }, info) => {
+  await openSettled(page, '/tools/');
+  const tile = page.locator('.tx-grid .logo-tile').first();
+  await expect(tile).toBeVisible();
+  await expect(tile, 'a squared tile, not a circle').toHaveCSS('border-top-left-radius', '24%');
+  await openSettled(page, '/categories/');
+  const cell = page.locator('main a[href="/categories/video/"]');
+  await expect(cell.locator('.logo-tile')).toHaveCount(5);
+  await expect(cell).toHaveAccessibleName(/^Video \d+ tools$/);
+  await openSettled(page, '/best/meeting-notes/');
+  const shelf = page.locator('.tile-shelf');
+  await expect(shelf.locator('.logo-tile')).toHaveCount(10);
+  if (info.project.name === 'mobile') await expect(shelf).toBeHidden();
+  else await expect(shelf).toBeVisible();
+  expect(problems).toEqual([]);
+});
+
 // U15: a quiet link on every tool page opens the suggestion flow for that tool.
 test('tool page: "Suggest a correction" opens the form for that tool', async ({ page, problems }) => {
   await openSettled(page, '/tools/chatgpt/');

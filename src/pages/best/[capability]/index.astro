@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import TileShelf from '../../../components/TileShelf.astro';
 import ToolTile from '../../../components/ToolTile';
 import PipelineTile from '../../../components/PipelineTile';
 import FreeTable from '../../../components/FreeTable.astro';
@@ -65,12 +66,17 @@ const capLabel = (id: string) => capabilities.find((c) => c.id === id)?.label ??
       <a href="/categories/" class="hover:text-ink-900 dark:hover:text-white">Categories</a>
       {category && <> / <a href={`/categories/${category.id}/`} class="hover:text-ink-900 dark:hover:text-white">{category.label}</a></>}
     </nav>
+    <div class="hub-head">
+      <div>
     <h1 class="heading-lg mt-4">Best AI tools for {midSentence(capability.label)}</h1>
     <p class="answer mt-4">{answer}</p>
     <p class="answer-checked">
       {lastChecked ? `Prices last checked ${longDate(lastChecked)}.` : 'No prices checked yet.'}{' '}
       <a href="/start/" class="font-semibold text-brand-700 hover:underline dark:text-brand-300">Get picks tailored to you</a>
     </p>
+      </div>
+      <TileShelf tools={list} />
+    </div>
     <div class="mt-6 max-w-4xl">
       <AnswerTable tools={list.slice(0, 5)} caption={`Top AI tools for ${midSentence(capability.label)}`} job={(t) => capLabel(t.capabilities[0])} />
     </div>

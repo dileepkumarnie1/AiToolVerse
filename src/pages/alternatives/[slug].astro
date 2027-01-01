@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import TileShelf from '../../components/TileShelf.astro';
 import ToolAvatar from '../../components/ToolAvatar';
 import PriceLabel from '../../components/PriceLabel';
 import { CompareToggle } from '../../components/ToolActions';
@@ -77,7 +78,9 @@ const lastChecked = rows.filter((r) => r.v.verified).map((r) => r.t.offer!.check
       <a href="/tools/" class="hover:text-(--text-strong)">Tools</a>{' / '}<a href={`/tools/${tool.slug}/`} class="hover:text-(--text-strong)">{name}</a>
     </nav>
 
-    <header class="mt-6 flex items-start gap-5">
+    <div class="hub-head">
+      <div>
+    <header class="mt-6 flex flex-col items-start gap-4 sm:flex-row sm:gap-5">
       <ToolAvatar slug={tool.slug} name={tool.name} logo={tool.logo} size="lg" />
       <div class="min-w-0">
         <h1 class="heading-lg">{name} alternatives</h1>
@@ -85,6 +88,9 @@ const lastChecked = rows.filter((r) => r.v.verified).map((r) => r.t.offer!.check
         <p class="answer-checked">{lastChecked ? `Prices last checked ${longDate(lastChecked)}.` : 'No prices checked yet.'}</p>
       </div>
     </header>
+      </div>
+      <TileShelf tools={rivals} />
+    </div>
 
     <div class="mt-8 max-w-4xl">
       <AnswerTable tools={rivals.slice(0, 5)} caption={`Top alternatives to ${name}`} job={(t) => capLabel(t.capabilities[0])} />

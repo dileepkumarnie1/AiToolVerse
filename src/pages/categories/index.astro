@@ -1,20 +1,33 @@
 ---
 import Base from '../../layouts/Base.astro';
+import TileShelf from '../../components/TileShelf.astro';
+import ToolAvatar from '../../components/ToolAvatar';
 import { capabilities, categories, toolsInCategory, toolsWithCapability } from '../../lib/catalog';
+
+// The best-known tool of each category, so the shelf shows the range and no tool twice.
+const leaders = [...new Set(categories.flatMap((c) => toolsInCategory(c.id).slice(0, 1)))];
 ---
 
 <Base title="AI tool categories" description="Browse AI tools by category and by the task you want to get done, from writing and images to video, audio, coding and business work.">
   <section class="container-page pt-14">
-    <h1 class="heading-lg">Browse by category</h1>
+    <div class="hub-head">
+      <h1 class="heading-lg">Browse by category</h1>
+      <TileShelf tools={leaders} />
+    </div>
     <div class="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {
         categories.map((cat) => (
           <div class="rule-top pt-5">
-            <a href={`/categories/${cat.id}/`} class="group flex items-baseline justify-between">
+            <a href={`/categories/${cat.id}/`} class="group block">
+              <span class="flex items-baseline justify-between gap-4">
               <h2 class="font-display text-2xl text-(--text-strong) group-hover:underline group-hover:decoration-1">{cat.label}</h2>
               <span class="text-xs tabular-nums muted">{toolsInCategory(cat.id).length} tools</span>
+              </span>
+              <span class="cat-cell-tiles">
+                {toolsInCategory(cat.id).slice(0, 5).map((t) => <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} />)}
+              </span>
             </a>
-            <p class="mt-1.5 text-sm muted">{cat.description}</p>
+            <p class="mt-3 text-sm muted">{cat.description}</p>
             <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
               {capabilities
                 .filter((c) => c.category === cat.id && toolsWithCapability(c.id).length > 0)
