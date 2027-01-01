@@ -326,6 +326,22 @@ test('lists and hubs: logo tiles, category cells and the hub head', async ({ pag
   expect(problems).toEqual([]);
 });
 
+// U26b: matchups and pipeline chains are made of logo tiles; the goal links reach their sections.
+test('compare and pipeline lists: matchup tiles, full chains and goal links', async ({ page, problems }) => {
+  await openSettled(page, '/compare/');
+  const matchup = page.locator('.matchup').first();
+  await expect(matchup.locator('.logo-tile')).toHaveCount(2);
+  await expect(matchup).toHaveAccessibleName(/^\S.* vs \S/);
+  await openSettled(page, '/pipelines/');
+  const card = page.locator('main a[href="/pipelines/launch-a-podcast/"]');
+  const chain = (await card.locator('.flow-chain').boundingBox())!;
+  const last = (await card.locator('.flow-chain .logo-tile').last().boundingBox())!;
+  expect(Math.abs(last.x + last.width - (chain.x + chain.width)), 'the chain ends at the card\'s edge').toBeLessThan(1.5);
+  for (const href of await page.getByRole('navigation', { name: 'Goals' }).getByRole('link').evaluateAll((as) => as.map((a) => a.getAttribute('href')!)))
+    await expect(page.locator(`section${href}`)).toHaveCount(1);
+  expect(problems).toEqual([]);
+});
+
 // U15: a quiet link on every tool page opens the suggestion flow for that tool.
 test('tool page: "Suggest a correction" opens the form for that tool', async ({ page, problems }) => {
   await openSettled(page, '/tools/chatgpt/');

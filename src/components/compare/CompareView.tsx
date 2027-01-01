@@ -88,7 +88,7 @@ export default function CompareView({ view, tools, date, id = 'cmp', diffOnly, o
               return (
                 <div key={v.slug} className="card cmp-pick">
                   <h3 className="flex items-center gap-3 font-semibold text-(--text-strong)">
-                    <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} size="sm" />
+                    <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} />
                     <span>Choose {name(v.slug)} if</span>
                   </h3>
                   {v.choose.length > 0 ? (

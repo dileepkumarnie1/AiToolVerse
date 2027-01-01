@@ -93,6 +93,13 @@ The homepage has its own [stylesheet](src/styles/home.css). Its hero (U24) is th
 - **The filter bar** (`.tx-bar`) floats over the results, so it is glass like the top bar. Cards stay solid.
 - Save and Compare on cards are 2.75rem tall on phones.
 
+## Compare and pipelines (U26b)
+
+- **Matchup** (`.matchup`): two `lg` tiles face to face with the names under them, two cards a row on phones. Pointed at, the tiles lean in.
+- **Pair head** (`.duel`): two large tiles and names; "vs" sits in a gap of the hairline, never on a box of the page colour.
+- **Short answer** (`.cmp-verdict`): the comparison's one raised panel.
+- **Chain** (`.flow-chain`): a pipeline card's tools as tiles joined by a hairline across the card, first step to last; pointed at, they rise in order.
+
 ## The tool page (U25)
 
 Its own [stylesheet](src/styles/tool.css), loaded by no other page. Facts first, in this order on every width: the tile and the name, the one-line job, the limitation ("Watch out"), the five actions, the fact row, then **What it costs**, **Privacy and use** and **Compare**; the rest of the page follows.

@@ -2,26 +2,26 @@
 import Base from '../../layouts/Base.astro';
 import PipelineTile from '../../components/PipelineTile';
 import { goals, pipelines, toPipelineIndexEntry } from '../../lib/catalog';
+
+const groups = goals.map((g) => ({ ...g, list: pipelines.filter((p) => p.goals[0] === g.id) })).filter((g) => g.list.length > 0);
 ---
 
 <Base title="AI pipelines: step-by-step paths to real results" description={`${pipelines.length} step-by-step AI pipelines for work, study, content creation, business and hobbies.`}>
   <section class="container-page pt-14">
     <h1 class="heading-lg">Step-by-step paths to real results</h1>
     <p class="mt-2 max-w-2xl muted">Each pipeline chains the right AI tools in order, with alternatives and tips at every step.</p>
+    <nav aria-label="Goals" class="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      {groups.map((g) => <a href={`#${g.id}`} class="try-link">{g.label} <span class="muted">({g.list.length})</span></a>)}
+    </nav>
 
     {
-      goals.map((g) => {
-        const list = pipelines.filter((p) => p.goals[0] === g.id);
-        return (
-          list.length > 0 && (
-            <section class="mt-14" id={g.id}>
-              <h2 class="section-title">{g.label}</h2>
-              <p class="mt-1 text-sm muted">{g.description}</p>
-              <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map((p) => <PipelineTile pipeline={toPipelineIndexEntry(p)} />)}</div>
-            </section>
-          )
-        );
-      })
+      groups.map((g) => (
+        <section class="mt-14 scroll-mt-24" id={g.id}>
+          <h2 class="section-title">{g.label}</h2>
+          <p class="mt-1 text-sm muted">{g.description}</p>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{g.list.map((p) => <PipelineTile pipeline={toPipelineIndexEntry(p)} />)}</div>
+        </section>
+      ))
     }
   </section>
 </Base>

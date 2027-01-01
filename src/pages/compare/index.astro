@@ -35,20 +35,16 @@ const groups = [...groupOf].map(([label, items]) => ({ label, items, id: label.t
 
     <section data-cmp-group="Popular" aria-labelledby="popular">
       <h2 id="popular" class="section-title mt-12">Popular matchups</h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         {
           headlineComparisons.map((c) => (
-            <a href={`/compare/${c.slug}/`} class="matchup" data-cmp-item={`${c.a.name} ${c.b.name} ${c.group}`}>
-              <span class="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-                <ToolAvatar slug={c.a.slug} name={c.a.name} logo={c.a.logo} />
-                <span class="w-full truncate text-sm font-semibold text-(--text-strong)">{shortName(c.a.name)}</span>
+            <a href={`/compare/${c.slug}/`} class="card card-hover matchup" data-cmp-item={`${c.a.name} ${c.b.name} ${c.group}`}>
+              <span class="matchup-tiles" aria-hidden="true">
+                <ToolAvatar slug={c.a.slug} name={c.a.name} logo={c.a.logo} size="lg" />
+                <span class="vs vs-sm">vs</span>
+                <ToolAvatar slug={c.b.slug} name={c.b.name} logo={c.b.logo} size="lg" />
               </span>
-              <span class="vs vs-sm" aria-hidden="true">vs</span>
-              <span class="sr-only">versus</span>
-              <span class="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
-                <ToolAvatar slug={c.b.slug} name={c.b.name} logo={c.b.logo} />
-                <span class="w-full truncate text-sm font-semibold text-(--text-strong)">{shortName(c.b.name)}</span>
-              </span>
+              <span class="matchup-name">{shortName(c.a.name)} <span class="muted">vs</span> {shortName(c.b.name)}</span>
             </a>
           ))
         }

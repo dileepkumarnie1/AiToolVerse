@@ -46,14 +46,14 @@ const more = [...comparisonsWith(a), ...comparisonsWith(b)].filter((c) => c.slug
   ]}
 >
   <article class="container-page pt-10">
-    <div class="flex items-center justify-between gap-4">
+    <div class="flex items-center justify-between gap-2 sm:gap-4">
       <nav aria-label="Breadcrumb" class="text-sm muted">
         <a href="/compare/" class="hover:text-ink-900 dark:hover:text-white">Compare</a> / {group}
       </nav>
       <ShareLink label="Share this comparison" />
     </div>
 
-    <header class="mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-4 border-y border-(--rule) py-6 sm:py-12">
+    <header class="duel mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-stretch gap-4 py-6 sm:py-10">
       <a href={`/tools/${a.slug}/`} class="flex flex-col items-center gap-3 text-center">
         <ToolAvatar slug={a.slug} name={a.name} logo={a.logo} size="lg" />
         <span class="font-display text-2xl leading-tight text-(--text-strong) sm:text-5xl">{nameA}</span>
