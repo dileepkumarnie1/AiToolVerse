@@ -2,7 +2,8 @@
  * The Verse: every tool in the catalog is one lit tile in one WebGL scene (U24).
  *
  * The page decides the layout. A tile sits on the planet, in the chart, or in a "dock" (any element with
- * `data-tile="<index>"`), and flies between them when the active section (`[data-stage]`) changes. Elements with
+ * `data-tile="<index>"`), and flies between them when the active section (`[data-stage]`) changes. The chart is the
+ * page's too: each `data-cell="<kind of work>"` inside `[data-verse="chart"]` holds that kind's tiles. Elements with
  * `data-glass` are drawn as glass that bends the scene behind them.
  *
  * This module is loaded only by the home page, after first paint, and only when WebGL 2 is there. It reads nothing
@@ -45,28 +46,14 @@ export interface VerseData {
   cell: number;
 }
 
-export interface ChartBlock {
-  k: number;
-  x: number;
-  y: number;
-  w: number;
-  top: number;
-}
-export interface ChartInfo {
-  blocks: ChartBlock[];
-  pitch: number;
-  height: number;
-  width: number;
-  rows?: boolean;
-}
-
 export interface Verse {
   /** False once the scene has stopped (a lost graphics context): the page then carries on without it. */
   ok: boolean;
   onHover?: (index: number) => void;
   onHoverMove?: (index: number) => void;
   onPick?: (index: number) => void;
-  onChart?: (info: ChartInfo) => void;
+  /** The section the scene now shows: the name in its `data-stage`. Called once at the start and on every change. */
+  onStage?: (name: string) => void;
   /** The scene has stopped for good: the graphics context was lost, or the device drew it too slowly. */
   onFail?: (why: 'lost' | 'slow') => void;
   /** Call after adding or removing `data-tile` elements. */
@@ -199,7 +186,6 @@ interface Stage {
   chart: HTMLElement | null;
   dim: number;
   seen: boolean;
-  rect?: DOMRect;
 }
 interface Slot {
   cx: number;
@@ -381,8 +367,9 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
   const lift = new Float32Array(N);
   const dimv = new Float32Array(N).fill(1);
   const glowv = new Float32Array(N);
+  // In the chart: a tile's place inside its cell, from the cell's bottom left, and whether it is shown there.
   const chartXY = new Float32Array(N * 2);
-  const chartOn = new Uint8Array(N).fill(1);
+  const chartOn = new Uint8Array(N);
   const dockEl: (HTMLElement | null)[] = new Array(N).fill(null);
   const wasDock = new Uint8Array(N);
   const catOrder: number[][] = cats.map(() => []);
@@ -402,7 +389,6 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
   let dragV = [0, 0];
   let dragging = false;
   let chartPitch = 0;
-  let chartInfo: ChartInfo | null = null;
   let last = 0;
   let dead = false;
   // Speed guard (see watch()): at most two device pixels per CSS pixel, fewer when most frames run long, and the
@@ -452,81 +438,66 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     },
   };
 
-  // ---------- the chart: one block of tiles for each kind of work ----------
-  function layoutChart(el: HTMLElement) {
-    const pw = el.clientWidth;
-    const narrow = narrowMq.matches;
-    if (narrow) el.style.height = '';
-    const ph = el.clientHeight;
-    if (!pw || !ph) return;
-    const n = cats.length;
-    const labelH = 46;
-    const gapY = 20;
-    if (narrow) {
-      // On a phone: one row for each kind of work, with its eight best-known tools.
-      const per = 8;
-      const p = pw / per;
-      const rowH = p + labelH + 10;
-      const blocks: ChartBlock[] = [];
-      for (let k = 0; k < n; k++) {
-        const y = k * rowH;
-        catOrder[k].forEach((i, j) => {
-          chartOn[i] = j < per ? 1 : 0;
-          chartXY[i * 2] = (Math.min(j, per - 1) + 0.5) * p;
-          chartXY[i * 2 + 1] = y + p / 2;
+  // ---------- the chart: the page lays out one cell for each kind of work, and that kind's tiles fill it ----------
+  // A cell is an element with data-cell="<index of the kind of work>" inside the chart. Its tiles stack from its
+  // bottom left, best known first, all at one size: the largest that lets every kind fit its own cell. On a narrow
+  // screen a cell is a strip one tile high, and shows as many of its best-known tools as fit in that one row. The
+  // cells' places are read every frame, so the chart follows the page when it scrolls or reflows.
+  let cells: { el: HTMLElement; k: number }[] = [];
+  const cellAt = new Float32Array(cats.length * 2);
+  const cellSize = new Float32Array(cats.length * 2);
+  const cellFor = new Int16Array(cats.length).fill(-1);
+  function layoutChart() {
+    chartPitch = 0;
+    chartOn.fill(0);
+    if (!cells.length) return;
+    const boxes = cells.map((c) => c.el.getBoundingClientRect());
+    cells.forEach((c, j) => {
+      cellSize[c.k * 2] = boxes[j].width;
+      cellSize[c.k * 2 + 1] = boxes[j].height;
+    });
+    if (boxes[0].width < 8 || boxes[0].height < 8) return;
+    const strip = narrowMq.matches;
+    let pitch = 0;
+    let across = 1;
+    if (strip) {
+      across = Math.max(1, Math.round(boxes[0].width / boxes[0].height));
+      pitch = boxes[0].width / across;
+    } else {
+      for (let n = 2; n <= 48; n++) {
+        let fits = Infinity;
+        cells.forEach((c, j) => {
+          const rows = Math.ceil(catOrder[c.k].length / n);
+          fits = Math.min(fits, boxes[j].width / n, rows ? boxes[j].height / rows : Infinity);
         });
-        blocks.push({ k, x: 0, y: y + p, w: pw, top: y });
-      }
-      chartPitch = p;
-      chartInfo = { blocks, pitch: p, height: n * rowH - 10, width: pw, rows: true };
-      el.style.height = `${Math.ceil(chartInfo.height)}px`;
-      verse.onChart?.(chartInfo);
-      return;
-    }
-    el.style.height = '';
-    chartOn.fill(1);
-    let best: { p: number; C: number; bw: number; rowMax: number[]; gapX: number; rowsB: number } | null = null;
-    for (const C of [7, 5, 4, 3, 2]) {
-      const gapX = pw > 760 ? 26 : 14;
-      const rowsB = Math.ceil(n / C);
-      for (let bw = 3; bw <= 22; bw++) {
-        let sum = 0;
-        const rowMax: number[] = [];
-        for (let r = 0; r < rowsB; r++) {
-          let m = 0;
-          for (let c = 0; c < C; c++) {
-            const k = r * C + c;
-            if (k < n) m = Math.max(m, Math.ceil(cats[k].n / bw));
-          }
-          rowMax.push(m);
-          sum += m;
+        if (fits > pitch) {
+          pitch = fits;
+          across = n;
         }
-        const p = Math.min((pw - (C - 1) * gapX) / (C * bw), (ph - rowsB * labelH - (rowsB - 1) * gapY) / sum);
-        if (p > 3 && (!best || p > best.p)) best = { p, C, bw, rowMax, gapX, rowsB };
       }
     }
-    if (!best) return;
-    const { p, C, bw, rowMax, gapX } = best;
-    const bwPx = bw * p;
-    const blocks: ChartBlock[] = [];
-    let y = 0;
-    for (let r = 0; r < best.rowsB; r++) {
-      const rowH = rowMax[r] * p;
-      for (let c = 0; c < C; c++) {
-        const k = r * C + c;
-        if (k >= n) continue;
-        const bx = c * (bwPx + gapX);
-        catOrder[k].forEach((i, j) => {
-          chartXY[i * 2] = bx + ((j % bw) + 0.5) * p;
-          chartXY[i * 2 + 1] = y + rowH - (Math.floor(j / bw) + 0.5) * p;
-        });
-        blocks.push({ k, x: bx, y: y + rowH, w: bwPx, top: y + rowH - Math.ceil(cats[k].n / bw) * p });
-      }
-      y += rowH + labelH + gapY;
+    if (pitch < 2 || !Number.isFinite(pitch)) return;
+    for (const c of cells) {
+      catOrder[c.k].forEach((i, j) => {
+        const shown = !strip || j < across;
+        chartOn[i] = shown ? 1 : 0;
+        // A tile that is not shown waits, at no size, under the last one that is.
+        chartXY[i * 2] = ((shown ? j % across : across - 1) + 0.5) * pitch;
+        chartXY[i * 2 + 1] = ((shown ? Math.floor(j / across) : 0) + 0.5) * pitch;
+      });
     }
-    chartPitch = p;
-    chartInfo = { blocks, pitch: p, height: y - gapY, width: C * bwPx + (C - 1) * gapX };
-    verse.onChart?.(chartInfo);
+    chartPitch = pitch;
+  }
+  /** Where each cell is this frame. The chart is laid out again when a cell has changed its size. */
+  function readCells() {
+    let resized = false;
+    for (const c of cells) {
+      const b = c.el.getBoundingClientRect();
+      cellAt[c.k * 2] = b.left;
+      cellAt[c.k * 2 + 1] = b.bottom;
+      if (Math.abs(b.width - cellSize[c.k * 2]) > 0.5 || Math.abs(b.height - cellSize[c.k * 2 + 1]) > 0.5) resized = true;
+    }
+    if (resized) layoutChart();
   }
 
   // ---------- pointer: hover, pick, drag ----------
@@ -646,6 +617,11 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     if (s.planet) bindPlanet(s.planet);
     if (s.chart) bindChart(s.chart);
   }
+  const chartEl = stages.find((s) => s.chart)?.chart;
+  if (chartEl) {
+    cells = [...chartEl.querySelectorAll<HTMLElement>('[data-cell]')].map((el) => ({ el, k: Number(el.dataset.cell) })).filter((c) => Number.isInteger(c.k) && c.k >= 0 && c.k < cats.length);
+    cells.forEach((c, j) => (cellFor[c.k] = j));
+  }
   const glassEls = [...document.querySelectorAll<HTMLElement>('[data-glass]')];
   const io = new IntersectionObserver(
     (entries) => {
@@ -673,7 +649,7 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     rt.setSize(Math.max(2, Math.round(W * dpr * half)), Math.max(2, Math.round(H * dpr * half)));
     glassUniforms.uRes.value.set(W * dpr, H * dpr);
     glassUniforms.uDpr.value = dpr;
-    for (const s of stages) if (s.chart) layoutChart(s.chart);
+    layoutChart();
   }
 
   // ---------- the planet: where it is this frame ----------
@@ -690,7 +666,8 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
       prevStage = active;
       active = k;
       blend = reduceMq.matches || firstFrame ? 1 : 0;
-    }
+      verse.onStage?.(stages[k].name);
+    } else if (firstFrame) verse.onStage?.(stages[k].name);
     if (blend < 1) blend = Math.min(1, blend + dt / 1.15);
     const b = slotOf(stages[active]);
     if (blend < 1) {
@@ -739,10 +716,14 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
       return 2;
     }
     const st = stages[active];
-    if (st.chart && chartInfo && st.rect) {
-      const b = st.rect;
+    if (st.chart && chartPitch) {
+      // A kind of work the page gives no cell waits, at no size, in the first cell.
+      const own = tools[i].c;
+      const k = cellFor[own] >= 0 ? own : cells[0].k;
       const w = CHART_Z / focal;
-      tg.p.set((b.left + chartXY[i * 2] - W / 2) * w, -(b.top + chartXY[i * 2 + 1] - H / 2) * w, -CHART_Z + lift[i] * 2.2);
+      tg.p.set((cellAt[k * 2] + chartXY[i * 2] - W / 2) * w, -(cellAt[k * 2 + 1] - chartXY[i * 2 + 1] - H / 2) * w, -CHART_Z);
+      // A lifted tile comes straight towards the reader, so it stays under the pointer that lifted it.
+      if (lift[i] > 0.001) tg.p.multiplyScalar(1 - (lift[i] * 2.2) / CHART_Z);
       tg.q.set(0, 0, 0, 1);
       tg.s = chartOn[i] ? chartPitch * 0.84 * w * (1 + lift[i] * 2.4) : 0.0001;
       return 1;
@@ -758,14 +739,14 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
   }
   function updateTiles(dt: number) {
     const st = stages[active];
-    if (st.chart) st.rect = st.chart.getBoundingClientRect();
+    if (st.chart) readCells();
     // which dock, if any, wants each tile this frame
     const next = new Map<number, HTMLElement>();
     for (const d of docks) if (d.stage === st.el && d.el.isConnected && d.el.offsetParent !== null && !next.has(d.i)) next.set(d.i, d.el);
     const moving: number[] = [];
     for (let i = 0; i < N; i++) {
       const el = next.get(i) ?? null;
-      const m = el ? 2 : st.chart && chartInfo ? 1 : 0;
+      const m = el ? 2 : st.chart && chartPitch ? 1 : 0;
       if (m !== mode[i] || el !== dockEl[i]) {
         const sameDockMove = m === 2 && mode[i] === 2;
         wasDock[i] = mode[i] === 2 ? 1 : 0;
@@ -945,7 +926,8 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     }
     watch(took);
     if (canvas.clientWidth !== W || canvas.clientHeight !== H) resize();
-    if (running && !reduceMq.matches) tAnim += dt;
+    // Only a globe at full strength turns. A dimmed one is a backdrop behind words, far from the Pause button: it keeps still.
+    if (running && !reduceMq.matches && stages[active].dim >= 1) tAnim += dt;
     updatePlanet(dt);
     updateTiles(dt);
     const g = updateGlass();
