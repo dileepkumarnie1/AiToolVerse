@@ -39,6 +39,8 @@ export interface ToolboxPage {
 }
 
 export const GROUP_LABEL: Record<ToolboxGroup, string> = { pdf: 'PDF', image: 'Images', video: 'Video and audio', data: 'Data: CSV, JSON and YAML', text: 'Text', developer: 'Developer', ai: 'For AI text', everyday: 'Everyday' };
+/** The tool whose picture stands for its group beside a heading: one different picture per group. */
+export const GROUP_FACE: Record<ToolboxGroup, string> = { pdf: 'merge-pdf', image: 'crop-image', video: 'trim-video', data: 'csv-to-json', text: 'case-converter', developer: 'base64-encode-decode', ai: 'token-estimator', everyday: 'time-zone-converter' };
 /** The group as it reads inside a sentence: "More free PDF tools". */
 export const GROUP_PHRASE: Record<ToolboxGroup, string> = { pdf: 'PDF tools', image: 'image tools', video: 'video tools', data: 'data tools', text: 'text tools', developer: 'developer tools', ai: 'tools for AI text', everyday: 'everyday calculators' };
 

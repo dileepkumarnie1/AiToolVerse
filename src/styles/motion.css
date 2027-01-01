@@ -1653,6 +1653,67 @@ details[open] .ar-chevron {
   }
 }
 
+/* U26d: beside the heading on wide screens, one page as people see it and, in front, as an assistant reads it. */
+.ar-sight {
+  display: none;
+}
+@media (min-width: 68rem) {
+  .ar-sight {
+    position: relative;
+    display: block;
+    width: 24rem;
+    height: 11.5rem;
+  }
+}
+.ar-sight-page,
+.ar-sight-text {
+  position: absolute;
+  border: 1px solid var(--rule-strong);
+  border-radius: 1rem;
+  background: var(--paper-2);
+  box-shadow: var(--card-shadow);
+}
+.ar-sight-page {
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 13rem;
+  height: 9.5rem;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1rem;
+}
+.ar-sight-page i {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--rule-strong);
+}
+.ar-sight-page i:first-child {
+  width: 60%;
+  height: 0.9rem;
+  background: var(--muted);
+}
+.ar-sight-page i:nth-child(3) {
+  width: 82%;
+}
+.ar-sight-page i:nth-child(4) {
+  width: 46%;
+}
+.ar-sight-page i:last-child {
+  width: 5rem;
+  height: 1.5rem;
+  background: var(--btn);
+}
+.ar-sight-text {
+  right: 0;
+  bottom: 0;
+  width: 14rem;
+  padding: 0.85rem 1rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--accent-ink);
+}
+
 /* Agent check: why a result is partial (the page itself could not be read). */
 .ar-partial {
   margin-top: 0.75rem;
@@ -3751,6 +3812,77 @@ body:has(dialog[open]) .card-status {
 }
 @media (min-width: 64rem) {
   .tb-keys {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+/* U26d: the same picture beside a tool's heading, and small beside a group's name. */
+.tb-key-art.is-large {
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: none;
+  border-radius: 24%;
+}
+.tb-key-art.is-large svg {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.tb-key-art.is-small {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  border-radius: 24%;
+  box-shadow: 0 2px 0 0 color-mix(in oklch, var(--tb-tone, var(--accent)) 35%, var(--logo-base));
+}
+.tb-key-art.is-small svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.tile-shelf .tb-key-art {
+  width: 4rem;
+  height: 4rem;
+}
+.tb-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+@media (min-width: 40rem) {
+  .tb-head {
+    flex-direction: row;
+    gap: 1.25rem;
+  }
+}
+/* The tool, with how it works and its limits beside it where there is room, under it where there is not. */
+.tb-work {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 68rem) {
+  .tb-work {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: start;
+    gap: 3.5rem;
+  }
+  .tb-work > .tb-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.tb-others {
+  display: grid;
+  gap: 2.5rem;
+}
+.tb-others-list {
+  display: grid;
+  gap: 0.85rem 2rem;
+}
+@media (min-width: 40rem) {
+  .tb-others-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .tb-others-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -3852,6 +3984,12 @@ body:has(dialog[open]) .card-status {
   color: var(--muted);
 }
 @media (hover: hover) {
+  /* Six in a row: two lines of room for every name, so the pictures stand level. */
+  @media (min-width: 64rem) {
+    .tb-key-name {
+      min-height: 2.5em;
+    }
+  }
   .tb-key-more {
     position: absolute;
     inset: auto 0.75rem 0.7rem;

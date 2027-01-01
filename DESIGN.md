@@ -107,6 +107,14 @@ The homepage has its own [stylesheet](src/styles/home.css). Its hero (U24) is th
 - **Prompt** (`PromptCard.astro`): the words to fill in are marked in a faint jade wash, the tools it suits are tiles. On `/prompts/` the job stands beside its prompts on wide screens.
 - **Change record** (`.change-day`): the day on the left, staying in view, its events beside it, each with the tool's tile and its kind in words. A removed tool, an import and a weekly issue get a letter or number tile.
 
+## Toolbox and Agent check (U26d)
+
+- `ToolboxArt.astro` is a browser tool's picture as a lit tile (`.tb-key-art`), tinted by its group: on the keys, beside a tool page's heading (`.is-large`), beside a group's name (`.is-small`) and, eight at a time, in `ToolboxShelf.astro` beside the heading on wide screens. `GROUP_FACE` picks a different picture for each group. All of it is decoration, hidden from screen readers.
+- `/toolbox/` links to each group under the heading, then lists keys six to a row on wide screens, three on tablets and two on phones.
+- A tool page is `.tb-work`: the tool first, with How it works and Limits beside it from 68rem and under it below that. More tools of the group follow as keys.
+- A hub lists the other groups with each tool's one-line description (`.tb-others`). Keep the descriptions: the site check fails a page that loses half its text.
+- Agent check shows one page twice beside its heading (`.ar-sight`): as people see it and as an assistant reads it. It is an example, never a real site, and it is not printed with a report.
+
 ## The tool page (U25)
 
 Its own [stylesheet](src/styles/tool.css), loaded by no other page. Facts first, in this order on every width: the tile and the name, the one-line job, the limitation ("Watch out"), the five actions, the fact row, then **What it costs**, **Privacy and use** and **Compare**; the rest of the page follows.

@@ -714,6 +714,32 @@ test('audience, prompts and India pages', async ({ page, context, problems }) =>
   expect(problems).toEqual([]);
 });
 
+// U26d: the toolbox lists every group, a hub still describes the other groups' tools, a tool page puts the tool
+// before its notes, and no picture is announced to a screen reader.
+test('toolbox and Agent check pages', async ({ page, problems }) => {
+  await openSettled(page, '/toolbox/');
+  const jumps = page.getByRole('navigation', { name: 'Kinds of tool' }).getByRole('link');
+  expect(await jumps.count()).toBe(8);
+  for (const link of await jumps.all()) await expect(page.locator((await link.getAttribute('href'))!)).toHaveCount(1);
+  expect(await page.locator('.tb-key').count()).toBeGreaterThan(60);
+  expect(await page.locator('.tb-key-art:not([aria-hidden="true"])').count()).toBe(0);
+
+  await openSettled(page, '/toolbox/pdf/');
+  const others = page.locator('.tb-others-list a');
+  expect(await others.count()).toBeGreaterThan(50);
+  await expect(others.first().locator('.muted')).not.toBeEmpty();
+
+  await openSettled(page, '/toolbox/merge-pdf/');
+  const [tool, notes] = [await page.locator('.tb-drop').boundingBox(), await page.getByRole('heading', { name: 'How it works' }).boundingBox()];
+  const wide = (page.viewportSize()?.width ?? 0) >= 1088;
+  expect(wide ? notes!.x > tool!.x + tool!.width : notes!.y > tool!.y + tool!.height).toBe(true);
+
+  await openSettled(page, '/agent-ready/');
+  await expect(page.getByLabel('Website address')).toBeVisible();
+  await expect(page.locator('.ar-sight')).toHaveAttribute('aria-hidden', 'true');
+  expect(problems).toEqual([]);
+});
+
 // U09a: /changes/ lists dated events, each labelled with its kind, and links to the feeds.
 test('changes page lists dated, labelled events', async ({ page, problems }) => {
   await openSettled(page, '/changes/');

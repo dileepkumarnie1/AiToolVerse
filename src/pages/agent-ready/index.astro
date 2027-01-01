@@ -41,16 +41,24 @@ const safely = [
     description: 'Checks how well AI agents can find, read and use a website, with fixes and a draft llms.txt.',
   }}
 >
-  <section class="container-page max-w-4xl pt-14">
-    <p class="eyebrow ar-noprint">Agent-ready check</p>
-    <h1 class="heading-lg ar-noprint mt-2">Can AI agents use your website?</h1>
-    <p class="ar-noprint mt-3 max-w-2xl muted">See your site the way an assistant does. Get a score, fixes you can copy, and your own llms.txt.</p>
+  <section class="container-page pt-14">
+    <div class="hub-head ar-noprint">
+      <div>
+        <h1 class="heading-lg">Can AI agents use your website?</h1>
+        <p class="mt-3 max-w-2xl muted">See your site the way an assistant does. Get a score, fixes you can copy, and your own llms.txt.</p>
+      </div>
+      {/* The same page twice: as people see it, and as an assistant reads it. Decoration. */}
+      <div class="ar-sight" aria-hidden="true">
+        <div class="ar-sight-page"><i></i><i></i><i></i><i></i><i></i></div>
+        <pre class="ar-sight-text">{`# example.com\n> What the site is for\n\n## Pages\n- /pricing/\n- /opening-hours/\n- /contact/`}</pre>
+      </div>
+    </div>
     <div class="mt-8">
       <AgentCheck client:load />
     </div>
   </section>
 
-  <section class="ar-noprint container-page max-w-4xl pt-20">
+  <section class="ar-noprint container-page pt-20">
     <h2 class="ar-h2">How we check</h2>
     <ul class="ar-feature-grid mt-5">
       {
@@ -69,7 +77,7 @@ const safely = [
     </ul>
   </section>
 
-  <section class="ar-noprint container-page max-w-4xl pt-16">
+  <section class="ar-noprint container-page pt-16">
     <h2 class="ar-h2">Letting agents in safely</h2>
     <ul class="ar-feature-grid mt-5">
       {
@@ -88,7 +96,7 @@ const safely = [
     </ul>
   </section>
 
-  <section class="ar-noprint container-page max-w-4xl pt-16">
+  <section class="ar-noprint container-page pt-16">
     <h2 class="ar-h2">Go further</h2>
     <ul class="ar-feature-grid is-two mt-5">
       <li class="card ar-feature">
