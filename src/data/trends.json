@@ -1,19 +1,19 @@
 {
   "source": "Hacker News",
   "windowDays": 30,
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "tools": {
     "claude": {
-      "points": 35757,
-      "stories": 183,
+      "points": 38393,
+      "stories": 192,
       "top": {
         "id": "51080837",
         "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-        "points": 3087
+        "points": 3096
       }
     },
     "deepseek-chat": {
-      "points": 7563,
+      "points": 7575,
       "stories": 27,
       "top": {
         "id": "50889013",
@@ -22,7 +22,7 @@
       }
     },
     "mistral-le-chat": {
-      "points": 6794,
+      "points": 6799,
       "stories": 18,
       "top": {
         "id": "50940325",
@@ -31,7 +31,7 @@
       }
     },
     "gemini": {
-      "points": 6391,
+      "points": 6385,
       "stories": 31,
       "top": {
         "id": "50980867",
@@ -40,26 +40,35 @@
       }
     },
     "mistral-ai": {
-      "points": 4496,
-      "stories": 12,
+      "points": 4493,
+      "stories": 11,
       "top": {
         "id": "50940325",
         "title": "Mistral 5 Nano and Flash",
         "points": 1709
       }
     },
+    "chatgpt": {
+      "points": 2575,
+      "stories": 34,
+      "top": {
+        "id": "51133672",
+        "title": "ChatGPT Desktop uploads local code with training and analytics off",
+        "points": 1334
+      }
+    },
     "openrouter": {
-      "points": 2278,
+      "points": 2280,
       "stories": 14,
       "top": {
         "id": "51097527",
         "title": "OpenRouter for Uncensored Models",
-        "points": 727
+        "points": 729
       }
     },
     "kimi": {
-      "points": 1980,
-      "stories": 5,
+      "points": 2119,
+      "stories": 6,
       "top": {
         "id": "51000756",
         "title": "Kimi K3.2 Flash",
@@ -67,17 +76,26 @@
       }
     },
     "claude-code": {
-      "points": 1782,
+      "points": 1784,
       "stories": 18,
       "top": {
         "id": "51002896",
         "title": "Ask HN: Where did you move to from Claude Code",
-        "points": 1421
+        "points": 1422
+      }
+    },
+    "grok": {
+      "points": 1520,
+      "stories": 13,
+      "top": {
+        "id": "51138528",
+        "title": "Grok 5",
+        "points": 748
       }
     },
     "openai-codex": {
-      "points": 1477,
-      "stories": 16,
+      "points": 1461,
+      "stories": 15,
       "top": {
         "id": "51042083",
         "title": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
@@ -85,21 +103,12 @@
       }
     },
     "google-antigravity": {
-      "points": 1252,
-      "stories": 9,
+      "points": 1232,
+      "stories": 8,
       "top": {
         "id": "50888073",
         "title": "Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log",
         "points": 550
-      }
-    },
-    "chatgpt": {
-      "points": 1222,
-      "stories": 31,
-      "top": {
-        "id": "50736151",
-        "title": "Man hooks up his 1994 Jeep Cherokee to ChatGPT",
-        "points": 284
       }
     },
     "llama-3": {
@@ -127,15 +136,6 @@
         "id": "51030851",
         "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
         "points": 574
-      }
-    },
-    "grok": {
-      "points": 562,
-      "stories": 8,
-      "top": {
-        "id": "51121955",
-        "title": "SpaceX used Anthropic AI to train Grok",
-        "points": 464
       }
     },
     "cohere": {
@@ -184,12 +184,21 @@
       }
     },
     "obsidian": {
-      "points": 280,
+      "points": 281,
       "stories": 1,
       "top": {
         "id": "51067212",
         "title": "State of Obsidian 2026",
-        "points": 280
+        "points": 281
+      }
+    },
+    "meta-ai": {
+      "points": 227,
+      "stories": 14,
+      "top": {
+        "id": "50809981",
+        "title": "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier",
+        "points": 59
       }
     },
     "e2b": {
@@ -199,15 +208,6 @@
         "id": "51028083",
         "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
         "points": 221
-      }
-    },
-    "meta-ai": {
-      "points": 211,
-      "stories": 14,
-      "top": {
-        "id": "50809981",
-        "title": "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier",
-        "points": 59
       }
     },
     "flux": {
@@ -220,7 +220,7 @@
       }
     },
     "cursor": {
-      "points": 155,
+      "points": 157,
       "stories": 5,
       "top": {
         "id": "50997945",
@@ -264,15 +264,6 @@
         "points": 40
       }
     },
-    "character-ai": {
-      "points": 71,
-      "stories": 4,
-      "top": {
-        "id": "50721170",
-        "title": "Character.AI to auction chats from 2.1M minors’ accounts, 42 AGs sue to stop it",
-        "points": 49
-      }
-    },
     "circleback": {
       "points": 71,
       "stories": 1,
@@ -283,8 +274,8 @@
       }
     },
     "hugging-face": {
-      "points": 53,
-      "stories": 5,
+      "points": 46,
+      "stories": 4,
       "top": {
         "id": "51014003",
         "title": "Hugging Face's Local LLM Leaderboard",
@@ -309,13 +300,31 @@
         "points": 19
       }
     },
+    "plaud": {
+      "points": 34,
+      "stories": 1,
+      "top": {
+        "id": "51140232",
+        "title": "Plaud – Cybersecurity Incident",
+        "points": 34
+      }
+    },
     "qwen": {
-      "points": 23,
+      "points": 25,
       "stories": 2,
       "top": {
         "id": "51116555",
         "title": "Qwen-Image-3.5",
-        "points": 20
+        "points": 22
+      }
+    },
+    "character-ai": {
+      "points": 22,
+      "stories": 3,
+      "top": {
+        "id": "50737540",
+        "title": "Bankrupt Character.AI is poised to sell user data for $10M",
+        "points": 10
       }
     },
     "kling-ai": {
@@ -337,8 +346,8 @@
       }
     },
     "ollama": {
-      "points": 16,
-      "stories": 2,
+      "points": 15,
+      "stories": 1,
       "top": {
         "id": "50876647",
         "title": "Running Qwen 3.5 4B locally with Ollama and OpenCode",
@@ -363,15 +372,6 @@
         "points": 12
       }
     },
-    "ramp": {
-      "points": 11,
-      "stories": 8,
-      "top": {
-        "id": "50723963",
-        "title": "No sign of autonomous AI in spending data",
-        "points": 2
-      }
-    },
     "anything": {
       "points": 10,
       "stories": 1,
@@ -379,6 +379,15 @@
         "id": "50791485",
         "title": "Vibe-coding startup Anything shutting down after raising $11M",
         "points": 10
+      }
+    },
+    "zapier": {
+      "points": 10,
+      "stories": 2,
+      "top": {
+        "id": "51140295",
+        "title": "Zapier: Unauthorized access to internal analytics tool (Looker)",
+        "points": 8
       }
     },
     "emergent": {
@@ -424,6 +433,15 @@
         "id": "50857138",
         "title": "Pinecone's Migration to FoundationDB",
         "points": 3
+      }
+    },
+    "ramp": {
+      "points": 9,
+      "stories": 7,
+      "top": {
+        "id": "50826114",
+        "title": "Busting myths on business AI spend",
+        "points": 2
       }
     },
     "be-my-eyes": {
@@ -552,15 +570,6 @@
         "points": 4
       }
     },
-    "firecrawl": {
-      "points": 4,
-      "stories": 1,
-      "top": {
-        "id": "50713881",
-        "title": "Firecrawl Local",
-        "points": 4
-      }
-    },
     "midjourney": {
       "points": 4,
       "stories": 1,
@@ -579,15 +588,6 @@
         "points": 4
       }
     },
-    "synthesia": {
-      "points": 4,
-      "stories": 1,
-      "top": {
-        "id": "50712981",
-        "title": "Optimizing Video Diffusion Models by Utilizing End-to-End NVFP4 Inference",
-        "points": 4
-      }
-    },
     "cline": {
       "points": 3,
       "stories": 1,
@@ -595,6 +595,15 @@
         "id": "50922907",
         "title": "Cline Is Joining Replit",
         "points": 3
+      }
+    },
+    "coderabbit": {
+      "points": 3,
+      "stories": 3,
+      "top": {
+        "id": "50946071",
+        "title": "Engineering for Autonomous Shipping",
+        "points": 1
       }
     },
     "comfyui": {
@@ -621,6 +630,15 @@
       "top": {
         "id": "50797036",
         "title": "Component APIs as guardrails for coding agents",
+        "points": 3
+      }
+    },
+    "milvus": {
+      "points": 3,
+      "stories": 1,
+      "top": {
+        "id": "51134609",
+        "title": "Milvus confirms credential stealer in its \"latest\" Docker images",
         "points": 3
       }
     },
@@ -658,15 +676,6 @@
         "id": "50903757",
         "title": "clef-2",
         "points": 2
-      }
-    },
-    "coderabbit": {
-      "points": 2,
-      "stories": 2,
-      "top": {
-        "id": "50946071",
-        "title": "Engineering for Autonomous Shipping",
-        "points": 1
       }
     },
     "dia": {
@@ -777,30 +786,12 @@
         "points": 2
       }
     },
-    "zapier": {
-      "points": 2,
-      "stories": 1,
-      "top": {
-        "id": "51001848",
-        "title": "Claude Opus 5.6 – Business Workfows – Detailed Test Report (Zapier)",
-        "points": 2
-      }
-    },
     "amp": {
       "points": 1,
       "stories": 1,
       "top": {
         "id": "50849614",
         "title": "Amp at Honeycomb",
-        "points": 1
-      }
-    },
-    "cerebras": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50713176",
-        "title": "Cerebras and Nvidia Collaborate to Accelerate Agentic Inference",
         "points": 1
       }
     },
@@ -849,30 +840,12 @@
         "points": 1
       }
     },
-    "kiro": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50712542",
-        "title": "Kiro Crew",
-        "points": 1
-      }
-    },
     "krisp": {
       "points": 1,
       "stories": 1,
       "top": {
         "id": "51021837",
         "title": "Do STT benchmarks agree? We checked 12 of them",
-        "points": 1
-      }
-    },
-    "nous-hermes": {
-      "points": 1,
-      "stories": 1,
-      "top": {
-        "id": "50711716",
-        "title": "Arete-27B: Qwen3.8-27B Post-Trained to Reinforce Western Values",
         "points": 1
       }
     },
@@ -905,66 +878,72 @@
     }
   },
   "previous": {
-    "updatedAt": "2026-12-29",
+    "updatedAt": "2026-12-31",
     "tools": {
       "claude": {
-        "points": 31797,
+        "points": 35757,
         "top": {
           "id": "51080837"
         }
       },
-      "gemini": {
-        "points": 7638,
-        "top": {
-          "id": "50980867"
-        }
-      },
       "deepseek-chat": {
-        "points": 6957,
+        "points": 7563,
         "top": {
           "id": "50889013"
         }
       },
       "mistral-le-chat": {
-        "points": 6190,
+        "points": 6794,
         "top": {
           "id": "50940325"
+        }
+      },
+      "gemini": {
+        "points": 6391,
+        "top": {
+          "id": "50980867"
         }
       },
       "mistral-ai": {
-        "points": 4510,
+        "points": 4496,
         "top": {
           "id": "50940325"
         }
       },
+      "openrouter": {
+        "points": 2278,
+        "top": {
+          "id": "51097527"
+        }
+      },
       "kimi": {
-        "points": 1976,
+        "points": 1980,
         "top": {
           "id": "51000756"
         }
       },
-      "google-antigravity": {
-        "points": 1944,
-        "top": {
-          "id": "50686688"
-        }
-      },
       "claude-code": {
-        "points": 1812,
+        "points": 1782,
         "top": {
           "id": "51002896"
         }
       },
-      "openrouter": {
-        "points": 1614,
-        "top": {
-          "id": "50810899"
-        }
-      },
       "openai-codex": {
-        "points": 1451,
+        "points": 1477,
         "top": {
           "id": "51042083"
+        }
+      },
+      "google-antigravity": {
+        "points": 1252,
+        "top": {
+          "id": "50888073"
+        }
+      },
+      "chatgpt": {
+        "points": 1222,
+        "top": {
+          "id": "50736151"
         }
       },
       "llama-3": {
@@ -974,33 +953,27 @@
         }
       },
       "opencode": {
-        "points": 1076,
+        "points": 1080,
         "top": {
           "id": "50936753"
         }
       },
-      "chatgpt": {
-        "points": 936,
-        "top": {
-          "id": "50736151"
-        }
-      },
       "devin-cognition": {
-        "points": 580,
+        "points": 582,
         "top": {
           "id": "51030851"
+        }
+      },
+      "grok": {
+        "points": 562,
+        "top": {
+          "id": "51121955"
         }
       },
       "cohere": {
         "points": 485,
         "top": {
           "id": "50799662"
-        }
-      },
-      "perplexity-ai": {
-        "points": 403,
-        "top": {
-          "id": "50688934"
         }
       },
       "orca-security": {
@@ -1021,22 +994,28 @@
           "id": "50827147"
         }
       },
+      "perplexity-ai": {
+        "points": 289,
+        "top": {
+          "id": "50905922"
+        }
+      },
       "obsidian": {
-        "points": 274,
+        "points": 280,
         "top": {
           "id": "51067212"
         }
       },
-      "cursor": {
-        "points": 230,
-        "top": {
-          "id": "50997945"
-        }
-      },
       "e2b": {
-        "points": 224,
+        "points": 225,
         "top": {
           "id": "51028083"
+        }
+      },
+      "meta-ai": {
+        "points": 211,
+        "top": {
+          "id": "50809981"
         }
       },
       "flux": {
@@ -1045,16 +1024,10 @@
           "id": "50750293"
         }
       },
-      "grok": {
-        "points": 169,
+      "cursor": {
+        "points": 155,
         "top": {
-          "id": "51055881"
-        }
-      },
-      "meta-ai": {
-        "points": 133,
-        "top": {
-          "id": "50809981"
+          "id": "50997945"
         }
       },
       "kagi": {
@@ -1064,7 +1037,7 @@
         }
       },
       "baseten": {
-        "points": 119,
+        "points": 121,
         "top": {
           "id": "51025904"
         }
@@ -1076,7 +1049,7 @@
         }
       },
       "google-ai-studio": {
-        "points": 83,
+        "points": 82,
         "top": {
           "id": "50858149"
         }
@@ -1106,9 +1079,15 @@
         }
       },
       "anthropic-constitutional-ai": {
-        "points": 35,
+        "points": 37,
         "top": {
           "id": "50923923"
+        }
+      },
+      "qwen": {
+        "points": 23,
+        "top": {
+          "id": "51116555"
         }
       },
       "kling-ai": {
@@ -1117,16 +1096,16 @@
           "id": "50909690"
         }
       },
+      "gptzero": {
+        "points": 18,
+        "top": {
+          "id": "51101896"
+        }
+      },
       "ollama": {
         "points": 16,
         "top": {
           "id": "50876647"
-        }
-      },
-      "pinecone": {
-        "points": 14,
-        "top": {
-          "id": "50706840"
         }
       },
       "pipedream": {
@@ -1153,6 +1132,12 @@
           "id": "50791485"
         }
       },
+      "emergent": {
+        "points": 9,
+        "top": {
+          "id": "51078419"
+        }
+      },
       "google-stitch": {
         "points": 9,
         "top": {
@@ -1166,9 +1151,15 @@
         }
       },
       "lm-studio": {
-        "points": 8,
+        "points": 9,
         "top": {
           "id": "51013141"
+        }
+      },
+      "pinecone": {
+        "points": 9,
+        "top": {
+          "id": "50857138"
         }
       },
       "be-my-eyes": {
@@ -1177,10 +1168,10 @@
           "id": "50858727"
         }
       },
-      "emergent": {
+      "lovable": {
         "points": 7,
         "top": {
-          "id": "51078419"
+          "id": "51013979"
         }
       },
       "raycast": {
@@ -1213,12 +1204,6 @@
           "id": "50924749"
         }
       },
-      "lovable": {
-        "points": 6,
-        "top": {
-          "id": "51013979"
-        }
-      },
       "mixpanel": {
         "points": 6,
         "top": {
@@ -1235,6 +1220,18 @@
         "points": 5,
         "top": {
           "id": "50728379"
+        }
+      },
+      "typingmind": {
+        "points": 5,
+        "top": {
+          "id": "51005709"
+        }
+      },
+      "venice": {
+        "points": 5,
+        "top": {
+          "id": "51021392"
         }
       },
       "wispr-flow": {
@@ -1303,12 +1300,6 @@
           "id": "50983806"
         }
       },
-      "qwen": {
-        "points": 3,
-        "top": {
-          "id": "50837483"
-        }
-      },
       "snyk": {
         "points": 3,
         "top": {
@@ -1355,6 +1346,12 @@
         "points": 2,
         "top": {
           "id": "51000878"
+        }
+      },
+      "matterport": {
+        "points": 2,
+        "top": {
+          "id": "51123498"
         }
       },
       "mem0": {
