@@ -1,67 +1,16 @@
 {
-  "checkedAt": "2026-12-21",
+  "checkedAt": "2026-12-28",
   "items": [
     {
-      "slug": "cline",
-      "finding": "changed",
+      "slug": "levity",
+      "finding": "gone",
       "action": "update",
       "patch": {
-        "about": "Cline is an open-source AI coding agent. In Plan mode it works out an approach; in Act mode it edits files and runs commands, asking before each step. Replit bought Cline in December 2026: the code stays open source under Apache 2.0, but new Cline accounts are closed and Cline Credits and ClinePass end on 15 January 2027.",
-        "pros": [
-          "Open source under Apache 2.0; you pay only your model provider.",
-          "Works with many model providers, including local models.",
-          "Asks for approval before editing files or running commands."
-        ],
-        "cons": [
-          "New Cline accounts closed after the Replit purchase; Cline Credits and ClinePass end on 15 January 2027.",
-          "Future updates are uncertain now that the team has joined Replit.",
-          "Needs your own API key or provider account."
-        ]
+        "url": "https://levity.ai/",
+        "about": "Levity reads the emails, documents and phone calls that logistics companies receive, classifies and extracts what matters, and runs workflows on top of the systems the operations team already uses, with people kept in the loop."
       },
-      "reason": "Cline's home page now says it is joining Replit. Sign-ups closed on 16 Dec 2026 and Cline Credits and ClinePass stay usable only until 15 Jan 2027. The source code stays Apache 2.0 on GitHub.",
-      "evidence": [
-        "https://cline.bot/",
-        "https://www.replit.com/news/replit-acquires-cline"
-      ]
-    },
-    {
-      "slug": "captions",
-      "finding": "changed",
-      "action": "update",
-      "patch": {
-        "tagline": "AI agent that edits videos, adds captions and makes simple designs from a description.",
-        "about": "Captions now works as an agent for creative work: you describe a video or a design and it writes, edits and adds captions, motion graphics, colour, effects and music, then you change the first version by chat or by hand. It also makes brand kits, flyers, posters and product listings.",
-        "pros": [
-          "Accurate auto-captions in many styles.",
-          "Edits videos from a description and lets you adjust the result by hand.",
-          "Works on the web and in an iPhone app."
-        ]
-      },
-      "reason": "The home page now presents Captions as a personal agent for video and design work, adding brand kits, flyers and posters. It lists the web and an iPhone app; no desktop app is mentioned, so the 'mobile and desktop apps' pro no longer holds.",
-      "evidence": [
-        "https://captions.ai/"
-      ]
-    },
-    {
-      "slug": "krisp",
-      "finding": "changed",
-      "action": "update",
-      "patch": {
-        "pros": [
-          "Strong noise cancellation in any call app.",
-          "Notes and transcripts from the same app, with no bot joining the call.",
-          "7-day free trial without a card."
-        ],
-        "cons": [
-          "Notes are simpler than in dedicated notetakers.",
-          "No lasting free plan: after the trial, Core starts at $8 per person a month billed yearly."
-        ]
-      },
-      "reason": "The entry says a free plan is available, but Krisp's pricing page lists only a 7-day free trial, then Core at $16 a month or $8 a month billed yearly per user. Pricing stays freemium because that label covers a free trial.",
-      "evidence": [
-        "https://krisp.ai/pricing/",
-        "https://krisp.ai/"
-      ]
+      "reason": "The www address now shows a Framer 'Site not found' page, but levity.ai without www loads the live product site for Levity AI GmbH, which now also handles phone calls. No shutdown news found.",
+      "evidence": ["https://levity.ai/en", "https://levity.ai/llms.txt"]
     }
   ]
 }
