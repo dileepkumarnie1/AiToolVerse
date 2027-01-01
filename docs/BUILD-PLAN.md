@@ -70,7 +70,7 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | D11 | Maker and collection publishing | H03 | deferred | Moderation and evidence policy first |
 | U11 | Optional community and install features | U09, H03 | deferred | D11 also required for publishing features |
 | H03 | Optional scope | - | deferred | Owner selects experiments after evidence from D10 |
-| U12 | One-line task cards on the homepage | U02 | shipped | Owner request 2026-12-13: write one short line per pick; built with Opus 5.5 |
+| U12 | One-line task cards on the homepage | U02 | shipped | Owner request 2026-12-13: write one short line per pick; built with Opus 5.5. Retired by U24b (#264): the section is replaced by the chart, the chain and the pair |
 | U13 | Agent Check links and heading order | - | shipped | Replace the dead Cloudflare link; move the sign-in dialog after the page H1; built with Opus 5.5 |
 | D12 | OpenAPI and problem-JSON API errors | - | shipped | [#120](https://github.com/dileepkumarnie1/AiToolVerse/pull/120) · [production checks passed](https://github.com/dileepkumarnie1/AiToolVerse/actions/runs/49242861122) |
 | H05 | Freshness policy for verified facts | - | shipped | Owner, 16 Dec 2026: 60 days. Older checks count as unknown (`FRESH_DAYS` in `src/lib/intent.ts`); the check date is always shown |
@@ -100,12 +100,12 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U22 | Hero tiles in one row under the search | U20 | shipped #249 | Owner, 29 Dec 2026, high priority for the first build on 30 Dec: Agent check, Browser tools and the MCP connector side by side directly under the search bar, the row's edges lined up with the search bar's, above the "Try" links; nothing beside the search on wide screens. Same icons, words and links; equal widths and heights; on phones each key stacks its picture over its words. Layout only. |
 | D24 | Toolbox: PDF compress and video tools | D22, U19 | shipped | PDF compress, and video compress, convert, trim, video to GIF and audio extract, loaded only on use, in a worker, with size caps; one reviewed CSP change for WebAssembly (owner backlog 2026-12-18) Built (owner chose the browser engine, 21 Dec 2026): Mediabunny (MPL-2.0) on WebCodecs for video, gifenc (MIT) for GIFs, the canvas for PDF photos; static imports on those pages only, no CSP change, no GPL, no WebAssembly. Outputs MP4 or WebM; no in-page video preview (media-src has no blob:). |
 | H09 | Redesign direction: The Verse | - | decided 2026-12-31 | Owner approved the live 3D prototype and chose: the new look on every page first, then the 3D home; keep dark and light; leave the Learn AI block out until Learn AI exists. See "Owner decision 2026-12-31" below |
-| U23 | The new look on every page | H09 | in review (#258) | New colours, fonts, top bar and footer on all pages, dark and light. No page layout changes |
-| D25 | Scene data for the 3D home | H09 | in review (#259) | Build-time logo atlas and a compact scene index, with tests and a size budget |
-| U24 | The 3D home | U23, D25 | U24a in review (#259); U24b pending | The tile globe, glass search, job chart, pipeline chain and compare pair on `/`, with every fallback. U24a is the hero: the globe, glass search and results in the page. U24b is the job chart, pipeline chain and compare pair |
+| U23 | The new look on every page | H09 | shipped (#258) | New colours, fonts, top bar and footer on all pages, dark and light. No page layout changes |
+| D25 | Scene data for the 3D home | H09 | shipped (#259) | Build-time logo atlas and a compact scene index, with tests and a size budget |
+| U24 | The 3D home | U23, D25 | U24a shipped (#259); U24b in review (#264) | The tile globe, glass search, job chart, pipeline chain and compare pair on `/`, with every fallback. U24a is the hero: the globe, glass search and results in the page. U24b is the job chart, pipeline chain and compare pair; at the owner's choice (2027-01-01) it keeps Trending and the weekly issue and retires Explore by task (U12), Start with a goal, the pipelines row, Head to head and Browse by category |
 | U25 | Tool page in the new design | U23 | pending | Facts first, tinted by the tool's logo colour, same data as today |
 | U26 | Lists and hubs in the new design | U23 | pending | `/tools/`, categories, best, alternatives, compare and pipeline lists |
-| U27 | Motion and speed pass | U24 | pending | Frame rate on real phones and laptops, weight per route, `npm run review` |
+| U27 | Motion and speed pass | U24 | pending | Frame rate on real phones and laptops, weight per route, `npm run review`. From U24b: the plain home page fetches about 90 KB more logo files (the chart's fallback, lazy, after first paint); decide whether to trim it |
 
 ### Handoff that survives a token limit
 
