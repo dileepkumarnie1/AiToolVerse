@@ -2105,7 +2105,15 @@ details[open] .ar-chevron {
 }
 
 /* Tools page explorer (U03): one sticky search row (phone: search + Filters), chips for what is on, a results bar
-   with sort and layout, and a filter sheet that rises from the bottom on phones and sits centred on wider screens. */
+   with sort and layout, and a filter sheet that rises from the bottom on phones and sits centred on wider screens.
+   A first load moves nothing: the count line keeps its room, and an address that asks for a search shows one line
+   under the search row until its results are ready (.tx-boot, .tx-wait). The explorer is at least a screen tall, so
+   the footer stays below the fold while that happens. */
+.tx-root {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+}
 .tx-bar {
   position: sticky;
   top: 4.0625rem;
@@ -2214,6 +2222,79 @@ details[open] .ar-chevron {
   justify-content: space-between;
   gap: 0.5rem 1rem;
   margin-top: 1.25rem;
+}
+/* The count line. On phones it always has its own row, and "Loading the full catalog…" shows as "…" (the words stay
+   for screen readers), so the line is one line long before and after the catalog loads. From 40rem it shares the row
+   with the controls, which never drop under it, and its two lines fit in the row's height. Either way the words
+   change and the tools below stay where they are. */
+.tx-summary {
+  flex: 1 1 100%;
+}
+.tx-loading-long {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (min-width: 40rem) {
+  .tx-results-bar {
+    flex-wrap: nowrap;
+  }
+  .tx-summary {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .tx-results-controls {
+    flex: none;
+  }
+  .tx-loading-long {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  .tx-loading-short {
+    display: none;
+  }
+}
+/* An address with filters (data-filtered, set before first paint by THEME_SCRIPT): the server's unfiltered tools stay
+   out of sight and one line says why, until the explorer has read the address. If the script never arrives, the tools
+   show after 10 seconds. The line sits over the hidden results and takes no room. */
+.tx-wait {
+  position: absolute;
+  display: none;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--muted);
+}
+.tx-wait-on {
+  display: block;
+}
+html[data-filtered] .tx-boot {
+  visibility: hidden;
+  animation: tx-boot-show 1ms linear 10s forwards;
+}
+html[data-filtered] .tx-wait:not(.tx-wait-on) {
+  display: block;
+  animation: tx-boot-hide 1ms linear 10s forwards;
+}
+/* Both ends are named: a browser that stops a hair short of the end would otherwise leave the line showing. */
+@keyframes tx-boot-show {
+  from,
+  to {
+    visibility: visible;
+  }
+}
+@keyframes tx-boot-hide {
+  from,
+  to {
+    visibility: hidden;
+  }
 }
 .tx-results-controls {
   display: flex;

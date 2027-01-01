@@ -1,5 +1,7 @@
 ---
-// "Share" button for static pages. Hidden until src/scripts/ui.ts wires it up, so it never shows without JavaScript.
+// "Share" button for static pages. It needs JavaScript, so without it the button is hidden (.js-only). With it, the
+// button has its place from the first paint and src/scripts/ui.ts switches it on: a button that only appeared then
+// pushed the page around it (the action row on a tool page, the line above a pipeline or a comparison).
 interface Props {
   label?: string;
   class?: string;
@@ -7,7 +9,7 @@ interface Props {
 const { label = 'Share', class: className = 'btn-secondary' } = Astro.props;
 ---
 
-<button type="button" class={className} data-share hidden>
+<button type="button" class:list={[className, 'js-only']} data-share disabled>
   <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"></path>
   </svg>

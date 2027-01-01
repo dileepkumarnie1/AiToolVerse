@@ -62,7 +62,85 @@ test('tool explorer lists tools', async ({ page, problems }) => {
 
 // U03: D03's search examples, in the browser.
 const fullCatalog = (page: import('@playwright/test').Page) =>
-  page.waitForFunction(() => !document.querySelector('.tx-results-bar p')?.textContent?.includes('first'));
+  page.waitForFunction(() => {
+    // The count line is not there while a search from the address waits for the catalog.
+    const count = document.querySelector('.tx-results-bar p');
+    return !!count && !count.textContent?.includes('first');
+  });
+
+// Chrome reports each movement on a page as a "layout-shift"; their sum is the page's cumulative layout shift (CLS).
+// Movement just after the visitor's own input does not count.
+const watchMoves = (page: import('@playwright/test').Page) =>
+  page.addInitScript(() => {
+    const w = window as unknown as { __moved: number };
+    w.__moved = 0;
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[]) if (!entry.hadRecentInput) w.__moved += entry.value;
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+const moved = (page: import('@playwright/test').Page) => page.evaluate(() => (window as unknown as { __moved: number }).__moved);
+
+// A first load moves nothing on the Tools page: not when its script starts, and not when the full catalog arrives.
+for (const [name, path] of [
+  ['no filters', '/tools/'],
+  ['a shared search', '/tools/?q=meeting%20notes&skill=beginner'],
+  ['the list layout', '/tools/?view=list'],
+] as const) {
+  // `problems` is asked for because it keeps the page on this site; it is not checked, since the fonts are stopped here.
+  test(`tools page: nothing moves while it loads (${name})`, async ({ page, problems: _ }) => {
+    // Without the web fonts, so the result does not depend on which fonts this machine has to stand in for them.
+    await page.route('**/*.woff2', (route) => route.abort());
+    // As on a slow connection: the server's HTML is on screen before the page's script starts, and the catalog
+    // arrives well after that. Each step is a moment when the page used to move. The script waits more than half a
+    // second because Chrome leaves out movement in the 500 ms after the viewport is sized, which is how a phone test starts.
+    const late = (ms: number) => async (route: import('@playwright/test').Route) => {
+      await new Promise((done) => setTimeout(done, ms));
+      await route.continue();
+    };
+    await page.route('**/_astro/ToolExplorer.*.js', late(800));
+    await page.route('**/data/tools.json', late(600));
+    await watchMoves(page);
+    await page.goto(path);
+    await fullCatalog(page);
+    await page.waitForTimeout(300);
+    expect(await moved(page), 'cumulative layout shift (0.1 is the most a good page has; this page has none to speak of)').toBeLessThan(0.02);
+  });
+}
+
+// The Share button has its place in the server's HTML and is switched on by the page's script. It used to appear
+// only then, and pushed the facts down a tool page and the heading down a pipeline or a comparison.
+for (const [name, path] of [
+  ['a tool page', '/tools/chatgpt/'],
+  ['a pipeline', '/pipelines/start-a-youtube-channel/'],
+  ['a comparison', '/compare/chatgpt-vs-claude/'],
+] as const) {
+  // `problems` is asked for because it keeps the page on this site; it is not checked, since the fonts are stopped here.
+  test(`${name}: nothing moves when its buttons switch on`, async ({ page, problems: _ }) => {
+    await page.route('**/*.woff2', (route) => route.abort());
+    // The page's scripts wait until the test has looked at the page without them.
+    let release = () => {};
+    const held = new Promise<void>((done) => (release = done));
+    await page.route('**/_astro/*.js', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await watchMoves(page);
+    await page.goto(path, { waitUntil: 'commit' });
+    // The whole page is read and styled, and no script has run.
+    await page.waitForFunction(() => document.readyState !== 'loading' && [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].every((link) => link.sheet));
+    const share = page.locator('[data-share]');
+    await expect(share, 'the Share button is on the page before its script runs').toBeVisible();
+    await expect(share, 'and it waits for its script').toBeDisabled();
+    const place = await share.boundingBox();
+    // More than half a second: Chrome leaves out movement in the 500 ms after the viewport is sized, which is how a phone test starts.
+    await page.waitForTimeout(600);
+    release();
+    await expect(share, 'the script switches the Share button on').toBeEnabled();
+    await page.waitForTimeout(300);
+    expect(await share.boundingBox(), 'the Share button stays where it was').toEqual(place);
+    expect(await moved(page), 'cumulative layout shift').toBeLessThan(0.02);
+  });
+}
 
 test('search box: Enter on "a vs b" opens the comparison', async ({ page, problems }, info) => {
   test.skip(info.project.name === 'mobile', 'keyboard shortcut is a desktop feature');

@@ -185,7 +185,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((button) =>
   const label = button.querySelector<HTMLElement>('[data-share-label]');
   const original = label?.textContent ?? 'Share';
   let timer = 0;
-  button.hidden = false;
+  button.disabled = false;
   button.addEventListener('click', async () => {
     const url = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href ?? location.href;
     const result = await shareLink(url, document.title);

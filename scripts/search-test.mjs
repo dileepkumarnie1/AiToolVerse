@@ -18,7 +18,8 @@ import {
   searchTools,
   similarTools,
 } from '../src/lib/intent.ts';
-import { DEFAULT_FILTERS, hasFilters, parseFilters, parseUnder, serializeFilters } from '../src/lib/searchState.ts';
+import { DEFAULT_FILTERS, FILTER_PARAMS, hasFilters, parseFilters, parseUnder, serializeFilters } from '../src/lib/searchState.ts';
+import { SEARCH_PARAMS, THEME_SCRIPT } from '../src/lib/theme.mjs';
 import { activeFilterCount, constraintLabel, filterChips, matchReason, money } from '../src/lib/searchView.ts';
 
 let passed = 0;
@@ -299,6 +300,20 @@ test('budgets in the address', () => {
   for (const bad of ['0-USD', '-5-USD', '5-XX', '5-QQQ', '1e9-USD', '5']) assert.equal(parseUnder(bad), undefined, bad);
 });
 test('long queries are cut in the address too', () => assert.equal(parseFilters(`?q=${'a'.repeat(300)}`, OPTS).q.length, 100));
+test('the script in <head> knows every search parameter, so a shared search never shows the unfiltered tools first', () => {
+  assert.deepEqual(SEARCH_PARAMS, [...FILTER_PARAMS, 'view']);
+  // The test the script runs on the address, taken from its own text.
+  const source = THEME_SCRIPT.match(/if\((\/.+?\/)\.test\(location\.search\)\)document\.documentElement\.dataset\.filtered=''/)?.[1];
+  assert.ok(source, 'THEME_SCRIPT sets data-filtered from the address');
+  const marks = new RegExp(source.slice(1, -1));
+  const all = { q: 'notes', category: 'all', pricing: 'paid', skill: 'beginner', sort: 'newest', access: 'free', platform: 'macos', offline: true, noaccount: true, opensource: true, under: parseUnder('500-INR') };
+  for (const [key, value] of Object.entries(all)) {
+    const address = serializeFilters({ ...DEFAULT_FILTERS, [key]: value }, OPTS, 'utm_source=x');
+    assert.ok(marks.test(address), `${key}: ${address}`);
+  }
+  assert.ok(marks.test('?view=list'));
+  for (const address of ['', '?theme=light', '?utm_source=x&tools=a,b', '?preview=1', '?quality=1']) assert.ok(!marks.test(address), address);
+});
 
 // U03: how the page words a search (src/lib/searchView.ts).
 test('constraint labels are plain words; budgets keep their currency', () => {

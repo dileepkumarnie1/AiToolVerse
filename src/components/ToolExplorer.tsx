@@ -15,6 +15,12 @@ import { matchBrowserTools, type BrowserTool } from '../lib/browserTools';
  * typing replaces the entry, a filter change adds one, and Back and Forward restore the filters, the number
  * of results shown and the scroll position. The page ships the first tools as HTML; the rest load after,
  * and the page says which of the two it is searching.
+ *
+ * A first load moves nothing on the page. The count line has the same words on the server as in the browser,
+ * and its place does not depend on their length (.tx-summary). An address that asks for a search cannot be
+ * answered by the server's HTML, so its results wait for the full catalog and show once: THEME_SCRIPT marks
+ * such an address before first paint (data-filtered) and the styles keep the unfiltered tools out of sight
+ * until this component has read it.
  */
 interface Props {
   initialTools: ToolIndexEntry[];
@@ -39,6 +45,8 @@ interface PageState {
 }
 
 const PAGE = 48;
+/** The longest an address's search waits for the full catalog before it shows matches among the first tools. */
+const HOLD_MS = 5000;
 const CURRENCIES = ['USD', 'INR', 'EUR', 'GBP'] as const;
 const DIGITS: Record<string, number> = { USD: 2, INR: 2, EUR: 2, GBP: 2 };
 const today = () => new Date().toISOString().slice(0, 10);
@@ -62,6 +70,8 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
   const [view, setView] = useState<View>('grid');
   const [limit, setLimit] = useState(PAGE);
   const [hydrated, setHydrated] = useState(false);
+  // The address asked for a search, and its results are not ready to show yet.
+  const [held, setHeld] = useState(false);
   const [draft, setDraft] = useState<Filters | null>(null);
   const sheet = useRef<HTMLDialogElement>(null);
   const pendingScroll = useRef<number | null>(null);
@@ -74,8 +84,12 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
       .then((data: ToolIndexEntry[]) => {
         setAll(data);
         setLoad('ready');
+        setHeld(false);
       })
-      .catch(() => setLoad('failed'));
+      .catch(() => {
+        setLoad('failed');
+        setHeld(false);
+      });
   }, []);
 
   // Read the address first; only then may the page write it.
@@ -89,6 +103,11 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
     if (typeof state.scrollY === 'number' && state.scrollY > 0) pendingScroll.current = state.scrollY;
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     setHydrated(true);
+    // A search from the address shows once, over the full catalog: the first tools alone would show other matches
+    // first, and the page would change under the reader. A slow catalog is not waited for without end.
+    const hold = hasFilters(f, { defaultCategory: initialCategory });
+    setHeld(hold);
+    const release = hold ? window.setTimeout(() => setHeld(false), HOLD_MS) : 0;
     fetchAll();
 
     const onPop = (e: PopStateEvent) => {
@@ -101,8 +120,11 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
       pendingScroll.current = s.scrollY ?? 0;
     };
     window.addEventListener('popstate', onPop);
-    return () => window.removeEventListener('popstate', onPop);
-  }, [stateOpts, fetchAll]);
+    return () => {
+      window.clearTimeout(release);
+      window.removeEventListener('popstate', onPop);
+    };
+  }, [stateOpts, fetchAll, initialCategory]);
 
   // Keep the scroll position and the number shown in this history entry, so Back returns to the same place.
   useEffect(() => {
@@ -127,6 +149,8 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
     setFilters(next);
     setTyped(next.q);
     setLimit(PAGE);
+    // The visitor changed the search: show what there is now, as when they type while the catalog loads.
+    setHeld(false);
     if (!hydrated) return;
     const url = urlFor(next, nextView, stateOpts);
     const state: PageState = { limit: PAGE, scrollY: mode === 'push' ? 0 : window.scrollY };
@@ -182,10 +206,10 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
   // Back or a reload: once the results that were shown are back, return to the same scroll position.
   useLayoutEffect(() => {
     if (pendingScroll.current === null) return;
-    if (load === 'loading' && limit > all.length) return;
+    if (held || (load === 'loading' && limit > all.length)) return;
     window.scrollTo(0, pendingScroll.current);
     pendingScroll.current = null;
-  }, [load, limit, all.length, filters]);
+  }, [load, limit, all.length, filters, held]);
 
   const nameOf = (p: NamedPick) => (p.status === 'one' ? (bySlug.get(p.slug)?.name ?? p.phrase) : p.phrase);
   const direct =
@@ -266,7 +290,7 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
   const budgetValue = d.under ? String(d.under.max / 10 ** (DIGITS[d.under.currency] ?? 2)) : '';
 
   return (
-    <div>
+    <div className="tx-root">
       <div className="card tx-bar">
         <form
           className="tx-search"
@@ -305,178 +329,38 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
         </button>
       </div>
 
-      {direct && (
-        <a href={direct.href} className="card card-hover tx-direct">
-          <span className="font-semibold text-(--text-strong)">{direct.label}</span>
-          <span className="text-sm muted">{direct.detail} →</span>
-        </a>
-      )}
-
-      {(chips.length > 0 || outcome.overridden.length > 0 || outcome.parsed.unsupported.length > 0) && (
-        <div className="tx-chips" aria-label="Filters that are on">
-          {chips.map((c) => (
-            <button key={c.id} type="button" className="tx-chip" onClick={() => apply(c.without)} aria-label={`Remove ${c.label}${c.fromQuery ? ' (from your search)' : ''}`}>
-              {c.label}
-              {c.fromQuery && <span className="sr-only"> from your search</span>}
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="tx-chip-x">
-                <path d="M7 7l10 10M17 7 7 17" />
-              </svg>
-            </button>
-          ))}
-          {(filtered || outcome.parsed.query) && (
-            <button
-              type="button"
-              className="tx-clear"
-              onClick={() => {
-                setTyped('');
-                apply({ ...base, sort: filters.sort });
-              }}
-            >
-              Clear all
-            </button>
-          )}
-          {outcome.overridden.map((c) => (
-            <p key={`o:${c.key}`} className="tx-note">
-              Your filter replaces “{c.phrase}” from the search.
-            </p>
-          ))}
-          {outcome.parsed.unsupported.map((u) => (
-            <p key={`u:${u.phrase}`} className="tx-note">
-              {u.reason === 'no-currency' ? `“${u.phrase}” needs a currency to check, for example under ₹500 or under $20.` : `We cannot check “${u.phrase}” yet, so it is not used as a filter.`}
-            </p>
-          ))}
-        </div>
-      )}
-
-      {/* U13: the tiles are h3s, so the results get an h2 (no skipped level after the page h1). */}
-      <h2 className="sr-only">Results</h2>
-      <div className="tx-results-bar">
-        <p className="text-sm muted" aria-live="polite">
-          {summary}
-          {load === 'loading' && hydrated ? '. Loading the full catalog…' : ''}
+      {/* Shown instead of the results while an address's search waits; before this component runs, the styles show it
+          only for such an address. */}
+      {(held || !hydrated) && (
+        <p className={held ? 'tx-wait tx-wait-on' : 'tx-wait'} role={held ? 'status' : undefined}>
+          Searching the full catalog…
         </p>
-        <div className="tx-results-controls">
-          <label className="tx-inline">
-            <span className="sr-only">Sort</span>
-            {searching ? (
-              <select className={select} disabled value="match" aria-describedby="sort-note">
-                <option value="match">Best match</option>
-              </select>
-            ) : (
-              <select className={select} value={filters.sort} onChange={(e) => apply({ ...filters, sort: e.target.value as Filters['sort'] })}>
-                <option value="popular">Well known first</option>
-                <option value="newest">Newest first</option>
-              </select>
-            )}
-          </label>
-          <div className="tx-view" role="group" aria-label="Layout">
-            {(['grid', 'list'] as View[]).map((v) => (
-              <button
-                key={v}
-                type="button"
-                className="icon-btn tx-view-btn"
-                aria-pressed={view === v}
-                aria-label={v === 'grid' ? 'Cards' : 'Compact list'}
-                title={v === 'grid' ? 'Cards' : 'Compact list'}
-                onClick={() => {
-                  setView(v);
-                  if (hydrated) history.replaceState(history.state, '', urlFor(filters, v, stateOpts));
-                }}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="tx-icon">
-                  <path d={v === 'grid' ? 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' : 'M4 6h16M4 12h16M4 18h16'} />
-                </svg>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-      <p id="sort-note" className="tx-note">
-        {searching
-          ? 'Ordered by how well each tool matches your search.'
-          : filters.sort === 'popular'
-            ? 'Well known first uses the catalog’s own popularity score, not live usage numbers.'
-            : 'Newest additions to the catalog first.'}
-      </p>
-
-      {browserMatches.length > 0 && (
-        <section className="tx-browser" aria-labelledby="tx-browser-title">
-          <h3 id="tx-browser-title" className="text-sm font-semibold text-(--text-strong)">
-            Free browser tools
-          </h3>
-          <p className="text-xs muted">Not AI tools: they run in your browser and your files never leave your device.</p>
-          <ul className="tx-browser-list">
-            {browserMatches.map((t) => (
-              <li key={t.slug}>
-                <a href={`/toolbox/${t.slug}/`} className="tx-browser-link">
-                  <span className="font-semibold text-(--text-strong)">{t.name}</span>
-                  <span className="text-xs muted">Browser tool · {t.group}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
 
-      {load === 'failed' && (
-        <div className="tx-alert" role="alert">
-          <p>The full catalog could not load, so these results come from the first {all.length} tools only.</p>
-          <button type="button" className="btn-secondary" onClick={fetchAll}>
-            Retry
-          </button>
-        </div>
-      )}
+      {!held && (
+        <div className={hydrated ? undefined : 'tx-boot'}>
+          {direct && (
+            <a href={direct.href} className="card card-hover tx-direct">
+              <span className="font-semibold text-(--text-strong)">{direct.label}</span>
+              <span className="text-sm muted">{direct.detail} →</span>
+            </a>
+          )}
 
-      {shown.length > 0 && (
-        <div className={view === 'grid' ? 'tx-grid' : 'tx-list'}>
-          {shown.map((t, i) => (
-            <div key={t.slug} className="tx-item">
-              {i === strict.length && (
-                <div className="tx-related-head">
-                  <h2 className="font-semibold text-(--text-strong)">May also fit</h2>
-                  <p className="text-sm muted">These match your search, but we have not checked every requirement.</p>
-                </div>
-              )}
-              {view === 'grid' ? (
-                <ToolTile tool={t} capabilityLabel={capabilityLabels[t.capabilities[0]]} reason={reasonFor(t) || undefined} />
-              ) : (
-                <div className="tx-row group">
-                  <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} />
-                  <span className="tx-row-main">
-                    <a href={`/tools/${t.slug}/`} className="tile-link tx-row-name group-hover:underline">
-                      {t.name}
-                    </a>
-                    <span className="tx-row-tag">{t.tagline}</span>
-                    {reasonFor(t) && <span className="tx-row-reason">{reasonFor(t)}</span>}
-                  </span>
-                  <span className="tx-row-meta">
-                    <PriceLabel tool={t} />
-                  </span>
-                  <ToolActions slug={t.slug} name={t.name} />
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {combined.length === 0 &&
-        (partial ? (
-          <div className="card tx-empty">
-            <p className="font-semibold">No match among the first {all.length} tools.</p>
-            <p className="mt-1 text-sm muted">{load === 'failed' ? 'Retry to search the full catalog.' : 'Still loading the rest of the catalog…'}</p>
-          </div>
-        ) : (
-          <div className="card tx-empty">
-            <p className="font-semibold">No tools match {outcome.parsed.query ? `“${outcome.parsed.query}”` : 'these filters'}.</p>
-            <p className="mt-1 text-sm muted">
-              {chips.length ? 'Remove a filter above, or try fewer words.' : 'Try fewer or different words, for example the task: “transcribe interviews”.'}
-            </p>
-            <div className="tx-empty-actions">
+          {(chips.length > 0 || outcome.overridden.length > 0 || outcome.parsed.unsupported.length > 0) && (
+            <div className="tx-chips" aria-label="Filters that are on">
+              {chips.map((c) => (
+                <button key={c.id} type="button" className="tx-chip" onClick={() => apply(c.without)} aria-label={`Remove ${c.label}${c.fromQuery ? ' (from your search)' : ''}`}>
+                  {c.label}
+                  {c.fromQuery && <span className="sr-only"> from your search</span>}
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="tx-chip-x">
+                    <path d="M7 7l10 10M17 7 7 17" />
+                  </svg>
+                </button>
+              ))}
               {(filtered || outcome.parsed.query) && (
                 <button
                   type="button"
-                  className="btn-secondary"
+                  className="tx-clear"
                   onClick={() => {
                     setTyped('');
                     apply({ ...base, sort: filters.sort });
@@ -485,18 +369,179 @@ export default function ToolExplorer({ initialTools, categories, capabilityLabel
                   Clear all
                 </button>
               )}
-              <a href="/start/" className="btn-primary">
-                Get recommendations
-              </a>
+              {outcome.overridden.map((c) => (
+                <p key={`o:${c.key}`} className="tx-note">
+                  Your filter replaces “{c.phrase}” from the search.
+                </p>
+              ))}
+              {outcome.parsed.unsupported.map((u) => (
+                <p key={`u:${u.phrase}`} className="tx-note">
+                  {u.reason === 'no-currency' ? `“${u.phrase}” needs a currency to check, for example under ₹500 or under $20.` : `We cannot check “${u.phrase}” yet, so it is not used as a filter.`}
+                </p>
+              ))}
+            </div>
+          )}
+
+          {/* U13: the tiles are h3s, so the results get an h2 (no skipped level after the page h1). */}
+          <h2 className="sr-only">Results</h2>
+          <div className="tx-results-bar">
+            <p className="text-sm muted tx-summary" aria-live="polite">
+              {summary}
+              {/* In the server's HTML too, so the line has its final length from the first paint; hidden without JavaScript,
+                  where nothing more loads. Phones show only the "…", so the line stays one line long. */}
+              {load === 'loading' && (
+                <span className="js-only">
+                  <span className="tx-loading-long">. Loading the full catalog…</span>
+                  <span className="tx-loading-short" aria-hidden="true">
+                    …
+                  </span>
+                </span>
+              )}
+            </p>
+            <div className="tx-results-controls">
+              <label className="tx-inline">
+                <span className="sr-only">Sort</span>
+                {searching ? (
+                  <select className={select} disabled value="match" aria-describedby="sort-note">
+                    <option value="match">Best match</option>
+                  </select>
+                ) : (
+                  <select className={select} value={filters.sort} onChange={(e) => apply({ ...filters, sort: e.target.value as Filters['sort'] })}>
+                    <option value="popular">Well known first</option>
+                    <option value="newest">Newest first</option>
+                  </select>
+                )}
+              </label>
+              <div className="tx-view" role="group" aria-label="Layout">
+                {(['grid', 'list'] as View[]).map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    className="icon-btn tx-view-btn"
+                    aria-pressed={view === v}
+                    aria-label={v === 'grid' ? 'Cards' : 'Compact list'}
+                    title={v === 'grid' ? 'Cards' : 'Compact list'}
+                    onClick={() => {
+                      setView(v);
+                      if (hydrated) history.replaceState(history.state, '', urlFor(filters, v, stateOpts));
+                    }}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="tx-icon">
+                      <path d={v === 'grid' ? 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' : 'M4 6h16M4 12h16M4 18h16'} />
+                    </svg>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
-        ))}
+          <p id="sort-note" className="tx-note">
+            {searching
+              ? 'Ordered by how well each tool matches your search.'
+              : filters.sort === 'popular'
+                ? 'Well known first uses the catalog’s own popularity score, not live usage numbers.'
+                : 'Newest additions to the catalog first.'}
+          </p>
 
-      {combined.length > limit && (
-        <div className="mt-10 text-center">
-          <button type="button" className="btn-secondary" onClick={() => setLimit((l) => l + PAGE)}>
-            Show {Math.min(PAGE, combined.length - limit)} more ({combined.length - limit} left)
-          </button>
+          {browserMatches.length > 0 && (
+            <section className="tx-browser" aria-labelledby="tx-browser-title">
+              <h3 id="tx-browser-title" className="text-sm font-semibold text-(--text-strong)">
+                Free browser tools
+              </h3>
+              <p className="text-xs muted">Not AI tools: they run in your browser and your files never leave your device.</p>
+              <ul className="tx-browser-list">
+                {browserMatches.map((t) => (
+                  <li key={t.slug}>
+                    <a href={`/toolbox/${t.slug}/`} className="tx-browser-link">
+                      <span className="font-semibold text-(--text-strong)">{t.name}</span>
+                      <span className="text-xs muted">Browser tool · {t.group}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {load === 'failed' && (
+            <div className="tx-alert" role="alert">
+              <p>The full catalog could not load, so these results come from the first {all.length} tools only.</p>
+              <button type="button" className="btn-secondary" onClick={fetchAll}>
+                Retry
+              </button>
+            </div>
+          )}
+
+          {shown.length > 0 && (
+            <div className={view === 'grid' ? 'tx-grid' : 'tx-list'}>
+              {shown.map((t, i) => (
+                <div key={t.slug} className="tx-item">
+                  {i === strict.length && (
+                    <div className="tx-related-head">
+                      <h2 className="font-semibold text-(--text-strong)">May also fit</h2>
+                      <p className="text-sm muted">These match your search, but we have not checked every requirement.</p>
+                    </div>
+                  )}
+                  {view === 'grid' ? (
+                    <ToolTile tool={t} capabilityLabel={capabilityLabels[t.capabilities[0]]} reason={reasonFor(t) || undefined} />
+                  ) : (
+                    <div className="tx-row group">
+                      <ToolAvatar slug={t.slug} name={t.name} logo={t.logo} />
+                      <span className="tx-row-main">
+                        <a href={`/tools/${t.slug}/`} className="tile-link tx-row-name group-hover:underline">
+                          {t.name}
+                        </a>
+                        <span className="tx-row-tag">{t.tagline}</span>
+                        {reasonFor(t) && <span className="tx-row-reason">{reasonFor(t)}</span>}
+                      </span>
+                      <span className="tx-row-meta">
+                        <PriceLabel tool={t} />
+                      </span>
+                      <ToolActions slug={t.slug} name={t.name} />
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {combined.length === 0 &&
+            (partial ? (
+              <div className="card tx-empty">
+                <p className="font-semibold">No match among the first {all.length} tools.</p>
+                <p className="mt-1 text-sm muted">{load === 'failed' ? 'Retry to search the full catalog.' : 'Still loading the rest of the catalog…'}</p>
+              </div>
+            ) : (
+              <div className="card tx-empty">
+                <p className="font-semibold">No tools match {outcome.parsed.query ? `“${outcome.parsed.query}”` : 'these filters'}.</p>
+                <p className="mt-1 text-sm muted">
+                  {chips.length ? 'Remove a filter above, or try fewer words.' : 'Try fewer or different words, for example the task: “transcribe interviews”.'}
+                </p>
+                <div className="tx-empty-actions">
+                  {(filtered || outcome.parsed.query) && (
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() => {
+                        setTyped('');
+                        apply({ ...base, sort: filters.sort });
+                      }}
+                    >
+                      Clear all
+                    </button>
+                  )}
+                  <a href="/start/" className="btn-primary">
+                    Get recommendations
+                  </a>
+                </div>
+              </div>
+            ))}
+
+          {combined.length > limit && (
+            <div className="mt-10 text-center">
+              <button type="button" className="btn-secondary" onClick={() => setLimit((l) => l + PAGE)}>
+                Show {Math.min(PAGE, combined.length - limit)} more ({combined.length - limit} left)
+              </button>
+            </div>
+          )}
         </div>
       )}
 
