@@ -48,10 +48,16 @@ export function formatPrice(amount: number, currency: string): string {
 const PER: Record<Plan['period'], string> = { month: '/month', year: '/year', once: ' once', usage: '' };
 
 /** One plan as a line of text, e.g. "Plus: $20/month per person (annual commitment)". */
-export function describePlan(p: Plan): string {
+/** A plan in three parts, for a price list: its name, its price and any condition. `describePlan` joins them. */
+export function planParts(p: Plan): { name: string; price: string; note: string } {
   const price = p.amount === 0 ? 'free' : `${formatPrice(p.amount, p.currency)}${p.unit === 'usage' ? ` per ${p.usageUnit}` : `${PER[p.period]} per ${p.unit}`}`;
   const extras = [p.annualCommitment ? 'annual commitment' : '', p.region ? `${p.region} only` : ''].filter(Boolean);
-  return `${p.name}: ${price}${extras.length ? ` (${extras.join(', ')})` : ''}`;
+  return { name: p.name, price, note: extras.join(', ') };
+}
+
+export function describePlan(p: Plan): string {
+  const { name, price, note } = planParts(p);
+  return `${name}: ${price}${note ? ` (${note})` : ''}`;
 }
 
 const monthly = (p: Plan) => (p.period === 'year' ? p.amount / 12 : p.amount);

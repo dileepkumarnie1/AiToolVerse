@@ -103,8 +103,8 @@ Update **only your row** on your branch. Use `pending`, `active`, `blocked`, `re
 | U23 | The new look on every page | H09 | shipped (#258) | New colours, fonts, top bar and footer on all pages, dark and light. No page layout changes |
 | D25 | Scene data for the 3D home | H09 | shipped (#259) | Build-time logo atlas and a compact scene index, with tests and a size budget |
 | U24 | The 3D home | U23, D25 | shipped (U24a #259, U24b #264) | The tile globe, glass search, job chart, pipeline chain and compare pair on `/`, with every fallback. U24a is the hero: the globe, glass search and results in the page. U24b is the job chart, pipeline chain and compare pair; at the owner's choice (2027-01-01) it keeps Trending and the weekly issue and retires Explore by task (U12), Start with a goal, the pipelines row, Head to head and Browse by category |
-| U25 | Tool page in the new design | U23 | pending | Facts first, tinted by the tool's logo colour, same data as today |
-| U26 | Lists and hubs in the new design | U23 | pending | `/tools/`, categories, best, alternatives, compare and pipeline lists |
+| U25 | Tool page in the new design | U23 | in review | Facts first, tinted by the tool's logo colour, same data as today. The logo is a tile, plans are a ledger, comparisons are rows. 580 of 973 logos give their page a hue |
+| U26 | Lists and hubs in the new design | U23 | pending | `/tools/`, categories, best, alternatives, compare and pipeline lists. Seen in U25: `ToolAvatar` puts every logo on white, so a white mark is lost in cards (Tactiq, Krisp); use `LogoTile`'s face rule there |
 | U27 | Motion and speed pass | U24 | pending | Frame rate on real phones and laptops, weight per route, `npm run review`. From U24b: the plain home page fetches about 90 KB more logo files (the chart's fallback, lazy, after first paint); decide whether to trim it |
 
 ### Handoff that survives a token limit

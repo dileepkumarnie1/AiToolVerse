@@ -2795,37 +2795,7 @@ body:has(dialog[open]) .card-status {
   vertical-align: -0.1em;
   color: var(--accent-ink);
 }
-.price-panel {
-  border: 1px solid var(--rule);
-  border-radius: 0.75rem;
-  background: var(--paper-2);
-  padding: 1rem 1.1rem;
-  max-width: 48rem;
-  color: var(--text);
-}
-[data-theme='dark'] .price-panel {
-  background: var(--paper-3);
-  color: var(--text);
-}
-.price-plans {
-  display: grid;
-  gap: 0.25rem;
-  padding-left: 1.1rem;
-  list-style: disc;
-}
-.privacy-facts {
-  display: grid;
-  gap: 0.75rem;
-}
-.privacy-facts > div {
-  display: grid;
-  gap: 0.15rem 1rem;
-}
-@media (min-width: 40rem) {
-  .privacy-facts > div {
-    grid-template-columns: 15rem 1fr;
-  }
-}
+/* The tool page's panels (`.price-panel`, `.price-plans`, `.privacy-facts`) are in tool.css, which only that page loads. */
 .alt-filters {
   display: grid;
   gap: 0.9rem;
