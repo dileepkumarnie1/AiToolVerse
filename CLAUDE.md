@@ -68,6 +68,7 @@ Data-refresh scripts (network access, write into `src/data/` / `public/logos/`):
   - No third-party requests: logos are stored locally; any new external origin must be added to the CSP directives (and `connect-src` etc.) deliberately.
 - **Env vars:** only `PUBLIC_*` values reach the browser; the build throws if a `PUBLIC_` name looks like a secret (SECRET/PRIVATE/TOKEN/GEMINI/OPENAI/ANTHROPIC…). See `.env.example`.
 - `trailingSlash: 'always'` — internal links end in `/`.
+- The two web fonts have stand-in faces in `src/styles/global.css` (`Funnel Sans Fallback`, `Funnel Display Fallback`: Arial or its metric twin, scaled to each font's measured width), so text keeps its line breaks when the real font arrives and nothing under it moves. Measure the numbers again if a font changes.
 - Light (Refract) and dark (Dusk) looks; default is dark (Dusk) for everyone; the switch saves the visitor's choice; `?theme=light|dark` overrides. Without JS the page is dark. Motion lives in `src/styles/motion.css` / `src/scripts/ui.ts`, must degrade without JS and respect `prefers-reduced-motion`.
 - `/dashboard/` and `/suggest/` are excluded from the sitemap.
 - Firebase must stay on the free Spark plan; don't add features that need Gemini/Generative Language APIs, Cloud Functions, or billing. Firestore access is per-user-document only; suggestions are create-only and rate-limited in `firestore.rules`.
