@@ -1,0 +1,28 @@
+{
+  "slug": "treblo",
+  "name": "Treblo",
+  "url": "https://treblo.com/",
+  "tagline": "Song generator that writes full tracks with vocals from a description, your lyrics and style tags.",
+  "about": "Treblo, formerly Sonauto, makes complete songs with vocals and instruments from a prompt, optional lyrics and thousands of combinable styles, with an instrumental mode. You can rewrite sections, swap lyrics, regenerate parts and extend tracks, then download in MP3, WAV, FLAC and other formats. It runs on the web and on iPhone and Android.",
+  "pros": [
+    "Unlimited songs on the free tier, on its latest model.",
+    "Edit a song by section, swapping lyrics or regenerating parts.",
+    "Downloads in MP3, WAV, FLAC, OGG and M4A.",
+    "Its terms say the rights in your songs are yours."
+  ],
+  "cons": [
+    "Singing in non-Latin scripts may be mispronounced.",
+    "Free use shows ads and waits in a queue.",
+    "Less known than Suno, with fewer independent reviews."
+  ],
+  "capabilities": [
+    "music-generation"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2027-01-01",
+  "reviewedAt": "2027-01-01",
+  "source": "research"
+}

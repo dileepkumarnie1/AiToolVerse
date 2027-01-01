@@ -1,0 +1,28 @@
+{
+  "slug": "klap",
+  "name": "Klap",
+  "url": "https://klap.app/",
+  "tagline": "Video clipping tool that cuts long videos into captioned vertical shorts for TikTok, Reels and YouTube Shorts.",
+  "about": "Klap takes a YouTube link or an uploaded video, finds the strongest moments and cuts them into vertical clips with captions, keeping the speaker in frame. You can adjust fonts, colours and layout, then post or schedule clips to TikTok, YouTube, Instagram, LinkedIn and Facebook. It edits and transcribes in more than 99 languages.",
+  "pros": [
+    "Reframes to split-screen, screencast or gaming layouts and keeps the subject in frame.",
+    "Captions and transcription in more than 99 languages.",
+    "Posts and schedules clips straight to five social networks."
+  ],
+  "cons": [
+    "Downloading or posting clips needs a paid plan.",
+    "Works best on speech-led videos such as interviews and podcasts.",
+    "Virality scores are a guide, not a promise of views."
+  ],
+  "capabilities": [
+    "video-editing",
+    "social-media"
+  ],
+  "pricing": "paid",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2027-01-01",
+  "reviewedAt": "2027-01-01",
+  "source": "research"
+}

@@ -1,0 +1,27 @@
+{
+  "slug": "chartpixel",
+  "name": "ChartPixel",
+  "url": "https://www.chartpixel.com/",
+  "tagline": "No-code tool that cleans an Excel or CSV file and turns it into charts with written, statistics-backed insights.",
+  "about": "ChartPixel cleans an uploaded dataset, picks columns and chart types, and writes explanations and key takeaways backed by statistical tests. It can also pull tables from web pages, forecast, find correlations and read sentiment in comments. Charts can be shared by link, embedded or sent to PowerPoint.",
+  "pros": [
+    "Fixes missing values, country codes, units and currencies before charting.",
+    "Sends charts and insights to PowerPoint in one click.",
+    "Says it does not train on your data or send raw data to outside LLMs."
+  ],
+  "cons": [
+    "Written insights can overstate what a small dataset shows.",
+    "A small user base with few independent reviews."
+  ],
+  "capabilities": [
+    "data-analysis",
+    "presentations"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2027-01-01",
+  "reviewedAt": "2027-01-01",
+  "source": "research"
+}

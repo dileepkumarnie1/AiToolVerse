@@ -1,0 +1,27 @@
+{
+  "slug": "powerdrill",
+  "name": "Powerdrill",
+  "url": "https://powerdrill.ai/",
+  "tagline": "Data analysis workspace where you upload spreadsheets or reports and ask questions to get charts and findings.",
+  "about": "Powerdrill Bloom is a web workspace for analysing data with AI agents that remember earlier analyses, with ready-made tools for market research, economic and financial data. A desktop app can read files on your computer, run scripts and save results locally, sharing the same account and credits. Scheduled agents can repeat an analysis automatically.",
+  "pros": [
+    "Desktop app works on local files such as CSV, XLSX and PDF.",
+    "Scheduled agents rerun an analysis automatically.",
+    "Ready-made explorers for economic, market and healthcare data."
+  ],
+  "cons": [
+    "Few independent reviews, and some note limited chart types.",
+    "Its data-handling terms are not easy to find on the site."
+  ],
+  "capabilities": [
+    "data-analysis",
+    "research-search"
+  ],
+  "pricing": "freemium",
+  "openSource": false,
+  "skillLevel": "beginner",
+  "popularity": 56,
+  "addedAt": "2027-01-01",
+  "reviewedAt": "2027-01-01",
+  "source": "research"
+}
