@@ -334,6 +334,15 @@ html.verse-on .verse-seat[data-tile] > * {
   font-size: 0.875rem;
   cursor: pointer;
 }
+/* The sign stands alone on a narrow screen, where the words would cover the globe; they stay the button's name. */
+.verse-pause svg {
+  display: none;
+  width: 1.25rem;
+}
+.verse-pause[aria-pressed='true'] .verse-pause-off,
+.verse-pause[aria-pressed='false'] .verse-pause-on {
+  display: none;
+}
 .verse-pause:hover {
   border-color: var(--control-line);
   color: var(--text-strong);
@@ -1109,14 +1118,16 @@ html[data-js]:not(.verse-off) .verse-cell-tiles > * {
 @media (width < 68rem) {
   .home-hero {
     --globe: max(135vw, 34rem);
+    /* How much of the globe stands above the hero's edge: close to half of it on a phone. */
+    --horizon: clamp(16.25rem, 36vw, 24rem);
     min-height: 0;
   }
   html[data-js]:not(.verse-off) .home-hero,
   html.verse-room .home-hero {
-    padding-bottom: 10.5rem;
+    padding-bottom: calc(var(--horizon) + 1.75rem);
   }
   .verse-planet {
-    top: calc(100% - 8.75rem);
+    top: calc(100% - var(--horizon));
     left: calc(50% - var(--globe) / 2);
   }
   html.verse-on .home-hero::after {
@@ -1124,6 +1135,20 @@ html[data-js]:not(.verse-off) .verse-cell-tiles > * {
   }
   .verse-pause {
     bottom: 1rem;
+    width: 2.75rem;
+    padding: 0;
+  }
+  .verse-pause svg {
+    display: block;
+    margin: auto;
+  }
+  .verse-pause span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   /* Results are part of the page here: they push the horizon down and never run over the next section. The field's
      own demo is the exception: nobody asked for it, so its results lie over the keys and the horizon, as on wide
