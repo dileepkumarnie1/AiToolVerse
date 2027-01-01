@@ -158,7 +158,10 @@ const EXAMPLES = ['Meeting notes', 'Logo design', 'Build an app'];
       </p>
       </div>
     </div>
-    <button type="button" id="verse-pause" class="verse-pause" aria-pressed="false" hidden>Pause the globe</button>
+    <button type="button" id="verse-pause" class="verse-pause" aria-pressed="false" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="verse-pause-off" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /><path class="verse-pause-on" d="M8 5v14l11-7z" /></svg>
+      <span data-pause-label>Pause the globe</span>
+    </button>
   </section>
   <div id="verse-tip" class="verse-tip" hidden></div>
   {/* U24b: three sections on the scene's own ground. Each works as plain HTML: the chart is a list of links, the

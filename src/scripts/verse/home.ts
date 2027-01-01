@@ -337,7 +337,7 @@ function wireScene(started: Verse, index: SceneIndex) {
     pause.addEventListener('click', () => {
       const paused = pause.getAttribute('aria-pressed') !== 'true';
       pause.setAttribute('aria-pressed', String(paused));
-      pause.textContent = paused ? 'Play the globe' : 'Pause the globe';
+      pause.querySelector('[data-pause-label]')!.textContent = paused ? 'Play the globe' : 'Pause the globe';
       started.setPaused(paused);
     });
   }
