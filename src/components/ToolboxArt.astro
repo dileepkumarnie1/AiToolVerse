@@ -1,0 +1,27 @@
+---
+import type { ToolboxPage } from '../lib/toolboxPages';
+import { TOOLBOX_ART } from '../lib/toolboxArt';
+
+// A browser tool's picture as a lit tile: a duotone icon per tool (scripts/toolbox-art.mjs), tinted by its group.
+interface Props {
+  page: Pick<ToolboxPage, 'slug' | 'group' | 'icon'>;
+  class?: string;
+}
+const { page: p, class: extra } = Astro.props;
+const art = TOOLBOX_ART[p.slug];
+---
+
+<span class:list={['tb-key-art', `tb-key-${p.group}`, extra]} aria-hidden="true">
+  {
+    art ? (
+      <svg viewBox="0 0 256 256" class="tb-key-icon">
+        {art.back.map((d) => <path class="tb-key-back" d={d} />)}
+        {art.front.map((d) => <path d={d} />)}
+      </svg>
+    ) : (
+      <svg viewBox="0 0 24 24" class="tb-key-line-icon">
+        <path d={p.icon} />
+      </svg>
+    )
+  }
+</span>

@@ -582,9 +582,9 @@
     "semantic_hash": ""
   },
   "src/pages/agent-ready/index.astro": {
-    "mtime": 1798263367.010543,
-    "seen": 1798741566.971372,
-    "ast_hash": "92de1c77a9d630bf9f6b9e5c0f417cc5",
+    "mtime": 1798822227.8822088,
+    "seen": 1798822772.820263,
+    "ast_hash": "84ea6bbb16e963c3b1b18fbf9664b051",
     "semantic_hash": ""
   },
   "src/pages/alternatives/[slug].astro": {
@@ -828,9 +828,9 @@
     "semantic_hash": ""
   },
   "src/styles/motion.css": {
-    "mtime": 1798821423.427422,
-    "seen": 1798821700.3062751,
-    "ast_hash": "185a3fca7cc5ca63581c4c6ce5ad987c",
+    "mtime": 1798822490.93682,
+    "seen": 1798822772.8203316,
+    "ast_hash": "a9942ab389b9dd86b682eb7f988c58ca",
     "semantic_hash": ""
   },
   "tests/visual/pages.ts": {
@@ -840,9 +840,9 @@
     "semantic_hash": ""
   },
   "tests/visual/smoke.spec.ts": {
-    "mtime": 1798821423.428195,
-    "seen": 1798821700.3062816,
-    "ast_hash": "df20731f916fb0eedf0b9fd74942c25f",
+    "mtime": 1798822490.9378,
+    "seen": 1798822772.8203394,
+    "ast_hash": "44e895ca6dab52b5a59b1bd4287eea9d",
     "semantic_hash": ""
   },
   "tests/visual/visual.spec.ts": {
@@ -1140,15 +1140,15 @@
     "semantic_hash": ""
   },
   "src/lib/toolboxPages.ts": {
-    "mtime": 1798263367.0091536,
-    "seen": 1798741566.9713645,
-    "ast_hash": "836b7ea9cc7032da650f47311d01ab31",
+    "mtime": 1798822369.1150403,
+    "seen": 1798822772.8202555,
+    "ast_hash": "bacc7ce301fb0b07177c9807685c047c",
     "semantic_hash": ""
   },
   "src/pages/toolbox/[slug].astro": {
-    "mtime": 1798263367.0157146,
-    "seen": 1798741566.9714086,
-    "ast_hash": "adce039fd53799e0aad7ceadb24e47cf",
+    "mtime": 1798822369.1178176,
+    "seen": 1798822772.8203037,
+    "ast_hash": "e49ab68eb7d7987d91501fac082fb774",
     "semantic_hash": ""
   },
   "src/pages/toolbox/[slug].md.ts": {
@@ -1158,9 +1158,9 @@
     "semantic_hash": ""
   },
   "src/pages/toolbox/index.astro": {
-    "mtime": 1798263367.0161934,
-    "seen": 1798741566.9714103,
-    "ast_hash": "6e8bb2eef5d4dbbc75b9cb93d03b57ac",
+    "mtime": 1798822369.1160228,
+    "seen": 1798822772.8203056,
+    "ast_hash": "9c59ba610c8d5652f19f8611ecae8a90",
     "semantic_hash": ""
   },
   "src/pages/toolbox/index.md.ts": {
@@ -1230,9 +1230,9 @@
     "semantic_hash": ""
   },
   "src/pages/toolbox/[group]/index.astro": {
-    "mtime": 1798263367.0157146,
-    "seen": 1798741566.971408,
-    "ast_hash": "cba9b5f10f3901861148000ea593143a",
+    "mtime": 1798822369.1173887,
+    "seen": 1798822772.8203022,
+    "ast_hash": "554822ebb61c8c2386bf4699444b51d4",
     "semantic_hash": ""
   },
   "src/components/toolbox/Base64Tool.tsx": {
@@ -1428,9 +1428,9 @@
     "semantic_hash": ""
   },
   "src/components/ToolboxCard.astro": {
-    "mtime": 1798263365.320134,
-    "seen": 1798741566.9712317,
-    "ast_hash": "322f15c032b577f47931430064782601",
+    "mtime": 1798822227.8732576,
+    "seen": 1798822772.8201044,
+    "ast_hash": "a7b8ba4172869015150092c9a6719cf9",
     "semantic_hash": ""
   },
   "scripts/toolbox-art.mjs": {
@@ -1722,9 +1722,9 @@
     "semantic_hash": ""
   },
   "src/components/toolbox/PasswordTool.tsx": {
-    "mtime": 1798263365.3219974,
-    "seen": 1798741566.9712682,
-    "ast_hash": "89a479bdcbb3c52f2669bafdb985c099",
+    "mtime": 1798822227.8805456,
+    "seen": 1798822772.8201442,
+    "ast_hash": "7bead0e3215658890776700671e9d6c6",
     "semantic_hash": ""
   },
   "src/components/toolbox/QrScan.tsx": {
@@ -1752,9 +1752,9 @@
     "semantic_hash": ""
   },
   "src/components/toolbox/MediaTool.tsx": {
-    "mtime": 1798263365.3219974,
-    "seen": 1798741566.971266,
-    "ast_hash": "01ed750b37e05cfd9c67480fb5fef0ef",
+    "mtime": 1798822227.879997,
+    "seen": 1798822772.8201418,
+    "ast_hash": "dc40e55f90198d51ac0e0ae45c3c144f",
     "semantic_hash": ""
   },
   "src/components/toolbox/PdfToImage.tsx": {
@@ -1995,6 +1995,18 @@
     "mtime": 1798821299.940697,
     "seen": 1798821700.3060482,
     "ast_hash": "cdab182438fa87df3c28c67f0b926de1",
+    "semantic_hash": ""
+  },
+  "src/components/ToolboxArt.astro": {
+    "mtime": 1798822227.8717573,
+    "seen": 1798822772.8201013,
+    "ast_hash": "566d69015ee1df56ffc5af0c02d0a535",
+    "semantic_hash": ""
+  },
+  "src/components/ToolboxShelf.astro": {
+    "mtime": 1798822227.8718746,
+    "seen": 1798822772.8201058,
+    "ast_hash": "a7dacde09ac1709e271032769b569aff",
     "semantic_hash": ""
   },
   "package-lock.json": {

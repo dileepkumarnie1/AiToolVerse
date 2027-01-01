@@ -1,0 +1,19 @@
+---
+// Eight browser tools' pictures beside a toolbox heading (U26d), as TileShelf does with logos. Decoration only, wide
+// screens only; absent when there are fewer than eight.
+import ToolboxArt from './ToolboxArt.astro';
+import type { ToolboxPage } from '../lib/toolboxPages';
+interface Props {
+  pages: ToolboxPage[];
+}
+const p = Astro.props.pages.slice(0, 8);
+const rows = [p.slice(0, 3), p.slice(3, 5), p.slice(5)];
+---
+
+{
+  p.length === 8 && (
+    <div class="tile-shelf" aria-hidden="true">
+      {rows.map((row) => <div class="tile-shelf-row">{row.map((page) => <ToolboxArt page={page} />)}</div>)}
+    </div>
+  )
+}

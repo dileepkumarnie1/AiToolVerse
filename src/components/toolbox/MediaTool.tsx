@@ -312,12 +312,12 @@ export default function MediaTool({ mode }: { mode: MediaMode }) {
               <div className="tb-grid">
                 <label className="tb-field">
                   <span className="text-sm">Added sound volume: {volume}%</span>
-                  <input type="range" min={0} max={100} step={5} value={volume} onChange={(e) => setVolume(Number(e.target.value))} disabled={busy} />
+                  <input type="range" className="tb-range" min={0} max={100} step={5} value={volume} onChange={(e) => setVolume(Number(e.target.value))} disabled={busy} />
                 </label>
                 {soundMode === 'mix' && (
                   <label className="tb-field">
                     <span className="text-sm">Video’s own sound: {original}%</span>
-                    <input type="range" min={0} max={100} step={5} value={original} onChange={(e) => setOriginal(Number(e.target.value))} disabled={busy} />
+                    <input type="range" className="tb-range" min={0} max={100} step={5} value={original} onChange={(e) => setOriginal(Number(e.target.value))} disabled={busy} />
                   </label>
                 )}
               </div>

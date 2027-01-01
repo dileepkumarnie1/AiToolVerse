@@ -75,7 +75,7 @@ export default function PasswordTool() {
           <span className="text-sm">
             Length: <strong>{length}</strong> characters
           </span>
-          <input type="range" min={PASSWORD_MIN} max={64} value={Math.min(length, 64)} onChange={(e) => setLength(Number(e.target.value))} />
+          <input type="range" className="tb-range" min={PASSWORD_MIN} max={64} value={Math.min(length, 64)} onChange={(e) => setLength(Number(e.target.value))} />
         </label>
         <label className="tb-field">
           <span className="text-sm">Or type a length ({PASSWORD_MIN} to {PASSWORD_MAX})</span>
