@@ -62,6 +62,8 @@ export interface Verse {
   setMatches(set: Set<number> | null): void;
   select(index: number | null): void;
   setPaused(paused: boolean): void;
+  /** Stop drawing and keep the last frame, while the page leaves for another: drawing must not slow that page's arrival. `false` draws again. */
+  rest(on: boolean): void;
   isRunning(): boolean;
   /** Where tile `index` is on screen, in CSS pixels, or null when it is behind the camera. */
   screenOf(index: number): { x: number; y: number; size: number } | null;
@@ -384,6 +386,7 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
   let selected = -1;
   let hovered = -1;
   let running = true;
+  let resting = false;
   let tAnim = 0;
   let visible = true;
   let dragV = [0, 0];
@@ -421,6 +424,9 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     },
     setPaused(paused) {
       running = !paused;
+    },
+    rest(on) {
+      resting = on;
     },
     isRunning: () => running && !reduceMq.matches,
     screenOf(i) {
@@ -918,8 +924,8 @@ export function createVerse(canvas: HTMLCanvasElement, context: WebGL2RenderingC
     const took = now - last;
     const dt = Math.min(0.05, Math.max(0.001, took / 1000));
     last = now;
-    if (!visible || document.hidden) {
-      // Frames skipped while out of sight say nothing about speed.
+    if (resting || !visible || document.hidden) {
+      // Frames skipped while out of sight, or while the page leaves, say nothing about speed.
       settle = Math.max(settle, 200);
       spanMs = spanFrames = spanSlow = 0;
       return;

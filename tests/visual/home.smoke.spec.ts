@@ -371,8 +371,10 @@ sceneTest.describe('home: the 3D scene', () => {
     const name = (await tip.locator('b').textContent())!;
     expect(name.trim().length).toBeGreaterThan(0);
     await page.mouse.click(at.x, at.y);
-    await expect(page).toHaveURL(/\/tools\/[a-z0-9-]+\/$/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(name.trim().split(' ')[0]);
+    // Software graphics on a shared runner are slow: the scene stops drawing for the page it opens, and the
+    // page still gets the time the other scene tests allow.
+    await expect(page).toHaveURL(/\/tools\/[a-z0-9-]+\/$/, { timeout: 20_000 });
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(name.trim().split(' ')[0], { timeout: 20_000 });
     expect(problems).toEqual([]);
   });
 

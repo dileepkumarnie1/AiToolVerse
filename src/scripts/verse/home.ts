@@ -39,6 +39,8 @@ const pause = $<HTMLButtonElement>('#verse-pause');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const SHOWN = 4;
 const LIFTED = 80;
+/** How long the scene keeps still for a page that is leaving, before it takes the page to have stayed. */
+const REST_MS = 4000;
 
 let verse: Verse | null = null;
 const tileOf = new Map<string, number>();
@@ -183,7 +185,7 @@ function wireSearch() {
     const query = input.value.trim();
     if (last && last.query === query && last.found.best) {
       event.preventDefault();
-      location.assign(last.found.best.href);
+      leaveFor(last.found.best.href);
     }
   });
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-try]')) {
@@ -251,6 +253,27 @@ function seatTiles(index: SceneIndex) {
   }
 }
 
+/**
+ * Opens another page. The scene stops drawing first, so its frames never hold that page up on a slow device.
+ * It draws again if the reader comes back to this page as it was, or if the page never left.
+ */
+let restTimer = 0;
+function wake() {
+  window.clearTimeout(restTimer);
+  verse?.rest(false);
+}
+function leaveFor(href: string) {
+  if (verse) {
+    verse.rest(true);
+    window.clearTimeout(restTimer);
+    restTimer = window.setTimeout(wake, REST_MS);
+  }
+  location.assign(href);
+}
+window.addEventListener('pageshow', (event) => {
+  if (event.persisted) wake();
+});
+
 function sceneOff() {
   root.classList.remove('verse-on');
   delete root.dataset.verseStage;
@@ -307,7 +330,7 @@ function wireScene(started: Verse, index: SceneIndex) {
   started.onHoverMove = place;
   started.onPick = (i) => {
     const tool = index.tools[i];
-    if (tool) location.assign(`/tools/${tool[0]}/`);
+    if (tool) leaveFor(`/tools/${tool[0]}/`);
   };
   if (pause && !reduced.matches) {
     pause.hidden = false;
